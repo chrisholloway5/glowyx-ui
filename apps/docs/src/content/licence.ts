@@ -20,14 +20,14 @@ export const licencePlans: readonly LicencePlan[] = [
   {
     id: "one",
     title: "One developer",
-    price: 149,
+    price: 49,
     who: "For one person who writes the code.",
     action: "Buy for one developer",
   },
   {
     id: "team",
     title: "Team",
-    price: 375,
+    price: 149,
     who: "For up to 10 developers in one company.",
     action: "Buy for a team",
   },

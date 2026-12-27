@@ -30,7 +30,7 @@ function Words() {
       <p>
         Forms, charts, effects and whole pages, tested from the keyboard and{" "}
         <To href="/docs/accessibility/">built to WCAG 2.2 AA</To>. Free for non-commercial use,{" "}
-        <To href="/docs/pricing/">from $149 for work</To>.
+        <To href="/docs/pricing/">from $49 for work</To>.
       </p>
       <div className="home-acts">
         <SiteLink
