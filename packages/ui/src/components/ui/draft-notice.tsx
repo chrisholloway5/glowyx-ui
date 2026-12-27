@@ -23,9 +23,11 @@ import {
   draftNoticeWords,
   draftTime,
   fieldToGoOnIn,
+  follow,
+  headingOf,
   keyOf,
+  listOf,
   messageOf,
-  stampOf,
 } from "../../lib/draft-notice-words.js";
 import type { InstantLike, TimeZoneId } from "../../lib/time-zone.js";
 import { toneSurfaces } from "../../lib/tone-styles.js";
@@ -121,11 +123,7 @@ export const DraftNotice = forwardRef<HTMLElement, DraftNoticeProps>(function Dr
   const { locale, timeZone } = useDateSettings({ locale: ownLocale, timeZone: ownZone });
   const { announce, region } = useAnnounce({ delay: 100 });
 
-  const all: readonly (DraftNoticeDraft & { id?: string; title?: string })[] = drafts?.length
-    ? [...drafts].sort((a, b) => (stampOf(b.savedAt) ?? 0) - (stampOf(a.savedAt) ?? 0))
-    : draft
-      ? [draft]
-      : [];
+  const all = listOf<DraftNoticeDraft & Partial<DraftNoticeListDraft>>(draft, drafts);
   const [chosen, setChosen] = useState<string | undefined>(undefined);
   /** Thrown away and done: not shown again while the app still lists it. */
   const [gone, setGone] = useState<readonly string[]>([]);
@@ -145,29 +143,27 @@ export const DraftNotice = forwardRef<HTMLElement, DraftNoticeProps>(function Dr
   const running = useRef<string | null>(null);
   const pending = useRef<Thrown | null>(null);
 
+  const fail = (about: string, error: unknown) => {
+    const message = messageOf(error, words.failed);
+    setFailure({ key: about, message });
+    announce(message);
+  };
+
   /** Throws it away for good, once. */
   const commit = useStableCallback(() => {
     const what = pending.current;
     if (!what) return;
     pending.current = null;
     setThrown(null);
-    const settle = (failed: unknown) => {
-      if (failed === undefined) setGone((last) => [...last, what.key]);
-      else setFailure({ key: what.key, message: messageOf(failed, words.failed) });
-      setSending(null);
-    };
     setSending(what);
-    try {
-      const answer = what.run(what.id);
-      if (answer instanceof Promise)
-        answer.then(
-          () => settle(undefined),
-          (error) => settle(error ?? true),
-        );
-      else settle(undefined);
-    } catch (error) {
-      settle(error);
-    }
+    follow(
+      () => what.run(what.id),
+      (error) => {
+        if (error === undefined) setGone((last) => [...last, what.key]);
+        else fail(what.key, error);
+        setSending(null);
+      },
+    );
   });
 
   const { pause, resume } = useDeadline(thrown ? thrown.until : null, { onExpire: commit });
@@ -215,7 +211,7 @@ export const DraftNotice = forwardRef<HTMLElement, DraftNoticeProps>(function Dr
   /** The place that stands when the notice is gone, and whether the focus is in it. */
   const place = useRef<Element | null>(null);
   const undid = useRef(false);
-  const holds = useRef(false);
+  const holds = useRef<Element | null>(null);
   const leave = useStableCallback(() => {
     const target = finalFocus?.current ?? (place.current && fieldToGoOnIn(place.current));
     target?.focus();
@@ -233,7 +229,7 @@ export const DraftNotice = forwardRef<HTMLElement, DraftNoticeProps>(function Dr
     const { activeElement, body } = document;
     if (element?.contains(activeElement) || (activeElement && activeElement !== body)) return;
     if (view === null) {
-      holds.current = false;
+      holds.current = null;
       leave();
       return;
     }
@@ -253,18 +249,24 @@ export const DraftNotice = forwardRef<HTMLElement, DraftNoticeProps>(function Dr
   });
 
   // Another draft stands under the button that has the focus: to its words, so that it is read first.
+  // So too when the menu has gone from under the focus, with the last but one.
   const last = useRef(key);
   useEffect(() => {
     const was = last.current;
     last.current = key;
-    if (was === null || key === null || was === key || view !== "draft") return;
-    if (
-      document.activeElement?.closest("[data-acts]") &&
-      root.current?.contains(document.activeElement)
-    ) {
-      root.current.querySelector<HTMLElement>("[data-words]")?.focus();
+    if (view !== "draft") return;
+    const { activeElement, body } = document;
+    const isOther = was !== null && was !== key && activeElement?.closest("[data-acts]");
+    if (isOther ? root.current?.contains(activeElement) : holds.current && activeElement === body) {
+      root.current?.querySelector<HTMLElement>("[data-words]")?.focus();
     }
   });
+
+  // After the next drawing: what the draft has filled in is not empty any more.
+  const [left, setLeft] = useState(0);
+  useEffect(() => {
+    if (left > 0) leave();
+  }, [left, leave]);
 
   const later = () => {
     if (!shown || key === null || running.current === key) return;
@@ -274,30 +276,14 @@ export const DraftNotice = forwardRef<HTMLElement, DraftNoticeProps>(function Dr
     const mine = turn.current;
     setFailure(null);
     const done = (error?: unknown) => {
-      running.current = null;
+      if (running.current === key) running.current = null;
+      setBusy((now) => (now === key ? null : now));
       // Of an older draft, or of one that has gone: nothing to say.
-      if (mine !== turn.current || root.current === null) return setBusy(null);
-      setBusy(null);
-      if (error !== undefined) {
-        const message = messageOf(error, words.failed);
-        setFailure({ key, message });
-        announce(message);
-        return;
-      }
-      if (root.current.contains(document.activeElement)) leave();
+      if (mine !== turn.current || root.current === null) return;
+      if (error !== undefined) fail(key, error);
+      else if (root.current.contains(document.activeElement)) setLeft(mine);
     };
-    let answer: Answer;
-    try {
-      answer = onContinue(id);
-    } catch (error) {
-      return done(error);
-    }
-    if (!(answer instanceof Promise)) return done();
-    setBusy(key);
-    answer.then(
-      () => done(),
-      (error) => done(error ?? true),
-    );
+    if (follow(() => onContinue(id), done)) setBusy(key);
   };
   // Another draft: what runs is not about it.
   // biome-ignore lint/correctness/useExhaustiveDependencies: each other draft
@@ -315,15 +301,6 @@ export const DraftNotice = forwardRef<HTMLElement, DraftNoticeProps>(function Dr
     className: "h-auto min-h-8 whitespace-normal py-1",
   });
   const tone = shown?.outdated && view === "draft" ? "warning" : "info";
-  const title = (shown as { title?: string } | undefined)?.title;
-  // Among several, the line above has said that they are unfinished drafts.
-  const heading = shown
-    ? shown.by
-      ? words.theirs(shown.by, description)
-      : offered.length > 1
-        ? description
-        : words.found(description)
-    : "";
 
   const children = view && (
     <>
@@ -368,12 +345,12 @@ export const DraftNotice = forwardRef<HTMLElement, DraftNoticeProps>(function Dr
                 tabIndex={-1}
                 className="wrap-anywhere rounded-sm focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
               >
-                {title && (
+                {shown.title && (
                   <>
-                    <bdi>{title}</bdi>:{" "}
+                    <bdi>{shown.title}</bdi>:{" "}
                   </>
                 )}
-                {heading}
+                {headingOf(words, shown.by, description, offered.length > 1)}
                 {shown.changes !== undefined && ` · ${words.changes(shown.changes)}`}
               </span>
               {shown.outdated && (
@@ -507,7 +484,7 @@ export const DraftNotice = forwardRef<HTMLElement, DraftNoticeProps>(function Dr
         still();
       },
       onFocus: (event: FocusEvent<HTMLElement>) => {
-        holds.current = true;
+        holds.current = event.target;
         // A press leaves a focus that doesn't show, and nobody reads there: the time goes on.
         const from = event.relatedTarget;
         if (from && !event.currentTarget.contains(from)) pressed.current = false;
@@ -516,8 +493,13 @@ export const DraftNotice = forwardRef<HTMLElement, DraftNoticeProps>(function Dr
       },
       onBlur: (event: FocusEvent<HTMLElement>) => {
         if (event.currentTarget.contains(event.relatedTarget)) return;
-        // Where the focus went elsewhere, it stays there. A button that goes keeps the claim.
-        if (event.relatedTarget) holds.current = false;
+        // Where the focus went elsewhere, it stays there, also on nothing. A button that goes keeps
+        // the claim, and so does a window that is left.
+        const { target } = event;
+        queueMicrotask(() => {
+          const isSame = target === holds.current && target.isConnected;
+          if (isSame && document.activeElement !== target) holds.current = null;
+        });
         focus.current = false;
         still();
       },

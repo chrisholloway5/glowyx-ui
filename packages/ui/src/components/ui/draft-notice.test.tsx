@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef, type Ref, StrictMode } from "react";
+import { createRef, type Ref, StrictMode, useState } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -17,6 +17,27 @@ function App(over: Partial<DraftNoticeProps> & { ref?: Ref<HTMLElement> }) {
       <input aria-label="Full" defaultValue="x" />
       <DraftNotice draft={draft} onContinue={() => {}} onDiscard={() => {}} {...props} {...over} />
       <input aria-label="Empty" />
+    </form>
+  );
+}
+
+/** A draft that fills the first of two empty fields. */
+function Filled({ run, isKept }: { run: (fill: () => void) => unknown; isKept: boolean }) {
+  const [first, setFirst] = useState("");
+  const [isOpen, setOpen] = useState(true);
+  const fill = () => {
+    setFirst("Lamp");
+    if (!isKept) setOpen(false);
+  };
+  return (
+    <form>
+      <DraftNotice
+        draft={isOpen ? draft : null}
+        onContinue={() => run(fill) as Promise<void>}
+        onDiscard={() => {}}
+      />
+      <input aria-label="Field 1" value={first} onChange={() => {}} />
+      <input aria-label="Field 2" />
     </form>
   );
 }
@@ -248,6 +269,98 @@ describe("DraftNotice", () => {
     expect(root()).toHaveTextContent("Autumn");
     await waitFor(() => expect(document.activeElement).not.toBe(document.body));
   });
+
+  it("knows a draft that was saved anew within the same second from the one thrown away", async () => {
+    const user = userEvent.setup();
+    const onDiscard = vi.fn();
+    const at = Date.parse("2026-05-05T14:20:00.100Z");
+    const { rerender, unmount } = render(
+      <App onDiscard={onDiscard} draft={{ savedAt: new Date(at) }} />,
+    );
+    await user.click(throwAway());
+    // The same one, in another writing, goes on being thrown away.
+    rerender(<App onDiscard={onDiscard} draft={{ savedAt: at }} />);
+    expect(undo()).toBeInTheDocument();
+    rerender(<App onDiscard={onDiscard} draft={{ savedAt: new Date(at + 300) }} />);
+    expect(go()).toBeInTheDocument();
+    unmount();
+    expect(onDiscard).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ["at once", (fill: () => void) => fill()],
+    ["later", (fill: () => void) => Promise.resolve().then(fill)],
+    [
+      "later, and the notice stays",
+      async (fill: () => void) => {
+        await new Promise((done) => setTimeout(done, 5));
+        fill();
+      },
+    ],
+  ])("goes on in the first field that the draft has left empty, filled %s", async (how, run) => {
+    const user = userEvent.setup();
+    render(<Filled run={run} isKept={how.includes("stays")} />);
+    await user.click(go());
+    await waitFor(() => expect(screen.getByRole("textbox", { name: "Field 2" })).toHaveFocus());
+  });
+
+  it("the end of an older draft doesn't free the button of the one that is running", async () => {
+    const user = userEvent.setup();
+    const done: (() => void)[] = [];
+    const onContinue = vi.fn(() => new Promise<void>((resolve) => done.push(resolve)));
+    const { rerender } = render(<App onContinue={onContinue} />);
+    await user.click(go());
+    rerender(<App onContinue={onContinue} draft={other} />);
+    await user.click(go());
+    expect(onContinue).toHaveBeenCalledTimes(2);
+    await act(async () => done[0]?.());
+    expect(go()).toHaveAttribute("aria-busy", "true");
+    await user.click(go());
+    expect(onContinue).toHaveBeenCalledTimes(2);
+  });
+
+  it("leaves the focus of somebody who has pressed beside it alone", async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(<App />);
+    act(() => go().focus());
+    await user.click(document.body);
+    expect(document.body).toHaveFocus();
+    rerender(<App draft={other} />);
+    rerender(<App draft={null} />);
+    expect(document.body).toHaveFocus();
+  });
+
+  it("says a failed discard aloud", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    render(<App onDiscard={() => Promise.reject(new Error("No connection."))} undoMs={100} />);
+    await user.click(throwAway());
+    act(() => undo().blur());
+    fireEvent.pointerLeave(root() as HTMLElement);
+    await passTime(700, 100);
+    expect(document.querySelector("[data-slot=announcer]")).toHaveTextContent("No connection.");
+  });
+
+  it.each(["closed", "open"])(
+    "keeps the focus when the last but one of the drafts goes, with the menu %s",
+    async (menu) => {
+      const user = userEvent.setup();
+      const drafts = [
+        { id: "a", title: "Spring", savedAt: "2026-05-05T14:20:00Z" },
+        { id: "b", title: "Autumn", savedAt: "2026-05-06T09:00:00Z" },
+      ];
+      const { rerender } = render(<App draft={null} drafts={drafts} />);
+      act(() => screen.getByRole("button", { name: "Choose a draft" }).focus());
+      if (menu === "open") {
+        await user.keyboard("{Enter}");
+        await screen.findByRole("menuitemradio", { name: /Spring/ });
+      }
+      rerender(<App draft={null} drafts={drafts.slice(1)} />);
+      await waitFor(() =>
+        expect(document.activeElement).toHaveAttribute("data-slot", "draft-notice-sentence"),
+      );
+    },
+  );
 
   it("says one change, and writes a time without now", () => {
     render(<App now={undefined} draft={{ savedAt: new Date().toISOString(), changes: 1 }} />);

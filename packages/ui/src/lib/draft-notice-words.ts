@@ -54,13 +54,14 @@ export const draftNoticeWords: DraftNoticeLabels = {
 export function stampOf(value: InstantLike): number | null {
   try {
     const ms = Number(epochOf(value));
-    return Number.isFinite(ms) ? ms : null;
+    // Four digits of a year, as more can't be written.
+    return ms > -62e12 && ms < 253e12 ? ms : null;
   } catch {
     return null;
   }
 }
 
-/** "Tuesday, 14:20" for the last six days, "2 Mar, 8:00" before. */
+/** "Tuesday, 14:20" for the last six days, "2 Mar, 8:00" before, with the year of another one. */
 export function draftTime(
   savedAt: InstantLike,
   {
@@ -76,12 +77,16 @@ export function draftTime(
   const then = stampOf(savedAt);
   if (then === null) return String(savedAt);
   const wall = toWallTime(then, timeZone);
-  const current = Number(now === undefined ? Date.now() : epochOf(now));
-  const near = current - then < 6 * 86_400_000;
+  const current = (now === undefined ? null : stampOf(now)) ?? Date.now();
+  // The clock of a server may be ahead a little.
+  const near = Math.abs(current - then) < 6 * 86_400_000;
+  const isOtherYear = wall.slice(0, 4) !== toWallTime(current, timeZone).slice(0, 4);
   // Written apart, as some languages put no comma between a day and a time.
   const day = formatDate(wall, {
     locale,
-    parts: near ? { weekday: "long" } : { day: "numeric", month: "short" },
+    parts: near
+      ? { weekday: "long" }
+      : { day: "numeric", month: "short", ...(isOtherYear && { year: "numeric" }) },
   });
   const time = formatDate(wall, { locale, parts: { hour: "numeric", minute: "2-digit" } });
   return `${day}, ${time}`;
@@ -91,6 +96,25 @@ export function draftTime(
 export function messageOf(error: unknown, fallback: string): string {
   const message = error instanceof Error ? error.message : error;
   return typeof message === "string" && message ? message : fallback;
+}
+
+/** Runs it, tells once how it ended, with what it was refused with, and says whether it still runs. */
+export function follow(run: () => unknown, onEnd: (error?: unknown) => void): boolean {
+  try {
+    const answer = run();
+    if (answer instanceof Promise) {
+      answer.then(
+        () => onEnd(),
+        (error) => onEnd(error ?? true),
+      );
+      return true;
+    }
+  } catch (error) {
+    onEnd(error ?? true);
+    return false;
+  }
+  onEnd();
+  return false;
 }
 
 const textual =
@@ -103,6 +127,28 @@ export function fieldToGoOnIn(box: Element): HTMLElement | null {
   return fields.find(({ value }) => value === "") ?? fields[0] ?? stops[0] ?? null;
 }
 
-/** Tells one save of one draft from another. */
+/** Tells one save of one draft from another, however its time is written. */
 export const keyOf = (draft: { savedAt: string | number | Date; id?: string | undefined }) =>
-  `${draft.id ?? ""} ${String(draft.savedAt)}`;
+  `${draft.id ?? ""} ${stampOf(draft.savedAt) ?? draft.savedAt}`;
+
+/** What there is to offer, the newest first. */
+export const listOf = <Draft extends { savedAt: InstantLike }>(
+  draft: Draft | null,
+  drafts: readonly Draft[] = [],
+): readonly Draft[] =>
+  drafts.length > 0
+    ? [...drafts].sort((a, b) => (stampOf(b.savedAt) ?? 0) - (stampOf(a.savedAt) ?? 0))
+    : draft
+      ? [draft]
+      : [];
+
+/** The sentence. Among several, the line above has said that they are unfinished drafts. */
+export function headingOf(
+  words: DraftNoticeLabels,
+  by: string | undefined,
+  when: string,
+  isOneOfMany: boolean,
+): string {
+  if (by) return words.theirs(by, when);
+  return isOneOfMany ? when : words.found(when);
+}

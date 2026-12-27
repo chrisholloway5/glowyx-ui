@@ -65,6 +65,11 @@ export default {
       title: "What your app does",
       text: "It saves no drafts: `useDraft` does that. Pass what you have found as `draft`, restore it in `onContinue` and remove it in `onDiscard`. Throwing away is not asked about. It can be undone in place for `undoMs`, and the time stands still while the pointer or the keyboard's focus is on the notice. If the draft is saved anew during that time, it is kept.",
     },
+    {
+      id: "whose-draft",
+      title: "Whose draft it is",
+      text: "The notice shows what it is given and can't know who reads it. On a computer that several people use, put the account and the record into the key of `useDraft`, as in `order-1042-ben`, and call `clearDraft` when somebody signs out. A draft of somebody else that is shown on purpose gets their name in `by`. Give the notice the record's id as `key` when the page goes on to another record.",
+    },
   ],
   props: [
     {
