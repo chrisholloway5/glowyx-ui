@@ -1,0 +1,14 @@
+{
+  "id": "elevator-alert",
+  "title": "Elevator with alert",
+  "category": "buildings",
+  "tags": [
+    "lift warning",
+    "lift problem",
+    "lift error",
+    "check lift",
+    "elevator warning",
+    "elevator problem"
+  ],
+  "shapes": [{ "part": "elevator" }, { "part": "badge-alert" }]
+}

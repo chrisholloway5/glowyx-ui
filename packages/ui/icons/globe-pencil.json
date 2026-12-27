@@ -1,0 +1,17 @@
+{
+  "id": "globe-pencil",
+  "title": "Globe edit",
+  "category": "connectivity",
+  "tags": [
+    "travel blog",
+    "edit website",
+    "change website",
+    "rename website",
+    "write website",
+    "edit internet",
+    "journal",
+    "write",
+    "globe"
+  ],
+  "shapes": [{ "part": "globe" }, { "part": "badge-pencil" }]
+}

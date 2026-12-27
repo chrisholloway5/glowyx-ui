@@ -1,0 +1,15 @@
+{
+  "id": "wind-turbine-search",
+  "title": "Wind turbine search",
+  "category": "energy",
+  "tags": [
+    "find wind power",
+    "look for wind power",
+    "browse wind power",
+    "wind power lookup",
+    "find wind energy",
+    "look for wind energy"
+  ],
+  "shapes": [{ "part": "wind-turbine-beside" }, { "part": "badge-search" }],
+  "allow": { "gap": "the blades and the tower meet at the hub" }
+}

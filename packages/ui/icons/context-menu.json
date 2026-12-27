@@ -1,0 +1,18 @@
+{
+  "id": "context-menu",
+  "title": "Context menu",
+  "category": "interface",
+  "tags": ["right click", "options", "menu", "actions"],
+  "mirror": true,
+  "shapes": [
+    {
+      "role": "dot",
+      "points": [[1.5, 1.5], [10.5, 4.75], [6.5, 6.5], [4.75, 10.5]],
+      "r": 0.75,
+      "close": true
+    },
+    { "role": "body", "rect": [9.75, 9.75, 12, 12, 2.25] },
+    { "role": "cut", "line": [12.75, 14.25, 18.75, 14.25] },
+    { "role": "cut", "line": [12.75, 17.25, 16.5, 17.25] }
+  ]
+}

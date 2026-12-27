@@ -1,5 +1,5 @@
 import { ErrorBoundary, type ErrorBoundaryScope } from "glowyx-ui";
-import { useState } from "react";
+import { useState, version } from "react";
 
 const WORDS = "Broken on purpose";
 
@@ -9,6 +9,13 @@ if (typeof window !== "undefined") {
   console.error = (...what: unknown[]) => {
     if (!what.some((part) => String(part).includes(WORDS))) write(...what);
   };
+  // React 18 also lets the browser report it, as if nobody had caught it, unless the page says no. Not with
+  // React 19: there it would hide an error that really gets past the boundary.
+  if (version.startsWith("18.")) {
+    window.addEventListener("error", (event) => {
+      if (event.message.includes(WORDS)) event.preventDefault();
+    });
+  }
 }
 
 let isBroken = false;

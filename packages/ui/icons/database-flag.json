@@ -1,0 +1,14 @@
+{
+  "id": "database-flag",
+  "title": "Database with flag",
+  "category": "data",
+  "tags": [
+    "report records",
+    "mark records",
+    "flagged records",
+    "important records",
+    "report storage",
+    "mark storage"
+  ],
+  "shapes": [{ "part": "database" }, { "part": "badge-flag" }]
+}

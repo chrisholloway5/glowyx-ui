@@ -1,0 +1,14 @@
+{
+  "id": "dumbbell-heart",
+  "title": "Dumbbell with heart",
+  "category": "sports",
+  "tags": [
+    "loved workout",
+    "liked workout",
+    "workout wishlist",
+    "health workout",
+    "loved gym",
+    "liked gym"
+  ],
+  "shapes": [{ "part": "dumbbell" }, { "part": "badge-heart" }]
+}

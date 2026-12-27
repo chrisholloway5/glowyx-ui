@@ -1,0 +1,14 @@
+{
+  "id": "blood-drop-user",
+  "title": "Blood drop with person",
+  "category": "medicine",
+  "tags": [
+    "my blood",
+    "assigned blood",
+    "blood owner",
+    "personal blood",
+    "my donation",
+    "assigned donation"
+  ],
+  "shapes": [{ "part": "blood-drop" }, { "part": "badge-user" }]
+}

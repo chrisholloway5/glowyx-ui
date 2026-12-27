@@ -1,0 +1,10 @@
+{
+  "id": "warning-trash",
+  "title": "Hazardous waste",
+  "category": "status",
+  "tags": ["dispose", "chemical", "special waste", "container"],
+  "shapes": [
+    { "part": "warning-sign" },
+    { "part": "badge-trash", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

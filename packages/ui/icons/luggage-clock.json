@@ -1,0 +1,17 @@
+{
+  "id": "luggage-clock",
+  "title": "Luggage with clock",
+  "category": "travel",
+  "tags": [
+    "suitcase history",
+    "recent suitcase",
+    "scheduled suitcase",
+    "suitcase time",
+    "baggage history",
+    "recent baggage"
+  ],
+  "shapes": [
+    { "part": "luggage-blank" },
+    { "part": "badge-clock", "inside": true, "scale": 1.25, "move": [-6.75, -5.25] }
+  ]
+}

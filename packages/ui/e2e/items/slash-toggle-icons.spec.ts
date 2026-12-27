@@ -1,14 +1,8 @@
 import { expect, type Page, test } from "@playwright/test";
 import sharp from "sharp";
-import { fixture } from "../support.js";
+import { fixture, settled } from "../support.js";
 
 const open = fixture("../items/slash-toggle-icons.fixture");
-
-const settled = (page: Page) =>
-  page.evaluate(async () => {
-    await new Promise(requestAnimationFrame);
-    await Promise.all(document.getAnimations().map(({ finished }) => finished));
-  });
 
 /** The colours at some places of an icon's grid of 24. */
 async function colours(page: Page, id: string, places: [number, number][]) {

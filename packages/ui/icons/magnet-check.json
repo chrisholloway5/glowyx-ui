@@ -1,0 +1,14 @@
+{
+  "id": "magnet-check",
+  "title": "Magnet with check",
+  "category": "design",
+  "tags": [
+    "snapping done",
+    "approved snapping",
+    "confirmed snapping",
+    "snapping complete",
+    "attraction done",
+    "approved attraction"
+  ],
+  "shapes": [{ "part": "magnet-beside" }, { "part": "badge-check" }]
+}

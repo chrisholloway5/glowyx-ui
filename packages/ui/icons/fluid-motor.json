@@ -1,0 +1,13 @@
+{
+  "id": "fluid-motor",
+  "title": "Hydraulic motor",
+  "category": "manufacturing",
+  "tags": ["rotation", "hydraulics", "pneumatics", "circuit symbol", "fluid power"],
+  "shapes": [
+    { "role": "body", "circle": [12, 12, 7.5] },
+    { "role": "line", "line": [12, 2.25, 12, 4.5] },
+    { "role": "line", "line": [12, 19.5, 12, 21.75] },
+    { "role": "line", "line": [19.5, 12, 21.75, 12] },
+    { "role": "dot", "points": [[9, 8.25], [15, 8.25], [12, 13.5]], "close": true }
+  ]
+}

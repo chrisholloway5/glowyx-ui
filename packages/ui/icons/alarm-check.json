@@ -1,0 +1,14 @@
+{
+  "id": "alarm-check",
+  "title": "Alarm clock with check",
+  "category": "time",
+  "tags": [
+    "alarm done",
+    "approved alarm",
+    "confirmed alarm",
+    "alarm complete",
+    "wake-up call done",
+    "approved wake-up call"
+  ],
+  "shapes": [{ "part": "alarm" }, { "part": "badge-check" }]
+}

@@ -9,6 +9,7 @@ import { guideHref, guideList } from "./guides";
 import { allPages } from "./pages";
 import { readSnippet, recipes } from "./recipes";
 import { readRepo, repoRoot } from "./repo";
+import { WORDS } from "./words";
 
 const drawn = new Map<string, DrawnGuide>();
 beforeAll(async () => {
@@ -72,7 +73,7 @@ describe("Every guide", () => {
         [...page.querySelectorAll("a[href]")]
           .map((link) => link.getAttribute("href") ?? "")
           .filter((href) => {
-            if (href.startsWith("https://")) return false;
+            if (href.startsWith("https://") || href === WORDS) return false;
             const [address = "", hash] = href.split("#");
             const path = address === "" ? own : address.replace(/\/?$/, "/");
             if (!there.has(path)) return true;
@@ -88,7 +89,7 @@ describe("Every guide", () => {
       [...text.matchAll(/import \{([^}]*)\} from "glowyx-ui"/g)].flatMap(([, list = ""]) =>
         list
           .split(",")
-          .map((name) => name.trim())
+          .map((name) => name.trim().replace(/ as \w+$/, ""))
           .filter(Boolean),
       ),
     );
@@ -118,12 +119,15 @@ describe("Every guide", () => {
     const icon = readRepo("packages/ui/src/lib/create-icon.tsx");
     // Next.js gives its fonts the first two, and Tailwind the others.
     const others = ["--font-geist-sans", "--font-geist-mono", "--font-sans", "--font-mono"];
+    // The options of the package's own command look the same.
+    const command = readRepo("packages/ui/bin/glowyx-ui.js").match(/^ {2}--[a-z]+/gm) ?? [];
+    others.push(...command.map((option) => option.trim()));
     expect(
       wrong(({ page }) => {
         const body = page.body.cloneNode(true) as HTMLElement;
         // Slider's own, which places its thumb.
         for (const script of body.querySelectorAll("script")) script.remove();
-        // The options of commands look the same.
+        // So do those of other commands.
         for (const element of body.querySelectorAll("pre, code")) {
           if (/^(npx|npm) /m.test(element.textContent)) element.remove();
         }

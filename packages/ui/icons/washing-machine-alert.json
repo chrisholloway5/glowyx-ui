@@ -1,0 +1,17 @@
+{
+  "id": "washing-machine-alert",
+  "title": "Washing machine with alert",
+  "category": "appliances",
+  "tags": [
+    "washer warning",
+    "washer problem",
+    "washer error",
+    "check washer",
+    "laundry warning",
+    "laundry problem"
+  ],
+  "shapes": [
+    { "part": "washing-machine-beside" },
+    { "part": "badge-alert", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

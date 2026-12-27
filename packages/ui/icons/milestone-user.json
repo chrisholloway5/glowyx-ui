@@ -1,0 +1,15 @@
+{
+  "id": "milestone-user",
+  "title": "Milestone with person",
+  "category": "work",
+  "tags": [
+    "my milestone",
+    "assigned milestone",
+    "milestone owner",
+    "personal milestone",
+    "my checkpoint",
+    "assigned checkpoint"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "milestone" }, { "part": "badge-user" }]
+}

@@ -1,7 +1,7 @@
 {
   "id": "cloud-up",
   "title": "Cloud upload",
-  "category": "connectivity",
+  "category": "cloud",
   "tags": ["upload", "backup", "save online", "publish"],
   "shapes": [
     {

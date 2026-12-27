@@ -1,0 +1,14 @@
+{
+  "id": "smoke-detector-flame",
+  "title": "Smoke detector with flame",
+  "category": "security",
+  "tags": [
+    "hot smoke alarm",
+    "smoke alarm heat",
+    "popular smoke alarm",
+    "trending smoke alarm",
+    "hot fire alarm",
+    "fire alarm heat"
+  ],
+  "shapes": [{ "part": "smoke-detector-beside" }, { "part": "badge-flame" }]
+}

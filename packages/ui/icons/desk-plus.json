@@ -1,0 +1,10 @@
+{
+  "id": "desk-plus",
+  "title": "Desk with plus",
+  "category": "furniture",
+  "tags": ["add desk", "new desk", "create desk", "extra desk", "add workplace", "new workplace"],
+  "shapes": [
+    { "part": "desk" },
+    { "part": "badge-plus", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

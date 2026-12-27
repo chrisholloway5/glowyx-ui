@@ -1,0 +1,14 @@
+{
+  "id": "key-card-x",
+  "title": "Key card with cross",
+  "category": "travel",
+  "tags": [
+    "delete key card",
+    "cancel key card",
+    "key card failed",
+    "close key card",
+    "delete hotel key",
+    "cancel hotel key"
+  ],
+  "shapes": [{ "part": "key-card" }, { "part": "badge-cross" }]
+}

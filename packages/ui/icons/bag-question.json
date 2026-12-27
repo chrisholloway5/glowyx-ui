@@ -1,0 +1,14 @@
+{
+  "id": "bag-question",
+  "title": "Shopping bag with question mark",
+  "category": "commerce",
+  "tags": [
+    "purchase help",
+    "unknown purchase",
+    "purchase missing",
+    "which purchase",
+    "order help",
+    "unknown order"
+  ],
+  "shapes": [{ "part": "bag" }, { "part": "badge-question" }]
+}

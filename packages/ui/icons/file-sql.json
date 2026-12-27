@@ -1,0 +1,7 @@
+{
+  "id": "file-sql",
+  "title": "SQL file",
+  "category": "files",
+  "tags": ["database", "query", "dump", "statements"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["SQL", 12, 14.25] }]
+}

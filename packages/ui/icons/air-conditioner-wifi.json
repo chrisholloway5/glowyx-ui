@@ -1,0 +1,14 @@
+{
+  "id": "air-conditioner-wifi",
+  "title": "Air conditioner with wireless signal",
+  "category": "appliances",
+  "tags": [
+    "wireless air conditioning",
+    "connected air conditioning",
+    "smart air conditioning",
+    "air conditioning online",
+    "wireless cooling",
+    "connected cooling"
+  ],
+  "shapes": [{ "part": "air-conditioner" }, { "part": "badge-wifi" }]
+}

@@ -102,7 +102,7 @@ const isKind = (kind: string): kind is Kind => Object.hasOwn(kinds, kind);
 export function toDos(files: readonly (readonly [string, string])[]): string[] {
   return files.flatMap(([path, text]) =>
     text.split("\n").flatMap((line, index) => {
-      const [, what] = line.match(/TODO: (.+?)(?: \*\/)?$/) ?? [];
+      const [, what] = line.match(/TODO: (.+?)(?: \*\/\}?)?$/) ?? [];
       // In a text, what follows the last quote is code.
       return what ? [`${path}:${index + 1} ${what.replace(/"[\s,)}\]]*$/, "")}`] : [];
     }),

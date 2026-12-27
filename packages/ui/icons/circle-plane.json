@@ -1,0 +1,17 @@
+{
+  "id": "circle-plane",
+  "title": "Circle with plane",
+  "category": "shapes",
+  "tags": [
+    "round by air",
+    "flight round",
+    "round airport",
+    "travel round",
+    "circle by air",
+    "flight circle"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-plane", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

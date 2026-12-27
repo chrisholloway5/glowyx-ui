@@ -1,0 +1,14 @@
+{
+  "id": "scanner-wifi",
+  "title": "Scanner with wireless signal",
+  "category": "hardware",
+  "tags": [
+    "wireless scanner",
+    "connected scanner",
+    "smart scanner",
+    "scanner online",
+    "wireless scan",
+    "connected scan"
+  ],
+  "shapes": [{ "part": "scanner" }, { "part": "badge-wifi" }]
+}

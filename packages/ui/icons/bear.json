@@ -1,0 +1,17 @@
+{
+  "id": "bear",
+  "title": "Bear",
+  "category": "animals",
+  "tags": ["wildlife", "grizzly", "forest animal", "predator"],
+  "allow": { "gap": "The ears grow out of the head." },
+  "shapes": [
+    { "role": "body", "circle": [5.25, 6, 3] },
+    { "role": "body", "circle": [18.75, 6, 3] },
+    { "role": "body", "rect": [2.25, 3.75, 19.5, 17.25, 8.25], "clear": 0 },
+    {
+      "role": "dot",
+      "path": "M7 10.5a1.25 1.25 0 1 1 2.5 0a1.25 1.25 0 1 1-2.5 0zM14.5 10.5a1.25 1.25 0 1 1 2.5 0a1.25 1.25 0 1 1-2.5 0z"
+    },
+    { "role": "cut", "rect": [8.25, 14.25, 7.5, 3.75, 1.75] }
+  ]
+}

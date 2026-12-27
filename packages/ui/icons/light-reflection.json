@@ -1,0 +1,11 @@
+{
+  "id": "light-reflection",
+  "title": "Reflection of light",
+  "category": "science",
+  "tags": ["mirror", "ray", "angle", "optics"],
+  "shapes": [
+    { "role": "line", "line": [2.25, 20.25, 21.75, 20.25] },
+    { "role": "line", "points": [[3.75, 5.25], [12, 20.25], [20.25, 5.25]] },
+    { "role": "line", "points": [[16, 6.75], [20.25, 5.25], [21.5, 9.5]] }
+  ]
+}

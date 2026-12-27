@@ -1,0 +1,14 @@
+{
+  "id": "kanban-trend",
+  "title": "Kanban board with line going up",
+  "category": "work",
+  "tags": [
+    "board growth",
+    "rising board",
+    "board trend",
+    "board performance",
+    "sprint growth",
+    "rising sprint"
+  ],
+  "shapes": [{ "part": "kanban" }, { "part": "badge-trend" }]
+}

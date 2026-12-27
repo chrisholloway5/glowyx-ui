@@ -1,0 +1,10 @@
+{
+  "id": "warning-dumbbell",
+  "title": "Heavy load",
+  "category": "status",
+  "tags": ["lift", "weight", "back injury", "two people"],
+  "shapes": [
+    { "part": "warning-sign" },
+    { "part": "badge-dumbbell", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

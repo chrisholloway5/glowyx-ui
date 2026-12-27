@@ -1,0 +1,14 @@
+{
+  "id": "logic-xor",
+  "title": "XOR gate",
+  "category": "electronics",
+  "tags": ["exclusive or", "logic xor", "digital circuit", "boolean"],
+  "shapes": [
+    { "role": "line", "path": "M3.75 5.25c2.25 4.25 2.25 9.25 0 13.5" },
+    {
+      "role": "body",
+      "path": "M7 5.25h3.75c4.5 0 7.75 3 9.25 6.75c-1.5 3.75-4.75 6.75-9.25 6.75h-3.75c2.25-4.25 2.25-9.25 0-13.5z"
+    },
+    { "role": "line", "line": [20, 12, 21.75, 12] }
+  ]
+}

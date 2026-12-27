@@ -1,0 +1,14 @@
+{
+  "id": "bomb-check",
+  "title": "Bomb with check",
+  "category": "games",
+  "tags": [
+    "bomb done",
+    "approved bomb",
+    "confirmed bomb",
+    "bomb complete",
+    "explosion done",
+    "approved explosion"
+  ],
+  "shapes": [{ "part": "bomb" }, { "part": "badge-check" }]
+}

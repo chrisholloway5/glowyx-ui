@@ -1,0 +1,14 @@
+{
+  "id": "thermometer-clock",
+  "title": "Thermometer with clock",
+  "category": "medicine",
+  "tags": [
+    "temperature history",
+    "recent temperature",
+    "scheduled temperature",
+    "temperature time",
+    "fever history",
+    "recent fever"
+  ],
+  "shapes": [{ "part": "thermometer" }, { "part": "badge-clock" }]
+}

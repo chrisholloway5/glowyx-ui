@@ -122,7 +122,11 @@ export const AddressDisplay = forwardRef<HTMLSpanElement, AddressDisplayProps>(
       );
     } else if (inline) {
       // Each on its own from the text around, whose direction may be another.
-      text = <bdi data-slot="address-display-line">{withPostcode(single, postcode)}</bdi>;
+      text = (
+        <bdi data-slot="address-display-line" suppressHydrationWarning>
+          {withPostcode(single, postcode)}
+        </bdi>
+      );
     } else {
       text = lines.map((line, i) => (
         // biome-ignore lint/suspicious/noArrayIndexKey: two lines can be the same, and none moves
@@ -132,7 +136,9 @@ export const AddressDisplay = forwardRef<HTMLSpanElement, AddressDisplayProps>(
             data-slot="address-display-line"
             className={cn("block", line === name && "font-medium")}
           >
-            <bdi>{i === postLine ? withPostcode(line, postcode) : line}</bdi>
+            <bdi suppressHydrationWarning>
+              {i === postLine ? withPostcode(line, postcode) : line}
+            </bdi>
           </span>
           {/* Keeps the lines apart where they are read as one name. Nobody sees or copies it. */}
           {i < lines.length - 1 && " "}
@@ -226,122 +232,128 @@ export interface AddressCardProps
  * An address in a frame, with its title and what can be done with it. Inside a RadioGroup, `value`
  * makes a choice of it.
  */
-export const AddressCard = forwardRef<HTMLDivElement, AddressCardProps>(function AddressCard(
-  {
-    title,
-    badge,
-    value,
-    disabled = false,
-    onEdit,
-    onRemove,
-    actions,
-    warning,
-    labels,
-    className,
-    style,
-    address,
-    from,
-    hide,
-    locale,
-    copyable,
-    copyLabel,
-    fallback,
-    emptyLabel,
-    size = "md",
-    ...props
-  },
-  ref,
-) {
-  const titleId = useId();
-  const called = title ?? address?.name ?? address?.line1 ?? "";
-  const edit = (labels?.edit ?? ((name: string) => `Edit ${name}`.trim()))(called);
-  const remove = (labels?.remove ?? ((name: string) => `Remove ${name}`.trim()))(called);
+export const AddressCard = /* @__PURE__ */ forwardRef<HTMLDivElement, AddressCardProps>(
+  function AddressCard(
+    {
+      title,
+      badge,
+      value,
+      disabled = false,
+      onEdit,
+      onRemove,
+      actions,
+      warning,
+      labels,
+      className,
+      style,
+      address,
+      from,
+      hide,
+      locale,
+      copyable,
+      copyLabel,
+      fallback,
+      emptyLabel,
+      size = "md",
+      ...props
+    },
+    ref,
+  ) {
+    const titleId = useId();
+    const called = title ?? address?.name ?? address?.line1 ?? "";
+    const edit = (labels?.edit ?? ((name: string) => `Edit ${name}`.trim()))(called);
+    const remove = (labels?.remove ?? ((name: string) => `Remove ${name}`.trim()))(called);
 
-  const head = (title || badge) && (
-    <span
-      data-slot="address-card-head"
-      className="mb-1 flex flex-wrap items-center gap-x-2 gap-y-1"
-    >
-      {title && (
-        <span
-          id={titleId}
-          data-slot="address-card-title"
-          className="min-w-0 font-semibold text-sm/5"
-        >
-          {title}
-        </span>
-      )}{" "}
-      {badge && <Badge variant="secondary">{badge}</Badge>}
-    </span>
-  );
-  const text = <AddressDisplay {...{ address, from, hide, locale, fallback, emptyLabel, size }} />;
+    const head = (title || badge) && (
+      <span
+        data-slot="address-card-head"
+        className="mb-1 flex flex-wrap items-center gap-x-2 gap-y-1"
+      >
+        {title && (
+          <span
+            id={titleId}
+            data-slot="address-card-title"
+            className="min-w-0 font-semibold text-sm/5"
+          >
+            {title}
+          </span>
+        )}{" "}
+        {badge && <Badge variant="secondary">{badge}</Badge>}
+      </span>
+    );
+    const text = (
+      <AddressDisplay {...{ address, from, hide, locale, fallback, emptyLabel, size }} />
+    );
 
-  const known = address != null;
-  const hasActions = Boolean(actions || onEdit || onRemove || (copyable && known));
-  const buttons = hasActions && (
-    <span data-slot="address-card-actions" className="-my-1.5 -me-1.5 flex shrink-0 items-center">
-      {copyable && known && <CopyLines {...{ address, from, hide, locale, copyLabel }} />}
-      {actions}
-      {onEdit && (
-        <IconButton size="sm" label={edit} onClick={() => onEdit()}>
-          <PencilIcon aria-hidden="true" />
-        </IconButton>
-      )}
-      {onRemove && (
-        <IconButton size="sm" label={remove} onClick={() => onRemove()}>
-          <Trash2Icon aria-hidden="true" />
-        </IconButton>
-      )}
-    </span>
-  );
-  const question = warning != null && warning !== "" && (
-    <InlineMessage tone="warning">{warning}</InlineMessage>
-  );
+    const known = address != null;
+    const hasActions = Boolean(actions || onEdit || onRemove || (copyable && known));
+    const buttons = hasActions && (
+      <span data-slot="address-card-actions" className="-my-1.5 -me-1.5 flex shrink-0 items-center">
+        {copyable && known && <CopyLines {...{ address, from, hide, locale, copyLabel }} />}
+        {actions}
+        {onEdit && (
+          <IconButton size="sm" label={edit} onClick={() => onEdit()}>
+            <PencilIcon aria-hidden="true" />
+          </IconButton>
+        )}
+        {onRemove && (
+          <IconButton size="sm" label={remove} onClick={() => onRemove()}>
+            <Trash2Icon aria-hidden="true" />
+          </IconButton>
+        )}
+      </span>
+    );
+    const question = warning != null && warning !== "" && (
+      <InlineMessage tone="warning">{warning}</InlineMessage>
+    );
 
-  if (value !== undefined) {
+    if (value !== undefined) {
+      return (
+        <div ref={ref} data-slot="address-card" className="min-w-0" {...props}>
+          <RadioCard
+            value={value}
+            disabled={disabled}
+            size={size}
+            className={cn("h-full items-start!", className)}
+            style={style}
+          >
+            {/* All of it is the radio button's name: two cards may both be called "Home". */}
+            <ChoiceCardTitle className="font-normal">
+              {head} {text}
+            </ChoiceCardTitle>
+            {question && <ChoiceCardDescription className="mt-2">{question}</ChoiceCardDescription>}
+            {buttons && <ChoiceCardMeta interactive>{buttons}</ChoiceCardMeta>}
+          </RadioCard>
+        </div>
+      );
+    }
     return (
-      <div ref={ref} data-slot="address-card" className="min-w-0" {...props}>
-        <RadioCard
-          value={value}
-          disabled={disabled}
-          size={size}
-          className={cn("h-full items-start!", className)}
-          style={style}
-        >
-          {/* All of it is the radio button's name: two cards may both be called "Home". */}
-          <ChoiceCardTitle className="font-normal">
-            {head} {text}
-          </ChoiceCardTitle>
-          {question && <ChoiceCardDescription className="mt-2">{question}</ChoiceCardDescription>}
-          {buttons && <ChoiceCardMeta interactive>{buttons}</ChoiceCardMeta>}
-        </RadioCard>
+      // biome-ignore lint/a11y/useSemanticElements: a fieldset is for controls
+      <div
+        ref={ref}
+        role="group"
+        aria-labelledby={title ? titleId : undefined}
+        data-slot="address-card"
+        data-size={size}
+        className={cn(
+          "relative flex min-w-0 flex-col gap-2 rounded-(--glowyx-address-display-card-radius,--theme(--radius-lg)) border border-border bg-card text-card-foreground shadow-xs",
+          size === "sm"
+            ? "p-(--glowyx-address-display-card-pad,--spacing(3))"
+            : "p-(--glowyx-address-display-card-pad,--spacing(4))",
+          className,
+        )}
+        style={style}
+        {...props}
+      >
+        <div data-slot="address-card-row" className="flex items-start justify-between gap-3">
+          <div data-slot="address-card-text" className="min-w-0 flex-1">
+            {head}
+            {text}
+          </div>
+          {buttons}
+        </div>
+        {question}
       </div>
     );
-  }
-  return (
-    // biome-ignore lint/a11y/useSemanticElements: a fieldset is for controls
-    <div
-      ref={ref}
-      role="group"
-      aria-labelledby={title ? titleId : undefined}
-      data-slot="address-card"
-      data-size={size}
-      className={cn(
-        "relative flex min-w-0 flex-col gap-2 rounded-lg border border-border bg-card text-card-foreground shadow-xs",
-        size === "sm" ? "p-3" : "p-4",
-        className,
-      )}
-      style={style}
-      {...props}
-    >
-      <div data-slot="address-card-row" className="flex items-start justify-between gap-3">
-        <div data-slot="address-card-text" className="min-w-0 flex-1">
-          {head}
-          {text}
-        </div>
-        {buttons}
-      </div>
-      {question}
-    </div>
-  );
-});
+  },
+);

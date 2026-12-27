@@ -1,0 +1,7 @@
+{
+  "id": "snowflake-plus",
+  "title": "Snowflake with plus",
+  "category": "weather",
+  "tags": ["add snow", "new snow", "create snow", "extra snow", "add freezing", "new freezing"],
+  "shapes": [{ "part": "snowflake" }, { "part": "badge-plus" }]
+}

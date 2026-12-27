@@ -1,0 +1,16 @@
+{
+  "id": "chart-line-multiple",
+  "title": "Several lines",
+  "category": "charts",
+  "tags": ["compare", "series", "trend", "graph"],
+  "shapes": [
+    {
+      "role": "line",
+      "points": [[3.75, 3.75], [3.75, 20.25], [20.25, 20.25]],
+      "r": 3,
+      "soft": true
+    },
+    { "role": "line", "points": [[7.5, 15.75], [12.75, 8.25], [20.25, 14.25]], "r": 0.75 },
+    { "role": "line", "points": [[7.5, 8.25], [13.5, 14.25], [20.25, 5.25]], "r": 0.75 }
+  ]
+}

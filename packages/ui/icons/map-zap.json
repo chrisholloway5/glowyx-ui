@@ -1,0 +1,7 @@
+{
+  "id": "map-zap",
+  "title": "Map with bolt",
+  "category": "maps",
+  "tags": ["fast map", "instant map", "map power", "map automation", "fast area", "instant area"],
+  "shapes": [{ "part": "map" }, { "part": "badge-bolt" }]
+}

@@ -263,6 +263,10 @@ interface ItemContextValue {
 
 const ItemContext = createContext<ItemContextValue | null>(null);
 
+/** Two things beside each other, as long as there is room for both. */
+const beside = "flex min-w-0 flex-1 flex-wrap items-start gap-x-3";
+
+/** For a control alone: those that share a Field share its id as well. */
 const contentsOnly = (props: { children?: ReactNode }) => <>{props.children}</>;
 
 const same = (a: unknown, b: unknown) => a === b || JSON.stringify(a) === JSON.stringify(b);
@@ -484,7 +488,10 @@ const Picker = forwardRef<HTMLDivElement, Omit<ReturnsPickerProps, "currency" | 
               data-slot="returns-picker-layout"
               className="grid min-w-0 items-start gap-6 @3xl:has-[>[data-slot=returns-picker-aside]]:grid-cols-[minmax(0,1fr)_19rem] @3xl:gap-8"
             >
-              <div data-slot="returns-picker-main" className="flex min-w-0 flex-col gap-6">
+              <div
+                data-slot="returns-picker-main"
+                className="flex min-w-0 flex-col gap-(--glowyx-returns-picker-gap,--spacing(6))"
+              >
                 <Fieldset
                   data-slot="returns-picker-items"
                   disabled={disabled}
@@ -506,40 +513,44 @@ const Picker = forwardRef<HTMLDivElement, Omit<ReturnsPickerProps, "currency" | 
                     <div
                       ref={list}
                       data-slot="returns-picker-box"
-                      className="min-w-0 rounded-lg border border-border bg-card [&>:first-child>li:first-child]:rounded-t-[calc(var(--radius)-1px)]"
+                      className="min-w-0 rounded-(--glowyx-returns-picker-radius,--theme(--radius-lg)) border border-border bg-card [&>:first-child>li:first-child]:rounded-t-[calc(var(--glowyx-returns-picker-radius,var(--radius))-1px)]"
                     >
                       {open.length > 1 && (
                         <label
                           data-slot="returns-picker-all"
                           data-disabled={disabled ? "" : undefined}
                           className={cn(
-                            "flex min-w-0 cursor-(--glowyx-cursor-action,pointer) items-center gap-3 rounded-t-[calc(var(--radius)-1px)] border-border border-b px-3 transition-colors duration-150 data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) motion-reduce:transition-none",
+                            "flex min-w-0 cursor-(--glowyx-cursor-action,pointer) items-center gap-3 rounded-t-[calc(var(--glowyx-returns-picker-radius,var(--radius))-1px)] border-border border-b px-3 transition-colors duration-150 data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) motion-reduce:transition-none",
                             "[@media(hover:hover)]:[&:where(:hover:not([data-disabled]))]:bg-[--theme(--color-foreground/4%)]",
                             density === "compact" ? "min-h-9 py-1.5" : "min-h-11 py-2.5",
                           )}
                         >
-                          <Checkbox
-                            checked={count === most}
-                            indeterminate={count > 0 && count < most}
-                            disabled={disabled}
-                            aria-labelledby={`${id}-all`}
-                            aria-describedby={errorId ? `${id}-count ${errorId}` : `${id}-count`}
-                            aria-invalid={errorId ? true : undefined}
-                            onCheckedChange={(all, { event }) => changeAll(all, event)}
-                          />
-                          <span
-                            id={`${id}-all`}
-                            data-slot="returns-picker-all-label"
-                            className="min-w-0 flex-1 font-medium wrap-anywhere"
-                          >
-                            {words.returnAll}
-                          </span>
-                          <span
-                            id={`${id}-count`}
-                            data-slot="returns-picker-count"
-                            className="shrink-0 text-muted-foreground text-xs leading-5 tabular-nums"
-                          >
-                            {words.chosen({ chosen: count, of: most })}
+                          <BaseField.Root render={contentsOnly}>
+                            <Checkbox
+                              checked={count === most}
+                              indeterminate={count > 0 && count < most}
+                              disabled={disabled}
+                              aria-labelledby={`${id}-all`}
+                              aria-describedby={errorId ? `${id}-count ${errorId}` : `${id}-count`}
+                              aria-invalid={errorId ? true : undefined}
+                              onCheckedChange={(all, { event }) => changeAll(all, event)}
+                            />
+                          </BaseField.Root>
+                          <span className={cn("glowyx", beside)}>
+                            <span
+                              id={`${id}-all`}
+                              data-slot="returns-picker-all-label"
+                              className="min-w-0 flex-1 basis-16 font-medium wrap-anywhere"
+                            >
+                              {words.returnAll}
+                            </span>
+                            <span
+                              id={`${id}-count`}
+                              data-slot="returns-picker-count"
+                              className="max-w-full shrink-0 text-muted-foreground text-xs leading-5 tabular-nums"
+                            >
+                              {words.chosen({ chosen: count, of: most })}
+                            </span>
                           </span>
                         </label>
                       )}
@@ -779,7 +790,7 @@ export const ReturnsPickerItem = forwardRef<HTMLDivElement, ReturnsPickerItemPro
         data-disabled={disabled ? "" : undefined}
         className={cn(
           "min-w-0 border-border transition-colors duration-150 not-first:border-t motion-reduce:transition-none",
-          "last:rounded-b-[calc(var(--radius)-1px)]",
+          "last:rounded-b-[calc(var(--glowyx-returns-picker-radius,var(--radius))-1px)]",
           "data-selected:bg-[--theme(--color-primary/7%)]",
           className,
         )}
@@ -797,88 +808,94 @@ export const ReturnsPickerItem = forwardRef<HTMLDivElement, ReturnsPickerItemPro
               : "cursor-(--glowyx-cursor-action,pointer) [@media(hover:hover)]:hover:bg-[--theme(--color-foreground/4%)]",
           )}
         >
-          <Checkbox
-            checked={open}
-            disabled={disabled}
-            aria-labelledby={labelledBy}
-            aria-describedby={describedBy || undefined}
-            aria-invalid={errorId && !isBlocked ? true : undefined}
-            onCheckedChange={(next, { event }) => change(item.id, next ? {} : null, event)}
-            className="mt-0.5"
-          />
-          <Picture image={item.image} density={density} faded={isBlocked} />
-          <span
-            data-slot="returns-picker-text"
-            // Beside a price that is long, or with large text, the price goes below.
-            className="flex min-w-0 flex-1 flex-wrap items-start justify-between gap-x-3"
-          >
-            <span
-              data-slot="returns-picker-words"
-              className="flex min-w-0 flex-1 basis-32 flex-col"
-            >
+          <BaseField.Root render={contentsOnly}>
+            <Checkbox
+              checked={open}
+              disabled={disabled}
+              aria-labelledby={labelledBy}
+              aria-describedby={describedBy || undefined}
+              aria-invalid={errorId && !isBlocked ? true : undefined}
+              onCheckedChange={(next, { event }) => change(item.id, next ? {} : null, event)}
+              className="mt-0.5"
+            />
+          </BaseField.Root>
+          {/* With large text the words go below the picture, and the price below the words. */}
+          <span data-slot="returns-picker-product" className={beside}>
+            <Picture image={item.image} density={density} faded={isBlocked} />
+            <span data-slot="returns-picker-text" className={cn(beside, "basis-24")}>
               <span
-                id={`${id}-name`}
-                data-slot="returns-picker-name"
-                className={cn("font-medium wrap-anywhere", quiet)}
+                data-slot="returns-picker-words"
+                className="flex min-w-0 flex-1 basis-32 flex-col"
               >
-                {item.name}
-              </span>
-              {item.options && item.options.length > 0 && (
                 <span
-                  id={`${id}-options`}
-                  data-slot="returns-picker-options"
-                  className="flex flex-wrap gap-x-3 text-[0.8125rem] text-muted-foreground"
+                  id={`${id}-name`}
+                  data-slot="returns-picker-name"
+                  className={cn("font-medium wrap-anywhere", quiet)}
                 >
-                  {item.options.map(({ label, value }) => (
-                    <span
-                      key={label}
-                      data-slot="returns-picker-option"
-                      className="min-w-0 wrap-anywhere"
-                    >
-                      {label}{" "}
-                      <bdi
-                        data-slot="returns-picker-option-value"
-                        className={isBlocked ? undefined : "text-foreground"}
+                  {item.name}
+                </span>
+                {item.options && item.options.length > 0 && (
+                  <span
+                    id={`${id}-options`}
+                    data-slot="returns-picker-options"
+                    className="flex flex-wrap gap-x-3 text-[0.8125rem] text-muted-foreground"
+                  >
+                    {item.options.map(({ label, value }) => (
+                      <span
+                        key={label}
+                        data-slot="returns-picker-option"
+                        className="min-w-0 wrap-anywhere"
                       >
-                        {value}
-                      </bdi>
-                    </span>
-                  ))}
-                </span>
-              )}
-              {why && (
-                <span
-                  id={`${id}-why`}
-                  data-slot="returns-picker-why"
-                  className="text-[0.8125rem] text-foreground wrap-anywhere"
-                >
-                  {why}
-                </span>
-              )}
-              {facts.length > 0 && (
-                <span
-                  data-slot="returns-picker-facts"
-                  className="text-[0.8125rem] text-muted-foreground tabular-nums wrap-anywhere"
-                >
-                  {facts.map(({ slot, text }, i) => (
-                    <Fragment key={slot}>
-                      {i > 0 && <span aria-hidden="true"> · </span>}
-                      <span id={`${id}-${slot}`} data-slot={`returns-picker-${slot}`}>
-                        {text}
+                        {label}{" "}
+                        <bdi
+                          data-slot="returns-picker-option-value"
+                          className={isBlocked ? undefined : "text-foreground"}
+                        >
+                          {value}
+                        </bdi>
                       </span>
-                    </Fragment>
-                  ))}
+                    ))}
+                  </span>
+                )}
+                {why && (
+                  <span
+                    id={`${id}-why`}
+                    data-slot="returns-picker-why"
+                    className="text-[0.8125rem] text-foreground wrap-anywhere"
+                  >
+                    {why}
+                  </span>
+                )}
+                {facts.length > 0 && (
+                  <span
+                    data-slot="returns-picker-facts"
+                    className="text-[0.8125rem] text-muted-foreground tabular-nums wrap-anywhere"
+                  >
+                    {facts.map(({ slot, text }, i) => (
+                      <Fragment key={slot}>
+                        {i > 0 && <span aria-hidden="true"> · </span>}
+                        <span
+                          id={`${id}-${slot}`}
+                          data-slot={`returns-picker-${slot}`}
+                          suppressHydrationWarning
+                        >
+                          {text}
+                        </span>
+                      </Fragment>
+                    ))}
+                  </span>
+                )}
+              </span>
+              {item.price !== undefined && (
+                <span
+                  data-slot="returns-picker-price"
+                  className={cn("max-w-full shrink-0 text-end tabular-nums", quiet)}
+                  suppressHydrationWarning
+                >
+                  {item.quantity > 1 ? words.each(format(item.price)) : format(item.price)}
                 </span>
               )}
             </span>
-            {item.price !== undefined && (
-              <span
-                data-slot="returns-picker-price"
-                className={cn("max-w-full shrink-0 text-end tabular-nums", quiet)}
-              >
-                {item.quantity > 1 ? words.each(format(item.price)) : format(item.price)}
-              </span>
-            )}
           </span>
         </label>
         <CollapsibleContent className="duration-200">
@@ -889,10 +906,11 @@ export const ReturnsPickerItem = forwardRef<HTMLDivElement, ReturnsPickerItemPro
               aria-labelledby={`${id}-name`}
               data-slot="returns-picker-details"
               className={cn(
-                "flex min-w-0 flex-col gap-4 ps-3 pe-3 pt-1 pb-4 not-has-[>:not(input)]:hidden",
+                "flex min-w-0 flex-col gap-4 px-3 pt-1 pb-4 not-has-[>:not(input)]:hidden",
+                // Below the name: past the checkbox, the picture (10 or 14) and three gaps of 3.
                 density === "compact"
-                  ? "@md:ps-[calc(--spacing(3)+1rem+--spacing(3)+--spacing(10)+--spacing(3))]"
-                  : "@md:ps-[calc(--spacing(3)+1rem+--spacing(3)+--spacing(14)+--spacing(3))]",
+                  ? "@md:ps-[calc(1rem+--spacing(19))]"
+                  : "@md:ps-[calc(1rem+--spacing(23))]",
               )}
             >
               <ItemContext.Provider value={context}>

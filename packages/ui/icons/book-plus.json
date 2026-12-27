@@ -1,0 +1,7 @@
+{
+  "id": "book-plus",
+  "title": "Book with plus",
+  "category": "education",
+  "tags": ["add book", "new book", "create book", "extra book", "add manual", "new manual"],
+  "shapes": [{ "part": "book" }, { "part": "badge-plus" }]
+}

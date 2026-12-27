@@ -1,0 +1,13 @@
+{
+  "title": "Baby with its eyes high, for a badge",
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M19.25 12.25a2 2 0 0 1 0 4A7.5 7.5 0 0 1 4.75 16.25a2 2 0 0 1 0-4A7.5 7.5 0 0 1 19.25 12.25z"
+    },
+    { "role": "line", "path": "M12 6.75c-3-.75-2.5-4.5 1-4.5 1 0 1.75.25 2.5.75" },
+    { "role": "dot", "circle": [9, 11.25, 1.25] },
+    { "role": "dot", "circle": [15, 11.25, 1.25] },
+    { "role": "cut", "path": "M9 15.25a3 3 0 0 0 6 0" }
+  ]
+}

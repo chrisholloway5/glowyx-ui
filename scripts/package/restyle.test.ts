@@ -78,6 +78,8 @@ describe("slowSelectors", () => {
     ["sibling", ".x>*+*", ".x>:where(:not(:first-child))"],
     ["sibling", ".x>p~*", ".x>:nth-child(n+2 of p)"],
     ["sibling", `.x${ours}~*`, ".x~*"],
+    ["sibling", ".x h2+:where(p,div)", ".x h2+:where(p,ul)"],
+    ["place", ".x>li:last-child>span", ".x>li:last-child>a"],
     [
       "sibling",
       "[data-slot=y]+.x>:where([data-size])[data-slot=z]",

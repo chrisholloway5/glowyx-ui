@@ -1,0 +1,7 @@
+{
+  "id": "language-es",
+  "title": "Spanish",
+  "category": "letters",
+  "tags": ["es", "language", "spain", "mexico", "espanol"],
+  "shapes": [{ "part": "bubble-word" }, { "role": "cut", "letters": ["ES", 12, 7.5] }]
+}

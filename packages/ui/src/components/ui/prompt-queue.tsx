@@ -610,7 +610,9 @@ export const PromptQueue = forwardRef<HTMLElement, PromptQueueProps>(function Pr
     "prompt-queue",
     cn(
       "relative mx-2 -mb-3 min-w-0 border border-border border-b-0 bg-muted px-1 pt-1 pb-4 text-foreground",
-      size === "sm" ? "rounded-t-lg" : "rounded-t-xl",
+      size === "sm"
+        ? "rounded-t-(--glowyx-prompt-queue-radius,--theme(--radius-lg))"
+        : "rounded-t-(--glowyx-prompt-queue-radius,--theme(--radius-xl))",
     ),
     {
       ...props,
@@ -680,7 +682,7 @@ export const PromptQueue = forwardRef<HTMLElement, PromptQueueProps>(function Pr
               ref={listRef}
               data-slot="prompt-queue-list"
               aria-label={label}
-              className="relative m-0 max-h-48 list-none overflow-y-auto overscroll-contain p-1"
+              className="relative m-0 max-h-(--glowyx-prompt-queue-list-height,--spacing(48)) list-none overflow-y-auto overscroll-contain p-1"
             >
               {rows.map(({ item, removed }) =>
                 removed ? (

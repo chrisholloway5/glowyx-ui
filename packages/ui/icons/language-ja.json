@@ -1,0 +1,7 @@
+{
+  "id": "language-ja",
+  "title": "Japanese",
+  "category": "letters",
+  "tags": ["ja", "language", "japan", "nihongo", "tokyo"],
+  "shapes": [{ "part": "bubble-word" }, { "role": "cut", "letters": ["JA", 12, 7.5] }]
+}

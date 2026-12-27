@@ -1,0 +1,14 @@
+{
+  "id": "basket-x",
+  "title": "Basket with cross",
+  "category": "commerce",
+  "tags": [
+    "delete shopping basket",
+    "cancel shopping basket",
+    "shopping basket failed",
+    "close shopping basket",
+    "delete groceries",
+    "cancel groceries"
+  ],
+  "shapes": [{ "part": "basket" }, { "part": "badge-cross" }]
+}

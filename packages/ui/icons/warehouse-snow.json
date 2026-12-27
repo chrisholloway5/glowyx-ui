@@ -1,0 +1,14 @@
+{
+  "id": "warehouse-snow",
+  "title": "Warehouse with snowflake",
+  "category": "logistics",
+  "tags": [
+    "cold warehouse",
+    "frozen warehouse",
+    "winter warehouse",
+    "warehouse cooling",
+    "cold stock",
+    "frozen stock"
+  ],
+  "shapes": [{ "part": "warehouse" }, { "part": "badge-snow" }]
+}

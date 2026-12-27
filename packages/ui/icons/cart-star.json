@@ -1,0 +1,15 @@
+{
+  "id": "cart-star",
+  "title": "Cart with star",
+  "category": "commerce",
+  "tags": [
+    "favorite basket",
+    "featured basket",
+    "best basket",
+    "rate basket",
+    "favorite shopping",
+    "featured shopping"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "cart" }, { "part": "badge-star" }]
+}

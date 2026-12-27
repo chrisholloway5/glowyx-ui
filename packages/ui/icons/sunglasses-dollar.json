@@ -1,0 +1,17 @@
+{
+  "id": "sunglasses-dollar",
+  "title": "Sunglasses with dollar sign",
+  "category": "fashion",
+  "tags": [
+    "glasses price",
+    "glasses cost",
+    "paid glasses",
+    "glasses payment",
+    "shades price",
+    "shades cost"
+  ],
+  "shapes": [
+    { "part": "sunglasses-beside" },
+    { "part": "badge-dollar", "clear": 0, "move": [-6.75, -13.5] }
+  ]
+}

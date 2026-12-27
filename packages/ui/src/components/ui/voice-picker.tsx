@@ -442,6 +442,7 @@ export const VoicePickerTrigger = forwardRef<HTMLButtonElement, VoicePickerTrigg
                   <span
                     data-slot="voice-picker-value-language"
                     className="ms-2 text-muted-foreground"
+                    suppressHydrationWarning
                   >
                     {languageName(lang, locale)}
                   </span>
@@ -630,7 +631,7 @@ export const VoicePickerContent = forwardRef<HTMLDivElement, VoicePickerContentP
             true
           }
           className={cn(
-            "max-h-[min(24rem,var(--available-height))] w-[max(var(--anchor-width),20rem)] gap-0 overflow-hidden p-0",
+            "max-h-[min(var(--glowyx-voice-picker-list-height,24rem),var(--available-height))] w-[max(var(--anchor-width),20rem)] gap-0 overflow-hidden p-0",
             className,
           )}
           {...props}
@@ -828,6 +829,7 @@ export const VoicePickerItem = forwardRef<HTMLDivElement, VoicePickerItemProps>(
         variant="outline"
         data-slot="voice-picker-language"
         className="max-w-full shrink-0 font-normal text-muted-foreground"
+        suppressHydrationWarning
       >
         {languageName(lang, locale)}
       </Badge>

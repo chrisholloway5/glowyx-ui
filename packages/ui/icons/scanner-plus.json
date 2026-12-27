@@ -1,0 +1,7 @@
+{
+  "id": "scanner-plus",
+  "title": "Scanner with plus",
+  "category": "hardware",
+  "tags": ["add scanner", "new scanner", "create scanner", "extra scanner", "add scan", "new scan"],
+  "shapes": [{ "part": "scanner" }, { "part": "badge-plus" }]
+}

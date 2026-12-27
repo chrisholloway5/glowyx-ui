@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300">
+  <title>The pen above the paper and on it</title>
+  <rect width="640" height="300" fill="#f6fbf7"/>
+  <g fill="none" stroke="#0b6b4f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 236h560" stroke="#5c6f65"/>
+    <path d="M52 236l-10 12m30-12l-10 12m30-12l-10 12m30-12l-10 12m30-12l-10 12m30-12l-10 12m30-12l-10 12m30-12l-10 12m30-12l-10 12m30-12l-10 12m30-12l-10 12m30-12l-10 12m30-12l-10 12m30-12l-10 12m30-12l-10 12m30-12l-10 12m30-12l-10 12m30-12l-10 12m30-12l-10 12" stroke="#5c6f65" stroke-width="1"/>
+    <path id="p" d="M158 40v112l18 34l18-34v-112zM158 152h36M172 152v20m8 0v-20M140 74h72v40h-72zM212 84h34v20h-34M140 94h-26"/>
+    <use href="#p" x="300" y="50"/>
+    <path d="M176 186h70M176 236h70M238 190v42m-4-6l4 6l4-6m-8-30l4-6l4 6" stroke="#5c6f65" stroke-width="1"/>
+    <path d="M440 236h36M546 124v26m-4-7l4 7l4-7" stroke-width="2"/>
+  </g>
+  <g font-family="ui-monospace, Consolas, Menlo, monospace" font-size="17" fill="#14201a">
+    <text x="252" y="217">4 mm</text>
+    <text x="118" y="282">penUp</text>
+    <text x="410" y="282">penDown</text>
+    <text x="556" y="143">0.3 mm</text>
+  </g>
+</svg>

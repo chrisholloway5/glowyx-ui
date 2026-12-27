@@ -1,0 +1,11 @@
+{
+  "id": "logic-buffer",
+  "title": "Buffer gate",
+  "category": "electronics",
+  "tags": ["driver", "digital circuit", "schematic", "amplifier"],
+  "shapes": [
+    { "role": "line", "line": [2.25, 12, 6.75, 12] },
+    { "role": "body", "points": [[6.75, 4.5], [18, 12], [6.75, 19.5]], "close": true },
+    { "role": "line", "line": [18, 12, 21.75, 12] }
+  ]
+}

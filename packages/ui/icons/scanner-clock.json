@@ -1,0 +1,14 @@
+{
+  "id": "scanner-clock",
+  "title": "Scanner with clock",
+  "category": "hardware",
+  "tags": [
+    "scanner history",
+    "recent scanner",
+    "scheduled scanner",
+    "scanner time",
+    "scan history",
+    "recent scan"
+  ],
+  "shapes": [{ "part": "scanner" }, { "part": "badge-clock" }]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "arrow-through",
+  "title": "Pass through",
+  "category": "arrows",
+  "tags": ["penetrate", "wall", "direction", "cross"],
+  "mirror": true,
+  "shapes": [
+    { "role": "line", "line": [2.25, 12, 21.75, 12] },
+    { "role": "line", "points": [[17.25, 7.5], [21.75, 12], [17.25, 16.5]] },
+    { "role": "line", "line": [9.75, 3.75, 9.75, 8.25] },
+    { "role": "line", "line": [9.75, 15.75, 9.75, 20.25] }
+  ]
+}

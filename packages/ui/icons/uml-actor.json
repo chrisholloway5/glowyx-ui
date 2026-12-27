@@ -1,0 +1,12 @@
+{
+  "id": "uml-actor",
+  "title": "Actor",
+  "category": "diagrams",
+  "tags": ["uml", "role", "stick figure", "use case"],
+  "shapes": [
+    { "role": "line", "circle": [12, 5.25, 3] },
+    { "role": "line", "line": [12, 8.25, 12, 14.25] },
+    { "role": "line", "line": [6, 11.25, 18, 11.25] },
+    { "role": "line", "points": [[6.75, 21.75], [12, 14.25], [17.25, 21.75]] }
+  ]
+}

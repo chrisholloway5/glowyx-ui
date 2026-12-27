@@ -1,0 +1,17 @@
+{
+  "id": "t-shirt-search",
+  "title": "T-shirt search",
+  "category": "fashion",
+  "tags": [
+    "find clothes",
+    "look for clothes",
+    "browse clothes",
+    "clothes lookup",
+    "find shirt",
+    "look for shirt"
+  ],
+  "shapes": [
+    { "part": "t-shirt-blank" },
+    { "part": "badge-search", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "wheelchair-info",
+  "title": "Wheelchair with info",
+  "category": "accessibility",
+  "tags": [
+    "about wheelchair",
+    "wheelchair details",
+    "wheelchair information",
+    "more about wheelchair",
+    "about disabled access",
+    "disabled access details"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "wheelchair" }, { "part": "badge-info" }]
+}

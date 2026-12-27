@@ -1,0 +1,14 @@
+{
+  "id": "fan-sync",
+  "title": "Fan with round arrow",
+  "category": "appliances",
+  "tags": [
+    "refresh fan",
+    "sync fan",
+    "update fan",
+    "renew fan",
+    "refresh ventilation",
+    "sync ventilation"
+  ],
+  "shapes": [{ "part": "fan-beside" }, { "part": "badge-sync" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "globe-check",
+  "title": "Globe with check",
+  "category": "connectivity",
+  "tags": [
+    "website done",
+    "approved website",
+    "confirmed website",
+    "website complete",
+    "internet done",
+    "approved internet"
+  ],
+  "shapes": [{ "part": "globe" }, { "part": "badge-check" }]
+}

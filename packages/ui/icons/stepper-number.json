@@ -1,0 +1,14 @@
+{
+  "id": "stepper-number",
+  "title": "Number stepper",
+  "category": "interface",
+  "tags": ["quantity", "plus minus", "amount", "form"],
+  "mirror": true,
+  "shapes": [
+    { "part": "field" },
+    { "role": "cut", "line": [12, 6.75, 12, 17.25] },
+    { "role": "cut", "line": [5.25, 12, 8.25, 12] },
+    { "role": "cut", "line": [15.75, 12, 18.75, 12] },
+    { "role": "cut", "line": [17.25, 10.5, 17.25, 13.5] }
+  ]
+}

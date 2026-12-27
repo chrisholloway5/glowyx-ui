@@ -1,0 +1,35 @@
+{
+  "id": "mountain-info",
+  "title": "Mountain with info",
+  "category": "nature",
+  "tags": [
+    "about mountain",
+    "mountain details",
+    "mountain information",
+    "more about mountain",
+    "about hiking",
+    "hiking details"
+  ],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[11.25, 18.75], [16.5, 8.25], [21.75, 18.75]],
+      "close": true,
+      "r": 1.5
+    },
+    {
+      "role": "body",
+      "points": [[2.25, 18.75], [9.75, 4.5], [17.25, 18.75]],
+      "close": true,
+      "r": 1.5,
+      "clear": 1.5
+    },
+    {
+      "role": "cut",
+      "points": [[6.25, 11.25], [8.25, 13.25], [9.75, 11.5], [11.25, 13.25], [13.25, 11.25]],
+      "r": 0.5
+    },
+    { "part": "badge-info" }
+  ],
+  "allow": { "size": "the i is narrow, and the mountain keeps the place it has in its family" }
+}

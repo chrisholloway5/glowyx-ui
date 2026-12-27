@@ -1,0 +1,11 @@
+{
+  "id": "grade-a",
+  "title": "Grade A",
+  "category": "education",
+  "tags": ["best mark", "test", "school", "result"],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 2.25, 16.5, 19.5, 3] },
+    { "role": "cut", "letters": ["A+", 12, 6] },
+    { "role": "cut", "line": [7.5, 17.25, 16.5, 17.25] }
+  ]
+}

@@ -13,6 +13,7 @@ import {
 import type { ChartPointer } from "../../hooks/use-chart-cursor.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { noValueFill } from "../../lib/chart-color-scale.js";
+import { watchSizes } from "../../lib/chart-sizes.js";
 import { round } from "../../lib/chart-utils.js";
 
 /** The name of a row or a column. */
@@ -188,7 +189,7 @@ const Cells = memo(function Cells({
           data-slot={`${slot}-cell`}
           data-missing={missing ? "" : undefined}
           className={cn(
-            "relative flex min-w-0 items-center justify-center overflow-hidden rounded-[calc(var(--radius)*0.3)] [print-color-adjust:exact] forced-colors:border forced-colors:border-[CanvasText]",
+            "relative flex min-w-0 items-center justify-center overflow-hidden rounded-(--glowyx-heatmap-cell-radius,calc(var(--radius)*0.3)) [print-color-adjust:exact] forced-colors:border forced-colors:border-[CanvasText]",
             auto && "@container",
             missing && noValueFill,
           )}
@@ -225,6 +226,7 @@ const Cells = memo(function Cells({
                 circle && !missing && "absolute inset-x-0 bottom-0.5",
                 missing && "rounded-sm bg-card px-0.5",
               )}
+              suppressHydrationWarning
             >
               {text}
             </span>
@@ -333,7 +335,7 @@ function useNameFit(
   // Before the browser paints, or the server's guess would show for a moment first.
   useIsomorphicLayoutEffect(() => {
     const head = ref.current;
-    if (!head || typeof ResizeObserver === "undefined") return;
+    if (!head) return;
     let last = 0;
     const measure = () => {
       const width = head.clientWidth;
@@ -366,10 +368,8 @@ function useNameFit(
           : { key, ...next },
       );
     };
-    const observer = new ResizeObserver(measure);
-    observer.observe(head);
     measure();
-    return () => observer.disconnect();
+    return watchSizes([head], measure);
   }, [key, choice, count, gap]);
 
   const guess: NameFit =
@@ -384,15 +384,12 @@ function useScrolls(ref: RefObject<HTMLElement | null>, size: string): boolean {
   const [scrolls, setScrolls] = useState(false);
   useIsomorphicLayoutEffect(() => {
     const box = ref.current;
-    if (!box || typeof ResizeObserver === "undefined") return;
+    if (!box) return;
     const measure = () =>
       setScrolls(box.scrollWidth > box.clientWidth + 1 || box.scrollHeight > box.clientHeight + 1);
-    const observer = new ResizeObserver(measure);
-    observer.observe(box);
-    // What is in it grows and shrinks without it.
-    if (box.firstElementChild) observer.observe(box.firstElementChild);
     measure();
-    return () => observer.disconnect();
+    // What is in it grows and shrinks without it.
+    return watchSizes([box, ...[...box.children].slice(0, 1)], measure);
   }, [ref, size]);
   return scrolls;
 }
@@ -509,6 +506,7 @@ export function MatrixCells({
             : {}),
         } as CSSProperties
       }
+      suppressHydrationWarning
     >
       <div
         data-slot={`${slot}-grid`}
@@ -558,7 +556,7 @@ export function MatrixCells({
         {picked ? (
           <span
             data-slot={`${slot}-picked`}
-            className="pointer-events-none z-1 rounded-[calc(var(--radius)*0.3)] border-2 border-card outline-2 outline-primary forced-colors:outline-[Highlight]"
+            className="pointer-events-none z-1 rounded-(--glowyx-heatmap-cell-radius,calc(var(--radius)*0.3)) border-2 border-card outline-2 outline-primary forced-colors:outline-[Highlight]"
             style={outline(picked)}
           />
         ) : null}
@@ -566,7 +564,7 @@ export function MatrixCells({
           <span
             ref={activeRef}
             data-slot={`${slot}-active`}
-            className="pointer-events-none z-1 scroll-m-0.5 rounded-[calc(var(--radius)*0.3)] outline-2 outline-foreground"
+            className="pointer-events-none z-1 scroll-m-0.5 rounded-(--glowyx-heatmap-cell-radius,calc(var(--radius)*0.3)) outline-2 outline-foreground"
             style={outline(active)}
           />
         ) : null}
@@ -715,7 +713,11 @@ export function MatrixCells({
             <span data-slot={`${slot}-total-room`} className="w-10 shrink-0">
               <TotalBar slot={slot} style={{ width: shareOf(share) }} className="h-1" />
             </span>
-            <span data-slot={`${slot}-total`} className="whitespace-nowrap tabular-nums">
+            <span
+              data-slot={`${slot}-total`}
+              className="whitespace-nowrap tabular-nums"
+              suppressHydrationWarning
+            >
               {text}
             </span>
           </span>
@@ -748,6 +750,7 @@ export function MatrixCells({
             <span
               data-slot={`${slot}-total`}
               className={cn("hidden whitespace-nowrap leading-4 tabular-nums", sumRoom)}
+              suppressHydrationWarning
             >
               {text}
             </span>

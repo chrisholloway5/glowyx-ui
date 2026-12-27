@@ -1,0 +1,17 @@
+{
+  "id": "moon-minus",
+  "title": "Moon with minus",
+  "category": "weather",
+  "tags": [
+    "remove night",
+    "take away night",
+    "fewer night",
+    "less night",
+    "remove dark mode",
+    "take away dark mode"
+  ],
+  "shapes": [
+    { "part": "moon" },
+    { "part": "badge-minus", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

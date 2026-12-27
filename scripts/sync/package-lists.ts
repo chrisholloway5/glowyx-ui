@@ -1,6 +1,8 @@
 /** The lists of the npm package: its barrel, its paths and the files that a server renders. */
 import { existsSync } from "node:fs";
 import { join, posix } from "node:path";
+import { drawingIds } from "../icons/drawing.ts";
+import { iconPaths } from "../icons/files.ts";
 import { byPath, type Library, moduleOf, publicNames, SOURCES } from "../items/library.ts";
 import type { Exports } from "../package/entry-points.ts";
 import { startsWithUseClient } from "../registry/lib.ts";
@@ -61,7 +63,7 @@ export function packageExports(library: Library): Exports {
     ...scales,
   ];
   // Thousands of names: they have an index of their own, and the barrel has none of them.
-  const icons = existsSync(join(library.root, "packages/ui/icons"));
+  const icons = join(library.root, "packages/ui/icons");
   return {
     ".": { types: "./dist/index.d.ts", default: "./dist/index.js" },
     "./styles.css": styles("styles.css"),
@@ -73,9 +75,9 @@ export function packageExports(library: Library): Exports {
         { types: `./dist/${module}.d.ts`, default: `./dist/${module}.js` },
       ]),
     ),
-    ...(icons && {
+    ...(existsSync(icons) && {
       "./icons": { types: "./dist/icons/index.d.ts", default: "./dist/icons/index.js" },
-      "./icons/*": { types: "./dist/icons/*.d.ts", default: "./dist/icons/*.js" },
+      ...iconPaths(drawingIds(icons)),
     }),
     ...Object.fromEntries(sheets.map((name) => [`./${name}`, styles(name)])),
     "./tokens.json": "./dist/tokens.json",

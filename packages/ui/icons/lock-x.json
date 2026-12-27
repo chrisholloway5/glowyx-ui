@@ -1,0 +1,14 @@
+{
+  "id": "lock-x",
+  "title": "Lock with cross",
+  "category": "security",
+  "tags": [
+    "delete password",
+    "cancel password",
+    "password failed",
+    "close password",
+    "delete access",
+    "cancel access"
+  ],
+  "shapes": [{ "part": "lock" }, { "part": "badge-cross" }]
+}

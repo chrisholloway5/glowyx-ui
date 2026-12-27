@@ -1,0 +1,11 @@
+{
+  "id": "water-bottle",
+  "title": "Water bottle",
+  "category": "drinks",
+  "tags": ["hydration", "sport", "drink", "reusable"],
+  "shapes": [
+    { "role": "body", "rect": [6.75, 6.75, 10.5, 15, 3] },
+    { "role": "dot", "rect": [8.25, 1.5, 7.5, 3, 1] },
+    { "role": "cut", "line": [6.75, 12.75, 17.25, 12.75] }
+  ]
+}

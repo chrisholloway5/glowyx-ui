@@ -1,5 +1,5 @@
-import { expect, type Locator, type Page, test } from "@playwright/test";
-import { fixture } from "../support.js";
+import { expect, type Locator, test } from "@playwright/test";
+import { fixture, settled } from "../support.js";
 
 const open = fixture("../items/plus-toggle-icon.fixture");
 
@@ -21,12 +21,6 @@ const ends = (icon: Locator) =>
         })
         .sort();
     });
-  });
-
-const settled = (page: Page) =>
-  page.evaluate(async () => {
-    await new Promise(requestAnimationFrame);
-    await Promise.all(document.getAnimations().map(({ finished }) => finished));
   });
 
 const plus = [

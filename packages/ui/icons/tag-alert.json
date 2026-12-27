@@ -1,0 +1,14 @@
+{
+  "id": "tag-alert",
+  "title": "Tag with alert",
+  "category": "offers",
+  "tags": [
+    "label warning",
+    "label problem",
+    "label error",
+    "check label",
+    "price tag warning",
+    "price tag problem"
+  ],
+  "shapes": [{ "part": "tag" }, { "part": "badge-alert" }]
+}

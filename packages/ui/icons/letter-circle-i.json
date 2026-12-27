@@ -1,0 +1,10 @@
+{
+  "id": "letter-circle-i",
+  "title": "Letter I in a circle",
+  "category": "letters",
+  "tags": ["i", "capital i", "option i", "answer i"],
+  "shapes": [
+    { "role": "body", "circle": [12, 12, 9.75] },
+    { "role": "cut", "letters": ["I", 12, 8.25, 7.5] }
+  ]
+}

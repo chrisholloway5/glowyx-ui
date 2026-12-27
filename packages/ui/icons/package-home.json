@@ -1,0 +1,14 @@
+{
+  "id": "package-home",
+  "title": "Package with house",
+  "category": "logistics",
+  "tags": [
+    "home parcel",
+    "parcel at home",
+    "household parcel",
+    "house parcel",
+    "home box",
+    "box at home"
+  ],
+  "shapes": [{ "part": "package" }, { "part": "badge-home" }]
+}

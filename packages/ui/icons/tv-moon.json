@@ -1,0 +1,14 @@
+{
+  "id": "tv-moon",
+  "title": "Television with moon",
+  "category": "video",
+  "tags": [
+    "television at night",
+    "night television",
+    "sleeping television",
+    "television do not disturb",
+    "tv set at night",
+    "night tv set"
+  ],
+  "shapes": [{ "part": "tv" }, { "part": "badge-moon", "inside": true, "move": [-9, -4.5] }]
+}

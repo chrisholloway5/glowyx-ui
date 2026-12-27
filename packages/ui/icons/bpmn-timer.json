@@ -1,0 +1,12 @@
+{
+  "id": "bpmn-timer",
+  "title": "Timer event",
+  "category": "diagrams",
+  "tags": ["wait", "bpmn", "process", "workflow", "notation"],
+  "allow": { "double": "only the sign in the two rings tells the events of a process apart" },
+  "shapes": [
+    { "role": "body", "circle": [12, 12, 9.75] },
+    { "role": "cut", "circle": [12, 12, 6.75] },
+    { "role": "cut", "points": [[12, 8.75], [12, 12], [14, 13.25]] }
+  ]
+}

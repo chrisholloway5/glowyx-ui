@@ -1,0 +1,14 @@
+{
+  "id": "banknote-search",
+  "title": "Banknote search",
+  "category": "payments",
+  "tags": [
+    "find cash",
+    "look for cash",
+    "browse cash",
+    "cash lookup",
+    "find bill",
+    "look for bill"
+  ],
+  "shapes": [{ "part": "banknote" }, { "part": "badge-search" }]
+}

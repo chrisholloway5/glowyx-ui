@@ -1,0 +1,10 @@
+{
+  "id": "sticky-note-user",
+  "title": "Sticky note with person",
+  "category": "work",
+  "tags": ["my note", "assigned note", "note owner", "personal note", "my memo", "assigned memo"],
+  "shapes": [
+    { "part": "sticky-note" },
+    { "part": "badge-user", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

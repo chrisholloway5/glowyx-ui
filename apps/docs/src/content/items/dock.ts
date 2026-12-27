@@ -110,4 +110,32 @@ export default {
     limit: 3_900,
     why: "It is two parts in one file, with the lens that moves them, the rules that place one or two labels on the page or in a box that scrolls, and the CSS for labels above, below and under the icons.",
   },
+  variables: [
+    {
+      name: "--glowyx-dock-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 1.25)",
+      description: "The corner of the bar.",
+      part: ">nav",
+    },
+    {
+      name: "--glowyx-dock-pad",
+      default: "0.5rem",
+      description: "The space between the bar's edge and the icons.",
+      part: ">nav",
+    },
+    {
+      name: "--glowyx-dock-icon-size",
+      default: "2.75rem",
+      description: "How large the place of an icon is. The icon takes half of it.",
+      part: ">span",
+    },
+    {
+      name: "--glowyx-dock-label-radius",
+      type: "radius",
+      default: "calc(var(--radius, 1rem) * .875)",
+      description: "The corner of a label that floats over an icon.",
+      part: ">span",
+    },
+  ],
 } as const satisfies Item;

@@ -2,7 +2,15 @@
   "id": "sparkle",
   "title": "Sparkle",
   "category": "ai",
-  "tags": ["ai", "new", "magic", "shine", "highlight"],
+  "tags": [
+    "ai",
+    "new",
+    "magic",
+    "shine",
+    "highlight",
+    "four-pointed star",
+    "star with four points"
+  ],
   "shapes": [
     {
       "role": "body",

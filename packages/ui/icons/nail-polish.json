@@ -1,0 +1,11 @@
+{
+  "id": "nail-polish",
+  "title": "Nail polish",
+  "category": "beauty",
+  "tags": ["manicure", "varnish", "bottle", "color"],
+  "shapes": [
+    { "role": "body", "rect": [8.25, 2.25, 7.5, 9, 1.5] },
+    { "role": "body", "rect": [5.25, 11.25, 13.5, 10.5, 3] },
+    { "role": "cut", "line": [5.25, 15.75, 18.75, 15.75] }
+  ]
+}

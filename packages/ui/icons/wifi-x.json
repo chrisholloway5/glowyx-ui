@@ -1,0 +1,14 @@
+{
+  "id": "wifi-x",
+  "title": "Wi-Fi with cross",
+  "category": "connectivity",
+  "tags": [
+    "delete wireless",
+    "cancel wireless",
+    "wireless failed",
+    "close wireless",
+    "delete network",
+    "cancel network"
+  ],
+  "shapes": [{ "part": "wifi" }, { "part": "badge-cross" }]
+}

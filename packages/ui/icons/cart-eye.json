@@ -1,0 +1,15 @@
+{
+  "id": "cart-eye",
+  "title": "Cart with eye",
+  "category": "commerce",
+  "tags": [
+    "view basket",
+    "preview basket",
+    "watch basket",
+    "visible basket",
+    "view shopping",
+    "preview shopping"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "cart" }, { "part": "badge-eye" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "leaf-x",
+  "title": "Leaf with cross",
+  "category": "plants",
+  "tags": [
+    "delete nature",
+    "cancel nature",
+    "nature failed",
+    "close nature",
+    "delete organic",
+    "cancel organic"
+  ],
+  "shapes": [{ "part": "leaf" }, { "part": "badge-cross" }]
+}

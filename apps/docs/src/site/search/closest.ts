@@ -10,7 +10,8 @@ export interface ClosestPage {
 }
 
 /** Parts of an address that name no page. */
-const FRAME = /^(?:docs|components|hooks|blocks|themes|fonts|categories|examples|index\.\w+)$/;
+const FRAME =
+  /^(?:docs|components|hooks|blocks|templates|themes|fonts|categories|examples|index\.\w+)$/;
 /** What a name has to be worth to be meant by an address. */
 const NEAR = 45;
 
@@ -41,16 +42,19 @@ export function closestIn(
     if (!best || best.score < NEAR) continue;
     const { row, folder, href } = best;
     const [id, title, , , flags] = row;
-    const picture = folder === "blocks" ? { id, width: 1280 as const } : { id };
+    const picture =
+      folder === "blocks" || folder === "templates" ? { id, width: 1280 as const } : { id };
     return { title, href, ...(flags.includes("p") && { picture }) };
   }
 }
 
 /** The page that a wrong address most likely meant. Rejects when the lists can't be fetched. */
 export async function closestPage(address: string): Promise<ClosestPage | undefined> {
-  const rows = await Promise.all(folders.map(loadRows));
+  const drawings = readable(address).split("/").includes("icons");
+  const wanted = folders.filter((name) => (name === "icons") === drawings);
+  const rows = await Promise.all(wanted.map(loadRows));
   return closestIn(
-    { rows: Object.fromEntries(folders.map((name, at) => [name, rows[at]])) },
+    { rows: Object.fromEntries(wanted.map((name, at) => [name, rows[at]])) },
     address,
   );
 }

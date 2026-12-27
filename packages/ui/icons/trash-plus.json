@@ -1,0 +1,7 @@
+{
+  "id": "trash-plus",
+  "title": "Trash with plus",
+  "category": "interface",
+  "tags": ["add trash", "new trash", "create trash", "extra trash", "add bin", "new bin"],
+  "shapes": [{ "part": "bin" }, { "part": "badge-plus", "inside": true, "move": [-6.75, -4.5] }]
+}

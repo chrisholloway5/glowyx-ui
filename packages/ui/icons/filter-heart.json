@@ -1,0 +1,14 @@
+{
+  "id": "filter-heart",
+  "title": "Filter with heart",
+  "category": "interface",
+  "tags": [
+    "loved funnel",
+    "liked funnel",
+    "funnel wishlist",
+    "health funnel",
+    "loved filters",
+    "liked filters"
+  ],
+  "shapes": [{ "part": "filter" }, { "part": "badge-heart" }]
+}

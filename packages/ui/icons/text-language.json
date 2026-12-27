@@ -1,0 +1,8 @@
+{
+  "id": "text-language",
+  "title": "Text language",
+  "category": "text",
+  "tags": ["translation", "locale", "spelling", "proofing"],
+  "mirror": true,
+  "shapes": [{ "part": "text-beside" }, { "part": "badge-globe" }]
+}

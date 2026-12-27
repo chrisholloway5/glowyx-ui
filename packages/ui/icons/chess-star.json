@@ -1,0 +1,14 @@
+{
+  "id": "chess-star",
+  "title": "Chess piece with star",
+  "category": "games",
+  "tags": [
+    "favorite chess",
+    "featured chess",
+    "best chess",
+    "rate chess",
+    "favorite strategy",
+    "featured strategy"
+  ],
+  "shapes": [{ "part": "chess" }, { "part": "badge-star" }]
+}

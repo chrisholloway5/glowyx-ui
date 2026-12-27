@@ -1,0 +1,7 @@
+{
+  "id": "elevator-plus",
+  "title": "Elevator with plus",
+  "category": "buildings",
+  "tags": ["add lift", "new lift", "create lift", "extra lift", "add elevator", "new elevator"],
+  "shapes": [{ "part": "elevator" }, { "part": "badge-plus" }]
+}

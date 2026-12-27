@@ -1,0 +1,10 @@
+{
+  "id": "paper-a6",
+  "title": "Paper size A6",
+  "category": "files",
+  "tags": ["a6", "sheet size", "print", "postcard size"],
+  "shapes": [
+    { "role": "body", "rect": [5.25, 2.25, 15, 19.5, 3] },
+    { "role": "cut", "letters": ["A6", 12.75, 9] }
+  ]
+}

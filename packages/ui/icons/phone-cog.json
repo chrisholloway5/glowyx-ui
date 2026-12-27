@@ -1,0 +1,17 @@
+{
+  "id": "phone-cog",
+  "title": "Phone settings",
+  "category": "calls",
+  "tags": [
+    "call settings",
+    "configure call",
+    "manage call",
+    "call options",
+    "telephone settings",
+    "configure telephone"
+  ],
+  "shapes": [
+    { "part": "phone" },
+    { "part": "badge-gear", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

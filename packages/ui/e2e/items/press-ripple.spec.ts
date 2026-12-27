@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import { fingersOn } from "./fingers.js";
 import { itemPage, testEffectPage } from "./page.js";
 
 const { open } = itemPage("press-ripple");
@@ -98,12 +99,9 @@ test.describe("with a finger", () => {
     });
     const count = () =>
       page.evaluate(() => (window as unknown as { seen: { count: number } }).seen.count);
-    const session = await page.context().newCDPSession(page);
+    const glass = await fingersOn(page);
     const touch = (type: "touchStart" | "touchMove" | "touchEnd", y?: number) =>
-      session.send("Input.dispatchTouchEvent", {
-        type,
-        touchPoints: y === undefined ? [] : [{ x: 80, y }],
-      });
+      glass(type, y === undefined ? [] : [{ x: 80, y }]);
     await touch("touchStart", 300);
     for (let y = 280; y >= 100; y -= 20) await touch("touchMove", y);
     await touch("touchEnd");

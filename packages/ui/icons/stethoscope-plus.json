@@ -1,0 +1,14 @@
+{
+  "id": "stethoscope-plus",
+  "title": "Stethoscope with plus",
+  "category": "medicine",
+  "tags": [
+    "add doctor",
+    "new doctor",
+    "create doctor",
+    "extra doctor",
+    "add check-up",
+    "new check-up"
+  ],
+  "shapes": [{ "part": "stethoscope-beside" }, { "part": "badge-plus" }]
+}

@@ -212,6 +212,16 @@ describe("CartesianChart", () => {
     expect(tooltip()).toBeNull();
   });
 
+  it("keeps Backspace from the browser, which may go back a page with it, and shows nothing for it", () => {
+    render(<Harness />);
+    act(() => slider().focus());
+    fireEvent.keyDown(slider(), { key: "Escape" });
+    expect(fireEvent.keyDown(slider(), { key: "Backspace" })).toBe(false);
+    expect(tooltip()).toBeNull();
+    // A shortcut is the browser's.
+    expect(fireEvent.keyDown(slider(), { key: "Backspace", altKey: true })).toBe(true);
+  });
+
   it("hides its tooltip on Escape without closing a surrounding dialog", async () => {
     const user = userEvent.setup();
     render(

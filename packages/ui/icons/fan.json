@@ -1,7 +1,7 @@
 {
   "id": "fan",
   "title": "Fan",
-  "category": "home",
+  "category": "appliances",
   "tags": ["cooling", "ventilation", "air", "blower"],
   "allow": {
     "gap": "the feet of the blades meet on the hub"

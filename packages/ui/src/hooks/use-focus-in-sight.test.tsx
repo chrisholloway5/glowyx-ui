@@ -61,6 +61,32 @@ describe("useFocusInSight", () => {
     expect(scrollTo).toHaveBeenCalledExactlyOnceWith({ top: 300, behavior: "instant" });
   });
 
+  it("answers once more when the browser scrolls a few frames later, as Safari does, and no more after a key", () => {
+    scrollTo.mockImplementation(function (this: Element, { top }: ScrollToOptions) {
+      this.scrollTop = top ?? 0;
+    });
+    const place = vi.fn<Place>(() => 300);
+    render(<Cards place={place} />);
+    tabTo(link("First"));
+    for (let turn = 0; turn < 3; turn++) frame();
+    expect(place).toHaveBeenCalledTimes(1);
+    box().scrollTop = 120;
+    frame();
+    expect(box().scrollTop).toBe(300);
+
+    fireEvent.keyDown(link("First"), { key: "ArrowUp" });
+    box().scrollTop = 120;
+    frame();
+    expect(box().scrollTop).toBe(120);
+
+    // Later it is somebody who scrolls.
+    tabTo(link("Second"));
+    for (let turn = 0; turn < 12; turn++) frame();
+    box().scrollTop = 120;
+    frame();
+    expect(box().scrollTop).toBe(120);
+  });
+
   it("does nothing for null and for a place that is no number", () => {
     const place = vi.fn<Place>().mockReturnValueOnce(null).mockReturnValueOnce(Number.NaN);
     render(<Cards place={place} />);

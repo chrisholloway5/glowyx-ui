@@ -1,0 +1,20 @@
+{
+  "title": "Boat with one sail, with room for a mark",
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[9.75, 2.25, 0.5], [9.75, 14.25, 0.5], [2.25, 14.25, 1]],
+      "close": true
+    },
+    {
+      "role": "body",
+      "points": [
+        [2.25, 17.25, 0.75],
+        [21.75, 17.25, 0.75],
+        [18.75, 21.75, 2.25],
+        [5.25, 21.75, 2.25]
+      ],
+      "close": true
+    }
+  ]
+}

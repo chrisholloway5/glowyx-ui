@@ -1,0 +1,10 @@
+{
+  "id": "numbers-one-two-three",
+  "title": "Digits",
+  "category": "math",
+  "tags": ["123", "count", "numeric", "format"],
+  "shapes": [
+    { "role": "line", "letters": ["123", 12, 6, 7.5] },
+    { "role": "line", "line": [3.75, 18.75, 20.25, 18.75] }
+  ]
+}

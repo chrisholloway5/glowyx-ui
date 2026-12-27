@@ -17,6 +17,7 @@ export type Item =
   | IconItem
   | HookItem
   | BlockItem
+  | TemplateItem
   | ThemeItem
   | StylesItem
   | FontItem
@@ -109,6 +110,13 @@ export interface ItemVariable {
   default: string;
   /** One sentence: what it changes. */
   description: string;
+  /**
+   * The `data-slot` of what the sentence speaks of, or of each such part. Default: the id, which is the
+   * root of the piece. A thing without a slot of its own is "<slot>><tag>", such as "seat-picker-seat>circle",
+   * and ">div" where nothing around it has one.
+   * A test sets the variable, and each part has to change in what the last word of the name says.
+   */
+  part?: string | Filled<string>;
 }
 
 interface Drawn extends WithPage, WithUsage {
@@ -153,14 +161,20 @@ export type PanelControl =
 /** What is done before a picture is taken. `press` and `hover` are accessible names, `after` is in milliseconds. */
 export interface PictureNotes {
   example?: string;
-  /** The button to press first, or `false` for none. */
+  /** The button to press first, or `false` for none. A checkbox, a link and the like will do as well. */
   press?: string | false;
+  /** What is typed into its first field, after `press` or `hover`. */
+  type?: string;
   hover?: string;
   after?: number;
   /** For what plays once as it appears, such as a text that arrives: the moment to show, in milliseconds. */
   during?: number;
   /** Shows the end of what is too long for a picture, and scrolls to the end of what scrolls. */
   end?: true;
+  /** Shows all of what is long, small as it is, or all of what else would fill the picture as a background. */
+  whole?: true;
+  /** The width of the window, in pixels, for what is another thing in a narrow one: a bar at the side, say. */
+  window?: number;
 }
 
 /** Its file: components/ui/<id>.tsx. */
@@ -229,12 +243,68 @@ export interface BlockItem extends WithPage {
   trades?: readonly Trade[];
   /** Each region, with the ids of the pieces in it. Without it the page lists what the files import. */
   builtWith?: Filled<{ region: string; components: Filled<string> }>;
+  /**
+   * The docs draw it in its place on a page, which is the default export of apps/docs/src/stages/<id>.tsx.
+   * For one that shows little alone: a header that says where on the page people are, say.
+   */
+  stage?: true;
+  /** For its pictures, where it opens with too little: the name of the button that opens what it is about. */
+  picture?: { press: string };
+  /** The code of its use, where it takes more than its one element inside `main`. */
+  usage?: string;
   /** What to change, and where. What stands between backticks is shown as code. */
   makeItYours: Filled<{ text: string; code?: string; lang?: "css" }>;
   keyboard?: readonly Key[];
   accessibility: string;
   motion?: string;
   exceptions?: readonly CheckException[];
+}
+
+/**
+ * A whole website or app to start a project with, in templates/<id>/ of the repository: a Next.js app that
+ * stands on the published package. The files of its sections are those of the sections' own pages, and
+ * `npm run sync` keeps them so. It's no component, so no count of components has it.
+ */
+export interface TemplateItem extends WithPage {
+  kind: "template";
+  category: "templates";
+  trades?: Filled<Trade>;
+  /** The version of the package that it came with: npm needs that one or a later one. */
+  since: `${number}.${number}.${number}`;
+  /** Its pages, the first one first, then as its menu has them. */
+  pages: Filled<TemplatePage>;
+  look: TemplateLook;
+  /** The ids of code that glowyx-ui doesn't hold, such as "feed-xml": it gets each as a file in lib/. */
+  libs?: Filled<string>;
+  /** What to change, and where. What stands between backticks is shown as code. */
+  makeItYours: Filled<{ text: string; code?: string; lang?: "css" }>;
+  accessibility: string;
+  motion?: string;
+  /**
+   * For one whose pages do much: the most that the scripts of its heaviest page may weigh, and `styles` the
+   * stylesheet of the whole site, in gzipped bytes.
+   */
+  size?: { limit: number; styles?: number; why: string };
+}
+
+export interface TemplatePage {
+  /** Its address, or for one of a kind that of an example: "/work/harbour-house". */
+  path: `/${string}`;
+  /** For a page that shows one of many things, and is told which in its address: that of an example, "?id=58211". */
+  query?: `?${string}`;
+  title: string;
+  /** What people can do there, in a sentence. */
+  does: string;
+  /** The ids of its sections, from the top down. None where it is made of components alone. */
+  sections: readonly string[];
+}
+
+/** What makes it look like itself: settings of the presets, and the fonts of a pairing. */
+export interface TemplateLook {
+  /** The id of a pairing. */
+  pairing: `font-pairing-${string}`;
+  /** What it gives ThemeProvider and ThemeScript as `defaultSettings`: the presets, where they aren't left alone. */
+  settings: Library.ThemeSettings;
 }
 
 /**
@@ -265,9 +335,12 @@ export interface StylesItem extends WithPage {
 
 /** The variable of a font for one script. Such a font stands beside the page's own, for some languages. */
 type ScriptVariable =
+  | "--font-adlam"
   | "--font-arabic"
   | "--font-armenian"
   | "--font-bengali"
+  | "--font-canadian-syllabics"
+  | "--font-cherokee"
   | "--font-chinese-simplified"
   | "--font-chinese-traditional"
   | "--font-devanagari"
@@ -277,19 +350,26 @@ type ScriptVariable =
   | "--font-gurmukhi"
   | "--font-hebrew"
   | "--font-japanese"
+  | "--font-javanese"
   | "--font-kannada"
   | "--font-khmer"
   | "--font-korean"
   | "--font-lao"
   | "--font-malayalam"
   | "--font-math"
+  | "--font-meetei-mayek"
   | "--font-myanmar"
   | "--font-oriya"
   | "--font-sinhala"
+  | "--font-syriac"
   | "--font-tamil"
   | "--font-telugu"
+  | "--font-thaana"
   | "--font-thai"
-  | "--font-urdu";
+  | "--font-tibetan"
+  | "--font-tifinagh"
+  | "--font-urdu"
+  | "--font-yi";
 
 /** An openly licensed family, or a pairing of some. It has no file: this is all there is. */
 export interface FontItem extends WithPage {
@@ -329,6 +409,8 @@ export interface FontItem extends WithPage {
     mono: string;
     /** For text in Arabic. */
     arabic?: string;
+    /** For text in one other script than Latin or Arabic: Devanagari, Thai, Japanese. */
+    script?: string;
   };
 }
 

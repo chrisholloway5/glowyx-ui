@@ -1,0 +1,14 @@
+{
+  "id": "cash-register-lock",
+  "title": "Cash register with lock",
+  "category": "payments",
+  "tags": [
+    "private checkout",
+    "locked checkout",
+    "protected checkout",
+    "secure checkout",
+    "private till",
+    "locked till"
+  ],
+  "shapes": [{ "part": "cash-register" }, { "part": "badge-lock" }]
+}

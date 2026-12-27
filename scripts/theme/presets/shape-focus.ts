@@ -20,6 +20,7 @@ export const states: Readonly<Record<string, string>> = {
   "has-focus-visible": ":has(:focus-visible)",
   "has-[:focus-visible]": ":has(:focus-visible)",
   "has-[>:focus-visible]": ":has(>:focus-visible)",
+  "has-[>input:focus-visible]": ":has(>input:focus-visible)",
   "has-[button:focus-visible]": ":has(button:focus-visible)",
   "has-[input:focus-visible]": ":has(input:focus-visible)",
   "has-[textarea:focus-visible]": ":has(textarea:focus-visible)",

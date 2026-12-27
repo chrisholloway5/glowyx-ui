@@ -1,0 +1,14 @@
+{
+  "id": "house-cog",
+  "title": "House settings",
+  "category": "home",
+  "tags": [
+    "home settings",
+    "configure home",
+    "manage home",
+    "home options",
+    "property settings",
+    "configure property"
+  ],
+  "shapes": [{ "part": "home-beside" }, { "part": "badge-gear" }]
+}

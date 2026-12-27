@@ -1,0 +1,17 @@
+{
+  "id": "smartphone-check",
+  "title": "Smartphone with check",
+  "category": "devices",
+  "tags": [
+    "mobile phone done",
+    "approved mobile phone",
+    "confirmed mobile phone",
+    "mobile phone complete",
+    "cell phone done",
+    "approved cell phone"
+  ],
+  "shapes": [
+    { "part": "smartphone" },
+    { "part": "badge-check", "inside": true, "scale": 1.25, "move": [-6.75, -6] }
+  ]
+}

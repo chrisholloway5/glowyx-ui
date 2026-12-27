@@ -142,6 +142,7 @@ export function Gallery() {
     "lightbox-mixed",
     "lightbox-controlled",
   ],
+  picture: { press: "A lighthouse" },
   exampleTitles: {
     "lightbox-single": "One picture in an article",
     "lightbox-captions-panel": "Long texts beside the pictures",
@@ -229,4 +230,19 @@ export function Gallery() {
     limit: 10000,
     why: "Swiping, zooming, turning, videos, thumbnails and the slideshow all belong to one viewer.",
   },
+  variables: [
+    {
+      name: "--glowyx-lightbox-thumb-size",
+      default: "3.5rem",
+      description: "How large a small picture in the strip is.",
+      part: "lightbox-thumbnail",
+    },
+    {
+      name: "--glowyx-lightbox-thumb-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 0.875)",
+      description: "The corner of a small picture in the strip.",
+      part: "lightbox-thumbnail",
+    },
+  ],
 } as const satisfies Item;

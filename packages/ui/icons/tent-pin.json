@@ -1,0 +1,14 @@
+{
+  "id": "tent-pin",
+  "title": "Tent with map pin",
+  "category": "outdoors",
+  "tags": [
+    "camping location",
+    "camping place",
+    "nearby camping",
+    "track camping",
+    "campsite location",
+    "campsite place"
+  ],
+  "shapes": [{ "part": "tent" }, { "part": "badge-pin" }]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "sign-max-weight",
+  "title": "Weight limit",
+  "category": "roads",
+  "tags": ["tonnes", "road sign", "traffic sign", "driving", "prohibited"],
+  "shapes": [{ "part": "disc" }, { "role": "cut", "letters": ["7T", 12, 9] }]
+}

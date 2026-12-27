@@ -1,0 +1,14 @@
+{
+  "id": "git-branch-check",
+  "title": "Git branch with check",
+  "category": "development",
+  "tags": [
+    "branch done",
+    "approved branch",
+    "confirmed branch",
+    "branch complete",
+    "version control done",
+    "approved version control"
+  ],
+  "shapes": [{ "part": "git-branch" }, { "part": "badge-check" }]
+}

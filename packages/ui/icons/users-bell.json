@@ -1,0 +1,18 @@
+{
+  "id": "users-bell",
+  "title": "Users with bell",
+  "category": "people",
+  "tags": [
+    "people reminder",
+    "people notification",
+    "people alarm",
+    "notify about people",
+    "team reminder",
+    "team notification"
+  ],
+  "shapes": [
+    { "part": "user-beside", "move": [6, 0] },
+    { "part": "user-beside", "clear": 1.5 },
+    { "part": "badge-bell" }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "flex-wrap",
+  "title": "Flex wrap",
+  "category": "layout",
+  "tags": ["css layout", "next line", "flow", "items"],
+  "mirror": true,
+  "shapes": [
+    { "role": "body", "rect": [2.25, 3.75, 4.5, 6, 1.5] },
+    { "role": "body", "rect": [9.75, 3.75, 4.5, 6, 1.5] },
+    { "role": "body", "rect": [2.25, 14.25, 4.5, 6, 1.5] },
+    {
+      "role": "line",
+      "points": [[17.25, 6.75], [21.75, 6.75], [21.75, 17.25], [10.5, 17.25]],
+      "r": 2.25
+    },
+    { "role": "line", "points": [[13.5, 14.25], [10.5, 17.25], [13.5, 20.25]] }
+  ]
+}

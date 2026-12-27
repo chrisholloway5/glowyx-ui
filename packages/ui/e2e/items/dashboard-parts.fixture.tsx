@@ -139,7 +139,7 @@ function Workshop({
         <DashboardCard
           title="Jobs by kind"
           footer={
-            <a href="#jobs" className="font-medium text-primary text-sm hover:underline">
+            <a href="#jobs" className="glowyx font-medium text-primary text-sm hover:underline">
               See all jobs
             </a>
           }
@@ -243,7 +243,7 @@ export function Refreshing() {
     setTimeout(() => setStatus(next), 300);
   };
   return (
-    <div className="w-full">
+    <div className="glowyx w-full">
       <Button variant="outline" onClick={() => load("error")}>
         Lose the connection
       </Button>

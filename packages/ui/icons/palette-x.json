@@ -1,0 +1,14 @@
+{
+  "id": "palette-x",
+  "title": "Palette with cross",
+  "category": "design",
+  "tags": [
+    "delete colors",
+    "cancel colors",
+    "colors failed",
+    "close colors",
+    "delete theme",
+    "cancel theme"
+  ],
+  "shapes": [{ "part": "palette" }, { "part": "badge-cross" }]
+}

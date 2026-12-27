@@ -1,0 +1,14 @@
+{
+  "id": "presentation-list",
+  "title": "Presentation with list",
+  "category": "work",
+  "tags": [
+    "slides list",
+    "slides contents",
+    "all slides",
+    "slides index",
+    "pitch list",
+    "pitch contents"
+  ],
+  "shapes": [{ "part": "board" }, { "part": "badge-list", "inside": true, "move": [-6.75, -9] }]
+}

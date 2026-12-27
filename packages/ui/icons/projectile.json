@@ -1,0 +1,14 @@
+{
+  "id": "projectile",
+  "title": "Path of a throw",
+  "category": "science",
+  "tags": ["trajectory", "parabola", "ballistics", "physics"],
+  "shapes": [
+    { "role": "line", "line": [2.25, 20.25, 21.75, 20.25] },
+    {
+      "role": "dot",
+      "path": "M2.75 15.5a1.25 1.25 0 1 1 2.5 0a1.25 1.25 0 1 1-2.5 0zM5.25 10.5a1.25 1.25 0 1 1 2.5 0a1.25 1.25 0 1 1-2.5 0zM8.75 7a1.25 1.25 0 1 1 2.5 0a1.25 1.25 0 1 1-2.5 0z"
+    },
+    { "role": "body", "circle": [16.5, 6.75, 3] }
+  ]
+}

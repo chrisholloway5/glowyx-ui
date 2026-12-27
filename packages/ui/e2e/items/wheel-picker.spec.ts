@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import { fingersOn } from "./fingers.js";
 import { itemPage } from "./page.js";
 
 const { open } = itemPage("wheel-picker");
@@ -87,6 +88,36 @@ test("goes round, and stands in the middle copy again at rest", { tag: "@engines
   await expect.poll(() => round.evaluate((box) => box.scrollTop)).toBe(start - 7 * 36);
 });
 
+test("a held key rolls it on for as long as it is held", { tag: "@engines" }, async ({ page }) => {
+  await open(page, "OnAPage");
+  const letters = column(page, "Letter");
+  const hold = (name: string, times: number) =>
+    column(page, name).evaluate(async (box, times) => {
+      const places: number[] = [];
+      for (let i = 0; i < times; i += 1) {
+        const press = { key: "ArrowDown", bubbles: true, cancelable: true, repeat: i > 0 };
+        box.dispatchEvent(new KeyboardEvent("keydown", press));
+        await new Promise((done) => setTimeout(done, 30));
+        places.push(box.scrollTop / 36);
+      }
+      return places;
+    }, times);
+  await letters.focus();
+  // The seventh press asks for the last letter, and the wheel is a row behind it at most.
+  expect((await hold("Letter", 7))[6]).toBeGreaterThanOrEqual(5.9);
+  await expect(told(page)).toHaveText("H");
+  expect(await inTheMiddle(page, "Letter")).toBe("H");
+  // Nothing comes after it, and the wheel stays.
+  for (const place of await hold("Letter", 4)) expect(place).toBeCloseTo(7, 1);
+
+  // One that goes round has no end: from H a hundred on is D.
+  await column(page, "Round").focus();
+  await hold("Round", 100);
+  // On a slow machine the presses come further apart than a row takes, and then it tells of some on its way.
+  await expect(told(page)).toHaveText(/^H .*\bD$/);
+  await expect.poll(() => inTheMiddle(page, "Round")).toBe("D");
+});
+
 test("the 31st rolls back to the 28th", async ({ page }) => {
   await open(page, "OnAPage");
   await column(page, "month").focus();
@@ -98,21 +129,14 @@ test("the 31st rolls back to the 28th", async ({ page }) => {
   await expect(told(page)).toHaveText("2026-02-28");
 });
 
-test("a roll stops under a finger, and tells nothing before it is lifted", async ({
-  page,
-  browserName,
-}) => {
-  test.skip(browserName !== "chromium", "fingers that move need Chromium's own protocol");
+test("a roll stops under a finger, and tells nothing before it is lifted", async ({ page }) => {
   await open(page, "OnAPage");
-  const cdp = await page.context().newCDPSession(page);
+  const glass = await fingersOn(page);
   const box = await column(page, "Letter").boundingBox();
   if (!box) throw new Error("no column");
   const x = box.x + box.width / 2;
   const touch = (type: "touchStart" | "touchMove" | "touchEnd", y?: number) =>
-    cdp.send("Input.dispatchTouchEvent", {
-      type,
-      touchPoints: y === undefined ? [] : [{ x, y }],
-    });
+    glass(type, y === undefined ? [] : [{ x, y }]);
   const y = box.y + 120;
   await touch("touchStart", y);
   for (let by = 10; by <= 90; by += 10) await touch("touchMove", y - by);
@@ -123,11 +147,7 @@ test("a roll stops under a finger, and tells nothing before it is lifted", async
   expect(await inTheMiddle(page, "Letter")).toBe(await told(page).textContent());
 });
 
-test("a finger on a wheel at its end doesn't pull the drawer around it", async ({
-  page,
-  browserName,
-}) => {
-  test.skip(browserName !== "chromium", "fingers that move need Chromium's own protocol");
+test("a finger on a wheel at its end doesn't pull the drawer around it", async ({ page }) => {
   await open(page, "InADrawer");
   const drawer = page.getByRole("dialog");
   const top = () => drawer.evaluate((panel) => Math.round(panel.getBoundingClientRect().top));
@@ -138,16 +158,13 @@ test("a finger on a wheel at its end doesn't pull the drawer around it", async (
   const start = await top();
   const box = await column(page, "Letter").boundingBox();
   if (!box) throw new Error("no column");
-  const cdp = await page.context().newCDPSession(page);
+  const glass = await fingersOn(page);
   const x = box.x + box.width / 2;
   for (let by = 0; by <= 80; by += 10) {
-    await cdp.send("Input.dispatchTouchEvent", {
-      type: by === 0 ? "touchStart" : "touchMove",
-      touchPoints: [{ x, y: box.y + 60 + by }],
-    });
+    await glass(by === 0 ? "touchStart" : "touchMove", [{ x, y: box.y + 60 + by }]);
   }
   expect(await top()).toBe(start);
-  await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  await glass("touchEnd", []);
   await expect(drawer).toBeVisible();
 });
 

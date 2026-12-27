@@ -32,7 +32,11 @@ export interface ScrollAnimationOptions {
 
 type Timeline = AnimationTimeline & { source: Element | null };
 /** Written out, because the types of older TypeScripts lack it, as Firefox lacks the thing. */
-type TimelineClass = new (options: { subject: Element; axis: "x" | "y" }) => Timeline;
+type TimelineClass = new (options: {
+  subject: Element;
+  axis: "x" | "y";
+  inset: string;
+}) => Timeline;
 const timelineClass = () => (globalThis as { ViewTimeline?: TimelineClass }).ViewTimeline;
 const lacksTimeline = () => !timelineClass();
 
@@ -50,7 +54,8 @@ const rangeAt = (edge: ScrollEdge) =>
 function ownTimeline(subject: Element, axis: "x" | "y"): Timeline | undefined {
   const ViewTimeline = timelineClass();
   if (!ViewTimeline) return undefined;
-  const timeline = new ViewTimeline({ subject, axis });
+  // By itself it leaves out the scroll-padding, which a page has below a bar, and placeInView doesn't.
+  const timeline = new ViewTimeline({ subject, axis, inset: "0px" });
   const scroller = findScroller(subject, axis) ?? pageOf(subject);
   return timeline.source === scroller ? timeline : undefined;
 }

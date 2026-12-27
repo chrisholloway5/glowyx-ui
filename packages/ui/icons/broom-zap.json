@@ -1,0 +1,14 @@
+{
+  "id": "broom-zap",
+  "title": "Broom with bolt",
+  "category": "cleaning",
+  "tags": [
+    "fast sweep",
+    "instant sweep",
+    "sweep power",
+    "sweep automation",
+    "fast clean up",
+    "instant clean up"
+  ],
+  "shapes": [{ "part": "broom" }, { "part": "badge-bolt" }]
+}

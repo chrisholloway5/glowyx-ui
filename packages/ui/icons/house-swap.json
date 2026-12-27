@@ -1,0 +1,14 @@
+{
+  "id": "house-swap",
+  "title": "House with two arrows",
+  "category": "home",
+  "tags": [
+    "transfer home",
+    "exchange home",
+    "swap home",
+    "replace home",
+    "transfer property",
+    "exchange property"
+  ],
+  "shapes": [{ "part": "home-beside" }, { "part": "badge-swap" }]
+}

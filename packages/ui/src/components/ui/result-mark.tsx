@@ -64,7 +64,11 @@ const marks: Record<Result, readonly Stroke[]> = {
 const seal =
   "M27.41 3.93A11.55 11.55 0 0 1 44.59 3.93 11.55 11.55 0 0 1 59.48 12.52 11.55 11.55 0 0 1 68.07 27.41 11.55 11.55 0 0 1 68.07 44.59 11.55 11.55 0 0 1 59.48 59.48 11.55 11.55 0 0 1 44.59 68.07 11.55 11.55 0 0 1 27.41 68.07 11.55 11.55 0 0 1 12.52 59.48 11.55 11.55 0 0 1 3.93 44.59 11.55 11.55 0 0 1 3.93 27.41 11.55 11.55 0 0 1 12.52 12.52 11.55 11.55 0 0 1 27.41 3.93Z";
 
-const sizeClasses = { sm: "size-12", md: "size-18", lg: "size-28" };
+const sizeClasses = {
+  sm: "size-(--glowyx-result-mark-size,--spacing(12))",
+  md: "size-(--glowyx-result-mark-size,--spacing(18))",
+  lg: "size-(--glowyx-result-mark-size,--spacing(28))",
+};
 
 /** The width of the mark's lines, on the grid. The ring's is half of it. */
 const lineWidths = { sm: 6, md: 6, lg: 4.5 };

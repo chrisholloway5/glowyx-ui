@@ -1,0 +1,14 @@
+{
+  "id": "road-clock",
+  "title": "Road with clock",
+  "category": "roads",
+  "tags": [
+    "road history",
+    "recent road",
+    "scheduled road",
+    "road time",
+    "street history",
+    "recent street"
+  ],
+  "shapes": [{ "part": "road" }, { "part": "badge-clock" }]
+}

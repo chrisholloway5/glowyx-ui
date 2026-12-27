@@ -1,0 +1,17 @@
+{
+  "id": "seal-minus",
+  "title": "Quality seal with minus",
+  "category": "shapes",
+  "tags": [
+    "remove quality seal",
+    "take away quality seal",
+    "fewer quality seal",
+    "less quality seal",
+    "remove award badge",
+    "take away award badge"
+  ],
+  "shapes": [
+    { "part": "seal" },
+    { "part": "badge-minus", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

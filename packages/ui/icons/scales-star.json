@@ -1,0 +1,14 @@
+{
+  "id": "scales-star",
+  "title": "Scales with star",
+  "category": "law",
+  "tags": [
+    "favorite law",
+    "featured law",
+    "best law",
+    "rate law",
+    "favorite justice",
+    "featured justice"
+  ],
+  "shapes": [{ "part": "scales-beside" }, { "part": "badge-star" }]
+}

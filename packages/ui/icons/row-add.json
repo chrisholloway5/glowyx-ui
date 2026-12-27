@@ -1,0 +1,13 @@
+{
+  "id": "row-add",
+  "title": "Add row",
+  "category": "layout",
+  "tags": ["table", "insert row", "below", "cells"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 3.75, 19.5, 7.5, 2.25] },
+    { "role": "cut", "line": [8.25, 3.75, 8.25, 11.25] },
+    { "role": "cut", "line": [15.75, 3.75, 15.75, 11.25] },
+    { "role": "line", "line": [12, 14.25, 12, 20.25] },
+    { "role": "line", "line": [9, 17.25, 15, 17.25] }
+  ]
+}

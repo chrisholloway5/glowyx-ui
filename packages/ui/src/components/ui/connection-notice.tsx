@@ -423,9 +423,9 @@ const tones = {
 
 const places = {
   // Under what is fixed to the edge already, such as the header, and clear of a phone's camera.
-  top: "top-[calc(max(var(--glowyx-inset-top,0px),env(safe-area-inset-top,0px))+0.75rem)] starting:-translate-y-2",
+  top: "top-[calc(max(var(--glowyx-inset-top,0px),env(safe-area-inset-top,0px))+0.75rem)] starting:translate-x-0 starting:-translate-y-2",
   bottom:
-    "bottom-[calc(max(var(--glowyx-inset-bottom,0px),env(safe-area-inset-bottom,0px))+0.75rem)] starting:translate-y-2",
+    "bottom-[calc(max(var(--glowyx-inset-bottom,0px),env(safe-area-inset-bottom,0px))+0.75rem)] starting:translate-x-0 starting:translate-y-2",
 };
 
 type NoticeProps = Omit<ComponentPropsWithoutRef<"section">, "children"> &

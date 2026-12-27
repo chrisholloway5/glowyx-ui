@@ -26,7 +26,7 @@ import { Button } from "./button.js";
 
 const frameClasses = [
   // relative holds hidden text, or it would escape a box that scrolls.
-  "relative flex flex-wrap items-center gap-x-2 px-(--glowyx-input-group-inset) has-[>textarea]:items-start",
+  "relative flex flex-wrap items-center gap-x-(--glowyx-input-group-gap,--spacing(2)) px-(--glowyx-input-group-inset) has-[>textarea]:items-start",
   fieldClasses.box,
   fieldClasses.frameStates,
   // The shared states ask for an input, which a textarea isn't.
@@ -152,7 +152,13 @@ export const InputGroup = forwardRef<HTMLElement, InputGroupProps>(function Inpu
       {usePart(
         "div",
         "input-group",
-        cn(frameClasses, frameSizes[size], fieldClasses.text[size], fieldVariants[variant]),
+        cn(
+          frameClasses,
+          frameSizes[size],
+          fieldClasses.text[size],
+          fieldVariants[variant],
+          "rounded-(--glowyx-input-group-radius,var(--glowyx-fields-corner,var(--glowyx-radius-field,--theme(--radius-md))))",
+        ),
         props,
         ref,
         {

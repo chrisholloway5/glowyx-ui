@@ -144,6 +144,7 @@ export default {
     "country-select-multiple",
     "country-select-form",
   ],
+  picture: { press: "Country of residence" },
   exampleTitles: {
     "country-select-first": "Likely countries on top",
     "country-select-currency": "Currencies",

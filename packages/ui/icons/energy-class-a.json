@@ -1,0 +1,15 @@
+{
+  "id": "energy-class-a",
+  "title": "Energy class A",
+  "category": "energy",
+  "tags": ["a", "efficiency label", "appliance rating", "best"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[2.25, 5.25], [15, 5.25], [21.75, 12], [15, 18.75], [2.25, 18.75]],
+      "close": true,
+      "r": 1.5
+    },
+    { "role": "cut", "letters": ["A", 9, 8.25, 7.5] }
+  ]
+}

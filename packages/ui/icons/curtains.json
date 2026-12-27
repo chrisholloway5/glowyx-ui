@@ -1,7 +1,7 @@
 {
   "id": "curtains",
   "title": "Curtains",
-  "category": "home",
+  "category": "furniture",
   "tags": ["blinds", "window", "drapes", "shade"],
   "shapes": [
     {

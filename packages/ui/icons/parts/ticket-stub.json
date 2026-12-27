@@ -1,0 +1,11 @@
+{
+  "title": "Ticket with its stub, with room for a mark",
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M5.25 5.25h13.5a3 3 0 0 1 3 3v1.5a2.25 2.25 0 0 0 0 4.5v1.5a3 3 0 0 1-3 3h-13.5a3 3 0 0 1-3-3v-1.5a2.25 2.25 0 0 0 0-4.5v-1.5a3 3 0 0 1 3-3z"
+    },
+    { "role": "cut", "line": [6.75, 8.25, 6.75, 8.75] },
+    { "role": "cut", "line": [6.75, 15.25, 6.75, 15.75] }
+  ]
+}

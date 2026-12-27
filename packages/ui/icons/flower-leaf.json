@@ -1,0 +1,14 @@
+{
+  "id": "flower-leaf",
+  "title": "Flower with leaf",
+  "category": "plants",
+  "tags": [
+    "green flower",
+    "eco flower",
+    "sustainable flower",
+    "natural flower",
+    "green blossom",
+    "eco blossom"
+  ],
+  "shapes": [{ "part": "flower" }, { "part": "badge-leaf" }]
+}

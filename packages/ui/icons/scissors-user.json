@@ -1,0 +1,7 @@
+{
+  "id": "scissors-user",
+  "title": "Scissors with person",
+  "category": "design",
+  "tags": ["my cut", "assigned cut", "cut owner", "personal cut", "my haircut", "assigned haircut"],
+  "shapes": [{ "part": "scissors-beside" }, { "part": "badge-user" }]
+}

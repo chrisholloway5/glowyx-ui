@@ -1,0 +1,17 @@
+{
+  "id": "phone-info",
+  "title": "Phone with info",
+  "category": "calls",
+  "tags": [
+    "about call",
+    "call details",
+    "call information",
+    "more about call",
+    "about telephone",
+    "telephone details"
+  ],
+  "shapes": [
+    { "part": "phone" },
+    { "part": "badge-info", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

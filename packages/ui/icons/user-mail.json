@@ -1,0 +1,14 @@
+{
+  "id": "user-mail",
+  "title": "User with envelope",
+  "category": "people",
+  "tags": [
+    "person by mail",
+    "email person",
+    "person newsletter",
+    "send person by post",
+    "account by mail",
+    "email account"
+  ],
+  "shapes": [{ "part": "user" }, { "part": "badge-mail" }]
+}

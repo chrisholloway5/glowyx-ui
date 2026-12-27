@@ -15,6 +15,7 @@ import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import { useHydrated } from "../../hooks/use-hydrated.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
+import { hostInText } from "../../lib/host-in-text.js";
 import { formatClock, spokenTime } from "../../lib/media-time.js";
 import { safeUrl, sourceHost } from "../../lib/safe-url.js";
 import { Image } from "./image.js";
@@ -183,7 +184,7 @@ export const VideoEmbed = forwardRef<HTMLElement, VideoEmbedProps>(function Vide
   };
 
   const host = sourceHost(src);
-  const line = notice === undefined ? host && words.notice(host, kind) : notice;
+  const line = notice === undefined ? host && hostInText(words.notice(host, kind), [host]) : notice;
   const hasNotice = !refused && allowed !== true && line !== false && line != null && line !== "";
   const hasLength = duration !== undefined && Number.isFinite(duration) && duration > 0;
   const Mark = markIcons[kind];
@@ -194,7 +195,7 @@ export const VideoEmbed = forwardRef<HTMLElement, VideoEmbedProps>(function Vide
     "div",
     "video-embed",
     cn(
-      "@container/video-embed relative isolate grid w-full min-w-0 grid-cols-[minmax(0,1fr)] grid-rows-[1fr_auto_1fr] overflow-hidden rounded-xl bg-muted [print-color-adjust:exact]",
+      "@container/video-embed relative isolate grid w-full min-w-0 grid-cols-[minmax(0,1fr)] grid-rows-[1fr_auto_1fr] overflow-hidden rounded-(--glowyx-video-embed-radius,--theme(--radius-xl)) bg-muted [print-color-adjust:exact]",
       // The outline is for forced colours, which take the ring away. The button's own is cut off by the box.
       "has-[>[data-slot=video-embed-button]:focus-visible]:outline-hidden has-[>[data-slot=video-embed-button]:focus-visible]:ring-(length:--glowyx-ring-width,3px) has-[>[data-slot=video-embed-button]:focus-visible]:ring-ring has-[>[data-slot=video-embed-button]:focus-visible]:ring-offset-[length:var(--glowyx-ring-offset,2px)] has-[>[data-slot=video-embed-button]:focus-visible]:ring-offset-background",
       "forced-colors:border",
@@ -219,7 +220,7 @@ export const VideoEmbed = forwardRef<HTMLElement, VideoEmbedProps>(function Vide
               }}
               className="peer/press absolute inset-0 z-1 cursor-(--glowyx-cursor-action,pointer) rounded-[inherit] focus-visible:outline-hidden"
             >
-              <span data-slot="video-embed-name" className="sr-only">
+              <span data-slot="video-embed-name" className="sr-only" suppressHydrationWarning>
                 {words.button(title, kind, hasLength ? spokenTime(duration, spoken) : undefined)}
               </span>
             </a>
@@ -267,7 +268,7 @@ export const VideoEmbed = forwardRef<HTMLElement, VideoEmbedProps>(function Vide
             aria-hidden="true"
             data-slot="video-embed-mark"
             className={cn(
-              "pointer-events-none col-start-1 row-start-2 flex min-h-14 items-center justify-center gap-2 self-center justify-self-center bg-primary font-medium text-primary-foreground text-sm print:hidden",
+              "pointer-events-none col-start-1 row-start-2 flex min-h-14 items-center justify-center gap-2 self-center justify-self-center bg-(--glowyx-video-embed-fill,--theme(--color-primary)) font-medium text-primary-foreground text-sm print:hidden",
               "shadow-[0_0_2rem_color-mix(in_oklab,var(--glow-1,--theme(--color-primary))_55%,transparent)] transition-[scale,box-shadow] duration-150 motion-reduce:transition-none",
               "peer-hover/press:scale-105 peer-hover/press:shadow-[0_0_3rem_color-mix(in_oklab,var(--glow-1,--theme(--color-primary))_80%,transparent)] motion-reduce:peer-hover/press:scale-100",
               "rounded-full forced-colors:border [&_svg]:size-5",

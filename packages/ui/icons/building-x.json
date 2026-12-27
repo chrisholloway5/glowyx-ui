@@ -1,0 +1,14 @@
+{
+  "id": "building-x",
+  "title": "Building with cross",
+  "category": "buildings",
+  "tags": [
+    "delete company",
+    "cancel company",
+    "company failed",
+    "close company",
+    "delete office",
+    "cancel office"
+  ],
+  "shapes": [{ "part": "building" }, { "part": "badge-cross" }]
+}

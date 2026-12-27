@@ -1,0 +1,14 @@
+{
+  "id": "burger-home",
+  "title": "Burger with house",
+  "category": "food",
+  "tags": [
+    "home hamburger",
+    "hamburger at home",
+    "household hamburger",
+    "house hamburger",
+    "home fast food",
+    "fast food at home"
+  ],
+  "shapes": [{ "part": "burger-beside" }, { "part": "badge-home" }]
+}

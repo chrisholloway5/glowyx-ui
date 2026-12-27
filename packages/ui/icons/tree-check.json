@@ -1,0 +1,14 @@
+{
+  "id": "tree-check",
+  "title": "Tree with check",
+  "category": "plants",
+  "tags": [
+    "tree done",
+    "approved tree",
+    "confirmed tree",
+    "tree complete",
+    "forest done",
+    "approved forest"
+  ],
+  "shapes": [{ "part": "tree" }, { "part": "badge-check" }]
+}

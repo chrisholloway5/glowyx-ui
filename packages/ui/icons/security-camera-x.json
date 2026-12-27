@@ -1,0 +1,14 @@
+{
+  "id": "security-camera-x",
+  "title": "Security camera with cross",
+  "category": "security",
+  "tags": [
+    "delete surveillance camera",
+    "cancel surveillance camera",
+    "surveillance camera failed",
+    "close surveillance camera",
+    "delete cctv",
+    "cancel cctv"
+  ],
+  "shapes": [{ "part": "security-camera" }, { "part": "badge-cross" }]
+}

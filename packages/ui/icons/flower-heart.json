@@ -1,0 +1,14 @@
+{
+  "id": "flower-heart",
+  "title": "Flower with heart",
+  "category": "plants",
+  "tags": [
+    "loved flower",
+    "liked flower",
+    "flower wishlist",
+    "health flower",
+    "loved blossom",
+    "liked blossom"
+  ],
+  "shapes": [{ "part": "flower" }, { "part": "badge-heart" }]
+}

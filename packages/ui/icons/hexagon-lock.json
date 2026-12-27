@@ -1,0 +1,17 @@
+{
+  "id": "hexagon-lock",
+  "title": "Hexagon with lock",
+  "category": "shapes",
+  "tags": [
+    "private hexagon",
+    "locked hexagon",
+    "protected hexagon",
+    "secure hexagon",
+    "private block",
+    "locked block"
+  ],
+  "shapes": [
+    { "part": "hexagon" },
+    { "part": "badge-lock", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

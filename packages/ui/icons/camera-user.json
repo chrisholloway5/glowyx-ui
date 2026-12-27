@@ -1,0 +1,14 @@
+{
+  "id": "camera-user",
+  "title": "Camera with person",
+  "category": "photography",
+  "tags": [
+    "my photo camera",
+    "assigned photo camera",
+    "photo camera owner",
+    "personal photo camera",
+    "my photos",
+    "assigned photos"
+  ],
+  "shapes": [{ "part": "camera" }, { "part": "badge-user" }]
+}

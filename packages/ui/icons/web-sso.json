@@ -1,0 +1,7 @@
+{
+  "id": "web-sso",
+  "title": "Single sign-on",
+  "category": "development",
+  "tags": ["sso", "log in once", "account", "identity", "saml"],
+  "shapes": [{ "part": "window-top" }, { "role": "cut", "letters": ["SSO", 12, 14.25] }]
+}

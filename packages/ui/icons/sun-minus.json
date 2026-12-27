@@ -1,0 +1,14 @@
+{
+  "id": "sun-minus",
+  "title": "Sun with minus",
+  "category": "weather",
+  "tags": [
+    "remove sun",
+    "take away sun",
+    "fewer sun",
+    "less sun",
+    "remove daylight",
+    "take away daylight"
+  ],
+  "shapes": [{ "part": "sun" }, { "part": "badge-minus" }]
+}

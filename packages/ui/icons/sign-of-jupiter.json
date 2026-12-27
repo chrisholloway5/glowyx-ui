@@ -1,0 +1,10 @@
+{
+  "id": "sign-of-jupiter",
+  "title": "Sign of Jupiter",
+  "category": "space",
+  "tags": ["jupiter", "planet", "astronomy", "astrology"],
+  "shapes": [
+    { "role": "line", "path": "M5.25 7.5a3.75 3.75 0 0 1 7.5 0c0 3.75-3 6-7.5 8.25h13.5" },
+    { "role": "line", "line": [15.75, 9, 15.75, 20.25] }
+  ]
+}

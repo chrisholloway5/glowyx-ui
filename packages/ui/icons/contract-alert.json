@@ -1,0 +1,14 @@
+{
+  "id": "contract-alert",
+  "title": "Contract with alert",
+  "category": "business",
+  "tags": [
+    "agreement warning",
+    "agreement problem",
+    "agreement error",
+    "check agreement",
+    "contract warning",
+    "contract problem"
+  ],
+  "shapes": [{ "part": "contract" }, { "part": "badge-alert" }]
+}

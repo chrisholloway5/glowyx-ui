@@ -1,0 +1,15 @@
+{
+  "id": "bag-undo",
+  "title": "Shopping bag with arrow back",
+  "category": "commerce",
+  "tags": [
+    "restore purchase",
+    "undo purchase",
+    "return purchase",
+    "revert purchase",
+    "restore order",
+    "undo order"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "bag" }, { "part": "badge-undo" }]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "hexagon-star",
+  "title": "Hexagon with star",
+  "category": "shapes",
+  "tags": [
+    "favorite hexagon",
+    "featured hexagon",
+    "best hexagon",
+    "rate hexagon",
+    "favorite block",
+    "featured block"
+  ],
+  "shapes": [
+    { "part": "hexagon" },
+    { "part": "badge-star", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

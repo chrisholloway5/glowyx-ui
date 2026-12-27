@@ -1,0 +1,12 @@
+{
+  "id": "math-ceiling",
+  "title": "Round up",
+  "category": "math",
+  "tags": ["ceiling function", "whole number", "integer", "rounding"],
+  "shapes": [
+    { "role": "line", "points": [[7.5, 3.75], [3.75, 3.75], [3.75, 20.25]] },
+    { "role": "line", "points": [[16.5, 3.75], [20.25, 3.75], [20.25, 20.25]] },
+    { "role": "line", "line": [8.25, 9.75, 15.75, 17.25] },
+    { "role": "line", "line": [15.75, 9.75, 8.25, 17.25] }
+  ]
+}

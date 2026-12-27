@@ -1,0 +1,14 @@
+{
+  "id": "lock-plus",
+  "title": "Lock with plus",
+  "category": "security",
+  "tags": [
+    "add password",
+    "new password",
+    "create password",
+    "extra password",
+    "add access",
+    "new access"
+  ],
+  "shapes": [{ "part": "lock" }, { "part": "badge-plus" }]
+}

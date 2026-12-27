@@ -1,0 +1,10 @@
+{
+  "id": "math-parallel",
+  "title": "Parallel to",
+  "category": "math",
+  "tags": ["geometry", "lines", "never meet", "sign"],
+  "shapes": [
+    { "role": "line", "line": [5.25, 20.25, 11.25, 3.75] },
+    { "role": "line", "line": [12.75, 20.25, 18.75, 3.75] }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "calendar-day-23",
+  "title": "23rd of the month",
+  "category": "time",
+  "tags": ["23", "day 23", "date 23", "23rd day"],
+  "shapes": [{ "part": "calendar" }, { "role": "cut", "letters": ["23", 12, 12.75] }]
+}

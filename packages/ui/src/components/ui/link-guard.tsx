@@ -14,6 +14,7 @@ import {
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { buttonVariants } from "../../lib/button-variants.js";
+import { hostInText } from "../../lib/host-in-text.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { safeUrl } from "../../lib/safe-url.js";
 import {
@@ -356,7 +357,9 @@ export const LinkGuardDialog = forwardRef<HTMLDivElement, LinkGuardDialogProps>(
             <AlertDialogTitle>{blocked ? words.blockedTitle : words.title}</AlertDialogTitle>
             <AlertDialogDescription render={<div />} className="flex flex-col gap-4">
               {/* The warning has the host in it, and says more. */}
-              {!asked?.named && <p>{blocked ? words.blocked : words.leadsTo(host)}</p>}
+              {!asked?.named && (
+                <p>{blocked ? words.blocked : hostInText(words.leadsTo(host), [host])}</p>
+              )}
               {(asked?.named || asked?.lookalike) && (
                 <InlineMessage
                   tone="warning"
@@ -364,7 +367,9 @@ export const LinkGuardDialog = forwardRef<HTMLDivElement, LinkGuardDialogProps>(
                   data-slot="link-guard-warning"
                   className="font-medium text-foreground first:mt-1"
                 >
-                  {asked.named ? words.mismatch(asked.named, host) : words.lookalike}
+                  {asked.named
+                    ? hostInText(words.mismatch(asked.named, host), [asked.named, host])
+                    : words.lookalike}
                 </InlineMessage>
               )}
               <ScrollBox
@@ -411,7 +416,7 @@ function Answers({ guard, words, host, cancel }: AnswersProps) {
         <Label className="wrap-anywhere items-start font-normal leading-5">
           <Checkbox checked={always} onCheckedChange={setAlways} className="mt-0.5" />
           <span data-slot="link-guard-trust" className="min-w-0">
-            {words.trust(host)}
+            {hostInText(words.trust(host), [host])}
           </span>
         </Label>
       )}

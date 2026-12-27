@@ -1,0 +1,14 @@
+{
+  "id": "gem-minus",
+  "title": "Gem with minus",
+  "category": "games",
+  "tags": [
+    "remove gem",
+    "take away gem",
+    "fewer gem",
+    "less gem",
+    "remove jewel",
+    "take away jewel"
+  ],
+  "shapes": [{ "part": "gem" }, { "part": "badge-minus" }]
+}

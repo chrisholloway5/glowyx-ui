@@ -1,0 +1,14 @@
+{
+  "id": "lock-key",
+  "title": "Lock with key",
+  "category": "security",
+  "tags": [
+    "password access",
+    "password permission",
+    "unlock password",
+    "password credentials",
+    "access access",
+    "access permission"
+  ],
+  "shapes": [{ "part": "lock" }, { "part": "badge-key" }]
+}

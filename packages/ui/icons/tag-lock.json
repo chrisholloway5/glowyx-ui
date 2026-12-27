@@ -1,0 +1,14 @@
+{
+  "id": "tag-lock",
+  "title": "Tag with lock",
+  "category": "offers",
+  "tags": [
+    "private label",
+    "locked label",
+    "protected label",
+    "secure label",
+    "private price tag",
+    "locked price tag"
+  ],
+  "shapes": [{ "part": "tag" }, { "part": "badge-lock" }]
+}

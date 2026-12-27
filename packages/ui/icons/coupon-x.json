@@ -1,0 +1,14 @@
+{
+  "id": "coupon-x",
+  "title": "Coupon with cross",
+  "category": "offers",
+  "tags": [
+    "delete voucher",
+    "cancel voucher",
+    "voucher failed",
+    "close voucher",
+    "delete promo code",
+    "cancel promo code"
+  ],
+  "shapes": [{ "part": "coupon-beside" }, { "part": "badge-cross" }]
+}

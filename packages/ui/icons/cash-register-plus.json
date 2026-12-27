@@ -1,0 +1,14 @@
+{
+  "id": "cash-register-plus",
+  "title": "Cash register with plus",
+  "category": "payments",
+  "tags": [
+    "add checkout",
+    "new checkout",
+    "create checkout",
+    "extra checkout",
+    "add till",
+    "new till"
+  ],
+  "shapes": [{ "part": "cash-register" }, { "part": "badge-plus" }]
+}

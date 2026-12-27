@@ -1,0 +1,14 @@
+{
+  "id": "crown-alert",
+  "title": "Crown with alert",
+  "category": "favorites",
+  "tags": [
+    "crown warning",
+    "crown problem",
+    "crown error",
+    "check crown",
+    "premium warning",
+    "premium problem"
+  ],
+  "shapes": [{ "part": "crown" }, { "part": "badge-alert" }]
+}

@@ -15,6 +15,8 @@ import {
   npmSnippet,
   rulesSnippet,
 } from "../site/fonts/install.ts";
+import type { HelperRow } from "../site/helpers/rows.ts";
+import { CHANGELOG } from "./changelog.ts";
 import { copiedFrom } from "./copied.ts";
 import type {
   BlockItem,
@@ -25,15 +27,17 @@ import type {
   Note,
   PageItem,
   StylesItem,
+  TemplateItem,
   ThemeItem,
 } from "./item.ts";
 import { categories, hasPage, isDrawn, itemHref, themeSort } from "./kinds.ts";
-import { isNew, isReleased, notOnNpm, onNpm } from "./on-npm.ts";
+import { isNew, isReleased, notOnNpm, npmVersion, onNpm } from "./on-npm.ts";
 import type { SitePage } from "./pages.ts";
 import { readRepo, repoRoot } from "./repo.ts";
 import { GITHUB_URL, REGISTRY_URL, SITE_URL, sourceUrl } from "./site.ts";
 import { usageSnippet } from "./snippets.ts";
 import { sourceOf } from "./source-file.ts";
+import { isOut, liveHref, notOutYet, startCommand, zipHref } from "./templates.ts";
 import { twinUrl } from "./twins.ts";
 import type { PropRow, PropsTable } from "./types.ts";
 
@@ -254,12 +258,17 @@ function blockCode(id: string): string[] {
     .map((name) => readRepo(`${folder}/${name}`));
 }
 
+const changes = (all: BlockItem["makeItYours"]): Parts => [
+  "## Make it yours",
+  ...all.flatMap(({ text, code, lang }) => [text, ...(code ? [fence(lang ?? "tsx", code)] : [])]),
+];
+
 const block = (item: BlockItem): Parts => {
   const name = pascal(item.id);
   const { packages } = neededFor(item.id, blockCode(item.id));
   return [
     "## Installation",
-    "The CLI copies the template's files into `components/` and the components they use beside them:",
+    "The CLI copies the section's files into `components/` and the components they use beside them:",
     fence("bash", add([item.id])),
     COPY_NEEDS,
     ...OUR_THEME,
@@ -270,7 +279,8 @@ const block = (item: BlockItem): Parts => {
     "## Usage",
     fence(
       "tsx",
-      `import { ${name} } from "@/components/${item.id}/${item.id}";\n\nexport default function Page() {\n  return (\n    <main>\n      <${name} />\n    </main>\n  );\n}`,
+      item.usage ??
+        `import { ${name} } from "@/components/${item.id}/${item.id}";\n\nexport default function Page() {\n  return (\n    <main>\n      <${name} />\n    </main>\n  );\n}`,
     ),
     "## Built with",
     item.builtWith
@@ -278,16 +288,44 @@ const block = (item: BlockItem): Parts => {
           item.builtWith.map(({ region, components }) => `${region}: ${words(links(components))}`),
         )
       : `${words(links((files[item.id] ?? []).map(stem)))}.`,
-    "## Make it yours",
-    ...item.makeItYours.flatMap(({ text, code, lang }) => [
-      text,
-      ...(code ? [fence(lang ?? "tsx", code)] : []),
-    ]),
+    ...changes(item.makeItYours),
     ...notes(item.notes),
     ...accessibility(item.accessibility, item.keyboard),
     ...motion(item.motion),
   ];
 };
+
+const template = (item: TemplateItem): Parts => [
+  "## Start with it",
+  ...(isOut(item)
+    ? [
+        "It is a Next.js app with TypeScript and Tailwind CSS. This puts it into a folder of its own, here `my-site`, and installs what it needs:",
+        fence("bash", startCommand(item)),
+        `Or download it as a ZIP file, unpack it, and run \`npm install\` in its folder: ${SITE_URL}${zipHref(item)}`,
+        "Then `npm run dev` starts it. It needs no key, no account and no server.",
+      ]
+    : [
+        `${notOutYet(item)} From then on, one command makes a project of your own from it. Until then, copy the sections that it is made of into an app:`,
+        fence("bash", add([...new Set(item.pages.flatMap(({ sections }) => [...sections]))])),
+        COPY_NEEDS,
+      ]),
+  "## Its pages",
+  `Each of them live: ${SITE_URL}${liveHref(item)}`,
+  list(
+    item.pages.map(
+      ({ title, path, does, sections }) =>
+        `${title} (\`${path}\`): ${does}${sections.length > 0 ? ` Its sections: ${words(links(sections))}.` : ""}`,
+    ),
+  ),
+  "## Its look",
+  `The fonts of ${links([item.look.pairing])[0]}, and these settings of the theme, which stand in \`content/look.ts\`:`,
+  fence("json", JSON.stringify(item.look.settings, null, 2)),
+  ...changes(item.makeItYours),
+  "## Licence",
+  `MIT, like all of Glowyx UI: ${sourceUrl("LICENSE")}. Its fonts have licences of their own, which their pages name.`,
+  ...accessibility(item.accessibility),
+  ...motion(item.motion),
+];
 
 /** The CSS of a theme, a preset, a mode or a style. What stands over it is for whoever changes it in the repository. */
 const themeFile = (item: ThemeItem | StylesItem) =>
@@ -386,11 +424,15 @@ const font = (item: FontItem): Parts => {
       ? [
           "## Its fonts",
           list(
-            (["heading", "body", "mono", "arabic"] as const).flatMap((job) => {
+            (["heading", "body", "mono", "arabic", "script"] as const).flatMap((job) => {
               const id = pairing[job];
-              const name = { heading: "Headings", body: "Text", mono: "Code", arabic: "Arabic" }[
-                job
-              ];
+              const name = {
+                heading: "Headings",
+                body: "Text",
+                mono: "Code",
+                arabic: "Arabic",
+                script: fontsById.get(id ?? "")?.about?.scripts[0],
+              }[job];
               return id ? [`${name}: ${links([id])[0]}`] : [];
             }),
           ),
@@ -436,6 +478,7 @@ function partsOf(item: PageItem): Parts {
   if (isDrawn(item)) return drawn(item);
   if (item.kind === "hook") return hook(item);
   if (item.kind === "block") return block(item);
+  if (item.kind === "template") return template(item);
   if (item.kind === "font") return font(item);
   return "examples" in item ? styles(item) : theme(item);
 }
@@ -459,7 +502,8 @@ export function pieceMarkdown(item: PageItem): string {
 /** One line for a piece in a list: its name, which leads to its Markdown, and what it is for. */
 function pieceLine(item: PageItem): string {
   const inPackage = isDrawn(item) || item.kind === "hook";
-  const missing = inPackage && isNew(item.id) ? " Not in the version on npm yet." : "";
+  const isMissing = item.kind === "template" ? !isOut(item) : inPackage && isNew(item.id);
+  const missing = isMissing ? " Not in the version on npm yet." : "";
   return `[${item.title}](${twinUrl(itemHref(item))}): ${item.description}${missing}`;
 }
 
@@ -481,27 +525,63 @@ export function listMarkdown(
   ]);
 }
 
-/** The page of all drawn icons as Markdown: how to import one, and the name of each. */
-export function iconsMarkdown(
-  { title, description, path }: SitePage,
-  drawings: readonly { id: string; category: string; tags: readonly string[] }[],
-): string {
-  const groups = Object.entries(iconGroups).map(([id, { title: name }]) => {
-    const own = drawings.filter(({ category }) => category === id);
-    return [
-      `## ${name}`,
-      list(own.map((each) => `${pascal(each.id)}Icon: ${each.tags.join(", ")}`)),
-    ];
-  });
+const ICONS = "/docs/icons/";
+
+/** The page of all drawn icons as Markdown: how to import one, and where the names of each category are. */
+export function iconsMarkdown({ title, description, path }: SitePage): string {
+  const groups = Object.entries(iconGroups).map(
+    ([id, { title: name, count }]) => `[${name}](${twinUrl(`${ICONS}${id}/`)}): ${count} icons`,
+  );
   return textOf([
     `# ${title}`,
     description,
     list([`Page: ${SITE_URL}${path}`]),
-    "Each icon comes in five styles, and each style is a component. The lists below name the outline ones. The others have the style's name before the word `Icon`: `CalendarIcon`, `CalendarThinIcon`, `CalendarBoldIcon`, `CalendarSolidIcon`, `CalendarDuotoneIcon`.",
+    "Each icon comes in five styles, and each style is a component. The files below name the outline ones. The others have the style's name before the word `Icon`: `CalendarIcon`, `CalendarThinIcon`, `CalendarBoldIcon`, `CalendarSolidIcon`, `CalendarDuotoneIcon`.",
     fence("bash", "npm install glowyx-ui"),
     fence("tsx", 'import { CalendarIcon } from "glowyx-ui/icons/calendar";'),
     "The path is the icon's name in small letters with hyphens. `glowyx-ui/icons` has all of them.",
-    ...groups.flat(),
+    "## Categories",
+    "Each leads to the names of its icons and what they are for.",
+    list(groups),
+  ]);
+}
+
+/** The page of one category of icons as Markdown: the name of each, and other words for it. */
+export function iconCategoryMarkdown(
+  { title, description, path }: SitePage,
+  drawings: readonly { id: string; tags: readonly string[] }[],
+): string {
+  return textOf([
+    `# ${title}`,
+    description,
+    list([`Page: ${SITE_URL}${path}`, `How to import one: ${twinUrl(ICONS)}`]),
+    list(drawings.map(({ id, tags }) => `${pascal(id)}Icon: ${tags.join(", ")}`)),
+  ]);
+}
+
+/** The page of helper functions as Markdown: each file with its names, and its source, which says the rest. */
+export function helpersMarkdown(
+  { title, description, path }: SitePage,
+  rows: readonly HelperRow[],
+): string {
+  const [first] = rows;
+  return textOf([
+    `# ${title}`,
+    description,
+    list([`Page: ${SITE_URL}${path}`, `Setup: ${twinUrl("/docs/getting-started/")}`]),
+    ...(first
+      ? [
+          "Import them from the package, or copy the file by its name in the registry:",
+          fence("ts", `import { ${first.functions[0]} } from "glowyx-ui";`),
+          fence("bash", `npx shadcn@latest add ${REGISTRY_URL}/${first.id}.json`),
+        ]
+      : []),
+    list(
+      rows.map(({ id, title, description, functions, source }) => {
+        const missing = isNew(id) ? " Not in the version on npm yet." : "";
+        return `[${title}](${sourceUrl(source)}) (${code(id)}): ${description} ${functions.map(code).join(", ")}.${missing}`;
+      }),
+    ),
   ]);
 }
 
@@ -558,16 +638,17 @@ export function llmsText(
   ];
   return textOf([
     "# Glowyx UI",
-    "> Free, MIT-licensed React components, charts, animated effects and page templates, built on Base UI and Tailwind CSS v4.",
+    "> Free, MIT-licensed React components, charts, animated effects, page sections and whole templates, built on Base UI and Tailwind CSS v4.",
     `${isReleased() ? "" : "The package isn't on npm yet: until it is, copy the source. "}Install all components with \`npm install glowyx-ui\`, or copy the source of the ones you want. Import from \`glowyx-ui\`; each component also has a path of its own, such as \`glowyx-ui/button\`.`,
     `Every piece is a shadcn registry item too. Add one with \`${add(["button"])}\`. The full list: ${REGISTRY_URL}/registry.json`,
     `With \`"registries": { "@glowyx": "${REGISTRY_URL}/{name}.json" }\` in \`components.json\`, the short form works: \`npx shadcn@latest add @glowyx/button\`. Search by words with \`npx shadcn@latest search @glowyx -q dialog\`.`,
+    `The docs are for version ${npmVersion()}. For an older one, the changelog leads to the docs of that time.`,
     "Every page of the docs has a Markdown copy at `index.md`, with all that is needed to install and use the piece: its code, its props, its keys.",
     ...sections.flatMap(([title, text]) => (text ? [`## ${title}`, text] : [])),
     "## Elsewhere",
     list([
       `[Source](${GITHUB_URL}): The repository, with the issues and the roadmap.`,
-      `[Changelog](${sourceUrl("packages/ui/CHANGELOG.md")}): What changed in each version.`,
+      `[Changelog](${twinUrl(CHANGELOG)}): What changed in each version.`,
       "[npm](https://www.npmjs.com/package/glowyx-ui): The package.",
     ]),
   ]);

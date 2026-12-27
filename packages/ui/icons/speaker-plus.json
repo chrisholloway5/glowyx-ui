@@ -1,0 +1,17 @@
+{
+  "id": "speaker-plus",
+  "title": "Speaker with plus",
+  "category": "audio",
+  "tags": [
+    "volume plus",
+    "add loudspeaker",
+    "new loudspeaker",
+    "create loudspeaker",
+    "extra loudspeaker",
+    "add sound box",
+    "louder",
+    "increase",
+    "sound"
+  ],
+  "shapes": [{ "part": "speaker" }, { "part": "badge-plus" }]
+}

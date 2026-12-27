@@ -1,0 +1,14 @@
+{
+  "id": "globe-wifi",
+  "title": "Globe with wireless signal",
+  "category": "connectivity",
+  "tags": [
+    "wireless website",
+    "connected website",
+    "smart website",
+    "website online",
+    "wireless internet",
+    "connected internet"
+  ],
+  "shapes": [{ "part": "globe" }, { "part": "badge-wifi" }]
+}

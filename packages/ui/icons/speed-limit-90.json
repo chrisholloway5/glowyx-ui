@@ -1,0 +1,10 @@
+{
+  "id": "speed-limit-90",
+  "title": "Speed limit 90",
+  "category": "signs",
+  "tags": ["90", "maximum speed", "road sign", "slow down"],
+  "shapes": [
+    { "role": "body", "circle": [12, 12, 9.75] },
+    { "role": "cut", "letters": ["90", 12, 9] }
+  ]
+}

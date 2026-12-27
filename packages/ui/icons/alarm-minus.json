@@ -1,0 +1,14 @@
+{
+  "id": "alarm-minus",
+  "title": "Alarm clock with minus",
+  "category": "time",
+  "tags": [
+    "remove alarm",
+    "take away alarm",
+    "fewer alarm",
+    "less alarm",
+    "remove wake-up call",
+    "take away wake-up call"
+  ],
+  "shapes": [{ "part": "alarm" }, { "part": "badge-minus" }]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "square-euro",
+  "title": "Square with euro sign",
+  "category": "shapes",
+  "tags": ["box in euro", "euro box", "box price", "box cost", "square in euro", "euro square"],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-euro", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "smoke-detector-search",
+  "title": "Smoke detector search",
+  "category": "security",
+  "tags": [
+    "find smoke alarm",
+    "look for smoke alarm",
+    "browse smoke alarm",
+    "smoke alarm lookup",
+    "find fire alarm",
+    "look for fire alarm"
+  ],
+  "shapes": [{ "part": "smoke-detector-beside" }, { "part": "badge-search" }]
+}

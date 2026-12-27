@@ -1,0 +1,14 @@
+{
+  "id": "paint-roller-home",
+  "title": "Paint roller with house",
+  "category": "construction",
+  "tags": [
+    "home painting",
+    "painting at home",
+    "household painting",
+    "house painting",
+    "home decorating",
+    "decorating at home"
+  ],
+  "shapes": [{ "part": "paint-roller" }, { "part": "badge-home" }]
+}

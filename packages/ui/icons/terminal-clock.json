@@ -1,0 +1,14 @@
+{
+  "id": "terminal-clock",
+  "title": "Terminal with clock",
+  "category": "development",
+  "tags": [
+    "command line history",
+    "recent command line",
+    "scheduled command line",
+    "command line time",
+    "console history",
+    "recent console"
+  ],
+  "shapes": [{ "part": "terminal-beside" }, { "part": "badge-clock" }]
+}

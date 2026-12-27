@@ -1,0 +1,14 @@
+{
+  "id": "postcard-x",
+  "title": "Postcard with cross",
+  "category": "mail",
+  "tags": [
+    "delete postcard",
+    "cancel postcard",
+    "postcard failed",
+    "close postcard",
+    "delete greeting",
+    "cancel greeting"
+  ],
+  "shapes": [{ "part": "postcard-beside" }, { "part": "badge-cross" }]
+}

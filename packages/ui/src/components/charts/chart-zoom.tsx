@@ -667,7 +667,7 @@ export function ChartZoom({
             <span
               data-slot="chart-zoom-box"
               className={cn(
-                "absolute border-primary bg-primary/10 forced-colors:border-[Highlight]",
+                "absolute border-(color:--glowyx-chart-zoom-fill,--theme(--color-primary)) bg-(--glowyx-chart-zoom-fill,--theme(--color-primary))/10 forced-colors:border-[Highlight]",
                 level ? "inset-x-0 border-y" : "inset-y-0 border-x",
               )}
               style={{

@@ -1,0 +1,12 @@
+{
+  "id": "message-poll",
+  "title": "Poll in a message",
+  "category": "communication",
+  "tags": ["vote in chat", "question", "options", "survey"],
+  "shapes": [
+    { "part": "message" },
+    { "role": "cut", "line": [8.25, 13.5, 8.25, 10.5] },
+    { "role": "cut", "line": [12, 13.5, 12, 6] },
+    { "role": "cut", "line": [15.75, 13.5, 15.75, 9] }
+  ]
+}

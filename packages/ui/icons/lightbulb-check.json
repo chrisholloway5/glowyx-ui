@@ -1,0 +1,14 @@
+{
+  "id": "lightbulb-check",
+  "title": "Light bulb with check",
+  "category": "business",
+  "tags": [
+    "idea done",
+    "approved idea",
+    "confirmed idea",
+    "idea complete",
+    "suggestion done",
+    "approved suggestion"
+  ],
+  "shapes": [{ "part": "lightbulb" }, { "part": "badge-check" }]
+}

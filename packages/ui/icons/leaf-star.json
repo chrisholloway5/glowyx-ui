@@ -1,0 +1,14 @@
+{
+  "id": "leaf-star",
+  "title": "Leaf with star",
+  "category": "plants",
+  "tags": [
+    "favorite nature",
+    "featured nature",
+    "best nature",
+    "rate nature",
+    "favorite organic",
+    "featured organic"
+  ],
+  "shapes": [{ "part": "leaf" }, { "part": "badge-star" }]
+}

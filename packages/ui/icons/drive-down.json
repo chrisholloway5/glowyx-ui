@@ -1,0 +1,14 @@
+{
+  "id": "drive-down",
+  "title": "Drive with arrow down",
+  "category": "hardware",
+  "tags": [
+    "download hard drive",
+    "hard drive down",
+    "save hard drive",
+    "lower hard drive",
+    "download disk",
+    "disk down"
+  ],
+  "shapes": [{ "part": "drive-beside" }, { "part": "badge-arrow-down" }]
+}

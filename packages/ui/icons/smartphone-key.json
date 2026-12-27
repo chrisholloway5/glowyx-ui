@@ -1,0 +1,17 @@
+{
+  "id": "smartphone-key",
+  "title": "Smartphone with key",
+  "category": "devices",
+  "tags": [
+    "mobile phone access",
+    "mobile phone permission",
+    "unlock mobile phone",
+    "mobile phone credentials",
+    "cell phone access",
+    "cell phone permission"
+  ],
+  "shapes": [
+    { "part": "smartphone" },
+    { "part": "badge-key", "inside": true, "scale": 1.25, "move": [-6.75, -6] }
+  ]
+}

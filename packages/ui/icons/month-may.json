@@ -1,0 +1,7 @@
+{
+  "id": "month-may",
+  "title": "May",
+  "category": "time",
+  "tags": ["may", "month 5", "calendar page", "spring"],
+  "shapes": [{ "part": "calendar-top" }, { "role": "cut", "letters": ["MAY", 12, 14.25] }]
+}

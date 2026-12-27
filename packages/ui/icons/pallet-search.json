@@ -1,0 +1,17 @@
+{
+  "id": "pallet-search",
+  "title": "Pallet search",
+  "category": "logistics",
+  "tags": [
+    "find pallet",
+    "look for pallet",
+    "browse pallet",
+    "pallet lookup",
+    "find load",
+    "look for load"
+  ],
+  "shapes": [
+    { "part": "pallet-beside" },
+    { "part": "badge-search", "clear": 0, "move": [-1.5, -10.5] }
+  ]
+}

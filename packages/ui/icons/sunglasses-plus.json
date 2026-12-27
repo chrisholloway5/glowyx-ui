@@ -1,0 +1,17 @@
+{
+  "id": "sunglasses-plus",
+  "title": "Sunglasses with plus",
+  "category": "fashion",
+  "tags": [
+    "add glasses",
+    "new glasses",
+    "create glasses",
+    "extra glasses",
+    "add shades",
+    "new shades"
+  ],
+  "shapes": [
+    { "part": "sunglasses-beside" },
+    { "part": "badge-plus", "clear": 0, "move": [-6.75, -13.5] }
+  ]
+}

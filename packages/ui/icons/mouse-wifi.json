@@ -1,0 +1,14 @@
+{
+  "id": "mouse-wifi",
+  "title": "Mouse with wireless signal",
+  "category": "devices",
+  "tags": [
+    "wireless computer mouse",
+    "connected computer mouse",
+    "smart computer mouse",
+    "computer mouse online",
+    "wireless pointer",
+    "connected pointer"
+  ],
+  "shapes": [{ "part": "mouse" }, { "part": "badge-wifi" }]
+}

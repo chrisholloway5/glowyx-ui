@@ -1,0 +1,13 @@
+{
+  "id": "sign-magnetic",
+  "title": "Magnetic field",
+  "category": "signs",
+  "tags": ["danger", "field", "pacemaker", "triangle"],
+  "shapes": [
+    { "part": "warning-sign" },
+    {
+      "role": "dot",
+      "path": "M8.75 10.5h2.25v3.25a1 1 0 0 0 2 0V10.5h2.25v3.25a3.25 3.25 0 0 1-6.5 0z"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "credit-card-search",
+  "title": "Credit card search",
+  "category": "payments",
+  "tags": [
+    "find bank card",
+    "look for bank card",
+    "browse bank card",
+    "bank card lookup",
+    "find payment card",
+    "look for payment card"
+  ],
+  "shapes": [{ "part": "card" }, { "part": "badge-search" }]
+}

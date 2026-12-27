@@ -101,6 +101,7 @@ export default {
     "permission-prompt-denied",
     "permission-prompt-states",
   ],
+  picture: { example: "permission-prompt-inline" },
   exampleTitles: {
     "permission-prompt-camera": "A camera for a call, in a dialog",
     "permission-prompt-inline": "In a row of settings",
@@ -162,4 +163,11 @@ export default {
   },
   accessibility:
     "A region named by its title, or a dialog. The browser's own question takes the focus, and afterwards it is back here: on Allow, or on the help. The outcome is said politely. The steps after a no are an ordered list. The icon is decorative.",
+  variables: [
+    {
+      name: "--glowyx-permission-prompt-pad",
+      default: "1.25rem",
+      description: "The space inside the frame.",
+    },
+  ],
 } as const satisfies Item;

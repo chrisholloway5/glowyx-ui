@@ -1,0 +1,16 @@
+{
+  "id": "hydraulic-press",
+  "title": "Hydraulic press",
+  "category": "manufacturing",
+  "tags": ["metal forming", "force", "stamping", "industry"],
+  "shapes": [
+    {
+      "role": "line",
+      "points": [[3.75, 20.25], [3.75, 3.75, 1.5], [20.25, 3.75, 1.5], [20.25, 20.25]]
+    },
+    { "role": "line", "line": [2.25, 20.25, 21.75, 20.25] },
+    { "role": "line", "line": [12, 3.75, 12, 8.25] },
+    { "role": "dot", "rect": [7.5, 7.5, 9, 3, 0.75] },
+    { "role": "body", "rect": [8.25, 14.25, 7.5, 6, 0] }
+  ]
+}

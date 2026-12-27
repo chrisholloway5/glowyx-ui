@@ -1,0 +1,15 @@
+{
+  "id": "megaphone-x",
+  "title": "Megaphone with cross",
+  "category": "marketing",
+  "tags": [
+    "delete announcement",
+    "cancel announcement",
+    "announcement failed",
+    "close announcement",
+    "delete campaign",
+    "cancel campaign"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "megaphone" }, { "part": "badge-cross" }]
+}

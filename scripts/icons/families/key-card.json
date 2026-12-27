@@ -1,0 +1,8 @@
+{
+  "id": "key-card",
+  "title": "Key card",
+  "category": "travel",
+  "names": ["key card", "hotel key"],
+  "shapes": [{ "part": "key-card" }],
+  "badges": ["plus", "check", "x", "alert", "wifi", "search", "user", "clock", "sync"]
+}

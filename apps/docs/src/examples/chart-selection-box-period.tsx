@@ -17,8 +17,8 @@ export default function ChartSelectionBoxPeriod() {
   const sum = picked.reduce((total, row) => total + (days[row]?.visitors ?? 0), 0);
   return (
     <div className="flex w-full max-w-xl flex-col gap-3">
-      <p className="text-sm">
-        <strong className="font-semibold text-2xl tabular-nums">
+      <p className="text-sm" suppressHydrationWarning>
+        <strong className="font-semibold text-2xl tabular-nums" suppressHydrationWarning>
           {sum.toLocaleString("en-US")}
         </strong>{" "}
         visitors from {write(picked[0])} to {write(picked.at(-1))}

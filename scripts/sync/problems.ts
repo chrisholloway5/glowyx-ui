@@ -17,10 +17,12 @@ import {
 } from "../items/library.ts";
 import { ENTRIES, sourceOf } from "../items/load.ts";
 import { startsWithUseClient } from "../registry/lib.ts";
+import { leftOverTemplates, templateProblems } from "../templates/problems.ts";
 import { camel, pascal } from "./docs-lists.ts";
 
 const EXAMPLES = "apps/docs/src/examples";
 const DRAWINGS = "apps/docs/src/variants";
+const STAGES = "apps/docs/src/stages";
 
 /** Ids that would take the place of a file or an address with a meaning of its own. */
 const TAKEN = ["index", "registry", "icons", "themes", "readme", "config", "styles"];
@@ -54,7 +56,9 @@ export function problemsOf(library: Library): string[] {
     checkWords(item, (what) => say(itsEntry, what));
     checkNames(library, item, (what) => say(itsEntry, what));
     checkFiles(library, item, (what) => say(itsEntry, what), say);
+    if (item.kind === "template") templateProblems(library, item, say);
   }
+  leftOverTemplates(library, say);
   checkNamesInCode(library, say);
   checkEveryFileHasItsPiece(library, say);
   checkExports(library, say);
@@ -122,7 +126,7 @@ function checkFiles(library: Library, item: Item, say: (what: string) => void, s
   const there = (path: string) => existsSync(join(library.root, path));
   const found = sourcesOf(library, id);
   const [source] = found;
-  const inSources = kind !== "block" && kind !== "theme" && kind !== "font";
+  const inSources = !["block", "template", "theme", "font"].includes(kind);
   const wanted = sourceOf(item);
   if (!inSources) {
     if (source) say(`${source} has the same name, and ${aKind(kind)} has no file there`);
@@ -140,6 +144,9 @@ function checkFiles(library: Library, item: Item, say: (what: string) => void, s
       sayOf(wanted, `exports no ${pascal(id)}`);
     }
     for (const path of blockFiles(library, id)) checkImports(library, path, sayOf);
+    const stage = `${STAGES}/${id}.tsx`;
+    if (item.stage && !there(stage)) say(`it is drawn on a stage, and there is no ${stage}`);
+    if (!item.stage && there(stage)) say(`it says nothing of its stage, ${stage}`);
   }
 
   if ("examples" in item) {
@@ -221,7 +228,8 @@ function checkEveryFileHasItsPiece(library: Library, say: Say) {
       say(path, "is an example that no entry names");
     }
   }
-  for (const path of library.files(DRAWINGS).filter((path) => path.endsWith(".tsx"))) {
+  const drawings = [DRAWINGS, STAGES].flatMap((folder) => library.files(folder));
+  for (const path of drawings.filter((path) => path.endsWith(".tsx"))) {
     const id = stemOf(path);
     if (path.endsWith(".test.tsx") || byId.has(id)) continue;
     say(path, noEntry(id));

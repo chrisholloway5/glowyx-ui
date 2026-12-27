@@ -1,0 +1,14 @@
+{
+  "id": "elevator-check",
+  "title": "Elevator with check",
+  "category": "buildings",
+  "tags": [
+    "lift done",
+    "approved lift",
+    "confirmed lift",
+    "lift complete",
+    "elevator done",
+    "approved elevator"
+  ],
+  "shapes": [{ "part": "elevator" }, { "part": "badge-check" }]
+}

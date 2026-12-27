@@ -1,0 +1,15 @@
+{
+  "id": "op-amp",
+  "title": "Operational amplifier",
+  "category": "electronics",
+  "tags": ["op amp", "circuit symbol", "schematic", "gain"],
+  "shapes": [
+    { "role": "line", "line": [2.25, 9.75, 5.25, 9.75] },
+    { "role": "line", "line": [2.25, 14.25, 5.25, 14.25] },
+    { "role": "body", "points": [[5.25, 2.25], [20.25, 12], [5.25, 21.75]], "close": true },
+    { "role": "line", "line": [20.25, 12, 21.75, 12] },
+    { "role": "cut", "line": [8.25, 9.75, 11.25, 9.75] },
+    { "role": "cut", "line": [8.5, 14.25, 11, 14.25] },
+    { "role": "cut", "line": [9.75, 13, 9.75, 15.5] }
+  ]
+}

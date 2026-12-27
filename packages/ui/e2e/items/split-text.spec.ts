@@ -1,4 +1,5 @@
 import { expect, type Locator, test } from "@playwright/test";
+import { onReact18 } from "../react.ts";
 import { itemPage, testEffectPage } from "./page.js";
 
 const { open } = itemPage("split-text");
@@ -40,6 +41,17 @@ test("letters arrive in the first colour, cool through the second, and end in th
   const word = root.locator("[data-split-text-word]").first();
   const low = await at(word, 0);
   expect(low.top - (await at(word, 10_640)).top).toBeCloseTo(16, 0); // .4em of 40 px
+});
+
+test("opens from the middle of the word", { tag: "@engines" }, async ({ page }) => {
+  const letters = (await open(page, "Middle")).locator("[data-split-text-letter]");
+  const opacities = (ms: number) =>
+    Promise.all([0, 1, 2, 3, 4].map(async (i) => (await at(letters.nth(i), ms)).opacity));
+  const [first, second, middle, fourth, last] = await opacities(10_150);
+  expect(middle).toBeGreaterThan(0.8);
+  expect(second).toBeCloseTo(0.28, 1);
+  expect(fourth).toBeCloseTo(second ?? 0, 5);
+  expect([first, last]).toEqual([0.003, 0.003]);
 });
 
 test("new colours show at once, in mid-flight", { tag: "@engines" }, async ({ page }) => {
@@ -238,10 +250,13 @@ test("leaves the page's own layers in their order when it is mounted later", {
   await page.getByRole("button", { name: "Show it" }).click();
   const word = page.locator("[data-split-text-word]").first();
   await expect(word).toHaveCSS("text-decoration-line", "underline");
-  // React 19 puts our CSS in front of the app's, so the layers that it names come first.
-  expect(await page.evaluate(() => document.head.querySelector("style")?.dataset.href)).toBe(
-    "glowyx-split-text",
-  );
+  // React 19 puts our CSS in front of the app's, so the layers that it names come first. React 18 leaves it
+  // where the words are, behind the app's.
+  if (!onReact18) {
+    expect(await page.evaluate(() => document.head.querySelector("style")?.dataset.href)).toBe(
+      "glowyx-split-text",
+    );
+  }
   expect(await colours()).toEqual(own);
 });
 

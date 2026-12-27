@@ -209,12 +209,13 @@ export const InlineList = forwardRef<HTMLElement, InlineListProps>(function Inli
           sentence ? "list-none" : "relative min-w-0 max-w-full list-none wrap-break-word",
           sentence && isList && "inline",
         )}
+        suppressHydrationWarning
       >
         {!sentence && i > 0 && (
           <span
             aria-hidden="true"
             data-slot="inline-list-sign"
-            className="absolute inset-y-0 -start-[1.375em] flex h-lh w-[1.375em] select-none items-center justify-center text-muted-foreground"
+            className="absolute inset-y-0 -start-(--glowyx-inline-list-gap,1.375em) flex h-lh w-(--glowyx-inline-list-gap,1.375em) select-none items-center justify-center text-muted-foreground"
           >
             {signs[type]}
           </span>
@@ -240,7 +241,7 @@ export const InlineList = forwardRef<HTMLElement, InlineListProps>(function Inli
         ? "wrap-break-word"
         : // A sign stands in the gap before its item. Before the first item of a line it would stick out at
           // the side, and is cut off there; the rings of links have a little room.
-          "relative flex min-w-0 flex-wrap items-baseline gap-x-[1.375em] [clip-path:inset(-0.5em_-0.45em)]",
+          "relative flex min-w-0 flex-wrap items-baseline gap-x-(--glowyx-inline-list-gap,1.375em) [clip-path:inset(-0.5em_-0.45em)]",
     ),
     {
       ...props,

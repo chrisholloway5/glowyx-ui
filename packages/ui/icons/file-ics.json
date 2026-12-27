@@ -1,0 +1,7 @@
+{
+  "id": "file-ics",
+  "title": "ICS file",
+  "category": "files",
+  "tags": ["calendar file", "appointment", "invite", "subscribe"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["ICS", 12, 14.25] }]
+}

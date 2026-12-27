@@ -1,0 +1,14 @@
+{
+  "id": "globe-share",
+  "title": "Globe with arrow out",
+  "category": "connectivity",
+  "tags": [
+    "share website",
+    "open website",
+    "export website",
+    "external website",
+    "share internet",
+    "open internet"
+  ],
+  "shapes": [{ "part": "globe" }, { "part": "badge-arrow-out" }]
+}

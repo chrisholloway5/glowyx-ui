@@ -1,0 +1,7 @@
+{
+  "id": "washbasin",
+  "title": "Washbasin",
+  "category": "bathroom",
+  "tags": ["sink", "basin", "tap", "wash hands"],
+  "shapes": [{ "part": "washbasin" }]
+}

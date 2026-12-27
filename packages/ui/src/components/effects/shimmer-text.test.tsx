@@ -48,10 +48,10 @@ describe("ShimmerText", () => {
 
   it("takes a duration that makes no sense for 0", () => {
     const { rerender } = render(<ShimmerText>x</ShimmerText>);
-    expect(read("duration")).toBe("3.2s");
+    expect(read("time")).toBe("var(--glowyx-shimmer-text-duration,3.2s)");
     for (const duration of [-1, Number.NaN, Number.POSITIVE_INFINITY]) {
       rerender(<ShimmerText duration={duration}>x</ShimmerText>);
-      expect(read("duration"), String(duration)).toBe("0s");
+      expect(read("time"), String(duration)).toBe("0s");
       expect(root(), String(duration)).toHaveAttribute("data-paused", "asked");
     }
   });

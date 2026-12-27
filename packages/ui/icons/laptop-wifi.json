@@ -1,0 +1,14 @@
+{
+  "id": "laptop-wifi",
+  "title": "Laptop with wireless signal",
+  "category": "devices",
+  "tags": [
+    "wireless notebook computer",
+    "connected notebook computer",
+    "smart notebook computer",
+    "notebook computer online",
+    "wireless computer",
+    "connected computer"
+  ],
+  "shapes": [{ "part": "laptop" }, { "part": "badge-wifi", "inside": true, "move": [-6.75, -9] }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "syringe-user",
+  "title": "Syringe with person",
+  "category": "medicine",
+  "tags": [
+    "my vaccine",
+    "assigned vaccine",
+    "vaccine owner",
+    "personal vaccine",
+    "my injection",
+    "assigned injection"
+  ],
+  "shapes": [{ "part": "syringe-beside" }, { "part": "badge-user" }]
+}

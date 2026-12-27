@@ -1,0 +1,14 @@
+{
+  "id": "briefcase-pencil",
+  "title": "Briefcase edit",
+  "category": "business",
+  "tags": [
+    "edit job",
+    "change job",
+    "rename job",
+    "write job",
+    "edit portfolio",
+    "change portfolio"
+  ],
+  "shapes": [{ "part": "briefcase-beside" }, { "part": "badge-pencil" }]
+}

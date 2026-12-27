@@ -1,0 +1,14 @@
+{
+  "id": "container-down",
+  "title": "Container with arrow down",
+  "category": "logistics",
+  "tags": [
+    "download shipping container",
+    "shipping container down",
+    "save shipping container",
+    "lower shipping container",
+    "download freight",
+    "freight down"
+  ],
+  "shapes": [{ "part": "container" }, { "part": "badge-arrow-down" }]
+}

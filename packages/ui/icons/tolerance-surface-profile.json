@@ -1,0 +1,11 @@
+{
+  "id": "tolerance-surface-profile",
+  "title": "Profile of a surface",
+  "category": "manufacturing",
+  "tags": ["curved face", "technical drawing", "tolerance", "measurement", "engineering"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 5.25, 19.5, 13.5, 1.5] },
+    { "role": "cut", "line": [15.75, 5.25, 15.75, 18.75] },
+    { "role": "cut", "path": "M5.25 14.25a3.75 3.75 0 0 1 7.5 0z" }
+  ]
+}

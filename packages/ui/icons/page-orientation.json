@@ -1,0 +1,10 @@
+{
+  "id": "page-orientation",
+  "title": "Page orientation",
+  "category": "text",
+  "tags": ["portrait landscape", "print", "rotate", "document"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 2.25, 10.5, 15, 2.25] },
+    { "role": "body", "rect": [6.75, 11.25, 15, 10.5, 2.25], "clear": 1.5 }
+  ]
+}

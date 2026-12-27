@@ -1,0 +1,18 @@
+{
+  "id": "newspaper-ad-alert",
+  "title": "Advert with alert",
+  "category": "marketing",
+  "tags": [
+    "advertisement warning",
+    "advertisement problem",
+    "advertisement error",
+    "check advertisement",
+    "sponsored post warning",
+    "sponsored post problem"
+  ],
+  "shapes": [{ "part": "ad-beside" }, { "part": "badge-alert" }],
+  "allow": {
+    "opening": "the eye of the A may close: the letters are read all the same",
+    "weight": "the badge weighs more than the thing, which stays clear beside it at 16 px"
+  }
+}

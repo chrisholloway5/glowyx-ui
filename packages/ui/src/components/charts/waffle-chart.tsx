@@ -106,9 +106,24 @@ const PITCH = 10;
 
 /** As wide as a Donut Chart's ring, so that the two can stand in for one another. */
 const sizes = {
-  sm: { grid: "max-w-32", alone: "w-32", blank: "min-h-32", px: 128 },
-  md: { grid: "max-w-48", alone: "w-48", blank: "min-h-48", px: 192 },
-  lg: { grid: "max-w-64", alone: "w-64", blank: "min-h-64", px: 256 },
+  sm: {
+    grid: "max-w-(--glowyx-waffle-chart-width,--spacing(32))",
+    alone: "w-(--glowyx-waffle-chart-width,--spacing(32))",
+    blank: "min-h-(--glowyx-waffle-chart-width,--spacing(32))",
+    px: 128,
+  },
+  md: {
+    grid: "max-w-(--glowyx-waffle-chart-width,--spacing(48))",
+    alone: "w-(--glowyx-waffle-chart-width,--spacing(48))",
+    blank: "min-h-(--glowyx-waffle-chart-width,--spacing(48))",
+    px: 192,
+  },
+  lg: {
+    grid: "max-w-(--glowyx-waffle-chart-width,--spacing(64))",
+    alone: "w-(--glowyx-waffle-chart-width,--spacing(64))",
+    blank: "min-h-(--glowyx-waffle-chart-width,--spacing(64))",
+    px: 256,
+  },
 } as const;
 
 const palette = Array.from({ length: MOST }, (_, i) => seriesStyle(i).color);
@@ -332,7 +347,10 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function WaffleChart(
     >
       <div
         data-slot={`${slot}-body`}
-        className={cn("flex flex-col items-center gap-4", legend === "end" && "@sm:flex-row")}
+        className={cn(
+          "flex flex-col items-center gap-(--glowyx-waffle-chart-gap,--spacing(4))",
+          legend === "end" && "@sm:flex-row",
+        )}
       >
         <div data-slot={`${slot}-box`} className={cn("flex w-full flex-col gap-2", grid)}>
           <div data-slot={`${slot}-plot`} className="@container relative">

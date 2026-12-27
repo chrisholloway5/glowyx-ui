@@ -402,11 +402,14 @@ const BulkBar = forwardRef(function DataTableBulkBar<Row>(
       <SelectionBarCount className="flex items-baseline gap-x-2 @max-xl/selection-bar:flex-col @max-xl/selection-bar:leading-4">
         {() => (
           <>
-            <span data-slot="data-table-bulk-bar-count">{whole}</span>
+            <span data-slot="data-table-bulk-bar-count" suppressHydrationWarning>
+              {whole}
+            </span>
             {where.length > 0 && news == null && (
               <span
                 data-slot="data-table-bulk-bar-where"
                 className="font-normal text-muted-foreground @max-xl/selection-bar:text-xs/4"
+                suppressHydrationWarning
               >
                 {where.join(", ")}
               </span>

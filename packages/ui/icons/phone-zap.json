@@ -1,0 +1,20 @@
+{
+  "id": "phone-zap",
+  "title": "Phone with bolt",
+  "category": "calls",
+  "tags": [
+    "call emergency",
+    "fast call",
+    "instant call",
+    "call power",
+    "call automation",
+    "fast telephone",
+    "112",
+    "911",
+    "sos"
+  ],
+  "shapes": [
+    { "part": "phone" },
+    { "part": "badge-bolt", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

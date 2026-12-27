@@ -1,0 +1,7 @@
+{
+  "id": "hand-x",
+  "title": "Hand with cross",
+  "category": "gestures",
+  "tags": ["delete hand", "cancel hand", "hand failed", "close hand", "delete palm", "cancel palm"],
+  "shapes": [{ "part": "hand" }, { "part": "badge-cross" }]
+}

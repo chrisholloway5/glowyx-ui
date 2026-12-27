@@ -1,0 +1,17 @@
+{
+  "id": "plane-x",
+  "title": "Plane with cross",
+  "category": "aviation",
+  "tags": [
+    "airplane cancel",
+    "delete flight",
+    "cancel flight",
+    "flight failed",
+    "close flight",
+    "delete airplane",
+    "flight dropped",
+    "refund",
+    "cross"
+  ],
+  "shapes": [{ "part": "plane" }, { "part": "badge-cross" }]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "wheelchair-heart",
+  "title": "Wheelchair with heart",
+  "category": "accessibility",
+  "tags": [
+    "loved wheelchair",
+    "liked wheelchair",
+    "wheelchair wishlist",
+    "health wheelchair",
+    "loved disabled access",
+    "liked disabled access"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "wheelchair" }, { "part": "badge-heart" }]
+}

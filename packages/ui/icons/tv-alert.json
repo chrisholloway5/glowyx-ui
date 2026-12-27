@@ -1,0 +1,14 @@
+{
+  "id": "tv-alert",
+  "title": "Television with alert",
+  "category": "video",
+  "tags": [
+    "television warning",
+    "television problem",
+    "television error",
+    "check television",
+    "tv set warning",
+    "tv set problem"
+  ],
+  "shapes": [{ "part": "tv" }, { "part": "badge-alert", "inside": true, "move": [-9, -4.5] }]
+}

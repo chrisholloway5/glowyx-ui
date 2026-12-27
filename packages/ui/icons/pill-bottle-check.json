@@ -1,0 +1,17 @@
+{
+  "id": "pill-bottle-check",
+  "title": "Pill bottle with check",
+  "category": "medicine",
+  "tags": [
+    "medication done",
+    "approved medication",
+    "confirmed medication",
+    "medication complete",
+    "prescription done",
+    "approved prescription"
+  ],
+  "shapes": [
+    { "part": "pill-bottle-blank" },
+    { "part": "badge-check", "inside": true, "scale": 1.25, "move": [-6.75, -4.5] }
+  ]
+}

@@ -1,9 +1,13 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { type Page, test } from "@playwright/test";
+import { type Locator, type Page, test } from "@playwright/test";
 import { build, type Rolldown } from "vite";
+import { checkReact, reactAlias } from "./react.ts";
 
 const here = import.meta.dirname;
+
+/** A file of React's own, whichever it is. */
+const isReact = /[\\/]node_modules[\\/]react(?:-dom)?(?:-18)?[\\/]/;
 
 /** Bundles fixture/<name>.tsx against the built package (npm run build). */
 async function bundle(name: string): Promise<string> {
@@ -13,6 +17,7 @@ async function bundle(name: string): Promise<string> {
     root: join(here, "fixture"),
     define: { "process.env.NODE_ENV": JSON.stringify("production") },
     oxc: { jsx: { runtime: "automatic" } },
+    resolve: { alias: reactAlias },
     build: {
       write: false,
       minify: false,
@@ -20,7 +25,10 @@ async function bundle(name: string): Promise<string> {
     },
   });
   const [output] = (Array.isArray(result) ? result : [result]) as Rolldown.RolldownOutput[];
-  return output?.output[0].code ?? "";
+  const { code: script = "", modules = {} } = output?.output[0] ?? {};
+  // The page of a plain function, such as Tabbable's, has none.
+  if (Object.keys(modules).some((id) => isReact.test(id))) checkReact(script);
+  return script;
 }
 
 /**
@@ -29,6 +37,26 @@ async function bundle(name: string): Promise<string> {
  */
 export const srOnly =
   ".sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}";
+
+/**
+ * Waits until nothing on the page moves any more but what never ends, such as a spinner; with a
+ * part of the page, until that is shown first. An animation that is stopped refuses its promise, and
+ * another may stand in its place, so it is asked again until there is none.
+ */
+export async function settled(what: Page | Locator) {
+  if ("waitFor" in what) await what.waitFor();
+  await ("waitFor" in what ? what.page() : what).evaluate(async () => {
+    await new Promise(requestAnimationFrame);
+    const moving = () =>
+      document
+        .getAnimations()
+        .filter(
+          (one) =>
+            one.playState === "running" && one.effect?.getComputedTiming().endTime !== Infinity,
+        );
+    while (moving().length > 0) await Promise.allSettled(moving().map((one) => one.finished));
+  });
+}
 
 /** A CSS colour, such as `var(--ring)` or `GrayText`, as this page computes it. */
 export function computedColor(page: Page, color: string): Promise<string> {

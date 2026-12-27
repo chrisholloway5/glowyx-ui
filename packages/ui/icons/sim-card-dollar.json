@@ -1,0 +1,14 @@
+{
+  "id": "sim-card-dollar",
+  "title": "SIM card with dollar sign",
+  "category": "calls",
+  "tags": [
+    "sim price",
+    "sim cost",
+    "paid sim",
+    "sim payment",
+    "mobile plan price",
+    "mobile plan cost"
+  ],
+  "shapes": [{ "part": "sim-card-beside" }, { "part": "badge-dollar" }]
+}

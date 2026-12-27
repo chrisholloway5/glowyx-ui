@@ -37,6 +37,7 @@ import {
   byVersion,
   groupOf,
   groupTitle,
+  MAKING,
   type Names,
   newNames,
   type Piece,
@@ -488,6 +489,7 @@ function standOf(library: Library) {
   const pieces = piecesOf(library, {
     released: releasedIds(last),
     ready: ready?.pieces ?? {},
+    last: last.version,
     next,
   });
   const versions = [...new Set(pieces.map(({ version }) => version))].sort(byVersion);
@@ -618,7 +620,10 @@ function withRelease(page: string, version: string, news: string | undefined, bo
     .join("\n\n")}\n`;
 }
 
-/** The plan without what has come, and with the rest of this version in the next one. */
+/**
+ * The plan without what has come, and with the rest of this version in the next one. What has come is no longer
+ * being made either: a helper has no place in released.json, so nothing else would say so.
+ */
 function planAfter(library: Library, version: string): [string, string][] {
   const plan = readPlan(library);
   const { ready } = standOf(library);
@@ -656,7 +661,14 @@ function planAfter(library: Library, version: string): [string, string][] {
     variables: later(plan.variables, (own) => own, joined),
     templates: later(plan.templates, without, (a, b) => ({ ...a, ...b })),
   };
-  return [[PLAN_LIST, JSON.stringify(after)]];
+  const making = readMaking(library);
+  const still = { ...making, built: groupsOf(making.built), begun: groupsOf(making.begun) };
+  return [
+    [PLAN_LIST, JSON.stringify(after)],
+    ...(existsSync(join(library.root, MAKING))
+      ? [[MAKING, JSON.stringify(still)] satisfies [string, string]]
+      : []),
+  ];
 }
 
 /**

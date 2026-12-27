@@ -28,7 +28,7 @@ const styles = [
   "[data-dock-cap=start]{clip-path:inset(0 50% 0 0);transform:translate3d(var(--glowyx-dock-start,0),0,0)}",
   "[data-dock-cap=end]{clip-path:inset(0 0 0 50%);transform:translate3d(var(--glowyx-dock-end,0),0,0)}",
   // Centred with left and margin-left, which are physical on purpose: they mean the middle.
-  "[data-dock-lamp]{left:50%;bottom:-.5rem;width:2.75rem;height:1.375rem;margin-left:-1.375rem;",
+  "[data-dock-lamp]{left:50%;bottom:-.5rem;width:var(--glowyx-dock-icon-size,2.75rem);height:calc(var(--glowyx-dock-icon-size,2.75rem)/2);margin-left:calc(var(--glowyx-dock-icon-size,2.75rem)/-2);",
   "background:radial-gradient(50% 100% at 50% 100%,color-mix(in oklab,var(--glowyx-dock-color) 45%,transparent),transparent);",
   "opacity:var(--glowyx-dock-lamp,0);transform:scaleX(var(--glowyx-dock-scale,1))}",
   // You are here: a line, where the others have a pool of light.
@@ -41,9 +41,9 @@ const styles = [
   "@media screen and (hover:hover) and (min-width:640px){",
   "[data-glowyx-dock] [data-dock-item]{padding:0}",
   "[data-glowyx-dock] [data-dock-label]{position:absolute;bottom:calc(100% + 6px);left:50%;white-space:nowrap;",
-  "border-radius:calc(var(--radius,1rem)*.875);background:var(--foreground,oklch(0.18 0.02 265));color:var(--background,oklch(0.99 0.003 260));",
+  "border-radius:var(--glowyx-dock-label-radius,calc(var(--radius,1rem)*.875));background:var(--foreground,oklch(0.18 0.02 265));color:var(--background,oklch(0.99 0.003 260));",
   "padding:.25rem .625rem;font-size:.75rem;line-height:1rem;opacity:0;pointer-events:none;scale:.01;transform-origin:0 50%;",
-  "transform:translate3d(calc(-50% + var(--glowyx-dock-nudge,0px)),calc((1 - var(--glowyx-dock-scale,1))*2.75rem),0)}",
+  "transform:translate3d(calc(-50% + var(--glowyx-dock-nudge,0px)),calc((1 - var(--glowyx-dock-scale,1))*var(--glowyx-dock-icon-size,2.75rem)),0)}",
   // Only a label that people have seen fades. Without this, all of them would in a window that grows.
   "[data-glowyx-dock] [data-dock-item][data-visited] [data-dock-label]{transition:opacity .12s ease-out,scale 0s .12s}",
   "[data-glowyx-dock] [data-dock-item]:is([data-active],[data-beside]) [data-dock-label],",
@@ -51,7 +51,7 @@ const styles = [
   "{opacity:1;pointer-events:auto;scale:1;transition:opacity .12s ease-out}",
   "[data-glowyx-dock][data-side=bottom] [data-dock-icon]{transform-origin:50% 0}",
   "[data-glowyx-dock][data-side=bottom] [data-dock-label]{bottom:auto;top:calc(100% + 6px);",
-  "transform:translate3d(calc(-50% + var(--glowyx-dock-nudge,0px)),calc((var(--glowyx-dock-scale,1) - 1)*2.75rem),0)}",
+  "transform:translate3d(calc(-50% + var(--glowyx-dock-nudge,0px)),calc((var(--glowyx-dock-scale,1) - 1)*var(--glowyx-dock-icon-size,2.75rem)),0)}",
   "[data-glowyx-dock][data-side=bottom] [data-dock-lamp]{bottom:auto;top:-.5rem;",
   "background:radial-gradient(50% 100% at 50% 0,color-mix(in oklab,var(--glowyx-dock-color) 45%,transparent),transparent)}",
   "[data-glowyx-dock][data-side=bottom] [data-dock-item][aria-current]:not([aria-current=false]) [data-dock-lamp]",
@@ -349,7 +349,7 @@ export const Dock = forwardRef<HTMLElement, DockProps>(function Dock(
     onPointerLeave: onGone,
     onBlur: onGone,
     className: cn(
-      "glowyx relative isolate box-border inline-block max-w-full rounded-xl border border-border bg-card p-2 text-card-foreground shadow-foreground/6 shadow-xs",
+      "glowyx relative isolate box-border inline-block max-w-full rounded-(--glowyx-dock-radius,--theme(--radius-xl)) border border-border bg-card p-(--glowyx-dock-pad,--spacing(2)) text-card-foreground shadow-foreground/6 shadow-xs",
       className,
     ),
     style: { "--glowyx-dock-color": color, ...style } as CSSProperties,
@@ -406,7 +406,7 @@ export const DockItem = forwardRef<HTMLElement, DockItemProps>(function DockItem
   const own: Record<string, unknown> = {
     "data-dock-item": "",
     className: cn(
-      "glowyx group/dock-item relative m-0 box-border flex min-w-11 cursor-(--glowyx-cursor-action,pointer) flex-col items-center border-0 bg-transparent px-0.5 py-0 [font:inherit] text-muted-foreground no-underline outline-none transition-colors duration-150 hover:text-foreground focus-visible:text-foreground disabled:cursor-(--glowyx-cursor-disabled,not-allowed) data-active:text-foreground motion-reduce:transition-none [&[aria-current]:not([aria-current=false])]:text-foreground",
+      "glowyx group/dock-item relative m-0 box-border flex min-w-(--glowyx-dock-icon-size,--spacing(11)) cursor-(--glowyx-cursor-action,pointer) flex-col items-center border-0 bg-transparent px-0.5 py-0 [font:inherit] text-muted-foreground no-underline outline-none transition-colors duration-150 hover:text-foreground focus-visible:text-foreground disabled:cursor-(--glowyx-cursor-disabled,not-allowed) data-active:text-foreground motion-reduce:transition-none [&[aria-current]:not([aria-current=false])]:text-foreground",
       className,
     ),
     children: (
@@ -415,7 +415,7 @@ export const DockItem = forwardRef<HTMLElement, DockItemProps>(function DockItem
         <span
           data-dock-icon=""
           aria-hidden="true"
-          className="glowyx -mx-0.5 flex size-11 items-center justify-center rounded-md group-focus-visible/dock-item:shadow-[0_0_0_calc(3px/var(--glowyx-dock-scale,1))_var(--ring,oklch(0.55_0.22_265))] group-focus-visible/dock-item:outline-hidden group-disabled/dock-item:opacity-50 [&_svg:not([class*='size-'])]:size-5.5 [&_svg]:shrink-0"
+          className="glowyx -mx-0.5 flex size-(--glowyx-dock-icon-size,--spacing(11)) items-center justify-center rounded-md group-focus-visible/dock-item:shadow-[0_0_0_calc(3px/var(--glowyx-dock-scale,1))_var(--ring,oklch(0.55_0.22_265))] group-focus-visible/dock-item:outline-hidden group-disabled/dock-item:opacity-50 [&_svg:not([class*='size-'])]:size-[calc(var(--glowyx-dock-icon-size,--spacing(11))/2)] [&_svg]:shrink-0"
         >
           {children}
         </span>

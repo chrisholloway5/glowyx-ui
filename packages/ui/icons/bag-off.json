@@ -1,0 +1,14 @@
+{
+  "id": "bag-off",
+  "title": "Shopping bag off",
+  "category": "commerce",
+  "tags": [
+    "no purchase",
+    "purchase disabled",
+    "turn off purchase",
+    "without purchase",
+    "no order",
+    "order disabled"
+  ],
+  "shapes": [{ "part": "bag" }, { "part": "slash" }]
+}

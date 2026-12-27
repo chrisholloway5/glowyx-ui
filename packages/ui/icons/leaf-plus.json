@@ -1,0 +1,14 @@
+{
+  "id": "leaf-plus",
+  "title": "Leaf with plus",
+  "category": "plants",
+  "tags": [
+    "add nature",
+    "new nature",
+    "create nature",
+    "extra nature",
+    "add organic",
+    "new organic"
+  ],
+  "shapes": [{ "part": "leaf" }, { "part": "badge-plus" }]
+}

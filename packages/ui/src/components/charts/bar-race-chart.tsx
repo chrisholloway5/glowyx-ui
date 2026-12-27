@@ -260,8 +260,8 @@ function Bars({ bars, look }: { bars: readonly RaceBar[]; look: Look }) {
                 width: percent(length),
                 minWidth: value === 0 ? undefined : 2,
                 borderRadius: back
-                  ? "calc(var(--radius)/2) 0 0 calc(var(--radius)/2)"
-                  : "0 calc(var(--radius)/2) calc(var(--radius)/2) 0",
+                  ? "var(--glowyx-bar-race-chart-radius,calc(var(--radius)/2)) 0 0 var(--glowyx-bar-race-chart-radius,calc(var(--radius)/2))"
+                  : "0 var(--glowyx-bar-race-chart-radius,calc(var(--radius)/2)) var(--glowyx-bar-race-chart-radius,calc(var(--radius)/2)) 0",
                 background: shade.fill,
                 color: shade.text,
               }}
@@ -311,6 +311,7 @@ function Bars({ bars, look }: { bars: readonly RaceBar[]; look: Look }) {
               <bdi
                 data-slot={`${slot}-value`}
                 className={cn("tabular-nums", own && "font-semibold")}
+                suppressHydrationWarning
               >
                 {look.write(value)}
               </bdi>
@@ -537,6 +538,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BarRaceChart(
           <bdi
             data-slot={`${slot}-total-value`}
             className="font-medium text-foreground tabular-nums"
+            suppressHydrationWarning
           >
             {write(now.reduce<number>((sum, value) => sum + (value ?? 0), 0))}
           </bdi>
@@ -551,8 +553,9 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BarRaceChart(
           style={{
             fontSize: `min(${round(Math.min(4.5, rows * rowHeights[size] * 0.7))}rem, ${round(110 / longestText(times))}cqi)`,
           }}
+          suppressHydrationWarning
         >
-          <bdi>{times[step]}</bdi>
+          <bdi suppressHydrationWarning>{times[step]}</bdi>
         </span>
         <Bars
           bars={bars}

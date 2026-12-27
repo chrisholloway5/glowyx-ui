@@ -1,0 +1,11 @@
+{
+  "id": "math-circled-times",
+  "title": "Circled times",
+  "category": "math",
+  "tags": ["tensor product", "operator", "algebra", "multiply"],
+  "shapes": [
+    { "role": "body", "circle": [12, 12, 9] },
+    { "role": "cut", "line": [5.75, 5.75, 18.25, 18.25] },
+    { "role": "cut", "line": [18.25, 5.75, 5.75, 18.25] }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "mouse-clock",
+  "title": "Mouse with clock",
+  "category": "devices",
+  "tags": [
+    "computer mouse history",
+    "recent computer mouse",
+    "scheduled computer mouse",
+    "computer mouse time",
+    "pointer history",
+    "recent pointer"
+  ],
+  "shapes": [{ "part": "mouse" }, { "part": "badge-clock" }]
+}

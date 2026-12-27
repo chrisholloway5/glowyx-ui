@@ -1,0 +1,12 @@
+{
+  "id": "tolerance-circularity",
+  "title": "Circularity",
+  "category": "manufacturing",
+  "tags": ["roundness", "technical drawing", "tolerance", "measurement", "engineering"],
+  "allow": { "double": "the dot in the ring is what tells the two signs apart" },
+  "shapes": [
+    { "role": "body", "rect": [2.25, 5.25, 19.5, 13.5, 1.5] },
+    { "role": "cut", "line": [15.75, 5.25, 15.75, 18.75] },
+    { "role": "cut", "circle": [9, 12, 3.75] }
+  ]
+}

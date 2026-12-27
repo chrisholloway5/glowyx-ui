@@ -1,0 +1,34 @@
+{
+  "id": "sim-cards",
+  "title": "Two SIM cards",
+  "category": "calls",
+  "tags": ["dual sim", "second number", "mobile plan", "carrier"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [
+        [2.25, 2.25],
+        [9.75, 2.25, 1.5],
+        [14.25, 6.75, 1.5],
+        [14.25, 17.25],
+        [2.25, 17.25]
+      ],
+      "r": 3,
+      "close": true
+    },
+    {
+      "role": "body",
+      "points": [
+        [9.75, 6.75],
+        [17.25, 6.75, 1.5],
+        [21.75, 11.25, 1.5],
+        [21.75, 21.75],
+        [9.75, 21.75]
+      ],
+      "r": 3,
+      "clear": 1.5,
+      "close": true
+    },
+    { "role": "cut", "rect": [12.75, 12.75, 6, 4.5, 1] }
+  ]
+}

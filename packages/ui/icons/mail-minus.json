@@ -1,0 +1,14 @@
+{
+  "id": "mail-minus",
+  "title": "Mail with minus",
+  "category": "mail",
+  "tags": [
+    "remove email",
+    "take away email",
+    "fewer email",
+    "less email",
+    "remove message",
+    "take away message"
+  ],
+  "shapes": [{ "part": "mail" }, { "part": "badge-minus" }]
+}

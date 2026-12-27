@@ -1,5 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
-import { fixture } from "../support.js";
+import { fixture, settled } from "../support.js";
 
 const open = fixture(
   "../items/play-pause-icon.fixture",
@@ -26,12 +26,6 @@ const painted = async (page: Page, id: string, places: [x: number, y: number][])
     { picture, places },
   );
 };
-
-const settled = (page: Page) =>
-  page.evaluate(async () => {
-    await new Promise(requestAnimationFrame);
-    await Promise.all(document.getAnimations().map(({ finished }) => finished));
-  });
 
 /** The middle, the triangle's tip, a corner of the square, and the place of the left bar. */
 const places: [number, number][] = [

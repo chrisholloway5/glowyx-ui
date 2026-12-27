@@ -1,0 +1,14 @@
+{
+  "id": "robot-vacuum-cog",
+  "title": "Robot vacuum settings",
+  "category": "cleaning",
+  "tags": [
+    "robot vacuum settings",
+    "configure robot vacuum",
+    "manage robot vacuum",
+    "robot vacuum options",
+    "cleaner settings",
+    "configure cleaner"
+  ],
+  "shapes": [{ "part": "robot-vacuum" }, { "part": "badge-gear" }]
+}

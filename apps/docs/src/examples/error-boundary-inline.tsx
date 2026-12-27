@@ -41,7 +41,7 @@ export default function ErrorBoundaryInline() {
           {orders.map((order) => (
             <TableRow key={order.id}>
               <TableCell>{order.id}</TableCell>
-              <TableCell className="text-end tabular-nums">
+              <TableCell className="text-end tabular-nums" suppressHydrationWarning>
                 <ErrorBoundary scope="inline" onReset={() => setCurrency("GBP")}>
                   <Price amount={order.amount} currency={order.currency} />
                 </ErrorBoundary>

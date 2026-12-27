@@ -1,0 +1,14 @@
+{
+  "id": "disc-play",
+  "title": "Disc with play",
+  "category": "audio",
+  "tags": [
+    "start record",
+    "run record",
+    "play record",
+    "resume record",
+    "start album",
+    "run album"
+  ],
+  "shapes": [{ "part": "record" }, { "part": "badge-play" }]
+}

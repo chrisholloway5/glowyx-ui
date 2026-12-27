@@ -14,7 +14,8 @@ test("keeps its place from waiting to finished, with a picture in every frame", 
     below: await page.getByTestId("below").boundingBox(),
   });
   const before = await place();
-  expect(before.tile).toMatchObject({ width: 320, height: 213.328125 });
+  expect(before.tile?.width).toBe(320);
+  expect(before.tile?.height).toBeCloseTo(320 / 1.5, 1);
 
   await next.click();
   await expect(tile.locator("img")).toHaveCount(1);

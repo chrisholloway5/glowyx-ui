@@ -1,0 +1,12 @@
+{
+  "id": "capacitor",
+  "title": "Capacitor",
+  "category": "electronics",
+  "tags": ["circuit symbol", "farad", "schematic", "component"],
+  "shapes": [
+    { "role": "line", "line": [2.25, 12, 9.75, 12] },
+    { "role": "line", "line": [9.75, 5.25, 9.75, 18.75] },
+    { "role": "line", "line": [14.25, 5.25, 14.25, 18.75] },
+    { "role": "line", "line": [14.25, 12, 21.75, 12] }
+  ]
+}

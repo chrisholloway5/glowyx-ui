@@ -1,0 +1,14 @@
+{
+  "id": "breadboard",
+  "title": "Breadboard",
+  "category": "electronics",
+  "tags": ["prototype", "electronics", "wiring", "maker"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 3.75, 19.5, 16.5, 2.25] },
+    { "role": "cut", "line": [5.25, 12, 18.75, 12] },
+    {
+      "role": "dot",
+      "path": "M5.75 7.5a1 1 0 1 1 2 0a1 1 0 1 1-2 0zM9.25 7.5a1 1 0 1 1 2 0a1 1 0 1 1-2 0zM12.75 7.5a1 1 0 1 1 2 0a1 1 0 1 1-2 0zM16.25 7.5a1 1 0 1 1 2 0a1 1 0 1 1-2 0zM5.75 16.5a1 1 0 1 1 2 0a1 1 0 1 1-2 0zM9.25 16.5a1 1 0 1 1 2 0a1 1 0 1 1-2 0zM12.75 16.5a1 1 0 1 1 2 0a1 1 0 1 1-2 0zM16.25 16.5a1 1 0 1 1 2 0a1 1 0 1 1-2 0z"
+    }
+  ]
+}

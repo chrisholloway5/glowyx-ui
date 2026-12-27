@@ -1,0 +1,14 @@
+{
+  "id": "drone-play",
+  "title": "Drone with play",
+  "category": "aviation",
+  "tags": [
+    "start drone",
+    "run drone",
+    "play drone",
+    "resume drone",
+    "start quadcopter",
+    "run quadcopter"
+  ],
+  "shapes": [{ "part": "drone-beside" }, { "part": "badge-play" }]
+}

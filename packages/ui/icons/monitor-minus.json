@@ -1,0 +1,14 @@
+{
+  "id": "monitor-minus",
+  "title": "Monitor with minus",
+  "category": "devices",
+  "tags": [
+    "remove screen",
+    "take away screen",
+    "fewer screen",
+    "less screen",
+    "remove desktop",
+    "take away desktop"
+  ],
+  "shapes": [{ "part": "monitor" }, { "part": "badge-minus", "inside": true, "move": [-6.75, -9] }]
+}

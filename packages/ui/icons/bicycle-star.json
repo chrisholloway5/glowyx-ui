@@ -1,0 +1,18 @@
+{
+  "id": "bicycle-star",
+  "title": "Bicycle with star",
+  "category": "transport",
+  "tags": [
+    "favorite bike",
+    "featured bike",
+    "best bike",
+    "rate bike",
+    "favorite cycling",
+    "featured cycling"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "bicycle-beside" },
+    { "part": "badge-star", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

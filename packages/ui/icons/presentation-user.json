@@ -1,0 +1,14 @@
+{
+  "id": "presentation-user",
+  "title": "Presentation with person",
+  "category": "work",
+  "tags": [
+    "my slides",
+    "assigned slides",
+    "slides owner",
+    "personal slides",
+    "my pitch",
+    "assigned pitch"
+  ],
+  "shapes": [{ "part": "board" }, { "part": "badge-user", "inside": true, "move": [-6.75, -9] }]
+}

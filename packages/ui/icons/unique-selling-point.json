@@ -1,0 +1,12 @@
+{
+  "id": "unique-selling-point",
+  "title": "Unique selling point",
+  "category": "marketing",
+  "tags": ["difference", "stand out", "value", "offer"],
+  "shapes": [
+    { "role": "body", "circle": [6.75, 6.75, 3] },
+    { "role": "body", "circle": [6.75, 17.25, 3] },
+    { "role": "body", "circle": [17.25, 17.25, 3] },
+    { "role": "body", "star": [17.25, 7.25, 5.25, 2.5, 5], "r": 0.5 }
+  ]
+}

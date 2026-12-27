@@ -1,0 +1,14 @@
+{
+  "id": "scales-check",
+  "title": "Scales with check",
+  "category": "law",
+  "tags": [
+    "law done",
+    "approved law",
+    "confirmed law",
+    "law complete",
+    "justice done",
+    "approved justice"
+  ],
+  "shapes": [{ "part": "scales-beside" }, { "part": "badge-check" }]
+}

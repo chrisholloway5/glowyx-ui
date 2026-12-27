@@ -1,0 +1,7 @@
+{
+  "id": "shape-lens",
+  "title": "Lens shape",
+  "category": "shapes",
+  "tags": ["almond", "eye shape", "vesica", "geometry"],
+  "shapes": [{ "role": "body", "path": "M2.25 12c5-9 14.5-9 19.5 0c-5 9-14.5 9-19.5 0z" }]
+}

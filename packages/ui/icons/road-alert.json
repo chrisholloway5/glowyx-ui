@@ -1,0 +1,14 @@
+{
+  "id": "road-alert",
+  "title": "Road with alert",
+  "category": "roads",
+  "tags": [
+    "road warning",
+    "road problem",
+    "road error",
+    "check road",
+    "street warning",
+    "street problem"
+  ],
+  "shapes": [{ "part": "road" }, { "part": "badge-alert" }]
+}

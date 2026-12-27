@@ -1,0 +1,14 @@
+{
+  "id": "briefcase-check",
+  "title": "Briefcase with check",
+  "category": "business",
+  "tags": [
+    "job done",
+    "approved job",
+    "confirmed job",
+    "job complete",
+    "portfolio done",
+    "approved portfolio"
+  ],
+  "shapes": [{ "part": "briefcase-beside" }, { "part": "badge-check" }]
+}

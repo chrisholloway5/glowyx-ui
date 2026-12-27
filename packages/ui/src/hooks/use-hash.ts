@@ -1,6 +1,7 @@
 "use client";
 
-import { useReducer, useSyncExternalStore } from "react";
+import { useReducer } from "react";
+import { useStore } from "../lib/use-store.js";
 import { useIsomorphicLayoutEffect } from "./use-isomorphic-layout-effect.js";
 
 export interface UseHashOptions {
@@ -109,7 +110,7 @@ const setHash: SetHash = (next, { history: mode = "replace", scroll = false } = 
  */
 export function useHash(options: UseHashOptions = {}): [hash: string, setHash: SetHash] {
   const { server = "" } = options;
-  const hash = useSyncExternalStore(subscribe, read, () => server);
+  const hash = useStore(subscribe, read, () => server);
   const [, renderAgain] = useReducer((count: number) => count + 1, 0);
 
   // React looks at the real value only after the first paint, which would show the wrong tab.

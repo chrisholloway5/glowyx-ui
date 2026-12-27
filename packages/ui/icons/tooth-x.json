@@ -1,0 +1,14 @@
+{
+  "id": "tooth-x",
+  "title": "Tooth with cross",
+  "category": "medicine",
+  "tags": [
+    "delete dentist",
+    "cancel dentist",
+    "dentist failed",
+    "close dentist",
+    "delete teeth",
+    "cancel teeth"
+  ],
+  "shapes": [{ "part": "tooth" }, { "part": "badge-cross" }]
+}

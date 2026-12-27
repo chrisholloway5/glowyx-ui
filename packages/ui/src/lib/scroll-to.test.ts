@@ -173,11 +173,53 @@ describe("scrollToElement", () => {
     expect(calls.map(({ top }) => top)).toEqual([1490, 1790]);
   });
 
+  it("goes the rest without gliding when it was pushed off on the way again", async () => {
+    const tops = [1500, 1800, 2000, 2100];
+    const element = byId("prices");
+    // Each time the page arrives, what stands above has got higher once more.
+    const real = document.documentElement.scrollTo.bind(document.documentElement);
+    document.documentElement.scrollTo = ((options: ScrollToOptions) => {
+      real(options);
+      place(element, tops[calls.length] ?? 2100, 40);
+    }) as typeof element.scrollTo;
+    expect(await go("prices")).toBe(true);
+    expect(calls.map(({ top, behavior }) => `${top} ${behavior}`)).toEqual([
+      "1490 smooth",
+      "1790 smooth",
+      "1990 instant",
+      "2090 instant",
+    ]);
+  });
+
+  it("doesn't follow for ever what never stands still", async () => {
+    const element = byId("prices");
+    const real = document.documentElement.scrollTo.bind(document.documentElement);
+    document.documentElement.scrollTo = ((options: ScrollToOptions) => {
+      real(options);
+      place(element, 1500 + calls.length * 50, 40);
+    }) as typeof element.scrollTo;
+    await go("prices");
+    expect(calls.length).toBe(6);
+  });
+
   it("gives a heading the focus on arrival, and leaves no tabindex behind", async () => {
     await go("prices", { focus: true });
     expect(document.activeElement).toBe(byId("prices"));
     byId("buy").focus();
     expect(byId("prices").hasAttribute("tabindex")).toBe(false);
+  });
+
+  it("leaves the focus with somebody who went into a field on the way", async () => {
+    const field = document.body.appendChild(document.createElement("textarea"));
+    byId("buy").focus();
+    const way = go("prices", { focus: true });
+    field.focus();
+    expect(await way).toBe(true);
+    expect(document.activeElement).toBe(field);
+    // Whoever was in it before, and asks to go elsewhere, is taken there.
+    await go("prices", { focus: true });
+    expect(document.activeElement).toBe(byId("prices"));
+    field.remove();
   });
 
   it("says false for an unknown id, and for what isn't drawn or in the page", async () => {

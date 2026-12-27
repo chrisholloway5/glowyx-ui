@@ -1,8 +1,13 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { releases } from "../../../apps/docs/src/content/changelog.ts";
+import { changelogMarkdown } from "../../../apps/docs/src/content/changelog-text.ts";
+import { functionsOf, isHelper } from "../../../apps/docs/src/content/helpers.ts";
 import type { Item, PageItem } from "../../../apps/docs/src/content/item.ts";
 import { hasPage, isDrawn, itemHref, kinds } from "../../../apps/docs/src/content/kinds.ts";
 import {
+  helpersMarkdown,
+  iconCategoryMarkdown,
   iconsMarkdown,
   listMarkdown,
   llmsText,
@@ -17,7 +22,9 @@ import { hasTwin } from "../../../apps/docs/src/content/twins.ts";
 import { counts } from "../../../apps/docs/src/lists/counts.ts";
 import { ENTRIES, repo } from "../../items/load.ts";
 import { variableGroups, variableRows } from "../../items/variables.ts";
+import { iconFacts } from "../icons.ts";
 import { lastChanges } from "../last-changes.ts";
+import { helperRows } from "../pages/helpers.ts";
 import type { AssetWriter } from "../pages/types.ts";
 
 /** The image of a link to any page without one of its own. `node scripts/docs/share.ts --site` draws it. */
@@ -61,8 +68,12 @@ function pageDays(pages: readonly SitePage[], pieces: readonly PageItem[]) {
   const ofPiece = new Map(
     pieces.map((item) => [itemHref(item), newest(filesOf(item).map(dayOf))] as const),
   );
+  const versions = releases();
+  const ofVersion = new Map<string, string>(versions.map(({ path, day }) => [path, day]));
   return new Map(
     pages.map((page) => {
+      if (page.group === "changelog")
+        return [page.path, ofVersion.get(page.path) ?? versions[0]?.day] as const;
       const listed = listedOn(page, pieces).map((item) => ofPiece.get(itemHref(item)));
       const slug = page.group === "guides" ? page.path.split("/")[2] : undefined;
       const guide = slug && dayOf(`apps/docs/src/guides/${slug}.tsx`);
@@ -90,24 +101,20 @@ export function robotsTxt(site: string): string | undefined {
   return `User-agent: *\nAllow: /\n\nSitemap: ${site.replace(/\/$/, "")}/sitemap.xml\n`;
 }
 
-/** The drawn icons, as their files say. */
-export function drawings() {
-  const folder = join(repo, "packages", "ui", "icons");
-  return readdirSync(folder)
-    .filter((name) => name.endsWith(".json"))
-    .map((name) => JSON.parse(readFileSync(join(folder, name), "utf8")) as Drawing);
-}
-interface Drawing {
-  id: string;
-  title: string;
-  category: string;
-  tags: readonly string[];
-}
+/** The drawn icons of the category that an address ends with, by id. */
+const drawingsAt = (path: string) =>
+  iconFacts()
+    .filter(({ category }) => path.endsWith(`/${category}/`))
+    .sort((a, b) => (a.id < b.id ? -1 : 1));
 
 /** The Markdown of a page that isn't a piece's. A guide's is made from its finished page (guide-twins.ts). */
 function ownMarkdown(page: SitePage, items: readonly Item[]): string | undefined {
   if (page.group === "guides") return undefined;
-  if (page.path === "/docs/icons/") return iconsMarkdown(page, drawings());
+  if (page.group === "changelog") return changelogMarkdown(page);
+  if (page.path === "/docs/icons/") return iconsMarkdown(page);
+  if (page.path.startsWith("/docs/icons/"))
+    return iconCategoryMarkdown(page, drawingsAt(page.path));
+  if (page.path === "/docs/helpers/") return helpersMarkdown(page, helperRows(items));
   if (page.path === "/docs/variables/")
     return variablesMarkdown(page, variableRows(items), variableGroups);
   return listMarkdown(page, listedOn(page, items.filter(hasPage)));
@@ -133,10 +140,17 @@ export const textFiles: AssetWriter = async (all, only) => {
   const counted: Readonly<Record<string, number>> = {
     "/docs/icons/": counts.drawings,
     "/docs/variables/": counts.variables,
+    "/docs/helpers/": all.filter(isHelper).flatMap(functionsOf).length,
   };
   const count = (path: string) =>
     counted[path] ?? (listedOn({ path: path as `/${string}/` }, pieces).length || undefined);
-  const listed = pages.filter((page) => hasTwin(page) && !ofPieces.has(page.path));
+  // The categories of icons are listed in the twin of all icons, and the versions in the changelog's.
+  const listed = pages.filter(
+    (page) =>
+      hasTwin(page) &&
+      !ofPieces.has(page.path) &&
+      !/^\/(?:docs\/icons|changelog)\/./.test(page.path),
+  );
   files.set("llms.txt", llmsText(listed, count));
   files.set("sitemap.xml", sitemap(pages, pieces));
   const robots = robotsTxt(SITE_URL);

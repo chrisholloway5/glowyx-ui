@@ -1,0 +1,17 @@
+{
+  "id": "salad-star",
+  "title": "Salad with star",
+  "category": "food",
+  "tags": [
+    "favorite salad",
+    "featured salad",
+    "best salad",
+    "rate salad",
+    "favorite healthy food",
+    "featured healthy food"
+  ],
+  "shapes": [
+    { "part": "salad-beside" },
+    { "part": "badge-star", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

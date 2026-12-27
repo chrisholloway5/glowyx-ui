@@ -75,12 +75,14 @@ export default {
       name: "--glowyx-scroll-area-bar-size",
       default: "0.625rem",
       description: "How thick the scroll bar is.",
+      part: "scroll-area-scrollbar",
     },
     {
       name: "--glowyx-scroll-area-thumb-radius",
       type: "radius",
       default: "calc(infinity * 1px)",
       description: "The corner of its thumb.",
+      part: "scroll-area-thumb",
     },
   ],
 } as const satisfies Item;

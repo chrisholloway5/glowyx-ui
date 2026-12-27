@@ -1,0 +1,14 @@
+{
+  "id": "utensils-user",
+  "title": "Fork and knife with person",
+  "category": "food",
+  "tags": [
+    "my restaurant",
+    "assigned restaurant",
+    "restaurant owner",
+    "personal restaurant",
+    "my meal",
+    "assigned meal"
+  ],
+  "shapes": [{ "part": "utensils" }, { "part": "badge-user" }]
+}

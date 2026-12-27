@@ -1,0 +1,14 @@
+{
+  "id": "vending-machine-dollar",
+  "title": "Vending machine with dollar sign",
+  "category": "commerce",
+  "tags": [
+    "vending machine price",
+    "vending machine cost",
+    "paid vending machine",
+    "vending machine payment",
+    "snacks price",
+    "snacks cost"
+  ],
+  "shapes": [{ "part": "vending-machine" }, { "part": "badge-dollar" }]
+}

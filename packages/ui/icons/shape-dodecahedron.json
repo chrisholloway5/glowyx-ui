@@ -1,0 +1,20 @@
+{
+  "id": "shape-dodecahedron",
+  "title": "Dodecahedron",
+  "category": "shapes",
+  "tags": ["twelve faces", "geometry", "figure", "polygon", "form"],
+  "allow": { "pixels": "two faces are level or upright, the others lean" },
+  "shapes": [
+    { "role": "body", "polygon": [12, 12, 9.75, 10], "r": 0.75 },
+    {
+      "role": "cut",
+      "points": [[12, 7], [16.75, 10.5], [15, 16], [9, 16], [7.25, 10.5]],
+      "close": true
+    },
+    { "role": "cut", "line": [12, 7, 12, 2.25] },
+    { "role": "cut", "line": [16.75, 10.5, 21.25, 9] },
+    { "role": "cut", "line": [15, 16, 17.75, 20] },
+    { "role": "cut", "line": [9, 16, 6.25, 20] },
+    { "role": "cut", "line": [7.25, 10.5, 2.75, 9] }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "heart-pulse-plus",
+  "title": "Heart rate with plus",
+  "category": "health",
+  "tags": [
+    "add pulse",
+    "new pulse",
+    "create pulse",
+    "extra pulse",
+    "add heartbeat",
+    "new heartbeat"
+  ],
+  "shapes": [{ "part": "heart-pulse" }, { "part": "badge-plus" }]
+}

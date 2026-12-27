@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { fixture } from "../support.js";
+import { pasteText } from "./paste.js";
 
 const open = fixture("../items/task-parts.fixture");
 
@@ -43,13 +44,7 @@ test("asks about pasted lines and has the focus back in the field", async ({ pag
   await open(page);
   const field = page.getByRole("textbox", { name: "Add a task" });
   await field.focus();
-  await field.evaluate((input) => {
-    const clipboardData = new DataTransfer();
-    clipboardData.setData("text", "Buy the paint\nWash the brushes\nCall Bo");
-    input.dispatchEvent(
-      new ClipboardEvent("paste", { clipboardData, bubbles: true, cancelable: true }),
-    );
-  });
+  await pasteText(field, "Buy the paint\nWash the brushes\nCall Bo");
   await expect(page.getByRole("button", { name: "Add 3 tasks" })).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.getByTestId("added").getByRole("listitem")).toHaveCount(3);

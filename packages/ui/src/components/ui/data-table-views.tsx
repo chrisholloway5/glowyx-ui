@@ -525,6 +525,7 @@ export const DataTableViews = forwardRef<HTMLDivElement, DataTableViewsProps>(
             <span
               data-slot="data-table-views-count"
               className="shrink-0 font-normal text-muted-foreground tabular-nums forced-colors:text-inherit"
+              suppressHydrationWarning
             >
               {numbers.format(view.count)}
             </span>
@@ -671,7 +672,7 @@ export const DataTableViews = forwardRef<HTMLDivElement, DataTableViewsProps>(
                   className={cn(
                     "relative flex min-w-0 items-center",
                     view === current &&
-                      "after:pointer-events-none after:absolute after:inset-x-1 after:bottom-0 after:h-0.5 after:rounded-full after:bg-primary after:[print-color-adjust:exact] forced-colors:after:bg-[Highlight]",
+                      "after:pointer-events-none after:absolute after:inset-x-1 after:bottom-0 after:h-0.5 after:rounded-full after:bg-(--glowyx-data-table-views-fill,--theme(--color-primary)) after:[print-color-adjust:exact] forced-colors:after:bg-[Highlight]",
                   )}
                 >
                   {/* In a Field, Base UI would name every radio after it. */}

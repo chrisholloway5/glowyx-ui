@@ -1,0 +1,25 @@
+{
+  "id": "stairs-down",
+  "title": "Stairs with arrow down",
+  "category": "buildings",
+  "tags": [
+    "escalator down",
+    "download stairs",
+    "stairs down",
+    "save stairs",
+    "lower stairs",
+    "download steps",
+    "moving stairs",
+    "mall",
+    "lower"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "stairs-beside" },
+    {
+      "part": "badge-arrow-down",
+      "move": [0, -13.5],
+      "clear": { "rect": [13.5, 12, 12, 12, 3.75] }
+    }
+  ]
+}

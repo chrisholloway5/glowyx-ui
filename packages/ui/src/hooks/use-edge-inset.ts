@@ -1,7 +1,9 @@
 "use client";
 
 import { type RefCallback, type RefObject, useEffect, useLayoutEffect, useState } from "react";
+import { coverEdge } from "../lib/cover-edge.js";
 import type { Edge } from "../lib/edge-inset.js";
+import { isEditable } from "../lib/hotkey.js";
 
 export interface UseEdgeInsetOptions {
   /** `false` gives the bar's room back: set it when the bar begins to leave. Default `true`. */
@@ -23,6 +25,8 @@ interface Side {
   bars: Bar[];
   /** The app's own scroll-padding in the style attribute, to be put back. */
   padding: string;
+  /** While somebody types in one of the bars: the scroll-padding that is off for that moment, and its priority. */
+  off?: [value: string, priority: string] | undefined;
 }
 
 /** `useLayoutEffect`, but on a server, where React 18 warns about it. */
@@ -33,8 +37,11 @@ const sides: Record<Edge, WeakMap<HTMLElement, Side>> = {
   bottom: new WeakMap(),
 };
 
-/** Between a bar and what has focus: its ring needs room, and WebKit leaves out a field's border. */
-const CLEAR = "0.5rem";
+/**
+ * Between a bar and what has focus: its ring needs room. Of a field, Firefox and Safari only scroll to the line of
+ * text, so what stands above and below it inside the field, up to 12 px, has to fit in here.
+ */
+const CLEAR = "0.75rem";
 
 const px = (value: string) => Number.parseFloat(value) || 0;
 
@@ -59,15 +66,108 @@ function write(root: HTMLElement, edge: Edge, side: Side) {
   root.style.setProperty(padding, side.padding);
   if (side.bars.length === 0) {
     root.style.removeProperty(inset);
+    root.style.removeProperty(`--glowyx-kept-${edge}`);
     return;
   }
   const own = getComputedStyle(root).getPropertyValue(padding);
   root.style.setProperty(inset, `${sum}px`);
+  // The browser adds a heading's scroll margin to the padding below. So whatever keeps clear of the bars by
+  // its margin takes this off again, or a jump would end the height of the bars too low.
+  root.style.setProperty(`--glowyx-kept-${edge}`, `${sum}px`);
   // Keeps what gets focus, or is jumped to, from hiding behind a bar.
   root.style.setProperty(
     padding,
     `calc(${!own || own === "auto" ? "0px" : own} + var(${inset}, 0px) + ${CLEAR})`,
   );
+  if (side.off) turnOff(root, edge, side);
+}
+
+function turnOff(root: HTMLElement, edge: Edge, side: Side) {
+  const padding = `scroll-padding-${edge}`;
+  side.off = [root.style.getPropertyValue(padding), root.style.getPropertyPriority(padding)];
+  // SitePage's own rule is !important too.
+  root.style.setProperty(padding, "0px", "important");
+}
+
+function turnOn(root: HTMLElement, edge: Edge, side: Side) {
+  if (!side.off) return;
+  const padding = `scroll-padding-${edge}`;
+  const [value, priority] = side.off;
+  side.off = undefined;
+  // Somebody else may have written there meanwhile, on top of nothing.
+  if (root.style.getPropertyPriority(padding)) root.style.setProperty(padding, value, priority);
+  else write(root, edge, side);
+}
+
+/** Whether a bar is where it sticks. The end of the box around it may have pushed it out of view. */
+function isInPlace(root: HTMLElement, edge: Edge, element: HTMLElement): boolean {
+  const bar = element.getBoundingClientRect();
+  const view = root === document.documentElement ? undefined : root.getBoundingClientRect();
+  const stop = px(getComputedStyle(element)[edge]);
+  return edge === "top"
+    ? bar.top >= (view?.top ?? 0) + stop - 1
+    : bar.bottom <= (view?.bottom ?? window.innerHeight) - stop + 1;
+}
+
+/**
+ * With each letter the browser scrolls the cursor into view, clear of the scroll-padding. A cursor in a bar that
+ * sticks lies in the very room that the padding keeps for the bar, so Chrome and Safari would move the page each
+ * time, and never get there. So the padding is off while a letter or the focus comes, and only then: a link that
+ * is followed from the bar still ends below it.
+ */
+function keepStill(root: HTMLElement, edge: Edge, side: Side, element: HTMLElement): () => void {
+  let frame = 0;
+  function end() {
+    cancelAnimationFrame(frame);
+    turnOn(root, edge, side);
+  }
+  function type(event: Event) {
+    const field = (event.composedPath()[0] ?? null) as HTMLElement | null;
+    if (!isEditable(field)) return;
+    const { key, inputType } = event as Partial<KeyboardEvent & InputEvent>;
+    // Neither writes anything, and both may lead to another place in the page.
+    const isEnter = key === "Enter" || inputType === "insertLineBreak";
+    if (key === "Tab" || (isEnter && field?.localName === "input")) return end();
+    if (!side.off) {
+      if (!isInPlace(root, edge, element)) return;
+      turnOff(root, edge, side);
+    }
+    cancelAnimationFrame(frame);
+    // Safari may scroll as late as after the layout of the next frame.
+    frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(end);
+    });
+  }
+  // Chrome moves the page for the cursor before it tells that a field has the focus: where was it at the key?
+  let place: number | undefined;
+  function leave({ key }: KeyboardEvent) {
+    if (key !== "Tab" || !isInPlace(root, edge, element)) return;
+    place = root.scrollTop;
+    requestAnimationFrame(() => {
+      place = undefined;
+    });
+  }
+  function enter(event: Event) {
+    if (place !== undefined && isEditable(event.target)) {
+      // At once, which also ends a smooth way there. jsdom lacks it.
+      root.scrollTo?.({ top: place, behavior: "instant" });
+    }
+    type(event);
+  }
+  document.addEventListener("keydown", leave, true);
+  element.addEventListener("focusin", enter);
+  // A key moves the cursor, too. What is pasted, dictated or comes from an input method has no key.
+  element.addEventListener("keydown", type, true);
+  element.addEventListener("beforeinput", type, true);
+  element.addEventListener("focusout", end);
+  return () => {
+    document.removeEventListener("keydown", leave, true);
+    element.removeEventListener("focusin", enter);
+    element.removeEventListener("keydown", type, true);
+    element.removeEventListener("beforeinput", type, true);
+    element.removeEventListener("focusout", end);
+    end();
+  };
 }
 
 function addBar(root: HTMLElement, edge: Edge, element: HTMLElement, order: number): () => void {
@@ -92,9 +192,11 @@ function addBar(root: HTMLElement, edge: Edge, element: HTMLElement, order: numb
     });
     observer.observe(element, { box: "border-box" });
   }
+  const letGo = keepStill(root, edge, side, element);
 
   return () => {
     observer?.disconnect();
+    letGo();
     side.bars = side.bars.filter((other) => other !== bar);
     write(root, edge, side);
     if (side.bars.length === 0) sides[edge].delete(root);
@@ -118,7 +220,15 @@ export function useEdgeInset(
   // Before the first paint, or the bars would be seen to jump.
   useBrowserLayoutEffect(() => {
     if (!element || !active) return;
-    return addBar(container?.current ?? document.documentElement, edge, element, order);
+    const page = document.documentElement;
+    const root = container?.current ?? page;
+    const remove = addBar(root, edge, element, order);
+    // Toasts are beside such a box, so they hear of its bars from the page.
+    const uncover = edge === "bottom" && root !== page ? coverEdge(element) : undefined;
+    return () => {
+      uncover?.();
+      remove();
+    };
   }, [element, active, edge, order, container]);
 
   return setElement;

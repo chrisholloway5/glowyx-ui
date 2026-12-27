@@ -137,10 +137,10 @@ describe("Marquee", () => {
       [-1, "0px", "0px"],
       [2000, "1000px", "1000px"],
       [Number.NaN, "48px", "64px"],
-      [undefined, "48px", "64px"],
+      [undefined, "var(--glowyx-marquee-gap,48px)", "64px"],
     ])("holds gap and fade in their range: %s", (value, gap, fade) => {
       const { root } = show({ gap: value, fade: value });
-      expect(variable(root(), "gap")).toBe(gap);
+      expect(variable(root(), "space")).toBe(gap);
       expect(variable(root(), "fade")).toBe(fade);
     });
 

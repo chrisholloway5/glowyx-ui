@@ -1,0 +1,14 @@
+{
+  "id": "road-camera",
+  "title": "Road with camera",
+  "category": "roads",
+  "tags": [
+    "photo of road",
+    "road picture",
+    "scan road",
+    "road snapshot",
+    "photo of street",
+    "street picture"
+  ],
+  "shapes": [{ "part": "road" }, { "part": "badge-camera" }]
+}

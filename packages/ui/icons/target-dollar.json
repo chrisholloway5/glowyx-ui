@@ -1,0 +1,14 @@
+{
+  "id": "target-dollar",
+  "title": "Target with dollar sign",
+  "category": "charts",
+  "tags": [
+    "goal price",
+    "goal cost",
+    "paid goal",
+    "goal payment",
+    "objective price",
+    "objective cost"
+  ],
+  "shapes": [{ "part": "target" }, { "part": "badge-dollar" }]
+}

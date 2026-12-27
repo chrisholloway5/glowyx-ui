@@ -166,7 +166,41 @@ export default {
   motion:
     "The panels change their share of the room in one movement of half a second, so they fill the row at every moment. With reduced motion they change at once.",
   size: {
-    limit: 3_400,
+    limit: 3_500,
     why: "It is three parts in one file, and most of it is CSS: a row, a column and a row that becomes one where it is narrow, words and pictures that are uncovered without being laid out anew, and rules for paper, forced colours and reduced motion.",
   },
+  variables: [
+    {
+      name: "--glowyx-expanding-panels-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 1.25)",
+      description: "The corner of a panel.",
+      part: "expanding-panel",
+    },
+    {
+      name: "--glowyx-expanding-panels-pad",
+      default: "1.25rem",
+      description: "The space round the words of a panel.",
+      part: "expanding-panel>div",
+    },
+    {
+      name: "--glowyx-expanding-panels-gap",
+      default: "8px",
+      description: "The space between two panels; the gap prop comes before it.",
+      part: ">div",
+    },
+    {
+      name: "--glowyx-expanding-panels-closed-width",
+      default: "3rem",
+      description: "How narrow a closed panel may get, or how low where they lie under each other.",
+      part: "expanding-panel>span",
+    },
+    {
+      name: "--glowyx-expanding-panels-duration",
+      type: "time",
+      default: ".5s",
+      description: "How long a panel takes to open.",
+      part: "expanding-panel",
+    },
+  ],
 } as const satisfies Item;

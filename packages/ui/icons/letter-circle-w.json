@@ -1,0 +1,10 @@
+{
+  "id": "letter-circle-w",
+  "title": "Letter W in a circle",
+  "category": "letters",
+  "tags": ["w", "capital w", "option w", "answer w"],
+  "shapes": [
+    { "role": "body", "circle": [12, 12, 9.75] },
+    { "role": "cut", "letters": ["W", 12, 8.25, 7.5] }
+  ]
+}

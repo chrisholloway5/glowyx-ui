@@ -436,6 +436,7 @@ function Handles({
                 }}
                 className="peer pointer-events-none absolute m-0 size-6 -translate-x-1/2 -translate-y-1/2 opacity-0"
                 style={spot}
+                suppressHydrationWarning
               />
               <span
                 data-slot={`${slot}-grab`}
@@ -465,7 +466,9 @@ function Handles({
                         : "border-2 border-(--chart-color) shadow-[0_0_10px_color-mix(in_oklab,var(--chart-color)_calc(70%_*_var(--glow-dark,0)),transparent)]",
                     !locked &&
                       !readOnly &&
-                      (variant === "bar" ? "h-2.5 w-6 rounded-full" : "size-3 rounded-full"),
+                      (variant === "bar"
+                        ? "h-2.5 w-6 rounded-full"
+                        : "size-(--glowyx-editable-chart-handle-size,--spacing(3)) rounded-full"),
                     value === null && "border-dashed",
                     editable && !locked && (dragged || pointed === row) && "scale-140",
                   )}
@@ -485,7 +488,7 @@ function Handles({
                 )}
                 style={beside}
               >
-                <bdi>{written}</bdi>
+                <bdi suppressHydrationWarning>{written}</bdi>
               </span>
               {typing === row ? (
                 <Typed
@@ -814,7 +817,12 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function EditableChart(
         />
       </ChartPlot>
       {keepTotal ? (
-        <p id={totalId} data-slot={`${slot}-total`} className="mt-1 text-muted-foreground">
+        <p
+          id={totalId}
+          data-slot={`${slot}-total`}
+          className="mt-1 text-muted-foreground"
+          suppressHydrationWarning
+        >
           {totalText(exactFormat([sumOf(list)], locale, format).format(sumOf(list)))}
         </p>
       ) : null}

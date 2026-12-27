@@ -1,0 +1,10 @@
+{
+  "id": "round-brackets",
+  "title": "Round brackets",
+  "category": "text",
+  "tags": ["parentheses", "punctuation", "typing", "writing", "character"],
+  "shapes": [
+    { "role": "line", "path": "M9.75 2.25a12.75 12.75 0 0 0 0 19.5" },
+    { "role": "line", "path": "M14.25 2.25a12.75 12.75 0 0 1 0 19.5" }
+  ]
+}

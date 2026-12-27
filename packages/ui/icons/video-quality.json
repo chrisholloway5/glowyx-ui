@@ -1,0 +1,10 @@
+{
+  "id": "video-quality",
+  "title": "Video quality",
+  "category": "video",
+  "tags": ["resolution", "hd", "setting", "stream"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 5.25, 19.5, 13.5, 3] },
+    { "role": "cut", "letters": ["HD", 12, 8.25, 7.5] }
+  ]
+}

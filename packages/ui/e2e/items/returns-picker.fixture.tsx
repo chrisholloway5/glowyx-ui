@@ -2,9 +2,10 @@ import { Form, ReturnsPicker, ReturnsPickerSummary } from "glowyx-ui";
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
 
+const image = <svg aria-hidden="true" viewBox="0 0 1 1" />;
 const items = [
-  { id: "mug", name: "Stoneware mug", quantity: 4, price: "18.00" },
-  { id: "shirt", name: "Linen shirt", quantity: 1, price: "49.00" },
+  { id: "mug", name: "Stoneware mug", quantity: 4, price: "18.00", image },
+  { id: "shirt", name: "Linen shirt", quantity: 1, price: "49.00", image },
 ];
 const reasons = [
   { value: "size", label: "Wrong size" },

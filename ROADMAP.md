@@ -20,7 +20,8 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | Version | Where it stands | Its pieces by name |
 |:---|:---|:---|
-| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 11 of 16 points finished | 405 finished, 2 being made, 17 to come, 436 fonts and pairings finished |
+| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 11 of 16 points finished | 419 finished, 436 fonts and pairings finished |
+| [0.3.1: two more whole templates](#031-two-more-whole-templates) | planned | 5 to come |
 | [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 1 being made, 1,083 to come |
 | [0.5.0: maps, networks and 4,000 React components](#050-maps-networks-and-4000-react-components) | planned | 778 to come |
 | [0.6.0: 6,000 React components](#060-6000-react-components) | planned | 643 to come |
@@ -37,8 +38,8 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | | Released | Finished for 0.3.0 | Being made | Together | Goal | Version | Finished in all |
 |:---|---:|---:|---:|---:|---:|:---|:---|
-| **React components**, with sections and pages to copy | 417 | +392 | +1 | **810** | 6,000 or more | 0.6.0 | 13 % `■□□□□□□□□□` |
-| **Whole templates**: a finished website or app to start from | 0 | +6 | 0 | **6** | 30 or more | 0.6.0 | 20 % `■■□□□□□□□□` |
+| **React components**, with sections and pages to copy | 417 | +400 | +1 | **818** | 6,000 or more | 0.6.0 | 13 % `■□□□□□□□□□` |
+| **Whole templates**: a finished website or app to start from | 0 | +8 | 0 | **8** | 30 or more | 0.6.0 | 26 % `■■□□□□□□□□` |
 | **Icons**, each counted once, though every one comes in five styles | 1,245 | +5,840 | 0 | **7,085** | 30,000 or more | 0.6.0 | 23 % `■■□□□□□□□□` |
 | **Fonts**, without the pairings | 130 | +402 | 0 | **532** | 1,500 or more | 0.6.0 | 35 % `■■■□□□□□□□` |
 | **CSS variables**: settings for colours, sizes and corners | 636 | +633 | 0 | **1,269** | 6,000 or more | 0.6.0 | 21 % `■■□□□□□□□□` |
@@ -55,7 +56,7 @@ On 26 December 2026 every goal was made three times as high as before. The earli
 | | 0.2.2, out | 0.3.0 | 0.4.0 | 0.5.0 | 0.6.0 |
 |:---|---:|---:|---:|---:|---:|
 | React components | 417 | 800 | 2,000 | 4,000 | 6,000 |
-| Whole templates | 0 | 10 | 18 | 24 | 30 |
+| Whole templates | 0 | 7 | 18 | 24 | 30 |
 | Icons | 1,245 | 7,000 | 14,000 | 22,000 | 30,000 |
 | Fonts | 130 | 500 | 800 | 1,150 | 1,500 |
 | CSS variables | 636 | 1,250 | 2,500 | 4,200 | 6,000 |
@@ -88,9 +89,9 @@ The React components by group, each with a goal of its own for 0.6.0:
 | Interactive effects | 23 | +12 | 96 | 134 | 265 | 13 % `■□□□□□□□□□` |
 | Animated icons | 20 | +18 | 124 | 148 | 310 | 12 % `■□□□□□□□□□` |
 | Sections and pages for websites | 0 | +86 | 442 | 482 | 1,010 | 8 % `□□□□□□□□□□` |
-| Sections and pages for apps | 1 | +37 | 435 | 547 | 1,020 | 3 % `□□□□□□□□□□` |
-| Sections and pages for shops and bookings | 0 | +16 | 125 | 119 | 260 | 6 % `□□□□□□□□□□` |
-| **Together** | 417 | +392 | 2,354 | 3,197 | 6,360 | 12 % `■□□□□□□□□□` |
+| Sections and pages for apps | 1 | +41 | 431 | 547 | 1,020 | 4 % `□□□□□□□□□□` |
+| Sections and pages for shops and bookings | 0 | +20 | 121 | 119 | 260 | 7 % `□□□□□□□□□□` |
+| **Together** | 417 | +400 | 2,346 | 3,197 | 6,360 | 12 % `■□□□□□□□□□` |
 
 <!-- /sync:groups -->
 
@@ -243,7 +244,7 @@ Checked, and brought together on [a branch of its own](https://github.com/chrish
 
 <!-- sync:finished -->
 
-**841 pieces wait for 0.3.0.** [The page on 0.3.0](docs/roadmap/0.3.0.md) says of each what it is.
+**855 pieces wait for 0.3.0.** [The page on 0.3.0](docs/roadmap/0.3.0.md) says of each what it is.
 
 <details>
 <summary>Components: 198</summary>
@@ -301,37 +302,37 @@ Animated Actions, Animated Alerts, Animated Arrows, Animated Communication, Anim
 </details>
 
 <details>
-<summary>Sections and pages for apps: 37</summary>
+<summary>Sections and pages for apps: 41</summary>
 
 - **Dashboards:** Figures in a Row, Needs You Now, Start Page, Trend with a Breakdown
 - **Sign-in and first steps:** Accept an Invitation, Check Your Inbox, Forgot Password, Invite People, New Password, Sign-in Card, Sign-up Card, Two-step Challenge, Verify Code
 - **Settings:** Account Settings, Appearance Settings, Billing Settings, Change Plan, Devices and Sessions, Members, Notification Settings, Password Settings, Profile Settings, Security Settings, Settings on One Page, Settings Shell, Two-step Setup
-- **Work screens:** Bulk Change, Create Form, Export Dialog, Quick Create Drawer, Sidebar Shell
+- **Work screens:** Bulk Change, Create Form, Export Dialog, Quick Create Drawer, Record Page, Report Page, Sidebar Shell, Table Screen, Table with Detail Panel
 - **AI:** AI: ask your documents, AI: chat, AI: project space, AI: start
 - **Messages and media:** Confirm Address Email, Digest Email
 
 </details>
 
 <details>
-<summary>Sections and pages for shops and bookings: 16</summary>
+<summary>Sections and pages for shops and bookings: 20</summary>
 
-- **Shop:** Cart Drawer, Cart Page, Category Tiles, Checkout in Steps, Delivery and Returns, Dish Options, Food Checkout, Order on Its Way, Product Details, Product List, Product Page, Product Reviews, Product Shelf, Restaurant Menu to Order, Shop Campaign
+- **Shop:** Cart Drawer, Cart Page, Category Tiles, Checkout in Steps, Delivery and Returns, Dish Options, Food Checkout, Order Confirmation, Order List, Order on Its Way, Parcel Tracking, Product Details, Product List, Product Page, Product Reviews, Product Shelf, Restaurant Menu to Order, Send Something Back, Shop Campaign
 - **Bookings and tickets:** Table Booking
 
 </details>
 
 <details>
-<summary>Whole templates: 6</summary>
+<summary>Whole templates: 8</summary>
 
-Admin Panel, AI Chat, Documentation, Portfolio, Restaurant, Software Product
+Admin Panel, Agency, AI Chat, Documentation, Magazine, Portfolio, Restaurant, Software Product
 
 </details>
 
 <details>
-<summary>For developers: 5</summary>
+<summary>For developers: 9</summary>
 
 - **Hooks:** useEventDrag, useRouterLinks, useWebFont
-- **Helpers without a page of their own:** Hierarchy Trail, ICS
+- **Helpers without a page of their own:** Gantt Scale, Hierarchy Trail, ICS, Parse ANSI, Theme Derive, Theme Export
 
 </details>
 
@@ -393,11 +394,9 @@ For 0.3.0, but for a few that are planned for later. Most of them come to GitHub
 Counted on 26 December 2026.
 
 <details>
-<summary>Begun, and not finished: 3</summary>
+<summary>Begun, and not finished: 1</summary>
 
 - **Rich Text Editor** (forms and inputs): Formatted text with headings, lists and links, for comments, articles and mails.
-- **Gantt Scale** (helpers without a page of their own): The arithmetic of a plan: days to places, links, spans and what moves with what.
-- **Parse ANSI** (helpers without a page of their own): Reads the colour codes in a program's output and gives pieces of text with a look.
 
 </details>
 
@@ -526,18 +525,18 @@ For 0.4.0. It is on [a branch](https://github.com/chrisholloway5/glowyx-ui/tree/
 
 ### Faults that we know
 
-All of it is meant for 0.3.0 where nothing else is said.
+What has a tick is mended for 0.3.0. The rest is meant for 0.3.1 where nothing else is said.
 
 In components that are out:
 
-- [ ] **Navbar, App Shell, Sticky Bar, Bottom Nav, Table of Contents and Data Table Pagination:** going with the Tab key into a bar that sticks to an edge moves the page. It is mended for 0.3.0.
+- [x] **Navbar, App Shell, Sticky Bar, Bottom Nav, Table of Contents and Data Table Pagination:** going with the Tab key into a bar that sticks to an edge moves the page. Mended for 0.3.0.
 - [ ] **Button:** one without an icon grows when it starts to load.
 - [ ] **Checkbox, Radio Group, Switch and Slider:** a plain `<fieldset disabled>` around them doesn't switch them off. Their pages say how to get round it.
-- [ ] **Price, Reactions and Waterfall Chart:** on a page from a server, Safari's engine draws them twice and writes an error into the console. They work afterwards.
-- [ ] **Cookie Consent, Connection Notice, Floating Card, Save Bar, Selection Bar and Question Flow:** in Safari's engine they fade in without the movement they have elsewhere.
-- [ ] **Sidebar:** one that opens under the mouse stays over the page after a dialog that was opened from it has closed.
+- [x] **Price, Reactions and Waterfall Chart:** on a page from a server, Safari's engine draws them twice and writes an error into the console. They work afterwards. Mended for 0.3.0.
+- [x] **Cookie Consent, Connection Notice, Floating Card, Save Bar, Selection Bar and Question Flow:** in Safari's engine they fade in without the movement they have elsewhere. Mended for 0.3.0.
+- [x] **Sidebar:** one that opens under the mouse stays over the page after a dialog that was opened from it has closed. Mended for 0.3.0.
 - [ ] **Chart Zoom:** when names repeat, such as the days of several weeks, the tooltip can land in another week after a zoom.
-- [ ] **Wheel Picker:** it stands still in Chrome while an arrow key is held down.
+- [x] **Wheel Picker:** it stands still in Chrome while an arrow key is held down. Mended for 0.3.0.
 - [ ] **Multi Select and Combobox:** with more than 1,000 options, each letter takes a moment. In Multi Select the prop `virtualized` helps.
 - [ ] **Table:** one with a pinned column can be scrolled by a single pixel.
 - [ ] **Date Strip:** a thin line shows at the edge when the chosen day is the first of the next page.
@@ -550,6 +549,9 @@ In components that are out:
 - [ ] **Mobile Nav and Navbar:** a header with menus and a drawer brings 98 kB of scripts. The drawer should load when it is first opened.
 - [ ] **Analytics dashboard:** its numbers can only be changed in its code.
 - [ ] **Beside shadcn/ui:** a plain import of our `styles.css` changes its buttons and fields too. [Getting started](https://glowyx-ui.com/docs/getting-started/) has the import that doesn't.
+- [ ] **Form with `errors`, useFormSubmit and useMessageForm:** when somebody corrects a field while the server still answers, an error about the old value stays on it, and the form is sent again only once that field is changed again.
+- [ ] **useImageColors:** a `fallback` written straight into the call gives other `colors` in every render until the picture is read. Keep it outside the component.
+- [ ] **Select:** in Safari's engine it shut right after it had opened, about once in a hundred of our tests. We don't know yet why.
 - [ ] **On paper:** filled buttons and selected rows lose their look, and dark pages come out pale. No version yet.
 
 Reported, and not tried again yet:
@@ -561,12 +563,14 @@ Reported, and not tried again yet:
 
 In components that come with 0.3.0:
 
-- [ ] **Responsive Popover:** it doesn't open on a phone when its button has a click handler of your own.
 - [ ] **Split Input, Angle Slider, Bundle Picker and Sortable Tree:** on the smallest phones they can be wider than the page.
 - [ ] **Date Text Input:** while its list is open, the keyboard can reach a hidden part.
-- [ ] **Article Parts:** with React 18, a picture that should load first writes a warning into the console.
 - [ ] **Event Calendar and Time Grid:** a title in Arabic can have its last sign on the wrong side, and a description doesn't reach the grid.
 - [ ] **Audio Recorder:** on a narrow screen it stands a little lower than it should.
+- [ ] **Previous and Next:** a title of more than three lines is cut, and Chrome and Edge show no "…" for it on the side of the next page.
+- [ ] **Change Plan, Table Booking, Food Checkout and Checkout Parts:** the id that lets your server take a repeated try once is a new one after a reload. A prop is to keep it. Checkout in Steps keeps it already.
+- [ ] **Sections for orders:** at a width of 280 px, with text of twice the size, some long words are cut.
+- [ ] **Two-step Challenge and Verify Code:** with React 18, while you develop, they write a warning into the console on a page from a server. Their ids and labels are right afterwards.
 
 ### What nobody has tried yet
 
@@ -590,16 +594,16 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 
 ### 0.3.0: whole templates, sections, fonts and a Figma kit
 
-**Goal:** 800 or more React components, 10 whole templates, 500 or more fonts, 7,000 or more icons, 1,250 or more CSS variables and a Figma kit.
+**Goal:** 800 or more React components, eight whole templates, 500 or more fonts, 7,000 or more icons, 1,250 or more CSS variables and a Figma kit.
 
-- [ ] **Ten whole templates:** Software Product, Portfolio, Documentation, Agency, Magazine, Restaurant, Accounts and Billing, Admin Panel, Online Shop and AI Chat. Each will be a finished website or app with 5 to 10 pages, to start with one command or to download.
-- [ ] **About 150 sections and pages to copy:** for websites, such as menus, prices and questions; for apps, such as sign-in, settings and dashboards; and for shops, such as product, cart and checkout.
+- [ ] **Eight whole templates:** Software Product, Portfolio, Documentation, Restaurant, Admin Panel, AI Chat, Magazine and Agency. Each is a finished website or app with 6 to 11 pages, to start with one command or to download. Ten were planned: Online Shop, and Accounts and Billing come in [0.3.1](#031-two-more-whole-templates), so that nobody has to wait for them.
+- [ ] **More than 140 sections and pages to copy:** for websites, such as menus, prices and questions; for apps, such as sign-in, settings and dashboards; and for shops, such as product, cart and checkout.
 - [ ] **A Figma kit,** made from the components themselves: the colours, sizes and corners as variables for light and dark, the text and shadow styles, the icons, and the components with their variants.
 - [x] **500 or more fonts,** also for more of the world's scripts, with more pairings that go well together.
 - [x] **7,000 or more icons,** many of them in families, such as files, folders, people and calendars with the marks that apps need.
 - [x] **1,250 or more CSS variables,** to change single components and not only the whole theme. The goal was 1,450 until 26 December. Many components take their whole look from the theme, and a variable that nobody would set doesn't count.
 - [ ] **A smaller stylesheet:** a command that tells Tailwind CSS which components an app uses, so that it loads the styles of those alone.
-- [ ] **Repairs:** the [faults that we know](#faults-that-we-know).
+- [ ] **Repairs:** among them pages that jumped, a focus that got lost, and pages from a server that were drawn twice. The changelog names each. The [faults that we know](#faults-that-we-know) and that have no tick stay for 0.3.1.
 - [x] **Calendars for events:** a month, a week or a few days, with events to move and to stretch.
 - [x] **Dates in more ways:** typed as people say them, such as "next friday", together with a time, as free times to book, and as a countdown.
 - [x] **Forms:** long ones step by step, rows of fields to add and to sort, a signature, names after an @, units that convert, and how safe a new password is.
@@ -611,7 +615,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 
 <!-- sync:plan-0.3.0 -->
 
-**By name:** 405 finished, 2 being made, 17 to come, 436 fonts and pairings finished. [The page on 0.3.0](docs/roadmap/0.3.0.md) names all of them and says of each what it is. With all of these, there are 820 React components.
+**By name:** 419 finished, 436 fonts and pairings finished. [The page on 0.3.0](docs/roadmap/0.3.0.md) names all of them and says of each what it is. With all of these, there are 817 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
@@ -620,42 +624,11 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 | Effects | 24 | 0 | 0 |
 | Animated icons | 18 | 0 | 0 |
 | Sections and pages for websites | 86 | 0 | 0 |
-| Sections and pages for apps | 37 | 0 | 7 |
-| Sections and pages for shops and bookings | 16 | 0 | 4 |
-| Whole templates | 6 | 0 | 4 |
-| For developers | 5 | 2 | 2 |
+| Sections and pages for apps | 41 | 0 | 0 |
+| Sections and pages for shops and bookings | 20 | 0 | 0 |
+| Whole templates | 8 | 0 | 0 |
+| For developers | 9 | 0 | 0 |
 | Fonts | 436 | 0 | 0 |
-
-Still to come in 0.3.0:
-
-<details>
-<summary>Sections and pages for apps: 7</summary>
-
-- **Settings:** Assistant Settings, Payment Failed, Usage and Limits
-- **Work screens:** Record Page, Report Page, Table Screen, Table with Detail Panel
-
-</details>
-
-<details>
-<summary>Sections and pages for shops and bookings: 4</summary>
-
-- **Shop:** Order Confirmation, Order List, Parcel Tracking, Send Something Back
-
-</details>
-
-<details>
-<summary>Whole templates: 4</summary>
-
-Accounts and Billing, Agency, Magazine, Online Shop
-
-</details>
-
-<details>
-<summary>For developers: 2</summary>
-
-- **Helpers without a page of their own:** Theme derive, Theme export
-
-</details>
 
 <!-- /sync:plan-0.3.0 -->
 
@@ -666,20 +639,19 @@ Accounts and Billing, Agency, Magazine, Online Shop
 - [x] The first 17, with the parts they share and tests that hold for every section.
 - [ ] A look at these side by side: do they belong together, and is one worth the work it takes?
 - [x] What several templates share: a plain header and footer, the opening of a page, legal texts, and the head of an article.
-- [ ] Sign-in, sign-up and settings.
+- [ ] Sign-in, sign-up and thirteen pages of settings. Three more pages of settings come in 0.3.1.
 - [x] Product, cart and checkout.
-- [ ] Dashboards, and the rest by name above.
+- [ ] Dashboards, and the first screens for work. Those that aren't there yet come in 0.3.1.
 
 **The whole templates.** [The page on 0.3.0](docs/roadmap/0.3.0.md#whole-templates) has the pages of each, and says how many of its parts are there.
 
-- [x] What all ten share: how one is built, checked, and kept in step with its sections.
-- [ ] [Software Product](#the-first-whole-template-software-product) is finished first, and the way to build one is mended by it.
+- [x] What all of them share: how one is built, checked, and kept in step with its sections.
+- [x] [Software Product](#the-first-whole-template-software-product) is finished first, and the way to build one is mended by it.
 - [x] Portfolio and Documentation, which lacked the fewest parts.
 - [x] AI Chat.
 - [x] Restaurant.
-- [ ] Magazine and Agency.
+- [x] Magazine.
 - [x] Admin Panel.
-- [ ] Online Shop, and Accounts and Billing, which need the pages to sign in.
 
 Each of them goes through the same steps:
 
@@ -711,8 +683,6 @@ Each of them goes through the same steps:
 **Speed:**
 
 - [x] Pages of the docs half as heavy as they were.
-- [ ] Style rules that are quick in apps with Tailwind CSS too: in Sidenote, Button Group, Table, Data Table Toolbar, App Shell and Sidebar, and in some 50 files that ask for every element of a page.
-- [ ] Mobile Nav and Navbar load their drawer when it is first opened.
 
 **Docs and what the package promises:**
 
@@ -725,7 +695,7 @@ Each of them goes through the same steps:
 
 #### Before it can go out
 
-- [ ] Ten whole templates, or fewer with the rest named in 0.4.0, and each tried from its first command to a running website.
+- [ ] Eight whole templates, each tried from its first command to a running website.
 - [ ] 800 React components, 500 fonts, 7,000 icons and 1,250 CSS variables, each with its second look. If a number changes, it is changed on this page first.
 - [ ] The Figma kit made once more from what is in the version, and published.
 - [x] The repairs of 0.2.2 brought together with it: they ask for another style rule in eleven of the new components.
@@ -736,11 +706,89 @@ Each of them goes through the same steps:
 
 <!-- sync:next -->
 
-**Ready so far, and not released yet: 392 more React components, 6 more whole templates, 5,840 more icons, 402 more fonts, 633 more CSS variables and 3 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.2.
+**Ready so far, and not released yet: 400 more React components, 8 more whole templates, 5,840 more icons, 402 more fonts, 633 more CSS variables and 3 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.2.
 
-They wait on a branch of their own, [`pieces`](https://github.com/chrisholloway5/glowyx-ui/tree/pieces).
+| In 0.3.0 | In all | New | What they are |
+|:---|---:|---:|:---|
+| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 669 | 253 | Each with a live preview, its code, its props and accessibility notes |
+| The same in every variant, size and state | 29,973 | 9,789 | Every combination that you can ask for with props |
+| [Icons](https://glowyx-ui.com/docs/icons/) | 7,085 | 5,840 | Each in 5 styles: outline, thin, bold, solid and duotone |
+| [Hooks](https://glowyx-ui.com/docs/hooks/) | 105 | 3 | Among the new ones: useWebFont, useEventDrag, useRouterLinks |
+| [Sections](https://glowyx-ui.com/docs/blocks/) | 148 | 147 | Parts of a page and whole pages, to copy |
+| [Fonts](https://glowyx-ui.com/docs/fonts/) | 586 | 436 | 532 typefaces, and 54 pairings of them |
+| [CSS variables to set](https://glowyx-ui.com/docs/variables/) | 1,269 | 633 | Colours, sizes, corners, shadows and motion, for the whole theme or for one component |
+
+<details>
+<summary>The 669 by group</summary>
+
+| Group | In all | New | Among the new ones |
+|:---|---:|---:|:---|
+| [Forms and inputs](https://glowyx-ui.com/docs/categories/forms/) | 87 | 21 | Message Form, Repeater, Filter Bar, Unit Input, Schema Form, Signup Form |
+| [Dates and times](https://glowyx-ui.com/docs/categories/dates/) | 45 | 24 | Countdown, Event Calendar, Event Form, Date Text Input, Date Time Picker, Event Calendar Week |
+| [Data display](https://glowyx-ui.com/docs/categories/data-display/) | 64 | 31 | Data Table, Kanban, Tree View, Quote Parts, Person Parts, Vote |
+| [Media](https://glowyx-ui.com/docs/categories/media/) | 36 | 12 | Carousel, Photo Grid, Logo, Pan Zoom, Image Cover, Clip Feed |
+| [Navigation](https://glowyx-ui.com/docs/categories/navigation/) | 45 | 17 | Navigation Menu, Pull to Refresh, Workspace Switcher, Wizard, User Menu, Command Palette |
+| [Layout](https://glowyx-ui.com/docs/categories/layout/) | 23 | 6 | Backdrop, Bento Grid, Masonry, Email Frame, Section Parts, Email Columns |
+| [Overlays](https://glowyx-ui.com/docs/categories/overlays/) | 25 | 6 | Tour, Floating Window, Help Panel, Action Sheet, Session Timeout, Responsive Popover |
+| [Feedback](https://glowyx-ui.com/docs/categories/feedback/) | 44 | 15 | Notification List, Notification Center, Watermark, Password Strength, Task Tray, Quick Exit |
+| [Charts](https://glowyx-ui.com/docs/categories/charts/) | 71 | 15 | Histogram, Share Bar, Slope Chart, Chart Export, Drill-Down Bar Chart, Radar Chart |
+| [Text effects](https://glowyx-ui.com/docs/categories/text-effects/) | 16 | 7 | Outline Text, Text Ring, Media Text, Animated Underline, Wave Text, Weight Text |
+| [Background effects](https://glowyx-ui.com/docs/categories/background-effects/) | 9 | 3 | Texture, Media Backdrop, Pause Motion |
+| [Interactive effects](https://glowyx-ui.com/docs/categories/interactive-effects/) | 35 | 12 | Confetti, Smooth List, Preview List, Scroll Stage, Sideways Scroll, Floating Reactions |
+| [Animated icons](https://glowyx-ui.com/docs/categories/icons/) | 38 | 18 | Level Icons, Mood Face Icon, Assistant State Icon, Animated Files, Cart Fill Icon, Animated Alerts |
+| [Chat and AI](https://glowyx-ui.com/docs/categories/ai/) | 45 | 23 | Tool Call, Attachment, Agent Question, Artifact, Citation, Reasoning |
+| [Commerce](https://glowyx-ui.com/docs/categories/commerce/) | 62 | 30 | Cart, Invoice, Voucher, Product Grid, Checkout Parts, Product Filters |
+| [Typography](https://glowyx-ui.com/docs/categories/typography/) | 24 | 13 | Prose, Blockquote, Text, Heading, Icon Text, Inline Code |
+
+</details>
 
 <!-- /sync:next -->
+
+### 0.3.1: two more whole templates
+
+**Goal:** ten whole templates, the last pages for settings and for work with records, and repairs. It comes soon after 0.3.0, which doesn't wait for it.
+
+- [ ] **Two more whole templates:** Online Shop, and Accounts and Billing. With them there are ten.
+- [ ] **The sections and pages that 0.3.0 still lacks,** by name below.
+- [ ] **Repairs:** the [faults that we know](#faults-that-we-know) that 0.3.0 leaves.
+
+<!-- sync:plan-0.3.1 -->
+
+**By name:** 5 to come. [The page on 0.3.1](docs/roadmap/0.3.1.md) names all of them and says of each what it is. With all of these, there are 820 React components.
+
+| | Finished | Being made | To come |
+|:---|---:|---:|---:|
+| Sections and pages for apps | 0 | 0 | 3 |
+| Whole templates | 0 | 0 | 2 |
+
+Still to come in 0.3.1:
+
+<details>
+<summary>Sections and pages for apps: 3</summary>
+
+- **Settings:** Assistant Settings, Payment Failed, Usage and Limits
+
+</details>
+
+<details>
+<summary>Whole templates: 2</summary>
+
+Accounts and Billing, Online Shop
+
+</details>
+
+<!-- /sync:plan-0.3.1 -->
+
+#### Step by step
+
+- [ ] Online Shop, and Accounts and Billing, which need the pages to sign in.
+- [ ] Style rules that are quick in apps with Tailwind CSS too: in Sidenote, Button Group, Table, Data Table Toolbar, App Shell and Sidebar, and in some 50 files that ask for every element of a page.
+- [ ] Mobile Nav and Navbar load their drawer when it is first opened.
+
+#### Before it can go out
+
+- [ ] Each of the templates tried from its first command to a running website.
+- [ ] All of it through GitHub's checks in three browser engines, the changelog, and npm.
 
 ### 0.4.0: boards, data grids, effects and colour themes
 
@@ -1036,7 +1084,7 @@ Charity, Insurance Claims, Podcast, Public Services, Purchasing, Trip Companion,
 <details>
 <summary>For developers: 9</summary>
 
-- **Hooks:** useCrossFilter, useFilePicker, useScript, useSelection, useStore, useTextSelection, useTextStream, useWebSocket
+- **Hooks:** useCrossFilter, useFilePicker, useScript, useSelection, useSharedState, useTextSelection, useTextStream, useWebSocket
 - **Helpers without a page of their own:** runMany
 
 </details>

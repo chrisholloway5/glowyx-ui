@@ -1,0 +1,14 @@
+{
+  "id": "playlist-music",
+  "title": "Playlist with note",
+  "category": "audio",
+  "tags": [
+    "playlist music",
+    "playlist song",
+    "playlist sound",
+    "playlist audio",
+    "queue music",
+    "queue song"
+  ],
+  "shapes": [{ "part": "playlist" }, { "part": "badge-music" }]
+}

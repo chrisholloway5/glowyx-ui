@@ -325,8 +325,9 @@ export type MediaPlayerProps = MediaPlayerOwnProps &
   Omit<PartProps<"div">, keyof MediaPlayerOwnProps>;
 
 const surfaceClasses = {
-  "over-video": "rounded-(--glowyx-radius-media,--theme(--radius-xl))",
-  card: "rounded-(--glowyx-radius-card,--theme(--radius-xl)) border-(length:--glowyx-line,1px) border-border bg-card text-card-foreground",
+  "over-video":
+    "rounded-(--glowyx-media-player-radius,var(--glowyx-radius-media,--theme(--radius-xl)))",
+  card: "rounded-(--glowyx-media-player-radius,var(--glowyx-radius-card,--theme(--radius-xl))) border-(length:--glowyx-line,1px) border-border bg-card text-card-foreground",
 } as const;
 
 /** Whether Space presses, ticks or opens what has the focus. A slider does nothing with it. */
@@ -590,6 +591,8 @@ export const MediaElement = forwardRef<HTMLMediaElement, MediaElementProps>(func
       preload: "metadata",
       controls: native,
       "aria-label": native ? label : undefined,
+      // Else Firefox stops at the bare picture with Tab, where nothing says what it is.
+      tabIndex: native ? undefined : -1,
       // Without it an iPhone plays every video over the whole screen.
       ...(video && { playsInline: true }),
     },
@@ -733,6 +736,7 @@ export const MediaButton = forwardRef<HTMLElement, MediaButtonProps>(function Me
               ["group-data-native/media:invisible", iconClasses[player.size]],
               className,
             )}
+            suppressHydrationWarning
             {...props}
           />
         }
@@ -836,7 +840,7 @@ const sliderClasses = {
     "group/slider relative flex h-6 w-full touch-none select-none items-center data-disabled:cursor-default not-data-disabled:cursor-(--glowyx-cursor-action,pointer)",
   track: "relative w-full",
   rail: "relative h-1 overflow-hidden rounded-full bg-input/60 transition-[height] duration-150 [print-color-adjust:exact] group-hover/slider:h-1.5 group-has-[:focus-visible]/slider:h-1.5 group-data-dragging/slider:h-1.5 motion-reduce:transition-none forced-colors:border forced-colors:border-[CanvasText] forced-colors:bg-[Canvas]",
-  fill: "absolute inset-y-0 start-0 bg-primary forced-colors:bg-[Highlight]",
+  fill: "absolute inset-y-0 start-0 bg-(--glowyx-media-player-fill,--theme(--color-primary)) forced-colors:bg-[Highlight]",
   thumb: [
     "size-6 rounded-full before:absolute before:inset-1.5 before:rounded-full before:bg-primary before:shadow-xs before:transition-[scale] before:duration-150 motion-reduce:before:transition-none forced-colors:before:bg-[ButtonText]",
     // Only where it can be shown: a finger has no hover.
@@ -1109,7 +1113,7 @@ export const MediaTime = forwardRef<HTMLSpanElement, MediaTimeProps>(function Me
             {duration === null && show === "remaining" ? clock(total) : written}
           </span>
           {(duration !== null || show === "current") && (
-            <span data-slot="media-time-spoken" className="sr-only">
+            <span data-slot="media-time-spoken" className="sr-only" suppressHydrationWarning>
               {spoken}
             </span>
           )}

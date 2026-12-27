@@ -1,0 +1,14 @@
+{
+  "id": "camera-alert",
+  "title": "Camera with alert",
+  "category": "photography",
+  "tags": [
+    "photo camera warning",
+    "photo camera problem",
+    "photo camera error",
+    "check photo camera",
+    "photos warning",
+    "photos problem"
+  ],
+  "shapes": [{ "part": "camera" }, { "part": "badge-alert" }]
+}

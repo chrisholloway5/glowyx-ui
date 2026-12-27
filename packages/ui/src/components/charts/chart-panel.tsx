@@ -144,8 +144,16 @@ const isBusy = (status: ChartPanelStatus) => status === "loading" || status === 
 /** Everything, in the units of any axis. A chart takes a `null` for "ask somebody else". */
 const wholeRange: ChartRange = [Number.NEGATIVE_INFINITY, Number.POSITIVE_INFINITY];
 
-const spaces = { sm: "gap-3", md: "gap-4", lg: "gap-5" };
-const paddings = { sm: "p-4", md: "p-5", lg: "p-6" };
+const spaces = {
+  sm: "gap-(--glowyx-chart-panel-gap,--spacing(3))",
+  md: "gap-(--glowyx-chart-panel-gap,--spacing(4))",
+  lg: "gap-(--glowyx-chart-panel-gap,--spacing(5))",
+};
+const paddings = {
+  sm: "p-(--glowyx-chart-panel-pad,--spacing(4))",
+  md: "p-(--glowyx-chart-panel-pad,--spacing(5))",
+  lg: "p-(--glowyx-chart-panel-pad,--spacing(6))",
+};
 
 /**
  * The frame of one chart: its title, its figure, what can be done with it, and what stands in its place
@@ -582,7 +590,7 @@ export const ChartPanelContent = forwardRef<HTMLElement, ChartPanelContentProps>
           <ChartStage
             key="chart"
             // A chart that has only its usual height fills the panel; one with a shape of its own doesn't.
-            className={cn(look, "[&>figure:is(.h-40,.h-64,.h-96)]:grow")}
+            className={cn(look, "[&>figure[class*='_h-(--glowyx-chart-frame-height']]:grow")}
           >
             {now.children}
           </ChartStage>

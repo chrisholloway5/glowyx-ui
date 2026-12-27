@@ -1,0 +1,17 @@
+{
+  "id": "ship-star",
+  "title": "Ship with star",
+  "category": "marine",
+  "tags": [
+    "favorite ship",
+    "featured ship",
+    "best ship",
+    "rate ship",
+    "favorite cruise",
+    "featured cruise"
+  ],
+  "shapes": [
+    { "part": "ship-beside" },
+    { "part": "badge-star", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

@@ -262,4 +262,25 @@ export default {
     limit: 6000,
     why: "It is a list and columns with their own keyboard and typeahead, and the field, the button and the popup around them.",
   },
+  variables: [
+    {
+      name: "--glowyx-time-picker-row-height",
+      default: "2rem",
+      description: "The least height of a time in the list.",
+      part: "time-picker-option",
+    },
+    {
+      name: "--glowyx-time-picker-list-height",
+      default: "15.25rem",
+      description: "The most height of the list before it scrolls.",
+      part: ["time-picker-list", "time-picker-column"],
+    },
+    {
+      name: "--glowyx-time-picker-fill",
+      type: "color",
+      default: "var(--primary)",
+      description: "The time that is chosen, and the dot of the time it is now.",
+      part: ["time-picker-option", "time-picker-now"],
+    },
+  ],
 } as const satisfies Item;

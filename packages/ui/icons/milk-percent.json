@@ -1,0 +1,7 @@
+{
+  "id": "milk-percent",
+  "title": "Milk with percent sign",
+  "category": "drinks",
+  "tags": ["milk discount", "milk rate", "milk offer", "milk sale", "dairy discount", "dairy rate"],
+  "shapes": [{ "part": "milk" }, { "part": "badge-percent" }]
+}

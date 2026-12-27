@@ -1,13 +1,11 @@
 import { expect, type Page, test } from "@playwright/test";
-import { fixture } from "../support.js";
+import { fixture, settled } from "../support.js";
 
 const open = fixture("../items/prompt-commands.fixture");
 
 const box = (page: Page, name: string) => page.getByRole("textbox", { name });
 const list = (page: Page) => page.getByRole("listbox", { name: "Suggestions" });
 const popup = (page: Page) => page.locator("[data-slot=prompt-commands]");
-const still = (page: Page) =>
-  popup(page).evaluate((el) => Promise.all(el.getAnimations().map((each) => each.finished)));
 
 test("no letter is lost when the page draws the text box again as the list opens", {
   tag: "@engines",
@@ -55,7 +53,7 @@ test("it is as wide as the prompt and 8px above it, and below where there is no 
     return found;
   };
   const place = async () => {
-    await still(page);
+    await settled(popup(page));
     const found = await popup(page).boundingBox();
     if (!found) throw new Error("no list");
     return found;

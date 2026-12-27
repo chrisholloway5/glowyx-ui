@@ -369,7 +369,7 @@ export const ConfirmPopoverContent = forwardRef<HTMLDivElement, ConfirmPopoverCo
         finalFocus={giveFocus}
         className={mergeClassName(
           // It goes out of sight with its trigger, or it would float over a table's head.
-          "gap-3 p-3 in-data-anchor-hidden:pointer-events-none in-data-anchor-hidden:opacity-0",
+          "gap-3 p-(--glowyx-confirm-popover-pad,--spacing(3)) in-data-anchor-hidden:pointer-events-none in-data-anchor-hidden:opacity-0",
           className,
         )}
         onClick={(event: MouseEvent<HTMLDivElement>) => {

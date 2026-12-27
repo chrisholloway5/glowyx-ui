@@ -1,0 +1,12 @@
+{
+  "id": "proof-delete",
+  "title": "Delete mark",
+  "category": "text",
+  "tags": ["take out", "proofreading", "correction", "editor", "manuscript"],
+  "shapes": [
+    {
+      "role": "line",
+      "path": "M2.25 15.75h6c6.75 0 12-3.5 12-8.25a4.25 4.25 0 0 0-4.5-4.5c-2.75 0-4.5 2-4.5 5.25v13.5"
+    }
+  ]
+}

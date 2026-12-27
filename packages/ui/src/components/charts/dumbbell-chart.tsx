@@ -175,8 +175,13 @@ function Dumbbell({
           translate: level ? `${shift} -50%` : `-50% ${shift}`,
           maxWidth: `clamp(0px, (${room}) * 9999, 20rem)`,
         }}
+        suppressHydrationWarning
       >
-        <bdi data-slot={`${slot}-text`} className={side === 0 ? "px-1" : undefined}>
+        <bdi
+          data-slot={`${slot}-text`}
+          className={side === 0 ? "px-1" : undefined}
+          suppressHydrationWarning
+        >
           {content}
         </bdi>
       </span>

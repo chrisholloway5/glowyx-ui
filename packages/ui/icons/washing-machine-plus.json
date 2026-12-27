@@ -1,0 +1,17 @@
+{
+  "id": "washing-machine-plus",
+  "title": "Washing machine with plus",
+  "category": "appliances",
+  "tags": [
+    "add washer",
+    "new washer",
+    "create washer",
+    "extra washer",
+    "add laundry",
+    "new laundry"
+  ],
+  "shapes": [
+    { "part": "washing-machine-beside" },
+    { "part": "badge-plus", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

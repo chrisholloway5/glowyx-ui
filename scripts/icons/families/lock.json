@@ -1,0 +1,31 @@
+{
+  "id": "lock",
+  "title": "Lock",
+  "category": "security",
+  "names": ["password", "access"],
+  "shapes": [{ "part": "lock" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "key",
+    "minus",
+    "zap",
+    "search",
+    "question",
+    "info",
+    "pencil",
+    "star",
+    "undo",
+    "share",
+    "wifi",
+    "code",
+    "cog",
+    "sync",
+    "eye",
+    "dollar",
+    "ban",
+    "off"
+  ]
+}

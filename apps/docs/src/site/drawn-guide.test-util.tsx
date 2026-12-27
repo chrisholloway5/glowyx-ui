@@ -35,6 +35,10 @@ export async function drawnGuide(slug: GuideSlug): Promise<DrawnGuide> {
     </AppRouterContext>,
   );
   const html = await new Response(prelude).text();
+  // A browser ends the paragraph before such a list, and React then draws the whole page anew.
+  if (/<p\b(?:(?!<\/p>).)*<details/s.test(html)) {
+    throw new Error(`A paragraph of ${slug} holds a list that opens: make it a <div>`);
+  }
   const page = new DOMParser().parseFromString(html, "text/html");
   const snippets = [...page.querySelectorAll("pre")].map((pre) => pre.textContent);
   return {

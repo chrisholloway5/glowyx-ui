@@ -1,0 +1,14 @@
+{
+  "id": "drive-minus",
+  "title": "Drive with minus",
+  "category": "hardware",
+  "tags": [
+    "remove hard drive",
+    "take away hard drive",
+    "fewer hard drive",
+    "less hard drive",
+    "remove disk",
+    "take away disk"
+  ],
+  "shapes": [{ "part": "drive-beside" }, { "part": "badge-minus" }]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "brain",
+  "title": "Brain",
+  "category": "ai",
+  "names": ["brain", "mind"],
+  "shapes": [{ "part": "brain" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "zap",
+    "minus",
+    "pencil",
+    "search",
+    "sparkle",
+    "clock",
+    "question",
+    "user",
+    "medical",
+    "star",
+    "code",
+    "lock",
+    "trend",
+    "share",
+    "moon"
+  ]
+}

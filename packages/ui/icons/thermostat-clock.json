@@ -1,0 +1,14 @@
+{
+  "id": "thermostat-clock",
+  "title": "Thermostat with clock",
+  "category": "appliances",
+  "tags": [
+    "thermostat history",
+    "recent thermostat",
+    "scheduled thermostat",
+    "thermostat time",
+    "room temperature history",
+    "recent room temperature"
+  ],
+  "shapes": [{ "part": "thermostat" }, { "part": "badge-clock" }]
+}

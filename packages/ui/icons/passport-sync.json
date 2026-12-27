@@ -1,0 +1,17 @@
+{
+  "id": "passport-sync",
+  "title": "Passport with round arrow",
+  "category": "travel",
+  "tags": [
+    "refresh passport",
+    "sync passport",
+    "update passport",
+    "renew passport",
+    "refresh travel document",
+    "sync travel document"
+  ],
+  "shapes": [{ "part": "passport" }, { "part": "badge-sync" }],
+  "allow": {
+    "weight": "a passport is known by its globe, and the globe stays clear beside the badge at 16 px"
+  }
+}

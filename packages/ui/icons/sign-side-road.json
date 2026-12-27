@@ -1,0 +1,11 @@
+{
+  "id": "sign-side-road",
+  "title": "Side road",
+  "category": "roads",
+  "tags": ["junction from the side", "road sign", "traffic sign", "warning", "caution"],
+  "shapes": [
+    { "part": "warning-sign" },
+    { "role": "cut", "line": [10.5, 10.5, 10.5, 17.25] },
+    { "role": "cut", "line": [10.5, 14.25, 15.75, 14.25] }
+  ]
+}

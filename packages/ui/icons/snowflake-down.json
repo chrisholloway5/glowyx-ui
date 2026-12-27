@@ -1,0 +1,14 @@
+{
+  "id": "snowflake-down",
+  "title": "Snowflake with arrow down",
+  "category": "weather",
+  "tags": [
+    "download snow",
+    "snow down",
+    "save snow",
+    "lower snow",
+    "download freezing",
+    "freezing down"
+  ],
+  "shapes": [{ "part": "snowflake" }, { "part": "badge-arrow-down" }]
+}

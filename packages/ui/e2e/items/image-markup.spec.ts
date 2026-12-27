@@ -2,6 +2,7 @@ import { expect, type Page, test } from "@playwright/test";
 import type { ImageMarkupActions, ImageMarkupProps } from "../../src/components/ui/image-markup.js";
 import type { ImageMark } from "../../src/lib/image-marks.js";
 import { fixture } from "../support.js";
+import { fingersOn } from "./fingers.js";
 
 const load = fixture("../items/image-markup.fixture");
 
@@ -185,16 +186,15 @@ test("Tab goes from the tools to the drawing and through its marks", {
   await expect(page.getByRole("group", { name: "Screenshot" })).toBeFocused();
 });
 
-test("a second finger ends the drawing and enlarges the picture", async ({ page, browserName }) => {
-  test.skip(browserName !== "chromium", "Only Chromium can be given two fingers");
+test("a second finger ends the drawing and enlarges the picture", async ({ page }) => {
   await open(page, { defaultTool: "pen" });
   const { x, y, width } = await boxOf(page, image);
-  const client = await page.context().newCDPSession(page);
-  const touch = (type: string, ...points: [number, number][]) =>
-    client.send("Input.dispatchTouchEvent", {
-      type: type as "touchStart",
-      touchPoints: points.map(([left, top], id) => ({ x: x + left, y: y + top, id })),
-    });
+  const glass = await fingersOn(page);
+  const touch = (type: "touchStart" | "touchMove" | "touchEnd", ...points: [number, number][]) =>
+    glass(
+      type,
+      points.map(([left, top], id) => ({ x: x + left, y: y + top, id })),
+    );
   await touch("touchStart", [200, 120]);
   await touch("touchMove", [210, 120]);
   await touch("touchStart", [210, 120], [290, 120]);

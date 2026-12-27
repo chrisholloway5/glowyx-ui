@@ -1,0 +1,14 @@
+{
+  "id": "plug-sun",
+  "title": "Plug with sun",
+  "category": "energy",
+  "tags": [
+    "plug by day",
+    "sunny plug",
+    "summer plug",
+    "daylight plug",
+    "power connection by day",
+    "sunny power connection"
+  ],
+  "shapes": [{ "part": "plug" }, { "part": "badge-sun" }]
+}

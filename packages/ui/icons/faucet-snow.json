@@ -1,0 +1,14 @@
+{
+  "id": "faucet-snow",
+  "title": "Faucet with snowflake",
+  "category": "bathroom",
+  "tags": [
+    "cold tap",
+    "frozen tap",
+    "winter tap",
+    "tap cooling",
+    "cold water tap",
+    "frozen water tap"
+  ],
+  "shapes": [{ "part": "faucet-beside" }, { "part": "badge-snow" }]
+}

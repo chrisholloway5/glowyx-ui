@@ -1,0 +1,15 @@
+{
+  "id": "seven-segment",
+  "title": "Seven-segment display",
+  "category": "electronics",
+  "tags": ["digital digit", "led display", "calculator", "counter"],
+  "shapes": [
+    { "role": "line", "line": [8.5, 2.25, 15.5, 2.25] },
+    { "role": "line", "line": [8.5, 12, 15.5, 12] },
+    { "role": "line", "line": [8.5, 21.75, 15.5, 21.75] },
+    { "role": "line", "line": [5.25, 5.25, 5.25, 9] },
+    { "role": "line", "line": [18.75, 5.25, 18.75, 9] },
+    { "role": "line", "line": [5.25, 15, 5.25, 18.75] },
+    { "role": "line", "line": [18.75, 15, 18.75, 18.75] }
+  ]
+}

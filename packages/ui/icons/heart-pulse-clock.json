@@ -1,0 +1,14 @@
+{
+  "id": "heart-pulse-clock",
+  "title": "Heart rate with clock",
+  "category": "health",
+  "tags": [
+    "pulse history",
+    "recent pulse",
+    "scheduled pulse",
+    "pulse time",
+    "heartbeat history",
+    "recent heartbeat"
+  ],
+  "shapes": [{ "part": "heart-pulse" }, { "part": "badge-clock" }]
+}

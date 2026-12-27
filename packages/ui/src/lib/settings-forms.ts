@@ -88,13 +88,20 @@ export function textsFor(form: HTMLFormElement, name: string, value: unknown): S
 
 /**
  * What `form` would send if it held `values`. Those that it has no field for are left out: a page hands
- * the same object to all of its panels, and a server answers with more than it was sent.
+ * the same object to all of its panels, and a server answers with more than it was sent. One that
+ * `saved` holds and that sends nothing now, `[]`, is told also when its field has gone, as with a row.
  */
-export const textsIn = (form: HTMLFormElement, values: object): Map<string, SentTexts> =>
+export const textsIn = (
+  form: HTMLFormElement,
+  values: object,
+  saved?: FormSnapshot | null,
+): Map<string, SentTexts> =>
   new Map(
     Object.entries(values)
-      .filter(([name]) => fieldsOf(form, name).length > 0)
-      .map(([name, value]) => [name, textsFor(form, name, value)]),
+      .map(([name, value]) => [name, textsFor(form, name, value)] as const)
+      .filter(
+        ([name, texts]) => fieldsOf(form, name).length > 0 || (!texts.length && saved?.has(name)),
+      ),
   );
 
 /** `snapshot` with other texts for some names. A name that sends nothing isn't in a snapshot. */

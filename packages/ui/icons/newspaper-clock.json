@@ -1,0 +1,14 @@
+{
+  "id": "newspaper-clock",
+  "title": "Newspaper with clock",
+  "category": "education",
+  "tags": [
+    "news history",
+    "recent news",
+    "scheduled news",
+    "news time",
+    "press history",
+    "recent press"
+  ],
+  "shapes": [{ "part": "newspaper" }, { "part": "badge-clock" }]
+}

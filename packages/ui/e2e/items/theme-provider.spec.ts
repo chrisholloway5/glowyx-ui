@@ -27,7 +27,7 @@ async function openStatic(
     route.fulfill({
       contentType: "text/html",
       headers: policy ? { "content-security-policy": policy } : {},
-      body: `<!doctype html><html lang="en" class="${classes}"><head><title>Static</title><link rel="icon" href="data:,"><style>${styles}</style><style>body{margin:0;background:var(--background)}</style><script${nonce && ` nonce="${nonce}"`}>${script}</script></head><body>Text</body></html>`,
+      body: `<!doctype html><html lang="en" class="${classes}"><head><meta charset="utf-8"><title>Static</title><link rel="icon" href="data:,"><style>${styles}</style><style>body{margin:0;background:var(--background)}</style><script${nonce && ` nonce="${nonce}"`}>${script}</script></head><body>Text</body></html>`,
     }),
   );
   await page.goto(url);

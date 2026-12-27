@@ -2,7 +2,7 @@
   "id": "ban",
   "title": "Ban",
   "category": "status",
-  "tags": ["forbidden", "block", "not allowed", "prohibited", "disabled"],
+  "tags": ["forbidden", "block", "not allowed", "prohibited", "disabled", "no parking"],
   "shapes": [
     {
       "part": "disc"

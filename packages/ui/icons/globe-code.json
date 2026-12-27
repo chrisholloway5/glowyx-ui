@@ -1,0 +1,14 @@
+{
+  "id": "globe-code",
+  "title": "Globe with angle brackets",
+  "category": "connectivity",
+  "tags": [
+    "website code",
+    "website source",
+    "embed website",
+    "developer website",
+    "internet code",
+    "internet source"
+  ],
+  "shapes": [{ "part": "globe" }, { "part": "badge-code" }]
+}

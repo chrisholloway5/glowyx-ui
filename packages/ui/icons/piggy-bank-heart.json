@@ -1,0 +1,15 @@
+{
+  "id": "piggy-bank-heart",
+  "title": "Piggy bank with heart",
+  "category": "payments",
+  "tags": [
+    "loved savings",
+    "liked savings",
+    "savings wishlist",
+    "health savings",
+    "loved money box",
+    "liked money box"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "piggy-bank", "flip": "x" }, { "part": "badge-heart" }]
+}

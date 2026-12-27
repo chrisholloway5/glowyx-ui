@@ -1,0 +1,17 @@
+{
+  "id": "glasses-plus",
+  "title": "Glasses with plus",
+  "category": "medicine",
+  "tags": [
+    "add spectacles",
+    "new spectacles",
+    "create spectacles",
+    "extra spectacles",
+    "add reading glasses",
+    "new reading glasses"
+  ],
+  "shapes": [
+    { "part": "glasses-beside" },
+    { "part": "badge-plus", "clear": 0, "move": [-6.75, -13.5] }
+  ]
+}

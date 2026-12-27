@@ -1,0 +1,14 @@
+{
+  "id": "mic-alert",
+  "title": "Microphone with alert",
+  "category": "audio",
+  "tags": [
+    "microphone warning",
+    "microphone problem",
+    "microphone error",
+    "check microphone",
+    "recording warning",
+    "recording problem"
+  ],
+  "shapes": [{ "part": "mic" }, { "part": "badge-alert" }]
+}

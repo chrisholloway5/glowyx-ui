@@ -24,6 +24,7 @@ import { type MoneySettings, useMoney } from "../../hooks/use-money.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { formatDate } from "../../lib/date-format.js";
 import { isPlainDate } from "../../lib/date-utils.js";
+import { LateMenu } from "../../lib/late-menu.js";
 import type { MoneyAmount } from "../../lib/money.js";
 import type { Status } from "../../lib/status-styles.js";
 import { epochOf, type InstantLike, type TimeZoneId, toWallTime } from "../../lib/time-zone.js";
@@ -32,7 +33,6 @@ import { Button, type ButtonOwnProps, buttonVariants } from "./button.js";
 import { Image } from "./image.js";
 import { ImagePlaceholder } from "./image-placeholder.js";
 import { LinkArea, LinkOverlay } from "./link-overlay.js";
-import { Menu, MenuContent, MenuItem, MenuLinkItem, MenuTrigger } from "./menu.js";
 import { Price } from "./price.js";
 
 export interface OrderCardState {
@@ -215,10 +215,12 @@ export const OrderCard = forwardRef<HTMLElement, OrderCardProps>(function OrderC
         data-size={size}
         data-cancelled={cancelled ? "" : undefined}
         aria-label={words.name(words.order(id), status.label)}
+        // The state may hold a day, and a server doesn't write each as the reader's browser does.
+        suppressHydrationWarning
         className={cn(
           // The container and the box of the link's surface are one element, or the first would hold the
           // second. So its width can't come from what is in it.
-          "@container box-border block w-full min-w-0 rounded-xl border border-border bg-card text-card-foreground shadow-foreground/6 shadow-xs",
+          "@container box-border block w-full min-w-0 rounded-(--glowyx-order-card-radius,--theme(--radius-xl)) border border-border bg-card text-card-foreground shadow-foreground/6 shadow-xs",
           className,
         )}
         {...(props as PartProps<"div">)}
@@ -232,11 +234,11 @@ export const OrderCard = forwardRef<HTMLElement, OrderCardProps>(function OrderC
           >
             <span
               data-slot="order-card-track"
-              className="block h-0.75 bg-primary/15 [print-color-adjust:exact]"
+              className="block h-0.75 bg-[color-mix(in_oklab,var(--glowyx-order-card-fill,--theme(--color-primary))_15%,transparent)] [print-color-adjust:exact]"
             >
               <span
                 data-slot="order-card-indicator"
-                className="block h-full rounded-e-full bg-primary shadow-[0_0_0.75rem_color-mix(in_oklab,--theme(--color-primary)_calc(80%_*_var(--glow-dark,0)),transparent)] transition-[width] duration-300 motion-reduce:transition-none forced-colors:bg-[Highlight]"
+                className="block h-full rounded-e-full bg-(--glowyx-order-card-fill,--theme(--color-primary)) shadow-[0_0_0.75rem_color-mix(in_oklab,var(--glowyx-order-card-fill,--theme(--color-primary))_calc(80%_*_var(--glow-dark,0)),transparent)] transition-[width] duration-300 motion-reduce:transition-none forced-colors:bg-[Highlight]"
                 style={{ width: `${done * 100}%` }}
               />
             </span>
@@ -246,7 +248,9 @@ export const OrderCard = forwardRef<HTMLElement, OrderCardProps>(function OrderC
           data-slot="order-card-body"
           className={cn(
             "flex min-w-0 flex-col",
-            isSmall ? "gap-3 p-3" : "gap-4 p-4",
+            isSmall
+              ? "gap-3 p-(--glowyx-order-card-pad,--spacing(3))"
+              : "gap-4 p-(--glowyx-order-card-pad,--spacing(4))",
             // Actions that don't fit beside the rest go below it.
             isRow &&
               "@min-[30rem]:flex-row @min-[30rem]:flex-wrap @min-[30rem]:items-center @min-[30rem]:gap-x-5 @min-[30rem]:gap-y-3",
@@ -281,6 +285,9 @@ const icons: Record<Status, LucideIcon> = {
   error: CircleXIcon,
 };
 
+/** At large text on a small phone the words go below the icon, before one of them is cut in two. */
+const headline = "min-w-0 flex-1 basis-18";
+
 /** The headline: how the order stands. It is the link to the order, and its surface is the card. */
 export const OrderCardStatus = forwardRef<HTMLElement, OrderCardStatusProps>(
   function OrderCardStatus({ label, tone, detail, icon, ...props }, ref) {
@@ -309,7 +316,7 @@ export const OrderCardStatus = forwardRef<HTMLElement, OrderCardStatusProps>(
           <>
             <Heading
               data-slot="order-card-headline"
-              className={cn("m-0 flex items-start gap-2 font-semibold", words)}
+              className={cn("m-0 flex flex-wrap items-start gap-x-2 font-semibold", words)}
             >
               {own !== null && (
                 <span
@@ -328,17 +335,20 @@ export const OrderCardStatus = forwardRef<HTMLElement, OrderCardStatusProps>(
                   href={href}
                   render={linkRender}
                   aria-label={labels.action(text, number)}
-                  className="min-w-0"
+                  className={headline}
+                  suppressHydrationWarning
                 >
-                  <bdi>{text}</bdi>
+                  <bdi suppressHydrationWarning>{text}</bdi>
                 </LinkOverlay>
               ) : (
-                <bdi className="glowyx min-w-0">{text}</bdi>
+                <bdi className={`glowyx ${headline}`} suppressHydrationWarning>
+                  {text}
+                </bdi>
               )}
             </Heading>
             {more != null && (
               <div data-slot="order-card-detail" className="mt-0.5 text-sm leading-5">
-                {typeof more === "string" ? <bdi>{more}</bdi> : more}
+                {typeof more === "string" ? <bdi suppressHydrationWarning>{more}</bdi> : more}
               </div>
             )}
           </>
@@ -376,14 +386,18 @@ export const OrderCardHeader = forwardRef<HTMLElement, OrderCardHeaderProps>(
       "div",
       "order-card-header",
       cn(
-        "flex min-w-0 items-start justify-between gap-4",
+        // With large text on a small phone the total goes below.
+        "flex min-w-0 flex-wrap items-start justify-between gap-x-4 gap-y-1",
         isRow && "@min-[30rem]:flex-1 @min-[30rem]:basis-48 @min-[30rem]:items-center",
       ),
       {
         ...props,
         children: (
           <>
-            <div data-slot="order-card-main" className="flex min-w-0 flex-col gap-1">
+            <div
+              data-slot="order-card-main"
+              className="flex min-w-0 flex-1 basis-32 flex-col gap-1"
+            >
               {children}
               <p
                 data-slot="order-card-meta"
@@ -404,7 +418,10 @@ export const OrderCardHeader = forwardRef<HTMLElement, OrderCardHeaderProps>(
                     <time
                       data-slot="order-card-date"
                       dateTime={time.machine}
-                      className="whitespace-nowrap"
+                      // On a page of the other direction its day would change places with its year.
+                      dir="auto"
+                      className="inline-block max-w-full"
+                      suppressHydrationWarning
                     >
                       {time.text}
                     </time>
@@ -420,7 +437,10 @@ export const OrderCardHeader = forwardRef<HTMLElement, OrderCardHeaderProps>(
                 locale={locale}
                 free={false}
                 size="sm"
-                className={cn("shrink-0 font-semibold", isSmall ? "leading-5" : "leading-6")}
+                className={cn(
+                  "max-w-full shrink-0 font-semibold",
+                  isSmall ? "leading-5" : "leading-6",
+                )}
               />
             )}
           </>
@@ -551,7 +571,11 @@ export const OrderCardItems = forwardRef<HTMLElement, OrderCardItemsProps>(funct
       ...props,
       children:
         items.length === 0 ? null : isNames ? (
-          <p data-slot="order-card-names" className="m-0 text-sm leading-5 wrap-anywhere">
+          <p
+            data-slot="order-card-names"
+            className="m-0 text-sm leading-5 wrap-anywhere"
+            suppressHydrationWarning
+          >
             {new Intl.ListFormat(money.locale as string | undefined, {
               style: "long",
               type: "conjunction",
@@ -577,7 +601,7 @@ export interface OrderCardActionsOwnProps {
 export type OrderCardActionsProps = OrderCardActionsOwnProps & Omit<PartProps<"div">, "children">;
 
 /** Long words wrap in it, where a button of its own accord would stick out of a narrow card. */
-const actionClasses = "h-auto min-h-8 max-w-full shrink whitespace-normal py-1";
+const actionClasses = "h-auto min-h-8 max-w-full shrink whitespace-normal py-1 text-center";
 
 /** An action that leads somewhere, as a link that looks like a button. */
 function ActionLink({
@@ -657,21 +681,21 @@ export const OrderCardActions = forwardRef<HTMLElement, OrderCardActionsProps>(
             })}
             {children}
             {folded.length > 0 && (
-              <Menu>
-                <MenuTrigger
-                  render={
-                    <Button
-                      size="icon-sm"
-                      variant="ghost"
-                      aria-label={words.moreActions(number)}
-                      loading={folded.some(({ label }) => pending.includes(label))}
-                    />
-                  }
-                >
-                  <EllipsisIcon />
-                </MenuTrigger>
-                <MenuContent align="end">
-                  {folded.map((action) => {
+              <LateMenu
+                align="end"
+                trigger={
+                  <Button
+                    size="icon-sm"
+                    variant="ghost"
+                    aria-label={words.moreActions(number)}
+                    loading={folded.some(({ label }) => pending.includes(label))}
+                  >
+                    <EllipsisIcon />
+                  </Button>
+                }
+              >
+                {({ MenuItem, MenuLinkItem }) =>
+                  folded.map((action) => {
                     const { label, icon, href, render, disabled, variant } = action;
                     return isLink(action) && !disabled ? (
                       <MenuLinkItem
@@ -694,9 +718,9 @@ export const OrderCardActions = forwardRef<HTMLElement, OrderCardActionsProps>(
                         {label}
                       </MenuItem>
                     );
-                  })}
-                </MenuContent>
-              </Menu>
+                  })
+                }
+              </LateMenu>
             )}
           </>
         ),

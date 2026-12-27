@@ -1,0 +1,15 @@
+{
+  "id": "milestone-plus",
+  "title": "Milestone with plus",
+  "category": "work",
+  "tags": [
+    "add milestone",
+    "new milestone",
+    "create milestone",
+    "extra milestone",
+    "add checkpoint",
+    "new checkpoint"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "milestone" }, { "part": "badge-plus" }]
+}

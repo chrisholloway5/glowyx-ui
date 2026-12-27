@@ -1,0 +1,14 @@
+{
+  "id": "timer-plus",
+  "title": "Timer with plus",
+  "category": "time",
+  "tags": [
+    "add countdown",
+    "new countdown",
+    "create countdown",
+    "extra countdown",
+    "add timer",
+    "new timer"
+  ],
+  "shapes": [{ "part": "timer-beside" }, { "part": "badge-plus" }]
+}

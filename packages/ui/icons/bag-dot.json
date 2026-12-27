@@ -1,0 +1,14 @@
+{
+  "id": "bag-dot",
+  "title": "Shopping bag with dot",
+  "category": "commerce",
+  "tags": [
+    "new purchase",
+    "unread purchase",
+    "purchase active",
+    "purchase update",
+    "new order",
+    "unread order"
+  ],
+  "shapes": [{ "part": "bag" }, { "part": "badge-dot" }]
+}

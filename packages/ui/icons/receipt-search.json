@@ -1,0 +1,14 @@
+{
+  "id": "receipt-search",
+  "title": "Receipt search",
+  "category": "billing",
+  "tags": [
+    "find receipt",
+    "look for receipt",
+    "browse receipt",
+    "receipt lookup",
+    "find proof of purchase",
+    "look for proof of purchase"
+  ],
+  "shapes": [{ "part": "receipt" }, { "part": "badge-search" }]
+}

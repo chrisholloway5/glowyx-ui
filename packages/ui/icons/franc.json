@@ -1,0 +1,11 @@
+{
+  "id": "franc",
+  "title": "Franc",
+  "category": "payments",
+  "tags": ["chf", "french", "money", "currency"],
+  "shapes": [
+    { "role": "line", "points": [[9.75, 20.25], [9.75, 3.75], [18.75, 3.75]] },
+    { "role": "line", "line": [9.75, 11.25, 17.25, 11.25] },
+    { "role": "line", "line": [5.25, 15.75, 14.25, 15.75] }
+  ]
+}

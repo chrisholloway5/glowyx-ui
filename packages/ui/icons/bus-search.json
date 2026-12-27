@@ -1,0 +1,7 @@
+{
+  "id": "bus-search",
+  "title": "Bus search",
+  "category": "transport",
+  "tags": ["find bus", "look for bus", "browse bus", "bus lookup", "find coach", "look for coach"],
+  "shapes": [{ "part": "bus" }, { "part": "badge-search" }]
+}

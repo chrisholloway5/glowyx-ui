@@ -1,0 +1,10 @@
+{
+  "id": "oven-up",
+  "title": "Oven with arrow up",
+  "category": "appliances",
+  "tags": ["upload oven", "oven up", "send oven", "raise oven", "upload stove", "stove up"],
+  "shapes": [
+    { "part": "oven-blank" },
+    { "part": "badge-arrow-up", "inside": true, "move": [-6.75, -3] }
+  ]
+}

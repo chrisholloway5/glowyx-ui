@@ -1,0 +1,18 @@
+{
+  "id": "monitor-left",
+  "title": "Monitor with arrow left",
+  "category": "devices",
+  "tags": [
+    "previous screen",
+    "screen back",
+    "incoming screen",
+    "receive screen",
+    "previous desktop",
+    "desktop back"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "monitor" },
+    { "part": "badge-arrow-left", "inside": true, "move": [-6.75, -9] }
+  ]
+}

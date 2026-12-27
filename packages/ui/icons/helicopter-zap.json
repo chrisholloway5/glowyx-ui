@@ -1,0 +1,15 @@
+{
+  "id": "helicopter-zap",
+  "title": "Helicopter with bolt",
+  "category": "aviation",
+  "tags": [
+    "fast helicopter",
+    "instant helicopter",
+    "helicopter power",
+    "helicopter automation",
+    "fast chopper",
+    "instant chopper"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "helicopter-beside" }, { "part": "badge-bolt" }]
+}

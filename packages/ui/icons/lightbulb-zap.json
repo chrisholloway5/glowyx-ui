@@ -1,0 +1,14 @@
+{
+  "id": "lightbulb-zap",
+  "title": "Light bulb with bolt",
+  "category": "business",
+  "tags": [
+    "fast idea",
+    "instant idea",
+    "idea power",
+    "idea automation",
+    "fast suggestion",
+    "instant suggestion"
+  ],
+  "shapes": [{ "part": "lightbulb" }, { "part": "badge-bolt" }]
+}

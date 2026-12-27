@@ -50,6 +50,8 @@ function largestChild<T>(view: HierarchyRecord<T>): HierarchyRecord<T> | undefin
   return best;
 }
 
+const idsTo = (view: HierarchyRecord<unknown>) => pathOf(view).map(({ id }) => id);
+
 const sameIds = (a: readonly string[], b: readonly string[]) =>
   a.length === b.length && a.every((id, i) => id === b[i]);
 
@@ -77,9 +79,10 @@ export function useHierarchyView<T>({
   const byId = useMemo(() => new Map(records.map((record) => [record.id, record])), [records]);
   const top = records[0] as HierarchyRecord<T>;
 
-  /** The way to the branch that was asked for, from when it was last there. */
-  const [known, setKnown] = useState<readonly string[]>([]);
   const wanted = rootId === null ? top : byId.get(rootId);
+  /** The way to the branch that was asked for, from when it was last there. */
+  // Right from the start: React 18 draws a server's page anew when a state is set while it takes it over.
+  const [known, setKnown] = useState<readonly string[]>(() => (wanted ? idsTo(wanted) : []));
   let view = wanted ?? top;
   if (!wanted && known[known.length - 1] === rootId) {
     for (let i = known.length - 1; i >= 0; i--) {

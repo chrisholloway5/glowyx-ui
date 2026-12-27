@@ -1,0 +1,14 @@
+{
+  "id": "tumble-dry",
+  "title": "Tumble dry",
+  "category": "cleaning",
+  "tags": ["dryer", "laundry", "label", "care"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 2.25, 19.5, 19.5, 2.25] },
+    { "role": "cut", "circle": [12, 12, 6.75] }
+  ],
+  "allow": {
+    "weight": "the square of a care label, as large as the dryer's",
+    "double": "the dots say how hot it may be"
+  }
+}

@@ -24,7 +24,7 @@ import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-eff
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { useObjectUrl } from "../../hooks/use-object-url.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
-import { type PointerDragEnd, usePointerDrag } from "../../hooks/use-pointer-drag.js";
+import { usePointerDrag } from "../../hooks/use-pointer-drag.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { type Box, type BoxHandle, turnedSize } from "../../lib/box-geometry.js";
 import {
@@ -684,48 +684,54 @@ export const ImageCropperArea = forwardRef<HTMLElement, ImageCropperAreaProps>(
         moved,
       };
     };
+    const follow = (event: PointerEvent) => {
+      const last = cropper.read();
+      if (pinch.current || !last || !view || isOff()) return;
+      // The finger that is left of two goes on from where it is.
+      if (!grip.current) take(event, true);
+      const from = grip.current;
+      if (!from) return;
+      const [right, down] = [event.clientX - from.x, event.clientY - from.y];
+      if (!from.moved && Math.hypot(right, down) < STILL) return;
+      from.moved = true;
+      const scale = onStage(0, 0).width / (isFrame ? from.crop.width : view.width);
+      const [dx, dy] = [right / scale, down / scale];
+      const { size, pose, limits } = last;
+      // Under a frame it is the picture that follows the hand.
+      const way = isFrame ? -1 : 1;
+      cropper.change({
+        crop: from.handle
+          ? dragCrop(from.crop, from.handle, dx, dy, size, pose.rotation, limits)
+          : fitCrop(
+              { ...from.crop, x: from.crop.x + way * dx, y: from.crop.y + way * dy },
+              size,
+              pose.rotation,
+              limits,
+            ),
+      });
+    };
+    const letGo = (event: PointerEvent, canceled: boolean) => {
+      const from = grip.current;
+      grip.current = null;
+      if (!from) return;
+      if (canceled && from.moved) cropper.change({ crop: from.crop });
+      if (from.moved) cropper.commit();
+      else if (!canceled && isFrame) centreOn(event.clientX, event.clientY);
+    };
+    /** The finger that `drag` follows, and no other. */
+    const dragged = useRef(-1);
     const drag = usePointerDrag({
       disabled: disabled || !size,
       touch: "claim",
       onStart({ event }) {
+        dragged.current = event.pointerId;
         if (isOff()) return;
-        take(event);
+        // The other of two fingers may have been down before it.
+        take(event, pinch.current !== null);
         position.current?.focus({ preventScroll: true });
       },
-      onMove({ event }) {
-        const last = cropper.read();
-        if (pinch.current || !last || !view || isOff()) return;
-        // The finger that is left of two goes on from where it is.
-        if (!grip.current) take(event, true);
-        const from = grip.current;
-        if (!from) return;
-        const [right, down] = [event.clientX - from.x, event.clientY - from.y];
-        if (!from.moved && Math.hypot(right, down) < STILL) return;
-        from.moved = true;
-        const scale = onStage(0, 0).width / (isFrame ? from.crop.width : view.width);
-        const [dx, dy] = [right / scale, down / scale];
-        const { size, pose, limits } = last;
-        // Under a frame it is the picture that follows the hand.
-        const way = isFrame ? -1 : 1;
-        cropper.change({
-          crop: from.handle
-            ? dragCrop(from.crop, from.handle, dx, dy, size, pose.rotation, limits)
-            : fitCrop(
-                { ...from.crop, x: from.crop.x + way * dx, y: from.crop.y + way * dy },
-                size,
-                pose.rotation,
-                limits,
-              ),
-        });
-      },
-      onEnd({ canceled, event }: PointerDragEnd) {
-        const from = grip.current;
-        grip.current = null;
-        if (!from) return;
-        if (canceled && from.moved) cropper.change({ crop: from.crop });
-        if (from.moved) cropper.commit();
-        else if (!canceled && isFrame) centreOn(event.clientX, event.clientY);
-      },
+      onMove: ({ event }) => follow(event),
+      onEnd: ({ canceled, event }) => letGo(event, canceled),
     });
 
     // Two fingers, and the wheel with Ctrl, which a pinch on a trackpad sends too.
@@ -758,6 +764,8 @@ export const ImageCropperArea = forwardRef<HTMLElement, ImageCropperAreaProps>(
       if (!fingers.current.has(event.pointerId)) return;
       fingers.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
       const from = pinch.current;
+      // Of two fingers the first was lifted.
+      if (!from && event.pointerId !== dragged.current) follow(event.nativeEvent);
       const last = cropper.read();
       if (!from || !last || isOff()) return;
       const { size, pose, limits } = last;
@@ -769,10 +777,14 @@ export const ImageCropperArea = forwardRef<HTMLElement, ImageCropperAreaProps>(
       cropper.change({ crop: fitCrop(crop, size, pose.rotation, limits) });
     };
     const onFingerEnd = (event: ReactPointerEvent) => {
-      if (!fingers.current.delete(event.pointerId) || !pinch.current) return;
-      pinch.current = null;
-      grip.current = null;
-      cropper.commit();
+      if (!fingers.current.delete(event.pointerId)) return;
+      if (pinch.current) {
+        pinch.current = null;
+        grip.current = null;
+        cropper.commit();
+      } else if (event.pointerId !== dragged.current) {
+        letGo(event.nativeEvent, event.type === "pointercancel");
+      }
     };
 
     /** By then the page may have passed another handler. */
@@ -849,7 +861,7 @@ export const ImageCropperArea = forwardRef<HTMLElement, ImageCropperAreaProps>(
       "div",
       "image-cropper-area",
       cn(
-        "relative isolate aspect-4/3 max-h-[70svh] w-full select-none overflow-clip rounded-(--glowyx-radius-media,--theme(--radius-xl)) bg-muted",
+        "relative isolate aspect-4/3 max-h-(--glowyx-image-cropper-max-height,70svh) w-full select-none overflow-clip rounded-(--glowyx-image-cropper-radius,var(--glowyx-radius-media,--theme(--radius-xl))) bg-muted",
         "forced-colors:border forced-colors:border-[CanvasText]",
         disabled && "cursor-(--glowyx-cursor-disabled,not-allowed) opacity-50",
         isFrame &&

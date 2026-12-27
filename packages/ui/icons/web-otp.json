@@ -1,0 +1,7 @@
+{
+  "id": "web-otp",
+  "title": "One-time code",
+  "category": "development",
+  "tags": ["otp", "password", "second factor", "login", "verify"],
+  "shapes": [{ "part": "window-top" }, { "role": "cut", "letters": ["OTP", 12, 14.25] }]
+}

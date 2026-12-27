@@ -1,0 +1,14 @@
+{
+  "id": "dumbbell-trend",
+  "title": "Dumbbell with line going up",
+  "category": "sports",
+  "tags": [
+    "workout growth",
+    "rising workout",
+    "workout trend",
+    "workout performance",
+    "gym growth",
+    "rising gym"
+  ],
+  "shapes": [{ "part": "dumbbell" }, { "part": "badge-trend" }]
+}

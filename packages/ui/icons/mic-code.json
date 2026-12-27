@@ -1,0 +1,14 @@
+{
+  "id": "mic-code",
+  "title": "Microphone with angle brackets",
+  "category": "audio",
+  "tags": [
+    "microphone code",
+    "microphone source",
+    "embed microphone",
+    "developer microphone",
+    "recording code",
+    "recording source"
+  ],
+  "shapes": [{ "part": "mic" }, { "part": "badge-code" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "mic-music",
+  "title": "Microphone with note",
+  "category": "audio",
+  "tags": [
+    "microphone music",
+    "microphone song",
+    "microphone sound",
+    "microphone audio",
+    "recording music",
+    "recording song"
+  ],
+  "shapes": [{ "part": "mic" }, { "part": "badge-music" }]
+}

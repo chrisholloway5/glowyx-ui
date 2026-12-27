@@ -1,0 +1,12 @@
+{
+  "id": "periodic-table",
+  "title": "Periodic table",
+  "category": "science",
+  "tags": ["elements", "chemistry", "groups", "school"],
+  "shapes": [
+    {
+      "role": "dot",
+      "path": "M1.5 3.75h3v3h-3zM19.5 3.75h3v3h-3zM1.5 8.25h3v3h-3zM6 8.25h3v3h-3zM15 8.25h3v3h-3zM19.5 8.25h3v3h-3zM1.5 12.75h3v3h-3zM6 12.75h3v3h-3zM10.5 12.75h3v3h-3zM15 12.75h3v3h-3zM19.5 12.75h3v3h-3zM1.5 17.25h3v3h-3zM6 17.25h3v3h-3zM10.5 17.25h3v3h-3zM15 17.25h3v3h-3zM19.5 17.25h3v3h-3z"
+    }
+  ]
+}

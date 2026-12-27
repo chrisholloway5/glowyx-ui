@@ -146,4 +146,19 @@ export default {
   accessibility:
     "A figure named by the problem, with one nested list in it: the groups, their causes, and what lies behind them. Both layouts are the same list, and the bones are its borders, so nothing is read twice. Marks are words, never a colour alone. Causes that can be picked are toggle buttons. The diagram that scrolls sideways can be reached by Tab while it does.",
   motion: "Nothing moves.",
+  variables: [
+    {
+      name: "--glowyx-cause-diagram-radius",
+      type: "radius",
+      default: "var(--radius)",
+      description: "The corner of the problem.",
+      part: "cause-diagram-problem",
+    },
+    {
+      name: "--glowyx-cause-diagram-problem-width",
+      default: "9rem",
+      description: "How wide the problem is, where the causes stand beside it.",
+      part: "cause-diagram-problem",
+    },
+  ],
 } as const satisfies Item;

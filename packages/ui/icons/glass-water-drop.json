@@ -1,0 +1,14 @@
+{
+  "id": "glass-water-drop",
+  "title": "Glass of water with drop",
+  "category": "drinks",
+  "tags": [
+    "water water",
+    "wet water",
+    "water moisture",
+    "water liquid",
+    "glass water",
+    "wet glass"
+  ],
+  "shapes": [{ "part": "glass-water" }, { "part": "badge-drop" }]
+}

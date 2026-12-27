@@ -164,8 +164,8 @@ describe("SortableList", () => {
     drag("a", [10, 100]);
     expect(list).toHaveAttribute("data-gap");
     // Two rows, whose lines lie on each other.
-    expect(list.style.getPropertyValue("--glowyx-sortable-list-top")).toBe("78px");
-    expect(list.style.getPropertyValue("--glowyx-sortable-list-height")).toBe("40px");
+    expect(list.style.getPropertyValue("--sortable-list-top")).toBe("78px");
+    expect(list.style.getPropertyValue("--sortable-list-height")).toBe("40px");
     drop();
     expect(list).not.toHaveAttribute("data-gap");
   });

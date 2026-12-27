@@ -1,0 +1,17 @@
+{
+  "id": "smartphone-x",
+  "title": "Smartphone with cross",
+  "category": "devices",
+  "tags": [
+    "delete mobile phone",
+    "cancel mobile phone",
+    "mobile phone failed",
+    "close mobile phone",
+    "delete cell phone",
+    "cancel cell phone"
+  ],
+  "shapes": [
+    { "part": "smartphone" },
+    { "part": "badge-cross", "inside": true, "scale": 1.25, "move": [-6.75, -6] }
+  ]
+}

@@ -334,14 +334,14 @@ export const QrCode = forwardRef<HTMLElement, QrCodeProps>(function QrCode(
         <>
           <div
             data-slot="qr-code-frame"
-            className="w-full rounded-xl shadow-[0_0_2rem_color-mix(in_oklab,var(--primary)_calc(var(--glow-dark,0)*35%),transparent)]"
+            className="w-full rounded-(--glowyx-qr-code-radius,--theme(--radius-xl)) shadow-[0_0_2rem_color-mix(in_oklab,var(--primary)_calc(var(--glow-dark,0)*35%),transparent)]"
           >
             {/* `light` gives all that stands on the plate the colours of the light mode. Without
                 overflow-hidden the plate grows higher than a square when its words need that. */}
             <div
               data-slot="qr-code-plate"
               aria-busy={state === "loading" || undefined}
-              className={`light relative grid aspect-square w-full grid-cols-[minmax(0,1fr)] place-items-center rounded-xl text-black [print-color-adjust:exact] forced-color-adjust-none *:[grid-area:1/1] ${surfaces[surface]}`}
+              className={`light relative grid aspect-square w-full grid-cols-[minmax(0,1fr)] place-items-center rounded-(--glowyx-qr-code-radius,--theme(--radius-xl)) text-black [print-color-adjust:exact] forced-color-adjust-none *:[grid-area:1/1] ${surfaces[surface]}`}
             >
               {drawing ? (
                 <svg
@@ -352,7 +352,7 @@ export const QrCode = forwardRef<HTMLElement, QrCodeProps>(function QrCode(
                   shapeRendering={renderingOf(shape, eyes)}
                   // A new code takes the focus of the button that asked for it.
                   tabIndex={onRefresh ? -1 : undefined}
-                  className={`block aspect-square w-full rounded-xl focus-visible:outline-hidden focus-visible:inset-ring-3 focus-visible:inset-ring-ring ${tones[tone]}`}
+                  className={`block aspect-square w-full rounded-(--glowyx-qr-code-radius,--theme(--radius-xl)) focus-visible:outline-hidden focus-visible:inset-ring-3 focus-visible:inset-ring-ring ${tones[tone]}`}
                 >
                   <g
                     fill="currentColor"

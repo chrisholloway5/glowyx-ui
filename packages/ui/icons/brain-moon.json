@@ -1,0 +1,14 @@
+{
+  "id": "brain-moon",
+  "title": "Brain with moon",
+  "category": "ai",
+  "tags": [
+    "brain at night",
+    "night brain",
+    "sleeping brain",
+    "brain do not disturb",
+    "mind at night",
+    "night mind"
+  ],
+  "shapes": [{ "part": "brain" }, { "part": "badge-moon" }]
+}

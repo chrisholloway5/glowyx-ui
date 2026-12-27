@@ -1,0 +1,14 @@
+{
+  "id": "presentation-x",
+  "title": "Presentation with cross",
+  "category": "work",
+  "tags": [
+    "delete slides",
+    "cancel slides",
+    "slides failed",
+    "close slides",
+    "delete pitch",
+    "cancel pitch"
+  ],
+  "shapes": [{ "part": "board" }, { "part": "badge-cross", "inside": true, "move": [-6.75, -9] }]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "replay-30",
+  "title": "Back 30 seconds",
+  "category": "media",
+  "tags": ["30", "seek back", "rewind", "hear again"],
+  "shapes": [
+    { "role": "line", "arc": [12, 13.5, 8.25, 270, 570], "soft": true },
+    { "role": "line", "points": [[14.25, 3], [12, 5.25], [14.25, 7.5]] },
+    { "role": "line", "letters": ["30", 12, 10.5] }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "gift-card-message",
+  "title": "Gift card with speech bubble",
+  "category": "offers",
+  "tags": [
+    "gift card comment",
+    "gift card chat",
+    "gift card feedback",
+    "discuss gift card",
+    "voucher comment",
+    "voucher chat"
+  ],
+  "shapes": [
+    { "part": "gift-card-blank" },
+    { "part": "badge-message", "inside": true, "move": [-3.75, -4.5] }
+  ]
+}

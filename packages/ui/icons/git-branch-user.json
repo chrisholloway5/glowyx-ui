@@ -1,0 +1,14 @@
+{
+  "id": "git-branch-user",
+  "title": "Git branch with person",
+  "category": "development",
+  "tags": [
+    "my branch",
+    "assigned branch",
+    "branch owner",
+    "personal branch",
+    "my version control",
+    "assigned version control"
+  ],
+  "shapes": [{ "part": "git-branch" }, { "part": "badge-user" }]
+}

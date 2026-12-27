@@ -1,0 +1,14 @@
+{
+  "id": "paint-roller-x",
+  "title": "Paint roller with cross",
+  "category": "construction",
+  "tags": [
+    "delete painting",
+    "cancel painting",
+    "painting failed",
+    "close painting",
+    "delete decorating",
+    "cancel decorating"
+  ],
+  "shapes": [{ "part": "paint-roller" }, { "part": "badge-cross" }]
+}

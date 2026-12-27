@@ -3,6 +3,7 @@ import {
   hasWords,
   type ListedCategory,
 } from "../../../apps/docs/src/content/category-words.ts";
+import { functionsOf, isHelper } from "../../../apps/docs/src/content/helpers.ts";
 import type { Item, PageItem } from "../../../apps/docs/src/content/item.ts";
 import {
   categories,
@@ -28,18 +29,20 @@ export const categoryPath = (id: ListedCategory) =>
   id === "hooks" ? "/docs/hooks/" : (`/docs/categories/${id}/` as const);
 
 /** The pages that hold all of a kind, each with the number of what is on it. */
-function doorsOf(items: readonly PageItem[]) {
+function doorsOf(items: readonly PageItem[], helpers: number) {
   const many = (page: string) => items.filter(({ kind }) => kinds[kind].page === page).length;
   // A pairing is made of fonts that are counted already, and a preset isn't what people call a theme.
   const fonts = items.filter((item) => item.kind === "font" && !item.pairing).length;
   const themes = items.filter(({ kind, id }) => kind === "theme" && themeSort(id) === "theme");
   const numbers: Readonly<Record<string, number>> = {
     "/docs/components/": many("components"),
+    "/docs/templates/": many("templates"),
     "/docs/blocks/": many("blocks"),
     "/docs/icons/": counts.drawings,
     "/docs/themes/": themes.length,
     "/docs/fonts/": fonts,
     "/docs/variables/": counts.variables,
+    "/docs/helpers/": helpers,
   };
   return ownPages.flatMap(({ path, title, soon }) => {
     const number = numbers[path];
@@ -49,7 +52,7 @@ function doorsOf(items: readonly PageItem[]) {
 
 /**
  * What the sidebar and the menu list: the guides, the pages with all pieces of a kind, and each
- * category of drawn pieces with its pages. Templates, themes, fonts and icons are a page each:
+ * category of drawn pieces with its pages. Templates, sections, themes, fonts and icons are a page each:
  * nobody finds one of hundreds in a column.
  */
 export const navList: PageWriter = (all) => {
@@ -73,7 +76,9 @@ export const navList: PageWriter = (all) => {
   const guides = ownPages
     .filter(({ group, soon }) => group === "guides" && !soon)
     .map(({ path, title }) => JSON.stringify([afterDocs(path), title]));
-  const doors = doorsOf(items).map((door) => JSON.stringify(door));
+  const doors = doorsOf(items, all.filter(isHelper).flatMap(functionsOf).length).map((door) =>
+    JSON.stringify(door),
+  );
   return new Map([
     [
       "generated/nav.ts",

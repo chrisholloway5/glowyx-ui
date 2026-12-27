@@ -1,0 +1,17 @@
+{
+  "id": "book-moon",
+  "title": "Book with moon",
+  "category": "education",
+  "tags": [
+    "bedtime story",
+    "book at night",
+    "night book",
+    "sleeping book",
+    "book do not disturb",
+    "manual at night",
+    "read aloud",
+    "child",
+    "night"
+  ],
+  "shapes": [{ "part": "book" }, { "part": "badge-moon" }]
+}

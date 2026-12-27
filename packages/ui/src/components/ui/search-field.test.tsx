@@ -1,8 +1,9 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef, useState } from "react";
+import { createRef, type ReactElement, StrictMode, useState } from "react";
+import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { Dialog, DialogContent, DialogTitle } from "./dialog.js";
 import { Field, FieldLabel } from "./field.js";
@@ -292,6 +293,66 @@ describe("SearchField", () => {
     expect(input()).toHaveAttribute("enterkeyhint", "search");
     expect(document.querySelector("[data-slot=search-field]")).toHaveClass("rounded-full");
     expect(clearButton()).toHaveAccessibleName("Leeren");
+  });
+
+  describe("in a page that a server sent", () => {
+    /** As people see it before the page's script has come, and what it does when that is there. */
+    const sent = (field: ReactElement) => {
+      const root = document.createElement("div");
+      root.innerHTML = renderToString(field);
+      document.body.append(root);
+      onTestFinished(() => root.remove());
+      return () => act(() => void hydrateRoot(root, field));
+    };
+
+    it("keeps what was typed before React woke the page, tells the app, and looks for it", () => {
+      const onValueChange = vi.fn();
+      const onSearch = vi.fn();
+      const wake = sent(
+        <StrictMode>
+          <SearchField
+            aria-label="Search orders"
+            delay={300}
+            onValueChange={onValueChange}
+            onSearch={onSearch}
+          />
+        </StrictMode>,
+      );
+      input().value = "teapot";
+      wake();
+      expect(input()).toHaveValue("teapot");
+      expect(clearButton()).not.toHaveClass("invisible");
+      expect(onValueChange).toHaveBeenCalledTimes(1);
+      expect(onValueChange.mock.calls[0]?.[0]).toBe("teapot");
+      expect(onSearch).not.toHaveBeenCalled();
+      wait(300);
+      expect(onSearch.mock.calls).toEqual([["teapot"]]);
+    });
+
+    it("hands it to an app that keeps the text itself", () => {
+      const wake = sent(<Upper />);
+      input().value = "teapot";
+      wake();
+      expect(input()).toHaveValue("TEAPOT");
+    });
+
+    it("says nothing when nobody has typed", () => {
+      const onValueChange = vi.fn();
+      const wake = sent(
+        <SearchField aria-label="Search orders" defaultValue="tea" onValueChange={onValueChange} />,
+      );
+      wake();
+      wait(1000);
+      expect(input()).toHaveValue("tea");
+      expect(onValueChange).not.toHaveBeenCalled();
+    });
+
+    it("doesn't take a text for typed that the browser itself writes in one line", () => {
+      const onValueChange = vi.fn();
+      setup({ defaultValue: "tea\npot", onValueChange });
+      expect(input()).toHaveValue("teapot");
+      expect(onValueChange).not.toHaveBeenCalled();
+    });
   });
 
   it("renders on a server, and passes axe", async () => {

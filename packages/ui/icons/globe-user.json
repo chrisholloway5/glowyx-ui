@@ -1,0 +1,14 @@
+{
+  "id": "globe-user",
+  "title": "Globe with person",
+  "category": "connectivity",
+  "tags": [
+    "my website",
+    "assigned website",
+    "website owner",
+    "personal website",
+    "my internet",
+    "assigned internet"
+  ],
+  "shapes": [{ "part": "globe" }, { "part": "badge-user" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "scissors-x",
+  "title": "Scissors with cross",
+  "category": "design",
+  "tags": [
+    "delete cut",
+    "cancel cut",
+    "cut failed",
+    "close cut",
+    "delete haircut",
+    "cancel haircut"
+  ],
+  "shapes": [{ "part": "scissors-beside" }, { "part": "badge-cross" }]
+}

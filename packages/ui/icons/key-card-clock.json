@@ -1,0 +1,14 @@
+{
+  "id": "key-card-clock",
+  "title": "Key card with clock",
+  "category": "travel",
+  "tags": [
+    "key card history",
+    "recent key card",
+    "scheduled key card",
+    "key card time",
+    "hotel key history",
+    "recent hotel key"
+  ],
+  "shapes": [{ "part": "key-card" }, { "part": "badge-clock" }]
+}

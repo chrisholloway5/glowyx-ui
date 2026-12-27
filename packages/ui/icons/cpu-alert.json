@@ -1,0 +1,17 @@
+{
+  "id": "cpu-alert",
+  "title": "Processor with alert",
+  "category": "hardware",
+  "tags": [
+    "processor warning",
+    "processor problem",
+    "processor error",
+    "check processor",
+    "chip warning",
+    "chip problem"
+  ],
+  "shapes": [
+    { "part": "chip" },
+    { "part": "badge-alert", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

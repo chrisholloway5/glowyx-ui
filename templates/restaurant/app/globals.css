@@ -1,0 +1,70 @@
+@import "tailwindcss";
+@import "glowyx-ui/theme-only.css";
+@import "./glowyx-ui.css";
+@import "./look.css";
+
+/* `dark:` follows the lamp and not the device: whoever puts it out gets the pictures of the day. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `font-serif` is the letter of the headings, for the names of dishes too. */
+@theme inline {
+  --font-serif: var(--font-heading);
+}
+
+/* Raleway's own figures hang below the line, which suits a sentence and no price. */
+body {
+  font-feature-settings: "lnum";
+}
+
+/* Fine letters at a large size, a little heavier where they are small. */
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-weight: 400;
+}
+
+/* A word that is wider than a phone breaks, and with a hyphen where the browser knows how. */
+h1,
+h2,
+h3,
+h4,
+.font-serif {
+  overflow-wrap: anywhere;
+}
+@supports (hyphenate-limit-chars: 12) {
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-serif {
+    hyphens: auto;
+    hyphenate-limit-chars: 12 4 4;
+  }
+}
+
+/* By day the page is the plaster of the wall, and what lies on it is white. */
+html:not(.dark) {
+  --background: oklch(0.962 0.012 78);
+  --glowyx-depth-step: 0%;
+}
+
+/* The light of the lamp on what hangs below it, behind the words. By day it is out. */
+.dark .lamplight::before {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 40rem;
+  background: radial-gradient(
+    34rem 24rem at 50% 13rem,
+    oklch(0.62 0.12 65 / 0.32),
+    oklch(0.45 0.09 60 / 0.15) 45%,
+    transparent 75%
+  );
+  content: "";
+}

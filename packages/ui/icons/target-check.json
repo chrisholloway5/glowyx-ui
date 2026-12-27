@@ -1,0 +1,14 @@
+{
+  "id": "target-check",
+  "title": "Target with check",
+  "category": "charts",
+  "tags": [
+    "goal done",
+    "approved goal",
+    "confirmed goal",
+    "goal complete",
+    "objective done",
+    "approved objective"
+  ],
+  "shapes": [{ "part": "target" }, { "part": "badge-check" }]
+}

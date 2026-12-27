@@ -1,0 +1,14 @@
+{
+  "id": "coffee-star",
+  "title": "Coffee cup with star",
+  "category": "drinks",
+  "tags": [
+    "favorite coffee",
+    "featured coffee",
+    "best coffee",
+    "rate coffee",
+    "favorite hot drink",
+    "featured hot drink"
+  ],
+  "shapes": [{ "part": "coffee-beside" }, { "part": "badge-star" }]
+}

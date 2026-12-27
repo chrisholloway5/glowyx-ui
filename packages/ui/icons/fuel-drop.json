@@ -1,0 +1,14 @@
+{
+  "id": "fuel-drop",
+  "title": "Fuel pump with drop",
+  "category": "roads",
+  "tags": [
+    "petrol water",
+    "wet petrol",
+    "petrol moisture",
+    "petrol liquid",
+    "gas station water",
+    "wet gas station"
+  ],
+  "shapes": [{ "part": "fuel" }, { "part": "badge-drop" }]
+}

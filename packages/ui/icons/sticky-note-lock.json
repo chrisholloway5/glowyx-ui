@@ -1,0 +1,17 @@
+{
+  "id": "sticky-note-lock",
+  "title": "Sticky note with lock",
+  "category": "work",
+  "tags": [
+    "private note",
+    "locked note",
+    "protected note",
+    "secure note",
+    "private memo",
+    "locked memo"
+  ],
+  "shapes": [
+    { "part": "sticky-note" },
+    { "part": "badge-lock", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

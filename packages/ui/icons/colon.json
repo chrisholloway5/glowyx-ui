@@ -1,0 +1,10 @@
+{
+  "id": "colon",
+  "title": "Colon",
+  "category": "text",
+  "tags": ["two dots", "punctuation", "typing", "writing", "character"],
+  "shapes": [
+    { "role": "body", "circle": [12, 5.25, 3] },
+    { "role": "body", "circle": [12, 18.75, 3] }
+  ]
+}

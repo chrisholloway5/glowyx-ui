@@ -1,14 +1,12 @@
 import { expect, type Page, test } from "@playwright/test";
+import { devices } from "./devices.js";
+import { needs } from "./engines.js";
 import { itemPage } from "./page.js";
 
 const { open } = itemPage("use-voice-recorder");
 
-// Chromium's own microphone, which beeps, and a yes to every question for it.
-test.use({
-  launchOptions: {
-    args: ["--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream"],
-  },
-});
+test.use(devices());
+test.beforeEach(({ browserName }) => needs("a microphone", browserName));
 
 const press = (page: Page, name: string) => page.getByRole("button", { name, exact: true }).click();
 const state = (page: Page) => page.getByRole("status");

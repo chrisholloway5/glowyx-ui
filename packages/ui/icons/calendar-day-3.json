@@ -1,0 +1,7 @@
+{
+  "id": "calendar-day-3",
+  "title": "3rd of the month",
+  "category": "time",
+  "tags": ["3", "day 3", "date 3", "3rd day"],
+  "shapes": [{ "part": "calendar" }, { "role": "cut", "letters": ["3", 12, 12.75] }]
+}

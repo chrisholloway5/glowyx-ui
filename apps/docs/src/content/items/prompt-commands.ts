@@ -140,6 +140,7 @@ export default {
     "prompt-commands-server-search",
     "prompt-commands-command-that-acts",
   ],
+  picture: { type: "/" },
   exampleTitles: {
     "prompt-commands-slash": "Commands behind a slash",
     "prompt-commands-mention": "People and files behind an @",

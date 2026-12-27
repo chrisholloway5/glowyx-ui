@@ -1,0 +1,12 @@
+{
+  "id": "math-area",
+  "title": "Area",
+  "category": "math",
+  "tags": ["geometry", "square metres", "surface", "size"],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 3.75, 16.5, 16.5, 1.5] },
+    { "role": "cut", "line": [3.75, 12, 12, 3.75] },
+    { "role": "cut", "line": [3.75, 20.25, 20.25, 3.75] },
+    { "role": "cut", "line": [12, 20.25, 20.25, 12] }
+  ]
+}

@@ -1,13 +1,6 @@
 "use client";
 
-import {
-  useCallback,
-  useEffect,
-  useInsertionEffect,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from "react";
+import { useCallback, useEffect, useInsertionEffect, useRef, useState } from "react";
 import {
   attributeText,
   cookieText,
@@ -16,6 +9,7 @@ import {
   type RememberedRules,
   rememberedAttribute,
 } from "../lib/remembered.js";
+import { useStore } from "../lib/use-store.js";
 
 type Text = string | null | undefined;
 
@@ -295,6 +289,25 @@ function restoring() {
 
 const unknownYet = () => undefined;
 
+/** Deeper than this nobody looks: what holds itself would have no end. */
+const DEEPEST = 8;
+
+/** Whether two values say the same: lists and plain objects by what is in them, all else by itself. */
+function saysSame(a: unknown, b: unknown, depth = 0): boolean {
+  if (Object.is(a, b)) return true;
+  if (typeof a !== "object" || typeof b !== "object" || !a || !b || depth > DEEPEST) return false;
+  const kind = Object.getPrototypeOf(a);
+  // Two dates or two maps have no entries, and may differ all the same.
+  if (kind !== Object.prototype && !(Array.isArray(a) && Array.isArray(b))) return false;
+  const one = Object.entries(a);
+  const other = new Map(Object.entries(b));
+  return (
+    kind === Object.getPrototypeOf(b) &&
+    one.length === other.size &&
+    one.every(([name, value]) => other.has(name) && saysSame(value, other.get(name), depth + 1))
+  );
+}
+
 /**
  * State that is still there at the next visit, and in the other tabs. Until the stored answer has been
  * read `known` is `false` and `value` is `defaultValue`: draw what would jump only once it is known.
@@ -320,11 +333,7 @@ export function useRemembered<T>(
   const [own] = useState(memoryCell);
   const cell = useCallback(() => (key ? cellOf(used, key) : own), [key, used, own]);
   const subscribe = useCallback((listener: () => void) => cell().subscribe(listener), [cell]);
-  const text = useSyncExternalStore<Text>(
-    subscribe,
-    () => cell().read(),
-    key ? unknownYet : own.read,
-  );
+  const text = useStore<Text>(subscribe, () => cell().read(), key ? unknownYet : own.read);
 
   // Kept, so that an object is the same one until something else is stored.
   const [read, setRead] = useState(() => ({
@@ -341,18 +350,22 @@ export function useRemembered<T>(
   }
 
   const known = text !== undefined || serverValue !== undefined;
-  const value =
-    text === undefined && serverValue !== undefined
-      ? serverValue
-      : stored === undefined
-        ? defaultValue
-        : stored;
+  const isFromServer = text === undefined && serverValue !== undefined;
+  const given = isFromServer ? serverValue : defaultValue;
+  // `defaultValue: []` is another list in each render. Handed on as it is, an effect of the app that
+  // depends on the value would run after each of them. Not in state: a default that can't be compared,
+  // such as a date, would never stop asking for another render.
+  const kept = useRef(given);
+  // eslint-disable-next-line -- it wants what an earlier render left there
+  const same = saysSame(kept.current, given) ? kept.current : given;
+  const value = isFromServer || stored === undefined ? same : stored;
 
   const latest = useRef({ defaultValue, version, days, parse, serverValue });
   const wasKnown = useRef(known);
   // Before all other effects, whose code may call setValue or start a transition.
   useInsertionEffect(() => {
     latest.current = { defaultValue, version, days, parse, serverValue };
+    kept.current = same;
   });
   useInsertionEffect(() => {
     if (known && !wasKnown.current && stored !== undefined) restoring();
@@ -385,5 +398,6 @@ export function useRemembered<T>(
   );
   const forget = useCallback(() => cell().write(null), [cell]);
 
+  // eslint-disable-next-line -- the value may be the default that an earlier render left there
   return { value, setValue, forget, known };
 }

@@ -1,0 +1,12 @@
+{
+  "id": "diode-zener",
+  "title": "Zener diode",
+  "category": "electronics",
+  "tags": ["voltage regulator", "circuit symbol", "schematic", "breakdown"],
+  "shapes": [
+    { "role": "line", "line": [2.25, 12, 6.75, 12] },
+    { "role": "line", "line": [17.25, 12, 21.75, 12] },
+    { "role": "body", "points": [[6.75, 5.25], [17.25, 12], [6.75, 18.75]], "close": true },
+    { "role": "line", "points": [[20.25, 5.25], [17.25, 5.25], [17.25, 18.75], [14.25, 18.75]] }
+  ]
+}

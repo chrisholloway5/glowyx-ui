@@ -1,0 +1,22 @@
+{
+  "id": "plant-hopper",
+  "title": "Hopper",
+  "category": "manufacturing",
+  "tags": ["bulk material", "process plant", "piping diagram", "machine", "flow"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [
+        [3.75, 2.25, 1.5],
+        [20.25, 2.25, 1.5],
+        [20.25, 9.75, 1],
+        [14.25, 17.25],
+        [9.75, 17.25],
+        [3.75, 9.75, 1]
+      ],
+      "close": true
+    },
+    { "role": "cut", "line": [3.75, 6.75, 20.25, 6.75] },
+    { "role": "dot", "circle": [12, 21, 1.25] }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "baby-plus",
+  "title": "Baby with plus",
+  "category": "people",
+  "tags": ["add baby", "new baby", "create baby", "extra baby", "add infant", "new infant"],
+  "shapes": [{ "part": "baby-beside" }, { "part": "badge-plus" }]
+}

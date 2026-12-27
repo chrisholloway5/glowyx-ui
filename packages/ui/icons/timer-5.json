@@ -1,0 +1,12 @@
+{
+  "id": "timer-5",
+  "title": "Timer for 5",
+  "category": "time",
+  "tags": ["5", "5 seconds", "5 minutes", "countdown 5"],
+  "shapes": [
+    { "role": "body", "circle": [12, 13.5, 8.25] },
+    { "role": "line", "line": [12, 2.25, 12, 5.25] },
+    { "role": "line", "line": [9.75, 2.25, 14.25, 2.25] },
+    { "role": "cut", "letters": ["5", 12, 10.5] }
+  ]
+}

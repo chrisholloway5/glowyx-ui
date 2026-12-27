@@ -1,0 +1,7 @@
+{
+  "id": "file-ogg",
+  "title": "OGG file",
+  "category": "files",
+  "tags": ["sound", "audio", "podcast", "open format"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["OGG", 12, 14.25] }]
+}

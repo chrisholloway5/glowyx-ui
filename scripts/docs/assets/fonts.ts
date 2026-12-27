@@ -12,7 +12,7 @@ import type { FontItem, Item } from "../../../apps/docs/src/content/item.ts";
 import { axesFamilyOf, familyOf, stackOf } from "../../../apps/docs/src/site/fonts/family.ts";
 import { italicFile } from "../../../apps/docs/src/site/fonts/install.ts";
 import { hasSign, signsOf, writeSigns } from "../../../apps/docs/src/site/fonts/signs.ts";
-import { ownTexts } from "../../../apps/docs/src/site/fonts/specimens.ts";
+import { inManyFiles, ownTexts, specimens } from "../../../apps/docs/src/site/fonts/specimens.ts";
 import { titled } from "../../../apps/docs/src/theme/wear.ts";
 import { loadItems, repo } from "../../items/load.ts";
 import { type Face, faceRule, facesIn, isFor, withoutRange } from "../fonts/faces.ts";
@@ -75,16 +75,29 @@ export const sheetsOf = ({ font }: FontItem): string[] =>
 
 const LATIN = /-latin-(?!ext)/;
 
+/** Signs that Google has cut off, so that no app with next/font has them: often more than the letters weigh. */
+const EXTRA = /-extra-/;
+
 /**
  * Of a font in a hundred files, only those that our own texts need. One that isn't cut at all has every
- * sign in its one file, though its stylesheet names those of Latin letters alone.
+ * sign in its one file, though its stylesheet names those of Latin letters alone. A newer package has it
+ * in two files, each for its own signs. Of the others, all that Google serves too.
  */
-function shown({ about, font }: FontItem, faces: readonly Face[]): readonly Face[] {
+export function shown(
+  { about, font }: Pick<FontItem, "about" | "font">,
+  faces: readonly Face[],
+): readonly Face[] {
   if (about?.sliced) {
-    const text = ownTexts({ about });
+    // A font for code may have Japanese signs beside the Latin letters that it is made for.
+    const text = about.scripts
+      .filter((script) => inManyFiles.has(script))
+      .map((script) => `${specimens[script]?.line}${specimens[script]?.text}`)
+      .join("");
     return faces.filter((face) => LATIN.test(face.file) || isFor(face, text));
   }
-  return font.subsets.length > 0 ? faces : faces.map(withoutRange);
+  const extra = faces.filter(({ file }) => EXTRA.test(file));
+  if (font.subsets.length > 0) return faces.filter((face) => !extra.includes(face));
+  return extra.length > 0 ? faces : faces.map(withoutRange);
 }
 
 /** What a browser loads for a text in the script that the font is made for. */
@@ -188,12 +201,11 @@ export function pairingRules(item: FontItem, byId: ReadonlyMap<string, FontItem>
     FontItem["font"],
   ];
   // The site's own text is set in --font-archivo, wherever Tailwind's class is.
-  const text = pairing.arabic
-    ? `"${familyOf(fontOf(pairing.body))}", ${stackOf(fontOf(pairing.arabic))}`
+  const other = pairing.arabic ?? pairing.script;
+  const text = other
+    ? `"${familyOf(fontOf(pairing.body))}", ${stackOf(fontOf(other))}`
     : stackOf(body);
-  const headings = pairing.arabic
-    ? `"${familyOf(heading)}", ${stackOf(fontOf(pairing.arabic))}`
-    : stackOf(heading);
+  const headings = other ? `"${familyOf(heading)}", ${stackOf(fontOf(other))}` : stackOf(heading);
   return [
     `html:root{--font-heading:${headings};--font-sans:${text};--font-mono:${stackOf(mono)};--font-archivo:${text}}`,
     "html:root body{font-family:var(--font-sans)}",
@@ -203,7 +215,7 @@ export function pairingRules(item: FontItem, byId: ReadonlyMap<string, FontItem>
   ].join("\n");
 }
 
-/** Runs a few at a time: the registry is asked for 130 packages when nothing is kept yet. */
+/** Runs a few at a time: the registry is asked for some hundred packages when nothing is kept yet. */
 async function fewAtOnce<T, R>(all: readonly T[], run: (one: T) => Promise<R>): Promise<R[]> {
   const results: R[] = [];
   let next = 0;

@@ -1,0 +1,9 @@
+{
+  "id": "bread",
+  "title": "Bread",
+  "category": "food",
+  "names": ["bread", "bakery"],
+  "shapes": [{ "part": "bread-blank" }],
+  "badges": ["plus", "check", "x", "alert", "leaf", "star", "ban", "heart", "percent"],
+  "inside": [12, 12, 1.25]
+}

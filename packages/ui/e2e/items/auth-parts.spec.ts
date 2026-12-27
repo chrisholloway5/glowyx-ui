@@ -24,6 +24,17 @@ test.describe("on a small phone, with the keyboard open", () => {
     expect(await panel.boundingBox()).toMatchObject({ x: 16, width: 288 });
   });
 
+  test("breaks a long word for another address, and keeps it in the panel", async ({ page }) => {
+    await open(page, "Identity");
+    const change = page.locator("[data-slot=auth-identity-change]").first();
+    await change.evaluate((one) => {
+      one.textContent = "Kontoinhaberwechselmöglichkeiten".repeat(2);
+    });
+    const { x = 0, width = 0 } = (await change.boundingBox()) ?? {};
+    expect(x + width).toBeLessThanOrEqual(304);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  });
+
   test("keeps the ground of the panel over a picture", async ({ page }) => {
     await open(page, "Start");
     await expect(page.locator("[data-slot=auth-panel]")).toHaveCSS("border-top-width", "1px");

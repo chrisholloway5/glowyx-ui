@@ -1,0 +1,17 @@
+{
+  "id": "sunglasses-sparkle",
+  "title": "Sunglasses with spark",
+  "category": "fashion",
+  "tags": [
+    "glasses with ai",
+    "generate glasses",
+    "smart glasses",
+    "magic glasses",
+    "shades with ai",
+    "generate shades"
+  ],
+  "shapes": [
+    { "part": "sunglasses-beside" },
+    { "part": "badge-sparkle", "clear": 0, "move": [-6.75, -13.5] }
+  ]
+}

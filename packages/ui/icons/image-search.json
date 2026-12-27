@@ -1,0 +1,14 @@
+{
+  "id": "image-search",
+  "title": "Image search",
+  "category": "photography",
+  "tags": [
+    "find photo",
+    "look for photo",
+    "browse photo",
+    "photo lookup",
+    "find picture",
+    "look for picture"
+  ],
+  "shapes": [{ "part": "image" }, { "part": "badge-search" }]
+}

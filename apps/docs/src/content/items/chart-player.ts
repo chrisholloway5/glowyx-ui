@@ -110,6 +110,7 @@ export default {
     "chart-player-controlled",
     "chart-player-map",
   ],
+  picture: { example: "chart-player-speeds" },
   props: [
     { component: "ChartPlayer", rows: playerProps, inherits: renderNote("div") },
     { component: "useChartPlayer options", rows: options },
@@ -151,4 +152,26 @@ export default {
     "It is a group named by label. Play and Pause are one button whose name changes. The slider reads the step as text. While it plays nothing is announced, and when it stops the step is said once. It never starts by itself unless you ask for it, and always has a button that stops it.",
   motion:
     "With reduced motion it doesn't start by itself. When somebody presses Play it goes in whole steps, at most one in two seconds.",
+  variables: [
+    {
+      name: "--glowyx-chart-player-track-height",
+      default: "0.25rem",
+      description: "How thick the track is.",
+      part: "chart-player-track",
+    },
+    {
+      name: "--glowyx-chart-player-thumb-size",
+      default: "1rem",
+      description: "How large the thumb is.",
+      part: "chart-player-thumb",
+    },
+    {
+      name: "--glowyx-chart-player-fill",
+      type: "color",
+      default: "var(--primary)",
+      description:
+        "The part of the track that has played, with its light, and the edge of the thumb.",
+      part: ["chart-player-range", "chart-player-thumb"],
+    },
+  ],
 } as const satisfies Item;

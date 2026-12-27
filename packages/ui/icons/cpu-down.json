@@ -1,0 +1,17 @@
+{
+  "id": "cpu-down",
+  "title": "Processor with arrow down",
+  "category": "hardware",
+  "tags": [
+    "download processor",
+    "processor down",
+    "save processor",
+    "lower processor",
+    "download chip",
+    "chip down"
+  ],
+  "shapes": [
+    { "part": "chip" },
+    { "part": "badge-arrow-down", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

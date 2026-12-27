@@ -1,0 +1,17 @@
+{
+  "id": "key-clock",
+  "title": "Key with clock",
+  "category": "security",
+  "tags": [
+    "rental",
+    "access key history",
+    "recent access key",
+    "scheduled access key",
+    "access key time",
+    "credential history",
+    "lease",
+    "borrow",
+    "hire"
+  ],
+  "shapes": [{ "part": "key-beside" }, { "part": "badge-clock" }]
+}

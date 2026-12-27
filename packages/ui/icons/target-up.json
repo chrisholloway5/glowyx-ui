@@ -1,0 +1,7 @@
+{
+  "id": "target-up",
+  "title": "Target with arrow up",
+  "category": "charts",
+  "tags": ["upload goal", "goal up", "send goal", "raise goal", "upload objective", "objective up"],
+  "shapes": [{ "part": "target" }, { "part": "badge-arrow-up" }]
+}

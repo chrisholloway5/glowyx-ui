@@ -1,0 +1,17 @@
+{
+  "id": "smartphone-eye",
+  "title": "Smartphone with eye",
+  "category": "devices",
+  "tags": [
+    "view mobile phone",
+    "preview mobile phone",
+    "watch mobile phone",
+    "visible mobile phone",
+    "view cell phone",
+    "preview cell phone"
+  ],
+  "shapes": [
+    { "part": "smartphone" },
+    { "part": "badge-eye", "inside": true, "scale": 1.25, "move": [-6.75, -6] }
+  ]
+}

@@ -39,10 +39,13 @@ function typeAndFiles(library: Library, item: Item): Pick<ManifestItem, "type" |
   }
 }
 
-/** One item for each piece, in the order of every list. What only the package passes on has none. */
+/**
+ * One item for each piece, in the order of every list. What only the package passes on has none, and
+ * neither has a whole template: that is a project to start with, and nothing to copy into one.
+ */
 export function registryItems(library: Library): ManifestItem[] {
   return library.items
-    .filter((item) => !(item.kind === "lib" && item.packageOnly))
+    .filter((item) => item.kind !== "template" && !(item.kind === "lib" && item.packageOnly))
     .map((item) => {
       const { type, files } = typeAndFiles(library, item);
       return {

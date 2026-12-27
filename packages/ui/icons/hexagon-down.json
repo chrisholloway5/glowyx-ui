@@ -1,0 +1,17 @@
+{
+  "id": "hexagon-down",
+  "title": "Hexagon with arrow down",
+  "category": "shapes",
+  "tags": [
+    "download hexagon",
+    "hexagon down",
+    "save hexagon",
+    "lower hexagon",
+    "download block",
+    "block down"
+  ],
+  "shapes": [
+    { "part": "hexagon" },
+    { "part": "badge-arrow-down", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

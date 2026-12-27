@@ -1,0 +1,14 @@
+{
+  "id": "download-search",
+  "title": "Download search",
+  "category": "interface",
+  "tags": [
+    "find download",
+    "look for download",
+    "browse download",
+    "download lookup",
+    "find save file",
+    "look for save file"
+  ],
+  "shapes": [{ "part": "download" }, { "part": "badge-search" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "milk-heart",
+  "title": "Milk with heart",
+  "category": "drinks",
+  "tags": [
+    "loved milk",
+    "liked milk",
+    "milk wishlist",
+    "health milk",
+    "loved dairy",
+    "liked dairy"
+  ],
+  "shapes": [{ "part": "milk" }, { "part": "badge-heart" }]
+}

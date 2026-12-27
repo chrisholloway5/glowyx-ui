@@ -670,7 +670,9 @@ function ListboxRoot(
             <div
               ref={resetRef}
               data-slot="listbox-body"
-              className="flex min-h-0 flex-1 flex-col"
+              // Said here and not by a `group-has-` at the message: for each option that comes or goes
+              // Safari would look through the whole page for whoever asks, and stand still at 2,000.
+              className="flex min-h-0 flex-1 flex-col has-[[role=option]]:[--glowyx-listbox-nothing:none]"
               onFocus={field.onFocus}
               onBlur={(event) => {
                 field.onBlur(event);
@@ -720,7 +722,8 @@ function ListboxRoot(
                 </div>
                 <div
                   data-slot="listbox-nothing"
-                  className="flex flex-col group-has-[[role=option]]/listbox:hidden"
+                  // Without `flex` beside it, which would win and show the message under every list.
+                  className="flex-col [display:var(--glowyx-listbox-nothing,flex)]"
                 >
                   {empty}
                 </div>

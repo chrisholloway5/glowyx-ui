@@ -1,0 +1,14 @@
+{
+  "id": "gamepad-dollar",
+  "title": "Game controller with dollar sign",
+  "category": "games",
+  "tags": [
+    "game controller price",
+    "game controller cost",
+    "paid game controller",
+    "game controller payment",
+    "games price",
+    "games cost"
+  ],
+  "shapes": [{ "part": "gamepad" }, { "part": "badge-dollar" }]
+}

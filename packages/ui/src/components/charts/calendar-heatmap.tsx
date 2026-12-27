@@ -402,7 +402,7 @@ export const CalendarHeatmap = forwardRef<HTMLElement, CalendarHeatmapProps>(
       >
         {showTotal && !categories ? (
           <p data-slot={`${slot}-total`} className="font-medium text-sm">
-            <bdi>{full(sum)}</bdi>
+            <bdi suppressHydrationWarning>{full(sum)}</bdi>
           </p>
         ) : null}
         <CalendarPlot

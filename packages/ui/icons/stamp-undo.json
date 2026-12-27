@@ -1,0 +1,15 @@
+{
+  "id": "stamp-undo",
+  "title": "Rubber stamp with arrow back",
+  "category": "law",
+  "tags": [
+    "restore approval",
+    "undo approval",
+    "return approval",
+    "revert approval",
+    "restore stamp",
+    "undo stamp"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "stamp" }, { "part": "badge-undo" }]
+}

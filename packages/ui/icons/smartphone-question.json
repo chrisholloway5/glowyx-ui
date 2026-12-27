@@ -1,0 +1,17 @@
+{
+  "id": "smartphone-question",
+  "title": "Smartphone with question mark",
+  "category": "devices",
+  "tags": [
+    "mobile phone help",
+    "unknown mobile phone",
+    "mobile phone missing",
+    "which mobile phone",
+    "cell phone help",
+    "unknown cell phone"
+  ],
+  "shapes": [
+    { "part": "smartphone" },
+    { "part": "badge-question", "inside": true, "scale": 1.25, "move": [-6.75, -6] }
+  ]
+}

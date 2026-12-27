@@ -228,7 +228,7 @@ describe("ProgressRing", () => {
     render(<ProgressRing ref={ref} label="Today" rings={[steps]} className="w-40" legend="none" />);
     expect(ref.current).toBe(screen.getByRole("figure"));
     expect(ref.current).toHaveClass("w-40");
-    expect(ref.current).not.toHaveClass("w-28");
+    expect(ref.current).not.toHaveClass("w-(--glowyx-progress-ring-width,--spacing(28))");
     expect(renderToString(ring())).toContain("9,000 of 10,000 steps");
   });
 

@@ -1,0 +1,11 @@
+{
+  "id": "letter-circle-u",
+  "title": "Letter U in a circle",
+  "category": "letters",
+  "tags": ["u", "capital u", "option u", "answer u"],
+  "shapes": [
+    { "role": "body", "circle": [12, 12, 9.75] },
+    { "role": "cut", "letters": ["U", 12, 8.25, 7.5] }
+  ],
+  "allow": { "double": "the round foot makes it a U, and a pause has none" }
+}

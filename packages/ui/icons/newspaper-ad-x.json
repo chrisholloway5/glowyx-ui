@@ -1,0 +1,15 @@
+{
+  "id": "newspaper-ad-x",
+  "title": "Advert with cross",
+  "category": "marketing",
+  "tags": [
+    "delete advertisement",
+    "cancel advertisement",
+    "advertisement failed",
+    "close advertisement",
+    "delete sponsored post",
+    "cancel sponsored post"
+  ],
+  "shapes": [{ "part": "ad-beside" }, { "part": "badge-cross" }],
+  "allow": { "opening": "the eye of the A may close: the letters are read all the same" }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "mouse-sync",
+  "title": "Mouse with round arrow",
+  "category": "devices",
+  "tags": [
+    "refresh computer mouse",
+    "sync computer mouse",
+    "update computer mouse",
+    "renew computer mouse",
+    "refresh pointer",
+    "sync pointer"
+  ],
+  "shapes": [{ "part": "mouse" }, { "part": "badge-sync" }]
+}

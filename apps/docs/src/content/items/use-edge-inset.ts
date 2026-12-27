@@ -42,6 +42,12 @@ export default {
       text: "Each bar gets `--glowyx-inset-before`, the height of the bars nearer the edge: use it as the bar's `bottom` or `top`. The page gets `--glowyx-inset-bottom` or `--glowyx-inset-top`, the height of all bars there. Margins count, so give a floating bar its gap as a margin. The hook also adds that height, and 8px for a focus ring, to the page's `scroll-padding`, on top of your own, and takes everything back when the last bar goes.",
     },
     {
+      id: "scroll-margins",
+      title: "Headings with a margin of their own",
+      text: "The browser adds a heading's `scroll-margin-top` to the page's `scroll-padding-top`. So the hook also writes `--glowyx-kept-top`, the room that the padding keeps already, and the library's headings, sections and list items take it off their own margin. Do the same in yours. A box that scrolls by itself and has a bar of its own sets `--glowyx-sticky-top` to the bar's height and `--glowyx-kept-top` to `0px`.",
+      code: "h2 {\n  scroll-margin-top: calc(var(--glowyx-inset-top, 0px) - var(--glowyx-kept-top, 0px) + 1rem);\n}",
+    },
+    {
       id: "stay-clear",
       title: "Things that only stay clear",
       text: "A chat button isn't a bar. Give it `edgeInsetStyle`, which works in a server component too, and its gap as a margin. If you copied the source, it is in `@/lib/edge-inset`.",
@@ -56,8 +62,8 @@ export default {
     {
       id: "toasts",
       title: "Toasts above the bars",
-      text: "Move the lower edge of the Toaster up by the same height.",
-      code: '<Toaster style={{ bottom: "calc(var(--glowyx-inset-bottom, 0px) + 1.5rem)" }} />',
+      text: "Toaster stays above the bars by itself. So it does with a Selection Bar, a Save Bar or FormActions that stick to the window's edge only for a while: these tell the page with `--glowyx-covered-bottom` how much they cover, and `edgeInsetStyle` reads that too. For something of your own that stays clear, take the larger of the two.",
+      code: '<div className="fixed end-6 bottom-[calc(max(var(--glowyx-inset-bottom,0px),var(--glowyx-covered-bottom,0px))+1.5rem)]" />',
     },
     {
       id: "phones",

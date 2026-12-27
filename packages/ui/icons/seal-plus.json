@@ -1,0 +1,17 @@
+{
+  "id": "seal-plus",
+  "title": "Quality seal with plus",
+  "category": "shapes",
+  "tags": [
+    "add quality seal",
+    "new quality seal",
+    "create quality seal",
+    "extra quality seal",
+    "add award badge",
+    "new award badge"
+  ],
+  "shapes": [
+    { "part": "seal" },
+    { "part": "badge-plus", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

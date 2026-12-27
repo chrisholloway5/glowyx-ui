@@ -1,0 +1,14 @@
+{
+  "id": "card-terminal-alert",
+  "title": "Card terminal with alert",
+  "category": "payments",
+  "tags": [
+    "card reader warning",
+    "card reader problem",
+    "card reader error",
+    "check card reader",
+    "payment terminal warning",
+    "payment terminal problem"
+  ],
+  "shapes": [{ "part": "card-terminal" }, { "part": "badge-alert" }]
+}

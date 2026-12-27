@@ -1,0 +1,14 @@
+{
+  "id": "energy-meter-clock",
+  "title": "Energy meter with clock",
+  "category": "energy",
+  "tags": [
+    "electricity meter history",
+    "recent electricity meter",
+    "scheduled electricity meter",
+    "electricity meter time",
+    "consumption history",
+    "recent consumption"
+  ],
+  "shapes": [{ "part": "energy-meter-beside" }, { "part": "badge-clock" }]
+}

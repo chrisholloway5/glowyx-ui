@@ -1,0 +1,11 @@
+{
+  "id": "fishing-rod",
+  "title": "Fishing rod",
+  "category": "sports",
+  "tags": ["angling", "hook", "reel", "lake"],
+  "shapes": [
+    { "role": "line", "path": "M4.5 21.75C6.75 12 12 5.25 20.25 2.25" },
+    { "role": "line", "path": "M20.25 2.25v12a2.25 2.25 0 0 1-4.5 0" },
+    { "role": "body", "circle": [8.5, 15, 1.75] }
+  ]
+}

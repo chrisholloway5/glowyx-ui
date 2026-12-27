@@ -1,0 +1,14 @@
+{
+  "id": "battery-lock",
+  "title": "Battery with lock",
+  "category": "hardware",
+  "tags": [
+    "private battery",
+    "locked battery",
+    "protected battery",
+    "secure battery",
+    "private charge",
+    "locked charge"
+  ],
+  "shapes": [{ "part": "battery" }, { "part": "badge-lock" }]
+}

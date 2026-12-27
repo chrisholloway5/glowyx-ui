@@ -1,0 +1,14 @@
+{
+  "id": "podcast-heart",
+  "title": "Podcast with heart",
+  "category": "audio",
+  "tags": [
+    "loved podcast",
+    "liked podcast",
+    "podcast wishlist",
+    "health podcast",
+    "loved episode",
+    "liked episode"
+  ],
+  "shapes": [{ "part": "podcast-beside" }, { "part": "badge-heart" }]
+}

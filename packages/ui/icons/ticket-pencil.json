@@ -1,0 +1,17 @@
+{
+  "id": "ticket-pencil",
+  "title": "Ticket edit",
+  "category": "travel",
+  "tags": [
+    "edit ticket",
+    "change ticket",
+    "rename ticket",
+    "write ticket",
+    "edit admission",
+    "change admission"
+  ],
+  "shapes": [
+    { "part": "ticket-stub" },
+    { "part": "badge-pencil", "inside": true, "move": [-6, -6.75] }
+  ]
+}

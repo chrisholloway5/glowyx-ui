@@ -1,0 +1,14 @@
+{
+  "id": "cloud-plus",
+  "title": "Cloud with plus",
+  "category": "cloud",
+  "tags": [
+    "add hosting",
+    "new hosting",
+    "create hosting",
+    "extra hosting",
+    "add online storage",
+    "new online storage"
+  ],
+  "shapes": [{ "part": "cloud" }, { "part": "badge-plus" }]
+}

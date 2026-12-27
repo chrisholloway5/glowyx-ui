@@ -1,0 +1,12 @@
+{
+  "id": "timer-60",
+  "title": "Timer for 60",
+  "category": "time",
+  "tags": ["60", "60 seconds", "60 minutes", "countdown 60"],
+  "shapes": [
+    { "role": "body", "circle": [12, 13.5, 8.25] },
+    { "role": "line", "line": [12, 2.25, 12, 5.25] },
+    { "role": "line", "line": [9.75, 2.25, 14.25, 2.25] },
+    { "role": "cut", "letters": ["60", 12, 10.5] }
+  ]
+}

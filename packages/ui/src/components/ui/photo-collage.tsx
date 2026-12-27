@@ -89,7 +89,7 @@ function ownRatio({ width, height }: PhotoCollageItem): CSSProperties | undefine
 
 /** Drawn over the picture, since what lies outside a photo is cut off. Two lines show on any picture. */
 const pressClasses =
-  "absolute inset-0 block size-full cursor-(--glowyx-cursor-action,pointer) rounded-none border-0 bg-transparent p-0 focus-visible:outline-hidden after:pointer-events-none after:absolute after:inset-0 after:rounded-xl focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:after:border-[3px] focus-visible:after:border-ring focus-visible:after:inset-ring-2 focus-visible:after:inset-ring-background";
+  "absolute inset-0 block size-full cursor-(--glowyx-cursor-action,pointer) rounded-none border-0 bg-transparent p-0 focus-visible:outline-hidden after:pointer-events-none after:absolute after:inset-0 after:rounded-(--glowyx-photo-collage-radius,--theme(--radius-xl)) focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:after:border-[3px] focus-visible:after:border-ring focus-visible:after:inset-ring-2 focus-visible:after:inset-ring-background";
 
 /** The photos of a post or a message, as one tidy block however many there are. */
 export const PhotoCollage = forwardRef<HTMLDivElement, PhotoCollageProps>(function PhotoCollage(
@@ -122,9 +122,11 @@ export const PhotoCollage = forwardRef<HTMLDivElement, PhotoCollageProps>(functi
       aria-label={label}
       data-slot="photo-collage-list"
       className={cn(
-        "m-0 grid w-full list-none overflow-hidden rounded-xl p-0",
+        "m-0 grid w-full list-none overflow-hidden rounded-(--glowyx-photo-collage-radius,--theme(--radius-xl)) p-0",
         ratioClasses[ratio],
-        gap === "sm" ? "gap-0.5" : "gap-2",
+        gap === "sm"
+          ? "gap-(--glowyx-photo-collage-gap,--spacing(0.5))"
+          : "gap-(--glowyx-photo-collage-gap,--spacing(2))",
         gridClasses[isFeature ? "feature" : "auto"][count],
       )}
       style={count === 1 && shown[0] ? ownRatio(shown[0]) : undefined}

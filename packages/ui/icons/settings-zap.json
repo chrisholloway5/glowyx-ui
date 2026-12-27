@@ -1,0 +1,14 @@
+{
+  "id": "settings-zap",
+  "title": "Settings with bolt",
+  "category": "interface",
+  "tags": [
+    "fast preferences",
+    "instant preferences",
+    "preferences power",
+    "preferences automation",
+    "fast options",
+    "instant options"
+  ],
+  "shapes": [{ "part": "settings" }, { "part": "badge-bolt" }]
+}

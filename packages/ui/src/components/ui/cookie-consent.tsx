@@ -600,7 +600,8 @@ const titleClasses = { sm: "text-sm", md: "text-base" };
 const frames = {
   bar: "inset-x-0 border-t",
   // A share of what it stands in, which may be a box and not the window.
-  corner: "start-3 mb-3 w-[min(24rem,calc(100%-1.5rem))] rounded-xl border sm:start-4 sm:mb-4",
+  corner:
+    "start-3 mb-3 w-[min(var(--glowyx-cookie-consent-width,24rem),calc(100%-1.5rem))] rounded-(--glowyx-cookie-consent-radius,--theme(--radius-xl)) border sm:start-4 sm:mb-4",
 };
 const paddings = {
   bar: { sm: "px-4 py-3 sm:px-6", md: "px-4 py-4 sm:px-6 sm:py-5" },
@@ -695,7 +696,7 @@ const Panel = forwardRef<HTMLElement, CookieConsentProps & { variant: "bar" | "c
       cn(
         "fixed bottom-[var(--glowyx-inset-before,0px)] z-40 max-h-[calc(100dvh-3rem-var(--glowyx-inset-before,0px))] overflow-y-auto border-border bg-popover text-popover-foreground print:hidden",
         popupClasses.shadow,
-        "transition-[opacity,translate] duration-200 ease-out starting:translate-y-4 starting:opacity-0 motion-reduce:transition-none",
+        "transition-[opacity,translate] duration-200 ease-out starting:translate-x-0 starting:translate-y-4 starting:opacity-0 motion-reduce:transition-none",
         frames[variant],
         textClasses[size],
         // At the very edge it covers the strip that a phone keeps for itself.

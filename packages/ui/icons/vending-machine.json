@@ -3,38 +3,5 @@
   "title": "Vending machine",
   "category": "commerce",
   "tags": ["snacks", "self service", "automat", "kiosk"],
-  "shapes": [
-    {
-      "role": "body",
-      "rect": [3.75, 2.25, 16.5, 19.5, 3]
-    },
-    {
-      "role": "cut",
-      "line": [14.25, 2.25, 14.25, 21.75]
-    },
-    {
-      "role": "dot",
-      "rect": [6, 5.25, 2.25, 4.5, 0.75]
-    },
-    {
-      "role": "dot",
-      "rect": [9.75, 5.25, 2.25, 4.5, 0.75]
-    },
-    {
-      "role": "cut",
-      "line": [3.75, 12.75, 14.25, 12.75]
-    },
-    {
-      "role": "cut",
-      "line": [7.5, 17.25, 10.5, 17.25]
-    },
-    {
-      "role": "dot",
-      "circle": [17.25, 7.5, 1]
-    },
-    {
-      "role": "cut",
-      "line": [17.25, 11.25, 17.25, 12.75]
-    }
-  ]
+  "shapes": [{ "part": "vending-machine" }]
 }

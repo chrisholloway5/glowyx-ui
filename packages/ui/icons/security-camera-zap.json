@@ -1,0 +1,14 @@
+{
+  "id": "security-camera-zap",
+  "title": "Security camera with bolt",
+  "category": "security",
+  "tags": [
+    "fast surveillance camera",
+    "instant surveillance camera",
+    "surveillance camera power",
+    "surveillance camera automation",
+    "fast cctv",
+    "instant cctv"
+  ],
+  "shapes": [{ "part": "security-camera" }, { "part": "badge-bolt" }]
+}

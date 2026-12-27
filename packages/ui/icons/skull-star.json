@@ -1,0 +1,14 @@
+{
+  "id": "skull-star",
+  "title": "Skull with star",
+  "category": "games",
+  "tags": [
+    "favorite danger",
+    "featured danger",
+    "best danger",
+    "rate danger",
+    "favorite death",
+    "featured death"
+  ],
+  "shapes": [{ "part": "skull-beside" }, { "part": "badge-star" }]
+}

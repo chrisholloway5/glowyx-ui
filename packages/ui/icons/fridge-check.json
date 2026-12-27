@@ -1,0 +1,17 @@
+{
+  "id": "fridge-check",
+  "title": "Fridge with check",
+  "category": "appliances",
+  "tags": [
+    "refrigerator done",
+    "approved refrigerator",
+    "confirmed refrigerator",
+    "refrigerator complete",
+    "fridge done",
+    "approved fridge"
+  ],
+  "shapes": [
+    { "part": "fridge-blank" },
+    { "part": "badge-check", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

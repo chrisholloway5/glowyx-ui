@@ -1,0 +1,17 @@
+{
+  "id": "smartphone-up",
+  "title": "Smartphone with arrow up",
+  "category": "devices",
+  "tags": [
+    "upload mobile phone",
+    "mobile phone up",
+    "send mobile phone",
+    "raise mobile phone",
+    "upload cell phone",
+    "cell phone up"
+  ],
+  "shapes": [
+    { "part": "smartphone" },
+    { "part": "badge-arrow-up", "inside": true, "scale": 1.25, "move": [-6.75, -6] }
+  ]
+}

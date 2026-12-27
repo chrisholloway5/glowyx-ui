@@ -165,7 +165,7 @@ export default {
     {
       id: "groups",
       title: "Today and yesterday",
-      text: "`useConversationGroups` puts your chats under Pinned, Today, Yesterday, Previous 7 days, Previous 30 days and then months. The groups move at the reader's midnight. A server knows neither the reader's zone nor the time on their clock, so its page has only months, unless you pass `now` and a `timeZone` or set them on a DateSettingsProvider. `groupByDate` is the same without a clock, for any code of yours.",
+      text: "`useConversationGroups` puts your chats under Pinned, Today, Yesterday, Previous 7 days, Previous 30 days and then months. The groups move at the reader's midnight. A server knows neither the reader's zone nor the time on their clock, so its page has only months, unless you pass `now` and a `timeZone` or set them on a DateSettingsProvider. `groupByDate` is the same without a clock, for any code of yours: on a server give it a `timeZone`, or the server's midnight counts.",
       code: 'const groups = useConversationGroups(chats, {\n  getDate: (chat) => chat.updated,\n  isPinned: (chat) => chat.pinned,\n  labels: { today: "Heute", yesterday: "Gestern" },\n});',
     },
     {

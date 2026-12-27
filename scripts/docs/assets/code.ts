@@ -30,7 +30,7 @@ function readItem(registry: string, id: string): RegistryItem {
 
 /**
  * code/ours/ and code/copied/: every file that a page shows on demand, already coloured. Ours are the
- * examples and the files of templates, by their path in the repository. Copied are the files of all
+ * examples and the files of sections, by their path in the repository. Copied are the files of all
  * pieces, as the CLI writes them. And code/sizes.json: what each piece's own file weighs.
  */
 export async function codeOf(

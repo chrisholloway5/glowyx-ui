@@ -1,0 +1,18 @@
+{
+  "id": "stairs-x",
+  "title": "Stairs with cross",
+  "category": "buildings",
+  "tags": [
+    "delete stairs",
+    "cancel stairs",
+    "stairs failed",
+    "close stairs",
+    "delete steps",
+    "cancel steps"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "stairs-beside" },
+    { "part": "badge-cross", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "keyboard-x",
+  "title": "Keyboard with cross",
+  "category": "devices",
+  "tags": [
+    "delete keyboard",
+    "cancel keyboard",
+    "keyboard failed",
+    "close keyboard",
+    "delete typing",
+    "cancel typing"
+  ],
+  "shapes": [{ "part": "keyboard" }, { "part": "badge-cross" }]
+}

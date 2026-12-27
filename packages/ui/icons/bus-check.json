@@ -1,0 +1,14 @@
+{
+  "id": "bus-check",
+  "title": "Bus with check",
+  "category": "transport",
+  "tags": [
+    "bus done",
+    "approved bus",
+    "confirmed bus",
+    "bus complete",
+    "coach done",
+    "approved coach"
+  ],
+  "shapes": [{ "part": "bus" }, { "part": "badge-check" }]
+}

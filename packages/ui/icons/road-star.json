@@ -1,0 +1,14 @@
+{
+  "id": "road-star",
+  "title": "Road with star",
+  "category": "roads",
+  "tags": [
+    "favorite road",
+    "featured road",
+    "best road",
+    "rate road",
+    "favorite street",
+    "featured street"
+  ],
+  "shapes": [{ "part": "road" }, { "part": "badge-star" }]
+}

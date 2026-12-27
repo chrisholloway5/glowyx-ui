@@ -191,7 +191,11 @@ export function ChartShareTable({
                   </span>
                 ) : (
                   // A right-to-left page would move the sign to the number's other end.
-                  <bdi data-slot={`${slot}-value-text`} className="whitespace-nowrap">
+                  <bdi
+                    data-slot={`${slot}-value-text`}
+                    className="whitespace-nowrap"
+                    suppressHydrationWarning
+                  >
                     {row.value}
                   </bdi>
                 )}
@@ -204,7 +208,7 @@ export function ChartShareTable({
                   isPicked && pickedClasses,
                 )}
               >
-                {row.share === undefined ? null : <bdi>{row.share}</bdi>}
+                {row.share === undefined ? null : <bdi suppressHydrationWarning>{row.share}</bdi>}
               </td>
             </tr>
           );
@@ -218,7 +222,7 @@ export function ChartShareTable({
             </span>
           </th>
           <td data-slot={`${slot}-foot`} className="p-0">
-            <span data-slot={`${slot}-foot-text`} className="sr-only">
+            <span data-slot={`${slot}-foot-text`} className="sr-only" suppressHydrationWarning>
               {total}
             </span>
           </td>

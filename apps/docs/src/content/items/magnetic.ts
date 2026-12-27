@@ -56,4 +56,13 @@ export default {
     "Magnetic adds nothing for screen readers or the keyboard: the button inside keeps its name, its focus ring and its place in the Tab order. It stays under a moving pointer, and it ignores touch. Around a disabled or loading button it stays still and dark.",
   motion:
     "Only transforms, a shadow and opacity change, and only while the pointer is near. With reduced motion it stays still and lights up on hover.",
+  variables: [
+    {
+      name: "--glowyx-magnetic-radius",
+      type: "radius",
+      default: "calc(var(--radius, 1rem) * 4)",
+      description: "The corner of the light, which should be that of the button in it.",
+      part: ">span",
+    },
+  ],
 } as const satisfies Item;

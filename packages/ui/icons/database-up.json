@@ -1,0 +1,14 @@
+{
+  "id": "database-up",
+  "title": "Database with arrow up",
+  "category": "data",
+  "tags": [
+    "upload records",
+    "records up",
+    "send records",
+    "raise records",
+    "upload storage",
+    "storage up"
+  ],
+  "shapes": [{ "part": "database" }, { "part": "badge-arrow-up" }]
+}

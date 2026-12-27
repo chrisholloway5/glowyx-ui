@@ -1,0 +1,7 @@
+{
+  "id": "heart-up",
+  "title": "Heart with arrow up",
+  "category": "favorites",
+  "tags": ["upload like", "like up", "send like", "raise like", "upload love", "love up"],
+  "shapes": [{ "part": "heart" }, { "part": "badge-arrow-up" }]
+}

@@ -200,7 +200,23 @@ export default {
   accessibility: `${chartAccessibility} The slider reads each span with its lane, state, start, end and length. States differ by pattern as well as by colour, and long spans carry their names.`,
   motion: chartFrameMotion,
   size: {
-    limit: 4_400,
+    limit: 4_500,
     why: "It draws spans, moments, groups of them, names, cut ends and the present, and puts each into words. All it reckons is in Timeline Spans already.",
   },
+  variables: [
+    {
+      name: "--glowyx-timeline-chart-radius",
+      type: "radius",
+      default: "calc(var(--radius) / 4)",
+      description: "The corner of a span. The track behind it and the frame round it follow.",
+      part: ["timeline-chart-track", "timeline-chart-span", "timeline-chart-selected"],
+    },
+    {
+      name: "--glowyx-timeline-chart-now-fill",
+      type: "color",
+      default: "var(--primary)",
+      description: "The line of the present, with its dot and its light.",
+      part: ["timeline-chart-now", "timeline-chart-now-dot"],
+    },
+  ],
 } as const satisfies Item;

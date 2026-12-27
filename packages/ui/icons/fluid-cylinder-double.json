@@ -1,0 +1,14 @@
+{
+  "id": "fluid-cylinder-double",
+  "title": "Double-acting cylinder",
+  "category": "manufacturing",
+  "tags": ["piston rod", "hydraulics", "pneumatics", "circuit symbol", "fluid power"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 5.25, 13.5, 9, 0.75] },
+    { "role": "cut", "line": [8.25, 5.25, 8.25, 14.25] },
+    { "role": "cut", "line": [8.25, 9.75, 15.75, 9.75] },
+    { "role": "line", "line": [15.75, 9.75, 21.75, 9.75] },
+    { "role": "line", "line": [5.25, 14.25, 5.25, 18.75] },
+    { "role": "line", "line": [12.75, 14.25, 12.75, 18.75] }
+  ]
+}

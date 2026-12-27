@@ -1,0 +1,14 @@
+{
+  "id": "cart-percent",
+  "title": "Cart with percent sign",
+  "category": "commerce",
+  "tags": [
+    "basket discount",
+    "basket rate",
+    "basket offer",
+    "basket sale",
+    "shopping discount",
+    "shopping rate"
+  ],
+  "shapes": [{ "part": "cart" }, { "part": "badge-percent" }]
+}

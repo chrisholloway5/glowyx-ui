@@ -1,0 +1,22 @@
+{
+  "id": "message-vanishing",
+  "title": "Disappearing message",
+  "category": "communication",
+  "tags": ["self-destruct", "timer", "private", "vanish"],
+  "shapes": [
+    { "role": "line", "points": [[2.25, 9], [2.25, 2.25, 4.5], [6.75, 2.25]] },
+    { "role": "line", "line": [10.5, 2.25, 13.5, 2.25] },
+    { "role": "line", "points": [[17.25, 2.25], [21.75, 2.25, 4.5], [21.75, 9]] },
+    {
+      "role": "line",
+      "points": [
+        [2.25, 12.75],
+        [2.25, 17.25, 4.5],
+        [7.25, 17.25, 0.5],
+        [7.25, 21.75, 0.75],
+        [10.5, 18.75]
+      ]
+    },
+    { "part": "badge-clock" }
+  ]
+}

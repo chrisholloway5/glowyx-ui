@@ -128,6 +128,7 @@ function Threshold({
             ? { left: "100%", top: `${round(level)}%`, translate: "-100% -50%" }
             : { left: `${round(level)}%`, bottom: 0, translate: centredInside(level) }
         }
+        suppressHydrationWarning
       >
         {text}
       </span>
@@ -185,7 +186,7 @@ function UpperAxis() {
           className={i % 2 === 1 ? "absolute top-0 @max-sm:hidden" : "absolute top-0"}
           style={{ left: `${round(place)}%`, translate: centredInside(place) }}
         >
-          <bdi>{text}</bdi>
+          <bdi suppressHydrationWarning>{text}</bdi>
         </span>
       ))}
     </div>

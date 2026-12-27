@@ -1,0 +1,17 @@
+{
+  "id": "garage-search",
+  "title": "Garage search",
+  "category": "buildings",
+  "tags": [
+    "find garage",
+    "look for garage",
+    "browse garage",
+    "garage lookup",
+    "find carport",
+    "look for carport"
+  ],
+  "shapes": [
+    { "part": "garage-open" },
+    { "part": "badge-search", "inside": true, "move": [-6.75, -3] }
+  ]
+}

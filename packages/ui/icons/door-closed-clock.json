@@ -1,0 +1,14 @@
+{
+  "id": "door-closed-clock",
+  "title": "Door with clock",
+  "category": "buildings",
+  "tags": [
+    "door history",
+    "recent door",
+    "scheduled door",
+    "door time",
+    "entrance history",
+    "recent entrance"
+  ],
+  "shapes": [{ "part": "door-beside" }, { "part": "badge-clock" }]
+}

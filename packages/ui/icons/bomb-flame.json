@@ -1,0 +1,14 @@
+{
+  "id": "bomb-flame",
+  "title": "Bomb with flame",
+  "category": "games",
+  "tags": [
+    "hot bomb",
+    "bomb heat",
+    "popular bomb",
+    "trending bomb",
+    "hot explosion",
+    "explosion heat"
+  ],
+  "shapes": [{ "part": "bomb" }, { "part": "badge-flame" }]
+}

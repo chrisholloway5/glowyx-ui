@@ -1,7 +1,9 @@
 import { createElement } from "react";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import {
+  arrangeColumns,
   columnField,
+  columnGroups,
   columnLabel,
   compareValues,
   type DataColumn,
@@ -272,6 +274,36 @@ describe("columns", () => {
     expect(columnLabel({ id: "total", header: createElement("b") })).toBe("total");
   });
 
+  it("know what stands above them", () => {
+    const groups = columnGroups([
+      { id: "a", header: "A" },
+      {
+        id: "year",
+        header: "2026",
+        columns: [{ id: "q1", header: "Q1", columns: [{ id: "jan", header: "January" }] }],
+      },
+    ]);
+    expect([...groups].map(([id, above]) => [id, ...above.map((each) => each.id)])).toEqual([
+      ["a"],
+      ["jan", "year", "q1"],
+    ]);
+  });
+
+  it("stand in three parts, hidden ones too, and a new one beside the one it follows", () => {
+    const ids = (order: string[], start: string[], end: string[]) =>
+      Object.values(arrangeColumns(columns, { order, pinned: { start, end } })).map((part) =>
+        part.map(({ id }) => id),
+      );
+    const all = leafColumns(columns).map(({ id }) => id);
+    expect(ids([], [], [])).toEqual([[], all, []]);
+    const [start, middle, end] = ids(["status", "id"], ["total", "nobody"], ["total", "id"]);
+    expect(start).toEqual(["total"]);
+    expect(end).toEqual(["id"]);
+    expect(middle?.[0]).toBe("status");
+    // It isn't in the order, and belongs behind "id", which stands last.
+    expect(middle?.at(-1)).toBe("customer");
+  });
+
   it("finds the columns with cells", () => {
     expect(leafColumns(columns).map(({ id }) => id)).toEqual([
       "id",
@@ -315,4 +347,43 @@ it("lets a feature take a richer table than it asks for", () => {
   };
   const entries = feature.entries?.([{ key: "a", kind: "row", id: "a" }], table);
   expect(entries?.map(({ key }) => key)).toEqual(["a", "details:a"]);
+});
+
+describe("whose day a Date counts on", () => {
+  /** Already the 25th in Auckland, and still the 24th in Rome. */
+  const rows = [{ sent: new Date("2026-12-24T18:00:00Z") }];
+  const sent = (kind: "date" | "choice") => [{ id: "sent", header: "Sent", filter: kind }];
+  const zones = ["Pacific/Auckland", "Europe/Rome", "Pacific/Honolulu"];
+  const zone = process.env.TZ;
+  afterEach(() => {
+    if (zone === undefined) delete process.env.TZ;
+    else process.env.TZ = zone;
+  });
+
+  it.each(zones)("is the zone's that it is given, also on a computer in %s", (machine) => {
+    process.env.TZ = machine;
+    const found = (search: string, timeZone: string) =>
+      searchRows(rows, sent("date"), search, { timeZone }).length;
+    expect([found("dec 25", zones[0] ?? ""), found("2026-12-25", zones[0] ?? "")]).toEqual([1, 1]);
+    expect([found("dec 24", "Europe/Rome"), found("dec 25", "Europe/Rome")]).toEqual([1, 0]);
+    const on = where("sent", "is", "2026-12-25");
+    expect(filterRows(rows, sent("date"), on, { timeZone: "Pacific/Auckland" })).toHaveLength(1);
+    expect(filterRows(rows, sent("date"), on, { timeZone: "Europe/Rome" })).toEqual([]);
+    const choices = (timeZone: string) => [
+      ...facetCounts(rows, sent("choice"), {}, "sent", { timeZone }).keys(),
+    ];
+    expect(zones.map(choices)).toEqual([["2026-12-25"], ["2026-12-24"], ["2026-12-24"]]);
+  });
+
+  it("is where the code runs without one", () => {
+    process.env.TZ = "Pacific/Auckland";
+    expect(searchRows(rows, sent("date"), "dec 25")).toHaveLength(1);
+    expect(filterRows(rows, sent("date"), where("sent", "is", "2026-12-25"))).toHaveLength(1);
+  });
+
+  it("is a choice that finds its rows again", () => {
+    const [day = ""] = facetCounts(rows, sent("choice"), {}, "sent").keys();
+    expect(filterRows(rows, sent("choice"), where("sent", "is", [day]))).toEqual(rows);
+    expect(filterRows(rows, sent("choice"), where("sent", "is", ["2020-01-01"]))).toEqual([]);
+  });
 });

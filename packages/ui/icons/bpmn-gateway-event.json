@@ -1,0 +1,19 @@
+{
+  "id": "bpmn-gateway-event",
+  "title": "Event gateway",
+  "category": "diagrams",
+  "tags": ["decide by event", "bpmn", "process", "workflow", "notation"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[12, 1.75], [22.25, 12], [12, 22.25], [1.75, 12]],
+      "close": true,
+      "r": 1.5
+    },
+    {
+      "role": "cut",
+      "points": [[12, 8.5], [15.75, 11.25], [14.25, 15.75], [9.75, 15.75], [8.25, 11.25]],
+      "close": true
+    }
+  ]
+}

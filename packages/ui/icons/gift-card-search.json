@@ -1,0 +1,17 @@
+{
+  "id": "gift-card-search",
+  "title": "Gift card search",
+  "category": "offers",
+  "tags": [
+    "find gift card",
+    "look for gift card",
+    "browse gift card",
+    "gift card lookup",
+    "find voucher",
+    "look for voucher"
+  ],
+  "shapes": [
+    { "part": "gift-card-blank" },
+    { "part": "badge-search", "inside": true, "move": [-3.75, -4.5] }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "satellite-wifi",
+  "title": "Satellite with wireless signal",
+  "category": "space",
+  "tags": [
+    "wireless satellite",
+    "connected satellite",
+    "smart satellite",
+    "satellite online",
+    "wireless orbit",
+    "connected orbit"
+  ],
+  "shapes": [{ "part": "satellite-beside" }, { "part": "badge-wifi" }]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "beaker",
+  "title": "Beaker",
+  "category": "science",
+  "tags": ["lab", "measure liquid", "chemistry", "glass"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M4.25 3.75h14.5v14.25a2.25 2.25 0 0 1-2.25 2.25h-9a2.25 2.25 0 0 1-2.25-2.25V6.75l-1.75-2.25a.5.5 0 0 1 .75-.75z"
+    },
+    { "role": "cut", "line": [14.25, 8.25, 18.75, 8.25] },
+    { "role": "cut", "line": [14.25, 12, 18.75, 12] },
+    { "role": "cut", "line": [14.25, 15.75, 18.75, 15.75] }
+  ]
+}

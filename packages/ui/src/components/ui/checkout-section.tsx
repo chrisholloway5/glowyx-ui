@@ -347,7 +347,7 @@ export const CheckoutSection = forwardRef<HTMLDivElement, CheckoutSectionProps>(
           // Asked for by a wrong field in a closed step, when the form around all of them is sent.
           onOpenChange={(open) => open && checkout.open(value)}
           className={mergeClassName(
-            "border-border py-5 not-first:border-t first:pt-0 last:pb-0",
+            "border-border py-(--glowyx-checkout-section-pad,--spacing(5)) not-first:border-t first:pt-0 last:pb-0",
             className,
           )}
         />
@@ -358,7 +358,7 @@ export const CheckoutSection = forwardRef<HTMLDivElement, CheckoutSectionProps>(
 
 const markClasses: Record<CheckoutSectionStatus, string> = {
   waiting: "border-input text-muted-foreground",
-  open: "border-primary bg-primary text-primary-foreground",
+  open: "border-(color:--glowyx-checkout-section-fill,--theme(--color-primary)) bg-(--glowyx-checkout-section-fill,--theme(--color-primary)) text-primary-foreground",
   done: "border-primary text-primary",
   error: "border-destructive text-destructive",
 };
@@ -384,7 +384,7 @@ export const CheckoutSectionTitle = forwardRef<HTMLHeadingElement, CheckoutSecti
       "checkout-section-title",
       cn(
         "relative flex min-w-0 items-start gap-3 rounded-sm font-semibold text-base/7",
-        "scroll-mt-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+1rem)] scroll-mb-4",
+        "scroll-mt-[calc(max(0px,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))-var(--glowyx-kept-top,0px))+1rem)] scroll-mb-4",
         "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background",
         status === "waiting" && "text-muted-foreground",
       ),
@@ -477,14 +477,18 @@ export const CheckoutSectionSummary = forwardRef<HTMLDivElement, CheckoutSection
     const element = usePart(
       "div",
       "checkout-section-summary",
-      cn("mt-1 flex min-w-0 items-start justify-between gap-3 text-sm", numbered && indent),
+      // The button goes below where there is little room, or what was entered had one letter in a row.
+      cn(
+        "mt-1 flex min-w-0 flex-wrap items-start justify-between gap-x-3 text-sm",
+        numbered && indent,
+      ),
       {
         ...props,
         children: (
           <>
             <div
               data-slot="checkout-section-entered"
-              className="min-w-0 py-1.5 text-muted-foreground wrap-anywhere"
+              className="min-w-0 flex-[1_1_7rem] py-1.5 text-muted-foreground wrap-anywhere"
             >
               {children}
             </div>

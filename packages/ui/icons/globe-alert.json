@@ -1,0 +1,15 @@
+{
+  "id": "globe-alert",
+  "title": "Globe with alert",
+  "category": "connectivity",
+  "tags": [
+    "website warning",
+    "website problem",
+    "website error",
+    "check website",
+    "internet warning",
+    "internet problem"
+  ],
+  "shapes": [{ "part": "globe" }, { "part": "badge-alert" }],
+  "allow": { "weight": "a globe is full of lines, and this badge is full too" }
+}

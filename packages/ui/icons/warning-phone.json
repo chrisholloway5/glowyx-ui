@@ -1,0 +1,10 @@
+{
+  "id": "warning-phone",
+  "title": "Suspicious call",
+  "category": "status",
+  "tags": ["phone scam", "spam call", "unknown caller", "fraud"],
+  "shapes": [
+    { "part": "warning-sign" },
+    { "part": "badge-phone", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

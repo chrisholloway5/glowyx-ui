@@ -1,0 +1,17 @@
+{
+  "id": "glasses-user",
+  "title": "Glasses with person",
+  "category": "medicine",
+  "tags": [
+    "my spectacles",
+    "assigned spectacles",
+    "spectacles owner",
+    "personal spectacles",
+    "my reading glasses",
+    "assigned reading glasses"
+  ],
+  "shapes": [
+    { "part": "glasses-beside" },
+    { "part": "badge-user", "clear": 0, "move": [-6.75, -13.5] }
+  ]
+}

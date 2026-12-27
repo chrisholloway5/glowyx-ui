@@ -1,0 +1,14 @@
+{
+  "id": "cat-home",
+  "title": "Cat with house",
+  "category": "animals",
+  "tags": [
+    "home cat",
+    "cat at home",
+    "household cat",
+    "house cat",
+    "home kitten",
+    "kitten at home"
+  ],
+  "shapes": [{ "part": "cat" }, { "part": "badge-home" }]
+}

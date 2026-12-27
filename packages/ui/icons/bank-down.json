@@ -1,0 +1,14 @@
+{
+  "id": "bank-down",
+  "title": "Bank with arrow down",
+  "category": "payments",
+  "tags": [
+    "download bank",
+    "bank down",
+    "save bank",
+    "lower bank",
+    "download financial institution",
+    "financial institution down"
+  ],
+  "shapes": [{ "part": "bank" }, { "part": "badge-arrow-down" }]
+}

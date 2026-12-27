@@ -1,0 +1,15 @@
+{
+  "id": "milestone-lock",
+  "title": "Milestone with lock",
+  "category": "work",
+  "tags": [
+    "private milestone",
+    "locked milestone",
+    "protected milestone",
+    "secure milestone",
+    "private checkpoint",
+    "locked checkpoint"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "milestone" }, { "part": "badge-lock" }]
+}

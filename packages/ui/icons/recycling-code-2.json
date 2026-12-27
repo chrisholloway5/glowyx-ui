@@ -1,0 +1,12 @@
+{
+  "id": "recycling-code-2",
+  "title": "Recycling code 2",
+  "category": "signs",
+  "tags": ["hdpe", "resin code", "packaging", "canister"],
+  "shapes": [
+    { "role": "line", "points": [[10.5, 7.25], [12.75, 2.25], [19, 15.75]], "r": 1.5 },
+    { "role": "line", "points": [[20.5, 19], [21.75, 21.75], [10.5, 21.75]], "r": 1.5 },
+    { "role": "line", "points": [[6.75, 21.75], [3.75, 21.75], [8.5, 11.5]], "r": 1.5 },
+    { "role": "line", "letters": ["2", 12.75, 12.75] }
+  ]
+}

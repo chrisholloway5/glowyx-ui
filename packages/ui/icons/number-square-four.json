@@ -1,0 +1,10 @@
+{
+  "id": "number-square-four",
+  "title": "Four in a square",
+  "category": "letters",
+  "tags": ["4", "number 4", "key 4", "level 4"],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 3.75, 16.5, 16.5, 3.75] },
+    { "role": "cut", "letters": ["4", 12, 8.25, 7.5] }
+  ]
+}

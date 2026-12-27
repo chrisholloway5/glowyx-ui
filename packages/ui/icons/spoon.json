@@ -1,0 +1,10 @@
+{
+  "id": "spoon",
+  "title": "Spoon",
+  "category": "kitchen",
+  "tags": ["cutlery", "soup", "stir", "eat"],
+  "shapes": [
+    { "role": "body", "ellipse": [12, 5.5, 4.25, 5.5], "turn": [45, 12, 12] },
+    { "role": "line", "line": [12, 11, 12, 24], "turn": [45, 12, 12] }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "router-shield",
+  "title": "Router with shield",
+  "category": "connectivity",
+  "tags": [
+    "router protection",
+    "safe router",
+    "router security",
+    "insured router",
+    "hotspot protection",
+    "safe hotspot"
+  ],
+  "shapes": [{ "part": "router" }, { "part": "badge-shield" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "exclamation-mark-inverted",
+  "title": "Inverted exclamation mark",
+  "category": "text",
+  "tags": ["spanish shout", "punctuation", "typing", "writing", "character"],
+  "shapes": [
+    { "role": "body", "circle": [12, 4.5, 2.25] },
+    {
+      "role": "body",
+      "points": [[10.5, 9.75, 1], [13.5, 9.75, 1], [14.75, 21.75, 1.5], [9.25, 21.75, 1.5]],
+      "close": true
+    }
+  ]
+}

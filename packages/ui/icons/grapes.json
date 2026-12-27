@@ -1,0 +1,15 @@
+{
+  "id": "grapes",
+  "title": "Grapes",
+  "category": "produce",
+  "tags": ["fruit", "wine", "vineyard", "bunch"],
+  "shapes": [
+    { "role": "body", "circle": [6, 8.25, 3] },
+    { "role": "body", "circle": [12, 8.25, 3] },
+    { "role": "body", "circle": [18, 8.25, 3] },
+    { "role": "body", "circle": [9, 13.5, 3] },
+    { "role": "body", "circle": [15, 13.5, 3] },
+    { "role": "body", "circle": [12, 18.75, 3] },
+    { "role": "line", "path": "M12 5.25c0-1.5.75-2.5 2.25-3" }
+  ]
+}

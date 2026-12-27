@@ -75,9 +75,10 @@ function fontOf(item: FontItem, byId: ReadonlyMap<string, Item>): MakerFont[] {
       return [job, found];
     }),
   ) as Record<keyof NonNullable<FontItem["pairing"]>, FontItem>;
-  /** The Arabic font has no Latin letters of its own, so the other one goes before it. */
+  const other = parts.arabic ?? parts.script;
+  /** The font for another script comes second, so that Latin letters are in the pairing's own ones. */
   const stack = (part: FontItem) =>
-    parts.arabic ? `"${familyOf(part.font)}", ${stackOf(parts.arabic.font)}` : stackOf(part.font);
+    other ? `"${familyOf(part.font)}", ${stackOf(other.font)}` : stackOf(part.font);
   const from = [...new Set(Object.values(parts))].map(packageOf);
   return [
     {

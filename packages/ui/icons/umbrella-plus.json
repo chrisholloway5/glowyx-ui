@@ -1,0 +1,14 @@
+{
+  "id": "umbrella-plus",
+  "title": "Umbrella with plus",
+  "category": "weather",
+  "tags": [
+    "add insurance",
+    "new insurance",
+    "create insurance",
+    "extra insurance",
+    "add rain cover",
+    "new rain cover"
+  ],
+  "shapes": [{ "part": "umbrella-beside" }, { "part": "badge-plus" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "router-wifi",
+  "title": "Router with wireless signal",
+  "category": "connectivity",
+  "tags": [
+    "wireless router",
+    "connected router",
+    "smart router",
+    "router online",
+    "wireless hotspot",
+    "connected hotspot"
+  ],
+  "shapes": [{ "part": "router" }, { "part": "badge-wifi" }]
+}

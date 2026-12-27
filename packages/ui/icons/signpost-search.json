@@ -1,0 +1,14 @@
+{
+  "id": "signpost-search",
+  "title": "Signpost search",
+  "category": "maps",
+  "tags": [
+    "find signpost",
+    "look for signpost",
+    "browse signpost",
+    "signpost lookup",
+    "find directions",
+    "look for directions"
+  ],
+  "shapes": [{ "part": "signpost" }, { "part": "badge-search" }]
+}

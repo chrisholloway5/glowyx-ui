@@ -1,7 +1,7 @@
 {
   "id": "video-off",
   "title": "Video camera off",
-  "category": "media",
+  "category": "video",
   "tags": ["camera off", "no video", "stop video", "disable camera"],
   "shapes": [
     {

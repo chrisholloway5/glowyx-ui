@@ -1,0 +1,17 @@
+{
+  "id": "luggage-zap",
+  "title": "Luggage with bolt",
+  "category": "travel",
+  "tags": [
+    "fast suitcase",
+    "instant suitcase",
+    "suitcase power",
+    "suitcase automation",
+    "fast baggage",
+    "instant baggage"
+  ],
+  "shapes": [
+    { "part": "luggage-blank" },
+    { "part": "badge-bolt", "inside": true, "scale": 1.25, "move": [-6.75, -5.25] }
+  ]
+}

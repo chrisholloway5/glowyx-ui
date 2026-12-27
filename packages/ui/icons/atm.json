@@ -1,7 +1,7 @@
 {
   "id": "atm",
   "title": "Cash machine",
-  "category": "business",
+  "category": "payments",
   "tags": ["cashpoint", "withdraw", "withdrawal", "cash dispenser"],
   "shapes": [
     {

@@ -1,0 +1,14 @@
+{
+  "id": "wallet-zap",
+  "title": "Wallet with bolt",
+  "category": "payments",
+  "tags": [
+    "fast purse",
+    "instant purse",
+    "purse power",
+    "purse automation",
+    "fast balance",
+    "instant balance"
+  ],
+  "shapes": [{ "part": "wallet-beside" }, { "part": "badge-bolt" }]
+}

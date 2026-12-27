@@ -1,0 +1,18 @@
+{
+  "id": "transformer",
+  "title": "Transformer",
+  "category": "electronics",
+  "tags": ["electricity", "voltage", "substation", "power grid"],
+  "shapes": [
+    {
+      "role": "line",
+      "path": "M2.25 5.25H5.25a3 2.25 0 0 1 0 4.5a3 2.25 0 0 1 0 4.5a3 2.25 0 0 1 0 4.5H2.25"
+    },
+    { "role": "line", "line": [12, 4.5, 12, 19.5] },
+    {
+      "role": "line",
+      "path": "M2.25 5.25H5.25a3 2.25 0 0 1 0 4.5a3 2.25 0 0 1 0 4.5a3 2.25 0 0 1 0 4.5H2.25",
+      "flip": "x"
+    }
+  ]
+}

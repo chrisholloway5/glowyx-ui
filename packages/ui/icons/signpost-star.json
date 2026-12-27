@@ -1,0 +1,14 @@
+{
+  "id": "signpost-star",
+  "title": "Signpost with star",
+  "category": "maps",
+  "tags": [
+    "favorite signpost",
+    "featured signpost",
+    "best signpost",
+    "rate signpost",
+    "favorite directions",
+    "featured directions"
+  ],
+  "shapes": [{ "part": "signpost" }, { "part": "badge-star" }]
+}

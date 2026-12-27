@@ -1,0 +1,7 @@
+{
+  "id": "file-yml",
+  "title": "YML file",
+  "category": "files",
+  "tags": ["yaml", "configuration", "pipeline", "settings"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["YML", 12, 14.25] }]
+}

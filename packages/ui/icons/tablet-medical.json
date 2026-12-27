@@ -1,0 +1,17 @@
+{
+  "id": "tablet-medical",
+  "title": "Tablet with medical cross",
+  "category": "devices",
+  "tags": [
+    "medical tablet",
+    "health tablet",
+    "tablet for patients",
+    "emergency tablet",
+    "medical pad",
+    "health pad"
+  ],
+  "shapes": [
+    { "part": "tablet" },
+    { "part": "badge-medical", "inside": true, "scale": 1.25, "move": [-6.75, -9] }
+  ]
+}

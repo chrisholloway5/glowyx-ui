@@ -1,0 +1,14 @@
+{
+  "id": "air-conditioner-cog",
+  "title": "Air conditioner settings",
+  "category": "appliances",
+  "tags": [
+    "air conditioning settings",
+    "configure air conditioning",
+    "manage air conditioning",
+    "air conditioning options",
+    "cooling settings",
+    "configure cooling"
+  ],
+  "shapes": [{ "part": "air-conditioner" }, { "part": "badge-gear" }]
+}

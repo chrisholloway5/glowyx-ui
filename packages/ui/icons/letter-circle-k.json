@@ -1,0 +1,10 @@
+{
+  "id": "letter-circle-k",
+  "title": "Letter K in a circle",
+  "category": "letters",
+  "tags": ["k", "capital k", "option k", "answer k"],
+  "shapes": [
+    { "role": "body", "circle": [12, 12, 9.75] },
+    { "role": "cut", "letters": ["K", 12, 8.25, 7.5] }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "letter-square-n",
+  "title": "Letter N in a square",
+  "category": "letters",
+  "tags": ["n", "letter n", "key n", "grade n"],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 3.75, 16.5, 16.5, 3.75] },
+    { "role": "cut", "letters": ["N", 12, 8.25, 7.5] }
+  ]
+}

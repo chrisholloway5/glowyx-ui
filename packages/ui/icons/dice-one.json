@@ -1,0 +1,10 @@
+{
+  "id": "dice-one",
+  "title": "Dice one",
+  "category": "games",
+  "tags": ["roll", "1", "board game", "chance"],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 3.75, 16.5, 16.5, 3.75] },
+    { "role": "dot", "circle": [12, 12, 2] }
+  ]
+}

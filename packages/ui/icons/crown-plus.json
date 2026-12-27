@@ -1,0 +1,7 @@
+{
+  "id": "crown-plus",
+  "title": "Crown with plus",
+  "category": "favorites",
+  "tags": ["add crown", "new crown", "create crown", "extra crown", "add premium", "new premium"],
+  "shapes": [{ "part": "crown" }, { "part": "badge-plus" }]
+}

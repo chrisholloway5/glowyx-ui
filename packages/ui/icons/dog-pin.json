@@ -1,0 +1,31 @@
+{
+  "id": "dog-pin",
+  "title": "Dog with map pin",
+  "category": "animals",
+  "tags": ["dog location", "dog place", "nearby dog", "track dog", "puppy location", "puppy place"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M6.75 9a5.25 5.25 0 0 1 10.5 0v6a5.25 5.25 0 0 1-10.5 0z",
+      "only": "lines"
+    },
+    {
+      "role": "body",
+      "path": "M8.25 5.25C4.75 4.5 2.25 6.25 2.25 10.5v2.25a2.25 2.25 0 0 0 4.5 0V9A5.25 5.25 0 0 1 8.25 5.25z"
+    },
+    {
+      "role": "body",
+      "path": "M15.75 5.25c3.5-.75 6 1 6 5.25v2.25a2.25 2.25 0 0 1-4.5 0V9A5.25 5.25 0 0 0 15.75 5.25z"
+    },
+    {
+      "role": "body",
+      "path": "M6.75 9a5.25 5.25 0 0 1 10.5 0v6a5.25 5.25 0 0 1-10.5 0z",
+      "only": "solid",
+      "clear": 1.25
+    },
+    { "role": "dot", "circle": [10, 10.25, 1] },
+    { "role": "dot", "circle": [14, 10.25, 1] },
+    { "role": "dot", "ellipse": [12, 15, 1.75, 1.25] },
+    { "part": "badge-pin" }
+  ]
+}

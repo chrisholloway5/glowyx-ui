@@ -1,0 +1,14 @@
+{
+  "id": "clock-zap",
+  "title": "Clock face with bolt",
+  "category": "time",
+  "tags": [
+    "fast time",
+    "instant time",
+    "time power",
+    "time automation",
+    "fast clock",
+    "instant clock"
+  ],
+  "shapes": [{ "part": "dial" }, { "part": "badge-bolt" }]
+}

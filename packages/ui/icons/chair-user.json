@@ -1,0 +1,17 @@
+{
+  "id": "chair-user",
+  "title": "Chair with person",
+  "category": "furniture",
+  "tags": [
+    "my chair",
+    "assigned chair",
+    "chair owner",
+    "personal chair",
+    "my seat",
+    "assigned seat"
+  ],
+  "shapes": [
+    { "part": "chair-beside" },
+    { "part": "badge-user", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

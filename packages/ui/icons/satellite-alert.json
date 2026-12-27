@@ -1,0 +1,14 @@
+{
+  "id": "satellite-alert",
+  "title": "Satellite with alert",
+  "category": "space",
+  "tags": [
+    "satellite warning",
+    "satellite problem",
+    "satellite error",
+    "check satellite",
+    "orbit warning",
+    "orbit problem"
+  ],
+  "shapes": [{ "part": "satellite-beside" }, { "part": "badge-alert" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "wallet-search",
+  "title": "Wallet search",
+  "category": "payments",
+  "tags": [
+    "find purse",
+    "look for purse",
+    "browse purse",
+    "purse lookup",
+    "find balance",
+    "look for balance"
+  ],
+  "shapes": [{ "part": "wallet-beside" }, { "part": "badge-search" }]
+}

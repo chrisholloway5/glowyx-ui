@@ -1,0 +1,13 @@
+{
+  "id": "flow-join",
+  "title": "Join of a flow",
+  "category": "diagrams",
+  "tags": ["activity diagram", "synchronise", "wait for both", "bar"],
+  "shapes": [
+    { "role": "line", "line": [6.75, 2.25, 6.75, 9.75] },
+    { "role": "line", "line": [17.25, 2.25, 17.25, 9.75] },
+    { "role": "dot", "rect": [2.25, 9.25, 19.5, 3.75, 1] },
+    { "role": "line", "line": [12, 13, 12, 21.75] },
+    { "role": "line", "points": [[9, 18.75], [12, 21.75], [15, 18.75]] }
+  ]
+}

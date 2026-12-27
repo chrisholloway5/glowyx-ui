@@ -92,6 +92,7 @@ export default {
   usage:
     'export function BuyLinenShirt() {\n  const target = useRef(null);\n  return (\n    <>\n      <div ref={target}>\n        <AddToCartButton itemName="Linen shirt" />\n      </div>\n      <StickyBuyBar\n        target={target}\n        product={{ name: "Linen shirt", image: "/shirt.jpg", detail: "Blue, M" }}\n        action={<AddToCartButton itemName="Linen shirt" />}\n      />\n    </>\n  );\n}',
   examples: ["sticky-buy-bar-basic", "sticky-buy-bar-top", "sticky-buy-bar-choice-missing"],
+  picture: { end: true },
   exampleTitles: {
     "sticky-buy-bar-basic": "Scroll past the button",
     "sticky-buy-bar-top": "Below a header",
@@ -143,4 +144,31 @@ export default {
   accessibility:
     "It is a region with a name such as “Buy Linen shirt”. It isn't announced when it comes, and its name is text and no second heading. While it is closed it can't be reached or read. If the focus is in it when it closes, the focus goes to the main button. What gets the focus in the page scrolls clear of it. A server draws nothing unless the bar is open from the start at every width, so without a script there is the main button alone.",
   motion: "It slides in over 200 ms. With reduced motion it is there at once.",
+  variables: [
+    {
+      name: "--glowyx-sticky-buy-bar-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 1.25)",
+      description: "The corner of a bar that stands off the edges.",
+      part: "sticky-buy-bar-surface",
+    },
+    {
+      name: "--glowyx-sticky-buy-bar-height",
+      default: "4rem",
+      description: "The least height.",
+      part: "sticky-buy-bar-row",
+    },
+    {
+      name: "--glowyx-sticky-buy-bar-width",
+      default: "--theme(--container-7xl)",
+      description: "How wide what is in it gets.",
+      part: "sticky-buy-bar-row",
+    },
+    {
+      name: "--glowyx-sticky-buy-bar-picture-size",
+      default: "2.5rem",
+      description: "How large the picture is.",
+      part: "sticky-buy-bar-picture",
+    },
+  ],
 } as const satisfies Item;

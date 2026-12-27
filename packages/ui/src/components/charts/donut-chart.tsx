@@ -112,9 +112,33 @@ const CORNER = 6;
 
 /** The ring's greatest width, and the least room for the text when there is no data. */
 const sizes = {
-  sm: { ring: "max-w-32", alone: "w-32", empty: { full: "min-h-32", half: "min-h-16" }, px: 128 },
-  md: { ring: "max-w-48", alone: "w-48", empty: { full: "min-h-48", half: "min-h-24" }, px: 192 },
-  lg: { ring: "max-w-64", alone: "w-64", empty: { full: "min-h-64", half: "min-h-32" }, px: 256 },
+  sm: {
+    ring: "max-w-(--glowyx-donut-chart-width,--spacing(32))",
+    alone: "w-(--glowyx-donut-chart-width,--spacing(32))",
+    empty: {
+      full: "min-h-(--glowyx-donut-chart-width,--spacing(32))",
+      half: "min-h-[calc(var(--glowyx-donut-chart-width,--spacing(32))/2)]",
+    },
+    px: 128,
+  },
+  md: {
+    ring: "max-w-(--glowyx-donut-chart-width,--spacing(48))",
+    alone: "w-(--glowyx-donut-chart-width,--spacing(48))",
+    empty: {
+      full: "min-h-(--glowyx-donut-chart-width,--spacing(48))",
+      half: "min-h-[calc(var(--glowyx-donut-chart-width,--spacing(48))/2)]",
+    },
+    px: 192,
+  },
+  lg: {
+    ring: "max-w-(--glowyx-donut-chart-width,--spacing(64))",
+    alone: "w-(--glowyx-donut-chart-width,--spacing(64))",
+    empty: {
+      full: "min-h-(--glowyx-donut-chart-width,--spacing(64))",
+      half: "min-h-[calc(var(--glowyx-donut-chart-width,--spacing(64))/2)]",
+    },
+    px: 256,
+  },
 } as const;
 
 /** The name in the middle, inside the hole. */
@@ -358,7 +382,10 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function DonutChart(
         <>
           <div
             data-slot="donut-chart-body"
-            className={cn("flex flex-col items-center gap-4", legend === "end" && "@sm:flex-row")}
+            className={cn(
+              "flex flex-col items-center gap-(--glowyx-donut-chart-gap,--spacing(4))",
+              legend === "end" && "@sm:flex-row",
+            )}
           >
             <div
               ref={ringRef}
@@ -404,6 +431,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function DonutChart(
                         style={{
                           fontSize: `min(var(--text-2xl, 1.5rem), ${round(textSize)}cqi)`,
                         }}
+                        suppressHydrationWarning
                       >
                         {headline}
                       </bdi>
@@ -442,7 +470,12 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function DonutChart(
             )}
           </div>
           {description ? (
-            <p data-slot="donut-chart-description" id={descriptionId} className="sr-only">
+            <p
+              data-slot="donut-chart-description"
+              id={descriptionId}
+              className="sr-only"
+              suppressHydrationWarning
+            >
               {description}
             </p>
           ) : null}

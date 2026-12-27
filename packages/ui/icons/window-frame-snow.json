@@ -1,0 +1,14 @@
+{
+  "id": "window-frame-snow",
+  "title": "Window frame with snowflake",
+  "category": "buildings",
+  "tags": [
+    "cold window",
+    "frozen window",
+    "winter window",
+    "window cooling",
+    "cold glazing",
+    "frozen glazing"
+  ],
+  "shapes": [{ "part": "window-frame" }, { "part": "badge-snow" }]
+}

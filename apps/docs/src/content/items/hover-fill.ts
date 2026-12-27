@@ -77,6 +77,7 @@ export default {
     },
   ],
   examples: ["hover-fill-button", "hover-fill-menu-rows", "hover-fill-current", "hover-fill-card"],
+  picture: { example: "hover-fill-card", hover: "The boathouse" },
   exampleTitles: {
     "hover-fill-menu-rows": "Rows of a list",
     "hover-fill-current": "The current page",

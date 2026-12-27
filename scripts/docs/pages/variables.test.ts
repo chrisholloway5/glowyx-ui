@@ -46,9 +46,9 @@ describe("variablesByPart", () => {
   });
 });
 
-it("writes a route for the page of all and for each group, and no other than the site knows", () => {
+it("writes a route for the page of all, for the list of components and for each group, and no other than the site knows", () => {
   const routes = [...files.keys()].filter((path) => path.endsWith("page.tsx"));
-  expect(routes).toHaveLength(groups.length + 1);
+  expect(routes).toHaveLength(groups.length + 2);
   const known = allPages(all).filter(
     ({ path, soon }) => path.startsWith("/docs/variables/") && !soon,
   );

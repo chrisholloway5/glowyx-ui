@@ -15,7 +15,9 @@ import { ownerIn } from "../item/pieces.ts";
 import { BLOCKS, FOLDERS, type Library, loadLibrary, SOURCES } from "../items/library.ts";
 import { ENTRIES, repo } from "../items/load.ts";
 import { usersIn } from "../items/users.ts";
-import { byHand, written } from "../sync/lists.ts";
+import { byHand, isBySync } from "../sync/lists.ts";
+import { folderOf } from "../templates/files.ts";
+import { usesOf } from "../templates/uses.ts";
 
 /**
  * What people read on GitHub, and our answers for the badge's site. Only unit tests open these files, and
@@ -38,11 +40,31 @@ const WORDS: readonly string[] = [
   "wiki/",
 ];
 
+/**
+ * What every whole template is made with and checked by, and no piece is. touched.test.ts finds out when
+ * one is missing.
+ */
+const TEMPLATES: readonly string[] = [
+  "scripts/templates/",
+  "packages/ui/e2e/templates/",
+  "apps/docs/src/content/template-look.ts",
+  // The archive that people download, and the package to try it with.
+  "scripts/docs/local-package.ts",
+  "scripts/docs/zip.ts",
+  // The stylesheet with its fonts, and their files.
+  "apps/docs/src/site/fonts/family.ts",
+  "apps/docs/src/site/fonts/install.ts",
+  "scripts/docs/fonts/package.ts",
+];
+
+/** The version of each font's package. Only another one of its own fonts touches a template. */
+const FONT_FILES = "scripts/docs/font-files.json";
+
 /** A note for the changelog, which a release reads. */
 const NOTE = /^\.changeset\/[\w-]+\.md$/;
 
-/** The docs site and its scripts. */
-const SITE: readonly string[] = ["apps/docs/", "scripts/docs/"];
+/** The docs site and its scripts. It shows the whole templates too. */
+const SITE: readonly string[] = ["apps/docs/", "scripts/docs/", "templates/", ...TEMPLATES];
 
 /** What the other jobs read of the site all the same. touched.test.ts finds out when one is missing. */
 export const SHARED: readonly string[] = [
@@ -56,13 +78,17 @@ export const SHARED: readonly string[] = [
   "apps/docs/src/content/source-file.ts",
   "apps/docs/src/content/theme-css.ts",
   "apps/docs/src/content/types.ts",
+  // The oldest TypeScript, which the package's types are read with, and what packs the package for that.
+  "apps/docs/src/content/typescript.ts",
   "apps/docs/src/content/variants.ts",
   "apps/docs/src/examples/",
   // A browser test draws letters with one of them.
   "apps/docs/src/fonts/",
+  "apps/docs/src/stages/",
   "apps/docs/src/variants/",
   // Vite follows it for each example.
   "apps/docs/tsconfig.json",
+  "scripts/docs/local-package.ts",
 ];
 
 const EXAMPLES = "apps/docs/src/examples/";
@@ -72,7 +98,7 @@ const OWN: readonly RegExp[] = [
   new RegExp(`^${SOURCES}/(?:${FOLDERS.join("|")})/[\\w-]+(?:\\.test)?\\.tsx?$`),
   /^packages\/ui\/e2e\/items\/[\w-]+\.(?:spec\.ts|fixture\.tsx)$/,
   new RegExp(`^${EXAMPLES}[\\w-]+\\.tsx$`),
-  /^apps\/docs\/src\/variants\/[\w-]+\.tsx$/,
+  /^apps\/docs\/src\/(?:stages|variants)\/[\w-]+\.tsx$/,
   new RegExp(`^${ENTRIES}/[\\w-]+\\.ts$`),
   new RegExp(`^${BLOCKS}/[\\w-]+/`),
 ];
@@ -104,23 +130,54 @@ export interface Touched {
   site: boolean;
   /** The pieces to check one by one, in the lists' order. */
   only: "all" | readonly string[];
+  /** The whole templates to build and check, by their ids. */
+  templates: readonly string[];
   /** The files that touch every piece. */
   because: readonly string[];
 }
 
-/** Without any file nobody knows, so then it is everything. */
-const EVERYTHING: Touched = { pieces: true, site: true, only: "all", because: [] };
+/** The templates whose own files changed, or that are made of something that did. */
+function touchedTemplates(
+  library: Library,
+  paths: readonly string[],
+  only: ReadonlySet<string> | "all",
+  fonts: ReadonlySet<string> = new Set(),
+): string[] {
+  const all = library.items.filter((item) => item.kind === "template");
+  if (only === "all" || paths.some((path) => isIn(path, TEMPLATES))) return all.map(({ id }) => id);
+  const uses = usesOf(library);
+  const newFonts = library.items.filter(
+    (item) => item.kind === "font" && fonts.has(item.font.dependency),
+  );
+  const changed = new Set([...only, ...newFonts.map(({ id }) => id)]);
+  return all
+    .filter((item) => {
+      const folder = `${folderOf(item.id)}/`;
+      return (
+        only.has(item.id) ||
+        paths.some((path) => path.startsWith(folder)) ||
+        [...uses(item)].some((id) => changed.has(id))
+      );
+    })
+    .map(({ id }) => id);
+}
 
 /**
  * What these files touch. `written` are those among them in which only what `npm run sync` writes is
- * another: every job writes it again, from files that are in the list themselves.
+ * another: every job writes it again, from files that are in the list themselves. `fonts` are the packages
+ * of fonts with another version.
  */
 export function touched(
   paths: readonly string[],
   library: Library,
   written: ReadonlySet<string> = new Set(),
+  fonts?: ReadonlySet<string>,
 ): Touched {
-  if (paths.length === 0) return EVERYTHING;
+  // Without any file nobody knows, so then it is everything.
+  if (paths.length === 0) {
+    const templates = touchedTemplates(library, [], "all");
+    return { pieces: true, site: true, only: "all", templates, because: [] };
+  }
   const matter = paths.filter((path) => !isWords(path) && !isOfTheSite(path));
   const sorted = {
     pieces: matter.length > 0,
@@ -139,13 +196,15 @@ export function touched(
       for (const id of owners) ids.add(id);
     }
   }
-  if (because.length > 0) return { ...sorted, only: "all", because };
+  if (because.length > 0) {
+    return { ...sorted, only: "all", templates: touchedTemplates(library, paths, "all"), because };
+  }
   for (const path of usersIn(library)(own)) {
     const id = isOwn(path) ? owner(path) : undefined;
     if (id !== undefined) ids.add(id);
   }
   const only = library.items.filter(({ id }) => ids.has(id)).map(({ id }) => id);
-  return { ...sorted, only, because };
+  return { ...sorted, only, templates: touchedTemplates(library, paths, ids, fonts), because };
 }
 
 /** The pieces whose own file this is: none when it left with its piece, `undefined` when nobody knows. */
@@ -167,6 +226,8 @@ export interface Changes {
   paths: string[];
   /** Those in which only what `npm run sync` writes is another. */
   written: Set<string>;
+  /** The packages of fonts that have another version, or are new or gone. */
+  fonts: Set<string>;
 }
 
 /** What HEAD changes against another commit. */
@@ -180,19 +241,33 @@ export function changesSince(before: string, root = repo): Changes {
     git("ls-tree", "--name-only", commit, "--", path) ? git("show", `${commit}:${path}`) : "";
   const same = (path: string) =>
     byHand(path, textAt(before, path)) === byHand(path, textAt("HEAD", path));
-  return { paths, written: new Set(paths.filter((path) => written.includes(path) && same(path))) };
+  const versionsAt = (commit: string): Record<string, { version: string }> =>
+    JSON.parse(textAt(commit, FONT_FILES) || "{}");
+  const [old, now] = paths.includes(FONT_FILES)
+    ? [versionsAt(before), versionsAt("HEAD")]
+    : [{}, {}];
+  return {
+    paths,
+    written: new Set(paths.filter((path) => isBySync(path) && same(path))),
+    fonts: new Set(
+      Object.keys({ ...old, ...now }).filter((name) => old[name]?.version !== now[name]?.version),
+    ),
+  };
+}
+
+/** What HEAD touches against another commit. */
+export function touchedSince(before: string, library: Library, root = repo): Touched {
+  const { paths, written, fonts } = changesSince(before, root);
+  return touched(paths, library, written, fonts);
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const [before = "HEAD^1"] = process.argv.slice(2);
-  const changes = changesSince(before);
-  const { pieces, site, only, because } = touched(
-    changes.paths,
-    await loadLibrary(),
-    changes.written,
-  );
+  const library = await loadLibrary();
+  const { pieces, site, only, templates, because } = touchedSince(before, library);
   console.log(`the whole library: ${pieces}\nthe docs site: ${site}`);
   if (only === "all")
     console.log(`every piece, because of:\n${because.join("\n") || "nothing known"}`);
   else console.log(`${only.length} pieces: ${only.join(" ")}`);
+  console.log(`${templates.length} templates: ${templates.join(" ")}`);
 }

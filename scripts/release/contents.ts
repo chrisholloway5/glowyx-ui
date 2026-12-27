@@ -11,8 +11,13 @@ import { themeCounts } from "../theme/write-lists.ts";
 /** The contents of the last version. A release writes it (record.ts), and nobody edits it. */
 export const RELEASED = "scripts/release/released.json";
 
-/** The kit for Figma is there when its plugin is. */
+/** The plugin that makes the kit for Figma. */
 export const KIT = "apps/figma/manifest.json";
+/** What the kit's readme says until somebody has made the kit in Figma. Up to then it is being made. */
+export const UNTRIED = "hasn't run in Figma itself yet";
+
+export const hasKit = (library: Pick<Library, "root" | "read">) =>
+  existsSync(join(library.root, KIT)) && !library.read("apps/figma/README.md").includes(UNTRIED);
 
 export interface Contents {
   version: string;
@@ -71,7 +76,7 @@ export function contentsOf(library: Library, version: string) {
       icons: drawingFiles(library).length,
       styles: stylesOf(library).reduce((sum, { count }) => sum + count, 0),
       variables: themeCounts(library).variables,
-      ...(existsSync(join(library.root, KIT)) ? { kits: 1 } : {}),
+      ...(hasKit(library) ? { kits: 1 } : {}),
     },
   } satisfies Contents;
 }

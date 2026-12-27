@@ -17,7 +17,7 @@
       "0.6.0": 6000
     },
     "templates": {
-      "0.3.0": 10,
+      "0.3.0": 7,
       "0.4.0": 18,
       "0.5.0": 24,
       "0.6.0": 30
@@ -280,31 +280,24 @@
       "sections-settings": {
         "settings-account": "Account Settings | The address you sign in with, where mails go, and what it takes to change either.",
         "settings-appearance": "Appearance Settings | Theme, accent, text size, density, contrast and motion, shown before they count.",
-        "settings-assistant": "Assistant Settings | How the app's assistant behaves: its manner, what it remembers, what it may touch.",
         "settings-billing": "Billing Settings | The plan, the next payment, how it is paid and the last bills, on one page.",
         "settings-plans": "Change Plan | Compares the plans from inside the app and shows today's sum before anything changes.",
         "settings-sessions": "Devices and Sessions | Where you are signed in, and one press to end any of it.",
         "settings-members": "Members | Who is in the workspace, with roles, open invitations and a safe way to remove people.",
         "settings-notifications": "Notification Settings | What to be told about, and where: in the app, by mail, on the phone.",
         "settings-password": "Password Settings | Changes the password, or sets a first one for people who came through a provider.",
-        "payment-failed": "Payment Failed | What failed, until when all goes on, and the shortest way to pay: a page and a bar.",
         "settings-profile": "Profile Settings | Picture, name, short name and a few lines about yourself, with a look at the result.",
         "settings-security": "Security Settings | What protects the account at a glance, with the next sensible step on top.",
         "settings-page": "Settings on One Page | Every setting of a small product on one page, with jump links and one Save bar.",
         "settings-shell": "Settings Shell | The frame of a settings area: grouped pages, a search, and a list of its own on phones.",
-        "two-step-setup": "Two-step Setup | Switches on the second step: app or key, a test, and recovery codes that get saved.",
-        "settings-usage": "Usage and Limits | What has been used this month, against what is included, and what it will cost."
+        "two-step-setup": "Two-step Setup | Switches on the second step: app or key, a test, and recovery codes that get saved."
       },
       "sections-work": {
         "bulk-change": "Bulk Change | Changes some fields of many records at once, with a look at the result before.",
         "form-create": "Create Form | A form page in sections, each with its explanation beside the fields, then Create.",
         "export-dialog": "Export Dialog | Which rows, which columns and in what form: a file that arrives as expected.",
         "form-drawer": "Quick Create Drawer | A short form that opens over the list, saves, and can begin the next one at once.",
-        "record-page": "Record Page | One record on a page of its own: title, state, tabs, and its facts at the side.",
-        "report-page": "Report Page | A written report with figures, charts and tables that reads and prints like a paper.",
-        "shell-sidebar": "Sidebar Shell | An app's frame with a sidebar: workspace, grouped pages, search, account and content.",
-        "table-screen": "Table Screen | The everyday list of records: search, filter, sort, page, tick, act. Every state works.",
-        "table-beside": "Table with Detail Panel | A table whose chosen record opens beside it, to read and change one after another."
+        "shell-sidebar": "Sidebar Shell | An app's frame with a sidebar: workspace, grouped pages, search, account and content."
       },
       "sections-assistants": {
         "ai-documents": "AI: ask your documents | Questions about your own files, with answers that point to the exact passage.",
@@ -329,6 +322,19 @@
       "charts": {
         "histogram": "Histogram | Shows how values are spread, by counting how many fall into each range.",
         "sunburst-chart": "Sunburst Chart | A hierarchy as rings: the middle is the whole, each ring outwards a level deeper."
+      }
+    },
+    "0.3.1": {
+      "sections-settings": {
+        "settings-assistant": "Assistant Settings | How the app's assistant behaves: its manner, what it remembers, what it may touch.",
+        "payment-failed": "Payment Failed | What failed, until when all goes on, and the shortest way to pay: a page and a bar.",
+        "settings-usage": "Usage and Limits | What has been used this month, against what is included, and what it will cost."
+      },
+      "sections-work": {
+        "record-page": "Record Page | One record on a page of its own: title, state, tabs, and its facts at the side.",
+        "report-page": "Report Page | A written report with figures, charts and tables that reads and prints like a paper.",
+        "table-screen": "Table Screen | The everyday list of records: search, filter, sort, page, tick, act. Every state works.",
+        "table-beside": "Table with Detail Panel | A table whose chosen record opens beside it, to read and change one after another."
       }
     },
     "0.4.0": {
@@ -2257,7 +2263,7 @@
         "use-file-picker": "useFilePicker | Opens the system's file dialog from any button, without an input of your own.",
         "use-script": "useScript | Loads somebody else's script once, when it is allowed, and tells when it is ready.",
         "use-selection": "useSelection | Which rows or cards are chosen: one, all, or a stretch with Shift.",
-        "use-store": "useStore | State that several parts of an app share, without a provider or a package.",
+        "use-shared-state": "useSharedState | State that several parts of an app share, without a provider or a package.",
         "use-text-selection": "useTextSelection | The text somebody has selected inside an element, and where it stands.",
         "use-websocket": "useWebSocket | A connection that stays open: comes back after a cut and tells how it is."
       },
@@ -3493,33 +3499,6 @@
         },
         "parts": "site-header-menus hero-screen-below logos-row features-tabs features-rows testimonials-grid cta-centered site-footer-columns pricing-cards pricing-table questions-accordion cta-bar page-intro-plain features-split features-grid changelog-page contact-split legal-page not-found-page navigation-menu scroll-stage section-parts quote-parts signup-form status-button question-list media-backdrop backdrop pause-motion site-footer-simple site-header-simple message-form contact-details numbered-clauses heading-anchor heading error-illustrations"
       },
-      "agency-site": {
-        "title": "Agency",
-        "for": "Studios and offices that sell projects: design, architecture, advice, law.",
-        "pages": {
-          "Home": "Marks that glide can be stopped; pictures sit between the words.",
-          "Services": "Each service has an address of its own to link to.",
-          "Case": "Result first; on to the next case.",
-          "People": "Open positions stand among the people.",
-          "Job": "A short application with a file, checked before it goes.",
-          "Contact": "Free times in the visitor's own time zone."
-        },
-        "parts": "site-header-fullscreen hero-statement features-projects numbers-split logos-marquee cta-light site-footer-wordmark page-intro-plain features-services steps-timeline questions-split case-study testimonial-split team-leaders team-grid team-hiring job-page contact-booking section-parts pause-motion backdrop outline-text media-backdrop question-list article-header article-parts avatar-group quote-parts testimonials-cases cta-bar signup-form status-button prose person-parts page-intro-facts site-footer-simple site-header-simple appointment-picker time-slots message-form add-to-calendar ics"
-      },
-      "magazine": {
-        "title": "Magazine",
-        "for": "Papers, magazines, blogs with several writers.",
-        "pages": {
-          "Front page": "Places on the page are filled from marks at the articles.",
-          "Article": "Contents, notes, pictures, reading time; read out; prints.",
-          "Topic": "Where to begin, then the rest by pages.",
-          "Writer": "Everything by one hand.",
-          "Archive and search": "By year; finds words and marks them.",
-          "Newsletter": "Several letters, one address, a mail to confirm.",
-          "The letter itself": "The mails in the same look."
-        },
-        "parts": "site-header-publication blog-magazine newsletter-inline site-footer-publication article-page article-related blog-topic blog-author blog-archive search-results-page newsletter-topics newsletter-preview email-digest email-confirm scroll-progress article-parts avatar-group section-parts signup-form status-button article-header media-backdrop backdrop pause-motion share-actions prose article-end article-author person-parts footnotes heading-anchor heading site-footer-directory site-header-simple email-frame theme-export theme-derive email-text email-columns email-lines email-button email-foot email-image email-code"
-      },
       "restaurant": {
         "title": "Restaurant",
         "for": "Restaurants, cafés and bars with tables to book and dishes to order.",
@@ -3561,6 +3540,35 @@
         },
         "parts": "shell-sidebar ai-start ai-chat ai-projects ai-documents settings-shell settings-assistant settings-usage workspace-switcher user-menu command-palette notification-center notification-list prompt-suggestions model-picker chat-notice conversation message-actions streaming-text sources citation message-versions artifact change-review inline-assist ask-selection rich-text-editor sandbox-preview avatar-group route-announcer period-stepper"
       },
+      "magazine": {
+        "title": "Magazine",
+        "for": "Papers, magazines, blogs with several writers.",
+        "pages": {
+          "Front page": "Places on the page are filled from marks at the articles.",
+          "Article": "Contents, notes, pictures, reading time; read out; prints.",
+          "Topic": "Where to begin, then the rest by pages.",
+          "Writer": "Everything by one hand.",
+          "Archive and search": "By year; finds words and marks them.",
+          "Newsletter": "Several letters, one address, a mail to confirm.",
+          "The letter itself": "The mails in the same look."
+        },
+        "parts": "site-header-publication blog-magazine newsletter-inline site-footer-publication article-page article-related blog-topic blog-author blog-archive search-results-page newsletter-topics newsletter-preview email-digest email-confirm scroll-progress article-parts avatar-group section-parts signup-form status-button article-header media-backdrop backdrop pause-motion share-actions prose article-end article-author person-parts footnotes heading-anchor heading site-footer-directory site-header-simple email-frame theme-export theme-derive email-text email-columns email-lines email-button email-foot email-image email-code"
+      },
+      "agency-site": {
+        "title": "Agency",
+        "for": "Studios and offices that sell projects: design, architecture, advice, law.",
+        "pages": {
+          "Home": "Marks that glide can be stopped; pictures sit between the words.",
+          "Services": "Each service has an address of its own to link to.",
+          "Case": "Result first; on to the next case.",
+          "People": "Open positions stand among the people.",
+          "Job": "A short application with a file, checked before it goes.",
+          "Contact": "Free times in the visitor's own time zone."
+        },
+        "parts": "site-header-fullscreen hero-statement features-projects numbers-split logos-marquee cta-light site-footer-wordmark page-intro-plain features-services steps-timeline questions-split case-study testimonial-split team-leaders team-grid team-hiring job-page contact-booking section-parts pause-motion backdrop outline-text media-backdrop question-list article-header article-parts avatar-group quote-parts testimonials-cases cta-bar signup-form status-button prose person-parts page-intro-facts site-footer-simple site-header-simple appointment-picker time-slots message-form add-to-calendar ics"
+      }
+    },
+    "0.3.1": {
       "account-area": {
         "title": "Accounts and Billing",
         "for": "Whoever starts a web product and needs everything round the account: getting in, settings, a team, a plan.",

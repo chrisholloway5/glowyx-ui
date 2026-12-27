@@ -1,0 +1,10 @@
+{
+  "id": "letter-square-a",
+  "title": "Letter A in a square",
+  "category": "letters",
+  "tags": ["a", "letter a", "key a", "grade a"],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 3.75, 16.5, 16.5, 3.75] },
+    { "role": "cut", "letters": ["A", 12, 8.25, 7.5] }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "inbox-search",
+  "title": "Inbox search",
+  "category": "mail",
+  "tags": [
+    "find inbox",
+    "look for inbox",
+    "browse inbox",
+    "inbox lookup",
+    "find incoming mail",
+    "look for incoming mail"
+  ],
+  "shapes": [{ "part": "inbox" }, { "part": "badge-search" }]
+}

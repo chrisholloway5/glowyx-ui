@@ -1,0 +1,15 @@
+{
+  "id": "helicopter-star",
+  "title": "Helicopter with star",
+  "category": "aviation",
+  "tags": [
+    "favorite helicopter",
+    "featured helicopter",
+    "best helicopter",
+    "rate helicopter",
+    "favorite chopper",
+    "featured chopper"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "helicopter-beside" }, { "part": "badge-star" }]
+}

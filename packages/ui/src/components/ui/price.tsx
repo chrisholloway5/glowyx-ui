@@ -78,10 +78,10 @@ function Words({ seen, read, children }: { seen: string; read: string; children?
   return (
     <>
       {/* Not selected, or both would be copied. */}
-      <span data-slot="price-label" className="sr-only select-none">
+      <span data-slot="price-label" className="sr-only select-none" suppressHydrationWarning>
         {read}
       </span>
-      <span data-slot="price-seen" aria-hidden="true">
+      <span data-slot="price-seen" aria-hidden="true" suppressHydrationWarning>
         {children ?? seen}
       </span>
     </>
@@ -156,6 +156,7 @@ export const Price = forwardRef<HTMLElement, PriceProps>(function Price(
             <span
               data-slot="price-amount"
               className={single || isFrom ? "whitespace-nowrap" : undefined}
+              suppressHydrationWarning
             >
               {at < 0 ? seen : amount}
               {aside(joined)}
@@ -274,6 +275,7 @@ export const PriceSaving = forwardRef<HTMLElement, PriceSavingProps>(function Pr
         data-slot="price-saving"
         variant="secondary"
         className={cn("self-center bg-accent text-accent-foreground", className)}
+        suppressHydrationWarning
         {...props}
       >
         {label(saving)}
@@ -386,7 +388,7 @@ export const PriceLowest = forwardRef<HTMLElement, PriceLowestProps>(function Pr
     lineClasses,
     { ...props, children: price && label(price, days) },
     ref,
-    { "data-price-line": "" },
+    { "data-price-line": "", suppressHydrationWarning: true },
   );
   return price ? element : null;
 });

@@ -1,0 +1,14 @@
+{
+  "id": "cheese-check",
+  "title": "Cheese with check",
+  "category": "food",
+  "tags": [
+    "cheese done",
+    "approved cheese",
+    "confirmed cheese",
+    "cheese complete",
+    "dairy done",
+    "approved dairy"
+  ],
+  "shapes": [{ "part": "cheese" }, { "part": "badge-check" }]
+}

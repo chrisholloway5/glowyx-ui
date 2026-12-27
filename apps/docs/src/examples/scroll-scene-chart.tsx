@@ -26,7 +26,10 @@ export default function ScrollSceneChart() {
         <ScrollSceneStage className="gap-6 px-6">
           <p>
             <span className="block text-muted-foreground">Visitors in {months[month]}</span>
-            <span className="font-semibold text-5xl tabular-nums tracking-tight">
+            <span
+              className="font-semibold text-5xl tabular-nums tracking-tight"
+              suppressHydrationWarning
+            >
               {visitors[month]?.toLocaleString("en-US")}
             </span>
           </p>

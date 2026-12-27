@@ -1,0 +1,14 @@
+{
+  "id": "container-off",
+  "title": "Container off",
+  "category": "logistics",
+  "tags": [
+    "no shipping container",
+    "shipping container disabled",
+    "turn off shipping container",
+    "without shipping container",
+    "no freight",
+    "freight disabled"
+  ],
+  "shapes": [{ "part": "container" }, { "part": "slash" }]
+}

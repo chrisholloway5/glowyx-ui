@@ -1,0 +1,14 @@
+{
+  "id": "image-check",
+  "title": "Image with check",
+  "category": "photography",
+  "tags": [
+    "photo done",
+    "approved photo",
+    "confirmed photo",
+    "photo complete",
+    "picture done",
+    "approved picture"
+  ],
+  "shapes": [{ "part": "image" }, { "part": "badge-check" }]
+}

@@ -92,4 +92,12 @@ export default {
     limit: 3000,
     why: "It plans the turn of every letter and types, holds and erases in CSS alone, so that the text is there before the script and nothing beside it moves. That takes three sets of keyframes, and rules for a pause, reduced motion, paper and forced colours.",
   },
+  variables: [
+    {
+      name: "--glowyx-typewriter-caret-width",
+      default: "max(2px, .07em)",
+      description: "How thick the caret is.",
+      part: ">span",
+    },
+  ],
 } as const satisfies Item;

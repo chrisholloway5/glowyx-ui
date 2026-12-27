@@ -143,7 +143,7 @@ export function VariableParts({
   }
   const Heading = `h${level}` as const;
   return (
-    <div className="var-parts">
+    <div className="var-parts" data-styles={parts.some(({ style }) => style)}>
       {parts.map((part) => (
         <section
           key={part.id}

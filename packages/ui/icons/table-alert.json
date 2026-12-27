@@ -1,0 +1,14 @@
+{
+  "id": "table-alert",
+  "title": "Table with alert",
+  "category": "text",
+  "tags": [
+    "table warning",
+    "table problem",
+    "table error",
+    "check table",
+    "spreadsheet warning",
+    "spreadsheet problem"
+  ],
+  "shapes": [{ "part": "table" }, { "part": "badge-alert" }]
+}

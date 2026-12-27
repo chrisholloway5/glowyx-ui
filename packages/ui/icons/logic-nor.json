@@ -1,0 +1,16 @@
+{
+  "id": "logic-nor",
+  "title": "NOR gate",
+  "category": "electronics",
+  "tags": ["logic nor", "digital circuit", "boolean", "schematic"],
+  "shapes": [
+    { "role": "line", "line": [2.25, 8.25, 4, 8.25] },
+    { "role": "line", "line": [2.25, 15.75, 4, 15.75] },
+    {
+      "role": "body",
+      "path": "M2.75 5.25h3.75c4.5 0 7.75 3 9.25 6.75c-1.5 3.75-4.75 6.75-9.25 6.75h-3.75c2.25-4.25 2.25-9.25 0-13.5z"
+    },
+    { "role": "line", "circle": [18, 12, 2.25] },
+    { "role": "line", "line": [20.25, 12, 21.75, 12] }
+  ]
+}

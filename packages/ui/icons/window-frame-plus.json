@@ -1,0 +1,14 @@
+{
+  "id": "window-frame-plus",
+  "title": "Window frame with plus",
+  "category": "buildings",
+  "tags": [
+    "add window",
+    "new window",
+    "create window",
+    "extra window",
+    "add glazing",
+    "new glazing"
+  ],
+  "shapes": [{ "part": "window-frame" }, { "part": "badge-plus" }]
+}

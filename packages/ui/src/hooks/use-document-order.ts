@@ -1,11 +1,14 @@
 "use client";
 
 import {
+  Children,
   createContext,
   createElement,
+  isValidElement,
   type ReactElement,
   type ReactNode,
   type RefCallback,
+  Suspense,
   useCallback,
   useContext,
   useEffect,
@@ -95,13 +98,41 @@ function warn(message: string): void {
   console.warn(`Glowyx UI: ${message}`);
 }
 
-const makeLookup = (list: readonly (readonly [id: string, data: unknown])[]): OrderLookup => {
-  const items = list.map(([id, data], index) => ({ id, index, data }));
-  const byId = new Map(items.map((item) => [item.id, item]));
-  return { items, get: (id) => byId.get(id) };
-};
+/** Things of one kind in their order. New ones are only ever put at the end. */
+interface Row {
+  items: OrderedItem[];
+  byId: Map<string, OrderedItem>;
+}
 
-const nothing = makeLookup([]);
+const makeRow = (): Row => ({ items: [], byId: new Map() });
+
+function append({ items, byId }: Row, id: string, data: unknown): OrderedItem {
+  const item = { id, index: items.length, data };
+  items.push(item);
+  byId.set(id, item);
+  return item;
+}
+
+/**
+ * What stands in a row now, whatever is put behind it later. A server asks for this at each thing that it
+ * renders, so nothing is copied until somebody wants the items.
+ */
+function lookupIn({ items, byId }: Row): OrderLookup {
+  const count = items.length;
+  let own: readonly OrderedItem[] | undefined;
+  return {
+    get items() {
+      own ??= items.slice(0, count);
+      return own;
+    },
+    get: (id) => {
+      const item = byId.get(id);
+      return item && item.index < count ? item : undefined;
+    },
+  };
+}
+
+const nothing = lookupIn(makeRow());
 
 const isBefore = (a: Entry, b: Entry) =>
   (a.element.compareDocumentPosition(b.element) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
@@ -120,7 +151,7 @@ function same(a: unknown, b: unknown): boolean {
 
 function createStore(): Store {
   /** In the order of rendering, by kind: all that a server knows. Later it holds those still to come. */
-  const claims = new Map<string, Map<string, { place: number; data: unknown }>>();
+  const claims = new Map<string, Row>();
   const claimed = new Map<string, OrderLookup>();
   const entries = new Map<string, Entry[]>();
   const settled = new Map<string, OrderLookup>();
@@ -158,7 +189,10 @@ function createStore(): Store {
       const isNew =
         before.length !== next.length ||
         next.some(([id, fact], i) => before[i]?.id !== id || !same(before[i]?.data, fact));
-      if (isNew) settled.set(kind, makeLookup(next));
+      if (!isNew) continue;
+      const row = makeRow();
+      for (const [id, fact] of next) append(row, id, fact);
+      settled.set(kind, lookupIn(row));
     }
     changed.clear();
     claims.clear();
@@ -188,23 +222,23 @@ function createStore(): Store {
       const now = settled.get(kind);
       const known = now?.get(id);
       if (known) return known.index;
-      const list = claims.get(kind) ?? new Map<string, { place: number; data: unknown }>();
-      claims.set(kind, list);
+      const row = claims.get(kind) ?? makeRow();
+      claims.set(kind, row);
       // By id, so what is rendered twice, as in Strict Mode, counts once.
-      let claim = list.get(id);
+      let claim = row.byId.get(id);
       if (!claim) {
-        claim = { place: list.size, data };
-        list.set(id, claim);
+        claim = append(row, id, data);
         claimed.delete(kind);
       }
-      return (now?.items.length ?? 0) + claim.place;
+      return (now?.items.length ?? 0) + claim.index;
     },
     lookup(kind) {
       // Once awake, a claim may come from a render that was thrown away.
       if (ask) return settled.get(kind) ?? nothing;
       let list = claimed.get(kind);
       if (!list) {
-        list = makeLookup([...(claims.get(kind) ?? [])].map(([id, { data }]) => [id, data]));
+        const row = claims.get(kind);
+        list = row ? lookupIn(row) : nothing;
         claimed.set(kind, list);
       }
       return list;
@@ -283,10 +317,31 @@ function useReading<T>(store: Store, read: () => T): T {
 }
 
 /**
+ * A long text from a server component comes in parts. React goes on with what stands behind a part that
+ * isn't there yet, and a server, which counts as it draws, would number that first. So it asks for all
+ * parts before it begins: React waits here for one that is still to come.
+ */
+function awaitParts(children: ReactNode): void {
+  try {
+    Children.forEach(children, (child) => {
+      // What has a fallback of its own may come later than the rest.
+      if (isValidElement<{ children?: ReactNode }>(child) && child.type !== Suspense) {
+        awaitParts(child.props.children);
+      }
+    });
+  } catch (reason) {
+    // Anything else is no text, but an object that a component takes as its children.
+    if (typeof (reason as PromiseLike<unknown> | null)?.then === "function") throw reason;
+  }
+}
+
+/**
  * Goes round a text in which things are counted, such as its notes and figures. It draws nothing. One
  * inside another counts anew, or, with `kinds`, only what it names.
  */
 export function DocumentOrder({ children, kinds }: DocumentOrderProps): ReactElement {
+  // A browser goes by the elements in the page.
+  if (typeof document === "undefined") awaitParts(children);
   const [store] = useState(createStore);
   const outer = useContext(ScopeContext);
   // As a text, since an array written in place is a new one at every render.

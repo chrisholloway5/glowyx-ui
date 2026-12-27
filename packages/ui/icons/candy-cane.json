@@ -1,0 +1,17 @@
+{
+  "id": "candy-cane",
+  "title": "Candy cane",
+  "category": "food",
+  "tags": ["christmas", "peppermint", "sweet", "stripes"],
+  "allow": { "pixels": "The cane is as thick as its stripes need, and stands in the middle." },
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M7.5 21.75a2.25 2.25 0 0 1-2.25-2.25V8.25a6 6 0 0 1 12 0V9a2.25 2.25 0 0 1-4.5 0v-.75a1.5 1.5 0 0 0-3 0V19.5a2.25 2.25 0 0 1-2.25 2.25z",
+      "move": [0.75, 0]
+    },
+    { "role": "cut", "line": [6, 17.25, 10.5, 14.25] },
+    { "role": "cut", "line": [6, 11.25, 10.5, 8.25] },
+    { "role": "cut", "line": [13.25, 6.5, 15, 3.25] }
+  ]
+}

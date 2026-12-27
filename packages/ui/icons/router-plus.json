@@ -1,0 +1,14 @@
+{
+  "id": "router-plus",
+  "title": "Router with plus",
+  "category": "connectivity",
+  "tags": [
+    "add router",
+    "new router",
+    "create router",
+    "extra router",
+    "add hotspot",
+    "new hotspot"
+  ],
+  "shapes": [{ "part": "router" }, { "part": "badge-plus" }]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "time-signature",
+  "title": "Time signature",
+  "category": "music",
+  "tags": ["four four", "beat", "notation", "rhythm"],
+  "shapes": [
+    { "role": "line", "line": [2.25, 12, 6, 12] },
+    { "role": "line", "line": [18, 12, 21.75, 12] },
+    { "role": "line", "letters": ["4", 12, 3, 7.5] },
+    { "role": "line", "letters": ["4", 12, 13.5, 7.5] }
+  ]
+}

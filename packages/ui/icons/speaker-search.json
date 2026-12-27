@@ -1,0 +1,14 @@
+{
+  "id": "speaker-search",
+  "title": "Speaker search",
+  "category": "audio",
+  "tags": [
+    "find loudspeaker",
+    "look for loudspeaker",
+    "browse loudspeaker",
+    "loudspeaker lookup",
+    "find sound box",
+    "look for sound box"
+  ],
+  "shapes": [{ "part": "speaker" }, { "part": "badge-search" }]
+}

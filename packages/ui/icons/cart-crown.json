@@ -1,0 +1,15 @@
+{
+  "id": "cart-crown",
+  "title": "Cart with crown",
+  "category": "commerce",
+  "tags": [
+    "premium basket",
+    "vip basket",
+    "basket leader",
+    "top basket",
+    "premium shopping",
+    "vip shopping"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "cart" }, { "part": "badge-crown" }]
+}

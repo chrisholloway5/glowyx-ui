@@ -1,0 +1,21 @@
+{
+  "id": "bathtub",
+  "title": "Bathtub",
+  "category": "bathroom",
+  "names": ["bath", "tub"],
+  "shapes": [{ "part": "bathtub" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "drop",
+    "search",
+    "flame",
+    "clock",
+    "leaf",
+    "lock",
+    "user"
+  ],
+  "corner": "top"
+}

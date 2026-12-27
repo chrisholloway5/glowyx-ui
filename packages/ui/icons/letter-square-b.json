@@ -1,0 +1,10 @@
+{
+  "id": "letter-square-b",
+  "title": "Letter B in a square",
+  "category": "letters",
+  "tags": ["b", "letter b", "key b", "grade b"],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 3.75, 16.5, 16.5, 3.75] },
+    { "role": "cut", "letters": ["B", 12, 8.25, 7.5] }
+  ]
+}

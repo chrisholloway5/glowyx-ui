@@ -29,7 +29,7 @@ function uses(items: readonly Item[]): ReadonlyMap<string, number> {
 /** What people show each other for its looks. */
 const SHOWN: ReadonlySet<string> = new Set(["chart", "effect"]);
 
-/** The pieces with a share image of their own: every template, all charts and effects, and then the drawn pieces that most others use. */
+/** The pieces with a share image of their own: every template and section, all charts and effects, and then the drawn pieces that most others use. */
 export function sharedPieces(items: readonly Item[]): PageItem[] {
   const count = uses(items);
   const used = (item: Item) => count.get(item.id) ?? 0;
@@ -37,5 +37,5 @@ export function sharedPieces(items: readonly Item[]): PageItem[] {
     .filter(isDrawn)
     .sort((a, b) => Number(SHOWN.has(b.kind)) - Number(SHOWN.has(a.kind)) || used(b) - used(a))
     .slice(0, DRAWN);
-  return [...drawn, ...items.filter((item) => item.kind === "block")];
+  return [...drawn, ...items.filter((item) => item.kind === "block" || item.kind === "template")];
 }

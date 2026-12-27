@@ -1,0 +1,14 @@
+{
+  "id": "tag-cog",
+  "title": "Tag settings",
+  "category": "offers",
+  "tags": [
+    "label settings",
+    "configure label",
+    "manage label",
+    "label options",
+    "price tag settings",
+    "configure price tag"
+  ],
+  "shapes": [{ "part": "tag" }, { "part": "badge-gear" }]
+}

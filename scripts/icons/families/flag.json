@@ -1,0 +1,30 @@
+{
+  "id": "flag",
+  "title": "Flag",
+  "category": "favorites",
+  "names": ["flag", "goal"],
+  "shapes": [{ "part": "flag" }],
+  "badges": ["plus", "check", "x", "alert", "pencil", "minus", "search"],
+  "own": {
+    "plus": { "category": "favorites" },
+    "check": { "category": "favorites" },
+    "x": {
+      "category": "favorites",
+      "tags": [
+        "signal flag",
+        "delete flag",
+        "cancel flag",
+        "flag failed",
+        "close flag",
+        "delete goal",
+        "ship",
+        "message",
+        "code"
+      ]
+    },
+    "alert": { "category": "favorites" },
+    "pencil": { "category": "favorites" },
+    "minus": { "category": "favorites" },
+    "search": { "category": "favorites" }
+  }
+}

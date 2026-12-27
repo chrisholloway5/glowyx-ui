@@ -1,0 +1,14 @@
+{
+  "id": "gamepad-pause",
+  "title": "Game controller with pause",
+  "category": "games",
+  "tags": [
+    "pause game controller",
+    "game controller on hold",
+    "hold game controller",
+    "suspended game controller",
+    "pause games",
+    "games on hold"
+  ],
+  "shapes": [{ "part": "gamepad" }, { "part": "badge-pause" }]
+}

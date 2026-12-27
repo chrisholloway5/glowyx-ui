@@ -1,0 +1,14 @@
+{
+  "id": "globe-swap",
+  "title": "Globe with two arrows",
+  "category": "connectivity",
+  "tags": [
+    "transfer website",
+    "exchange website",
+    "swap website",
+    "replace website",
+    "transfer internet",
+    "exchange internet"
+  ],
+  "shapes": [{ "part": "globe" }, { "part": "badge-swap" }]
+}

@@ -1,4 +1,5 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
+import { onReact18 } from "./react.ts";
 import { fixture } from "./support.js";
 
 const open = fixture("choices");
@@ -280,6 +281,7 @@ for (const answered of [true, false]) {
   test(`a server's errors stay on controls that ${answered ? "had an answer" : "nobody touched"} when the action's reset follows them`, async ({
     page,
   }) => {
+    test.skip(onReact18, "only React 19 starts a form again that the server has refused");
     await open(page);
     const form = page.getByTestId("rejected");
     if (answered) await answerAll(form);

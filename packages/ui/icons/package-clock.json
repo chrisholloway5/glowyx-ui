@@ -1,0 +1,14 @@
+{
+  "id": "package-clock",
+  "title": "Package with clock",
+  "category": "logistics",
+  "tags": [
+    "parcel history",
+    "recent parcel",
+    "scheduled parcel",
+    "parcel time",
+    "box history",
+    "recent box"
+  ],
+  "shapes": [{ "part": "package" }, { "part": "badge-clock" }]
+}

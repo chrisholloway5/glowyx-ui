@@ -1,0 +1,17 @@
+{
+  "id": "smartphone-cog",
+  "title": "Smartphone settings",
+  "category": "devices",
+  "tags": [
+    "mobile phone settings",
+    "configure mobile phone",
+    "manage mobile phone",
+    "mobile phone options",
+    "cell phone settings",
+    "configure cell phone"
+  ],
+  "shapes": [
+    { "part": "smartphone" },
+    { "part": "badge-gear", "inside": true, "scale": 1.25, "move": [-6.75, -6] }
+  ]
+}

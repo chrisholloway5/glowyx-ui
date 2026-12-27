@@ -26,6 +26,7 @@ import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useReducedMotion } from "../../hooks/use-reduced-motion.js";
 import { useScrollProgress } from "../../hooks/use-scroll-progress.js";
 import { useScrollSpy } from "../../hooks/use-scroll-spy.js";
+import { barFocusTop } from "../../lib/bar-focus.js";
 import { popupClasses } from "../../lib/popup-styles.js";
 import { findScroller, placeInView } from "../../lib/scroll-range.js";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./tooltip.js";
@@ -238,13 +239,14 @@ export function useHeadings(
  */
 const wide: Record<
   WideFrom,
-  Record<"nav" | "hides" | "shows" | "gone" | "progress" | "words" | "level", string>
+  Record<"nav" | "hides" | "shows" | "gone" | "rests" | "progress" | "words" | "level", string>
 > = {
   always: {
     nav: "top-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+1.5rem)] max-h-[calc(100dvh-var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))-3rem)]",
     hides: "",
     shows: "block",
     gone: "",
+    rests: "",
     progress: "relative mb-3 h-1 rounded-full",
     words: "sr-only",
     level: "ps-0",
@@ -254,6 +256,7 @@ const wide: Record<
     hides: "md:hidden",
     shows: "block max-md:hidden",
     gone: "max-md:hidden",
+    rests: "max-md:noscript:[position:static]",
     progress: "md:relative md:mb-3 md:h-1 md:rounded-full",
     words: "md:sr-only",
     level: "md:ps-0",
@@ -263,6 +266,7 @@ const wide: Record<
     hides: "lg:hidden",
     shows: "block max-lg:hidden",
     gone: "max-lg:hidden",
+    rests: "max-lg:noscript:[position:static]",
     progress: "lg:relative lg:mb-3 lg:h-1 lg:rounded-full",
     words: "lg:sr-only",
     level: "lg:ps-0",
@@ -272,6 +276,7 @@ const wide: Record<
     hides: "xl:hidden",
     shows: "block max-xl:hidden",
     gone: "max-xl:hidden",
+    rests: "max-xl:noscript:[position:static]",
     progress: "xl:relative xl:mb-3 xl:h-1 xl:rounded-full",
     words: "xl:sr-only",
     level: "xl:ps-0",
@@ -282,6 +287,7 @@ const wide: Record<
     hides: "",
     shows: "[display:none]",
     gone: "",
+    rests: "noscript:[position:static]",
     progress: "",
     words: "",
     level: "",
@@ -448,8 +454,10 @@ export const TableOfContents = forwardRef<HTMLElement, TableOfContentsProps>(
       cn(
         // Also in a grid or a row, where a child as high as the text would have no way to stick.
         "[position:sticky] top-[var(--glowyx-inset-before,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px)))] z-10 flex w-full min-w-0 flex-col self-start",
+        barFocusTop,
         wide[wideFrom].nav,
-        !hasBar && wide[wideFrom].gone,
+        // Where no script could unfold the bar, the whole list stands at its place, and none of the text goes under it.
+        hasBar ? wide[wideFrom].rests : wide[wideFrom].gone,
       ),
       {
         ...props,
@@ -468,7 +476,9 @@ export const TableOfContents = forwardRef<HTMLElement, TableOfContentsProps>(
               data-slot="table-of-contents-label"
               className={cn(
                 "mb-2 font-medium text-foreground text-sm",
-                variant === "dots" ? "sr-only" : wide[wideFrom].shows,
+                variant === "dots"
+                  ? "sr-only"
+                  : [wide[wideFrom].shows, hasBar && "noscript:block!"],
               )}
             >
               {label}
@@ -484,6 +494,7 @@ export const TableOfContents = forwardRef<HTMLElement, TableOfContentsProps>(
                 className={cn(
                   "flex min-h-11 w-full cursor-(--glowyx-cursor-action,pointer) items-center gap-2 border-border border-b bg-background px-3 py-2 text-start text-sm focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-inset focus-visible:ring-ring",
                   wide[wideFrom].hides,
+                  "noscript:hidden",
                 )}
               >
                 <span data-slot="table-of-contents-trigger-label" className="font-medium">
@@ -656,6 +667,7 @@ export const TableOfContentsList = forwardRef<HTMLElement, TableOfContentsListPr
             ]
           : [
               wide.shows,
+              "noscript:block!",
               // The names stand below the heading, and the ring of a link has its room.
               variant === "plain" && "-ms-2",
             ],
@@ -674,7 +686,7 @@ export const TableOfContentsList = forwardRef<HTMLElement, TableOfContentsListPr
                   ref={light}
                   aria-hidden="true"
                   data-slot="table-of-contents-light"
-                  className="pointer-events-none absolute -start-px top-0 z-1 w-0.5 rounded-full bg-primary opacity-0 shadow-[0_0_8px_color-mix(in_oklab,var(--glow-1,transparent)_calc(var(--glow-dark,0)*80%),transparent)] transition-[translate,opacity] duration-150 data-placed:opacity-100 motion-reduce:transition-none forced-colors:bg-[Highlight]"
+                  className="pointer-events-none absolute -start-px top-0 z-1 w-0.5 rounded-full bg-(--glowyx-table-of-contents-fill,--theme(--color-primary)) opacity-0 shadow-[0_0_8px_color-mix(in_oklab,var(--glow-1,transparent)_calc(var(--glow-dark,0)*80%),transparent)] transition-[translate,opacity] duration-150 data-placed:opacity-100 motion-reduce:transition-none forced-colors:bg-[Highlight]"
                 />
               )}
               {children ? (
@@ -761,7 +773,7 @@ export const TableOfContentsLink = forwardRef<HTMLElement, TableOfContentsLinkPr
               data-slot="table-of-contents-dot"
               className={cn(
                 wide.shows,
-                "ms-auto h-0.5 rounded-full bg-muted-foreground/60 transition-colors duration-150 group-hover/toc-link:bg-foreground group-aria-[current=location]/toc-link:w-7 group-aria-[current=location]/toc-link:bg-primary motion-reduce:transition-none forced-colors:bg-[CanvasText] forced-colors:group-aria-[current=location]/toc-link:bg-[HighlightText]",
+                "ms-auto h-0.5 rounded-full bg-muted-foreground/60 transition-colors duration-150 group-hover/toc-link:bg-foreground group-aria-[current=location]/toc-link:w-7 group-aria-[current=location]/toc-link:bg-(--glowyx-table-of-contents-fill,--theme(--color-primary)) motion-reduce:transition-none forced-colors:bg-[CanvasText] forced-colors:group-hover/toc-link:bg-[CanvasText] forced-colors:group-aria-[current=location]/toc-link:bg-[HighlightText]",
                 depth === 0 ? "w-5" : "w-3",
               )}
             />
@@ -838,7 +850,7 @@ export const TableOfContentsProgress = forwardRef<HTMLElement, TableOfContentsPr
           <span
             ref={line}
             data-slot="table-of-contents-read"
-            className="block h-full origin-[0_0] scale-x-(--glowyx-toc-read,0) rounded-[inherit] bg-primary rtl:origin-[100%_0] forced-colors:bg-[Highlight]"
+            className="block h-full origin-[0_0] scale-x-(--glowyx-toc-read,0) rounded-[inherit] bg-(--glowyx-table-of-contents-fill,--theme(--color-primary)) rtl:origin-[100%_0] forced-colors:bg-[Highlight]"
           />
         ),
       },

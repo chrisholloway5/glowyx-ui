@@ -1,0 +1,14 @@
+{
+  "id": "kanban-sparkle",
+  "title": "Kanban board with spark",
+  "category": "work",
+  "tags": [
+    "board with ai",
+    "generate board",
+    "smart board",
+    "magic board",
+    "sprint with ai",
+    "generate sprint"
+  ],
+  "shapes": [{ "part": "kanban" }, { "part": "badge-sparkle" }]
+}

@@ -132,4 +132,18 @@ export default {
   },
   accessibility:
     "Renders a native ul or ol, and says so to Safari, which takes a list without the browser's own marks for plain text. The numbers are the browser's and are read out. Bullets and icons are silent. A tick and a cross have a hidden word before the item. In forced colours all marks stay.",
+  variables: [
+    {
+      name: "--glowyx-list-gap",
+      default: "0.5em",
+      description: "The space between two items.",
+    },
+    {
+      name: "--glowyx-list-mark-gap",
+      default: "0.625em",
+      description:
+        "The space between the mark and the words. After a number the browser leaves some of its own beside it.",
+      part: ["list", "list-item"],
+    },
+  ],
 } as const satisfies Item;

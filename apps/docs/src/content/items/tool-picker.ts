@@ -210,4 +210,12 @@ export default {
     limit: 4700,
     why: "Parts, groups, chips, a limit and connecting are one list with one value.",
   },
+  variables: [
+    {
+      name: "--glowyx-tool-picker-list-width",
+      default: "20rem",
+      description: "How wide the popup is.",
+      part: "tool-picker-content",
+    },
+  ],
 } as const satisfies Item;

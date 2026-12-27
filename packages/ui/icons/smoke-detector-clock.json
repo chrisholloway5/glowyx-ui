@@ -1,0 +1,14 @@
+{
+  "id": "smoke-detector-clock",
+  "title": "Smoke detector with clock",
+  "category": "security",
+  "tags": [
+    "smoke alarm history",
+    "recent smoke alarm",
+    "scheduled smoke alarm",
+    "smoke alarm time",
+    "fire alarm history",
+    "recent fire alarm"
+  ],
+  "shapes": [{ "part": "smoke-detector-beside" }, { "part": "badge-clock" }]
+}

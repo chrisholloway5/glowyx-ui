@@ -1,0 +1,14 @@
+{
+  "id": "coffee-heart",
+  "title": "Coffee cup with heart",
+  "category": "drinks",
+  "tags": [
+    "loved coffee",
+    "liked coffee",
+    "coffee wishlist",
+    "health coffee",
+    "loved hot drink",
+    "liked hot drink"
+  ],
+  "shapes": [{ "part": "coffee-beside" }, { "part": "badge-heart" }]
+}

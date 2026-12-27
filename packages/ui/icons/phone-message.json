@@ -1,7 +1,7 @@
 {
   "id": "phone-message",
   "title": "Text on phone",
-  "category": "communication",
+  "category": "calls",
   "tags": ["sms", "text message", "push notification", "mobile chat"],
   "shapes": [
     {

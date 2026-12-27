@@ -1,0 +1,15 @@
+{
+  "id": "cart-alert",
+  "title": "Cart with alert",
+  "category": "commerce",
+  "tags": [
+    "basket warning",
+    "basket problem",
+    "basket error",
+    "check basket",
+    "shopping warning",
+    "shopping problem"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "cart" }, { "part": "badge-alert" }]
+}

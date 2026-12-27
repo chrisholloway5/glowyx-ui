@@ -46,6 +46,7 @@ function Widest({
         "invisible block h-0 overflow-hidden whitespace-nowrap",
         labels && "pe-2 font-semibold",
       )}
+      suppressHydrationWarning
     >
       {text}
     </span>
@@ -135,6 +136,7 @@ export function LinearGaugeScale({
               ...(upright ? { [after ? "right" : "left"]: 0 } : {}),
               transform: centred(at, upright),
             }}
+            suppressHydrationWarning
           >
             {text}
           </bdi>
@@ -234,11 +236,12 @@ export function LinearGaugeLabels({
         <bdi
           data-slot={`${slot}-value`}
           className={cn("font-semibold text-foreground tabular-nums", !named && "text-sm")}
+          suppressHydrationWarning
         >
           {text}
         </bdi>
         {secondText ? (
-          <bdi data-slot={`${slot}-second-value`} className="tabular-nums">
+          <bdi data-slot={`${slot}-second-value`} className="tabular-nums" suppressHydrationWarning>
             {secondText}
           </bdi>
         ) : null}

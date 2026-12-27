@@ -1,0 +1,11 @@
+{
+  "id": "peso",
+  "title": "Peso",
+  "category": "payments",
+  "tags": ["php", "philippines", "money", "currency"],
+  "shapes": [
+    { "role": "line", "path": "M8.25 20.25V3.75h4.5a5.25 5.25 0 0 1 0 10.5h-4.5" },
+    { "role": "line", "line": [4.5, 6.75, 20.25, 6.75] },
+    { "role": "line", "line": [4.5, 11.25, 20.25, 11.25] }
+  ]
+}

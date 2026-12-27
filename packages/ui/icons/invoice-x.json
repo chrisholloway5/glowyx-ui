@@ -1,0 +1,14 @@
+{
+  "id": "invoice-x",
+  "title": "Invoice with cross",
+  "category": "billing",
+  "tags": [
+    "delete bill",
+    "cancel bill",
+    "bill failed",
+    "close bill",
+    "delete invoice",
+    "cancel invoice"
+  ],
+  "shapes": [{ "part": "invoice-beside" }, { "part": "badge-cross" }]
+}

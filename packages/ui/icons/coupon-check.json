@@ -1,0 +1,14 @@
+{
+  "id": "coupon-check",
+  "title": "Coupon with check",
+  "category": "offers",
+  "tags": [
+    "voucher done",
+    "approved voucher",
+    "confirmed voucher",
+    "voucher complete",
+    "promo code done",
+    "approved promo code"
+  ],
+  "shapes": [{ "part": "coupon-beside" }, { "part": "badge-check" }]
+}

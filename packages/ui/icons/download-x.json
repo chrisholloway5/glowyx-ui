@@ -1,0 +1,14 @@
+{
+  "id": "download-x",
+  "title": "Download with cross",
+  "category": "interface",
+  "tags": [
+    "delete download",
+    "cancel download",
+    "download failed",
+    "close download",
+    "delete save file",
+    "cancel save file"
+  ],
+  "shapes": [{ "part": "download" }, { "part": "badge-cross" }]
+}

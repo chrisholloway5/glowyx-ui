@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Logo</title>
+  <rect width="32" height="32" rx="8" fill="#6a3fd6" />
+  <g transform="translate(6 6) scale(.8333)" fill="#fff">
+    <path d="M2 2.5 11.25 12 2 21.5zM22 2.5 12.75 12 22 21.5z" />
+    <circle cx="12" cy="4.75" r="2.75" fill-opacity=".7" />
+    <circle cx="12" cy="19.25" r="2.75" fill-opacity=".7" />
+  </g>
+</svg>

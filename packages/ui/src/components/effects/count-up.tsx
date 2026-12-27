@@ -286,8 +286,15 @@ export const CountUp = forwardRef<HTMLElement, CountUpProps>(function CountUp(
     } as CSSProperties,
     children: (
       <>
-        <span className="glowyx sr-only select-none">{formatter.format(value)}</span>
-        <span key={key} aria-hidden="true" dir={rightToLeft.test(text) ? undefined : "ltr"}>
+        <span className="glowyx sr-only select-none" suppressHydrationWarning>
+          {formatter.format(value)}
+        </span>
+        <span
+          key={key}
+          aria-hidden="true"
+          dir={rightToLeft.test(text) ? undefined : "ltr"}
+          suppressHydrationWarning
+        >
           {outside(first < 0 ? cells : cells.slice(0, first))}
           {/* The reels are positioned, which would turn the order of the digits round in Arabic. */}
           {first >= 0 && (
@@ -305,6 +312,7 @@ export const CountUp = forwardRef<HTMLElement, CountUpProps>(function CountUp(
                       } as CSSProperties
                     }
                     onAnimationEnd={cell === lastCell ? onAnimationEnd : undefined}
+                    suppressHydrationWarning
                   >
                     {cell.text}
                     <span
@@ -313,6 +321,7 @@ export const CountUp = forwardRef<HTMLElement, CountUpProps>(function CountUp(
                         // One row more than it takes, so that no frame falls between reel and text.
                         .map((glyph, row) => (row > cell.settle ? "" : glyph))
                         .join("\n")}
+                      suppressHydrationWarning
                     />
                   </span>
                 ) : (

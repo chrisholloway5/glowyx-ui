@@ -1,0 +1,14 @@
+{
+  "id": "floor-lamp-leaf",
+  "title": "Floor lamp with leaf",
+  "category": "furniture",
+  "tags": [
+    "green lamp",
+    "eco lamp",
+    "sustainable lamp",
+    "natural lamp",
+    "green reading light",
+    "eco reading light"
+  ],
+  "shapes": [{ "part": "floor-lamp" }, { "part": "badge-leaf" }]
+}

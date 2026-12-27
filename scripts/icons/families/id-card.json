@@ -1,0 +1,19 @@
+{
+  "id": "id-card",
+  "title": "ID card",
+  "category": "people",
+  "names": ["id card", "identification"],
+  "shapes": [{ "part": "id-card" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "pencil",
+    "minus",
+    "sync",
+    "search",
+    "question",
+    "clock"
+  ]
+}

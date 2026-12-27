@@ -1,0 +1,14 @@
+{
+  "id": "house-search",
+  "title": "House search",
+  "category": "home",
+  "tags": [
+    "find home",
+    "look for home",
+    "browse home",
+    "home lookup",
+    "find property",
+    "look for property"
+  ],
+  "shapes": [{ "part": "home-beside" }, { "part": "badge-search" }]
+}

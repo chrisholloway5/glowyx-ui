@@ -1,0 +1,17 @@
+{
+  "id": "phone-user",
+  "title": "Phone with person",
+  "category": "calls",
+  "tags": [
+    "my call",
+    "assigned call",
+    "call owner",
+    "personal call",
+    "my telephone",
+    "assigned telephone"
+  ],
+  "shapes": [
+    { "part": "phone" },
+    { "part": "badge-user", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

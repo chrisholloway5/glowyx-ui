@@ -1,0 +1,14 @@
+{
+  "id": "heater-up",
+  "title": "Heater with arrow up",
+  "category": "appliances",
+  "tags": [
+    "upload radiator",
+    "radiator up",
+    "send radiator",
+    "raise radiator",
+    "upload heating",
+    "heating up"
+  ],
+  "shapes": [{ "part": "heater" }, { "part": "badge-arrow-up" }]
+}

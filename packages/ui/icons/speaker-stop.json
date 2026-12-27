@@ -1,0 +1,14 @@
+{
+  "id": "speaker-stop",
+  "title": "Speaker with stop",
+  "category": "audio",
+  "tags": [
+    "stop loudspeaker",
+    "end loudspeaker",
+    "halt loudspeaker",
+    "loudspeaker ended",
+    "stop sound box",
+    "end sound box"
+  ],
+  "shapes": [{ "part": "speaker" }, { "part": "badge-stop" }]
+}

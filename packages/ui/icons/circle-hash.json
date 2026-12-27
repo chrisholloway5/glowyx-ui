@@ -1,0 +1,17 @@
+{
+  "id": "circle-hash",
+  "title": "Circle with number sign",
+  "category": "shapes",
+  "tags": [
+    "round number",
+    "round channel",
+    "numbered round",
+    "round topic",
+    "circle number",
+    "circle channel"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-hash", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

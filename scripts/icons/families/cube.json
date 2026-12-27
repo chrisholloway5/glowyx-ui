@@ -1,0 +1,23 @@
+{
+  "id": "cube",
+  "title": "Cube",
+  "category": "design",
+  "names": ["3d model", "object"],
+  "shapes": [{ "part": "cube" }],
+  "badges": ["plus", "check", "x", "alert", "pencil", "minus", "code", "search", "sync"],
+  "own": {
+    "sync": {
+      "tags": [
+        "model training",
+        "refresh 3d model",
+        "sync 3d model",
+        "update 3d model",
+        "renew 3d model",
+        "refresh object",
+        "epochs",
+        "fine tune",
+        "learn"
+      ]
+    }
+  }
+}

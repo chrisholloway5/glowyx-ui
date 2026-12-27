@@ -1,0 +1,14 @@
+{
+  "id": "folder-heart",
+  "title": "Folder with heart",
+  "category": "files",
+  "tags": [
+    "loved directory",
+    "liked directory",
+    "directory wishlist",
+    "health directory",
+    "loved files",
+    "liked files"
+  ],
+  "shapes": [{ "part": "folder" }, { "part": "badge-heart" }]
+}

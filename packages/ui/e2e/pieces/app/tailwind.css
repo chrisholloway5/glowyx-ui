@@ -21,6 +21,7 @@
 @source "../../../../../apps/docs/src/examples";
 @source "../../../../../apps/docs/src/variants";
 @source "../../../../../apps/docs/src/blocks";
+@source "../../../../../apps/docs/src/stages";
 @source "../faults";
 
 /* The examples' own `dark:` classes follow the class, too. */

@@ -1,0 +1,21 @@
+{
+  "id": "desk",
+  "title": "Desk",
+  "category": "furniture",
+  "names": ["desk", "workplace"],
+  "shapes": [{ "part": "desk" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "user",
+    "star",
+    "dollar",
+    "heart",
+    "home",
+    "search",
+    "pin"
+  ],
+  "corner": "top"
+}

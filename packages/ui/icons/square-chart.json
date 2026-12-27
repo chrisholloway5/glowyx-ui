@@ -1,0 +1,17 @@
+{
+  "id": "square-chart",
+  "title": "Square with bars",
+  "category": "shapes",
+  "tags": [
+    "box statistics",
+    "box report",
+    "box analytics",
+    "box numbers",
+    "square statistics",
+    "square report"
+  ],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-chart", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

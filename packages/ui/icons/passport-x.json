@@ -1,0 +1,14 @@
+{
+  "id": "passport-x",
+  "title": "Passport with cross",
+  "category": "travel",
+  "tags": [
+    "delete passport",
+    "cancel passport",
+    "passport failed",
+    "close passport",
+    "delete travel document",
+    "cancel travel document"
+  ],
+  "shapes": [{ "part": "passport" }, { "part": "badge-cross" }]
+}

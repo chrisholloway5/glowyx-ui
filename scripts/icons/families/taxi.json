@@ -1,0 +1,42 @@
+{
+  "id": "taxi",
+  "title": "Taxi",
+  "category": "transport",
+  "names": ["cab", "ride"],
+  "mirror": true,
+  "shapes": [
+    {
+      "role": "body",
+      "points": [
+        [2.25, 18.75, 1.5],
+        [2.25, 12.75, 1.5],
+        [4.5, 7.5, 2.25],
+        [10.5, 7.5, 2.25],
+        [14.25, 12.75, 1.5],
+        [21.75, 12.75, 2.25],
+        [21.75, 18.75, 1.5]
+      ],
+      "close": true
+    },
+    { "role": "cut", "line": [6.75, 12.75, 10.5, 12.75] },
+    { "role": "body", "circle": [6.75, 18.75, 2.25], "clear": 1.5 },
+    { "role": "body", "circle": [17.25, 18.75, 2.25], "clear": 1.5 },
+    { "role": "dot", "rect": [5.25, 3, 4.5, 2.25, 0.75] }
+  ],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "pin",
+    "star",
+    "user",
+    "heart",
+    "dollar",
+    "search",
+    "zap",
+    "clock",
+    "percent"
+  ],
+  "corner": "top"
+}

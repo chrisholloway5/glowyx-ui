@@ -1,0 +1,8 @@
+{
+  "id": "birthday-cake",
+  "title": "Birthday cake",
+  "category": "events",
+  "names": ["birthday", "celebration"],
+  "shapes": [{ "part": "birthday-cake" }],
+  "badges": ["plus", "check", "x", "alert", "bell", "star", "user", "heart", "percent"]
+}

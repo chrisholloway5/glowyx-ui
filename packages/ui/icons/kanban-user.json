@@ -1,0 +1,14 @@
+{
+  "id": "kanban-user",
+  "title": "Kanban board with person",
+  "category": "work",
+  "tags": [
+    "my board",
+    "assigned board",
+    "board owner",
+    "personal board",
+    "my sprint",
+    "assigned sprint"
+  ],
+  "shapes": [{ "part": "kanban" }, { "part": "badge-user" }]
+}

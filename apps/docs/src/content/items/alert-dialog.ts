@@ -76,4 +76,12 @@ export default {
     "Read as an alert dialog, named by AlertDialogTitle and described by AlertDialogDescription. It doesn't close when the user clicks outside, so they have to choose. Focus starts on the first button, so put the safe choice first.",
   motion:
     "Fades and scales in over 150 ms. With reduced motion on, it appears and disappears at once.",
+  variables: [
+    {
+      name: "--glowyx-alert-dialog-width",
+      default: "--theme(--container-md)",
+      description: "The most width.",
+      part: "alert-dialog-content",
+    },
+  ],
 } as const satisfies Item;

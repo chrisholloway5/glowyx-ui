@@ -10,14 +10,26 @@ import { DocsPage } from "../docs-page";
 import { pageAt } from "../page-metadata";
 import { TextLink } from "../prose";
 import { StructuredData } from "../structured-data";
-import { iconStyles } from "./art";
+import { iconStyles, START } from "./art";
 import { archive, firstShapes, sampleOf } from "./files";
 import { IconFinder } from "./finder";
+import type { IconList } from "./rows";
 
 const number = (value: number) => value.toLocaleString("en");
 
-/** So many of all icons are drawn in the HTML: what a large window shows before anything is fetched. */
-const FIRST = 60;
+/**
+ * The names that stand in a page: those of its category, or the first ones of all, which a large
+ * window shows before anything is fetched.
+ */
+function namesIn(category: string | undefined): IconList {
+  if (category) return icons.filter(([id]) => id === category);
+  let left = START;
+  return icons.flatMap(([id, names]) => {
+    const some = names.slice(0, left);
+    left -= some.length;
+    return some.length > 0 ? [[id, some] as const] : [];
+  });
+}
 
 /** Has a frame, a lens and a light, so each style shows on it. */
 const SAMPLE = { id: "camera", category: "media" };
@@ -38,21 +50,14 @@ function Archive({ file, children }: { file: ReturnType<typeof archive>; childre
 }
 
 const Downloads = () => (
-  <div className="flex flex-wrap gap-x-5 gap-y-1 print:hidden">
-    <Archive file={archive()}>Download all as SVG</Archive>
-    <details className="open:basis-full">
-      <summary className="cursor-pointer rounded-sm focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring">
-        Or one style
-      </summary>
-      <p className="flex flex-wrap gap-x-5 gap-y-1 pt-1">
-        {iconStyles.map((style) => (
-          <Archive key={style} file={archive(style)}>
-            {style.charAt(0).toUpperCase() + style.slice(1)}
-          </Archive>
-        ))}
-      </p>
-    </details>
-  </div>
+  <p className="flex flex-wrap gap-x-5 gap-y-1 print:hidden">
+    All as SVG:
+    {iconStyles.map((style) => (
+      <Archive key={style} file={archive(style)}>
+        {style.charAt(0).toUpperCase() + style.slice(1)}
+      </Archive>
+    ))}
+  </p>
 );
 
 /** What else there is about icons, as far as it has a page. */
@@ -105,10 +110,8 @@ const Categories = ({ but }: { but?: string }) => (
 /** The page of all drawn icons, or of one category, whose icons all stand in the HTML. */
 export function IconsPage({ category }: { category?: string }) {
   const path = category ? `/docs/icons/${category}/` : "/docs/icons/";
-  const names = icons.flatMap(([id, rows]) =>
-    !category || id === category ? rows.map(([icon]) => icon) : [],
-  );
-  const count = category ? names.length : counts.drawings;
+  const names = namesIn(category);
+  const count = category ? (iconGroups[category]?.count ?? 0) : counts.drawings;
   return (
     <>
       <StructuredData path={path} />
@@ -120,7 +123,8 @@ export function IconsPage({ category }: { category?: string }) {
         wide={
           <IconFinder
             {...(category && { category })}
-            first={firstShapes(category ? names : names.slice(0, FIRST))}
+            names={names}
+            first={firstShapes(names)}
             sample={sampleOf(SAMPLE.id, SAMPLE.category)}
             onNpm={onNpm("icons")}
           />

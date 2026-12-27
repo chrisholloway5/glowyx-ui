@@ -75,13 +75,14 @@ export function safeReturnPath(
 /**
  * Adds the page somebody is on to a link that leads to signing in, as `next`: `/orders?page=2` makes
  * `/sign-in?next=%2Forders%3Fpage%3D2`. On the way from signing in to signing up, the `next` that is
- * there already goes along. Without a page worth going back to, such as `/`, the link stays as it is.
+ * there already goes along. Without a page worth going back to, such as `/`, the link stays as it is, and
+ * so does one that leads to that page itself: whoever has arrived has nowhere left to go.
  */
 export function withReturnPath(href: string, from: string | null | undefined): string {
   const next =
     safeReturnPath(from, { fallback: "" }) ||
     safeReturnPath(from && read(from)?.searchParams.get("next"), { fallback: "" });
-  if (!next || next === "/") return href;
+  if (!next || next === "/" || next === href) return href;
   const [, path = "", query = "", hash = ""] =
     /^([^?#]*)(?:\?([^#]*))?(#[\s\S]*)?$/.exec(href) ?? [];
   const params = new URLSearchParams(query);

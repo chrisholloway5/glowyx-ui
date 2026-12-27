@@ -1,0 +1,17 @@
+{
+  "id": "droplet-check",
+  "title": "Drop with check",
+  "category": "weather",
+  "tags": [
+    "water done",
+    "approved water",
+    "confirmed water",
+    "water complete",
+    "liquid done",
+    "approved liquid"
+  ],
+  "shapes": [
+    { "part": "droplet-blank" },
+    { "part": "badge-check", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

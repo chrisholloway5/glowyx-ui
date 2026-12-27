@@ -157,4 +157,24 @@ export default {
   ],
   accessibility:
     "Buttons say by aria-pressed whether their series shows or is picked. A plain legend inside a chart is hidden from screen readers, because the chart's slider and table name every series; elsewhere it is a list, and with values it is a table with headers. Samples repeat the dash, the pattern and the shape of their series, so names and marks meet without colour. Give a series that is switched off back with the same button: the last one that shows brings all back.",
+  variables: [
+    {
+      name: "--glowyx-chart-legend-gap",
+      default: "1rem",
+      description: "The space between two names in a line.",
+      part: ["chart-legend", "chart-legend-list"],
+    },
+    {
+      name: "--glowyx-chart-legend-swatch-size",
+      default: "0.625rem",
+      description: "How large the sample before a name is. That of an area or a line is wider.",
+      part: "chart-swatch",
+    },
+    {
+      name: "--glowyx-chart-legend-list-height",
+      default: "8rem",
+      description:
+        "How high the names below a narrow chart get together before they scroll, where they stand in a column.",
+    },
+  ],
 } as const satisfies Item;

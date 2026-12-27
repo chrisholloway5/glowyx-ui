@@ -1,0 +1,14 @@
+{
+  "id": "film-search",
+  "title": "Film search",
+  "category": "video",
+  "tags": [
+    "find movie",
+    "look for movie",
+    "browse movie",
+    "movie lookup",
+    "find film",
+    "look for film"
+  ],
+  "shapes": [{ "part": "film" }, { "part": "badge-search" }]
+}

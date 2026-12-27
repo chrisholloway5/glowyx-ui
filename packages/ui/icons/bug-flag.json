@@ -1,0 +1,14 @@
+{
+  "id": "bug-flag",
+  "title": "Bug with flag",
+  "category": "development",
+  "tags": [
+    "report bug",
+    "mark bug",
+    "flagged bug",
+    "important bug",
+    "report defect",
+    "mark defect"
+  ],
+  "shapes": [{ "part": "bug" }, { "part": "badge-flag" }]
+}

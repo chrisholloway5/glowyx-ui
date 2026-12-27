@@ -1,0 +1,11 @@
+{
+  "id": "relation-one",
+  "title": "Relation to one",
+  "category": "diagrams",
+  "tags": ["entity relationship", "er diagram", "crow's foot", "database model"],
+  "shapes": [
+    { "role": "line", "line": [2.25, 12, 20.25, 12] },
+    { "role": "line", "line": [20.25, 3.75, 20.25, 20.25] },
+    { "role": "line", "line": [14.25, 8.25, 14.25, 15.75] }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "roman-six",
+  "title": "Roman six",
+  "category": "letters",
+  "tags": ["6", "vi", "roman numeral", "chapter"],
+  "shapes": [
+    { "role": "body", "circle": [12, 12, 9.75] },
+    { "role": "cut", "letters": ["VI", 12, 9] },
+    { "role": "cut", "line": [11.25, 5.25, 14.25, 5.25] },
+    { "role": "cut", "line": [11.25, 18.75, 14.25, 18.75] }
+  ]
+}

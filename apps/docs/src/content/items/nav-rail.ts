@@ -188,6 +188,7 @@ export default {
     "nav-rail-logo-and-account",
     "nav-rail-tools",
   ],
+  picture: { example: "nav-rail-two-columns", window: 800 },
   exampleTitles: {
     "nav-rail-basic": "Five areas",
     "nav-rail-two-columns": "A second column for each area",
@@ -265,4 +266,13 @@ export default {
     'The items are a list in a nav with the name `label`. The link of the page has aria-current="page", and the button of the area it belongs to aria-current="true". Buttons say by aria-expanded whether their panel shows. A panel is a region with the name of its area, and one that doesn\'t show can\'t be reached. Names are always there for screen readers: a tooltip only repeats what isn\'t seen, and a badge is read after the name. When a panel goes that has the focus, the focus goes to its item.',
   motion:
     "The second column folds in 200 ms, and what is in it keeps its lines meanwhile. With reduced motion there is none.",
+  variables: [
+    {
+      name: "--glowyx-nav-rail-fill",
+      type: "color",
+      default: "var(--primary)",
+      description: "The line beside the current link, and the tint behind its icon.",
+      part: ["nav-rail-mark", "nav-rail-icon"],
+    },
+  ],
 } as const satisfies Item;

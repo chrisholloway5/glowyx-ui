@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { effectPage } from "./page.js";
+import { pasteText } from "./paste.js";
 
 const { open } = effectPage("tags-input");
 
@@ -25,13 +26,7 @@ test("a click on Send counts, though the last word needs a new row", { tag: "@en
 
 test("a paste makes tags, and typing on a marked tag goes into the box", async ({ page }) => {
   await open(page, "Pasted");
-  await box(page).evaluate((node, text) => {
-    const data = new DataTransfer();
-    data.setData("text", text);
-    node.dispatchEvent(
-      new ClipboardEvent("paste", { clipboardData: data, bubbles: true, cancelable: true }),
-    );
-  }, "ann@example.com;\nbob");
+  await pasteText(box(page), "ann@example.com;\nbob");
   await expect(labels(page)).toHaveText(["ann@example.com", "bob"]);
   await box(page).focus();
   await page.keyboard.press("Backspace");

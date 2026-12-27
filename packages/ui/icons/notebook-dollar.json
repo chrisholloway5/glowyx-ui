@@ -1,0 +1,14 @@
+{
+  "id": "notebook-dollar",
+  "title": "Notebook with dollar sign",
+  "category": "work",
+  "tags": [
+    "journal price",
+    "journal cost",
+    "paid journal",
+    "journal payment",
+    "notes price",
+    "notes cost"
+  ],
+  "shapes": [{ "part": "notebook" }, { "part": "badge-dollar" }]
+}

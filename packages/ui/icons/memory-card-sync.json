@@ -1,0 +1,17 @@
+{
+  "id": "memory-card-sync",
+  "title": "Memory card with round arrow",
+  "category": "hardware",
+  "tags": [
+    "refresh sd card",
+    "sync sd card",
+    "update sd card",
+    "renew sd card",
+    "refresh memory",
+    "sync memory"
+  ],
+  "shapes": [
+    { "part": "memory-card" },
+    { "part": "badge-sync", "inside": true, "move": [-6.75, -3] }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "doorbell-moon",
+  "title": "Doorbell with moon",
+  "category": "security",
+  "tags": [
+    "doorbell at night",
+    "night doorbell",
+    "sleeping doorbell",
+    "doorbell do not disturb",
+    "ring at night",
+    "night ring"
+  ],
+  "shapes": [{ "part": "doorbell-beside" }, { "part": "badge-moon" }]
+}

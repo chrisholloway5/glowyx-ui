@@ -1,0 +1,7 @@
+{
+  "id": "file-ts",
+  "title": "TypeScript file",
+  "category": "files",
+  "tags": ["types", "web", "developer", "source"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["TS", 12, 14.25] }]
+}

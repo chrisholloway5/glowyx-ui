@@ -22,6 +22,7 @@ import type { PartProps } from "../../hooks/use-part.js";
 import { longestText } from "../../lib/chart-axis-math.js";
 import { shadeOf, toneStyle } from "../../lib/chart-marks.js";
 import type { TimeKey } from "../../lib/chart-sampling.js";
+import { watchSizes } from "../../lib/chart-sizes.js";
 import { fillTemplate } from "../../lib/chart-summary.js";
 import { formatTime, readTime, type TimeValue, timeUnit } from "../../lib/chart-time.js";
 import { colorOf, type LabelKey, round } from "../../lib/chart-utils.js";
@@ -185,13 +186,9 @@ function Spans({ named, onWidth }: { named: boolean; onWidth: (width: number) =>
   // What is too short to be seen depends on the width. The server and the first paint take 600px.
   useEffect(() => {
     const plot = plotRef.current;
-    if (!plot || typeof ResizeObserver === "undefined") return;
+    if (!plot) return;
     // In steps, or every pixel of a window that is dragged would draw all spans again.
-    const observer = new ResizeObserver(() =>
-      onWidth(Math.max(1, Math.round(plot.clientWidth / 16)) * 16),
-    );
-    observer.observe(plot);
-    return () => observer.disconnect();
+    return watchSizes([plot], () => onWidth(Math.max(1, Math.round(plot.clientWidth / 16)) * 16));
   }, [plotRef, onWidth]);
 
   const { values, reveal } = useChartMotion(
@@ -223,7 +220,7 @@ function Spans({ named, onWidth }: { named: boolean; onWidth: (width: number) =>
             style={{
               top: `${round(from)}%`,
               bottom: `${round(100 - to)}%`,
-              borderRadius: "calc(var(--radius)/4 + 2px)",
+              borderRadius: "calc(var(--glowyx-timeline-chart-radius,calc(var(--radius)/4)) + 2px)",
             }}
           />
         );
@@ -285,7 +282,7 @@ function Spans({ named, onWidth }: { named: boolean; onWidth: (width: number) =>
           // Two of one state that follow each other would look like one.
           const gap = !before && first?.state === item.state ? 1 : 0;
           const corners = [before || first ? 0 : 1, after || last ? 0 : 1].map((share) =>
-            share ? "calc(var(--radius)/4)" : "0",
+            share ? "var(--glowyx-timeline-chart-radius,calc(var(--radius)/4))" : "0",
           ) as [string, string];
           return (
             <span
@@ -382,7 +379,7 @@ function Marked() {
           top: `calc(${round(one.y - (one.height ?? 0) / 2)}% - 3px)`,
           width: `calc(${round(one.width ?? 0)}% + 6px)`,
           height: `calc(${round(one.height ?? 0)}% + 6px)`,
-          borderRadius: "calc(var(--radius)/4 + 3px)",
+          borderRadius: "calc(var(--glowyx-timeline-chart-radius,calc(var(--radius)/4)) + 3px)",
         }}
       />
     ) : null,
@@ -398,15 +395,18 @@ function Now({ at }: { at: number }) {
     <span
       data-slot={`${slot}-now`}
       aria-hidden="true"
-      className={cn(mark, "inset-y-0 w-[1.5px] bg-primary forced-colors:bg-[Highlight]")}
+      className={cn(
+        mark,
+        "inset-y-0 w-[1.5px] bg-(--glowyx-timeline-chart-now-fill,--theme(--color-primary)) forced-colors:bg-[Highlight]",
+      )}
       style={{ left: `calc(${round(place)}% - 0.75px)` }}
     >
       <span
         data-slot={`${slot}-now-dot`}
-        className="absolute -top-1 -inset-x-[3.25px] h-2 rounded-full bg-primary [print-color-adjust:exact] forced-colors:bg-[Highlight]"
+        className="absolute -top-1 -inset-x-[3.25px] h-2 rounded-full bg-(--glowyx-timeline-chart-now-fill,--theme(--color-primary)) [print-color-adjust:exact] forced-colors:bg-[Highlight]"
         style={{
           boxShadow:
-            "0 0 10px 2px color-mix(in oklab, var(--glow-1, var(--primary)) calc(var(--glow-dark, 0) * 70%), transparent)",
+            "0 0 10px 2px color-mix(in oklab, var(--glowyx-timeline-chart-now-fill,var(--glow-1, var(--primary))) calc(var(--glow-dark, 0) * 70%), transparent)",
         }}
       />
     </span>

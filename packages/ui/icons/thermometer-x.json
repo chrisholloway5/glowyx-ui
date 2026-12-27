@@ -1,0 +1,14 @@
+{
+  "id": "thermometer-x",
+  "title": "Thermometer with cross",
+  "category": "medicine",
+  "tags": [
+    "delete temperature",
+    "cancel temperature",
+    "temperature failed",
+    "close temperature",
+    "delete fever",
+    "cancel fever"
+  ],
+  "shapes": [{ "part": "thermometer" }, { "part": "badge-cross" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "floor-lamp-clock",
+  "title": "Floor lamp with clock",
+  "category": "furniture",
+  "tags": [
+    "lamp history",
+    "recent lamp",
+    "scheduled lamp",
+    "lamp time",
+    "reading light history",
+    "recent reading light"
+  ],
+  "shapes": [{ "part": "floor-lamp" }, { "part": "badge-clock" }]
+}

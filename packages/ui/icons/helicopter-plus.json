@@ -1,0 +1,15 @@
+{
+  "id": "helicopter-plus",
+  "title": "Helicopter with plus",
+  "category": "aviation",
+  "tags": [
+    "add helicopter",
+    "new helicopter",
+    "create helicopter",
+    "extra helicopter",
+    "add chopper",
+    "new chopper"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "helicopter-beside" }, { "part": "badge-plus" }]
+}

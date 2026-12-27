@@ -1,0 +1,17 @@
+{
+  "id": "hexagon-minus",
+  "title": "Hexagon with minus",
+  "category": "shapes",
+  "tags": [
+    "remove hexagon",
+    "take away hexagon",
+    "fewer hexagon",
+    "less hexagon",
+    "remove block",
+    "take away block"
+  ],
+  "shapes": [
+    { "part": "hexagon" },
+    { "part": "badge-minus", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

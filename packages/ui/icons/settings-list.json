@@ -1,0 +1,14 @@
+{
+  "id": "settings-list",
+  "title": "Settings with list",
+  "category": "interface",
+  "tags": [
+    "preferences list",
+    "preferences contents",
+    "all preferences",
+    "preferences index",
+    "options list",
+    "options contents"
+  ],
+  "shapes": [{ "part": "settings" }, { "part": "badge-list" }]
+}

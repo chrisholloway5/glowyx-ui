@@ -1,0 +1,14 @@
+{
+  "id": "globe-star",
+  "title": "Globe with star",
+  "category": "connectivity",
+  "tags": [
+    "favorite website",
+    "featured website",
+    "best website",
+    "rate website",
+    "favorite internet",
+    "featured internet"
+  ],
+  "shapes": [{ "part": "globe" }, { "part": "badge-star" }]
+}

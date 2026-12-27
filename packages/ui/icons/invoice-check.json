@@ -1,0 +1,16 @@
+{
+  "id": "invoice-check",
+  "title": "Invoice with check",
+  "category": "billing",
+  "tags": [
+    "invoice paid",
+    "paid invoice",
+    "bill done",
+    "approved bill",
+    "confirmed bill",
+    "bill complete",
+    "invoice done",
+    "approved invoice"
+  ],
+  "shapes": [{ "part": "invoice-beside" }, { "part": "badge-check" }]
+}

@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { fixture } from "../support.js";
+import { needs } from "./engines.js";
 
 const open = fixture("../items/use-keyboard-inset.fixture", "body{margin:0}");
 
@@ -55,7 +56,8 @@ test("the bar and the tabs change in the same picture", async ({ page }) => {
   expect(pictures).toEqual(["0px false", "300px true"]);
 });
 
-test("zooming in with two fingers leaves the bar alone", async ({ page }) => {
+test("zooming in with two fingers leaves the bar alone", async ({ page, browserName }) => {
+  needs("a page zoomed by two fingers", browserName);
   await open(page);
   await expect(page.getByTestId("tabs")).toBeVisible();
   const devtools = await page.context().newCDPSession(page);

@@ -3,17 +3,18 @@
 import { useEffect, useInsertionEffect, useMemo, useState } from "react";
 import type { QueryCondition } from "../lib/query-conditions.js";
 import {
+  arrangeColumns,
   type DataColumn,
   type DataTableState,
   defaultTableState,
   filterRows,
-  leafColumns,
   pageCountOf,
   pageRows as rowsOfPage,
   searchRows,
   sortRows,
   type TableSnapshot,
 } from "../lib/table-model.js";
+import { useHydrated } from "./use-hydrated.js";
 
 /** What a bundler puts in: a copied file must compile without Node's types. */
 declare const process: { env: { NODE_ENV?: string } };
@@ -64,6 +65,8 @@ export interface UseDataTableOptions<Row> {
  * changed, and the same one when nothing did. The functions are always the same ones.
  */
 export interface DataTableModel<Row> extends TableSnapshot<Row> {
+  /** What the table began with, and `reset` goes back to. */
+  defaultState: DataTableState;
   mode: "client" | "server";
   selectionMode: "none" | "single" | "multiple";
   /** The rows as they were given. */
@@ -220,25 +223,14 @@ const sameColumns = (a: readonly object[], b: readonly object[]): boolean =>
   a.length === b.length &&
   a.every((column, i) => column === b[i] || sameColumn(column, b[i] as object));
 
-/** The columns that are drawn: those pinned to the start, the others as people arranged them, those pinned to the end. */
+/** The columns that are drawn, in their order. */
 function arrange<Row>(
   columns: readonly DataColumn<Row>[],
-  { hidden, order, pinned }: DataTableState,
+  state: DataTableState,
 ): readonly DataColumn<Row>[] {
-  const leaves = leafColumns(columns);
-  const find = (id: string) => leaves.filter((column) => column.id === id).slice(0, 1);
-  const arranged = [...new Set(order)].flatMap(find);
-  leaves.forEach((column, i) => {
-    if (arranged.includes(column)) return;
-    // A column that came later stands behind the one that it follows by itself.
-    const before = leaves[i - 1];
-    arranged.splice(before ? arranged.indexOf(before) + 1 : 0, 0, column);
-  });
-  const start = [...new Set(pinned.start)].flatMap(find);
-  const end = [...new Set(pinned.end)].flatMap(find).filter((column) => !start.includes(column));
-  const middle = arranged.filter((column) => !start.includes(column) && !end.includes(column));
+  const { start, middle, end } = arrangeColumns(columns, state);
   return [...start, ...middle, ...end].filter(
-    ({ id, hideable }) => hideable === false || !hidden.includes(id),
+    ({ id, hideable }) => hideable === false || !state.hidden.includes(id),
   );
 }
 
@@ -548,11 +540,13 @@ export function useDataTable<Row>(options: UseDataTableOptions<Row>): DataTableM
   const locale = useKept(options.locale, (last, next) =>
     String(last) === String(next) ? last : next,
   );
-  const found = useMemo(
-    () =>
-      onServer ? rows : searchRows(filterRows(rows, columns, filters), columns, search, { locale }),
-    [onServer, rows, columns, filters, search, locale],
-  );
+  // A server doesn't know the reader's time zone, so both begin with the same one, as the cells do.
+  const timeZone = useHydrated() ? undefined : "UTC";
+  const found = useMemo(() => {
+    if (onServer) return rows;
+    const met = filterRows(rows, columns, filters, { timeZone });
+    return searchRows(met, columns, search, { locale, timeZone });
+  }, [onServer, rows, columns, filters, search, locale, timeZone]);
   const matchingRows = useMemo(
     () => (onServer ? found : sortRows(found, columns, sort, { locale })),
     [onServer, found, columns, sort, locale],
@@ -625,6 +619,7 @@ export function useDataTable<Row>(options: UseDataTableOptions<Row>): DataTableM
     const has = (id: string) => chosen.has(id) || (allMatching && !isLocked(id));
     const count = pageIds.filter(has).length;
     return {
+      defaultState: start,
       mode,
       selectionMode,
       rows,
@@ -642,6 +637,7 @@ export function useDataTable<Row>(options: UseDataTableOptions<Row>): DataTableM
       ...setters,
     };
   }, [
+    start,
     mode,
     selectionMode,
     rows,

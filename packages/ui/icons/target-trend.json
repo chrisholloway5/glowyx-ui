@@ -1,0 +1,14 @@
+{
+  "id": "target-trend",
+  "title": "Target with line going up",
+  "category": "charts",
+  "tags": [
+    "goal growth",
+    "rising goal",
+    "goal trend",
+    "goal performance",
+    "objective growth",
+    "rising objective"
+  ],
+  "shapes": [{ "part": "target" }, { "part": "badge-trend" }]
+}

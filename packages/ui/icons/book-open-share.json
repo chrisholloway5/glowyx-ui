@@ -1,0 +1,14 @@
+{
+  "id": "book-open-share",
+  "title": "Open book with arrow out",
+  "category": "education",
+  "tags": [
+    "share reading",
+    "open reading",
+    "export reading",
+    "external reading",
+    "share story",
+    "open story"
+  ],
+  "shapes": [{ "part": "book-open" }, { "part": "badge-arrow-out" }]
+}

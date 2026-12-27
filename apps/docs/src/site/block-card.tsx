@@ -26,7 +26,7 @@ function Shot({ id, width, className }: { id: string; width: Width; className?: 
   ));
 }
 
-/** The pictures of a template on one screen, or before we know which, those of both that it may be. */
+/** The pictures of a section on one screen, or before we know which, those of both that it may be. */
 function Pictures({
   row: { id, pictures },
   screen,
@@ -49,7 +49,7 @@ function Pictures({
   });
 }
 
-/** A template on the screen that is chosen, with its name and its sentence. All of it is one link. */
+/** A section on the screen that is chosen, with its name and its sentence. All of it is one link. */
 export function TemplateCard({
   row,
   screen,

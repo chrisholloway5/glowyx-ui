@@ -1,0 +1,14 @@
+{
+  "id": "sign-goggles",
+  "title": "Wear safety goggles",
+  "category": "signs",
+  "tags": ["must", "protect", "eyes", "glasses"],
+  "shapes": [
+    { "role": "body", "circle": [12, 12, 9.75] },
+    {
+      "role": "dot",
+      "path": "M6 10.75a1.25 1.25 0 0 1 1.25-1.25h9.5A1.25 1.25 0 0 1 18 10.75v2a2.25 2.25 0 0 1-2.25 2.25h-1.5c-1 0-1.25-1.25-2.25-1.25S10.75 15 9.75 15h-1.5A2.25 2.25 0 0 1 6 12.75z"
+    }
+  ],
+  "allow": { "lucide": "a ring is all the two have in common" }
+}

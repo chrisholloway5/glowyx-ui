@@ -1,0 +1,7 @@
+{
+  "id": "calendar-day-10",
+  "title": "10th of the month",
+  "category": "time",
+  "tags": ["10", "day 10", "date 10", "10th day"],
+  "shapes": [{ "part": "calendar" }, { "role": "cut", "letters": ["10", 12, 12.75] }]
+}

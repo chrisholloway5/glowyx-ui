@@ -1,0 +1,14 @@
+{
+  "id": "bag-star",
+  "title": "Shopping bag with star",
+  "category": "commerce",
+  "tags": [
+    "favorite purchase",
+    "featured purchase",
+    "best purchase",
+    "rate purchase",
+    "favorite order",
+    "featured order"
+  ],
+  "shapes": [{ "part": "bag" }, { "part": "badge-star" }]
+}

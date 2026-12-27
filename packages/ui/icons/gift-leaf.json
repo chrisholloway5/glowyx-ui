@@ -1,0 +1,17 @@
+{
+  "id": "gift-leaf",
+  "title": "Gift with leaf",
+  "category": "offers",
+  "tags": [
+    "green present",
+    "eco present",
+    "sustainable present",
+    "natural present",
+    "green gift",
+    "eco gift"
+  ],
+  "shapes": [{ "part": "gift" }, { "part": "badge-leaf" }],
+  "allow": {
+    "weight": "the badge weighs more than the thing, which stays clear beside it at 16 px"
+  }
+}

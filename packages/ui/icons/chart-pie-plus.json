@@ -1,0 +1,14 @@
+{
+  "id": "chart-pie-plus",
+  "title": "Pie chart with plus",
+  "category": "charts",
+  "tags": [
+    "add pie chart",
+    "new pie chart",
+    "create pie chart",
+    "extra pie chart",
+    "add share of total",
+    "new share of total"
+  ],
+  "shapes": [{ "part": "chart-pie" }, { "part": "badge-plus" }]
+}

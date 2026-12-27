@@ -1,0 +1,9 @@
+{
+  "id": "sneaker",
+  "title": "Sneaker",
+  "category": "fashion",
+  "names": ["shoe", "trainers"],
+  "shapes": [{ "part": "sneaker-beside" }],
+  "badges": ["plus", "check", "x", "alert", "dollar", "star", "percent", "heart", "user"],
+  "corner": "top"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "bookmark-list",
+  "title": "Bookmark with list",
+  "category": "favorites",
+  "tags": [
+    "saved item list",
+    "saved item contents",
+    "all saved item",
+    "saved item index",
+    "reading list list",
+    "reading list contents"
+  ],
+  "shapes": [{ "part": "bookmark" }, { "part": "badge-list", "inside": true, "move": [-6.75, -9] }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "fuel-x",
+  "title": "Fuel pump with cross",
+  "category": "roads",
+  "tags": [
+    "delete petrol",
+    "cancel petrol",
+    "petrol failed",
+    "close petrol",
+    "delete gas station",
+    "cancel gas station"
+  ],
+  "shapes": [{ "part": "fuel" }, { "part": "badge-cross" }]
+}

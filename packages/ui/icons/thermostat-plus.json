@@ -1,0 +1,14 @@
+{
+  "id": "thermostat-plus",
+  "title": "Thermostat with plus",
+  "category": "appliances",
+  "tags": [
+    "add thermostat",
+    "new thermostat",
+    "create thermostat",
+    "extra thermostat",
+    "add room temperature",
+    "new room temperature"
+  ],
+  "shapes": [{ "part": "thermostat" }, { "part": "badge-plus" }]
+}

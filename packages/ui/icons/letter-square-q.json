@@ -1,0 +1,10 @@
+{
+  "id": "letter-square-q",
+  "title": "Letter Q in a square",
+  "category": "letters",
+  "tags": ["q", "letter q", "key q", "grade q"],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 3.75, 16.5, 16.5, 3.75] },
+    { "role": "cut", "letters": ["Q", 12, 8.25, 7.5] }
+  ]
+}

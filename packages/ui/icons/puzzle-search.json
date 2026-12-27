@@ -1,0 +1,14 @@
+{
+  "id": "puzzle-search",
+  "title": "Puzzle piece search",
+  "category": "development",
+  "tags": [
+    "find extension",
+    "look for extension",
+    "browse extension",
+    "extension lookup",
+    "find plugin",
+    "look for plugin"
+  ],
+  "shapes": [{ "part": "puzzle" }, { "part": "badge-search" }]
+}

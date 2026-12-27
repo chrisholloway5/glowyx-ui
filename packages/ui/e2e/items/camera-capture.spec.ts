@@ -1,14 +1,12 @@
 import { expect, type Page, test } from "@playwright/test";
+import { devices } from "./devices.js";
+import { needs } from "./engines.js";
 import { itemPage } from "./page.js";
 
 const { open } = itemPage("camera-capture");
 
-// Chromium's own two cameras, which show a clock, and a yes to every question for them.
-test.use({
-  launchOptions: {
-    args: ["--use-fake-device-for-media-stream=device-count=2", "--use-fake-ui-for-media-stream"],
-  },
-});
+test.use(devices(2));
+test.beforeEach(({ browserName }) => needs("a camera", browserName));
 
 const press = (page: Page, name: string) => page.getByRole("button", { name, exact: true }).click();
 const states = (page: Page) =>
@@ -56,7 +54,8 @@ test("a photo from the camera is sent with the form as a file, cut to the guide"
   await expect(page.getByTestId("sent")).toHaveText("1 photo.jpg image/jpeg true true");
 });
 
-test("one camera at a time, and none once it is hidden", async ({ page }) => {
+test("one camera at a time, and none once it is hidden", async ({ page, browserName }) => {
+  needs("two cameras", browserName);
   await open(page, "Hidden");
   await press(page, "Start camera");
   await press(page, "Switch camera");

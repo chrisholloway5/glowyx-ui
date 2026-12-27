@@ -1,0 +1,14 @@
+{
+  "id": "star-pencil",
+  "title": "Star edit",
+  "category": "favorites",
+  "tags": [
+    "edit favorite",
+    "change favorite",
+    "rename favorite",
+    "write favorite",
+    "edit rating",
+    "change rating"
+  ],
+  "shapes": [{ "part": "star" }, { "part": "badge-pencil" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "cube-code",
+  "title": "Cube with angle brackets",
+  "category": "design",
+  "tags": [
+    "3d model code",
+    "3d model source",
+    "embed 3d model",
+    "developer 3d model",
+    "object code",
+    "object source"
+  ],
+  "shapes": [{ "part": "cube" }, { "part": "badge-code" }]
+}

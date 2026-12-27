@@ -1,0 +1,14 @@
+{
+  "id": "contact-book-alert",
+  "title": "Contact book with alert",
+  "category": "people",
+  "tags": [
+    "contacts warning",
+    "contacts problem",
+    "contacts error",
+    "check contacts",
+    "address book warning",
+    "address book problem"
+  ],
+  "shapes": [{ "part": "contact-book" }, { "part": "badge-alert" }]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "shape-hexagonal-prism",
+  "title": "Hexagonal prism",
+  "category": "shapes",
+  "tags": ["six-sided solid", "geometry", "figure", "polygon", "form"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [
+        [2.25, 6],
+        [6.75, 2.25],
+        [17.25, 2.25],
+        [21.75, 6],
+        [21.75, 18],
+        [17.25, 21.75],
+        [6.75, 21.75],
+        [2.25, 18]
+      ],
+      "close": true,
+      "r": 0.75
+    },
+    { "role": "cut", "points": [[2.25, 6], [6.75, 9.75], [17.25, 9.75], [21.75, 6]] },
+    { "role": "cut", "line": [6.75, 9.75, 6.75, 21.75] },
+    { "role": "cut", "line": [17.25, 9.75, 17.25, 21.75] }
+  ]
+}

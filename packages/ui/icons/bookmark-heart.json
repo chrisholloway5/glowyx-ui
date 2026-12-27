@@ -1,0 +1,14 @@
+{
+  "id": "bookmark-heart",
+  "title": "Bookmark with heart",
+  "category": "favorites",
+  "tags": [
+    "loved saved item",
+    "liked saved item",
+    "saved item wishlist",
+    "health saved item",
+    "loved reading list",
+    "liked reading list"
+  ],
+  "shapes": [{ "part": "bookmark" }, { "part": "badge-heart", "inside": true, "move": [-6.75, -9] }]
+}

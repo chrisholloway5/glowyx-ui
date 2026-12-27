@@ -182,8 +182,9 @@ describe("Reactions", () => {
 
   it.each(["pill", "plain"] as const)("marks one's own with a line, too: %s", (variant) => {
     render(<Row variant={variant} />);
-    expect(reaction("Love")).toHaveClass("border-primary");
-    expect(reaction("Like")).not.toHaveClass("border-primary");
+    const line = "border-(color:--glowyx-reactions-fill,--theme(--color-primary))";
+    expect(reaction("Love")).toHaveClass(line);
+    expect(reaction("Like")).not.toHaveClass(line);
   });
 
   it("has no buttons without onToggle, and is not there when nobody has reacted", () => {
@@ -300,6 +301,20 @@ describe("ReactionButton", () => {
     expect(onPressedChange).not.toHaveBeenCalled();
     fireEvent.click(button, { detail: 1 });
     expect(onPressedChange).toHaveBeenCalledWith(true);
+    vi.useRealTimers();
+  });
+
+  it("hides the names again when a finger touches something else", () => {
+    vi.useFakeTimers();
+    render(<ReactionButton symbol="👍" name="Like" count={1} people={["Ana Silva"]} />);
+    const names = () => document.querySelector("[data-slot=tooltip-content][data-open]");
+    const button = reaction("Like");
+    fireEvent.pointerDown(button, { pointerType: "touch" });
+    act(() => void vi.advanceTimersByTime(500));
+    fireEvent.pointerUp(button, { pointerType: "touch" });
+    expect(names()).not.toBeNull();
+    fireEvent.pointerDown(document.body, { pointerType: "touch" });
+    expect(names()).toBeNull();
     vi.useRealTimers();
   });
 });

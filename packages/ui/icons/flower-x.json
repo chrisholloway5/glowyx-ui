@@ -1,0 +1,14 @@
+{
+  "id": "flower-x",
+  "title": "Flower with cross",
+  "category": "plants",
+  "tags": [
+    "delete flower",
+    "cancel flower",
+    "flower failed",
+    "close flower",
+    "delete blossom",
+    "cancel blossom"
+  ],
+  "shapes": [{ "part": "flower" }, { "part": "badge-cross" }]
+}

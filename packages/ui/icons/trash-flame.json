@@ -1,0 +1,7 @@
+{
+  "id": "trash-flame",
+  "title": "Trash with flame",
+  "category": "interface",
+  "tags": ["hot trash", "trash heat", "popular trash", "trending trash", "hot bin", "bin heat"],
+  "shapes": [{ "part": "bin" }, { "part": "badge-flame", "inside": true, "move": [-6.75, -4.5] }]
+}

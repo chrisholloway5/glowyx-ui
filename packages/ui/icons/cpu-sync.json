@@ -1,0 +1,17 @@
+{
+  "id": "cpu-sync",
+  "title": "Processor with round arrow",
+  "category": "hardware",
+  "tags": [
+    "refresh processor",
+    "sync processor",
+    "update processor",
+    "renew processor",
+    "refresh chip",
+    "sync chip"
+  ],
+  "shapes": [
+    { "part": "chip" },
+    { "part": "badge-sync", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

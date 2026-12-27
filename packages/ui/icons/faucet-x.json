@@ -1,0 +1,14 @@
+{
+  "id": "faucet-x",
+  "title": "Faucet with cross",
+  "category": "bathroom",
+  "tags": [
+    "delete tap",
+    "cancel tap",
+    "tap failed",
+    "close tap",
+    "delete water tap",
+    "cancel water tap"
+  ],
+  "shapes": [{ "part": "faucet-beside" }, { "part": "badge-cross" }]
+}

@@ -22,9 +22,9 @@ import { useMoney } from "../../hooks/use-money.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { cardClasses } from "../../lib/card-classes.js";
+import { LatePopover } from "../../lib/late-popover.js";
 import { type MoneyAmount, sumMoney } from "../../lib/money.js";
 import { Button } from "./button.js";
-import { Popover, PopoverContent, PopoverTrigger } from "./popover.js";
 import { Price } from "./price.js";
 
 type MaybeAmount = MoneyAmount | null | undefined;
@@ -161,18 +161,24 @@ export interface OrderSummaryOwnProps {
 export type OrderSummaryProps = OrderSummaryOwnProps & PartProps<"section">;
 
 const variantClasses: Record<Variant, string> = {
-  card: cn(cardClasses, "gap-4 p-5 [--glowyx-cart-line-surface:var(--card)]"),
+  card: cn(
+    cardClasses,
+    "gap-4 p-(--glowyx-order-summary-pad,--spacing(5)) [--glowyx-cart-line-surface:var(--card)]",
+  ),
   plain: "flex min-w-0 flex-col gap-4 text-foreground",
   receipt:
     "isolate flex min-w-0 flex-col gap-4 px-5 pt-6 pb-8 text-card-foreground [--glowyx-cart-line-surface:var(--card)]",
 };
 
-/** Folded, only the bar is left. Without a header nothing could unfold it, so nothing is hidden. */
+/**
+ * Folded, only the bar is left. Without a header nothing could unfold it, so nothing is hidden, and nothing
+ * is on paper either: a sheet is as narrow as a phone, and nobody can press on it.
+ */
 const foldedClasses = {
   phone:
-    "max-md:has-[>[data-slot=order-summary-header]]:[&>:not([data-slot=order-summary-header],[data-stays],[data-slot=announcer])]:hidden",
+    "not-print:max-md:has-[>[data-slot=order-summary-header]]:[&>:not([data-slot=order-summary-header],[data-stays],[data-slot=announcer])]:hidden",
   always:
-    "has-[>[data-slot=order-summary-header]]:[&>:not([data-slot=order-summary-header],[data-stays],[data-slot=announcer])]:hidden",
+    "not-print:has-[>[data-slot=order-summary-header]]:[&>:not([data-slot=order-summary-header],[data-stays],[data-slot=announcer])]:hidden",
 };
 
 /**
@@ -344,12 +350,14 @@ function EitherWay({ sure, estimated }: { sure: string; estimated: string }) {
       <span
         data-slot="order-summary-sure"
         className="group-has-[[data-estimated]]/order-summary:hidden"
+        suppressHydrationWarning
       >
         {sure}
       </span>
       <span
         data-slot="order-summary-estimated"
         className="hidden group-has-[[data-estimated]]/order-summary:inline"
+        suppressHydrationWarning
       >
         {estimated}
       </span>
@@ -405,8 +413,9 @@ export const OrderSummaryHeader = forwardRef<HTMLElement, OrderSummaryHeaderProp
                   data-slot="order-summary-bar"
                   aria-expanded={open}
                   onClick={toggle}
-                  // As large as the finger wants it, and no higher in the card for it.
-                  className="relative -mx-2 -my-2.5 flex min-h-11 w-[calc(100%+1rem)] cursor-(--glowyx-cursor-action,pointer) items-center gap-x-2 rounded-md px-2 text-start focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
+                  // As large as the finger wants it, and no higher in the card for it. Where a long title
+                  // or large text leaves no room for the total beside it, that goes below.
+                  className="relative -mx-2 -my-2.5 flex min-h-11 w-[calc(100%+1rem)] cursor-(--glowyx-cursor-action,pointer) flex-wrap content-center items-center gap-x-2 rounded-md px-2 py-2 text-start focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
                 >
                   <span
                     id={collapsible === "always" ? titleId : undefined}
@@ -419,7 +428,7 @@ export const OrderSummaryHeader = forwardRef<HTMLElement, OrderSummaryHeaderProp
                     aria-hidden="true"
                     data-slot="order-summary-chevron"
                     className={cn(
-                      "size-4 shrink-0 text-muted-foreground transition-transform duration-150 motion-reduce:transition-none",
+                      "size-4 shrink-0 text-muted-foreground transition-transform duration-150 motion-reduce:transition-none print:hidden",
                       open && "rotate-180",
                     )}
                   />
@@ -437,7 +446,9 @@ export const OrderSummaryHeader = forwardRef<HTMLElement, OrderSummaryHeaderProp
                         data-slot="order-summary-bar-total"
                         className={cn("ms-auto whitespace-nowrap", figureClasses)}
                       >
-                        <bdi data-slot="order-summary-bar-amount">{amount}</bdi>
+                        <bdi data-slot="order-summary-bar-amount" suppressHydrationWarning>
+                          {amount}
+                        </bdi>
                       </span>
                     </>
                   )}
@@ -483,7 +494,12 @@ export const OrderSummaryRows = forwardRef<HTMLElement, OrderSummaryRowsProps>(
     return usePart(
       "dl",
       "order-summary-rows",
-      cn("m-0 flex min-w-0 flex-col", size === "sm" ? "gap-2" : "gap-2.5"),
+      cn(
+        "m-0 flex min-w-0 flex-col",
+        size === "sm"
+          ? "gap-(--glowyx-order-summary-gap,--spacing(2))"
+          : "gap-(--glowyx-order-summary-gap,--spacing(2.5))",
+      ),
       props,
       ref,
     );
@@ -597,26 +613,25 @@ export const OrderSummaryRow = forwardRef<HTMLElement, OrderSummaryRowProps>(
                 labelText
               )}
               {hint != null && hint !== false && (
-                <Popover>
-                  <PopoverTrigger
-                    render={
-                      <Button
-                        data-slot="order-summary-row-info"
-                        variant="ghost"
-                        size="icon-xs"
-                        aria-label={about}
-                        className="-my-1 ms-0.5 align-middle text-muted-foreground"
-                      >
-                        <InfoIcon data-slot="order-summary-row-info-icon" />
-                      </Button>
-                    }
-                  />
-                  <PopoverContent aria-label={about} className="w-64 p-3 text-sm">
-                    <div data-slot="order-summary-row-hint" className="wrap-anywhere">
-                      {hint}
-                    </div>
-                  </PopoverContent>
-                </Popover>
+                <LatePopover
+                  aria-label={about}
+                  className="w-64 p-3 text-sm"
+                  trigger={
+                    <Button
+                      data-slot="order-summary-row-info"
+                      variant="ghost"
+                      size="icon-xs"
+                      aria-label={about}
+                      className="-my-1 ms-0.5 align-middle text-muted-foreground"
+                    >
+                      <InfoIcon data-slot="order-summary-row-info-icon" />
+                    </Button>
+                  }
+                >
+                  <div data-slot="order-summary-row-hint" className="wrap-anywhere">
+                    {hint}
+                  </div>
+                </LatePopover>
               )}
             </dt>
             <dd
@@ -638,7 +653,11 @@ export const OrderSummaryRow = forwardRef<HTMLElement, OrderSummaryRowProps>(
                     (isFree ? (
                       words.free
                     ) : (
-                      <bdi data-slot="order-summary-amount" className="whitespace-nowrap">
+                      <bdi
+                        data-slot="order-summary-amount"
+                        className="whitespace-nowrap"
+                        suppressHydrationWarning
+                      >
                         {format(amount)}
                       </bdi>
                     ))))}
@@ -744,6 +763,7 @@ export const OrderSummaryTotal = forwardRef<HTMLElement, OrderSummaryTotalProps>
               <dd
                 data-slot="order-summary-tax"
                 className="m-0 basis-full text-muted-foreground text-xs leading-4 tabular-nums"
+                suppressHydrationWarning
               >
                 {words.tax(format(tax))}
               </dd>

@@ -1,0 +1,38 @@
+{
+  "id": "luggage",
+  "title": "Luggage",
+  "category": "travel",
+  "names": ["suitcase", "baggage"],
+  "shapes": [{ "part": "luggage-blank" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "pin",
+    "minus",
+    "zap",
+    "search",
+    "percent",
+    "clock",
+    "snow",
+    "user",
+    "medical"
+  ],
+  "own": {
+    "check": {
+      "tags": [
+        "baggage check",
+        "suitcase done",
+        "approved suitcase",
+        "confirmed suitcase",
+        "suitcase complete",
+        "baggage done",
+        "counter",
+        "airport",
+        "tag"
+      ]
+    }
+  },
+  "inside": [12, 13.5, 1.25]
+}

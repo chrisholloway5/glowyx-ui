@@ -1,0 +1,17 @@
+{
+  "id": "ceiling-lamp-alert",
+  "title": "Ceiling lamp with alert",
+  "category": "furniture",
+  "tags": [
+    "light warning",
+    "light problem",
+    "light error",
+    "check light",
+    "lamp warning",
+    "lamp problem"
+  ],
+  "shapes": [
+    { "part": "ceiling-lamp-beside" },
+    { "part": "badge-alert", "clear": 0, "move": [-6.75, 0] }
+  ]
+}

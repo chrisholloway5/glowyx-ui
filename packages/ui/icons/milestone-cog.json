@@ -1,0 +1,15 @@
+{
+  "id": "milestone-cog",
+  "title": "Milestone settings",
+  "category": "work",
+  "tags": [
+    "milestone settings",
+    "configure milestone",
+    "manage milestone",
+    "milestone options",
+    "checkpoint settings",
+    "configure checkpoint"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "milestone" }, { "part": "badge-gear" }]
+}

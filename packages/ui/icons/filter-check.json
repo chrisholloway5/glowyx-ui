@@ -1,0 +1,14 @@
+{
+  "id": "filter-check",
+  "title": "Filter with check",
+  "category": "interface",
+  "tags": [
+    "funnel done",
+    "approved funnel",
+    "confirmed funnel",
+    "funnel complete",
+    "filters done",
+    "approved filters"
+  ],
+  "shapes": [{ "part": "filter" }, { "part": "badge-check" }]
+}

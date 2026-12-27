@@ -1,0 +1,11 @@
+{
+  "id": "relation-many",
+  "title": "Relation to many",
+  "category": "diagrams",
+  "tags": ["entity relationship", "er diagram", "crow's foot", "database design"],
+  "shapes": [
+    { "role": "line", "line": [2.25, 12, 20.25, 12] },
+    { "role": "line", "line": [20.25, 3.75, 20.25, 20.25] },
+    { "role": "line", "points": [[20.25, 6], [14.25, 12], [20.25, 18]] }
+  ]
+}

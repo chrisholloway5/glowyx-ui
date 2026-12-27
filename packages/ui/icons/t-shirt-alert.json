@@ -1,0 +1,17 @@
+{
+  "id": "t-shirt-alert",
+  "title": "T-shirt with alert",
+  "category": "fashion",
+  "tags": [
+    "clothes warning",
+    "clothes problem",
+    "clothes error",
+    "check clothes",
+    "shirt warning",
+    "shirt problem"
+  ],
+  "shapes": [
+    { "part": "t-shirt-blank" },
+    { "part": "badge-alert", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

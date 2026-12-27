@@ -42,14 +42,14 @@ const sizes = {
 
 const markerSizes = {
   small: {
-    sm: "[--glowyx-timeline-marker:0.625rem]",
-    md: "[--glowyx-timeline-marker:0.75rem]",
-    lg: "[--glowyx-timeline-marker:0.875rem]",
+    sm: "[--glowyx-timeline-marker:var(--glowyx-timeline-mark-size,0.625rem)]",
+    md: "[--glowyx-timeline-marker:var(--glowyx-timeline-mark-size,0.75rem)]",
+    lg: "[--glowyx-timeline-marker:var(--glowyx-timeline-mark-size,0.875rem)]",
   },
   icon: {
-    sm: "[--glowyx-timeline-marker:1.5rem]",
-    md: "[--glowyx-timeline-marker:1.75rem]",
-    lg: "[--glowyx-timeline-marker:2.25rem]",
+    sm: "[--glowyx-timeline-marker:var(--glowyx-timeline-mark-size,1.5rem)]",
+    md: "[--glowyx-timeline-marker:var(--glowyx-timeline-mark-size,1.75rem)]",
+    lg: "[--glowyx-timeline-marker:var(--glowyx-timeline-mark-size,2.25rem)]",
   },
 };
 
@@ -211,11 +211,11 @@ export type TimelineItemProps = TimelineItemOwnProps & PartProps<"li">;
 const itemClasses = {
   base: "relative grid min-w-0 data-[state=upcoming]:text-muted-foreground",
   line: cn(
-    "after:pointer-events-none after:absolute after:border-border last:after:hidden data-[state=done]:after:border-primary",
+    "after:pointer-events-none after:absolute after:border-border last:after:hidden data-[state=done]:after:border-(color:--glowyx-timeline-done-fill,--theme(--color-primary))",
     "after:[border-style:var(--glowyx-timeline-line)] after:[print-color-adjust:exact]",
   ),
   vertical: cn(
-    "[[data-orientation=vertical]>&]:gap-x-3 [[data-orientation=vertical]>&]:not-last:pb-6",
+    "[[data-orientation=vertical]>&]:gap-x-3 [[data-orientation=vertical]>&]:not-last:pb-(--glowyx-timeline-gap,--spacing(6))",
     // From this marker to the next one, which hangs as low as this one does.
     // Only the widths: Tailwind's border-s-2 would set the style of the line too.
     "[[data-orientation=vertical]>&]:after:[border-block-width:0] [[data-orientation=vertical]>&]:after:[border-inline-width:2px_0]",
@@ -237,7 +237,7 @@ const itemClasses = {
     "@min-[40rem]/timeline:[[data-align=alternate]>&]:after:start-[calc(50%-1px)]",
   ),
   horizontal: cn(
-    "[[data-orientation=horizontal]>&]:snap-start [[data-orientation=horizontal]>&]:grid-rows-[auto_1fr] [[data-orientation=horizontal]>&]:gap-y-2.5 [[data-orientation=horizontal]>&]:not-last:pe-6",
+    "[[data-orientation=horizontal]>&]:snap-start [[data-orientation=horizontal]>&]:grid-rows-[auto_1fr] [[data-orientation=horizontal]>&]:gap-y-2.5 [[data-orientation=horizontal]>&]:not-last:pe-(--glowyx-timeline-gap,--spacing(6))",
     "[[data-orientation=horizontal]>&]:after:[border-block-width:2px_0] [[data-orientation=horizontal]>&]:after:[border-inline-width:0]",
     "[[data-orientation=horizontal]>&]:after:top-[calc(var(--glowyx-timeline-marker)/2-1px)]",
     "[[data-orientation=horizontal]>&]:after:start-[calc(var(--glowyx-timeline-marker)+0.25rem)] [[data-orientation=horizontal]>&]:after:end-1",
@@ -285,8 +285,8 @@ const markerClasses = {
   ),
   states: cn(
     "[--glowyx-timeline-edge:var(--input)] [--glowyx-timeline-fill:var(--input)] [--glowyx-timeline-ink:var(--muted-foreground)]",
-    "[[data-state=done]>&]:[--glowyx-timeline-edge:var(--primary)] [[data-state=done]>&]:[--glowyx-timeline-fill:var(--primary)] [[data-state=done]>&]:[--glowyx-timeline-ink:var(--primary-foreground)]",
-    "[[data-state=current]>&]:[--glowyx-timeline-edge:var(--primary)] [[data-state=current]>&]:[--glowyx-timeline-fill:transparent] [[data-state=current]>&]:[--glowyx-timeline-ink:var(--primary)]",
+    "[[data-state=done]>&]:[--glowyx-timeline-edge:var(--glowyx-timeline-done-fill,var(--primary))] [[data-state=done]>&]:[--glowyx-timeline-fill:var(--glowyx-timeline-done-fill,var(--primary))] [[data-state=done]>&]:[--glowyx-timeline-ink:var(--primary-foreground)]",
+    "[[data-state=current]>&]:[--glowyx-timeline-edge:var(--glowyx-timeline-done-fill,var(--primary))] [[data-state=current]>&]:[--glowyx-timeline-fill:transparent] [[data-state=current]>&]:[--glowyx-timeline-ink:var(--primary)]",
     "[[data-state=current]>&]:shadow-[0_0_0_0.1875rem_color-mix(in_oklab,var(--primary)_22%,transparent),0_0_1rem_color-mix(in_oklab,var(--primary)_calc(var(--glow-dark,0)*45%),transparent)]",
     "[[data-state=upcoming]>&]:[--glowyx-timeline-fill:transparent]",
     "[[data-state=error]>&]:[--glowyx-timeline-edge:var(--destructive)] [[data-state=error]>&]:[--glowyx-timeline-fill:var(--destructive)] [[data-state=error]>&]:[--glowyx-timeline-ink:var(--destructive-foreground)]",

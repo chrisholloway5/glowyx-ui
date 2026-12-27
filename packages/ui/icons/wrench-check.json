@@ -1,0 +1,14 @@
+{
+  "id": "wrench-check",
+  "title": "Wrench with check",
+  "category": "tools",
+  "tags": [
+    "repair done",
+    "approved repair",
+    "confirmed repair",
+    "repair complete",
+    "maintenance done",
+    "approved maintenance"
+  ],
+  "shapes": [{ "part": "wrench" }, { "part": "badge-check" }]
+}

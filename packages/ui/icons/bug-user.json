@@ -1,0 +1,7 @@
+{
+  "id": "bug-user",
+  "title": "Bug with person",
+  "category": "development",
+  "tags": ["my bug", "assigned bug", "bug owner", "personal bug", "my defect", "assigned defect"],
+  "shapes": [{ "part": "bug" }, { "part": "badge-user" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "scanner-sync",
+  "title": "Scanner with round arrow",
+  "category": "hardware",
+  "tags": [
+    "refresh scanner",
+    "sync scanner",
+    "update scanner",
+    "renew scanner",
+    "refresh scan",
+    "sync scan"
+  ],
+  "shapes": [{ "part": "scanner" }, { "part": "badge-sync" }]
+}

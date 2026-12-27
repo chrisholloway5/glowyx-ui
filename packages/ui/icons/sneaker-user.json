@@ -1,0 +1,17 @@
+{
+  "id": "sneaker-user",
+  "title": "Sneaker with person",
+  "category": "fashion",
+  "tags": [
+    "my shoe",
+    "assigned shoe",
+    "shoe owner",
+    "personal shoe",
+    "my trainers",
+    "assigned trainers"
+  ],
+  "shapes": [
+    { "part": "sneaker-beside" },
+    { "part": "badge-user", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

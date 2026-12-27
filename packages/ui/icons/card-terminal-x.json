@@ -1,0 +1,14 @@
+{
+  "id": "card-terminal-x",
+  "title": "Card terminal with cross",
+  "category": "payments",
+  "tags": [
+    "delete card reader",
+    "cancel card reader",
+    "card reader failed",
+    "close card reader",
+    "delete payment terminal",
+    "cancel payment terminal"
+  ],
+  "shapes": [{ "part": "card-terminal" }, { "part": "badge-cross" }]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "file-dxf",
+  "title": "DXF file",
+  "category": "files",
+  "tags": ["drawing exchange", "laser cutter", "plan", "vector"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["DXF", 12, 14.25] }]
+}

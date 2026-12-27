@@ -1,0 +1,14 @@
+{
+  "id": "cloud-play",
+  "title": "Cloud with play",
+  "category": "cloud",
+  "tags": [
+    "start hosting",
+    "run hosting",
+    "play hosting",
+    "resume hosting",
+    "start online storage",
+    "run online storage"
+  ],
+  "shapes": [{ "part": "cloud" }, { "part": "badge-play" }]
+}

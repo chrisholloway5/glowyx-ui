@@ -1,0 +1,18 @@
+{
+  "id": "sailboat-check",
+  "title": "Sailboat with check",
+  "category": "marine",
+  "tags": [
+    "sailing boat done",
+    "approved sailing boat",
+    "confirmed sailing boat",
+    "sailing boat complete",
+    "yacht done",
+    "approved yacht"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "sailboat-beside" },
+    { "part": "badge-check", "clear": 0, "move": [-1.5, -10.5] }
+  ]
+}

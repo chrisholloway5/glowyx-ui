@@ -67,10 +67,10 @@ const widths: Record<Size, Record<Thickness, number>> = {
 
 const sizeClasses: Record<Size, string> = {
   xs: "w-4",
-  sm: "w-6",
-  md: "w-10 text-[0.6875rem]",
-  lg: "w-16 text-sm",
-  xl: "w-24 text-xl",
+  sm: "w-(--glowyx-circular-progress-size,--spacing(6))",
+  md: "w-(--glowyx-circular-progress-size,--spacing(10)) text-[0.6875rem]",
+  lg: "w-(--glowyx-circular-progress-size,--spacing(16)) text-sm",
+  xl: "w-(--glowyx-circular-progress-size,--spacing(24)) text-xl",
 };
 
 /** The tick and the cross. A half has less room for them. */
@@ -275,7 +275,7 @@ export const CircularProgress = forwardRef<HTMLElement, CircularProgressProps>(
       <LookContext.Provider value={{ size, shape, status, figure }}>
         <BaseProgress.Root
           // A div could stand neither in a button nor in a sentence.
-          render={<span />}
+          render={<span suppressHydrationWarning />}
           {...props}
           ref={ref}
           value={known ? value : null}
@@ -299,7 +299,7 @@ export const CircularProgress = forwardRef<HTMLElement, CircularProgressProps>(
               toneRing[tone],
               // One cell for the ring and the middle, and the label below. The ring inherits the width,
               // also one of the caller's, and a wide label takes more room without widening the ring.
-              "inline-grid min-w-fit max-w-full shrink-0 items-center justify-items-center gap-y-2 align-middle [&>*]:[grid-area:1/1]",
+              "inline-grid min-w-fit max-w-full shrink-0 content-center items-center justify-items-center gap-y-2 align-middle [&>*]:[grid-area:1/1]",
               "[&>[data-slot=circular-progress-label]]:[grid-area:2/1]",
               small
                 ? "[&>:not([data-slot=circular-progress-ring],[data-slot=circular-progress-label],[role=presentation])]:hidden"
@@ -395,6 +395,7 @@ export const CircularProgressValue = forwardRef<HTMLSpanElement, CircularProgres
         ref={ref}
         data-slot="circular-progress-value"
         className={mergeClassName("font-medium leading-none tabular-nums", className)}
+        suppressHydrationWarning
         {...props}
       >
         {(formatted, value) => {

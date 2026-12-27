@@ -89,3 +89,26 @@ test("a bar that comes back stands before the next one, which follows with nobod
   await expect.poll(async () => (await box(page, "first")).top).toBe(0);
   await expect.poll(async () => (await box(page, "second")).top).toBe(60);
 });
+
+test("one that only shows while it sticks stays as long as the focus is in it", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await open(page);
+  await page.getByRole("button", { name: "only" }).click();
+  const inBar = page.getByRole("button", { name: "In the bar", includeHidden: true });
+  await expect(inBar).toBeHidden();
+  await scroll(page, 800);
+  await expect(inBar).toBeVisible();
+  await page.keyboard.press("Tab");
+  await expect(inBar).toBeFocused();
+  // Its own place comes back into view while somebody is still in it.
+  await scroll(page, 0);
+  await expect(page.getByTestId("first")).not.toHaveAttribute("data-stuck");
+  // Longer than it takes to fade.
+  await page.waitForTimeout(400);
+  await expect(inBar).toBeFocused();
+  await expect(inBar).toBeVisible();
+  await expect(page.getByTestId("first")).toHaveCSS("opacity", "1");
+  await inBar.blur();
+  await expect(inBar).toBeHidden();
+});

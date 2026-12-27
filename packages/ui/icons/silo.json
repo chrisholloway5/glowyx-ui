@@ -1,0 +1,12 @@
+{
+  "id": "silo",
+  "title": "Silo",
+  "category": "manufacturing",
+  "tags": ["storage", "grain", "cement", "farm"],
+  "shapes": [
+    { "role": "body", "path": "M2.25 8.25c0-3.5 2.5-6 6-6s6 2.5 6 6v13.5h-12z" },
+    { "role": "cut", "line": [2.25, 8.25, 14.25, 8.25] },
+    { "role": "cut", "line": [2.25, 14.25, 14.25, 14.25] },
+    { "role": "line", "path": "M17.25 11.25c2.75 0 4.5 1.75 4.5 4.5v6h-4.5" }
+  ]
+}

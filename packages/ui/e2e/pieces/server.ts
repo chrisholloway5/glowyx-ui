@@ -1,43 +1,40 @@
 /**
  * Renders every example, block and table of variants on a server and lets React take the HTML over, on
  * React 18 and on 19: neither may say a word. The browser is in another time zone than the server,
- * speaks another language and comes a day later, as visitors of a static site do.
+ * speaks another language and comes a day later, as visitors of a static site do. It is of another year,
+ * too, and writes dates, numbers and lists in other words (other-words.ts): what holds such a text has
+ * `suppressHydrationWarning`. React then says nothing of another day either, so each page is also drawn
+ * once more in that zone and a day later, and has to be the same to the letter.
  *
  *   node packages/ui/e2e/pieces/server.ts [<id>…]
  *
  * Needs npm run build. Prints a line "<id> <example> (React 18, on the server): <problem>" for each problem.
  */
 import { spawn } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { createRequire } from "node:module";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { type Alias, build } from "vite";
-import { blockFiles, type Library, loadLibrary } from "../../../../scripts/items/library.ts";
+import { loadLibrary } from "../../../../scripts/items/library.ts";
+import { toReact18 } from "../react.ts";
 import { appDir, shared } from "./build.ts";
 import { exceptionFor, loadPieces, type Shown } from "./list.ts";
+import { needsReact19 } from "./needs-react-19.ts";
 import type { Job, Page } from "./server-run.ts";
 
 const here = import.meta.dirname;
 const versions = [18, 19] as const;
-const react18: { version: string } = createRequire(import.meta.url)("react-18");
-// An update of the packages behind these names would leave React 18 untested, and nothing else would say so.
-if (!react18.version.startsWith("18.")) {
-  throw new Error(`react-18 is React ${react18.version}: package.json has to keep it at 18`);
-}
+/** From noon on it is tomorrow there for a server, whose clock is UTC. */
+const elsewhere = "Pacific/Auckland";
 
 async function buildFor(react: (typeof versions)[number], outDir: string): Promise<void> {
   const base = shared();
-  const old: Alias[] = [
-    { find: /^react(?=\/|$)/, replacement: "react-18" },
-    { find: /^react-dom(?=\/|$)/, replacement: "react-dom-18" },
-  ];
   await build({
     ...base,
     root: join(here, "app"),
     resolve: {
       ...base.resolve,
-      alias: [...((base.resolve?.alias as Alias[]) ?? []), ...(react === 18 ? old : [])],
+      alias: [...((base.resolve?.alias as Alias[]) ?? []), ...(react === 18 ? toReact18 : [])],
     },
     // The package and all it uses, so that all of it has the same React.
     ssr: { noExternal: true },
@@ -55,22 +52,7 @@ async function buildFor(react: (typeof versions)[number], outDir: string): Promi
   });
 }
 
-/**
- * Whether a page's own files import something from React that React 18 doesn't have, such as
- * useActionState. Only the files of examples and blocks may: the library itself works on both.
- */
-function needsReact19(library: Library, { id, show, kind }: Shown): boolean {
-  const files =
-    kind === "block"
-      ? blockFiles(library, id)
-      : [`apps/docs/src/${show === "variants" ? `variants/${id}` : `examples/${show}`}.tsx`];
-  return files
-    .filter((path) => existsSync(join(library.root, path)))
-    .flatMap((path) => library.facts(path).imports)
-    .some(({ from, names }) => from === "react" && names.some((name) => !(name in react18)));
-}
-
-/** Runs one half in a process with a time zone of its own, and gives the pages back with what it found. */
+/** Runs one part in a process with a time zone of its own, and gives the pages back with what it found. */
 function run(job: Job, folder: string, zone: string): Promise<Page[]> {
   const file = join(folder, `${job.phase}.json`);
   writeFileSync(file, JSON.stringify(job));
@@ -109,18 +91,18 @@ export async function serverProblems(shown: readonly Shown[]): Promise<string[]>
           folder,
           "UTC",
         );
-        const taken = await run(
-          {
-            phase: "hydrate",
-            module: module("hydrate"),
-            pages: sent.map((page) => ({ ...page, problems: [] })),
-          },
-          folder,
-          "Asia/Kolkata",
-        );
+        const pages = sent.map((page) => ({ ...page, problems: [] }));
+        const [taken, compared] = await Promise.all([
+          run({ phase: "hydrate", module: module("hydrate"), pages }, folder, elsewhere),
+          // One React is enough: which day it is doesn't depend on it.
+          react === 19
+            ? run({ phase: "compare", module: module("render"), pages }, folder, elsewhere)
+            : [],
+        ]);
         return [
           ...sent.flatMap((page) => page.problems.map(line(page, "on the server"))),
           ...taken.flatMap((page) => page.problems.map(line(page, "hydrating"))),
+          ...compared.flatMap((page) => page.problems.map(line(page, "elsewhere, a day later"))),
         ];
       } finally {
         rmSync(folder, { recursive: true, force: true });

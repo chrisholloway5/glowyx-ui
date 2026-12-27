@@ -1,0 +1,9 @@
+{
+  "id": "share",
+  "title": "Share nodes",
+  "category": "interface",
+  "names": ["share", "social"],
+  "mirror": true,
+  "shapes": [{ "part": "share-beside" }],
+  "badges": ["plus", "check", "x", "alert", "minus", "search", "clock", "zap"]
+}

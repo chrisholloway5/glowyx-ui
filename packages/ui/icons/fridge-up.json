@@ -1,0 +1,17 @@
+{
+  "id": "fridge-up",
+  "title": "Fridge with arrow up",
+  "category": "appliances",
+  "tags": [
+    "upload refrigerator",
+    "refrigerator up",
+    "send refrigerator",
+    "raise refrigerator",
+    "upload fridge",
+    "fridge up"
+  ],
+  "shapes": [
+    { "part": "fridge-blank" },
+    { "part": "badge-arrow-up", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

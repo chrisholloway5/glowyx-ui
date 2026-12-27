@@ -14,7 +14,7 @@ type Variant = "fill" | "underline" | "bold";
  */
 const markClasses: Record<Variant, Record<Tone, string>> = {
   fill: {
-    sun: "bg-[color-mix(in_oklab,var(--glow-3,oklch(0.87_0.16_95))_calc(55%_-_15%_*_var(--glow-dark,0)),transparent)]",
+    sun: "bg-[color-mix(in_oklab,var(--glowyx-search-highlight-fill,var(--glow-3,oklch(0.87_0.16_95)))_calc(55%_-_15%_*_var(--glow-dark,0)),transparent)]",
     brand:
       "bg-[color-mix(in_oklab,--theme(--color-primary)_calc(18%_+_22%_*_var(--glow-dark,0)),transparent)]",
     success:
@@ -23,7 +23,7 @@ const markClasses: Record<Variant, Record<Tone, string>> = {
       "bg-[color-mix(in_oklab,--theme(--color-destructive)_calc(16%_+_24%_*_var(--glow-dark,0)),transparent)]",
   },
   underline: {
-    sun: "decoration-[color-mix(in_oklab,--theme(--color-warning)_calc(65%_+_35%_*_var(--glow-dark,0)),--theme(--color-warning-foreground))]",
+    sun: "decoration-[color-mix(in_oklab,var(--glowyx-search-highlight-fill,--theme(--color-warning))_calc(65%_+_35%_*_var(--glow-dark,0)),--theme(--color-warning-foreground))]",
     brand: "decoration-primary",
     success: "decoration-success",
     error: "decoration-destructive",
@@ -38,8 +38,9 @@ const markClasses: Record<Variant, Record<Tone, string>> = {
 
 const variantClasses: Record<Variant, string> = {
   // No room at the sides: letters must not move when a mark comes. Each line of a long one has round corners.
-  fill: "box-decoration-clone rounded-[2px] text-foreground [print-color-adjust:exact] forced-colors:bg-[Mark] forced-colors:text-[MarkText]",
-  underline: "bg-transparent text-inherit underline decoration-2 underline-offset-[0.2em]",
+  fill: "box-decoration-clone rounded-(--glowyx-search-highlight-radius,2px) text-foreground [print-color-adjust:exact] forced-colors:bg-[Mark] forced-colors:text-[MarkText]",
+  underline:
+    "bg-transparent text-inherit underline decoration-(length:--glowyx-search-highlight-line,2px) underline-offset-[0.2em]",
   bold: "bg-transparent font-bold",
 };
 

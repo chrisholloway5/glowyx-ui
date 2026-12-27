@@ -1,0 +1,14 @@
+{
+  "id": "bank-swap",
+  "title": "Bank with two arrows",
+  "category": "payments",
+  "tags": [
+    "transfer bank",
+    "exchange bank",
+    "swap bank",
+    "replace bank",
+    "transfer financial institution",
+    "exchange financial institution"
+  ],
+  "shapes": [{ "part": "bank" }, { "part": "badge-swap" }]
+}

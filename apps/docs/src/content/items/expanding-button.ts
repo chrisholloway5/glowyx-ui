@@ -108,6 +108,7 @@ export default {
     "expanding-button-back-to-top",
     "expanding-button-reserve",
   ],
+  picture: { hover: "Call the shop" },
   exampleTitles: {
     "expanding-button-write": "In a corner",
     "expanding-button-toolbar": "The chosen tool is open",

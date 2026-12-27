@@ -1,0 +1,17 @@
+{
+  "id": "phone-minus",
+  "title": "Phone with minus",
+  "category": "calls",
+  "tags": [
+    "remove call",
+    "take away call",
+    "fewer call",
+    "less call",
+    "remove telephone",
+    "take away telephone"
+  ],
+  "shapes": [
+    { "part": "phone" },
+    { "part": "badge-minus", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

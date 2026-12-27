@@ -1,0 +1,7 @@
+{
+  "id": "file-env",
+  "title": "ENV file",
+  "category": "files",
+  "tags": ["environment", "variables", "secrets", "settings"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["ENV", 12, 14.25] }]
+}

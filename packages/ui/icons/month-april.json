@@ -1,0 +1,7 @@
+{
+  "id": "month-april",
+  "title": "April",
+  "category": "time",
+  "tags": ["apr", "month 4", "calendar page", "spring"],
+  "shapes": [{ "part": "calendar-top" }, { "role": "cut", "letters": ["APR", 12, 14.25] }]
+}

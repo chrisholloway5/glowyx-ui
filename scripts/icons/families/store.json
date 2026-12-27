@@ -1,0 +1,54 @@
+{
+  "id": "store",
+  "title": "Store",
+  "category": "commerce",
+  "names": ["shop", "storefront"],
+  "shapes": [{ "part": "store-beside" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "pencil",
+    "sync",
+    "search",
+    "down",
+    "clock",
+    "up",
+    "star",
+    "trend",
+    "heart"
+  ],
+  "own": {
+    "alert": {
+      "allow": {
+        "weight": "the badge weighs more than the thing, which stays clear beside it at 16 px"
+      }
+    },
+    "clock": {
+      "allow": {
+        "weight": "the badge weighs more than the thing, which stays clear beside it at 16 px"
+      }
+    },
+    "heart": {
+      "allow": {
+        "weight": "the badge weighs more than the thing, which stays clear beside it at 16 px"
+      }
+    },
+    "pencil": {
+      "allow": {
+        "weight": "the badge weighs more than the thing, which stays clear beside it at 16 px"
+      }
+    },
+    "search": {
+      "allow": {
+        "weight": "the badge weighs more than the thing, which stays clear beside it at 16 px"
+      }
+    },
+    "star": {
+      "allow": {
+        "weight": "the badge weighs more than the thing, which stays clear beside it at 16 px"
+      }
+    }
+  }
+}

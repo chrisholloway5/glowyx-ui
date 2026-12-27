@@ -1,0 +1,14 @@
+{
+  "id": "sim-card-sync",
+  "title": "SIM card with round arrow",
+  "category": "calls",
+  "tags": [
+    "refresh sim",
+    "sync sim",
+    "update sim",
+    "renew sim",
+    "refresh mobile plan",
+    "sync mobile plan"
+  ],
+  "shapes": [{ "part": "sim-card-beside" }, { "part": "badge-sync" }]
+}

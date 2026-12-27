@@ -1,0 +1,50 @@
+{
+  "id": "calendar",
+  "title": "Calendar",
+  "category": "time",
+  "names": ["event", "date"],
+  "shapes": [{ "part": "calendar" }],
+  "badges": [
+    "alert",
+    "lock",
+    "question",
+    "down",
+    "up",
+    "share",
+    "cog",
+    "left",
+    "right",
+    "info",
+    "flag",
+    "pin",
+    "bell",
+    "zap",
+    "undo",
+    "swap",
+    "dollar",
+    "home",
+    "ban",
+    "moon",
+    "play",
+    "pause",
+    "sparkle",
+    "filter",
+    "eye",
+    "percent"
+  ],
+  "own": {
+    "share": {
+      "tags": [
+        "check out",
+        "share event",
+        "open event",
+        "export event",
+        "external event",
+        "share date",
+        "depart",
+        "hotel",
+        "key"
+      ]
+    }
+  }
+}

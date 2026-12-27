@@ -1,0 +1,14 @@
+{
+  "id": "mouse-question",
+  "title": "Mouse with question mark",
+  "category": "devices",
+  "tags": [
+    "computer mouse help",
+    "unknown computer mouse",
+    "computer mouse missing",
+    "which computer mouse",
+    "pointer help",
+    "unknown pointer"
+  ],
+  "shapes": [{ "part": "mouse" }, { "part": "badge-question" }]
+}

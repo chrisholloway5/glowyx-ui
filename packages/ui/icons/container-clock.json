@@ -1,0 +1,14 @@
+{
+  "id": "container-clock",
+  "title": "Container with clock",
+  "category": "logistics",
+  "tags": [
+    "shipping container history",
+    "recent shipping container",
+    "scheduled shipping container",
+    "shipping container time",
+    "freight history",
+    "recent freight"
+  ],
+  "shapes": [{ "part": "container" }, { "part": "badge-clock" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "podcast-alert",
+  "title": "Podcast with alert",
+  "category": "audio",
+  "tags": [
+    "podcast warning",
+    "podcast problem",
+    "podcast error",
+    "check podcast",
+    "episode warning",
+    "episode problem"
+  ],
+  "shapes": [{ "part": "podcast-beside" }, { "part": "badge-alert" }]
+}

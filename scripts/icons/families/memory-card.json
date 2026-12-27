@@ -1,0 +1,27 @@
+{
+  "id": "memory-card",
+  "title": "Memory card",
+  "category": "hardware",
+  "names": ["sd card", "memory"],
+  "shapes": [{ "part": "memory-card" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "down",
+    "search",
+    "up",
+    "clock",
+    "sync",
+    "lock",
+    "key",
+    "cog",
+    "camera",
+    "off",
+    "music",
+    "question",
+    "code"
+  ],
+  "inside": [12, 15.75]
+}

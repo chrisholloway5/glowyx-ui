@@ -1,0 +1,11 @@
+{
+  "id": "scroll-down-mouse",
+  "title": "Scroll down",
+  "category": "interface",
+  "tags": ["mouse wheel", "continue", "landing page", "more"],
+  "shapes": [
+    { "role": "body", "rect": [6.75, 2.25, 10.5, 13.5, 5.25] },
+    { "role": "cut", "line": [12, 6, 12, 8.25] },
+    { "role": "line", "points": [[8.25, 18.25], [12, 21.75], [15.75, 18.25]] }
+  ]
+}

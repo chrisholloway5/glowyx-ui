@@ -214,7 +214,11 @@ export interface ExpandingCardContentProps
   extends BaseDialog.Popup.Props,
     Pick<BaseDialog.Portal.Props, "container"> {}
 
-const sizes = { md: "max-w-lg", lg: "max-w-3xl", full: "max-w-none self-stretch" };
+const sizes = {
+  md: "max-w-(--glowyx-expanding-card-width,--theme(--container-lg))",
+  lg: "max-w-(--glowyx-expanding-card-width,--theme(--container-3xl))",
+  full: "max-w-none self-stretch",
+};
 
 /** The large view, over the page. When it is higher than the window, it scrolls. */
 export const ExpandingCardContent = forwardRef<HTMLDivElement, ExpandingCardContentProps>(
@@ -243,7 +247,7 @@ export const ExpandingCardContent = forwardRef<HTMLDivElement, ExpandingCardCont
             }
             className={mergeClassName(
               cn(
-                "relative isolate box-border flex w-full min-w-0 flex-col overflow-clip rounded-xl text-card-foreground outline-none forced-colors:border",
+                "relative isolate box-border flex w-full min-w-0 flex-col overflow-clip rounded-(--glowyx-expanding-card-radius,--theme(--radius-xl)) text-card-foreground outline-none forced-colors:border",
                 "max-sm:min-h-dvh max-sm:max-w-none max-sm:self-stretch max-sm:rounded-none max-sm:pt-[env(safe-area-inset-top)] max-sm:pb-[env(safe-area-inset-bottom)]",
                 sizes[size],
               ),

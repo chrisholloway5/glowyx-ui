@@ -66,7 +66,7 @@ const PAUSE = 10_000;
 
 const fills: Record<Tone, string> = {
   default: "bg-muted-foreground text-background",
-  brand: "bg-primary text-primary-foreground",
+  brand: "bg-(--glowyx-indicator-fill,--theme(--color-primary)) text-primary-foreground",
   info: "bg-info text-info-foreground",
   success: "bg-success text-success-foreground",
   warning: "bg-warning text-warning-foreground",

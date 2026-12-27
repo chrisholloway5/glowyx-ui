@@ -1,0 +1,14 @@
+{
+  "id": "store-x",
+  "title": "Store with cross",
+  "category": "commerce",
+  "tags": [
+    "delete shop",
+    "cancel shop",
+    "shop failed",
+    "close shop",
+    "delete storefront",
+    "cancel storefront"
+  ],
+  "shapes": [{ "part": "store-beside" }, { "part": "badge-cross" }]
+}

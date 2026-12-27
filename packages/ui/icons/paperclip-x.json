@@ -1,0 +1,14 @@
+{
+  "id": "paperclip-x",
+  "title": "Paperclip with cross",
+  "category": "files",
+  "tags": [
+    "delete attachment",
+    "cancel attachment",
+    "attachment failed",
+    "close attachment",
+    "delete attached file",
+    "cancel attached file"
+  ],
+  "shapes": [{ "part": "paperclip" }, { "part": "badge-cross" }]
+}

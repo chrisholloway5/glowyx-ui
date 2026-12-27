@@ -63,6 +63,11 @@ describe("fontFallbackCss", () => {
     ]);
   });
 
+  it("has a stand-in on Linux for a font with serifs too, and not only for one without", () => {
+    const sources = rules(fontFallbackCss("font-instrument-serif").css).map(({ src }) => src);
+    expect(sources.join()).toContain('local("Liberation Serif"), local("LiberationSerif")');
+  });
+
   it("knows the library's fonts by their ids, and the names their packages give them", () => {
     const { css, fontFamily } = fontFallbackCss("font-inter");
     expect(fontFamily).toBe(
@@ -73,12 +78,38 @@ describe("fontFallbackCss", () => {
       /^"Inter", "Inter Fallback", /,
     );
     expect(fontFallbackCss("font-lora").css).toContain('local("Georgia")');
-    expect(fontFallbackCss("font-fira-code").css).toContain('local("Courier New")');
+    // Code makes the small letters of every font equally high, and Courier New would be a third wider then.
+    const mono = rules(fontFallbackCss("font-fira-code").css).map(({ src }) => src);
+    expect(mono.at(-1)).toBe('local("Consolas Bold"), local("Consolas-Bold")');
+    expect(mono.join()).not.toContain("Courier");
   });
 
   it("has one rule for all weights of a font without a bold", () => {
     const all = rules(fontFallbackCss("font-bebas-neue", { from: ["Arial"] }).css);
     expect(all.map((each) => each["font-weight"])).toEqual(["100 900"]);
+  });
+
+  it("has a rule of its own for a weight that is much wider or narrower", () => {
+    const sizes = (widths: FontMetrics["widths"]) =>
+      rules(fontFallbackCss({ ...acme, widths }, { from: ["Arial"] }).css).map((each) => [
+        each["font-weight"],
+        each["size-adjust"],
+        /Bold/.test(each.src ?? ""),
+      ]);
+    expect(sizes({ 600: 440, 800: 780 })).toEqual([
+      ["100 500", "112.16%", false],
+      ["600", "91.67%", true],
+      ["700", "108.34%", true],
+      // The heaviest one measured also stands in for those that are heavier still.
+      ["800 900", "162.51%", true],
+    ]);
+    expect(sizes({ 300: 460, 500: 540 })).toEqual([
+      ["100 300", "103.19%", false],
+      ["400", "112.16%", false],
+      ["500", "121.13%", false],
+      ["600 900", "108.34%", true],
+    ]);
+    expect(sizes({})).toEqual(sizes(undefined));
   });
 
   it("matches only the height of a font for another script", () => {
@@ -125,6 +156,20 @@ describe("fontFallbackCss", () => {
 });
 
 describe("the metrics", () => {
+  it("know every weight of Syne, whose letters grow with it", () => {
+    const sizes = Object.fromEntries(
+      rules(fontFallbackCss("font-syne", { from: ["Arial"] }).css).map((each) => [
+        each["font-weight"],
+        Number.parseFloat(each["size-adjust"] ?? "") / 100,
+      ]),
+    );
+    // The widths of its letters in thousandths, against Arial's.
+    expect(sizes["100 400"]).toBeCloseTo(0.439 / (913 / 2048), 2);
+    expect(sizes["600"]).toBeCloseTo(0.508 / (983 / 2048), 2);
+    expect(sizes["700"]).toBeCloseTo(0.548 / (983 / 2048), 2);
+    expect(sizes["800 900"]).toBeCloseTo(0.789 / (983 / 2048), 2);
+  });
+
   it("are there for every font of the list", () => {
     expect(Object.keys(fontFallbacks)).toEqual(fontList.map(({ id }) => id));
   });
@@ -138,11 +183,24 @@ describe("the metrics", () => {
     }
   });
 
-  it("never stretch a letter to less than half or more than one and a half times its size", () => {
+  it("never stretch a letter to less than half or more than one and a half times its size, but for the few fonts as narrow or as wide as that", () => {
+    const extreme = new Set(
+      [
+        "climate-crisis",
+        "press-start-2p",
+        "silkscreen",
+        "six-caps",
+        "sixtyfour",
+        "syncopate",
+        "syne",
+        "ultra",
+      ].map((name) => `font-${name}`),
+    );
     for (const id of Object.keys(fontFallbacks)) {
+      const [least, most] = extreme.has(id) ? [40, 240] : [50, 150];
       for (const [, size] of fontFallbackCss(id).css.matchAll(/size-adjust: ([\d.]+)%/g)) {
-        expect(Number(size), id).toBeGreaterThan(50);
-        expect(Number(size), id).toBeLessThan(150);
+        expect(Number(size), id).toBeGreaterThan(least);
+        expect(Number(size), id).toBeLessThan(most);
       }
     }
   });

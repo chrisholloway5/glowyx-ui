@@ -1,0 +1,7 @@
+{
+  "id": "book-music",
+  "title": "Book with note",
+  "category": "education",
+  "tags": ["book music", "book song", "book sound", "book audio", "manual music", "manual song"],
+  "shapes": [{ "part": "book" }, { "part": "badge-music" }]
+}

@@ -1,8 +1,8 @@
-import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { drawing, iconsFolder, readDrawing } from "./drawing.ts";
+import { drawing, drawingIds, iconsFolder, readDrawing } from "./drawing.ts";
 
 const about = { id: "x", title: "X", category: "files", tags: ["one", "two", "three", "four"] };
 const problemsOf = (...shapes: unknown[]) => drawing({ ...about, shapes }, "x").problems;
@@ -19,7 +19,7 @@ describe("a drawing's file", () => {
       expect.stringContaining('"colour" isn\'t a field'),
       '"id" must be the file\'s name, "x"',
       expect.stringContaining('"title" says what the icon shows'),
-      expect.stringContaining('the category "stuff" doesn\'t exist: use ai, arrows'),
+      expect.stringContaining('the category "stuff" doesn\'t exist: use accessibility, ai'),
       expect.stringContaining("2 tags: give four to ten"),
       'the tag "One" should be plain words in small letters',
     ]);
@@ -109,5 +109,40 @@ describe("parts", () => {
     const names = readdirSync(join(iconsFolder, "parts")).map((name) => name.slice(0, -5));
     expect(names.length).toBeGreaterThan(40);
     for (const part of names) expect(problemsOf({ part }), part).toEqual([]);
+  });
+});
+
+it("lays a part on a body without a gap, its lines cut out", () => {
+  const badge = (more: object) =>
+    drawing({ ...about, shapes: [disc, { part: "badge-plus", ...more }] }, "x");
+  const roles = (one: ReturnType<typeof badge>) => one.shapes.slice(1).map(({ role }) => role);
+  const beside = badge({});
+  expect(roles(beside)).toEqual(["line", "line"]);
+  expect(beside.shapes[1]?.clear).toBeDefined();
+  const inside = badge({ inside: true, move: [-6.75, -6.75] });
+  expect(inside.problems).toEqual([]);
+  expect(roles(inside)).toEqual(["cut", "cut"]);
+  expect(inside.shapes[1]?.clear).toBeUndefined();
+  expect(badge({ inside: true, clear: 1.5 }).problems[0]).toContain('"inside" is true');
+});
+
+it("makes a part larger where there is room for it, with pens as thick as before", () => {
+  const on = (shape: object) => drawing({ ...about, shapes: [disc, shape] }, "x");
+  const wide = on({ part: "badge-check", scale: 1.25, inside: true, move: [-6.75, -6.75] });
+  expect(wide.problems).toEqual([]);
+  // The middle of the badge, 18.75, ends up at 12, and its left end 1.25 times as far from it as it was.
+  expect(wide.shapes[1]?.subpaths[0]?.segments[0]?.from).toEqual([8.25, 12.3125]);
+  expect(on({ part: "badge-check", scale: 3 }).problems[0]).toContain('"scale" is a number');
+  expect(on({ role: "cut", line: [6, 6, 9, 9], scale: 1.25 }).problems[0]).toContain("a part");
+});
+
+describe("the categories", () => {
+  it("have nine drawings or more, or none at all", () => {
+    const counts = new Map<string, number>();
+    for (const id of drawingIds()) {
+      const { category } = JSON.parse(readFileSync(join(iconsFolder, `${id}.json`), "utf8"));
+      counts.set(category, (counts.get(category) ?? 0) + 1);
+    }
+    expect([...counts].filter(([, count]) => count < 9)).toEqual([]);
   });
 });

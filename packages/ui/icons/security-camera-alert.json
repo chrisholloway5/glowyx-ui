@@ -1,0 +1,14 @@
+{
+  "id": "security-camera-alert",
+  "title": "Security camera with alert",
+  "category": "security",
+  "tags": [
+    "surveillance camera warning",
+    "surveillance camera problem",
+    "surveillance camera error",
+    "check surveillance camera",
+    "cctv warning",
+    "cctv problem"
+  ],
+  "shapes": [{ "part": "security-camera" }, { "part": "badge-alert" }]
+}

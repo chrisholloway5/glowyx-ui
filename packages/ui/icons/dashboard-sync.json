@@ -1,0 +1,14 @@
+{
+  "id": "dashboard-sync",
+  "title": "Dashboard with round arrow",
+  "category": "layout",
+  "tags": [
+    "refresh overview",
+    "sync overview",
+    "update overview",
+    "renew overview",
+    "refresh widgets",
+    "sync widgets"
+  ],
+  "shapes": [{ "part": "dashboard" }, { "part": "badge-sync" }]
+}

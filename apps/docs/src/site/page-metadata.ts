@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import type { Metadata } from "next";
+import { FEED } from "../content/changelog.ts";
 import type { PageItem } from "../content/item.ts";
 import { hasPage, itemHref } from "../content/kinds.ts";
 import { allPages, type SitePage } from "../content/pages.ts";
@@ -73,7 +74,13 @@ export function pageMetadata(path: string): Metadata {
     description: page.description,
     alternates: {
       canonical: url,
-      ...(hasTwin(page) && { types: { "text/markdown": twinUrl(path) } }),
+      types: {
+        ...(hasTwin(page) && { "text/markdown": twinUrl(path) }),
+        // Where a feed reader looks when somebody gives it the address of the site.
+        ...((path === "/" || page.group === "changelog") && {
+          "application/atom+xml": [{ url: `${SITE_URL}${FEED}`, title: "New versions" }],
+        }),
+      },
     },
     openGraph: { ...openGraph, url },
     twitter,
@@ -87,7 +94,7 @@ export function pageMetadata(path: string): Metadata {
   };
 }
 
-/** For a template where it stands alone, which search engines leave out: its docs page is the one to find. */
+/** For a section where it stands alone, which search engines leave out: its docs page is the one to find. */
 export function fullPageMetadata(path: string): Metadata {
   const page = pageAt(path);
   return {

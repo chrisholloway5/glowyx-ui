@@ -26,6 +26,8 @@ import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-eff
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { useOverflowItems } from "../../hooks/use-overflow-items.js";
 import { buttonVariants } from "../../lib/button-variants.js";
+import { coverEdge } from "../../lib/cover-edge.js";
+import { onFocusLeft } from "../../lib/focus-left.js";
 import { isEditable } from "../../lib/hotkey.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { popupClasses } from "../../lib/popup-styles.js";
@@ -143,8 +145,8 @@ const barClasses = {
 /** It comes from the edge it stands at. */
 const moves = {
   bottom:
-    "starting:translate-y-2 starting:opacity-0 data-ending-style:translate-y-2 data-ending-style:opacity-0",
-  top: "starting:-translate-y-2 starting:opacity-0 data-ending-style:-translate-y-2 data-ending-style:opacity-0",
+    "starting:translate-x-0 starting:translate-y-2 starting:opacity-0 data-ending-style:translate-y-2 data-ending-style:opacity-0",
+  top: "starting:translate-x-0 starting:-translate-y-2 starting:opacity-0 data-ending-style:-translate-y-2 data-ending-style:opacity-0",
 };
 
 const paddings = {
@@ -194,16 +196,23 @@ const OPENER = "[aria-expanded=true]:not([role=treeitem],[role=row],[role=gridce
 const activeIn = (element: Element) =>
   (element.getRootNode() as Document | ShadowRoot).activeElement;
 
+/** Room beside the bar, in pixels: the gap between it and the edge that it sticks to, and as much again. */
+const BESIDE = 32;
+
 /** Scrolls what has got the focus by keyboard out from under the bar. */
-function uncover(element: Element | null, bar: Element | null) {
+function uncover(element: Element | null, bar: HTMLElement | null) {
   if (!(element instanceof HTMLElement) || !bar || bar.contains(element)) return;
   if (!element.matches(":focus-visible")) return;
   const over = bar.getBoundingClientRect();
   const at = element.getBoundingClientRect();
   // Beside the bar counts too: the box at the start of a row has the focus, and its text is covered.
-  if (at.bottom <= over.top || at.top >= over.bottom) return;
+  // So does the gap between the bar and its edge: only a strip of the row shows there.
+  const { side } = bar.dataset;
+  const top = over.top - (side === "top" ? BESIDE : 0);
+  const bottom = over.bottom + (side === "bottom" ? BESIDE : 0);
+  if (at.bottom <= top || at.top >= bottom) return;
   const before = element.style.scrollMarginBlock;
-  element.style.scrollMarginBlock = `${over.height + 32}px`;
+  element.style.scrollMarginBlock = `${over.height + BESIDE}px`;
   element.scrollIntoView({ block: "nearest" });
   element.style.scrollMarginBlock = before;
 }
@@ -260,6 +269,12 @@ export const SelectionBar = forwardRef<HTMLDivElement, SelectionBarProps>(functi
   // In place of the head it doesn't fade out: the head is back at once, and may get the focus back.
   const isOpen = phase !== "closed" && (selected || !replaces);
   const inset = useEdgeInset(side, { active: phase === "open" && strategy === "fixed" });
+  const place = useRef<HTMLDivElement>(null);
+  const setPlace = useMergedRefs(place, inset);
+  const sticks = phase === "open" && strategy === "sticky" && side === "bottom";
+  useEffect(() => {
+    if (sticks && place.current) return coverEdge(place.current);
+  }, [sticks]);
 
   const getList = useCallback(
     // eslint-disable-next-line -- the compiler may leave this one as it is
@@ -453,7 +468,7 @@ export const SelectionBar = forwardRef<HTMLDivElement, SelectionBarProps>(functi
       ) : (
         toolbar && (
           <div
-            ref={inset}
+            ref={setPlace}
             data-slot="selection-bar-place"
             data-strategy={strategy}
             className={cn(strip, places[strategy][side])}
@@ -488,8 +503,29 @@ export const SelectionBarCount = forwardRef<HTMLSpanElement, SelectionBarCountPr
   function SelectionBarCount({ children, className, ...props }, ref) {
     const { count, total, onSelectAll, format, words, size } = useBar("SelectionBarCount");
     const isRest = total !== undefined && count < total;
-    /** While it has the focus the button stays, out of use, or its own press would lose the focus. */
+    /**
+     * While it has the focus the button stays, out of use, or its own press would lose the focus. So it
+     * does while the menu of actions is in use: without it all actions may fit, and the menu would go
+     * from under the pointer.
+     */
     const [isFocused, setIsFocused] = useState(false);
+    const selectAll = useRef<HTMLButtonElement>(null);
+    // A press on an action takes the focus from the button. If the button went at once, the action would
+    // move from under the pointer and miss its click, so the button stays until the press is over.
+    useEffect(() => {
+      const button = selectAll.current;
+      const bar = button?.closest<HTMLElement>("[role=toolbar]");
+      if (!isFocused || !bar) return;
+      return onFocusLeft(
+        bar,
+        (to) => {
+          const more = bar.querySelector("[data-slot=selection-bar-more]");
+          if (more?.matches(OPENER)) return true;
+          return to !== null && (to === button || to === more || popupAround(to, bar) !== null);
+        },
+        () => setIsFocused(false),
+      );
+    }, [isFocused]);
     return (
       <>
         {/* On the narrowest phones one over the other, or a long number would push out the cross. */}
@@ -505,12 +541,14 @@ export const SelectionBarCount = forwardRef<HTMLSpanElement, SelectionBarCountPr
               size === "sm" && "text-[0.8125rem]",
               className,
             )}
+            suppressHydrationWarning
             {...props}
           >
             {children ? children(count) : words.count(count, format)}
           </span>
           {onSelectAll && total !== undefined && (isRest || isFocused) && (
             <Toolbar.Button
+              ref={selectAll}
               data-slot="selection-bar-select-all"
               className={cn(
                 buttonVariants({ variant: "link", size: "sm" }),
@@ -519,8 +557,8 @@ export const SelectionBarCount = forwardRef<HTMLSpanElement, SelectionBarCountPr
               )}
               disabled={!isRest}
               onFocus={() => setIsFocused(true)}
-              onBlur={() => setIsFocused(false)}
               onClick={onSelectAll}
+              suppressHydrationWarning
             >
               {words.selectAll(total, format)}
             </Toolbar.Button>
@@ -600,24 +638,38 @@ export const SelectionBarActions = forwardRef<HTMLDivElement, SelectionBarAction
 
     // The bar is as wide as what is in it. Items in the menu are out of the row, so by itself it would
     // stay as narrow as it has once been. This tells it how wide all of them are together.
+    const hasMenu = hidden.size > 0;
     useIsomorphicLayoutEffect(() => {
       const element = row.current;
       if (!element || typeof ResizeObserver === "undefined") return;
+      // With all of them in the row it follows by itself, and at once: were it a frame late, an action
+      // whose words get longer wouldn't fit, and would go into the menu with the focus.
+      if (!hasMenu) {
+        element.style.width = "max-content";
+        return;
+      }
       const all = [
         ...element.querySelectorAll<HTMLElement>(":scope > [data-slot=selection-bar-item]"),
       ];
+      let widest = 0;
       const add = () => {
         const gap = Number.parseFloat(getComputedStyle(element).columnGap) || 0;
         const sum = all.reduce(
           (sum, item) => sum + Number.parseFloat(getComputedStyle(item).width),
           gap * (all.length - 1),
         );
-        if (Number.isFinite(sum)) element.style.width = `${Math.ceil(sum)}px`;
+        // Never narrower. While they don't all fit, the row has the room there is, however wide this is.
+        // Were it to change the row's size here, a browser would report a loop.
+        if (sum > widest) {
+          widest = sum;
+          element.style.width = `${Math.ceil(sum)}px`;
+        }
       };
+      add();
       const observer = new ResizeObserver(add);
       for (const item of all) observer.observe(item);
       return () => observer.disconnect();
-    }, [keys.join()]);
+    }, [keys.join(), hasMenu]);
 
     const draw = (at: number, key: string, place: Item["place"]) => (
       <ItemContext.Provider
@@ -659,7 +711,7 @@ export const SelectionBarActions = forwardRef<HTMLDivElement, SelectionBarAction
             {draw(at, key, "bar")}
           </span>
         ))}
-        {hidden.size > 0 && (
+        {hasMenu && (
           <Menu>
             <Toolbar.Button
               ref={moreRef}

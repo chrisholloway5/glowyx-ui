@@ -1,0 +1,14 @@
+{
+  "id": "leaf-dollar",
+  "title": "Leaf with dollar sign",
+  "category": "plants",
+  "tags": [
+    "nature price",
+    "nature cost",
+    "paid nature",
+    "nature payment",
+    "organic price",
+    "organic cost"
+  ],
+  "shapes": [{ "part": "leaf" }, { "part": "badge-dollar" }]
+}

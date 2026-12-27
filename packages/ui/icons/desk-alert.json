@@ -1,0 +1,17 @@
+{
+  "id": "desk-alert",
+  "title": "Desk with alert",
+  "category": "furniture",
+  "tags": [
+    "desk warning",
+    "desk problem",
+    "desk error",
+    "check desk",
+    "workplace warning",
+    "workplace problem"
+  ],
+  "shapes": [
+    { "part": "desk" },
+    { "part": "badge-alert", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

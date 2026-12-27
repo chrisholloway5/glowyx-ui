@@ -10,6 +10,7 @@ import { picturesIn } from "../pages/pictures.ts";
 import { cropInside, cropRound, farApart, ROOM, roomBeside, SHAPE, staysWhole } from "./crop.ts";
 import { sayLittle } from "./look.ts";
 import {
+  exampleOf,
   hashes,
   pictureFile,
   picturesOf,
@@ -54,12 +55,15 @@ describe("the crop round a piece", () => {
     expect(middle(crop)).toEqual([300, 330]);
   });
 
-  it("shows the beginning of what is too long, or its end when told", () => {
+  it("shows the beginning of what is too long, or its end or all of it when told", () => {
     const box = { x: 100, y: 200, width: 320, height: 900 };
     const top = cropRound(box);
     expect([top.y, top.width]).toEqual([200 - ROOM, 480]);
-    const end = cropRound(box, true);
+    const end = cropRound(box, { end: true });
     expect(end.y + end.height).toBeCloseTo(1100 + ROOM);
+    const whole = cropRound(box, { whole: true });
+    expect(whole.y).toBeCloseTo(200 - ROOM);
+    expect(whole.height).toBeCloseTo(900 + 2 * ROOM);
   });
 
   it("stays inside a background", () => {
@@ -100,13 +104,32 @@ describe("the crop round a piece", () => {
 });
 
 describe("which pictures are taken", () => {
-  it("gives one to what draws something, three to a template and none to the rest", () => {
+  it("gives one to what draws something, three to a section and none to the rest", () => {
     expect(picturesOf(item("button"))).toEqual([{ id: "button" }]);
     expect(picturesOf(item("analytics-dashboard")).map(({ width }) => width)).toEqual([
       1280, 768, 360,
     ]);
     expect(picturesOf(item("use-in-view"))).toEqual([]);
     expect(pictureFile({ id: "a", width: 360 }, "dark")).toBe("a-360-dark.webp");
+  });
+
+  it("shows an example that the piece has", () => {
+    const strange = library.items.filter(isDrawn).filter((piece) => {
+      const example = exampleOf(piece);
+      return example !== undefined && !piece.examples.includes(example);
+    });
+    expect(strange.map(({ id }) => id)).toEqual([]);
+  });
+
+  it("gives a whole template one for each of its pages, the first under its own name", () => {
+    for (const template of library.items) {
+      if (template.kind !== "template") continue;
+      const shots = picturesOf(template);
+      expect(shots.map(({ page }) => page)).toEqual(template.pages.map(({ path }) => path));
+      expect(shots.map(({ query }) => query)).toEqual(template.pages.map(({ query }) => query));
+      expect(shots[0]).toEqual({ id: template.id, width: 1280, page: "/" });
+      expect(new Set(shots.map(({ id }) => id)).size).toBe(shots.length);
+    }
   });
 
   it("knows a piece by all that its picture depends on", () => {

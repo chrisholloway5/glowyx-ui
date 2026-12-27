@@ -1,0 +1,14 @@
+{
+  "id": "umbrella-heart",
+  "title": "Umbrella with heart",
+  "category": "weather",
+  "tags": [
+    "loved insurance",
+    "liked insurance",
+    "insurance wishlist",
+    "health insurance",
+    "loved rain cover",
+    "liked rain cover"
+  ],
+  "shapes": [{ "part": "umbrella-beside" }, { "part": "badge-heart" }]
+}

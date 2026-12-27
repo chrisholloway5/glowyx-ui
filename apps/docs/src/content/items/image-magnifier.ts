@@ -72,6 +72,7 @@ export default {
   height={320}
 />`,
   examples: ["image-magnifier-lens", "image-magnifier-beside", "image-magnifier-inside"],
+  picture: { example: "image-magnifier-beside", hover: "A wristwatch" },
   exampleTitles: {
     "image-magnifier-lens": "A glass over the picture",
     "image-magnifier-beside": "The detail beside it",
@@ -145,4 +146,14 @@ export default {
     limit: 3900,
     why: "Mouse, finger and arrow keys move one detail, which has three places to be shown, one of them measured.",
   },
+  variables: [
+    {
+      name: "--glowyx-image-magnifier-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 1.25)",
+      description:
+        "The corner of the enlarged part beside the picture. The picture's own is `--glowyx-image-radius`.",
+      part: "image-magnifier-panel",
+    },
+  ],
 } as const satisfies Item;

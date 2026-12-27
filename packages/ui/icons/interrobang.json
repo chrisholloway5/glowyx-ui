@@ -1,0 +1,11 @@
+{
+  "id": "interrobang",
+  "title": "Interrobang",
+  "category": "text",
+  "tags": ["surprise", "punctuation", "typing", "writing", "character"],
+  "shapes": [
+    { "role": "line", "path": "M6.75 7.5a5.25 5.25 0 0 1 10.5 0c0 3.75-5.25 4.5-5.25 9" },
+    { "role": "line", "line": [12, 6, 12, 16.5] },
+    { "role": "dot", "circle": [12, 20.5, 1.5] }
+  ]
+}

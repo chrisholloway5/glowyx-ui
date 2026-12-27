@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect } from "react";
+import { useStore } from "../lib/use-store.js";
 import { useHydrated } from "./use-hydrated.js";
 import { usePageVisible } from "./use-page-visible.js";
 
@@ -98,7 +99,7 @@ function hold(): (() => void) | undefined {
 export function useWakeLock(wanted: boolean): UseWakeLockReturn {
   const visible = usePageVisible();
   const hydrated = useHydrated();
-  const { active, error } = useSyncExternalStore(subscribe, getState, getServerState);
+  const { active, error } = useStore(subscribe, getState, getServerState);
 
   useEffect(() => {
     if (wanted && visible) return hold();

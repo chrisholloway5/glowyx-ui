@@ -1,0 +1,7 @@
+{
+  "id": "file-avi",
+  "title": "AVI file",
+  "category": "files",
+  "tags": ["video", "clip", "movie", "recording"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["AVI", 12, 14.25] }]
+}

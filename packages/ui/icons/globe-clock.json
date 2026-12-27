@@ -1,0 +1,18 @@
+{
+  "id": "globe-clock",
+  "title": "Globe with clock",
+  "category": "connectivity",
+  "tags": [
+    "time zone",
+    "website history",
+    "recent website",
+    "scheduled website",
+    "website time",
+    "internet history",
+    "world clock",
+    "hours",
+    "travel"
+  ],
+  "shapes": [{ "part": "globe" }, { "part": "badge-clock" }],
+  "allow": { "weight": "a globe is full of lines, and this badge is full too" }
+}

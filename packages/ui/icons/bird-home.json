@@ -1,0 +1,15 @@
+{
+  "id": "bird-home",
+  "title": "Bird with house",
+  "category": "animals",
+  "tags": [
+    "home bird",
+    "bird at home",
+    "household bird",
+    "house bird",
+    "home wildlife",
+    "wildlife at home"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "bird-beside" }, { "part": "badge-home" }]
+}

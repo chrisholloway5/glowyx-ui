@@ -1,0 +1,14 @@
+{
+  "id": "mic-play",
+  "title": "Microphone with play",
+  "category": "audio",
+  "tags": [
+    "start microphone",
+    "run microphone",
+    "play microphone",
+    "resume microphone",
+    "start recording",
+    "run recording"
+  ],
+  "shapes": [{ "part": "mic" }, { "part": "badge-play" }]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "weight-scale-minus",
+  "title": "Weighing scale with minus",
+  "category": "health",
+  "tags": [
+    "remove weight",
+    "take away weight",
+    "fewer weight",
+    "less weight",
+    "remove scale",
+    "take away scale"
+  ],
+  "shapes": [{ "part": "weight-scale" }, { "part": "badge-minus" }],
+  "allow": { "line": "the needle stands in the dial's hole, where the solid style shows it" }
+}

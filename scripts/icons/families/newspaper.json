@@ -1,0 +1,29 @@
+{
+  "id": "newspaper",
+  "title": "Newspaper",
+  "category": "education",
+  "names": ["news", "press"],
+  "shapes": [{ "part": "newspaper" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "pencil",
+    "minus",
+    "sparkle",
+    "search",
+    "question",
+    "clock",
+    "info",
+    "user",
+    "trend",
+    "star",
+    "flame",
+    "lock",
+    "bookmark",
+    "share",
+    "mail",
+    "down"
+  ]
+}

@@ -208,7 +208,7 @@ export default {
   motion:
     "Colours and the shadow of a pinned column change over 150 ms; at once with reduced motion.",
   size: {
-    limit: 4700,
+    limit: 4800,
     why: "Nine parts, and in the same file what keeps a header and columns in sight: where they stop, what lies under them and which of them a phone has room for. The variables' names weigh 150 bytes, and 200 bytes of selectors spare a browser the search through all cells for a pinned one.",
   },
   variables: [
@@ -216,33 +216,39 @@ export default {
       name: "--glowyx-table-cell-x",
       default: "var(--glowyx-pad-cell, 0.75rem)",
       description: "The space at the sides of a cell, at every size.",
+      part: ["table-head", "table-cell"],
     },
     {
       name: "--glowyx-table-cell-y",
       default: "var(--glowyx-pad-cell-y, 0.625rem)",
       description: "The space above and below in a cell, at every size.",
+      part: "table-cell",
     },
     {
       name: "--glowyx-table-head-text",
       default: "revert-layer",
       description: "The text of the head; by itself it is as big as the rest.",
+      part: "table-head",
     },
     {
       name: "--glowyx-table-head-weight",
       type: "number",
       default: "500",
       description: "How bold the head is.",
+      part: "table-head",
     },
     {
       name: "--glowyx-table-line",
       default: "var(--glowyx-line, 1px)",
       description: "The line between rows, columns and around it all.",
+      part: "table-cell",
     },
     {
       name: "--glowyx-table-stripe",
       type: "color",
       default: "color-mix(in oklab, var(--muted) 40%, transparent)",
       description: "Every other row of a striped table.",
+      part: "table-row",
     },
   ],
 } as const satisfies Item;

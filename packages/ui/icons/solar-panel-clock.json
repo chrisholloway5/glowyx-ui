@@ -1,0 +1,14 @@
+{
+  "id": "solar-panel-clock",
+  "title": "Solar panel with clock",
+  "category": "energy",
+  "tags": [
+    "solar power history",
+    "recent solar power",
+    "scheduled solar power",
+    "solar power time",
+    "photovoltaic history",
+    "recent photovoltaic"
+  ],
+  "shapes": [{ "part": "solar-panel" }, { "part": "badge-clock" }]
+}

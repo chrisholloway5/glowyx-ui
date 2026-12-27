@@ -217,6 +217,7 @@ export const CharacterCount = forwardRef<HTMLElement, CharacterCountProps>(funct
               variant === "bar" && over && "h-1 forced-colors:h-2",
               !shown && "invisible",
             )}
+            suppressHydrationWarning
           >
             {variant === "text" && (count === null ? limit : words)}
             {variant === "ring" && (
@@ -250,7 +251,9 @@ export const CharacterCount = forwardRef<HTMLElement, CharacterCountProps>(funct
                       pathLength={100}
                       strokeDasharray={`${part * 100} 200`}
                       className={cn(
-                        over ? "stroke-destructive" : "stroke-primary",
+                        over
+                          ? "stroke-destructive"
+                          : "stroke-(color:--glowyx-character-count-fill,--theme(--color-primary))",
                         "forced-colors:stroke-[CanvasText]",
                       )}
                     />
@@ -260,6 +263,7 @@ export const CharacterCount = forwardRef<HTMLElement, CharacterCountProps>(funct
                   <span
                     data-slot="character-count-number"
                     className="relative text-[0.6875rem] leading-none tracking-tight"
+                    suppressHydrationWarning
                   >
                     {number.format(left)}
                   </span>
@@ -272,7 +276,9 @@ export const CharacterCount = forwardRef<HTMLElement, CharacterCountProps>(funct
                 style={{ width: `${part * 100}%` }}
                 className={cn(
                   "block h-full rounded-full [print-color-adjust:exact] forced-colors:bg-[Highlight]",
-                  over ? "bg-destructive" : "bg-primary",
+                  over
+                    ? "bg-destructive"
+                    : "bg-(--glowyx-character-count-fill,--theme(--color-primary))",
                 )}
               />
             )}
@@ -280,7 +286,7 @@ export const CharacterCount = forwardRef<HTMLElement, CharacterCountProps>(funct
           {inField ? (
             <BaseField.Description render={<span />} {...limitProps} />
           ) : (
-            <span {...limitProps} />
+            <span suppressHydrationWarning {...limitProps} />
           )}
           {region}
         </>

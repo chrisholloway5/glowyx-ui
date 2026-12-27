@@ -1,0 +1,17 @@
+{
+  "id": "microwave-wifi",
+  "title": "Microwave with wireless signal",
+  "category": "appliances",
+  "tags": [
+    "wireless microwave",
+    "connected microwave",
+    "smart microwave",
+    "microwave online",
+    "wireless reheat",
+    "connected reheat"
+  ],
+  "shapes": [
+    { "part": "microwave-blank" },
+    { "part": "badge-wifi", "inside": true, "move": [-9, -7.5] }
+  ]
+}

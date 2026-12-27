@@ -1,0 +1,14 @@
+{
+  "id": "speaker-music",
+  "title": "Speaker with note",
+  "category": "audio",
+  "tags": [
+    "loudspeaker music",
+    "loudspeaker song",
+    "loudspeaker sound",
+    "loudspeaker audio",
+    "sound box music",
+    "sound box song"
+  ],
+  "shapes": [{ "part": "speaker" }, { "part": "badge-music" }]
+}

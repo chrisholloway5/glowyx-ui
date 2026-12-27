@@ -1,0 +1,14 @@
+{
+  "id": "laptop-check",
+  "title": "Laptop with check",
+  "category": "devices",
+  "tags": [
+    "notebook computer done",
+    "approved notebook computer",
+    "confirmed notebook computer",
+    "notebook computer complete",
+    "computer done",
+    "approved computer"
+  ],
+  "shapes": [{ "part": "laptop" }, { "part": "badge-check", "inside": true, "move": [-6.75, -9] }]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "git-branch",
+  "title": "Git branch",
+  "category": "development",
+  "names": ["branch", "version control"],
+  "shapes": [{ "part": "git-branch" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "minus",
+    "star",
+    "pencil",
+    "search",
+    "user",
+    "clock",
+    "sync",
+    "lock",
+    "down",
+    "cog",
+    "up",
+    "share",
+    "undo",
+    "swap",
+    "zap"
+  ]
+}

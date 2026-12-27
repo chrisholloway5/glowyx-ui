@@ -153,7 +153,7 @@ export default {
   description: "A ranking that plays through time, with bars growing and changing places.",
   category: "charts",
   size: {
-    limit: 3_800,
+    limit: 3_900,
     why: "Beside the bars, whose names and numbers find their place by themselves, it has a player, the ranking in words and a table of its own. The sums are in a file of their own.",
   },
   keywords: ["ranking", "timeline", "animated bar chart", "leaderboard", "top ten", "over time"],
@@ -211,4 +211,13 @@ export default {
   accessibility: `The chart is a figure named by label, and described by description or by who has the first three places. The bars are one stop in the Tab order, a slider that reads each name with its value and its place. The player below is a button and a second slider. While it plays nothing is announced; when it stops, or when somebody moves the slider, the time and the first three places are said once. A table for screen readers has the last ranking and the best place of each name. Names stand beside or on their bars, so nobody has to tell colours apart.`,
   motion:
     "It never starts by itself unless you ask for it, and always has a button that stops it. It rests in a hidden tab and out of view. With reduced motion it goes from time to time without gliding, at most once in two seconds, and only when somebody presses Play.",
+  variables: [
+    {
+      name: "--glowyx-bar-race-chart-radius",
+      type: "radius",
+      default: "calc(var(--radius) / 2)",
+      description: "The two corners at the end of a bar.",
+      part: "bar-race-chart-bar",
+    },
+  ],
 } as const satisfies Item;

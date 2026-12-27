@@ -1,0 +1,14 @@
+{
+  "id": "boarding-pass-plus",
+  "title": "Boarding pass with plus",
+  "category": "aviation",
+  "tags": [
+    "add boarding pass",
+    "new boarding pass",
+    "create boarding pass",
+    "extra boarding pass",
+    "add flight ticket",
+    "new flight ticket"
+  ],
+  "shapes": [{ "part": "boarding-pass" }, { "part": "badge-plus" }]
+}

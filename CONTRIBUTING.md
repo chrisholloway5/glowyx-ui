@@ -49,7 +49,7 @@ npm run verify      # what CI runs on main, except the tests on React 18 and the
 npm run media       # takes the README's pictures again, after a change to how things look
 ```
 
-The docs show a picture of every component, chart, effect, animated icon and template in their lists. On your machine there are none, and an empty plate stands in for each. That's no mistake: the pictures are taken when the site goes online. To see them, or the one of your own piece:
+The docs show a picture of every component, chart, effect, animated icon, section and template in their lists. On your machine there are none, and an empty plate stands in for each. That's no mistake: the pictures are taken when the site goes online. To see them, or the one of your own piece:
 
 ```bash
 npx playwright install chromium       # once
@@ -89,11 +89,25 @@ Mend the code, and put the input into a plain test beside it, so that it stays m
 
 New code that reads a text gets rules too. In `packages/ui/test/fuzz/fuzz.ts`, `reads` tries any text and very long ones, and `holds` takes a rule of your own.
 
+### Classes for what is in a component
+
+A class such as `[&>svg]:size-4` styles what somebody puts into a component. Written carelessly, one such class makes every page slow, also a page without that component: Chrome then styles the whole page again whenever a menu opens or a row is added. Another kind works in an app with Tailwind, and is lost in one that loads `glowyx-ui/styles.css`, which ends with a reset. Write them like this:
+
+| Not | But | Why |
+|---|---|---|
+| `[:where(&>*)]:block` | `[:where(&)>*]:block` | The component in brackets of its own, or a browser tries the class on every element |
+| `[&>*+*]:mt-2` | `[&>:where(:not(:first-child))]:mt-2` | Nothing after a `+` or `~` that could be anything. After them, name a class or a tag that is rare on a page. A `div` isn't, and neither is a `data-slot` |
+| `[&>tr:last-child>*]:border-0` | `[&>tr:last-child>:where(td,th)]:border-0` | The same goes for what stands behind a place |
+| `[&[style*=color]>p]:mt-0` | a class or a data attribute | An inline style can change in every frame |
+| `[:where(&)>*]:mt-2`, `space-y-2` | `[:where(&)>:not(br)]:mt-2`, `gap-2` | A margin, a padding or a line needs the weight of one element, which `:not(br)` gives. The reset wins over less, and any class of the app's still wins over this |
+
+`npx vitest run --project scripts restyle weightless` finds them in all sources, and names each class with what to write instead. `scripts/package/restyle.ts` explains the shapes. A component that gives what is in it room or lines also gets a place in `packages/ui/e2e/fixture/both-stylesheets.tsx`, whose test compares both stylesheets in a browser.
+
 ## Making a change
 
 1. **Open or find an issue first** for anything bigger than a typo, so we can agree on the approach before you put in the work.
 2. Fork the repo and create a branch: `git checkout -b feat/tooltip-delay`.
-3. Make your change with tests. For a new component, chart, effect, animated icon, hook, template, theme or font, follow [Adding a piece](docs/adding-a-piece.md): `npm run new` writes its files, `npm run item` checks it alone, and no list is edited by hand. For a new drawing in the icon set, follow [Drawing icons](docs/icons.md).
+3. Make your change with tests. For a new component, chart, effect, animated icon, hook, section, theme or font, follow [Adding a piece](docs/adding-a-piece.md): `npm run new` writes its files, `npm run item` checks it alone, and no list is edited by hand. For a new drawing in the icon set, follow [Drawing icons](docs/icons.md), and for a whole site to start from, [Adding a whole template](docs/adding-a-template.md).
 4. Add a changeset: run `npx changeset` and describe the change for the people who use the library. Choose `patch` for a fix and `minor` for anything new. **Before 1.0, a breaking change is `minor` too, never `major`**; start its text with "Breaking:". Skip this if the change is only to the docs, the tests or CI.
 5. Open a pull request and fill in the template. CI must be green. It checks the pieces that your change touches, and every piece when shared code changed. The page of the run says which, and [Architecture](https://github.com/chrisholloway5/glowyx-ui/wiki/Architecture#what-ci-checks) says how it chooses. To run the same on your machine:
 

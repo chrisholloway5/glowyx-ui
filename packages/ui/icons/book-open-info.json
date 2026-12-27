@@ -1,0 +1,14 @@
+{
+  "id": "book-open-info",
+  "title": "Open book with info",
+  "category": "education",
+  "tags": [
+    "about reading",
+    "reading details",
+    "reading information",
+    "more about reading",
+    "about story",
+    "story details"
+  ],
+  "shapes": [{ "part": "book-open" }, { "part": "badge-info" }]
+}

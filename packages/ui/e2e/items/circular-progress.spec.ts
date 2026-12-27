@@ -77,3 +77,11 @@ test.describe("with reduced motion", () => {
     expect(await movedBy(page)).toEqual([]);
   });
 });
+
+test("the ring stays at its label beside something higher", async ({ page }) => {
+  await open(page, "Beside");
+  const drawn = await page.locator("[data-slot=circular-progress-ring]").boundingBox();
+  const label = await page.locator("[data-slot=circular-progress-label]").boundingBox();
+  if (!drawn || !label) throw new Error("not drawn");
+  expect(label.y - drawn.y - drawn.height).toBeLessThan(20);
+});

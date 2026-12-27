@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useSyncExternalStore } from "react";
+import { useCallback } from "react";
+import { useStore } from "../lib/use-store.js";
 import { type UseRememberedOptions, useRemembered } from "./use-remembered.js";
 
 export interface UseDismissedOptions
@@ -38,7 +39,7 @@ function useOver(until: Date | undefined): boolean | undefined {
     },
     [end],
   );
-  return useSyncExternalStore(
+  return useStore(
     subscribe,
     () => end !== undefined && Date.now() >= end,
     end === undefined ? () => false : unknownYet,

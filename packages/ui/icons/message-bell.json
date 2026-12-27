@@ -1,0 +1,17 @@
+{
+  "id": "message-bell",
+  "title": "Message with bell",
+  "category": "communication",
+  "tags": [
+    "comment reminder",
+    "comment notification",
+    "comment alarm",
+    "notify about comment",
+    "chat reminder",
+    "chat notification"
+  ],
+  "shapes": [
+    { "part": "message" },
+    { "part": "badge-bell", "inside": true, "scale": 1.25, "move": [-6.75, -9] }
+  ]
+}

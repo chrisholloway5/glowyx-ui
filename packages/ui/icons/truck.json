@@ -1,7 +1,7 @@
 {
   "id": "truck",
   "title": "Truck",
-  "category": "commerce",
+  "category": "logistics",
   "tags": ["shipping", "delivery", "lorry", "transport", "freight"],
   "mirror": true,
   "shapes": [

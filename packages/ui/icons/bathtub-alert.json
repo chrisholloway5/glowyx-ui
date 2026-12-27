@@ -1,0 +1,17 @@
+{
+  "id": "bathtub-alert",
+  "title": "Bathtub with alert",
+  "category": "bathroom",
+  "tags": [
+    "bath warning",
+    "bath problem",
+    "bath error",
+    "check bath",
+    "tub warning",
+    "tub problem"
+  ],
+  "shapes": [
+    { "part": "bathtub" },
+    { "part": "badge-alert", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

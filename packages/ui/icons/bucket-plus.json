@@ -1,0 +1,14 @@
+{
+  "id": "bucket-plus",
+  "title": "Bucket with plus",
+  "category": "cleaning",
+  "tags": [
+    "add bucket",
+    "new bucket",
+    "create bucket",
+    "extra bucket",
+    "add cleaning",
+    "new cleaning"
+  ],
+  "shapes": [{ "part": "bucket-beside" }, { "part": "badge-plus" }]
+}

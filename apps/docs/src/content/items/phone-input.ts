@@ -74,7 +74,16 @@ export default {
   title: "Phone Input",
   description: "A phone number in any form people write it, stored as one international number.",
   category: "forms",
-  keywords: ["telephone", "tel", "mobile number", "calling code", "dial code", "e.164", "country"],
+  keywords: [
+    "phone number",
+    "telephone",
+    "tel",
+    "mobile number",
+    "calling code",
+    "dial code",
+    "e.164",
+    "country",
+  ],
   imports: ["Field", "FieldError", "FieldLabel", "PhoneInput"],
   usage:
     'export function MobileNumber() {\n  return (\n    <Field name="mobile" validationMode="onBlur">\n      <FieldLabel>Mobile number</FieldLabel>\n      <PhoneInput defaultCountry="GB" />\n      <FieldError />\n    </Field>\n  );\n}',

@@ -1,0 +1,14 @@
+{
+  "id": "coupon-alert",
+  "title": "Coupon with alert",
+  "category": "offers",
+  "tags": [
+    "voucher warning",
+    "voucher problem",
+    "voucher error",
+    "check voucher",
+    "promo code warning",
+    "promo code problem"
+  ],
+  "shapes": [{ "part": "coupon-beside" }, { "part": "badge-alert" }]
+}

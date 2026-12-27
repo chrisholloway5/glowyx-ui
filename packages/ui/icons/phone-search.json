@@ -1,0 +1,17 @@
+{
+  "id": "phone-search",
+  "title": "Phone search",
+  "category": "calls",
+  "tags": [
+    "find call",
+    "look for call",
+    "browse call",
+    "call lookup",
+    "find telephone",
+    "look for telephone"
+  ],
+  "shapes": [
+    { "part": "phone" },
+    { "part": "badge-search", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

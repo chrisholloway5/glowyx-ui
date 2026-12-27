@@ -1,0 +1,7 @@
+{
+  "id": "file-ttf",
+  "title": "TTF file",
+  "category": "files",
+  "tags": ["font", "truetype", "typeface", "install font"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["TTF", 12, 14.25] }]
+}

@@ -1,5 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { StrictMode, useState } from "react";
+import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { DataColumn, DataTableState } from "../lib/table-model.js";
@@ -549,4 +550,42 @@ function Names() {
 
 it("renders on a server", () => {
   expect(renderToString(<Names />)).toBe("o21,o22,o23,o24,o25");
+});
+
+const letters = [
+  { id: "evening", sent: new Date("2026-12-24T18:00:00Z") },
+  { id: "noon", sent: new Date("2026-12-24T00:30:00Z") },
+];
+const sentColumn = [{ id: "sent", header: "Sent", filter: "date" as const }];
+function Found() {
+  const { pageRows } = useDataTable({
+    rows: letters,
+    columns: sentColumn,
+    getRowId: ({ id }) => id,
+    defaultState: {
+      search: "dec",
+      filters: [{ id: "a", field: "sent", operator: "is", value: "2026-12-24" }],
+    },
+  });
+  return pageRows.map(({ id }) => id).join();
+}
+
+it("begins with the same rows on a server and in a browser of another zone", async () => {
+  const zone = process.env.TZ;
+  try {
+    process.env.TZ = "Pacific/Honolulu";
+    const page = document.createElement("div");
+    page.innerHTML = renderToString(<Found />);
+    expect(page.textContent).toBe("evening,noon");
+    process.env.TZ = "Pacific/Auckland";
+    const wrong = vi.fn();
+    const root = await act(async () => hydrateRoot(page, <Found />, { onRecoverableError: wrong }));
+    expect(wrong).not.toHaveBeenCalled();
+    // From then on it is the reader's day.
+    expect(page.textContent).toBe("noon");
+    await act(async () => root.unmount());
+  } finally {
+    if (zone === undefined) delete process.env.TZ;
+    else process.env.TZ = zone;
+  }
 });

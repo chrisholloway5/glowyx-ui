@@ -1,0 +1,14 @@
+{
+  "id": "floor-lamp-cog",
+  "title": "Floor lamp settings",
+  "category": "furniture",
+  "tags": [
+    "lamp settings",
+    "configure lamp",
+    "manage lamp",
+    "lamp options",
+    "reading light settings",
+    "configure reading light"
+  ],
+  "shapes": [{ "part": "floor-lamp" }, { "part": "badge-gear" }]
+}

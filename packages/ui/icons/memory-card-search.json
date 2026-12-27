@@ -1,0 +1,17 @@
+{
+  "id": "memory-card-search",
+  "title": "Memory card search",
+  "category": "hardware",
+  "tags": [
+    "find sd card",
+    "look for sd card",
+    "browse sd card",
+    "sd card lookup",
+    "find memory",
+    "look for memory"
+  ],
+  "shapes": [
+    { "part": "memory-card" },
+    { "part": "badge-search", "inside": true, "move": [-6.75, -3] }
+  ]
+}

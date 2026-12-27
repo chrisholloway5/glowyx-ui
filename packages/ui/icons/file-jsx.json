@@ -1,0 +1,7 @@
+{
+  "id": "file-jsx",
+  "title": "JSX file",
+  "category": "files",
+  "tags": ["component", "react", "frontend", "code"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["JSX", 12, 14.25] }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "perfume-plus",
+  "title": "Perfume with plus",
+  "category": "beauty",
+  "tags": [
+    "add fragrance",
+    "new fragrance",
+    "create fragrance",
+    "extra fragrance",
+    "add scent",
+    "new scent"
+  ],
+  "shapes": [{ "part": "perfume" }, { "part": "badge-plus" }]
+}

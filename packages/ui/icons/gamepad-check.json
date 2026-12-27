@@ -1,0 +1,14 @@
+{
+  "id": "gamepad-check",
+  "title": "Game controller with check",
+  "category": "games",
+  "tags": [
+    "game controller done",
+    "approved game controller",
+    "confirmed game controller",
+    "game controller complete",
+    "games done",
+    "approved games"
+  ],
+  "shapes": [{ "part": "gamepad" }, { "part": "badge-check" }]
+}

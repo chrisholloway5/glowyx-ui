@@ -1,0 +1,14 @@
+{
+  "id": "camera-check",
+  "title": "Camera with check",
+  "category": "photography",
+  "tags": [
+    "photo camera done",
+    "approved photo camera",
+    "confirmed photo camera",
+    "photo camera complete",
+    "photos done",
+    "approved photos"
+  ],
+  "shapes": [{ "part": "camera" }, { "part": "badge-check" }]
+}

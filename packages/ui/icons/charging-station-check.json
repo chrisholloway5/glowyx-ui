@@ -1,0 +1,14 @@
+{
+  "id": "charging-station-check",
+  "title": "Charging station with check",
+  "category": "roads",
+  "tags": [
+    "ev charger done",
+    "approved ev charger",
+    "confirmed ev charger",
+    "ev charger complete",
+    "charging point done",
+    "approved charging point"
+  ],
+  "shapes": [{ "part": "charging-station" }, { "part": "badge-check" }]
+}

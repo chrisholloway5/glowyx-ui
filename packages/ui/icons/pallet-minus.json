@@ -1,0 +1,17 @@
+{
+  "id": "pallet-minus",
+  "title": "Pallet with minus",
+  "category": "logistics",
+  "tags": [
+    "remove pallet",
+    "take away pallet",
+    "fewer pallet",
+    "less pallet",
+    "remove load",
+    "take away load"
+  ],
+  "shapes": [
+    { "part": "pallet-beside" },
+    { "part": "badge-minus", "clear": 0, "move": [-1.5, -10.5] }
+  ]
+}

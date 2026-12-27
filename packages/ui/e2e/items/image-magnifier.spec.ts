@@ -1,6 +1,8 @@
 import { expect, type Page, test } from "@playwright/test";
 import type { ImageMagnifierProps } from "../../src/components/ui/image-magnifier.js";
 import { fixture } from "../support.js";
+import { placesOnScreen } from "./engines.js";
+import { fingersOn } from "./fingers.js";
 
 const load = fixture("../items/image-magnifier.fixture", "body { margin: 0 }");
 
@@ -55,6 +57,7 @@ test("what is under the pointer stays there, larger, and the lens stays in the p
 });
 
 test("the lens leaves when the page scrolls under the mouse", async ({ page }) => {
+  await placesOnScreen(page);
   await open(page);
   await page.mouse.move(150, 200);
   await expect(slot(page, "lens")).toBeVisible();
@@ -104,14 +107,11 @@ test.describe("in forced colours", () => {
 test.describe("with a finger", () => {
   test.use({ hasTouch: true });
 
-  /** Real touches, which the browser may take to scroll. Chromium only. */
+  /** Real touches, which the browser may take to scroll. */
   async function touches(page: Page) {
-    const session = await page.context().newCDPSession(page);
+    const glass = await fingersOn(page);
     return (type: "touchStart" | "touchMove" | "touchEnd", x?: number, y?: number) =>
-      session.send("Input.dispatchTouchEvent", {
-        type,
-        touchPoints: x === undefined || y === undefined ? [] : [{ x, y }],
-      });
+      glass(type, x === undefined || y === undefined ? [] : [{ x, y }]);
   }
   const scrolled = (page: Page) => page.evaluate(() => scrollY);
 

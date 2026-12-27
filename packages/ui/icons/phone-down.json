@@ -1,7 +1,7 @@
 {
   "id": "phone-down",
   "title": "Hang up",
-  "category": "communication",
+  "category": "calls",
   "tags": ["end call", "decline", "hang up", "leave"],
   "shapes": [
     {

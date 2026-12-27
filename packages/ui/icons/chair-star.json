@@ -1,0 +1,17 @@
+{
+  "id": "chair-star",
+  "title": "Chair with star",
+  "category": "furniture",
+  "tags": [
+    "favorite chair",
+    "featured chair",
+    "best chair",
+    "rate chair",
+    "favorite seat",
+    "featured seat"
+  ],
+  "shapes": [
+    { "part": "chair-beside" },
+    { "part": "badge-star", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

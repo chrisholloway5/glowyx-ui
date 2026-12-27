@@ -1,0 +1,12 @@
+{
+  "id": "shape-quatrefoil",
+  "title": "Quatrefoil",
+  "category": "shapes",
+  "tags": ["four leaves", "clover shape", "ornament", "gothic"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M7.5 7.5a4.5 4.5 0 0 1 9 0a4.5 4.5 0 0 1 0 9a4.5 4.5 0 0 1-9 0a4.5 4.5 0 0 1 0-9z"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "window-minus",
+  "title": "Window with minus",
+  "category": "interface",
+  "tags": [
+    "remove browser window",
+    "take away browser window",
+    "fewer browser window",
+    "less browser window",
+    "remove program",
+    "take away program"
+  ],
+  "shapes": [{ "part": "window" }, { "part": "badge-minus", "inside": true, "move": [-6.75, -4.5] }]
+}

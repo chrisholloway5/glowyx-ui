@@ -1,0 +1,14 @@
+{
+  "id": "boarding-pass-search",
+  "title": "Boarding pass search",
+  "category": "aviation",
+  "tags": [
+    "find boarding pass",
+    "look for boarding pass",
+    "browse boarding pass",
+    "boarding pass lookup",
+    "find flight ticket",
+    "look for flight ticket"
+  ],
+  "shapes": [{ "part": "boarding-pass" }, { "part": "badge-search" }]
+}

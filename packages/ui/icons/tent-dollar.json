@@ -1,0 +1,14 @@
+{
+  "id": "tent-dollar",
+  "title": "Tent with dollar sign",
+  "category": "outdoors",
+  "tags": [
+    "camping price",
+    "camping cost",
+    "paid camping",
+    "camping payment",
+    "campsite price",
+    "campsite cost"
+  ],
+  "shapes": [{ "part": "tent" }, { "part": "badge-dollar" }]
+}

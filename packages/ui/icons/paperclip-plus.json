@@ -1,0 +1,14 @@
+{
+  "id": "paperclip-plus",
+  "title": "Paperclip with plus",
+  "category": "files",
+  "tags": [
+    "add attachment",
+    "new attachment",
+    "create attachment",
+    "extra attachment",
+    "add attached file",
+    "new attached file"
+  ],
+  "shapes": [{ "part": "paperclip" }, { "part": "badge-plus" }]
+}

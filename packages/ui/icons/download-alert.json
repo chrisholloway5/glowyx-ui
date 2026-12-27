@@ -1,0 +1,14 @@
+{
+  "id": "download-alert",
+  "title": "Download with alert",
+  "category": "interface",
+  "tags": [
+    "download warning",
+    "download problem",
+    "download error",
+    "check download",
+    "save file warning",
+    "save file problem"
+  ],
+  "shapes": [{ "part": "download" }, { "part": "badge-alert" }]
+}

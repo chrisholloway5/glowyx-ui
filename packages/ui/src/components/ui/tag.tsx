@@ -87,7 +87,7 @@ const sizeClasses: Record<Size, string> = {
 };
 
 const boxClasses =
-  "relative inline-flex min-w-0 max-w-full items-center rounded-sm py-px align-middle font-medium";
+  "relative inline-flex min-w-0 max-w-full items-center rounded-(--glowyx-tag-radius,--theme(--radius-sm)) py-px align-middle font-medium";
 
 /** Goes round the whole of a link or a button. An outline: forced colours draw it too. */
 const focusClasses =
@@ -210,7 +210,11 @@ export const Tag = forwardRef<HTMLElement, TagProps>(function Tag(
     ),
     { children, render: onRemove && !disabled ? render : undefined } as PartProps<"a">,
     wordsRef,
-    { title: cut && text ? text : undefined, ...(onRemove && link) },
+    {
+      title: cut && text ? text : undefined,
+      suppressHydrationWarning: props.suppressHydrationWarning,
+      ...(onRemove && link),
+    },
   );
 
   return usePart(
@@ -245,6 +249,7 @@ export const Tag = forwardRef<HTMLElement, TagProps>(function Tag(
           {onRemove && (
             <TagRemove
               label={removeLabel ?? (group?.labels ?? englishLabels).remove(text)}
+              suppressHydrationWarning={props.suppressHydrationWarning}
               disabled={disabled}
               onClick={remove}
             />

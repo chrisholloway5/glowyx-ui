@@ -1,0 +1,17 @@
+{
+  "id": "monitor-down",
+  "title": "Monitor with arrow down",
+  "category": "devices",
+  "tags": [
+    "download screen",
+    "screen down",
+    "save screen",
+    "lower screen",
+    "download desktop",
+    "desktop down"
+  ],
+  "shapes": [
+    { "part": "monitor" },
+    { "part": "badge-arrow-down", "inside": true, "move": [-6.75, -9] }
+  ]
+}

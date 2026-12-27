@@ -17,8 +17,32 @@ export default defineConfig({
           // On a busy machine a test that opens several dialogs takes more than the usual five seconds.
           testTimeout: 20_000,
           environment: "jsdom",
+          // All but setImmediate: jsdom itself uses it whenever a <style> is added, which React 18 does for
+          // every component that brings one, and it would count among the timers of the component.
+          fakeTimers: {
+            toFake: [
+              "setTimeout",
+              "clearTimeout",
+              "setInterval",
+              "clearInterval",
+              "requestAnimationFrame",
+              "cancelAnimationFrame",
+              "requestIdleCallback",
+              "cancelIdleCallback",
+              "Date",
+              "performance",
+              "hrtime",
+              "Intl",
+              "Temporal",
+            ],
+          },
           // In this order: React looks for AnimationEvent once, when setup.ts imports it.
-          setupFiles: ["./test/animation-event.ts", "./test/setup.ts", "./test/server-render.ts"],
+          setupFiles: [
+            "./test/animation-event.ts",
+            "./test/jsdom-frames.ts",
+            "./test/setup.ts",
+            "./test/server-render.ts",
+          ],
           include: only ? unitTestsOf(only) : ["src/**/*.test.{ts,tsx}", "test/**/*.test.{ts,tsx}"],
         },
       },
@@ -45,6 +69,8 @@ export default defineConfig({
           root: "apps/docs",
           environment: "node",
           include: ["src/**/*.test.{ts,tsx}"],
+          // It does nothing in a test without a page.
+          setupFiles: ["../../packages/ui/test/jsdom-frames.ts"],
           // Some of the site's files read lists that this writes.
           globalSetup: "../../scripts/docs/write-pages.ts",
         },

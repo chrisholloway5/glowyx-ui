@@ -1,0 +1,14 @@
+{
+  "id": "calendar-sparkle",
+  "title": "Calendar with spark",
+  "category": "time",
+  "tags": [
+    "event with ai",
+    "generate event",
+    "smart event",
+    "magic event",
+    "date with ai",
+    "generate date"
+  ],
+  "shapes": [{ "part": "calendar" }, { "part": "badge-sparkle" }]
+}

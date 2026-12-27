@@ -1,0 +1,14 @@
+{
+  "id": "mail-sync",
+  "title": "Mail with round arrow",
+  "category": "mail",
+  "tags": [
+    "refresh email",
+    "sync email",
+    "update email",
+    "renew email",
+    "refresh message",
+    "sync message"
+  ],
+  "shapes": [{ "part": "mail" }, { "part": "badge-sync" }]
+}

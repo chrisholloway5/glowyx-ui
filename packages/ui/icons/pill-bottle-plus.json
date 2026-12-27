@@ -1,0 +1,17 @@
+{
+  "id": "pill-bottle-plus",
+  "title": "Pill bottle with plus",
+  "category": "medicine",
+  "tags": [
+    "add medication",
+    "new medication",
+    "create medication",
+    "extra medication",
+    "add prescription",
+    "new prescription"
+  ],
+  "shapes": [
+    { "part": "pill-bottle-blank" },
+    { "part": "badge-plus", "inside": true, "scale": 1.25, "move": [-6.75, -4.5] }
+  ]
+}

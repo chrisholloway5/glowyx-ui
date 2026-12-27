@@ -1,0 +1,45 @@
+@import "tailwindcss";
+@import "glowyx-ui/theme-only.css";
+@import "./glowyx-ui.css";
+@import "./look.css";
+
+/* `dark:` follows the class that ThemeScript sets, and not the device: whoever chooses the day gets its pictures. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * How high the header is. It stands here, and not only in the script that measures it, so that an address with a
+ * place in it, such as /changelog#print, opens below the header.
+ */
+html {
+  --glowyx-inset-top: 4.0625rem;
+  /* The padding below keeps it clear, so what has a margin for it leaves that out. */
+  --glowyx-kept-top: var(--glowyx-inset-top);
+  /* biome-ignore lint/complexity/noImportantStyles: over the style attribute, where the script adds its own measure to this one */
+  scroll-padding-top: calc(var(--glowyx-inset-top) + 0.5rem) !important;
+}
+@media (scripting: none) and (width < 48rem) {
+  /* The links stand below the logo. */
+  html {
+    --glowyx-inset-top: 5rem;
+  }
+}
+
+/* Copying needs a script. Where none runs, a button for it would do nothing. */
+@media (scripting: none) {
+  [data-slot="copy-button"] {
+    display: none;
+  }
+}
+
+/*
+ * The narrow serif is for the title of a page and of a section. Every smaller one is in the letters of the
+ * text, on whichever level it stands.
+ */
+h1,
+[data-slot="section-title"] {
+  letter-spacing: -0.01em;
+}
+
+:is(h2, h3, h4, h5, h6):not([data-slot="section-title"]) {
+  font-family: var(--font-sans);
+}

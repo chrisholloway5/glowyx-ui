@@ -1,0 +1,17 @@
+{
+  "id": "tablet-mail",
+  "title": "Tablet with envelope",
+  "category": "devices",
+  "tags": [
+    "tablet by mail",
+    "email tablet",
+    "tablet newsletter",
+    "send tablet by post",
+    "pad by mail",
+    "email pad"
+  ],
+  "shapes": [
+    { "part": "tablet" },
+    { "part": "badge-mail", "inside": true, "scale": 1.25, "move": [-6.75, -9] }
+  ]
+}

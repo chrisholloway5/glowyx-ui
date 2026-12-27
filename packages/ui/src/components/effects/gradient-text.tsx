@@ -5,6 +5,7 @@ import type { UseRenderComponentProps } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import { type CSSProperties, forwardRef, useRef } from "react";
 import { useInView } from "../../hooks/use-in-view.js";
+import { useMotionScope } from "../../hooks/use-motion-scope.js";
 import { usePageVisible } from "../../hooks/use-page-visible.js";
 import { useRender } from "../../hooks/use-render.js";
 
@@ -48,11 +49,12 @@ export const GradientText = forwardRef<HTMLElement, GradientTextProps>(function 
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref);
   const pageVisible = usePageVisible();
+  const scope = useMotionScope();
 
-  const stops = colors && colors.length > 0 ? colors : defaultColors;
+  const stops = colors?.length ? colors : defaultColors;
   const own: Record<string, unknown> = {
     "data-glowyx-gradient-text": "",
-    "data-paused": !paused && inView && pageVisible ? undefined : "",
+    "data-paused": !paused && !scope?.paused && inView && pageVisible ? undefined : "",
     // glowyx isn't a utility: it marks the element as ours. A data-slot would too, but styles.css
     // takes the size and weight off a heading that has one.
     className: cn(
@@ -63,7 +65,6 @@ export const GradientText = forwardRef<HTMLElement, GradientTextProps>(function 
       // On paper the words take the colour of the text around them: browsers leave backgrounds out,
       // and here the background is the words.
       "print:bg-none print:text-inherit",
-      "motion-reduce:animate-none",
       className,
     ),
     style: {

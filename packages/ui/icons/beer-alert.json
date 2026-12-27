@@ -1,0 +1,14 @@
+{
+  "id": "beer-alert",
+  "title": "Beer mug with alert",
+  "category": "drinks",
+  "tags": [
+    "beer warning",
+    "beer problem",
+    "beer error",
+    "check beer",
+    "pub warning",
+    "pub problem"
+  ],
+  "shapes": [{ "part": "beer-beside" }, { "part": "badge-alert" }]
+}

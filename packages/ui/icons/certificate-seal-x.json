@@ -1,0 +1,14 @@
+{
+  "id": "certificate-seal-x",
+  "title": "Seal with cross",
+  "category": "law",
+  "tags": [
+    "delete award",
+    "cancel award",
+    "award failed",
+    "close award",
+    "delete quality mark",
+    "cancel quality mark"
+  ],
+  "shapes": [{ "part": "rosette" }, { "part": "badge-cross", "inside": true, "move": [-6.75, -9] }]
+}

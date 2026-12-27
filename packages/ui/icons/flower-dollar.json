@@ -1,0 +1,14 @@
+{
+  "id": "flower-dollar",
+  "title": "Flower with dollar sign",
+  "category": "plants",
+  "tags": [
+    "flower price",
+    "flower cost",
+    "paid flower",
+    "flower payment",
+    "blossom price",
+    "blossom cost"
+  ],
+  "shapes": [{ "part": "flower" }, { "part": "badge-dollar" }]
+}

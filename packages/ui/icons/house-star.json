@@ -1,0 +1,14 @@
+{
+  "id": "house-star",
+  "title": "House with star",
+  "category": "home",
+  "tags": [
+    "favorite home",
+    "featured home",
+    "best home",
+    "rate home",
+    "favorite property",
+    "featured property"
+  ],
+  "shapes": [{ "part": "home-beside" }, { "part": "badge-star" }]
+}

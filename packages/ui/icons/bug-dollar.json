@@ -1,0 +1,7 @@
+{
+  "id": "bug-dollar",
+  "title": "Bug with dollar sign",
+  "category": "development",
+  "tags": ["bug price", "bug cost", "paid bug", "bug payment", "defect price", "defect cost"],
+  "shapes": [{ "part": "bug" }, { "part": "badge-dollar" }]
+}

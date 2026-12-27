@@ -1,0 +1,14 @@
+{
+  "id": "light-switch-alert",
+  "title": "Light switch with alert",
+  "category": "energy",
+  "tags": [
+    "light switch warning",
+    "light switch problem",
+    "light switch error",
+    "check light switch",
+    "lighting warning",
+    "lighting problem"
+  ],
+  "shapes": [{ "part": "light-switch-beside" }, { "part": "badge-alert" }]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "task-plus",
+  "title": "Task with plus",
+  "category": "work",
+  "tags": ["add task", "new task", "create task", "extra task", "add to-do", "new to-do"],
+  "shapes": [{ "part": "task" }, { "part": "badge-plus" }]
+}

@@ -564,9 +564,9 @@ function useFrame(part: string): FrameContextValue {
 }
 
 const sizeClasses = {
-  sm: "text-[0.8125rem] [--glowyx-calendar-day:2rem]",
-  md: "text-sm [--glowyx-calendar-day:2.25rem]",
-  lg: "text-base [--glowyx-calendar-day:2.75rem]",
+  sm: "text-[0.8125rem] [--glowyx-calendar-day:var(--glowyx-calendar-day-size,2rem)]",
+  md: "text-sm [--glowyx-calendar-day:var(--glowyx-calendar-day-size,2.25rem)]",
+  lg: "text-base [--glowyx-calendar-day:var(--glowyx-calendar-day-size,2.75rem)]",
 };
 
 export interface CalendarFrameOwnProps {
@@ -688,7 +688,7 @@ function CalendarMenus({ calendar }: { calendar: UseCalendarMonthsReturn }) {
             aria-label={label}
             className="w-auto gap-1 px-2 font-medium data-disabled:opacity-100"
           >
-            <SelectValue />
+            <SelectValue suppressHydrationWarning />
           </SelectTrigger>
           <SelectContent>
             {items.map((item) => (
@@ -728,6 +728,7 @@ export const CalendarHeader = forwardRef<HTMLDivElement, CalendarHeaderProps>(
           <div
             data-slot="calendar-caption"
             className="me-auto min-w-0 flex-1 basis-24 ps-2 font-medium"
+            suppressHydrationWarning
           >
             {caption === "menus" ? (
               <CalendarMenus calendar={calendar} />
@@ -815,6 +816,7 @@ export const CalendarMonthGrid = forwardRef<HTMLDivElement, CalendarMonthGridPro
               // Room for the buttons, also beside the last month when they stand in one row.
               caption === "label" && "pe-18",
             )}
+            suppressHydrationWarning
           >
             {month && calendar.monthLabel(month)}
           </div>
@@ -829,6 +831,7 @@ export const CalendarMonthGrid = forwardRef<HTMLDivElement, CalendarMonthGridPro
             aria-label={month && calendar.monthLabel(month)}
             aria-busy={month ? undefined : true}
             className="w-full table-fixed border-collapse"
+            suppressHydrationWarning
           >
             <thead data-slot="calendar-weekdays">
               <tr data-slot="calendar-weekdays-row">
@@ -841,6 +844,7 @@ export const CalendarMonthGrid = forwardRef<HTMLDivElement, CalendarMonthGridPro
                     aria-label={names[day]}
                     data-slot="calendar-weekday"
                     className="h-7 p-0 text-center font-normal text-[length:min(0.75rem,6cqi)] text-muted-foreground"
+                    suppressHydrationWarning
                   >
                     {head}
                   </th>
@@ -898,14 +902,14 @@ export const CalendarWeekNumber = forwardRef<HTMLTableCellElement, CalendarWeekN
 
 /** The band of a range, behind the numbers. It ends in the middle of the first and the last day, or around them when they aren't filled. */
 const bandClasses = [
-  "before:absolute before:inset-y-0.5 before:bg-primary/12 before:content-['']",
-  "first-of-type:before:rounded-s-md last-of-type:before:rounded-e-md",
-  "data-preview:before:border-primary/60 data-preview:before:border-y data-preview:before:border-dashed",
+  "before:absolute before:inset-y-0.5 before:bg-(--glowyx-calendar-fill,--theme(--color-primary))/12 before:content-['']",
+  "first-of-type:before:rounded-s-(--glowyx-calendar-day-radius,--theme(--radius-md)) last-of-type:before:rounded-e-(--glowyx-calendar-day-radius,--theme(--radius-md))",
+  "data-preview:before:border-(color:--glowyx-calendar-fill,--theme(--color-primary))/60 data-preview:before:border-y data-preview:before:border-dashed",
   "forced-colors:before:border-[Highlight] forced-colors:before:border-y",
 ].join(" ");
 
 const dayClasses = [
-  "relative mx-auto flex h-(--glowyx-calendar-height) w-full max-w-(--glowyx-calendar-day) flex-col items-center justify-center rounded-md",
+  "relative mx-auto flex h-(--glowyx-calendar-height) w-full max-w-(--glowyx-calendar-day) flex-col items-center justify-center rounded-(--glowyx-calendar-day-radius,--theme(--radius-md))",
   "cursor-(--glowyx-cursor-action,pointer) select-none border-0 bg-transparent p-0 text-inherit tabular-nums leading-none [font:inherit]",
   "transition-[color,background-color,box-shadow] duration-150 motion-reduce:transition-none",
   "focus-visible:z-10 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background",
@@ -915,8 +919,8 @@ const dayClasses = [
 ].join(" ");
 
 const chosenDay = [
-  "bg-primary text-primary-foreground [print-color-adjust:exact]",
-  "shadow-[0_0_14px_-2px_color-mix(in_oklab,--theme(--color-primary)_calc(var(--glow-dark,0)*75%),transparent)]",
+  "bg-(--glowyx-calendar-fill,--theme(--color-primary)) text-primary-foreground [print-color-adjust:exact]",
+  "shadow-[0_0_14px_-2px_color-mix(in_oklab,var(--glowyx-calendar-fill,--theme(--color-primary))_calc(var(--glow-dark,0)*75%),transparent)]",
   "forced-colors:bg-[Highlight] forced-colors:text-[HighlightText] forced-colors:forced-color-adjust-none",
 ].join(" ");
 
@@ -977,11 +981,15 @@ export const CalendarDay = forwardRef<HTMLTableCellElement, CalendarDayProps>(fu
             : rangeStart
               ? cn(
                   "before:end-0",
-                  selected ? "before:start-1/2" : "before:start-0 before:rounded-s-md",
+                  selected
+                    ? "before:start-1/2"
+                    : "before:start-0 before:rounded-s-(--glowyx-calendar-day-radius,--theme(--radius-md))",
                 )
               : cn(
                   "before:start-0",
-                  selected ? "before:end-1/2" : "before:end-0 before:rounded-e-md",
+                  selected
+                    ? "before:end-1/2"
+                    : "before:end-0 before:rounded-e-(--glowyx-calendar-day-radius,--theme(--radius-md))",
                 )),
         className,
       )}
@@ -993,11 +1001,14 @@ export const CalendarDay = forwardRef<HTMLTableCellElement, CalendarDayProps>(fu
         className={cn(
           dayClasses,
           selected ? chosenDay : quietDay,
-          isBand && !selected && "hover:not-disabled:not-aria-disabled:bg-primary/12",
+          isBand &&
+            !selected &&
+            "hover:not-disabled:not-aria-disabled:bg-(--glowyx-calendar-fill,--theme(--color-primary))/12",
           outside && !selected && "text-muted-foreground",
           state.today && "font-semibold",
           state.today && !selected && "text-primary",
         )}
+        suppressHydrationWarning
       >
         <span
           data-slot="calendar-day-number"
@@ -1008,6 +1019,7 @@ export const CalendarDay = forwardRef<HTMLTableCellElement, CalendarDayProps>(fu
             state.unavailable && !state.beyond && "line-through",
             Boolean(below) && "mb-0.5",
           )}
+          suppressHydrationWarning
         >
           {number}
         </span>
@@ -1122,6 +1134,7 @@ export const CalendarLegend = forwardRef<HTMLUListElement, CalendarLegendProps>(
               <span
                 data-slot="calendar-legend-count"
                 className="font-medium text-foreground tabular-nums"
+                suppressHydrationWarning
               >
                 {new Intl.NumberFormat(locale).format(count)}
               </span>

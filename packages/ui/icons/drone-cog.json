@@ -1,0 +1,14 @@
+{
+  "id": "drone-cog",
+  "title": "Drone settings",
+  "category": "aviation",
+  "tags": [
+    "drone settings",
+    "configure drone",
+    "manage drone",
+    "drone options",
+    "quadcopter settings",
+    "configure quadcopter"
+  ],
+  "shapes": [{ "part": "drone-beside" }, { "part": "badge-gear" }]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "note-dotted",
+  "title": "Dotted note",
+  "category": "music",
+  "tags": ["half as long again", "notation", "rhythm", "score"],
+  "shapes": [
+    { "role": "dot", "ellipse": [9, 18.5, 3.75, 3] },
+    { "role": "line", "line": [12.75, 2.25, 12.75, 18.5] },
+    { "role": "dot", "circle": [18.25, 17.75, 1.75] }
+  ]
+}

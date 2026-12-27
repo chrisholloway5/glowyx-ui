@@ -1,0 +1,14 @@
+{
+  "id": "train-alert",
+  "title": "Train with alert",
+  "category": "rail",
+  "tags": [
+    "train warning",
+    "train problem",
+    "train error",
+    "check train",
+    "railway warning",
+    "railway problem"
+  ],
+  "shapes": [{ "part": "train" }, { "part": "badge-alert" }]
+}

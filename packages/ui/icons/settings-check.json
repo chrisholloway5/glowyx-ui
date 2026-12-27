@@ -1,0 +1,14 @@
+{
+  "id": "settings-check",
+  "title": "Settings with check",
+  "category": "interface",
+  "tags": [
+    "preferences done",
+    "approved preferences",
+    "confirmed preferences",
+    "preferences complete",
+    "options done",
+    "approved options"
+  ],
+  "shapes": [{ "part": "settings" }, { "part": "badge-check" }]
+}

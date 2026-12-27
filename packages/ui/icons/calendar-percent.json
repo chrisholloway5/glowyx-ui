@@ -1,0 +1,14 @@
+{
+  "id": "calendar-percent",
+  "title": "Calendar with percent sign",
+  "category": "time",
+  "tags": [
+    "event discount",
+    "event rate",
+    "event offer",
+    "event sale",
+    "date discount",
+    "date rate"
+  ],
+  "shapes": [{ "part": "calendar" }, { "part": "badge-percent" }]
+}

@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import { fingersOn } from "./fingers.js";
 import { itemPage } from "./page.js";
 
 const { open } = itemPage("use-long-press");
@@ -28,14 +29,11 @@ test("leaves the right button its menu", { tag: "@engines" }, async ({ page }) =
 test.describe("with a finger", () => {
   test.use({ hasTouch: true });
 
-  /** A real finger, which scrolls and holds. Only Chromium can be asked to. */
+  /** A real finger, which scrolls and holds. */
   async function finger(page: Page) {
-    const client = await page.context().newCDPSession(page);
+    const glass = await fingersOn(page);
     return (type: "touchStart" | "touchMove" | "touchEnd", y = 150) =>
-      client.send("Input.dispatchTouchEvent", {
-        type,
-        touchPoints: type === "touchEnd" ? [] : [{ x: 100, y }],
-      });
+      glass(type, type === "touchEnd" ? [] : [{ x: 100, y }]);
   }
 
   test("holds, and nothing is opened when it is lifted", async ({ page }) => {

@@ -1,0 +1,15 @@
+{
+  "id": "list-alert",
+  "title": "List with alert",
+  "category": "text",
+  "tags": [
+    "list warning",
+    "list problem",
+    "list error",
+    "check list",
+    "items warning",
+    "items problem"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "list" }, { "part": "badge-alert" }]
+}

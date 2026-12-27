@@ -1,0 +1,14 @@
+{
+  "id": "brain-lock",
+  "title": "Brain with lock",
+  "category": "ai",
+  "tags": [
+    "private brain",
+    "locked brain",
+    "protected brain",
+    "secure brain",
+    "private mind",
+    "locked mind"
+  ],
+  "shapes": [{ "part": "brain" }, { "part": "badge-lock" }]
+}

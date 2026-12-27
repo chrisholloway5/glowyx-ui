@@ -1,0 +1,17 @@
+{
+  "id": "pallet-check",
+  "title": "Pallet with check",
+  "category": "logistics",
+  "tags": [
+    "pallet done",
+    "approved pallet",
+    "confirmed pallet",
+    "pallet complete",
+    "load done",
+    "approved load"
+  ],
+  "shapes": [
+    { "part": "pallet-beside" },
+    { "part": "badge-check", "clear": 0, "move": [-1.5, -10.5] }
+  ]
+}

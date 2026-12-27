@@ -16,6 +16,16 @@ const scenes: readonly SampleScene[] = [
   "portrait",
   "object",
   "stage",
+  "dish",
+  "dining-room",
+  "gym",
+  "treatment-room",
+  "classroom",
+  "facade",
+  "plan",
+  "site",
+  "instrument",
+  "machine",
 ];
 
 const root = (container: Element) => container.querySelector("svg") as SVGSVGElement;
@@ -26,7 +36,7 @@ describe("SamplePicture", () => {
       scenes.map((scene) => <SamplePicture key={scene} scene={scene} />),
     );
     const names = screen.getAllByRole("img").map((image) => image.getAttribute("aria-label"));
-    expect(new Set(names).size).toBe(10);
+    expect(new Set(names).size).toBe(20);
     await expectNoA11yViolations(container);
   });
 
@@ -107,6 +117,25 @@ describe("SamplePicture", () => {
     expect(ref.current?.getAttribute("class")).toContain("aspect-square h-24");
     expect(ref.current?.getAttribute("class")).not.toMatch(/aspect-3|h-full/);
     expect(ref.current?.style.opacity).toBe("0.5");
+  });
+
+  it("draws another arrangement for another seed, and the same for the same", () => {
+    const drawing = (scene: SampleScene, seed?: number | string) => {
+      const { container, unmount } = render(<SamplePicture scene={scene} seed={seed} />);
+      // Without its gradients' names, which are another picture's each time.
+      const text = container.querySelector("[data-slot=sample-picture-drawing]")?.innerHTML ?? "";
+      unmount();
+      return text.replace(/glowyx-picture-[\w-]+?-(sky|halo|shadow|ray)/g, "$1");
+    };
+    for (const scene of ["dish", "facade", "object"] as const) {
+      expect(new Set([1, 2, 3, 4, 5, 6].map((seed) => drawing(scene, seed))).size).toBe(6);
+      expect(drawing(scene)).toBe(drawing(scene, 1));
+      expect(drawing(scene, 7)).toBe(drawing(scene, 1));
+      expect(drawing(scene, 0)).toBe(drawing(scene, 6));
+      expect(drawing(scene, "lemon-tart")).toBe(drawing(scene, "lemon-tart"));
+      expect(drawing(scene, Number.NaN)).toBe(drawing(scene, 1));
+    }
+    expect(drawing("hills", 3)).toBe(drawing("hills"));
   });
 
   it("is the same from a server as in the browser", () => {

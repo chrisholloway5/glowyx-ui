@@ -1,0 +1,17 @@
+{
+  "id": "droplet-zap",
+  "title": "Drop with bolt",
+  "category": "weather",
+  "tags": [
+    "fast water",
+    "instant water",
+    "water power",
+    "water automation",
+    "fast liquid",
+    "instant liquid"
+  ],
+  "shapes": [
+    { "part": "droplet-blank" },
+    { "part": "badge-bolt", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

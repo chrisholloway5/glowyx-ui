@@ -260,11 +260,17 @@ const templateWords = (own: Readonly<Record<string, Template>>) =>
 /**
  * Every piece that isn't out, with where it stands. What waits for the next version comes in that one,
  * whatever the plan says: made early, it comes early. So does what is built and waits for a look. What a
- * version that is out didn't get goes on to the next.
+ * version that is out didn't get goes on to the next. A small version between the last one and the next,
+ * such as 0.3.1 between 0.3.0 and 0.4.0, keeps what is planned for it.
  */
 export function piecesOf(
   library: Library,
-  { released, ready, next }: { released: ReadonlySet<string>; ready: Names; next: string },
+  {
+    released,
+    ready,
+    last,
+    next,
+  }: { released: ReadonlySet<string>; ready: Names; last: string; next: string },
 ): Piece[] {
   const { pieces, templates, additions } = readPlan(library);
   const { built, begun } = readMaking(library);
@@ -277,7 +283,7 @@ export function piecesOf(
   const planned = lists.flatMap(([version, names]) =>
     listOf(names).map((piece) => ({
       ...piece,
-      version: byVersion(version, next) < 0 ? next : version,
+      version: byVersion(version, last) <= 0 ? next : version,
     })),
   );
   const versions = new Map(planned.map(({ id, version }) => [id, version]));

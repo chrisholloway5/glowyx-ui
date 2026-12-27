@@ -1,0 +1,14 @@
+{
+  "id": "settings-alert",
+  "title": "Settings with alert",
+  "category": "interface",
+  "tags": [
+    "preferences warning",
+    "preferences problem",
+    "preferences error",
+    "check preferences",
+    "options warning",
+    "options problem"
+  ],
+  "shapes": [{ "part": "settings" }, { "part": "badge-alert" }]
+}

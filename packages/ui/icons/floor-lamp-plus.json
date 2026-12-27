@@ -1,0 +1,14 @@
+{
+  "id": "floor-lamp-plus",
+  "title": "Floor lamp with plus",
+  "category": "furniture",
+  "tags": [
+    "add lamp",
+    "new lamp",
+    "create lamp",
+    "extra lamp",
+    "add reading light",
+    "new reading light"
+  ],
+  "shapes": [{ "part": "floor-lamp" }, { "part": "badge-plus" }]
+}

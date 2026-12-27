@@ -1,0 +1,15 @@
+{
+  "id": "weight-scale-alert",
+  "title": "Weighing scale with alert",
+  "category": "health",
+  "tags": [
+    "weight warning",
+    "weight problem",
+    "weight error",
+    "check weight",
+    "scale warning",
+    "scale problem"
+  ],
+  "shapes": [{ "part": "weight-scale" }, { "part": "badge-alert" }],
+  "allow": { "line": "the needle stands in the dial's hole, where the solid style shows it" }
+}

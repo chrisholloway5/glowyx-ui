@@ -1,0 +1,14 @@
+{
+  "id": "egg-heart",
+  "title": "Egg with heart",
+  "category": "food",
+  "tags": [
+    "loved egg",
+    "liked egg",
+    "egg wishlist",
+    "health egg",
+    "loved protein",
+    "liked protein"
+  ],
+  "shapes": [{ "part": "egg" }, { "part": "badge-heart" }]
+}

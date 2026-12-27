@@ -1,0 +1,14 @@
+{
+  "id": "receipt-question",
+  "title": "Receipt with question mark",
+  "category": "billing",
+  "tags": [
+    "receipt help",
+    "unknown receipt",
+    "receipt missing",
+    "which receipt",
+    "proof of purchase help",
+    "unknown proof of purchase"
+  ],
+  "shapes": [{ "part": "receipt" }, { "part": "badge-question" }]
+}

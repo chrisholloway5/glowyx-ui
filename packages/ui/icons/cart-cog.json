@@ -1,0 +1,15 @@
+{
+  "id": "cart-cog",
+  "title": "Cart settings",
+  "category": "commerce",
+  "tags": [
+    "basket settings",
+    "configure basket",
+    "manage basket",
+    "basket options",
+    "shopping settings",
+    "configure shopping"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "cart" }, { "part": "badge-gear" }]
+}

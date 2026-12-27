@@ -1,0 +1,15 @@
+{
+  "id": "shopping-list-search",
+  "title": "Shopping list search",
+  "category": "commerce",
+  "tags": [
+    "find shopping list",
+    "look for shopping list",
+    "browse shopping list",
+    "shopping list lookup",
+    "find groceries",
+    "look for groceries"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "shopping-list" }, { "part": "badge-search" }]
+}

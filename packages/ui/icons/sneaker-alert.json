@@ -1,0 +1,17 @@
+{
+  "id": "sneaker-alert",
+  "title": "Sneaker with alert",
+  "category": "fashion",
+  "tags": [
+    "shoe warning",
+    "shoe problem",
+    "shoe error",
+    "check shoe",
+    "trainers warning",
+    "trainers problem"
+  ],
+  "shapes": [
+    { "part": "sneaker-beside" },
+    { "part": "badge-alert", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

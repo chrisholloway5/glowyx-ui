@@ -1,0 +1,17 @@
+{
+  "id": "phone-swap",
+  "title": "Phone with two arrows",
+  "category": "calls",
+  "tags": [
+    "transfer call",
+    "exchange call",
+    "swap call",
+    "replace call",
+    "transfer telephone",
+    "exchange telephone"
+  ],
+  "shapes": [
+    { "part": "phone" },
+    { "part": "badge-swap", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

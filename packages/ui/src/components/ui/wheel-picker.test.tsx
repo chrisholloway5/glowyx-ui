@@ -1,8 +1,10 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { useState } from "react";
+import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { dayHalves } from "../../lib/date-segments.js";
 import { Field, FieldDescription, FieldError, FieldLabel } from "./field.js";
 import { Form } from "./form.js";
 import {
@@ -238,6 +240,24 @@ describe("WheelPickerColumn", () => {
     const html = renderToString(<Feet value={6} />);
     expect(html).toContain("translateY(calc(var(--glowyx-wheel-picker-row) * -2))");
   });
+});
+
+it("takes over a server's HTML that has another word for AM", async () => {
+  const time = <TimeWheel aria-label="Start" locale="ko-KR" hourCycle={12} defaultValue="09:30" />;
+  const [am] = dayHalves("ko-KR");
+  const html = renderToString(time);
+  expect(html).toContain(`>${am}<`);
+  const container = document.createElement("div");
+  document.body.append(container);
+  container.innerHTML = html.replaceAll(am, "a.m.");
+  const onRecoverableError = vi.fn();
+  const errors = vi.spyOn(console, "error").mockImplementation(() => {});
+  const root = await act(async () => hydrateRoot(container, time, { onRecoverableError }));
+  expect(onRecoverableError).not.toHaveBeenCalled();
+  expect(errors).not.toHaveBeenCalled();
+  await act(async () => root.unmount());
+  container.remove();
+  errors.mockRestore();
 });
 
 describe("DateWheel", () => {

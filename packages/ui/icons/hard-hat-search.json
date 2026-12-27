@@ -1,0 +1,14 @@
+{
+  "id": "hard-hat-search",
+  "title": "Hard hat search",
+  "category": "construction",
+  "tags": [
+    "find safety helmet",
+    "look for safety helmet",
+    "browse safety helmet",
+    "safety helmet lookup",
+    "find construction site",
+    "look for construction site"
+  ],
+  "shapes": [{ "part": "hard-hat" }, { "part": "badge-search" }]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "battery-question",
+  "title": "Battery with question mark",
+  "category": "hardware",
+  "tags": [
+    "battery unknown",
+    "battery help",
+    "unknown battery",
+    "battery missing",
+    "which battery",
+    "charge help",
+    "battery problem",
+    "status",
+    "not detected"
+  ],
+  "shapes": [{ "part": "battery" }, { "part": "badge-question" }]
+}

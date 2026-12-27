@@ -1,0 +1,14 @@
+{
+  "id": "heater-plus",
+  "title": "Heater with plus",
+  "category": "appliances",
+  "tags": [
+    "add radiator",
+    "new radiator",
+    "create radiator",
+    "extra radiator",
+    "add heating",
+    "new heating"
+  ],
+  "shapes": [{ "part": "heater" }, { "part": "badge-plus" }]
+}

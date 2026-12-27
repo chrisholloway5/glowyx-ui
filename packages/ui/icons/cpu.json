@@ -1,7 +1,7 @@
 {
   "id": "cpu",
   "title": "Processor",
-  "category": "devices",
+  "category": "hardware",
   "tags": ["chip", "processor", "hardware", "computing"],
   "shapes": [
     { "role": "line", "line": [9.75, 2.25, 9.75, 5.25], "repeat": [4, 12, 12] },

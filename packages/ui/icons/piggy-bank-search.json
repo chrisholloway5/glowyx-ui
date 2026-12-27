@@ -1,0 +1,15 @@
+{
+  "id": "piggy-bank-search",
+  "title": "Piggy bank search",
+  "category": "payments",
+  "tags": [
+    "find savings",
+    "look for savings",
+    "browse savings",
+    "savings lookup",
+    "find money box",
+    "look for money box"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "piggy-bank", "flip": "x" }, { "part": "badge-search" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "key-down",
+  "title": "Key with arrow down",
+  "category": "security",
+  "tags": [
+    "download access key",
+    "access key down",
+    "save access key",
+    "lower access key",
+    "download credential",
+    "credential down"
+  ],
+  "shapes": [{ "part": "key-beside" }, { "part": "badge-arrow-down" }]
+}

@@ -32,7 +32,8 @@ export const calendarSizes = {
 type View = keyof typeof calendarSizes;
 
 /** The corners of a cell, also of one in the legend. */
-const cellClass = "rounded-[calc(var(--radius)*0.3)] [print-color-adjust:exact]";
+const cellClass =
+  "rounded-(--glowyx-calendar-heatmap-cell-radius,calc(var(--radius)*0.3)) [print-color-adjust:exact]";
 /** Forced colours take the shades away. There a square grows in the cell instead, step by step. */
 const stepClass =
   "forced-colors:forced-color-adjust-none forced-colors:border forced-colors:border-[CanvasText] forced-colors:bg-[Canvas]! forced-colors:bg-[linear-gradient(CanvasText_0_0)] forced-colors:bg-center forced-colors:bg-no-repeat forced-colors:[background-size:var(--glowyx-calendar-heatmap-step)_var(--glowyx-calendar-heatmap-step)]";
@@ -186,7 +187,11 @@ export function CalendarHeatmapGrid({
             data-slot={`${slot}-month`}
             className="rounded-lg border border-border p-2"
           >
-            <div data-slot={`${slot}-month-name`} className="mb-1 font-medium leading-4">
+            <div
+              data-slot={`${slot}-month-name`}
+              className="mb-1 font-medium leading-4"
+              suppressHydrationWarning
+            >
               {formatDate(block.id, { locale })}
             </div>
             {showDays === "none" ? null : (
@@ -197,7 +202,7 @@ export function CalendarHeatmapGrid({
               >
                 {names.map((name, at) => (
                   // biome-ignore lint/suspicious/noArrayIndexKey: a letter is its weekday, and Tuesday and Thursday share one
-                  <span key={at} data-slot={`${slot}-weekday`}>
+                  <span key={at} data-slot={`${slot}-weekday`} suppressHydrationWarning>
                     {name}
                   </span>
                 ))}
@@ -234,6 +239,7 @@ export function CalendarHeatmapGrid({
               key={at}
               data-slot={`${slot}-weekday`}
               className="flex items-center whitespace-nowrap leading-none"
+              suppressHydrationWarning
             >
               {name}
             </span>
@@ -262,6 +268,7 @@ export function CalendarHeatmapGrid({
                 data-slot={`${slot}-month-name`}
                 className={cn("whitespace-nowrap", isYear(month) && "font-medium text-foreground")}
                 style={{ gridRow: 1, gridColumn: `${week + 1} / -1` }}
+                suppressHydrationWarning
               >
                 {nameOf(month)}
               </span>

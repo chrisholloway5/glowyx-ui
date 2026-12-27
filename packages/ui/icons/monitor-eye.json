@@ -1,0 +1,17 @@
+{
+  "id": "monitor-eye",
+  "title": "Monitor with eye",
+  "category": "devices",
+  "tags": [
+    "surveillance",
+    "view screen",
+    "preview screen",
+    "watch screen",
+    "visible screen",
+    "view desktop",
+    "watch",
+    "monitoring",
+    "control room"
+  ],
+  "shapes": [{ "part": "monitor" }, { "part": "badge-eye", "inside": true, "move": [-6.75, -9] }]
+}

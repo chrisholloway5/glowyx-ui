@@ -1,0 +1,17 @@
+{
+  "id": "oven-lock",
+  "title": "Oven with lock",
+  "category": "appliances",
+  "tags": [
+    "private oven",
+    "locked oven",
+    "protected oven",
+    "secure oven",
+    "private stove",
+    "locked stove"
+  ],
+  "shapes": [
+    { "part": "oven-blank" },
+    { "part": "badge-lock", "inside": true, "move": [-6.75, -3] }
+  ]
+}

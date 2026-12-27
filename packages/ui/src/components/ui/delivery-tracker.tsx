@@ -226,6 +226,7 @@ function Time({ moment, day }: { moment: Moment; day: boolean }) {
       data-slot="delivery-tracker-time"
       dateTime={hasTime ? new Date(ms).toISOString() : wall}
       className="tabular-nums"
+      suppressHydrationWarning
     >
       {text}
       {zone && (
@@ -279,7 +280,7 @@ export const DeliveryTracker = forwardRef<HTMLDivElement, DeliveryTrackerProps>(
           data-slot="delivery-tracker"
           data-size={size}
           className={cn(
-            "relative flex w-full min-w-0 flex-col gap-6 wrap-break-word text-foreground",
+            "relative flex w-full min-w-0 flex-col gap-(--glowyx-delivery-tracker-gap,--spacing(6)) wrap-break-word text-foreground",
             tones[tone],
             className,
           )}
@@ -366,6 +367,7 @@ export const DeliveryTrackerHeader = forwardRef<HTMLDivElement, DeliveryTrackerH
                 "text-balance font-semibold tracking-tight",
                 size === "sm" ? "text-base/6" : "text-xl/7",
               )}
+              suppressHydrationWarning
             >
               {title}
             </Heading>
@@ -374,6 +376,7 @@ export const DeliveryTrackerHeader = forwardRef<HTMLDivElement, DeliveryTrackerH
             <p
               data-slot="delivery-tracker-arrival"
               className="mt-0.5 text-muted-foreground text-sm"
+              suppressHydrationWarning
             >
               {arrival}
             </p>
@@ -497,8 +500,8 @@ export const DeliveryTrackerSteps = forwardRef<HTMLOListElement, DeliveryTracker
           className={cn(
             "group/steps w-full min-w-0 list-none",
             size === "sm"
-              ? "text-[0.8125rem]/5 [--glowyx-delivery-tracker-mark:1.5rem]"
-              : "text-sm/5 [--glowyx-delivery-tracker-mark:1.75rem]",
+              ? "text-[0.8125rem]/5 [--delivery-tracker-mark:var(--glowyx-delivery-tracker-mark-size,1.5rem)]"
+              : "text-sm/5 [--delivery-tracker-mark:var(--glowyx-delivery-tracker-mark-size,1.75rem)]",
             variant === "bar"
               ? "relative grid gap-x-1.5 gap-y-2"
               : "flex flex-col data-[orientation=horizontal]:flex-row",
@@ -587,10 +590,10 @@ const markIcons: Record<DeliveryStepStatus, ReactNode> = {
 
 // A line is filled once something after it has been reached, so also one behind a skipped step.
 const lineClasses = [
-  "absolute border-input border-s-2 start-[calc(var(--glowyx-delivery-tracker-mark)/2-1px)] top-[calc(var(--glowyx-delivery-tracker-mark)+0.25rem)] bottom-1",
+  "absolute border-input border-s-2 start-[calc(var(--delivery-tracker-mark)/2-1px)] top-[calc(var(--delivery-tracker-mark)+0.25rem)] bottom-1",
   "group-data-[orientation=horizontal]/steps:border-s-0 group-data-[orientation=horizontal]/steps:border-t-2",
-  "group-data-[orientation=horizontal]/steps:start-[calc(var(--glowyx-delivery-tracker-mark)+0.375rem)] group-data-[orientation=horizontal]/steps:end-1.5",
-  "group-data-[orientation=horizontal]/steps:top-[calc(var(--glowyx-delivery-tracker-mark)/2-1px)] group-data-[orientation=horizontal]/steps:bottom-auto",
+  "group-data-[orientation=horizontal]/steps:start-[calc(var(--delivery-tracker-mark)+0.375rem)] group-data-[orientation=horizontal]/steps:end-1.5",
+  "group-data-[orientation=horizontal]/steps:top-[calc(var(--delivery-tracker-mark)/2-1px)] group-data-[orientation=horizontal]/steps:bottom-auto",
   "transition-colors duration-300 motion-reduce:transition-none",
   "[[data-slot=delivery-tracker-step]:last-child>&]:hidden",
   "[[data-slot=delivery-tracker-step]:has(~:is([data-status=done],[data-status=current],[data-status=failed]))>&]:border-(--glowyx-delivery-tracker-fill)",
@@ -672,7 +675,7 @@ export const DeliveryTrackerStep = forwardRef<HTMLLIElement, DeliveryTrackerStep
               aria-hidden="true"
               data-slot="delivery-tracker-mark"
               className={cn(
-                "relative flex size-(--glowyx-delivery-tracker-mark) shrink-0 items-center justify-center rounded-full border transition-colors duration-300 [print-color-adjust:exact] motion-reduce:transition-none [&>svg]:size-3.5",
+                "relative flex size-(--delivery-tracker-mark) shrink-0 items-center justify-center rounded-full border transition-colors duration-300 [print-color-adjust:exact] motion-reduce:transition-none [&>svg]:size-3.5",
                 markClasses[status],
               )}
             >
@@ -799,7 +802,12 @@ export const DeliveryTrackerEvents = forwardRef<HTMLDivElement, DeliveryTrackerE
             }
           >
             {day && !goesOn && (
-              <p id={headingId} data-slot="delivery-tracker-date" className="mb-2 font-medium">
+              <p
+                id={headingId}
+                data-slot="delivery-tracker-date"
+                className="mb-2 font-medium"
+                suppressHydrationWarning
+              >
                 {formatDate(day, { locale, parts: longDay })}
               </p>
             )}
@@ -881,7 +889,8 @@ export const DeliveryTrackerEvent = forwardRef<HTMLLIElement, DeliveryTrackerEve
       <li
         ref={ref}
         data-slot="delivery-tracker-event"
-        className={cn("flex min-w-0 gap-3", className)}
+        // At large text on a small phone the words go below the time, before one of them is cut in two.
+        className={cn("flex min-w-0 flex-wrap gap-x-3", className)}
         {...props}
       >
         <span
@@ -890,7 +899,7 @@ export const DeliveryTrackerEvent = forwardRef<HTMLLIElement, DeliveryTrackerEve
         >
           {moment && <Time moment={moment} day={!grouped} />}
         </span>
-        <span data-slot="delivery-tracker-what" className="min-w-0 flex-1">
+        <span data-slot="delivery-tracker-what" className="min-w-0 flex-1 basis-24">
           <span data-slot="delivery-tracker-event-label" className="block">
             {label}
           </span>

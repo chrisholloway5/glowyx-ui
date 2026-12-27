@@ -1,7 +1,7 @@
 {
   "id": "printer",
   "title": "Printer",
-  "category": "devices",
+  "category": "hardware",
   "tags": ["print", "hard copy", "paper", "office"],
   "shapes": [
     {

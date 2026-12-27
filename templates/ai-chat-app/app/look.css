@@ -1,0 +1,42 @@
+/* Every value of the settings in content/look.ts. */
+@import "glowyx-ui/themes/preset-brand.css";
+@import "glowyx-ui/themes/preset-gray.css";
+@import "glowyx-ui/themes/preset-radius.css";
+@import "glowyx-ui/themes/preset-shadow.css";
+@import "glowyx-ui/themes/preset-motion.css";
+
+/* The fonts, Company Pairing. Others: https://glowyx-ui.com/docs/fonts/ */
+@import "./font-fallbacks.css";
+@import "@fontsource-variable/red-hat-display";
+@import "@fontsource-variable/red-hat-text";
+@import "@fontsource-variable/red-hat-mono";
+
+:root {
+  --font-heading:
+    "Red Hat Display Variable", "Red Hat Display Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-sans:
+    "Red Hat Text Variable", "Red Hat Text Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-mono:
+    "Red Hat Mono Variable", "Red Hat Mono Fallback", ui-monospace, SFMono-Regular, Menlo, Consolas,
+    monospace;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+code,
+kbd,
+pre,
+samp {
+  font-family: var(--font-mono);
+}

@@ -1,0 +1,14 @@
+{
+  "id": "milk-leaf",
+  "title": "Milk with leaf",
+  "category": "drinks",
+  "tags": [
+    "green milk",
+    "eco milk",
+    "sustainable milk",
+    "natural milk",
+    "green dairy",
+    "eco dairy"
+  ],
+  "shapes": [{ "part": "milk" }, { "part": "badge-leaf" }]
+}

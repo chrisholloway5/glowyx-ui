@@ -1,0 +1,18 @@
+{
+  "id": "users-message",
+  "title": "Users with speech bubble",
+  "category": "people",
+  "tags": [
+    "people comment",
+    "people chat",
+    "people feedback",
+    "discuss people",
+    "team comment",
+    "team chat"
+  ],
+  "shapes": [
+    { "part": "user-beside", "move": [6, 0] },
+    { "part": "user-beside", "clear": 1.5 },
+    { "part": "badge-message" }
+  ]
+}

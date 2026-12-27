@@ -1,0 +1,14 @@
+{
+  "id": "bone-check",
+  "title": "Bone with check",
+  "category": "medicine",
+  "tags": [
+    "bone done",
+    "approved bone",
+    "confirmed bone",
+    "bone complete",
+    "skeleton done",
+    "approved skeleton"
+  ],
+  "shapes": [{ "part": "bone" }, { "part": "badge-check" }]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "tumble-dry-low",
+  "title": "Tumble dry low",
+  "category": "cleaning",
+  "tags": ["cool", "dryer", "one dot", "care symbol", "laundry label"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 2.25, 19.5, 19.5, 2.25] },
+    { "role": "cut", "circle": [12, 12, 6.75] },
+    { "role": "dot", "circle": [12, 12, 1.25] }
+  ],
+  "allow": {
+    "weight": "the square of a care label, as large as the dryer's",
+    "double": "the dots say how hot it may be"
+  }
+}

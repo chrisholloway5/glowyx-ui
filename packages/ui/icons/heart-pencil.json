@@ -1,0 +1,7 @@
+{
+  "id": "heart-pencil",
+  "title": "Heart edit",
+  "category": "favorites",
+  "tags": ["edit like", "change like", "rename like", "write like", "edit love", "change love"],
+  "shapes": [{ "part": "heart" }, { "part": "badge-pencil" }]
+}

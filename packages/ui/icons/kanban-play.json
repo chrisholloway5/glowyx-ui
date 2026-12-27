@@ -1,0 +1,7 @@
+{
+  "id": "kanban-play",
+  "title": "Kanban board with play",
+  "category": "work",
+  "tags": ["start board", "run board", "play board", "resume board", "start sprint", "run sprint"],
+  "shapes": [{ "part": "kanban" }, { "part": "badge-play" }]
+}

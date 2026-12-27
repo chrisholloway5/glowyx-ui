@@ -1,0 +1,18 @@
+{
+  "id": "sailboat-x",
+  "title": "Sailboat with cross",
+  "category": "marine",
+  "tags": [
+    "delete sailing boat",
+    "cancel sailing boat",
+    "sailing boat failed",
+    "close sailing boat",
+    "delete yacht",
+    "cancel yacht"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "sailboat-beside" },
+    { "part": "badge-cross", "clear": 0, "move": [-1.5, -10.5] }
+  ]
+}

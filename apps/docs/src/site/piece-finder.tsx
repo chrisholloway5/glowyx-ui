@@ -268,7 +268,7 @@ export function NothingFits({ words }: { words: string }) {
     <div className="flex flex-col items-start gap-4">
       <p>
         {words ? <>Nothing here fits “{words}”.</> : "Nothing here fits."} Try a shorter word, or
-        look among the templates, icons and guides too.
+        look among the sections, icons and guides too.
       </p>
       <Button variant="outline" onClick={() => openSearch(words)}>
         Search the whole site

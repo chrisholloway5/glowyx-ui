@@ -1,0 +1,14 @@
+{
+  "id": "speaker-cog",
+  "title": "Speaker settings",
+  "category": "audio",
+  "tags": [
+    "loudspeaker settings",
+    "configure loudspeaker",
+    "manage loudspeaker",
+    "loudspeaker options",
+    "sound box settings",
+    "configure sound box"
+  ],
+  "shapes": [{ "part": "speaker" }, { "part": "badge-gear" }]
+}

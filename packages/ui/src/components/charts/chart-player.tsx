@@ -306,8 +306,9 @@ const Player = forwardRef<HTMLDivElement, ChartPlayerProps>(function ChartPlayer
         )}
         // As wide as the longest, so that the slider doesn't move with it.
         style={last > 0 && below ? { minWidth: `${Math.ceil(letters)}ch` } : undefined}
+        suppressHydrationWarning
       >
-        <bdi>{date}</bdi>
+        <bdi suppressHydrationWarning>{date}</bdi>
       </span>
       {last > 0 ? (
         <>
@@ -342,11 +343,11 @@ const Player = forwardRef<HTMLDivElement, ChartPlayerProps>(function ChartPlayer
             >
               <Slider.Track
                 data-slot="chart-player-track"
-                className="h-1 w-full select-none rounded-full bg-input [print-color-adjust:exact] forced-colors:bg-[CanvasText]"
+                className="h-(--glowyx-chart-player-track-height,--spacing(1)) w-full select-none rounded-full bg-input [print-color-adjust:exact] forced-colors:bg-[CanvasText]"
               >
                 <Slider.Indicator
                   data-slot="chart-player-range"
-                  className="select-none rounded-full bg-primary shadow-[0_0_6px_color-mix(in_oklab,var(--primary)_calc(60%_*_var(--glow-dark,0)),transparent)] forced-colors:bg-[Highlight]"
+                  className="select-none rounded-full bg-(--glowyx-chart-player-fill,--theme(--color-primary)) shadow-[0_0_6px_color-mix(in_oklab,var(--glowyx-chart-player-fill,var(--primary))_calc(60%_*_var(--glow-dark,0)),transparent)] forced-colors:bg-[Highlight]"
                 />
                 {steps.length < MARKS
                   ? steps.map((each, i) => (
@@ -363,7 +364,7 @@ const Player = forwardRef<HTMLDivElement, ChartPlayerProps>(function ChartPlayer
                   data-slot="chart-player-thumb"
                   aria-label={label}
                   getAriaValueText={(_, value) => text(value)}
-                  className="size-4 select-none rounded-full border-2 border-primary bg-background shadow-xs has-[:focus-visible]:outline-hidden has-[:focus-visible]:ring-(length:--glowyx-ring-width,3px) has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-[length:var(--glowyx-ring-offset,2px)] has-[:focus-visible]:ring-offset-background forced-colors:border-[Canvas] forced-colors:bg-[ButtonText]"
+                  className="size-(--glowyx-chart-player-thumb-size,--spacing(4)) select-none rounded-full border-2 border-(color:--glowyx-chart-player-fill,--theme(--color-primary)) bg-background shadow-xs has-[:focus-visible]:outline-hidden has-[:focus-visible]:ring-(length:--glowyx-ring-width,3px) has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-[length:var(--glowyx-ring-offset,2px)] has-[:focus-visible]:ring-offset-background forced-colors:border-[Canvas] forced-colors:bg-[ButtonText]"
                 />
               </Slider.Track>
             </Slider.Control>

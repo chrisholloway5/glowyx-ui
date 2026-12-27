@@ -1,0 +1,14 @@
+{
+  "id": "flower-star",
+  "title": "Flower with star",
+  "category": "plants",
+  "tags": [
+    "favorite flower",
+    "featured flower",
+    "best flower",
+    "rate flower",
+    "favorite blossom",
+    "featured blossom"
+  ],
+  "shapes": [{ "part": "flower" }, { "part": "badge-star" }]
+}

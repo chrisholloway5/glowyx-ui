@@ -1,0 +1,14 @@
+{
+  "id": "scanner-down",
+  "title": "Scanner with arrow down",
+  "category": "hardware",
+  "tags": [
+    "download scanner",
+    "scanner down",
+    "save scanner",
+    "lower scanner",
+    "download scan",
+    "scan down"
+  ],
+  "shapes": [{ "part": "scanner" }, { "part": "badge-arrow-down" }]
+}

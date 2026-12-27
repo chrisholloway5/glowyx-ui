@@ -152,7 +152,10 @@ export function stepsTable(
   steps: readonly { title: string; released: number; by: Readonly<Record<string, number>> }[],
   last: string,
 ): string {
-  const versions = [...new Set(steps.flatMap(({ by }) => Object.keys(by)))].sort(byVersion);
+  // What a version that is out was to have is of no use any more, beside what it has.
+  const versions = [...new Set(steps.flatMap(({ by }) => Object.keys(by)))]
+    .filter((version) => byVersion(version, last) > 0)
+    .sort(byVersion);
   return [
     `| | ${last}, out | ${versions.join(" | ")} |`,
     `|:---|---:|${versions.map(() => "---:|").join("")}`,

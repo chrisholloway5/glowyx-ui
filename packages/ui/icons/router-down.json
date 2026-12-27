@@ -1,0 +1,14 @@
+{
+  "id": "router-down",
+  "title": "Router with arrow down",
+  "category": "connectivity",
+  "tags": [
+    "download router",
+    "router down",
+    "save router",
+    "lower router",
+    "download hotspot",
+    "hotspot down"
+  ],
+  "shapes": [{ "part": "router" }, { "part": "badge-arrow-down" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "film-x",
+  "title": "Film with cross",
+  "category": "video",
+  "tags": [
+    "delete movie",
+    "cancel movie",
+    "movie failed",
+    "close movie",
+    "delete film",
+    "cancel film"
+  ],
+  "shapes": [{ "part": "film" }, { "part": "badge-cross" }]
+}

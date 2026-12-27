@@ -46,7 +46,7 @@ export function variablesByPart(all: Parameters<PageWriter>[0]): VariableGroup[]
   });
 }
 
-/** /docs/variables/ and a page for each group of variables. */
+/** /docs/variables/, the list of components that have some, and a page for each group of variables. */
 export const variablePages: PageWriter = (all) => {
   const groups = variablesByPart(all);
   return new Map([
@@ -60,6 +60,14 @@ export const variablePages: PageWriter = (all) => {
         path: "/docs/variables/",
         imports: [templateImport("VariablesPage", "variables-page")],
         page: "<VariablesPage />",
+      }),
+    ],
+    [
+      docsPage("variables/components"),
+      route({
+        path: "/docs/variables/components/",
+        imports: [templateImport("ComponentVariablesPage", "variables-page")],
+        page: "<ComponentVariablesPage />",
       }),
     ],
     ...groups.map(({ id }): [string, string] => [

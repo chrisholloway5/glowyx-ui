@@ -1,0 +1,15 @@
+{
+  "id": "shopping-list-x",
+  "title": "Shopping list with cross",
+  "category": "commerce",
+  "tags": [
+    "delete shopping list",
+    "cancel shopping list",
+    "shopping list failed",
+    "close shopping list",
+    "delete groceries",
+    "cancel groceries"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "shopping-list" }, { "part": "badge-cross" }]
+}

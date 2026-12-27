@@ -1,0 +1,8 @@
+{
+  "title": "Weight scale",
+  "shapes": [
+    { "part": "square" },
+    { "role": "hole", "path": "M7.5 11.25a4.5 4.5 0 0 1 9 0z" },
+    { "role": "line", "line": [12, 11.25, 13.25, 9] }
+  ]
+}

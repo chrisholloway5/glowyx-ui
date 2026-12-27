@@ -75,7 +75,7 @@ const ownRows = {
   secondAxis: {
     type: "{ min?, max?, title?, format?, align? }",
     description:
-      'The axis of the series with axis: "end". Both have their zero on one line unless align is "free".',
+      'The axis of the series with axis: "end". Both have their zero on one line unless align is "free". Each title begins with the samples of its series, and an axis goes while none of its series shows.',
   },
   swatch: {
     type: "ChartSwatchKind",
@@ -149,9 +149,9 @@ const ownRows = {
       "Which row a pointer means: the nearest along the index axis, or the one whose mark is nearest, within 24px. useChartActive then has its series.",
   },
   cursor: {
-    type: "{ locate?, step?, textAt?, start?, onPick?, series? }",
+    type: "{ locate?, step?, textAt?, start?, onPick?, series?, holds? }",
     description:
-      "The cursor's own ways, in row numbers. With series: true the arrow keys across the rows go from one series to the next, and the others fade.",
+      "The cursor's own ways, in row numbers. With series: true the arrow keys across the rows go from one series to the next, and the others fade. With holds: true the tooltip stays on the row under a pointer that rests while others come and go; else it shows the row that is at the same place then.",
   },
   slot: {
     type: "string",
@@ -231,7 +231,7 @@ export default {
     {
       id: "marks",
       title: "Draw your own marks",
-      text: "What stands inside `ChartPlot` is drawn over the gridlines. A component there calls `useChartFrame()` and gets places in percent of the plot: `x(row)` along the names, `y(value)` along the values, `point(row, value)` for both, `band` for the width of a row, and `visible` for the rows to draw. The frame adds the axes, the legend, the tooltip, the keyboard, the table and the states. `useChartActive()` answers the row one is on; a component that calls it renders with every step of the pointer, so keep it small.",
+      text: "What stands inside `ChartPlot` is drawn over the gridlines. A component there calls `useChartFrame()` and gets places in percent of the plot: `x(row)` along the names, `y(value)` along the values, `point(row, value)` for both, `band` for the width of a row, and `visible` for the rows to draw. The frame adds the axes, the legend, the tooltip, the keyboard, the table and the states. `useChartActive()` answers the row one is on; a component that calls it renders with every step of the pointer, so keep it small. One that moves the chart's `range`, as ChartZoom does, calls `cursor.hold()` of that answer right before: the tooltip then stays on the row under a mouse that rests.",
     },
     {
       id: "ready-marks",
@@ -256,4 +256,12 @@ export default {
     limit: 10_800,
     why: "It stands in for the same code in some ninety charts: scales, axes, cursor, words and table.",
   },
+  variables: [
+    {
+      name: "--glowyx-chart-frame-height",
+      default: "16rem",
+      description:
+        "How high the chart is, in every chart that fills its place and in the skeleton for one.",
+    },
+  ],
 } as const satisfies Item;

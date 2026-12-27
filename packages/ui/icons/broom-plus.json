@@ -1,0 +1,7 @@
+{
+  "id": "broom-plus",
+  "title": "Broom with plus",
+  "category": "cleaning",
+  "tags": ["add sweep", "new sweep", "create sweep", "extra sweep", "add clean up", "new clean up"],
+  "shapes": [{ "part": "broom" }, { "part": "badge-plus" }]
+}

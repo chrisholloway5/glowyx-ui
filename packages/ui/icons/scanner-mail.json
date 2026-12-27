@@ -1,0 +1,14 @@
+{
+  "id": "scanner-mail",
+  "title": "Scanner with envelope",
+  "category": "hardware",
+  "tags": [
+    "scanner by mail",
+    "email scanner",
+    "scanner newsletter",
+    "send scanner by post",
+    "scan by mail",
+    "email scan"
+  ],
+  "shapes": [{ "part": "scanner" }, { "part": "badge-mail" }]
+}

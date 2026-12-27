@@ -1,0 +1,12 @@
+{
+  "id": "tilde",
+  "title": "Tilde",
+  "category": "text",
+  "tags": ["about", "punctuation", "typing", "writing", "character"],
+  "shapes": [
+    {
+      "role": "line",
+      "path": "M2.25 15.75c0-4.25 2-7.5 5-7.5 4.5 0 5 7.5 9.5 7.5 3 0 5-3.25 5-7.5"
+    }
+  ]
+}

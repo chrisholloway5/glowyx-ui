@@ -1,0 +1,14 @@
+{
+  "id": "filter-user",
+  "title": "Filter with person",
+  "category": "interface",
+  "tags": [
+    "my funnel",
+    "assigned funnel",
+    "funnel owner",
+    "personal funnel",
+    "my filters",
+    "assigned filters"
+  ],
+  "shapes": [{ "part": "filter" }, { "part": "badge-user" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "footprints-alert",
+  "title": "Footprints with alert",
+  "category": "health",
+  "tags": [
+    "steps warning",
+    "steps problem",
+    "steps error",
+    "check steps",
+    "walking warning",
+    "walking problem"
+  ],
+  "shapes": [{ "part": "footprints-beside" }, { "part": "badge-alert" }]
+}

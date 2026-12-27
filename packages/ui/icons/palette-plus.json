@@ -1,0 +1,7 @@
+{
+  "id": "palette-plus",
+  "title": "Palette with plus",
+  "category": "design",
+  "tags": ["add colors", "new colors", "create colors", "extra colors", "add theme", "new theme"],
+  "shapes": [{ "part": "palette" }, { "part": "badge-plus" }]
+}

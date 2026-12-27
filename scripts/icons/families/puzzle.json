@@ -1,0 +1,8 @@
+{
+  "id": "puzzle",
+  "title": "Puzzle piece",
+  "category": "development",
+  "names": ["extension", "plugin"],
+  "shapes": [{ "part": "puzzle" }],
+  "badges": ["plus", "check", "x", "alert", "pencil", "minus", "code", "search", "zap"]
+}

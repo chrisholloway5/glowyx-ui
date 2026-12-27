@@ -22,11 +22,13 @@ import {
   useSyncExternalStore,
 } from "react";
 import { useAnnounce } from "../../hooks/use-announce.js";
+import { useDateSettings } from "../../hooks/use-date-settings.js";
 import { type SubmitAction, useFormSubmit } from "../../hooks/use-form-submit.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { type LeaveRouter, useLeaveGuard } from "../../hooks/use-leave-guard.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
+import { formatDate } from "../../lib/date-format.js";
 import {
   changedIn,
   changedNames,
@@ -42,19 +44,13 @@ import {
   type SentTexts,
   settingsForms,
   tellSettingsForm,
+  textsFor,
   textsIn,
   withTexts,
 } from "../../lib/settings-forms.js";
+import type { SettingsLeave } from "../../lib/settings-leave.js";
+import { type InstantLike, type TimeZoneId, toWallTime } from "../../lib/time-zone.js";
 import { typeOf } from "../../lib/unwrap-element.js";
-import {
-  AlertDialog,
-  AlertDialogClose,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "./alert-dialog.js";
 import { Button } from "./button.js";
 import { Form } from "./form.js";
 import { InlineMessage } from "./inline-message.js";
@@ -84,6 +80,8 @@ interface FormPanel {
   pending: boolean;
   message: string | null;
   told: "saved" | "nothing" | null;
+  /** When it was saved last on this page. */
+  savedAt: number | null;
   hasOffer: boolean;
   takeOffer: () => void;
 }
@@ -175,7 +173,7 @@ function useSection(
       // The panel is the container: whether its header stands beside the rest goes by its own width.
       // A container has none from its content: without this one it is 0 wide where a parent shrinks to fit.
       "group/settings-panel @container/settings-panel w-full min-w-0 text-foreground [contain-intrinsic-inline-size:min(18rem,80vw)]",
-      "scroll-mt-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+1.5rem)]",
+      "scroll-mt-[calc(max(0px,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))-var(--glowyx-kept-top,0px))+1.5rem)]",
       holdHiddenInputs,
       frames[layout].both,
       frames[layout][tone],
@@ -296,7 +294,12 @@ export const SettingsPanelBody = forwardRef<HTMLElement, SettingsPanelBodyProps>
             {form && (
               <>
                 {/* A Save Bar says it aloud by itself. */}
-                <InlineMessage tone="error" size="md" live={form.inBar ? false : "assertive"}>
+                <InlineMessage
+                  tone="error"
+                  toneLabel={form.say.error}
+                  size="md"
+                  live={form.inBar ? false : "assertive"}
+                >
                   {form.message}
                 </InlineMessage>
                 {form.hasOffer && (
@@ -384,6 +387,7 @@ export const SettingsPanelFooter = forwardRef<HTMLElement, SettingsPanelFooterPr
                   <Button
                     type="submit"
                     size="sm"
+                    className="wrap-anywhere h-auto min-h-8 max-w-full whitespace-normal"
                     // Quiet and not disabled: a dead button doesn't say why it is dead.
                     variant={
                       form.changes === 0 && !form.pending
@@ -407,6 +411,71 @@ export const SettingsPanelFooter = forwardRef<HTMLElement, SettingsPanelFooterPr
       ref,
     );
     return isSaid(note) || hasActions || saves ? footer : null;
+  },
+);
+
+/** The words of a SettingsLastChange. */
+export interface SettingsLastChangeLabels {
+  /** Default `"Last changed May 12, 2026, 2:20 PM by Priyanka"`, without `by` if nobody knows. */
+  changed: (when: string, by: string | undefined) => string;
+  /** Who saved it on this page. Default `"you"`. */
+  you: string;
+}
+
+export interface SettingsLastChangeOwnProps {
+  /** When it was last changed: a moment. Without one it says nothing until this panel is saved. */
+  at?: InstantLike | null | undefined;
+  /** Who did that, by their name. */
+  by?: string | undefined;
+  /**
+   * Whether it goes over to what is saved on this page, by "you", until `at` and `by` tell of somebody
+   * later. Default `true`.
+   */
+  follow?: boolean | undefined;
+  /** The words, for another language. */
+  labels?: Partial<SettingsLastChangeLabels> | undefined;
+  /** How the time is written. Default: that of DateSettingsProvider, else the visitor's. */
+  locale?: Intl.LocalesArgument | undefined;
+  /** Default: that of DateSettingsProvider, else the visitor's. */
+  timeZone?: TimeZoneId | undefined;
+}
+
+export type SettingsLastChangeProps = SettingsLastChangeOwnProps &
+  Omit<PartProps<"time">, "children">;
+
+/**
+ * Says when the settings of a panel were last changed, and by whom: the `note` of a SettingsPanelFooter
+ * where several people look after the same thing. It writes the whole date, which stays true for as long
+ * as the page is open.
+ */
+export const SettingsLastChange = forwardRef<HTMLElement, SettingsLastChangeProps>(
+  function SettingsLastChange(
+    { at, by, follow = true, labels, locale: ownLocale, timeZone: ownZone, ...props },
+    ref,
+  ) {
+    const own = useContext(FormPanelContext)?.savedAt ?? null;
+    const { locale, timeZone } = useDateSettings({ locale: ownLocale, timeZone: ownZone });
+    // Unless somebody else has changed it since.
+    const isOwn = follow && own !== null && !(by && at != null && Number(new Date(at)) > own);
+    const moment = isOwn ? own : at;
+    const written =
+      moment != null &&
+      formatDate(toWallTime(moment, timeZone), { locale, dateStyle: "medium", timeStyle: "short" });
+    const who = isOwn ? (labels?.you ?? "you") : by;
+    const say = labels?.changed ?? ((when, by) => `Last changed ${when}${by ? ` by ${by}` : ""}`);
+    const time = usePart(
+      "time",
+      "settings-last-change",
+      "wrap-break-word",
+      { ...props, children: written && say(written, who) },
+      ref,
+      {
+        dateTime: moment == null ? undefined : new Date(moment).toISOString(),
+        // The server may be in another place, or write a date a little differently.
+        suppressHydrationWarning: true,
+      },
+    );
+    return written ? time : null;
   },
 );
 
@@ -506,6 +575,8 @@ export interface SettingsFormLabels {
   changedElsewhere: string;
   /** The button that takes them over. Default `"Show the new values"`. */
   takeOver: string;
+  /** What a screen reader hears before what went wrong. Default `"Error:"`. */
+  error: string;
   /** Asks before somebody leaves. Default `"Leave without saving?"`. */
   leaveTitle: string;
   /** Default `"Your changes on this page will be lost."` */
@@ -525,6 +596,7 @@ const words: SettingsFormLabels = {
   invalid: "Some fields need a look",
   changedElsewhere: "This was changed elsewhere while you were typing.",
   takeOver: "Show the new values",
+  error: "Error:",
   leaveTitle: "Leave without saving?",
   leaveText: "Your changes on this page will be lost.",
   stay: "Keep editing",
@@ -540,7 +612,8 @@ export interface SettingsFormOwnProps<Values extends object> extends SettingsPan
   action: SubmitAction<Values, Partial<Values>>;
   /**
    * What is saved now, by the names of the Fields. When a value changes, its field follows, unless
-   * somebody has typed in it: theirs stays, and a line offers the new one.
+   * somebody has typed in it: theirs stays, and a line offers the new one. Where rows come and go, pass
+   * `[]` for one that is gone: `"links[2]": links[2] ?? []`.
    */
   values?: Partial<Values> | undefined;
   /**
@@ -610,6 +683,7 @@ export const SettingsForm = forwardRef(function SettingsForm<Values extends obje
   const isUsed = useRef(false);
   const [changes, setChanges] = useState(0);
   const [told, setTold] = useState<"saved" | "nothing" | null>(null);
+  const [savedAt, setSavedAt] = useState<number | null>(null);
   /** The names whose newer values are offered. */
   const [offered, setOffered] = useState<readonly string[]>([]);
 
@@ -645,8 +719,10 @@ export const SettingsForm = forwardRef(function SettingsForm<Values extends obje
       // The answer to what they sent themselves, while they typed on, is nobody else's change.
       const isAnswer = awaited.current.delete(name);
       if (hasSameTexts(texts, before)) continue;
-      if (hasSameTexts(now.get(name), before)) write.set(name, texts);
-      else if (!isAnswer) offers.push(name);
+      const own = now.get(name);
+      if (hasSameTexts(own, before)) write.set(name, texts);
+      // A row may have come or gone with them already.
+      else if (!isAnswer && !hasSameTexts(own, texts)) offers.push(name);
     }
     saved.current = withTexts(saved.current, news);
     if (write.size > 0) {
@@ -682,8 +758,9 @@ export const SettingsForm = forwardRef(function SettingsForm<Values extends obje
         isTouched.current = isUsed.current;
         setOffered([]);
         setTold("saved");
+        setSavedAt(Date.now());
         if (!inBar) announce(say.saved);
-        if (data && typeof data === "object") take(textsIn(form, data));
+        if (data && typeof data === "object") take(textsIn(form, data, saved.current));
         else look();
       },
     },
@@ -694,10 +771,10 @@ export const SettingsForm = forwardRef(function SettingsForm<Values extends obje
   useEffect(() => {
     const form = element.current;
     if (pending || !form || !values || known.current === values) return;
-    const before = textsIn(form, known.current ?? {});
+    const before: Partial<Values> = known.current ?? {};
     known.current = values;
-    const news = [...textsIn(form, values)].filter(
-      ([name, texts]) => !hasSameTexts(texts, before.get(name)),
+    const news = [...textsIn(form, values, saved.current)].filter(
+      ([name, texts]) => !hasSameTexts(texts, textsFor(form, name, before[name as keyof Values])),
     );
     if (news.length > 0) take(new Map(news));
   });
@@ -780,6 +857,22 @@ export const SettingsForm = forwardRef(function SettingsForm<Values extends obje
     () => false,
   );
   const { blocked, proceed, stay } = useLeaveGuard(isAsking, { router });
+  // Nobody is asked before something has changed, so the question comes then, and not with the page.
+  const [Question, setQuestion] = useState<typeof SettingsLeave | null>(null);
+  const mayAsk = guards && changes > 0;
+  const isHeld = blocked !== null;
+  const askPlainly = useStableCallback(() => {
+    if (window.confirm(`${say.leaveTitle}\n${say.leaveText}`)) proceed();
+    else stay();
+  });
+  useEffect(() => {
+    if (Question || !(mayAsk || isHeld)) return;
+    import("../../lib/settings-leave.js").then(
+      (loaded) => setQuestion(() => loaded.SettingsLeave),
+      // As without a network. Whoever wants to leave then is asked by the browser.
+      () => isHeld && element.current && askPlainly(),
+    );
+  }, [Question, mayAsk, isHeld, askPlainly]);
 
   let state = "clean";
   if (pending) state = "saving";
@@ -795,6 +888,7 @@ export const SettingsForm = forwardRef(function SettingsForm<Values extends obje
     pending,
     message: pending ? null : problem,
     told,
+    savedAt,
     hasOffer: offered.length > 0 && !pending,
     takeOffer,
   };
@@ -823,22 +917,7 @@ export const SettingsForm = forwardRef(function SettingsForm<Values extends obje
             {content}
           </Form>
           {region}
-          <AlertDialog open={blocked !== null} onOpenChange={(open) => !open && stay()}>
-            <AlertDialogContent>
-              <AlertDialogHeader>
-                <AlertDialogTitle>{say.leaveTitle}</AlertDialogTitle>
-                <AlertDialogDescription>{say.leaveText}</AlertDialogDescription>
-              </AlertDialogHeader>
-              <AlertDialogFooter>
-                <AlertDialogClose render={<Button variant="outline" />}>
-                  {say.stay}
-                </AlertDialogClose>
-                <Button variant="destructive" onClick={proceed}>
-                  {say.leave}
-                </Button>
-              </AlertDialogFooter>
-            </AlertDialogContent>
-          </AlertDialog>
+          {Question && <Question open={isHeld} words={say} onStay={stay} onLeave={proceed} />}
         </FormPanelContext.Provider>
       ),
     },
@@ -851,12 +930,25 @@ export const SettingsForm = forwardRef(function SettingsForm<Values extends obje
 ) => ReactElement;
 
 /**
+ * How many fields of this page's SettingsForms differ from what is saved, for a mark beside the page's
+ * name in a list of settings pages. Nothing that a lock keeps from being saved counts.
+ */
+export function useSettingsChanges(): number {
+  const all = useSyncExternalStore(
+    settingsForms.subscribe,
+    settingsForms.get,
+    settingsForms.getOnServer,
+  );
+  return all.reduce((sum, { changes }) => sum + changes, 0);
+}
+
+/**
  * Joins every SettingsForm of the page with `save="bar"` for one Save Bar, which stands outside of
  * them: `<SaveBar {...useSettingsBar()} />`. Each panel that has changed saves by its own `action`.
  */
 export function useSettingsBar(): Pick<
   SaveBarProps,
-  "forms" | "dirty" | "saving" | "error" | "onDiscard"
+  "forms" | "dirty" | "saving" | "error" | "onDiscard" | "guard"
 > {
   const all = useSyncExternalStore(
     settingsForms.subscribe,
@@ -873,5 +965,7 @@ export function useSettingsBar(): Pick<
     onDiscard: () => {
       for (const { discard } of dirty) discard();
     },
+    // A panel with a Save of its own asks for the whole page already.
+    guard: !askingForm(),
   };
 }

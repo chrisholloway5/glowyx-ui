@@ -52,12 +52,14 @@ test("a pinned tile grows and keeps the focus", { tag: "@engines" }, async ({ pa
   await live.getByRole("button", { name: "Pin Person 2" }).focus();
   await page.keyboard.press("Enter");
   await expect(live.getByRole("button", { name: "Unpin Person 2" })).toBeFocused();
-  // 200 ms later the tiles are where they belong.
-  await expect.poll(async () => (await boxes(live))[1]?.width).toBeCloseTo(600, 0);
-  const [first, large, last] = await boxes(live);
-  expect(large?.height).toBeGreaterThan(280);
-  expect(first?.top).toBeGreaterThan(large?.bottom ?? 0);
-  expect(last?.top).toBeCloseTo(first?.top ?? 0, 0);
+  // 200 ms later the tiles are where they belong, and not all of them in the same frame.
+  await expect(async () => {
+    const [first, large, last] = await boxes(live);
+    expect(large?.width).toBeCloseTo(600, 0);
+    expect(large?.height).toBeGreaterThan(280);
+    expect(first?.top).toBeGreaterThan(large?.bottom ?? 0);
+    expect(last?.top).toBeCloseTo(first?.top ?? 0, 0);
+  }).toPass({ timeout: 5000 });
 });
 
 test("a camera goes on while its tile is pinned", async ({ page }) => {

@@ -1,0 +1,14 @@
+{
+  "id": "folder-camera",
+  "title": "Folder with camera",
+  "category": "files",
+  "tags": [
+    "photo of directory",
+    "directory picture",
+    "scan directory",
+    "directory snapshot",
+    "photo of files",
+    "files picture"
+  ],
+  "shapes": [{ "part": "folder" }, { "part": "badge-camera" }]
+}

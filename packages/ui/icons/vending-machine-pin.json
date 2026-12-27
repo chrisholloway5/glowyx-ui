@@ -1,0 +1,14 @@
+{
+  "id": "vending-machine-pin",
+  "title": "Vending machine with map pin",
+  "category": "commerce",
+  "tags": [
+    "vending machine location",
+    "vending machine place",
+    "nearby vending machine",
+    "track vending machine",
+    "snacks location",
+    "snacks place"
+  ],
+  "shapes": [{ "part": "vending-machine" }, { "part": "badge-pin" }]
+}

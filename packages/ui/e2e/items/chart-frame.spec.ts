@@ -220,3 +220,21 @@ test("a low plot writes every other number, and days stand below their hours rig
   const middle = (midnight.left + midnight.right) / 2;
   expect(Math.abs(second.x + second.width / 2 - middle)).toBeLessThan(40);
 });
+
+test("Backspace on the slider stays on the page", { tag: "@engines" }, async ({ page }) => {
+  await page.route("http://localhost/**", (route) =>
+    route.fulfill({ contentType: "text/html", body: "<!doctype html>" }),
+  );
+  // A page to go back to: there are browsers that do so with this key, from a slider too.
+  await page.goto("http://localhost/before");
+  await page.goto("http://localhost/chart");
+  await open(page);
+  await page.getByRole("slider", { name: "Days" }).focus();
+  const left = page.waitForEvent("framenavigated", { timeout: 1000 }).then(
+    () => true,
+    () => false,
+  );
+  await page.keyboard.press("Backspace");
+  expect(await left).toBe(false);
+  await expect(page.getByRole("slider", { name: "Days" })).toBeFocused();
+});

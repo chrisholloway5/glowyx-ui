@@ -1,0 +1,14 @@
+{
+  "id": "key-card-search",
+  "title": "Key card search",
+  "category": "travel",
+  "tags": [
+    "find key card",
+    "look for key card",
+    "browse key card",
+    "key card lookup",
+    "find hotel key",
+    "look for hotel key"
+  ],
+  "shapes": [{ "part": "key-card" }, { "part": "badge-search" }]
+}

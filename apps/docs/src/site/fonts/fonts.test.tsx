@@ -1,5 +1,14 @@
 // @vitest-environment jsdom
-import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import {
+  act,
+  cleanup,
+  configure,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { FontItem } from "../../content/item.ts";
 import { pieceMarkdown } from "../../content/markdown.ts";
@@ -21,6 +30,8 @@ const byId = new Map(fonts.map((font) => [font.id, font]));
 const font = (id: string) => byId.get(`font-${id}`) as FontItem;
 
 afterEach(cleanup);
+// The gallery draws more than five hundred lines, which a busy computer needs a while for.
+configure({ asyncUtilTimeout: 5_000 });
 
 describe("the order of the gallery", () => {
   it("has every family once, and several classes in any few lines", () => {

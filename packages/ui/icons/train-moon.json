@@ -1,0 +1,14 @@
+{
+  "id": "train-moon",
+  "title": "Train with moon",
+  "category": "rail",
+  "tags": [
+    "train at night",
+    "night train",
+    "sleeping train",
+    "train do not disturb",
+    "railway at night",
+    "night railway"
+  ],
+  "shapes": [{ "part": "train" }, { "part": "badge-moon" }]
+}

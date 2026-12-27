@@ -1,0 +1,17 @@
+{
+  "id": "gavel-clock",
+  "title": "Gavel with clock",
+  "category": "law",
+  "tags": [
+    "auction history",
+    "recent auction",
+    "scheduled auction",
+    "auction time",
+    "verdict history",
+    "recent verdict"
+  ],
+  "shapes": [
+    { "part": "gavel" },
+    { "part": "badge-clock", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

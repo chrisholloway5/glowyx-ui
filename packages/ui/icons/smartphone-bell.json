@@ -1,0 +1,17 @@
+{
+  "id": "smartphone-bell",
+  "title": "Smartphone with bell",
+  "category": "devices",
+  "tags": [
+    "mobile phone reminder",
+    "mobile phone notification",
+    "mobile phone alarm",
+    "notify about mobile phone",
+    "cell phone reminder",
+    "cell phone notification"
+  ],
+  "shapes": [
+    { "part": "smartphone" },
+    { "part": "badge-bell", "inside": true, "scale": 1.25, "move": [-6.75, -6] }
+  ]
+}

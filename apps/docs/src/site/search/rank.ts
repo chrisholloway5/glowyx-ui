@@ -1,5 +1,6 @@
 import { type SectionLetter, sections } from "../../content/sections";
 import { findPieces, type NameRow, readyList } from "../find-pieces";
+import { findIcons } from "../icons/find-icons";
 import {
   type Ask,
   askOf,
@@ -45,6 +46,8 @@ export interface HitGroup {
 /** Words that say which kind of thing is meant: "calendar icon", "pricing page", "serif font". */
 const kindWords: Readonly<Partial<Record<Folder, ReadonlySet<string>>>> = {
   icons: new Set(["icon", "svg", "glyph", "symbol"]),
+  // People call a page to copy a template too: "dashboard template".
+  templates: new Set(["template", "starter", "site", "website"]),
   blocks: new Set(["template", "page", "section", "block", "screen"]),
   fonts: new Set(["font", "typeface"]),
   themes: new Set(["theme", "preset", "palette"]),
@@ -81,8 +84,8 @@ const weights: Readonly<Partial<Record<Folder, number>>> = {
   hooks: 0.98,
 };
 
-/** "Text icons" and the like: whoever types "text" rarely means them, unless they type it all. */
-const A_PART_OF_A_LIST = /^\/docs\/(?:icons|variables)\/./;
+/** "Text icons", a file of functions and the like: whoever types "text" rarely means them, unless they type it all. */
+const A_PART_OF_A_LIST = /^\/docs\/(?:icons|variables|helpers)\/./;
 /** Of "Text effects" and "Text Highlight" the category goes first: it leads to all of them. */
 const A_CATEGORY = /^\/docs\/categories\/./;
 
@@ -280,7 +283,9 @@ function findIn(
   { ask, halves, section, kinds }: Reading,
 ): Map<number, Found> {
   const list = readyList(rows);
-  const weight = weights[folder] ?? 1;
+  const kind = kinds[folder];
+  // Whoever names the kind means it: "SVG file" is a drawing's whole name, and not only a file.
+  const weight = kind ? 1 : (weights[folder] ?? 1);
   const found = new Map<number, Found>();
   const offer = (at: number, next: Found) => {
     const known = found.get(at);
@@ -298,7 +303,6 @@ function findIn(
 
   for (const [at, own] of scores(ask)) offer(at, { score: own.score * weight, ...via(at, own) });
 
-  const kind = kinds[folder];
   if (kind) {
     for (const [at, own] of scores(kind)) offer(at, { score: own.score * 0.97, ...via(at, own) });
   }
@@ -433,7 +437,8 @@ export function rank(library: Library, query: string): readonly HitGroup[] {
     .filter(({ hits }) => hits.length > 0)
     .map(({ folder, hits }) => {
       const query_ = reading.kinds[folder]?.text ?? query.trim();
-      const count = findPieces(library.rows[folder] ?? [], query_).length;
+      const find = folder === "icons" ? findIcons : findPieces;
+      const count = find(library.rows[folder] ?? [], query_).length;
       return {
         folder,
         hits,

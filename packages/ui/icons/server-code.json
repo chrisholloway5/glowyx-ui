@@ -1,0 +1,17 @@
+{
+  "id": "server-code",
+  "title": "Server with angle brackets",
+  "category": "cloud",
+  "tags": [
+    "backend",
+    "host code",
+    "host source",
+    "embed host",
+    "developer host",
+    "machine code",
+    "server side",
+    "api",
+    "logic"
+  ],
+  "shapes": [{ "part": "server" }, { "part": "badge-code" }]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "sign-turn-right",
+  "title": "Turn right",
+  "category": "roads",
+  "tags": ["must turn", "road sign", "traffic sign", "driving", "direction"],
+  "shapes": [
+    { "part": "disc" },
+    { "role": "cut", "points": [[8.25, 16.5], [8.25, 11.25, 1.5], [15.75, 11.25]] },
+    { "role": "cut", "points": [[13.5, 9], [15.75, 11.25], [13.5, 13.5]] }
+  ]
+}

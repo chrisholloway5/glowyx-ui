@@ -1,0 +1,14 @@
+{
+  "id": "coffee-user",
+  "title": "Coffee cup with person",
+  "category": "drinks",
+  "tags": [
+    "my coffee",
+    "assigned coffee",
+    "coffee owner",
+    "personal coffee",
+    "my hot drink",
+    "assigned hot drink"
+  ],
+  "shapes": [{ "part": "coffee-beside" }, { "part": "badge-user" }]
+}

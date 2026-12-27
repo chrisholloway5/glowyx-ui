@@ -1,0 +1,14 @@
+{
+  "id": "puzzle-check",
+  "title": "Puzzle piece with check",
+  "category": "development",
+  "tags": [
+    "extension done",
+    "approved extension",
+    "confirmed extension",
+    "extension complete",
+    "plugin done",
+    "approved plugin"
+  ],
+  "shapes": [{ "part": "puzzle" }, { "part": "badge-check" }]
+}

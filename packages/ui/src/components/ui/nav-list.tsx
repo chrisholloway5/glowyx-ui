@@ -123,9 +123,9 @@ function useBranch(part: string): Branch {
 }
 
 const listVars = {
-  sm: "[--glowyx-nav-list-pad:0.625rem] [--glowyx-nav-list-row:2rem]",
-  md: "[--glowyx-nav-list-pad:0.75rem] [--glowyx-nav-list-row:2.25rem]",
-  lg: "[--glowyx-nav-list-pad:0.875rem] [--glowyx-nav-list-row:2.5rem]",
+  sm: "[--nav-list-pad:var(--glowyx-nav-list-pad,--spacing(2.5))] [--nav-list-row:var(--glowyx-nav-list-height,--spacing(8))]",
+  md: "[--nav-list-pad:var(--glowyx-nav-list-pad,--spacing(3))] [--nav-list-row:var(--glowyx-nav-list-height,--spacing(9))]",
+  lg: "[--nav-list-pad:var(--glowyx-nav-list-pad,--spacing(3.5))] [--nav-list-row:var(--glowyx-nav-list-height,--spacing(10))]",
 };
 
 const stackClasses = (variant: List["variant"]) =>
@@ -235,7 +235,7 @@ export const NavList = forwardRef<HTMLElement, NavListProps>(function NavList(
     "nav",
     "nav-list",
     cn(
-      "[--glowyx-nav-list-control:1.75rem] pointer-coarse:[--glowyx-nav-list-control:2.25rem] pointer-coarse:[--glowyx-nav-list-row:2.75rem]",
+      "[--glowyx-nav-list-control:1.75rem] pointer-coarse:[--glowyx-nav-list-control:2.25rem] pointer-coarse:[--nav-list-row:max(--spacing(11),var(--glowyx-nav-list-height,0px))]",
       listVars[size],
       collapsed ? "w-fit" : "w-full min-w-0",
     ),
@@ -415,7 +415,7 @@ export const NavListLabel = forwardRef<HTMLElement, NavListLabelProps>(function 
     "nav-list-label",
     icons
       ? "pointer-events-none relative mx-auto my-2 h-px w-5 bg-border forced-colors:bg-[CanvasText] [li:first-child>&]:my-0 [li:first-child>&]:h-0"
-      : "flex min-h-8 items-center justify-between gap-2 ps-(--glowyx-nav-list-pad) pe-1 pb-0.5 font-medium text-muted-foreground text-xs wrap-anywhere",
+      : "flex min-h-8 items-center justify-between gap-2 ps-(--nav-list-pad) pe-1 pb-0.5 font-medium text-muted-foreground text-xs wrap-anywhere",
     {
       ...props,
       children: (
@@ -455,7 +455,7 @@ export interface NavListItemOwnProps {
 export type NavListItemProps = NavListItemOwnProps & Omit<PartProps<"li">, "value">;
 
 const itemClasses = [
-  "relative [--glowyx-nav-list-end:var(--glowyx-nav-list-pad)]",
+  "relative [--glowyx-nav-list-end:var(--nav-list-pad)]",
   // Room at the row's end for the button or two that lie over it.
   "has-[>[data-nav-end]]:[--glowyx-nav-list-end:calc(var(--glowyx-nav-list-control)_+_0.5rem)]",
   "has-[>[data-nav-end]~[data-nav-end]]:[--glowyx-nav-list-end:calc(var(--glowyx-nav-list-control)*2_+_0.5rem)]",
@@ -687,12 +687,14 @@ function useRowClasses() {
   const collapsed = useContext(PlaceContext).as === "icons";
   return cn(
     navItemClasses({ size, variant, collapsed }),
+    // The space above and below follows the height, so that one line stays in the middle.
+    "min-h-(--nav-list-row) py-[calc((var(--nav-list-row)-1lh)/2)] pointer-coarse:min-h-(--nav-list-row) pointer-coarse:py-[calc((var(--nav-list-row)-1lh)/2)]",
     collapsed
       ? // What isn't ours, such as a translated name, is a name too: in an element, or as bare text
         // from a component, which only its size can hide.
-        "[&>:not([data-slot])]:sr-only [&]:text-[0px]"
+        "w-(--nav-list-row) pointer-coarse:w-(--nav-list-row) [&>:not([data-slot])]:sr-only [&]:text-[0px]"
       : // Icon, count and arrow stay on the first line of a long name, beside the button of the row.
-        "peer/nav-row items-start pe-(--glowyx-nav-list-end)",
+        "peer/nav-row items-start px-(--nav-list-pad) pe-(--glowyx-nav-list-end)",
     variant === "line" && "border-s-0",
     "data-late:[&>[data-slot=nav-list-icon]]:hidden data-late:[&>[data-slot=nav-list-letter]]:hidden",
   );
@@ -899,14 +901,16 @@ export const NavListBadge = forwardRef<HTMLElement, NavListBadgeProps>(function 
       className={cn("-my-px ms-auto", className)}
       {...props}
     >
-      <span aria-hidden="true">{shown}</span>
+      <span aria-hidden="true" suppressHydrationWarning>
+        {shown}
+      </span>
       {spoken}
     </Badge>
   );
 });
 
 const controlClasses =
-  "absolute end-1 top-[calc((var(--glowyx-nav-list-row)_-_var(--glowyx-nav-list-control))/2)] flex size-(--glowyx-nav-list-control) shrink-0 cursor-(--glowyx-cursor-action,pointer) items-center justify-center rounded-[calc(var(--radius)*0.5)] text-muted-foreground focus-visible:outline-hidden transition-[color,background-color,opacity] duration-150 hover:bg-foreground/10 hover:text-foreground focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-inset focus-visible:ring-ring motion-reduce:transition-none disabled:cursor-(--glowyx-cursor-disabled,not-allowed) disabled:opacity-50 data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) data-disabled:opacity-50 forced-colors:disabled:text-[GrayText] forced-colors:disabled:opacity-100 [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0";
+  "absolute end-1 top-[calc((var(--nav-list-row)_-_var(--glowyx-nav-list-control))/2)] flex size-(--glowyx-nav-list-control) shrink-0 cursor-(--glowyx-cursor-action,pointer) items-center justify-center rounded-[calc(var(--radius)*0.5)] text-muted-foreground focus-visible:outline-hidden transition-[color,background-color,opacity] duration-150 hover:bg-foreground/10 hover:text-foreground focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-inset focus-visible:ring-ring motion-reduce:transition-none disabled:cursor-(--glowyx-cursor-disabled,not-allowed) disabled:opacity-50 data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) data-disabled:opacity-50 forced-colors:disabled:text-[GrayText] forced-colors:disabled:opacity-100 [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0";
 
 export interface NavListActionOwnProps {
   /**
@@ -1093,7 +1097,7 @@ export const NavListSub = forwardRef<HTMLElement, NavListSubProps>(function NavL
       inside.level <= 4 &&
         (variant === "line"
           ? "ms-4 border-border border-s"
-          : "ms-[calc(var(--glowyx-nav-list-pad)_+_0.5rem)] border-border border-s ps-2"),
+          : "ms-[calc(var(--nav-list-pad)_+_0.5rem)] border-border border-s ps-2"),
     ),
     { ...props, children: items },
     ref,
@@ -1163,10 +1167,8 @@ export const NavListSkeleton = forwardRef<HTMLElement, NavListSkeletonProps>(
                 aria-hidden="true"
                 data-slot="nav-list-skeleton-row"
                 className={cn(
-                  "flex min-h-(--glowyx-nav-list-row) items-center gap-2.5",
-                  collapsed
-                    ? "w-(--glowyx-nav-list-row) justify-center"
-                    : "px-(--glowyx-nav-list-pad)",
+                  "flex min-h-(--nav-list-row) items-center gap-2.5",
+                  collapsed ? "w-(--nav-list-row) justify-center" : "px-(--nav-list-pad)",
                 )}
               >
                 {(icons || collapsed) && <Skeleton className="size-4.5 shrink-0 rounded-sm" />}

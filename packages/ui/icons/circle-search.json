@@ -1,0 +1,17 @@
+{
+  "id": "circle-search",
+  "title": "Circle search",
+  "category": "shapes",
+  "tags": [
+    "find round",
+    "look for round",
+    "browse round",
+    "round lookup",
+    "find circle",
+    "look for circle"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-search", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

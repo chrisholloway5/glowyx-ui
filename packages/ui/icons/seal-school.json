@@ -1,0 +1,17 @@
+{
+  "id": "seal-school",
+  "title": "Quality seal with graduation cap",
+  "category": "shapes",
+  "tags": [
+    "school quality seal",
+    "student quality seal",
+    "quality seal course",
+    "learning quality seal",
+    "school award badge",
+    "student award badge"
+  ],
+  "shapes": [
+    { "part": "seal" },
+    { "part": "badge-school", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

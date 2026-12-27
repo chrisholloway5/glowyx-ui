@@ -1,0 +1,14 @@
+{
+  "id": "tent-check",
+  "title": "Tent with check",
+  "category": "outdoors",
+  "tags": [
+    "camping done",
+    "approved camping",
+    "confirmed camping",
+    "camping complete",
+    "campsite done",
+    "approved campsite"
+  ],
+  "shapes": [{ "part": "tent" }, { "part": "badge-check" }]
+}

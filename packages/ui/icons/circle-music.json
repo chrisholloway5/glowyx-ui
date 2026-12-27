@@ -1,0 +1,17 @@
+{
+  "id": "circle-music",
+  "title": "Circle with note",
+  "category": "shapes",
+  "tags": [
+    "round music",
+    "round song",
+    "round sound",
+    "round audio",
+    "circle music",
+    "circle song"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-music", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

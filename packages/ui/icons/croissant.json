@@ -1,0 +1,16 @@
+{
+  "id": "croissant",
+  "title": "Croissant",
+  "category": "food",
+  "tags": ["bakery", "french breakfast", "pastry", "butter"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M12 5.25c5.25 0 9.75 4.5 9.75 10.5 0 2.25-2.25 3-3.75 1.5C16.5 15.5 14.5 15 12 15s-4.5.5-6 2.25c-1.5 1.5-3.75.75-3.75-1.5C2.25 9.75 6.75 5.25 12 5.25z"
+    },
+    { "role": "cut", "line": [9.75, 5.5, 10.5, 15] },
+    { "role": "cut", "line": [14.25, 5.5, 13.5, 15] },
+    { "role": "cut", "line": [5.5, 8, 7.75, 15.75] },
+    { "role": "cut", "line": [18.5, 8, 16.25, 15.75] }
+  ]
+}

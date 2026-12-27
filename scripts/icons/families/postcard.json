@@ -1,0 +1,23 @@
+{
+  "id": "postcard",
+  "title": "Postcard",
+  "category": "mail",
+  "names": ["postcard", "greeting"],
+  "shapes": [{ "part": "postcard-beside" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "pin",
+    "star",
+    "pencil",
+    "heart",
+    "user",
+    "search",
+    "camera",
+    "clock",
+    "down",
+    "share"
+  ]
+}

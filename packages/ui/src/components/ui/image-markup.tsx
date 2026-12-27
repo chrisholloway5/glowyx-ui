@@ -1065,7 +1065,7 @@ export const ImageMarkupCanvas = forwardRef<HTMLElement, ImageMarkupCanvasProps>
       "div",
       "image-markup-canvas",
       cn(
-        "relative isolate max-h-[70svh] w-full rounded-xl bg-muted",
+        "relative isolate max-h-(--glowyx-image-markup-max-height,70svh) w-full rounded-(--glowyx-image-markup-radius,--theme(--radius-xl)) bg-muted",
         "outline-ring outline-offset-3 focus-visible:outline-(length:--glowyx-ring-width,3px)",
         "forced-colors:border forced-colors:border-[CanvasText]",
       ),

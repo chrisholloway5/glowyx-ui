@@ -93,11 +93,11 @@ export type MessageEditorProps = MessageEditorOwnProps &
 
 const frame = {
   bubble: [
-    "rounded-lg border-transparent bg-secondary text-secondary-foreground forced-colors:border-[CanvasText]",
+    "rounded-(--glowyx-message-editor-radius,--theme(--radius-lg)) border-transparent bg-secondary text-secondary-foreground forced-colors:border-[CanvasText]",
     // A ghost button's hover is `muted`, which would be lost on the bubble's fill.
     "[--muted:color-mix(in_oklab,var(--secondary)_90%,var(--foreground))]",
   ].join(" "),
-  card: "rounded-lg",
+  card: "rounded-(--glowyx-message-editor-radius,--theme(--radius-lg))",
 };
 
 /** The same text as in MessageContent, and 16px where iOS would zoom in. */

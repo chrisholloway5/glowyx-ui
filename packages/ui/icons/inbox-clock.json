@@ -1,0 +1,14 @@
+{
+  "id": "inbox-clock",
+  "title": "Inbox with clock",
+  "category": "mail",
+  "tags": [
+    "inbox history",
+    "recent inbox",
+    "scheduled inbox",
+    "inbox time",
+    "incoming mail history",
+    "recent incoming mail"
+  ],
+  "shapes": [{ "part": "inbox" }, { "part": "badge-clock" }]
+}

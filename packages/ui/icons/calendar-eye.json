@@ -1,0 +1,14 @@
+{
+  "id": "calendar-eye",
+  "title": "Calendar with eye",
+  "category": "time",
+  "tags": [
+    "view event",
+    "preview event",
+    "watch event",
+    "visible event",
+    "view date",
+    "preview date"
+  ],
+  "shapes": [{ "part": "calendar" }, { "part": "badge-eye" }]
+}

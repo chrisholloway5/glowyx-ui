@@ -1,0 +1,14 @@
+{
+  "id": "blood-drop-search",
+  "title": "Blood drop search",
+  "category": "medicine",
+  "tags": [
+    "find blood",
+    "look for blood",
+    "browse blood",
+    "blood lookup",
+    "find donation",
+    "look for donation"
+  ],
+  "shapes": [{ "part": "blood-drop" }, { "part": "badge-search" }]
+}

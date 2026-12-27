@@ -1,0 +1,14 @@
+{
+  "id": "cube-search",
+  "title": "Cube search",
+  "category": "design",
+  "tags": [
+    "find 3d model",
+    "look for 3d model",
+    "browse 3d model",
+    "3d model lookup",
+    "find object",
+    "look for object"
+  ],
+  "shapes": [{ "part": "cube" }, { "part": "badge-search" }]
+}

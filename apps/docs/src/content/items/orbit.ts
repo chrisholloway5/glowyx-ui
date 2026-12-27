@@ -108,6 +108,7 @@ export default {
     },
   ],
   examples: ["orbit-tools", "orbit-people", "orbit-links", "orbit-fan"],
+  picture: { whole: true },
   exampleTitles: {
     "orbit-tools": "Tools on two rings",
     "orbit-people": "People round a product, with depth",

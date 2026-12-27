@@ -1,0 +1,10 @@
+{
+  "id": "molecule-ethanol",
+  "title": "Alcohol molecule",
+  "category": "science",
+  "tags": ["ethanol", "structural formula", "chemistry", "oh group"],
+  "shapes": [
+    { "role": "line", "points": [[2.25, 9.75], [6, 17.25], [9.5, 12.5]] },
+    { "role": "line", "letters": ["OH", 17.25, 6.75] }
+  ]
+}

@@ -1,8 +1,9 @@
 /**
  * Removes the files that Next.js writes for fetching a page in parts before its link is followed:
  * `__next._tree.txt` and `__next.docs.….__PAGE__.txt` beside each page. No link of the site fetches
- * ahead (site/site-link.tsx), and a click asks for the page's index.txt alone, which holds the same
- * once more. The parts were a sixth of the site. On Windows they are folders instead of dotted names.
+ * ahead (site/site-link.tsx), nor does one of a live template (components/router-links.tsx there), and a
+ * click asks for the page's index.txt alone, which holds the same once more. The parts were a sixth of the
+ * site. On Windows they are folders instead of dotted names.
  */
 import { readdir, rm, stat } from "node:fs/promises";
 import { join } from "node:path";

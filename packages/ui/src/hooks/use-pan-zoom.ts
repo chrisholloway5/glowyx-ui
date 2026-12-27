@@ -444,6 +444,8 @@ function createMover(first: PanZoomView) {
     return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, apart: Math.hypot(a.x - b.x, a.y - b.y) };
   };
   const take = (kind: "drag" | "pinch") => {
+    // The last movement may still wait for its frame, and the fingers stand where it leads.
+    if (goal && !glide) show(goal);
     stop();
     begin();
     moved = true;
@@ -678,11 +680,22 @@ function createMover(first: PanZoomView) {
         return Math.min(Math.max(at, last - reach), first + reach);
       };
       const { width, height } = room as Size;
-      go({
+      const to = {
         x: along(from.x, start.x, end.x, one.width, width),
         y: along(from.y, start.y, end.y, one.height, height),
         zoom: from.zoom,
-      });
+      };
+      if (same(to, from) && !glide) return;
+      go(to);
+      // The browser scrolls the page to where it was, which can be far from the frame: before this, or in Safari
+      // up to some frames after it.
+      const stay = () => frame?.scrollIntoView?.({ block: "nearest", inline: "nearest" });
+      requestAnimationFrame(stay);
+      window.addEventListener("scroll", stay, true);
+      setTimeout(() => {
+        window.removeEventListener("scroll", stay, true);
+        stay();
+      }, GLIDE);
     },
   };
 }

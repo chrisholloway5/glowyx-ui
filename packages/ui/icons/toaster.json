@@ -1,7 +1,7 @@
 {
   "id": "toaster",
   "title": "Toaster",
-  "category": "food",
+  "category": "appliances",
   "tags": ["toast", "breakfast", "bread", "kitchen appliance"],
   "shapes": [
     {

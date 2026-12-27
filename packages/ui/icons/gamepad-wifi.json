@@ -1,0 +1,14 @@
+{
+  "id": "gamepad-wifi",
+  "title": "Game controller with wireless signal",
+  "category": "games",
+  "tags": [
+    "wireless game controller",
+    "connected game controller",
+    "smart game controller",
+    "game controller online",
+    "wireless games",
+    "connected games"
+  ],
+  "shapes": [{ "part": "gamepad" }, { "part": "badge-wifi" }]
+}

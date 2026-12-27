@@ -1,0 +1,7 @@
+{
+  "id": "file-xls",
+  "title": "XLS file",
+  "category": "files",
+  "tags": ["spreadsheet", "workbook", "sheet", "figures"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["XLS", 12, 14.25] }]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "plan-bed-double",
+  "title": "Double bed on a plan",
+  "category": "construction",
+  "tags": ["floor plan", "architect", "bedroom", "two pillows"],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 2.25, 16.5, 19.5, 2.25] },
+    { "role": "cut", "rect": [6.75, 5.25, 3.75, 3, 0.75] },
+    { "role": "cut", "rect": [13.5, 5.25, 3.75, 3, 0.75] },
+    { "role": "cut", "line": [3.75, 11.25, 20.25, 11.25] }
+  ]
+}

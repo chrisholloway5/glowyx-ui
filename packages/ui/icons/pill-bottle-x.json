@@ -1,0 +1,17 @@
+{
+  "id": "pill-bottle-x",
+  "title": "Pill bottle with cross",
+  "category": "medicine",
+  "tags": [
+    "delete medication",
+    "cancel medication",
+    "medication failed",
+    "close medication",
+    "delete prescription",
+    "cancel prescription"
+  ],
+  "shapes": [
+    { "part": "pill-bottle-blank" },
+    { "part": "badge-cross", "inside": true, "scale": 1.25, "move": [-6.75, -4.5] }
+  ]
+}

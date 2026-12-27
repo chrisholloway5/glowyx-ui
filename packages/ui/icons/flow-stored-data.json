@@ -1,0 +1,11 @@
+{
+  "id": "flow-stored-data",
+  "title": "Stored data",
+  "category": "diagrams",
+  "tags": ["flowchart", "storage", "records", "memory"],
+  "shapes": [
+    { "role": "line", "line": [12, 2.25, 12, 6.75] },
+    { "role": "body", "path": "M6 6.75h15.75a10.5 10.5 0 0 0 0 10.5H6a10.5 10.5 0 0 1 0-10.5z" },
+    { "role": "line", "line": [12, 17.25, 12, 21.75] }
+  ]
+}

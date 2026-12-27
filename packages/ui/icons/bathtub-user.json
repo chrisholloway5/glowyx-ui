@@ -1,0 +1,10 @@
+{
+  "id": "bathtub-user",
+  "title": "Bathtub with person",
+  "category": "bathroom",
+  "tags": ["my bath", "assigned bath", "bath owner", "personal bath", "my tub", "assigned tub"],
+  "shapes": [
+    { "part": "bathtub" },
+    { "part": "badge-user", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

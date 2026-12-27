@@ -188,7 +188,7 @@ export const SliderMarks = forwardRef<HTMLDivElement, SliderMarksProps>(function
         {...props}
       >
         {list.map((value, index) => (
-          <SliderMark key={value} value={value}>
+          <SliderMark key={value} value={value} suppressHydrationWarning>
             {labelOf(value, index)}
           </SliderMark>
         ))}
@@ -269,6 +269,7 @@ export const SliderMark = forwardRef<HTMLSpanElement, SliderMarkProps>(function 
           "absolute rounded-full bg-input group-data-filled/mark:bg-primary",
           "group-data-[tone=neutral]/slider:group-data-filled/mark:bg-foreground",
           "forced-colors:bg-[CanvasText] forced-colors:group-data-filled/mark:bg-[Highlight]",
+          "forced-colors:group-data-[tone=neutral]/slider:group-data-filled/mark:bg-[Highlight]",
           vertical
             ? "start-0 h-0.5 w-1.5 translate-y-1/2"
             : "top-0 h-1.5 w-0.5 -translate-x-1/2 rtl:translate-x-1/2",
@@ -282,7 +283,10 @@ export const SliderMark = forwardRef<HTMLSpanElement, SliderMarkProps>(function 
           data-slot="slider-mark-label"
           data-current={isCurrent ? "" : undefined}
           onClick={press}
-          style={vertical || (at > 0 && at < 1) ? place : undefined}
+          // Beside an edge by a margin: moved from where it would stand, Firefox lets the page scroll to that place.
+          style={
+            vertical ? place : at > 0 && at < 1 ? { marginInlineStart: sliderPoint(at) } : undefined
+          }
           className={cn(
             "pointer-events-auto relative w-max max-w-full cursor-(--glowyx-cursor-action,pointer) select-none wrap-break-word",
             "group-data-current/mark:text-foreground data-crowded:pointer-events-none data-crowded:invisible",
@@ -298,6 +302,7 @@ export const SliderMark = forwardRef<HTMLSpanElement, SliderMarkProps>(function 
               at < 1 &&
               "-translate-x-1/2 justify-self-start rtl:translate-x-1/2",
           )}
+          suppressHydrationWarning={props.suppressHydrationWarning}
         >
           {children}
         </span>
@@ -417,6 +422,7 @@ export const SliderBubble = forwardRef<HTMLDivElement, SliderBubbleProps>(functi
               "relative z-10 shrink-0 whitespace-nowrap rounded-md bg-foreground px-1.5 py-0.5 text-background text-xs/4 tabular-nums",
               "forced-colors:border",
             )}
+            suppressHydrationWarning
           >
             {words}
           </span>

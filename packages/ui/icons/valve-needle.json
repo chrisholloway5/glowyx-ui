@@ -1,0 +1,12 @@
+{
+  "id": "valve-needle",
+  "title": "Needle valve",
+  "category": "manufacturing",
+  "tags": ["fine control", "process plant", "piping diagram", "valve", "pipe"],
+  "shapes": [
+    { "role": "body", "points": [[2.25, 8.25, 1], [12, 14.25], [2.25, 20.25, 1]], "close": true },
+    { "role": "body", "points": [[21.75, 8.25, 1], [12, 14.25], [21.75, 20.25, 1]], "close": true },
+    { "role": "dot", "points": [[10.25, 6], [13.75, 6], [12, 14.25]], "close": true },
+    { "role": "line", "line": [12, 2.25, 12, 6] }
+  ]
+}

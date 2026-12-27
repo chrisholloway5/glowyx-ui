@@ -1,0 +1,14 @@
+{
+  "id": "snowflake-x",
+  "title": "Snowflake with cross",
+  "category": "weather",
+  "tags": [
+    "delete snow",
+    "cancel snow",
+    "snow failed",
+    "close snow",
+    "delete freezing",
+    "cancel freezing"
+  ],
+  "shapes": [{ "part": "snowflake" }, { "part": "badge-cross" }]
+}

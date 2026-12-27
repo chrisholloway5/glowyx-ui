@@ -1,0 +1,14 @@
+{
+  "id": "thermostat-x",
+  "title": "Thermostat with cross",
+  "category": "appliances",
+  "tags": [
+    "delete thermostat",
+    "cancel thermostat",
+    "thermostat failed",
+    "close thermostat",
+    "delete room temperature",
+    "cancel room temperature"
+  ],
+  "shapes": [{ "part": "thermostat" }, { "part": "badge-cross" }]
+}

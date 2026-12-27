@@ -77,12 +77,17 @@ export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(function S
         role={label || labelledBy ? "region" : undefined}
         aria-label={label}
         aria-labelledby={labelledBy}
-        className="min-h-0 flex-auto rounded-[inherit] focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring forced-colors:focus-visible:-outline-offset-2"
+        className="peer/viewport min-h-0 flex-auto rounded-[inherit] focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring forced-colors:focus-visible:-outline-offset-2"
       >
         <BaseScrollArea.Content data-slot="scroll-area-content" className={holdHiddenInputs}>
           {children}
         </BaseScrollArea.Content>
       </BaseScrollArea.Viewport>
+      {/* Content that is placed and has a ground of its own covers the viewport's outline, which is the ring there. */}
+      <span
+        aria-hidden="true"
+        className="glowyx pointer-events-none absolute inset-0 z-10 hidden rounded-[inherit] border-2 border-[Highlight] forced-colors:peer-focus-visible/viewport:block"
+      />
       {scrollbar !== "hidden" && (
         <>
           <BaseScrollArea.Scrollbar

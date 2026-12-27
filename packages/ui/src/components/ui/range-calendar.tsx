@@ -423,14 +423,22 @@ export const RangeCalendar = forwardRef<HTMLDivElement, RangeCalendarProps>(func
               className="m-0 flex min-h-[1lh] flex-wrap gap-x-2 px-2 text-sm"
             >
               {drawn && (
-                <span data-slot="range-calendar-dates" className="font-medium">
+                <span
+                  data-slot="range-calendar-dates"
+                  className="font-medium"
+                  suppressHydrationWarning
+                >
                   {formatDateRange(anchor && !isPreviewing ? { start: anchor, end: null } : drawn, {
                     locale,
                   })}
                 </span>
               )}{" "}
               {drawn && (anchor === null || isPreviewing) && (
-                <span data-slot="range-calendar-length" className="text-muted-foreground">
+                <span
+                  data-slot="range-calendar-length"
+                  className="text-muted-foreground"
+                  suppressHydrationWarning
+                >
                   {daysText(lengthFrom(drawn.start, drawn.end))}
                 </span>
               )}

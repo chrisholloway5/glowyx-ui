@@ -45,7 +45,14 @@ describe("pageMetadata", () => {
     expect(pageMetadata(DIALOG).alternates?.types).toEqual({
       "text/markdown": `${HOST}${DIALOG}index.md`,
     });
-    expect(pageMetadata("/").alternates?.types).toBeUndefined();
+    expect(pageMetadata("/").alternates?.types).not.toHaveProperty("text/markdown");
+  });
+
+  it("names the feed of new versions on the front page and in the changelog", () => {
+    const feed = [{ url: `${HOST}/changelog/feed.xml`, title: "New versions" }];
+    for (const path of ["/", "/changelog/", "/changelog/0-1-0/"])
+      expect(pageMetadata(path).alternates?.types).toHaveProperty(["application/atom+xml"], feed);
+    expect(Object.keys(pageMetadata(DIALOG).alternates?.types ?? {})).toEqual(["text/markdown"]);
   });
 
   it("says what a shared link shows", () => {

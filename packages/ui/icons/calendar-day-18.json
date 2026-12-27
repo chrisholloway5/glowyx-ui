@@ -1,0 +1,7 @@
+{
+  "id": "calendar-day-18",
+  "title": "18th of the month",
+  "category": "time",
+  "tags": ["18", "day 18", "date 18", "18th day"],
+  "shapes": [{ "part": "calendar" }, { "role": "cut", "letters": ["18", 12, 12.75] }]
+}

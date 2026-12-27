@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState } from "react";
+import { useStore } from "../lib/use-store.js";
 import { useStableCallback } from "./use-stable-callback.js";
 import type { VoiceRecorderError } from "./use-voice-recorder.js";
 
@@ -318,7 +319,7 @@ export function useBrowserDictation({
   onFinal,
   onComplete,
 }: UseBrowserDictationOptions = {}): UseBrowserDictationReturn {
-  const supported = useSyncExternalStore(never, isSupported, isNotOnServer);
+  const supported = useStore(never, isSupported, isNotOnServer);
   const [answers, setAnswers] = useState<Answers>(idle);
   const [dictation] = useState(() => createDictation(setAnswers));
   const interim = useStableCallback(onInterim);

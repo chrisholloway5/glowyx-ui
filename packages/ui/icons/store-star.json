@@ -1,0 +1,17 @@
+{
+  "id": "store-star",
+  "title": "Store with star",
+  "category": "commerce",
+  "tags": [
+    "favorite shop",
+    "featured shop",
+    "best shop",
+    "rate shop",
+    "favorite storefront",
+    "featured storefront"
+  ],
+  "shapes": [{ "part": "store-beside" }, { "part": "badge-star" }],
+  "allow": {
+    "weight": "the badge weighs more than the thing, which stays clear beside it at 16 px"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "stairs-check",
+  "title": "Stairs with check",
+  "category": "buildings",
+  "tags": [
+    "stairs done",
+    "approved stairs",
+    "confirmed stairs",
+    "stairs complete",
+    "steps done",
+    "approved steps"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "stairs-beside" },
+    { "part": "badge-check", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

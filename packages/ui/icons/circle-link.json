@@ -1,0 +1,17 @@
+{
+  "id": "circle-link",
+  "title": "Circle with chain link",
+  "category": "shapes",
+  "tags": [
+    "round link",
+    "linked round",
+    "connect round",
+    "round url",
+    "circle link",
+    "linked circle"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-link", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

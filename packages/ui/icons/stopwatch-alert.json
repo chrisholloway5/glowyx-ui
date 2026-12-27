@@ -1,0 +1,14 @@
+{
+  "id": "stopwatch-alert",
+  "title": "Stopwatch with alert",
+  "category": "time",
+  "tags": [
+    "stopwatch warning",
+    "stopwatch problem",
+    "stopwatch error",
+    "check stopwatch",
+    "lap time warning",
+    "lap time problem"
+  ],
+  "shapes": [{ "part": "stopwatch-beside" }, { "part": "badge-alert" }]
+}

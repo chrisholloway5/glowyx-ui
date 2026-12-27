@@ -1,0 +1,17 @@
+{
+  "id": "luggage-alert",
+  "title": "Luggage with alert",
+  "category": "travel",
+  "tags": [
+    "suitcase warning",
+    "suitcase problem",
+    "suitcase error",
+    "check suitcase",
+    "baggage warning",
+    "baggage problem"
+  ],
+  "shapes": [
+    { "part": "luggage-blank" },
+    { "part": "badge-alert", "inside": true, "scale": 1.25, "move": [-6.75, -5.25] }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "window-frame-x",
+  "title": "Window frame with cross",
+  "category": "buildings",
+  "tags": [
+    "delete window",
+    "cancel window",
+    "window failed",
+    "close window",
+    "delete glazing",
+    "cancel glazing"
+  ],
+  "shapes": [{ "part": "window-frame" }, { "part": "badge-cross" }]
+}

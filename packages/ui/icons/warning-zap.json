@@ -1,0 +1,10 @@
+{
+  "id": "warning-zap",
+  "title": "High voltage",
+  "category": "status",
+  "tags": ["electric shock", "danger", "electricity", "power line"],
+  "shapes": [
+    { "part": "warning-sign" },
+    { "part": "badge-bolt", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

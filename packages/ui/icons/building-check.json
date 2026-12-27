@@ -1,0 +1,14 @@
+{
+  "id": "building-check",
+  "title": "Building with check",
+  "category": "buildings",
+  "tags": [
+    "company done",
+    "approved company",
+    "confirmed company",
+    "company complete",
+    "office done",
+    "approved office"
+  ],
+  "shapes": [{ "part": "building" }, { "part": "badge-check" }]
+}

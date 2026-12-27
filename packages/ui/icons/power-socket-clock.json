@@ -1,0 +1,14 @@
+{
+  "id": "power-socket-clock",
+  "title": "Power socket with clock",
+  "category": "energy",
+  "tags": [
+    "outlet history",
+    "recent outlet",
+    "scheduled outlet",
+    "outlet time",
+    "wall socket history",
+    "recent wall socket"
+  ],
+  "shapes": [{ "part": "power-socket" }, { "part": "badge-clock" }]
+}

@@ -496,7 +496,9 @@ export const ModelSettings = forwardRef<HTMLElement, ModelSettingsProps>(functio
             data-slot="model-settings-body"
             className={cn(
               "grid min-w-0 grid-cols-1",
-              size === "sm" ? "gap-4" : "gap-5",
+              size === "sm"
+                ? "gap-(--glowyx-model-settings-gap,--spacing(4))"
+                : "gap-(--glowyx-model-settings-gap,--spacing(5))",
               layout === "grid" &&
                 "@[30rem]/model-settings:grid-cols-2 @[30rem]/model-settings:gap-x-8",
             )}
@@ -655,7 +657,11 @@ export const ModelSetting = forwardRef<HTMLDivElement, ModelSettingProps>(functi
         </FieldDescription>
       )}
       {note && (
-        <FieldDescription data-slot="model-setting-note" className={cn(small, "text-foreground")}>
+        <FieldDescription
+          data-slot="model-setting-note"
+          className={cn(small, "text-foreground")}
+          suppressHydrationWarning
+        >
           {note}
         </FieldDescription>
       )}

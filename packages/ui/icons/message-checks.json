@@ -1,0 +1,11 @@
+{
+  "id": "message-checks",
+  "title": "Read message",
+  "category": "communication",
+  "tags": ["seen", "delivered", "receipt", "double tick"],
+  "shapes": [
+    { "part": "message" },
+    { "role": "cut", "points": [[5.25, 9.75], [8.25, 12.75], [13.5, 7.5]] },
+    { "role": "cut", "line": [13.5, 12.75, 18.75, 7.5] }
+  ]
+}

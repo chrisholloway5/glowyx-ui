@@ -1,0 +1,15 @@
+{
+  "id": "newspaper-ad-heart",
+  "title": "Advert with heart",
+  "category": "marketing",
+  "tags": [
+    "loved advertisement",
+    "liked advertisement",
+    "advertisement wishlist",
+    "health advertisement",
+    "loved sponsored post",
+    "liked sponsored post"
+  ],
+  "shapes": [{ "part": "ad-beside" }, { "part": "badge-heart" }],
+  "allow": { "opening": "the eye of the A may close: the letters are read all the same" }
+}

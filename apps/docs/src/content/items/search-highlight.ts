@@ -126,4 +126,26 @@ export default {
   accessibility:
     "Each match is a native mark element, and a mark inside a word doesn't split the word for a screen reader. Most screen readers don't mention marks, so say how many results there are beside the field, in an element with the role status, as the first example does. On every tone the text keeps a contrast of 4.5:1, also where the text around it is muted. Forced colours use the system's own colours for marked text.",
   motion: "None. Marks come and go with every key, so they don't fade.",
+  variables: [
+    {
+      name: "--glowyx-search-highlight-fill",
+      type: "color",
+      default: "var(--glow-3, oklch(0.87 0.16 95))",
+      description: "The colour of a mark, unless `tone` names another. It is mixed with the page.",
+      part: "mark",
+    },
+    {
+      name: "--glowyx-search-highlight-radius",
+      type: "radius",
+      default: "2px",
+      description: "The corner of a mark that is filled.",
+      part: "mark",
+    },
+    {
+      name: "--glowyx-search-highlight-line",
+      default: "2px",
+      description: "How thick the line of an `underline` is.",
+      part: "mark",
+    },
+  ],
 } as const satisfies Item;

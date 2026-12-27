@@ -1,0 +1,12 @@
+{
+  "id": "shape-sector",
+  "title": "Sector of a circle",
+  "category": "shapes",
+  "tags": ["pie slice", "angle", "geometry", "wedge"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M12 21a1 1 0 0 1-.75-.25L2.75 8.75a1 1 0 0 1 .25-1.5a18 18 0 0 1 18 0a1 1 0 0 1 .25 1.5l-8.5 12a1 1 0 0 1-.75.25z"
+    }
+  ]
+}

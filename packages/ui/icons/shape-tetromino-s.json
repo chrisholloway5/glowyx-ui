@@ -1,0 +1,25 @@
+{
+  "id": "shape-tetromino-s",
+  "title": "S tetromino",
+  "category": "shapes",
+  "tags": ["four squares shifted", "geometry", "figure", "polygon", "form"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [
+        [8.25, 6.75, 1],
+        [20.25, 6.75, 1],
+        [20.25, 12.75, 1],
+        [14.25, 12.75],
+        [14.25, 18.75, 1],
+        [2.25, 18.75, 1],
+        [2.25, 12.75, 1],
+        [8.25, 12.75]
+      ],
+      "close": true
+    },
+    { "role": "cut", "line": [14.25, 6.75, 14.25, 12.75] },
+    { "role": "cut", "line": [8.25, 12.75, 8.25, 18.75] },
+    { "role": "cut", "line": [8.25, 12.75, 14.25, 12.75] }
+  ]
+}

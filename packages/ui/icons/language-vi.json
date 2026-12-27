@@ -1,0 +1,7 @@
+{
+  "id": "language-vi",
+  "title": "Vietnamese",
+  "category": "letters",
+  "tags": ["vi", "language", "vietnam", "hanoi", "tones"],
+  "shapes": [{ "part": "bubble-word" }, { "role": "cut", "letters": ["VI", 12, 7.5] }]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "desk-pin",
+  "title": "Desk with map pin",
+  "category": "furniture",
+  "tags": [
+    "desk location",
+    "desk place",
+    "nearby desk",
+    "track desk",
+    "workplace location",
+    "workplace place"
+  ],
+  "shapes": [
+    { "part": "desk" },
+    { "part": "badge-pin", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

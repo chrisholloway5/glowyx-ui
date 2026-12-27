@@ -143,4 +143,16 @@ export default {
   accessibility:
     'Renders a native a. The focus is an outline that goes round both parts of a link over two lines. A new tab is announced: "Guide (opens in a new tab)", also when the link has an aria-label. The arrow is for the eye only. Without an address it is a link that is disabled, which a screen reader says. A link that holds only a picture is named by the picture\'s alt.',
   motion: "Only the colour of the line fades, and not when reduced motion is on.",
+  variables: [
+    {
+      name: "--glowyx-link-line",
+      default: "1px",
+      description: "How thick the line under the words is. Under the pointer it is 1px thicker.",
+    },
+    {
+      name: "--glowyx-link-offset",
+      default: "0.2em",
+      description: "How far the line stands below the words.",
+    },
+  ],
 } as const satisfies Item;

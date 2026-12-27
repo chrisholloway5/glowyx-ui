@@ -1,0 +1,14 @@
+{
+  "id": "balloon-plus",
+  "title": "Balloon with plus",
+  "category": "events",
+  "tags": [
+    "add balloon",
+    "new balloon",
+    "create balloon",
+    "extra balloon",
+    "add party",
+    "new party"
+  ],
+  "shapes": [{ "part": "balloon" }, { "part": "badge-plus" }]
+}

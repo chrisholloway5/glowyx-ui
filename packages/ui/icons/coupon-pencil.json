@@ -1,0 +1,14 @@
+{
+  "id": "coupon-pencil",
+  "title": "Coupon edit",
+  "category": "offers",
+  "tags": [
+    "edit voucher",
+    "change voucher",
+    "rename voucher",
+    "write voucher",
+    "edit promo code",
+    "change promo code"
+  ],
+  "shapes": [{ "part": "coupon-beside" }, { "part": "badge-pencil" }]
+}

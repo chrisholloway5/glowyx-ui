@@ -1,0 +1,14 @@
+{
+  "id": "birthday-cake-star",
+  "title": "Birthday cake with star",
+  "category": "events",
+  "tags": [
+    "favorite birthday",
+    "featured birthday",
+    "best birthday",
+    "rate birthday",
+    "favorite celebration",
+    "featured celebration"
+  ],
+  "shapes": [{ "part": "birthday-cake" }, { "part": "badge-star" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "paint-roller-plus",
+  "title": "Paint roller with plus",
+  "category": "construction",
+  "tags": [
+    "add painting",
+    "new painting",
+    "create painting",
+    "extra painting",
+    "add decorating",
+    "new decorating"
+  ],
+  "shapes": [{ "part": "paint-roller" }, { "part": "badge-plus" }]
+}

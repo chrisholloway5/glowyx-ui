@@ -1,0 +1,14 @@
+{
+  "id": "inbox-pencil",
+  "title": "Inbox edit",
+  "category": "mail",
+  "tags": [
+    "edit inbox",
+    "change inbox",
+    "rename inbox",
+    "write inbox",
+    "edit incoming mail",
+    "change incoming mail"
+  ],
+  "shapes": [{ "part": "inbox" }, { "part": "badge-pencil" }]
+}

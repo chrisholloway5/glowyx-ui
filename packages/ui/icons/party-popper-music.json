@@ -1,0 +1,14 @@
+{
+  "id": "party-popper-music",
+  "title": "Party popper with note",
+  "category": "events",
+  "tags": [
+    "celebration music",
+    "celebration song",
+    "celebration sound",
+    "celebration audio",
+    "confetti music",
+    "confetti song"
+  ],
+  "shapes": [{ "part": "party-popper" }, { "part": "badge-music" }]
+}

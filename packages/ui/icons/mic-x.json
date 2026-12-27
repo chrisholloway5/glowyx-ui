@@ -1,0 +1,14 @@
+{
+  "id": "mic-x",
+  "title": "Microphone with cross",
+  "category": "audio",
+  "tags": [
+    "delete microphone",
+    "cancel microphone",
+    "microphone failed",
+    "close microphone",
+    "delete recording",
+    "cancel recording"
+  ],
+  "shapes": [{ "part": "mic" }, { "part": "badge-cross" }]
+}

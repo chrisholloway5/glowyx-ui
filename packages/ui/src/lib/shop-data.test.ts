@@ -5,22 +5,22 @@ import { addressFormat, addressLines } from "./address-formats.js";
 import { addDays, isPlainDate } from "./date-utils.js";
 import { multiplyMoney, sumMoney, toMinor } from "./money.js";
 import {
-  type Order,
-  type Picture,
-  type Product,
-  picturesOf,
   SHOP_NOW,
+  type ShopOrder,
+  type ShopPhoto,
+  type ShopProduct,
   sampleAddresses,
   sampleOrders,
   sampleProducts,
   sampleReviews,
-  sampleSettings,
+  sampleShop,
 } from "./shop-data.js";
+import { productPhotos, productPrice } from "./shop-product.js";
 import { findVariant, optionStates } from "./variant-options.js";
 
 const productById = new Map(sampleProducts.map((product) => [product.id, product]));
-const product = (id: string) => productById.get(id) as Product;
-const order = (number: string) => sampleOrders.find((one) => one.number === number) as Order;
+const product = (id: string) => productById.get(id) as ShopProduct;
+const order = (number: string) => sampleOrders.find((one) => one.number === number) as ShopOrder;
 const cents = (amount: string) => toMinor(amount, "EUR");
 
 /** Every text in the data, with the way to it. */
@@ -34,7 +34,7 @@ const everything = {
   sampleOrders,
   sampleReviews,
   sampleAddresses,
-  sampleSettings,
+  sampleShop,
 };
 
 describe("SHOP_NOW", () => {
@@ -42,19 +42,29 @@ describe("SHOP_NOW", () => {
     const text = new Intl.DateTimeFormat("en-GB", {
       dateStyle: "full",
       timeStyle: "short",
-      timeZone: sampleSettings.timeZone,
+      timeZone: sampleShop.timeZone,
     }).format(new Date(SHOP_NOW));
     expect(text).toMatch(/^Monday,? 12 January 2026.* 14:05$/);
   });
 });
 
 describe("sampleProducts", () => {
+  it("says how large each of them is, and a small bowl is smaller than a mixing bowl", () => {
+    for (const { id, size } of sampleProducts) {
+      expect(size?.height, id).toBeGreaterThan(0);
+      expect(size?.width, id).toBeGreaterThan(0);
+    }
+    const height = (id: string) => product(id).size?.height ?? 0;
+    expect(height("small-bowl")).toBeLessThan(height("mixing-bowl"));
+    expect(height("child-chair")).toBeLessThan(height("dining-chair"));
+  });
+
   it("is 48 goods in seven departments, each with an id and an address of its own", () => {
     expect(sampleProducts).toHaveLength(48);
     expect(productById.size).toBe(48);
     expect(new Set(sampleProducts.map(({ slug }) => slug)).size).toBe(48);
     expect(new Set(sampleProducts.map(({ name }) => name)).size).toBe(48);
-    const departments = sampleSettings.departments.map(({ id }) => id);
+    const departments = sampleShop.departments.map(({ id }) => id);
     expect(departments).toHaveLength(7);
     expect(new Set(sampleProducts.map(({ category }) => category))).toEqual(new Set(departments));
     const drawn = sampleProducts.flatMap(({ pictures }) => pictures.map(({ good }) => good));
@@ -62,7 +72,7 @@ describe("sampleProducts", () => {
   });
 
   it("has what breaks a page: sold out, one variant, a long name, no reviews, one picture", () => {
-    const having = (test: (one: Product) => boolean) => sampleProducts.filter(test).length;
+    const having = (test: (one: ShopProduct) => boolean) => sampleProducts.filter(test).length;
     expect(having(({ variants }) => variants.every(({ available }) => available === false))).toBe(
       1,
     );
@@ -132,10 +142,10 @@ describe("sampleProducts", () => {
   });
 });
 
-describe("picturesOf", () => {
+describe("productPhotos", () => {
   it("gives the views of the chosen colour, and all when none is chosen", () => {
     const coat = product("rain-coat");
-    const views = picturesOf(coat, { Colour: "harbour", Size: "M" }).flatMap((picture) =>
+    const views = productPhotos(coat, { Colour: "harbour", Size: "M" }).flatMap((picture) =>
       picture.good ? [picture] : [],
     );
     expect(views.map(({ view }) => view)).toEqual([
@@ -147,18 +157,18 @@ describe("picturesOf", () => {
     ]);
     expect(new Set(views.map(({ color }) => color)).size).toBe(1);
     expect(views[0]?.alt).toContain("harbour");
-    expect(picturesOf(coat, {})).toHaveLength(coat.pictures.length);
+    expect(productPhotos(coat, {})).toHaveLength(coat.pictures.length);
   });
 
   it("keeps a picture that shows no option, and never gives none", () => {
-    const [any, moss]: Picture[] = [
+    const [any, moss]: ShopPhoto[] = [
       { src: "/a.jpg", alt: "In its box", width: 4, height: 5 },
       { good: "bowl", alt: "In moss", shows: { Colour: "moss" } },
     ];
-    const pictures = [any as Picture, moss as Picture];
-    expect(picturesOf({ pictures }, { Colour: "moss" })).toEqual(pictures);
-    expect(picturesOf({ pictures }, { Colour: "clay" })).toEqual([any]);
-    expect(picturesOf({ pictures: [moss as Picture] }, { Colour: "clay" })).toEqual([moss]);
+    const pictures = [any as ShopPhoto, moss as ShopPhoto];
+    expect(productPhotos({ pictures }, { Colour: "moss" })).toEqual(pictures);
+    expect(productPhotos({ pictures }, { Colour: "clay" })).toEqual([any]);
+    expect(productPhotos({ pictures: [moss as ShopPhoto] }, { Colour: "clay" })).toEqual([moss]);
   });
 });
 
@@ -324,7 +334,7 @@ describe("the data as a whole", () => {
       import { build } from "vite";
       const id = "one-export";
       const sizes = [];
-      for (const name of ["SHOP_NOW", "sampleSettings", "sampleReviews"]) {
+      for (const name of ["SHOP_NOW", "sampleShop", "sampleReviews"]) {
         const [{ output }] = await build({
           configFile: false,
           logLevel: "silent",
@@ -376,5 +386,38 @@ describe("the data as a whole", () => {
     for (const [path, text] of texts({ ...everything, SHOP_NOW })) {
       if (/^\d{4}-\d\d-\d\dT/.test(text)) expect(text, path).toMatch(/T\d\d:\d\d:00[+-]\d\d:\d\d$/);
     }
+  });
+});
+
+describe("productPrice", () => {
+  const variant = (size: string, price: string, stock: number, was?: string) => ({
+    id: size,
+    options: { Size: size },
+    price,
+    stock,
+    available: stock > 0,
+    was,
+  });
+
+  it("takes the lowest price of those that can be had", () => {
+    const variants = [variant("S", "9.90", 0), variant("M", "12.00", 3), variant("L", "14.00", 1)];
+    expect(productPrice({ variants })).toEqual({ value: "12.00", from: true, isSoldOut: false });
+    expect(productPrice({ variants }, { Size: "L" })).toEqual({
+      value: "14.00",
+      from: false,
+      isSoldOut: false,
+    });
+  });
+
+  it("still says what it costs when it is sold out, or when there is no such variant", () => {
+    const variants = [variant("S", "9.90", 0, "15.00"), variant("M", "100.00", 0)];
+    expect(productPrice({ variants })).toEqual({
+      value: "9.90",
+      was: "15.00",
+      from: true,
+      isSoldOut: true,
+    });
+    expect(productPrice({ variants }, { Size: "XL" }).value).toBe("9.90");
+    expect(productPrice({ variants: [] })).toEqual({ value: "0", from: false, isSoldOut: true });
   });
 });

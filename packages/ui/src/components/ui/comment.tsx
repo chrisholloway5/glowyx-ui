@@ -837,8 +837,9 @@ function useAddressed(id: string | undefined, root: { current: HTMLElement | nul
 
 const surfaceClasses = {
   plain: "",
-  bubble: "w-fit max-w-full rounded-2xl bg-muted px-3 py-2 forced-colors:border",
-  card: "rounded-xl border border-border bg-card px-3.5 py-3 text-card-foreground",
+  bubble:
+    "w-fit max-w-full rounded-(--glowyx-comment-radius,--theme(--radius-2xl)) bg-muted px-3 py-2 forced-colors:border",
+  card: "rounded-(--glowyx-comment-radius,--theme(--radius-xl)) border border-border bg-card px-3.5 py-3 text-card-foreground",
 };
 
 /** One comment: who wrote it, when, what they said and what can be done with it. */
@@ -992,7 +993,7 @@ export const Comment = forwardRef<HTMLElement, CommentProps>(function Comment(
     "article",
     "comment",
     cn(
-      "relative flex min-w-0 scroll-mt-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+1rem)] text-foreground",
+      "relative flex min-w-0 scroll-mt-[calc(max(0px,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))-var(--glowyx-kept-top,0px))+1rem)] text-foreground",
       nested ? "gap-2" : "gap-2.5",
       textSizes[thread.size],
     ),
@@ -1016,7 +1017,7 @@ export const Comment = forwardRef<HTMLElement, CommentProps>(function Comment(
                 >
                   <span
                     data-slot="comment-line-mark"
-                    className="h-full w-px bg-border transition-colors duration-150 group-hover/line:w-0.5 group-hover/line:bg-primary motion-reduce:transition-none forced-colors:bg-[CanvasText]"
+                    className="h-full w-px bg-border transition-colors duration-150 group-hover/line:w-0.5 group-hover/line:bg-primary motion-reduce:transition-none forced-colors:bg-[CanvasText] forced-colors:group-hover/line:bg-[Highlight]"
                   />
                 </button>
               )}
@@ -1262,7 +1263,10 @@ const Thread = forwardRef<HTMLElement, CommentThreadProps>(function CommentThrea
       ...props,
       children: items.length > 0 && (
         <ThreadContext.Provider value={thread}>
-          <ol data-slot="comment-thread-list" className="m-0 flex list-none flex-col gap-6 p-0">
+          <ol
+            data-slot="comment-thread-list"
+            className="m-0 flex list-none flex-col gap-(--glowyx-comment-gap,--spacing(6)) p-0"
+          >
             {items}
           </ol>
         </ThreadContext.Provider>

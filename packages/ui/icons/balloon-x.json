@@ -1,0 +1,14 @@
+{
+  "id": "balloon-x",
+  "title": "Balloon with cross",
+  "category": "events",
+  "tags": [
+    "delete balloon",
+    "cancel balloon",
+    "balloon failed",
+    "close balloon",
+    "delete party",
+    "cancel party"
+  ],
+  "shapes": [{ "part": "balloon" }, { "part": "badge-cross" }]
+}

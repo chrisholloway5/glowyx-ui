@@ -1,0 +1,17 @@
+{
+  "id": "shelves-percent",
+  "title": "Shelves with percent sign",
+  "category": "logistics",
+  "tags": [
+    "shelf discount",
+    "shelf rate",
+    "shelf offer",
+    "shelf sale",
+    "stock discount",
+    "stock rate"
+  ],
+  "shapes": [
+    { "part": "shelves-beside" },
+    { "part": "badge-percent", "clear": 0, "move": [-1.5, -13.5] }
+  ]
+}

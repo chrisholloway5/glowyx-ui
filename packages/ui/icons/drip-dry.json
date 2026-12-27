@@ -1,0 +1,12 @@
+{
+  "id": "drip-dry",
+  "title": "Drip dry",
+  "category": "cleaning",
+  "tags": ["hang wet", "no spin", "air dry wet", "care symbol", "laundry label"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 2.25, 19.5, 19.5, 2.25] },
+    { "role": "cut", "line": [9, 6, 9, 18] },
+    { "role": "cut", "line": [15, 6, 15, 18] }
+  ],
+  "allow": { "weight": "the square of a care label, as large as the dryer's" }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "salad-drop",
+  "title": "Salad with drop",
+  "category": "food",
+  "tags": [
+    "salad water",
+    "wet salad",
+    "salad moisture",
+    "salad liquid",
+    "healthy food water",
+    "wet healthy food"
+  ],
+  "shapes": [
+    { "part": "salad-beside" },
+    { "part": "badge-drop", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

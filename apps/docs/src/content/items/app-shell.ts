@@ -128,6 +128,7 @@ export default {
     "app-shell-without-sidebar",
     "app-shell-sticky-footer",
   ],
+  picture: { window: 800 },
   exampleTitles: {
     "app-shell-header-over": "The header over everything",
     "app-shell-details": "Details at the end",

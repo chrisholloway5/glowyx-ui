@@ -12,9 +12,18 @@ import { tmpdir } from "node:os";
 import { dirname, join, posix } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { loadLibrary } from "../items/library.ts";
+import { entry, folderOf, shell } from "../items/made-up.ts";
 import { readModule } from "../items/modules.ts";
 import { past } from "./past.ts";
-import { changesSince, isOfTheSite, isOwn, isWords, SHARED, touched } from "./touched.ts";
+import {
+  changesSince,
+  isOfTheSite,
+  isOwn,
+  isWords,
+  SHARED,
+  touched,
+  touchedSince,
+} from "./touched.ts";
 
 const repo = join(import.meta.dirname, "..", "..");
 const files = execFileSync("git", ["ls-files", "-z"], {
@@ -43,7 +52,7 @@ describe("what a pull request touches", () => {
   ];
 
   it("is the site, or only words, when every file is", () => {
-    const none = { pieces: false, only: [], because: [] };
+    const none = { pieces: false, only: [], templates: [], because: [] };
     expect(touched(words, library)).toEqual({ ...none, site: false });
     expect(touched(site, library)).toEqual({ ...none, site: true });
     expect(touched([...words, ...site], library)).toEqual({ ...none, site: true });
@@ -99,7 +108,7 @@ describe("what a pull request touches", () => {
 
   it("is a drawing of the icon set without any piece, and the whole library with it", () => {
     expect(touched(["packages/ui/icons/alarm.json"], library)).toEqual({
-      ...{ pieces: true, site: true, only: [], because: [] },
+      ...{ pieces: true, site: true, only: [], templates: [], because: [] },
     });
   });
 
@@ -126,7 +135,7 @@ describe("the pieces that a pull request touches", () => {
     expect(only(path).length).toBeLessThan(100);
   });
 
-  it("are a template, for each file of its folder", () => {
+  it("are a section, for each file of its folder", () => {
     expect(only(`${docs}/blocks/analytics-dashboard/analytics-dashboard-data.ts`)).toEqual([
       "analytics-dashboard",
     ]);
@@ -160,6 +169,62 @@ describe("the pieces that a pull request touches", () => {
 
   it("are none for a piece that left with all its files", () => {
     expect(only(`${ui}/left.tsx`, `${docs}/content/items/left.ts`)).toEqual([]);
+  });
+});
+
+/** Two of them, with a pairing of fonts each. */
+const templates = ["shop", "press"];
+const font = (id: string, more: object = {}) =>
+  entry("font", id, { font: { dependency: `@fonts/${id}` }, ...more });
+const pairing = (name: string, heading: string) =>
+  font(`font-pairing-${name}`, { pairing: { heading, body: "font-text", mono: "font-code" } });
+const template = (id: string, pairing: string) =>
+  entry("template", id, {
+    pages: [{ path: "/", title: "Home", does: "It.", sections: [`${id}-hero`] }],
+    look: { pairing: `font-pairing-${pairing}`, settings: {} },
+  });
+const withTemplates = await loadLibrary(
+  folderOf({
+    ...shell,
+    ...["font-text", "font-code", "font-plain", "font-loud", "font-unused"].reduce(
+      (all, id) => Object.assign(all, font(id)),
+      {},
+    ),
+    ...pairing("plain", "font-plain"),
+    ...pairing("loud", "font-loud"),
+    ...entry("lib", "font-fallbacks"),
+    "packages/ui/src/lib/font-fallbacks.ts": "export const fontFallbackCss = 1;\n",
+    ...entry("block", "shop-hero"),
+    ...entry("block", "press-hero"),
+    ...template("shop", "plain"),
+    ...template("press", "loud"),
+  }),
+);
+
+describe("the whole templates that a pull request touches", () => {
+  const found = (path: string, fonts?: ReadonlySet<string>) =>
+    touched([path], withTemplates, undefined, fonts).templates;
+
+  it.each([
+    ["templates/shop/app/page.tsx", ["shop"]],
+    [`${docs}/blocks/press-hero/press-hero.tsx`, ["press"]],
+    // The files that sync writes from these are often not in the list.
+    [`${docs}/content/items/font-pairing-loud.ts`, ["press"]],
+    [`${docs}/content/items/font-plain.ts`, ["shop"]],
+    [`${docs}/content/items/font-text.ts`, templates],
+    [`${docs}/content/items/font-unused.ts`, []],
+    ["packages/ui/src/lib/font-fallbacks.ts", templates],
+    ["scripts/templates/files.ts", templates],
+    [`${docs}/app/page.tsx`, []],
+  ])("are those that are made of %s", (path, ids) => {
+    expect([...found(path)].sort()).toEqual([...ids].sort());
+  });
+
+  it("are those with a font of another version, and none for a font that is new", () => {
+    const path = "scripts/docs/font-files.json";
+    expect(found(path, new Set(["@fonts/font-plain"]))).toEqual(["shop"]);
+    expect(found(path, new Set(["@fonts/font-unused"]))).toEqual([]);
+    expect(found(path)).toEqual([]);
   });
 });
 
@@ -214,7 +279,28 @@ describe("what changed since another commit", () => {
     expect(changesSince("HEAD^1", root)).toEqual({
       paths: [`${ui}/left.tsx`, `${ui}/old.tsx`, "packages/ui/src/lib/new.tsx"],
       written: new Set(),
+      fonts: new Set(),
     });
+  });
+
+  it("names the packages of fonts that have another version, or are new or gone", () => {
+    const pinned = (versions: Record<string, string>) =>
+      JSON.stringify(
+        Object.fromEntries(Object.entries(versions).map(([name, version]) => [name, { version }])),
+      );
+    write("scripts/docs/font-files.json", pinned({ same: "1.0.0", other: "1.0.0", gone: "1.0.0" }));
+    commit();
+    write("scripts/docs/font-files.json", pinned({ same: "1.0.0", other: "1.0.1", new: "1.0.0" }));
+    commit();
+    expect([...changesSince("HEAD^1", root).fonts].sort()).toEqual(["gone", "new", "other"]);
+  });
+
+  it("touches a whole template by another version of a font of its own", () => {
+    for (const version of ["1.0.0", "1.0.1"]) {
+      write("scripts/docs/font-files.json", JSON.stringify({ "@fonts/font-plain": { version } }));
+      commit();
+    }
+    expect(touchedSince("HEAD^1", withTemplates, root).templates).toEqual(["shop"]);
   });
 
   it("knows the files in which only what sync writes is another", () => {
@@ -252,10 +338,14 @@ describe("the jobs that are left out", () => {
     return ends.map((end) => path + end).find(isFile);
   };
 
-  /** Paths that a text names, also piece by piece, as in join("apps", "docs", "src"). */
+  /** Paths that a text names, also piece by piece, as in join("apps", "docs", "src"). A link reads nothing. */
   const named = (text: string) =>
-    Array.from(text.replace(/["'], ["']/g, "/").matchAll(/["'`]([\w./*@-]+)/g), ([, path = ""]) =>
-      path.replace(/^(?:\.\.?\/)+/, "").replace(/\*.*$/, ""),
+    Array.from(
+      text
+        .replace(/\bsourceUrl\("[^"]*"\)/g, "")
+        .replace(/["'], ["']/g, "/")
+        .matchAll(/["'`]([\w./*@-]+)/g),
+      ([, path = ""]) => path.replace(/^(?:\.\.?\/)+/, "").replace(/\*.*$/, ""),
     );
 
   /** A line for each of these files, and of those they import, that names what `isUnseen`. */
@@ -284,9 +374,33 @@ describe("the jobs that are left out", () => {
   // The scripts' own tests always run.
   it("read nothing of the site but what is on the list", () => {
     // They load every entry, example, block and table of variants by its folder, so nobody imports those by name.
+    // The checks of the whole templates run with the site's.
     const first =
-      /^packages\/ui\/|^(?:scripts\/(?:icons|package|registry)|apps\/docs\/src\/(?:content\/items|examples|blocks|variants))\/(?!.*\.test\.tsx?$)/;
-    expect(readers(first, (path) => isOfTheSite(path) || isWords(path))).toEqual([]);
+      /^packages\/ui\/(?!e2e\/templates\/)|^(?:scripts\/(?:icons|package|registry)|apps\/docs\/src\/(?:content\/items|examples|blocks|variants))\/(?!.*\.test\.tsx?$)/;
+    // sourceOf names the readme of a whole template, and only the site's pages ask for that one.
+    const known = "apps/docs/src/content/source-file.ts reads templates/";
+    const lines = readers(first, (path) => isOfTheSite(path) || isWords(path));
+    expect(lines.filter((line) => line !== known)).toEqual([]);
+  });
+
+  it("are there for every whole template when a file changes that all of them are made with", () => {
+    const first = files.filter((file) =>
+      /^(?:scripts\/templates\/(?!base\/)|packages\/ui\/e2e\/templates\/).*(?<!\.test|\.spec)\.ts$/.test(
+        file,
+      ),
+    );
+    const reached = new Set(first);
+    for (const file of reached) {
+      for (const { from } of readModule(file, readFileSync(join(repo, file), "utf8")).imports) {
+        const path = target(file, from);
+        if (path) reached.add(path);
+      }
+    }
+    expect(reached.size).toBeGreaterThan(first.length);
+    const missed = [...reached].filter(
+      (path) => touched([path], withTemplates).templates.length < templates.length,
+    );
+    expect(missed).toEqual([]);
   });
 
   it("read none of the words", () => {

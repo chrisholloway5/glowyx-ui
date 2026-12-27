@@ -451,7 +451,7 @@ describe("Select", () => {
     await waitFor(() => expect(screen.getByRole("option", { name: "Apple" })).toHaveFocus());
     await act(async () => form.reset());
     await waitFor(() => expect(fruitTrigger()).toHaveFocus());
-    expect(screen.queryByRole("listbox")).toBeNull();
+    await waitFor(() => expect(screen.queryByRole("listbox")).toBeNull());
     expect(onOpenChange.mock.calls).toEqual([[true], [false]]);
     // The next reset finds it closed, and has nothing to say.
     await act(async () => form.reset());

@@ -1,14 +1,44 @@
 import type { Item } from "../item.ts";
 
-// Without `exports`: the templates take the parts from their own file, and they stay out of glowyx-ui.
 export default {
   kind: "lib",
   id: "settings-parts",
   title: "Settings Parts",
   description:
     "Titled panels that save themselves, with a footer, a status and a reason when locked.",
+  exports: [
+    "SettingsForm",
+    "SettingsFormLabels",
+    "SettingsFormOwnProps",
+    "SettingsFormProps",
+    "SettingsLastChange",
+    "SettingsLastChangeLabels",
+    "SettingsLastChangeOwnProps",
+    "SettingsLastChangeProps",
+    "SettingsLock",
+    "SettingsPanel",
+    "SettingsPanelBody",
+    "SettingsPanelBodyProps",
+    "SettingsPanelDescription",
+    "SettingsPanelDescriptionProps",
+    "SettingsPanelFooter",
+    "SettingsPanelFooterOwnProps",
+    "SettingsPanelFooterProps",
+    "SettingsPanelHeader",
+    "SettingsPanelHeaderProps",
+    "SettingsPanelLock",
+    "SettingsPanelLockOwnProps",
+    "SettingsPanelLockProps",
+    "SettingsPanelOwnProps",
+    "SettingsPanelProps",
+    "SettingsPanelTitle",
+    "SettingsPanelTitleProps",
+    "useSettingsBar",
+    "useSettingsChanges",
+    "useSettingsLock",
+  ],
   size: {
-    limit: 4800,
-    why: "Eight parts in one file, and a form that compares, saves, takes in newer values and asks before leaving.",
+    limit: 5100,
+    why: "Nine parts in one file, and a form that compares, saves, takes in newer values and asks before leaving.",
   },
 } as const satisfies Item;

@@ -1,0 +1,14 @@
+{
+  "id": "tag-ban",
+  "title": "Tag with stop sign",
+  "category": "offers",
+  "tags": [
+    "blocked label",
+    "no label",
+    "forbidden label",
+    "not allowed label",
+    "blocked price tag",
+    "no price tag"
+  ],
+  "shapes": [{ "part": "tag" }, { "part": "badge-ban" }]
+}

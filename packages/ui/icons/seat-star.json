@@ -1,0 +1,18 @@
+{
+  "id": "seat-star",
+  "title": "Seat with star",
+  "category": "travel",
+  "tags": [
+    "favorite seat",
+    "featured seat",
+    "best seat",
+    "rate seat",
+    "favorite place to sit",
+    "featured place to sit"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "seat" },
+    { "part": "badge-star", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

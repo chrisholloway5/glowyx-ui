@@ -57,7 +57,12 @@ export default {
   variables: [
     { name: "--glowyx-switch-width", default: "2.5rem", description: "The width of the track." },
     { name: "--glowyx-switch-height", default: "1.5rem", description: "The height of the track." },
-    { name: "--glowyx-switch-thumb", default: "1.25rem", description: "The part that moves." },
+    {
+      name: "--glowyx-switch-thumb",
+      default: "1.25rem",
+      description: "The part that moves.",
+      part: "switch-thumb",
+    },
     {
       name: "--glowyx-switch-pad",
       default: "0.125rem",
@@ -68,6 +73,13 @@ export default {
       type: "radius",
       default: "calc(var(--radius) * 4)",
       description: "The corner of track and thumb.",
+      part: ["switch", "switch-thumb"],
+    },
+    {
+      name: "--glowyx-switch-fill",
+      type: "color",
+      default: "var(--primary)",
+      description: "The track while it is on. The thumb stays `--primary-foreground`.",
     },
   ],
 } as const satisfies Item;

@@ -174,6 +174,7 @@ export default {
       type: "radius",
       default: "calc(var(--radius) * 0.75)",
       description: "The corner of a chosen value.",
+      part: "field-trigger-chip",
     },
   ],
 } as const satisfies Item;

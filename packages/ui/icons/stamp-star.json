@@ -1,0 +1,14 @@
+{
+  "id": "stamp-star",
+  "title": "Rubber stamp with star",
+  "category": "law",
+  "tags": [
+    "favorite approval",
+    "featured approval",
+    "best approval",
+    "rate approval",
+    "favorite stamp",
+    "featured stamp"
+  ],
+  "shapes": [{ "part": "stamp" }, { "part": "badge-star" }]
+}

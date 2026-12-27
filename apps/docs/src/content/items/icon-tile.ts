@@ -81,4 +81,17 @@ export default {
   },
   accessibility:
     "Hidden from screen readers, since the words beside it say the same. With a label it is an image of that name. The icon keeps a contrast of 3:1 on its tile in every tone and variant, light and dark. Don't let the colour alone carry a meaning: choose an icon that shows it as well. In forced colours the tile is an outline.",
+  variables: [
+    {
+      name: "--glowyx-icon-tile-size",
+      default: "2.5rem",
+      description: "How large the tile is. The icon is half as large.",
+    },
+    {
+      name: "--glowyx-icon-tile-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 0.625)",
+      description: "The corner of a `square` tile.",
+    },
+  ],
 } as const satisfies Item;

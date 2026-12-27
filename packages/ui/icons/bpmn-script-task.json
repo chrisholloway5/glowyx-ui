@@ -1,0 +1,11 @@
+{
+  "id": "bpmn-script-task",
+  "title": "Script task",
+  "category": "diagrams",
+  "tags": ["code", "bpmn", "process", "workflow", "notation"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 3.75, 19.5, 16.5, 2.25] },
+    { "part": "badge-code", "inside": true, "move": [-10.5, -9] },
+    { "role": "cut", "line": [6.75, 17.25, 17.25, 17.25] }
+  ]
+}

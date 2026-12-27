@@ -1,0 +1,14 @@
+{
+  "id": "git-branch-minus",
+  "title": "Git branch with minus",
+  "category": "development",
+  "tags": [
+    "remove branch",
+    "take away branch",
+    "fewer branch",
+    "less branch",
+    "remove version control",
+    "take away version control"
+  ],
+  "shapes": [{ "part": "git-branch" }, { "part": "badge-minus" }]
+}

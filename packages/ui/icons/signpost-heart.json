@@ -1,0 +1,14 @@
+{
+  "id": "signpost-heart",
+  "title": "Signpost with heart",
+  "category": "maps",
+  "tags": [
+    "loved signpost",
+    "liked signpost",
+    "signpost wishlist",
+    "health signpost",
+    "loved directions",
+    "liked directions"
+  ],
+  "shapes": [{ "part": "signpost" }, { "part": "badge-heart" }]
+}

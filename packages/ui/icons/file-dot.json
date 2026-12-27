@@ -1,0 +1,14 @@
+{
+  "id": "file-dot",
+  "title": "File with dot",
+  "category": "files",
+  "tags": [
+    "new document",
+    "unread document",
+    "document active",
+    "document update",
+    "new page",
+    "unread page"
+  ],
+  "shapes": [{ "part": "file" }, { "part": "badge-dot" }]
+}

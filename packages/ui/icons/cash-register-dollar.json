@@ -1,0 +1,14 @@
+{
+  "id": "cash-register-dollar",
+  "title": "Cash register with dollar sign",
+  "category": "payments",
+  "tags": [
+    "checkout price",
+    "checkout cost",
+    "paid checkout",
+    "checkout payment",
+    "till price",
+    "till cost"
+  ],
+  "shapes": [{ "part": "cash-register" }, { "part": "badge-dollar" }]
+}

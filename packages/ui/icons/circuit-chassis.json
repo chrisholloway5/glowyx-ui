@@ -1,0 +1,13 @@
+{
+  "id": "circuit-chassis",
+  "title": "Chassis ground",
+  "category": "electronics",
+  "tags": ["frame ground", "circuit symbol", "schematic", "housing"],
+  "shapes": [
+    { "role": "line", "line": [12.75, 3.75, 12.75, 12.75] },
+    { "role": "line", "line": [5.75, 12.75, 19.75, 12.75] },
+    { "role": "line", "line": [5.75, 12.75, 2.75, 20.25] },
+    { "role": "line", "line": [12.75, 12.75, 9.75, 20.25] },
+    { "role": "line", "line": [19.75, 12.75, 16.75, 20.25] }
+  ]
+}

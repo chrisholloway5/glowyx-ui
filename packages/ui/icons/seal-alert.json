@@ -1,0 +1,17 @@
+{
+  "id": "seal-alert",
+  "title": "Quality seal with alert",
+  "category": "shapes",
+  "tags": [
+    "quality seal warning",
+    "quality seal problem",
+    "quality seal error",
+    "check quality seal",
+    "award badge warning",
+    "award badge problem"
+  ],
+  "shapes": [
+    { "part": "seal" },
+    { "part": "badge-alert", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

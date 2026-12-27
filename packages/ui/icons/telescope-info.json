@@ -1,0 +1,14 @@
+{
+  "id": "telescope-info",
+  "title": "Telescope with info",
+  "category": "space",
+  "tags": [
+    "about telescope",
+    "telescope details",
+    "telescope information",
+    "more about telescope",
+    "about observation",
+    "observation details"
+  ],
+  "shapes": [{ "part": "telescope" }, { "part": "badge-info" }]
+}

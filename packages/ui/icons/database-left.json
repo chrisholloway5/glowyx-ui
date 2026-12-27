@@ -1,0 +1,15 @@
+{
+  "id": "database-left",
+  "title": "Database with arrow left",
+  "category": "data",
+  "tags": [
+    "previous records",
+    "records back",
+    "incoming records",
+    "receive records",
+    "previous storage",
+    "storage back"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "database" }, { "part": "badge-arrow-left" }]
+}

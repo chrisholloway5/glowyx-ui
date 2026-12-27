@@ -1,0 +1,17 @@
+{
+  "id": "hand-coin-check",
+  "title": "Hand with coin with check",
+  "category": "payments",
+  "tags": [
+    "payout done",
+    "approved payout",
+    "confirmed payout",
+    "payout complete",
+    "donation done",
+    "approved donation"
+  ],
+  "shapes": [
+    { "part": "hand-coin-beside" },
+    { "part": "badge-check", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

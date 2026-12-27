@@ -1,0 +1,14 @@
+{
+  "id": "utensils-x",
+  "title": "Fork and knife with cross",
+  "category": "food",
+  "tags": [
+    "delete restaurant",
+    "cancel restaurant",
+    "restaurant failed",
+    "close restaurant",
+    "delete meal",
+    "cancel meal"
+  ],
+  "shapes": [{ "part": "utensils" }, { "part": "badge-cross" }]
+}

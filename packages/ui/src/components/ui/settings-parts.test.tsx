@@ -11,6 +11,7 @@ import { SaveBar } from "./save-bar.js";
 import {
   SettingsForm,
   type SettingsFormProps,
+  SettingsLastChange,
   SettingsPanel,
   SettingsPanelBody,
   SettingsPanelDescription,
@@ -19,6 +20,7 @@ import {
   SettingsPanelLock,
   SettingsPanelTitle,
   useSettingsBar,
+  useSettingsChanges,
   useSettingsLock,
 } from "./settings-parts.js";
 import { Switch } from "./switch.js";
@@ -115,6 +117,7 @@ function Page({ reply }: { reply: (values: Values) => Values }) {
 
 const Plan = () => <SettingsPanelLock reason="Part of the Studio plan" />;
 const Bar = () => <SaveBar {...useSettingsBar()} />;
+const Count = () => <output>{useSettingsChanges()}</output>;
 
 const ok = async () => {};
 const field = (name: string) => screen.getByRole<HTMLInputElement>("textbox", { name });
@@ -340,6 +343,42 @@ describe("SettingsForm", () => {
     expect(state("Profile")).toBe("saved");
   });
 
+  it("follows rows that somebody else has added or removed, and asks nobody about them", async () => {
+    const heard = vi.fn();
+    const drawn = (links: string[]) => (
+      <SettingsForm<Values>
+        values={{ "links[0]": links[0] ?? [], "links[1]": links[1] ?? [] }}
+        action={ok}
+        labels={{ changedElsewhere: "News" }}
+      >
+        <SettingsPanelHeader>
+          <SettingsPanelTitle>Links</SettingsPanelTitle>
+        </SettingsPanelHeader>
+        <SettingsPanelBody>
+          {links.map((link, at) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: a row is its place
+            <input key={at} aria-label={`links[${at}]`} name={`links[${at}]`} defaultValue={link} />
+          ))}
+        </SettingsPanelBody>
+      </SettingsForm>
+    );
+    const { container, rerender } = render(drawn(["a"]));
+    const observer = new MutationObserver(() => {
+      if (container.textContent?.includes("News")) heard();
+    });
+    observer.observe(container, { subtree: true, childList: true, characterData: true });
+    rerender(drawn(["a", "b"]));
+    await nextLook();
+    expect(state("Links")).toBe("clean");
+    rerender(drawn(["a"]));
+    await nextLook();
+    expect(state("Links")).toBe("clean");
+    // It is said aloud a moment later, if at all.
+    await act(() => new Promise((done) => setTimeout(done, 400)));
+    expect(heard).not.toHaveBeenCalled();
+    observer.disconnect();
+  });
+
   it("takes what is switched on while it saves for a change", async () => {
     let answer = () => {};
     const action = vi.fn(() => new Promise<void>((done) => (answer = done)));
@@ -398,13 +437,13 @@ describe("SettingsForm", () => {
         title="Profile"
         values={{ name: "Ada" }}
         action={async () => replies.shift()}
-        labels={{ wait: "Try later." }}
+        labels={{ wait: "Try later.", error: "Fehler:" }}
       />,
     );
     await type("name", "Bo");
     await save("Profile");
     await waitFor(() =>
-      expect(screen.getByRole("alert")).toHaveTextContent("The name is locked for a day."),
+      expect(screen.getByRole("alert")).toHaveTextContent("Fehler: The name is locked for a day."),
     );
     expect(state("Profile")).toBe("error");
     await save("Profile");
@@ -442,6 +481,34 @@ describe("SettingsForm", () => {
     expect(screen.queryByRole("alertdialog")).toBeNull();
   });
 
+  it("asks once where one panel has a Save of its own and another leaves it to the bar", async () => {
+    const onLeave = vi.fn((event: Event) => event.preventDefault());
+    render(
+      <>
+        <Panel title="Profile" values={{ name: "Ada" }} action={ok} save="bar" />
+        <Panel title="Address" values={{ city: "Leeds" }} action={ok} />
+        <a href="/plans">Plans</a>
+        <Bar />
+      </>,
+    );
+    const link = screen.getByRole("link");
+    link.addEventListener("click", onLeave);
+    await type("name", "Bo");
+    await type("city", "York");
+    await reaches("Address", "changed");
+    await userEvent.click(link);
+    await userEvent.click(await screen.findByRole("button", { name: "Leave" }));
+    await waitFor(() => expect(onLeave).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(screen.queryByRole("alertdialog")).toBeNull());
+    // The bar asks for itself once the other is saved.
+    await save("Address");
+    await reaches("Address", "saved");
+    await act(() => new Promise((done) => setTimeout(done, 1200)));
+    await userEvent.click(link);
+    expect(await screen.findAllByRole("alertdialog")).toHaveLength(1);
+    expect(onLeave).toHaveBeenCalledTimes(1);
+  });
+
   it("goes on asking when the panel that asks is saved and another isn't", async () => {
     const onLeave = vi.fn((event: Event) => event.preventDefault());
     let answer = () => {};
@@ -466,6 +533,37 @@ describe("SettingsForm", () => {
     expect(screen.getAllByRole("alertdialog")).toHaveLength(1);
     await userEvent.click(screen.getByRole("button", { name: "Leave" }));
     expect(onLeave).toHaveBeenCalledTimes(1);
+  });
+
+  it("lets the browser ask when its own question can't be fetched", async () => {
+    vi.resetModules();
+    vi.doMock("../../lib/settings-leave.js", () => {
+      throw new Error("no network");
+    });
+    const { SettingsForm: Fresh } = await import("./settings-parts.js");
+    const asked = vi.spyOn(window, "confirm").mockReturnValueOnce(false).mockReturnValueOnce(true);
+    const onLeave = vi.fn((event: Event) => event.preventDefault());
+    render(
+      <>
+        <Fresh values={{ name: "Ada" }} action={ok}>
+          <input name="name" aria-label="name" defaultValue="Ada" />
+        </Fresh>
+        <a href="/plans">Plans</a>
+      </>,
+    );
+    const link = screen.getByRole("link");
+    link.addEventListener("click", onLeave);
+    await userEvent.type(screen.getByRole("textbox"), "!");
+    await nextLook();
+    expect(asked).not.toHaveBeenCalled();
+    await userEvent.click(link);
+    await waitFor(() => expect(asked).toHaveBeenCalledTimes(1));
+    expect(asked.mock.lastCall?.[0]).toContain("Leave without saving?");
+    expect(onLeave).not.toHaveBeenCalled();
+    await userEvent.click(link);
+    await waitFor(() => expect(onLeave).toHaveBeenCalledTimes(1));
+    asked.mockRestore();
+    vi.doUnmock("../../lib/settings-leave.js");
   });
 
   it("asks nobody about what a lock keeps from being saved", async () => {
@@ -501,6 +599,95 @@ describe("SettingsForm", () => {
     await reaches("Profile", "saved");
     await userEvent.click(screen.getByRole("link"));
     expect(onLeave).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("SettingsLastChange", () => {
+  const known = { at: "2026-05-12T14:20:00Z", locale: "en-US", timeZone: "UTC" };
+
+  it("says when and by whom, with the whole date, and nothing without a time", () => {
+    const { container, rerender } = render(<SettingsLastChange {...known} by="Priyanka" />);
+    expect(container).toHaveTextContent(/^Last changed May 12, 2026, 2:20.PM by Priyanka$/);
+    expect(container.querySelector("time")).toHaveAttribute("datetime", "2026-05-12T14:20:00.000Z");
+    rerender(<SettingsLastChange {...known} labels={{ changed: (when) => `Zuletzt: ${when}` }} />);
+    expect(container).toHaveTextContent(/^Zuletzt: May 12/);
+    rerender(<SettingsLastChange {...known} at={null} by="Priyanka" />);
+    expect(container).toBeEmptyDOMElement();
+  });
+
+  it("goes over to what is saved on the page, by you, unless it is told not to", async () => {
+    const foot = (follow?: boolean) => (
+      <SettingsPanelFooter note={<SettingsLastChange {...known} by="Priyanka" follow={follow} />} />
+    );
+    const action = vi.fn(async () => ({ ok: true }) as const);
+    render(
+      <>
+        <Panel title="Team" values={{ name: "Ada", news: true }} action={action} extra={foot()} />
+        <Panel
+          title="Other"
+          values={{ name: "Ada", news: true }}
+          action={action}
+          extra={foot(false)}
+        />
+      </>,
+    );
+    const user = userEvent.setup();
+    for (const title of ["Team", "Other"]) {
+      const panel = within(screen.getByRole("region", { name: title }));
+      await user.type(panel.getByLabelText("name"), "!");
+      await user.click(panel.getAllByRole("button", { name: "Save" })[0] as HTMLElement);
+    }
+    await waitFor(() => expect(action).toHaveBeenCalledTimes(2));
+    const said = (title: string) =>
+      screen.getByRole("region", { name: title }).querySelector("time");
+    await waitFor(() => expect(said("Team")).toHaveTextContent(/by you$/));
+    expect(Date.parse(said("Team")?.dateTime ?? "")).toBeGreaterThan(Date.now() - 60_000);
+    expect(said("Other")).toHaveTextContent(/by Priyanka$/);
+  });
+});
+
+describe("SettingsLastChange after a save of one's own", () => {
+  const foot = (at: string, by?: string) => (
+    <Panel
+      title="Team"
+      values={{ name: "Ada" }}
+      action={ok}
+      extra={<SettingsLastChange at={at} by={by} locale="en-US" timeZone="UTC" />}
+    />
+  );
+  const later = (minutes: number) => new Date(Date.now() + minutes * 60_000).toISOString();
+
+  it("says so when somebody else has changed it since", async () => {
+    const { container, rerender } = render(foot("2026-05-12T14:20:00Z", "Priyanka"));
+    await type("name", "Bo");
+    await save("Team");
+    await waitFor(() => expect(container.querySelector("time")).toHaveTextContent(/by you$/));
+    // The server's clock is a little ahead, and names nobody: it is still one's own.
+    rerender(foot(later(1)));
+    expect(container.querySelector("time")).toHaveTextContent(/by you$/);
+    rerender(foot(later(5), "Priyanka"));
+    expect(container.querySelector("time")).toHaveTextContent(/by Priyanka$/);
+  });
+});
+
+describe("useSettingsChanges", () => {
+  it("counts what isn't saved on the page, and nothing that is locked", async () => {
+    const values = { name: "Ada", news: true };
+    render(
+      <>
+        <Count />
+        <Panel title="Team" values={values} action={async () => {}} />
+        <Panel title="Bar" values={values} action={async () => {}} save="bar" />
+      </>,
+    );
+    const user = userEvent.setup();
+    const field = (title: string) =>
+      within(screen.getByRole("region", { name: title })).getByLabelText("name");
+    await user.type(field("Team"), "!");
+    await user.type(field("Bar"), "!");
+    await waitFor(() => expect(document.querySelector("output")).toHaveTextContent("2"));
+    await user.type(field("Bar"), "{Backspace}");
+    await waitFor(() => expect(document.querySelector("output")).toHaveTextContent("1"));
   });
 });
 

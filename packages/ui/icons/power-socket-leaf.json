@@ -1,0 +1,14 @@
+{
+  "id": "power-socket-leaf",
+  "title": "Power socket with leaf",
+  "category": "energy",
+  "tags": [
+    "green outlet",
+    "eco outlet",
+    "sustainable outlet",
+    "natural outlet",
+    "green wall socket",
+    "eco wall socket"
+  ],
+  "shapes": [{ "part": "power-socket" }, { "part": "badge-leaf" }]
+}

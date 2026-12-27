@@ -1,5 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
-import { fixture } from "../support.js";
+import { fixture, settled } from "../support.js";
 
 const open = fixture("../items/theme-icon.fixture");
 
@@ -18,12 +18,6 @@ const shown = (page: Page, id: string) =>
 
 const setDark = (page: Page, dark: boolean) =>
   page.evaluate((dark) => document.documentElement.classList.toggle("dark", dark), dark);
-
-const settled = (page: Page) =>
-  page.evaluate(async () => {
-    await new Promise(requestAnimationFrame);
-    await Promise.all(document.getAnimations().map(({ finished }) => finished));
-  });
 
 test("follows the page's class without props or script, and a named theme doesn't", async ({
   page,

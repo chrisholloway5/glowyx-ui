@@ -1,5 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
-import { computedColor, fixture } from "./support.js";
+import { computedColor, fixture, settled } from "./support.js";
 
 const open = fixture("select");
 
@@ -274,9 +274,8 @@ test.describe("Select on a phone held sideways", () => {
     const narrow = trigger(page, "Narrow");
     await narrow.tap();
     const list = page.locator("[data-slot=select-content]");
-    await expect(list).toBeVisible();
     // Its scale-in would move the edge.
-    await list.evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
+    await settled(list);
     const [box, listBox] = [await narrow.boundingBox(), await list.boundingBox()];
     expect(listBox?.width).toBeGreaterThan(box?.width ?? 0);
     expect(Math.abs((listBox?.x ?? 0) - (box?.x ?? 0))).toBeLessThanOrEqual(1);

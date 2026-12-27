@@ -29,3 +29,27 @@ test("long words wrap inside the button", async ({ page }) => {
   });
   expect(fits).toBe(true);
 });
+
+test("in large text on a small phone neither a word nor the sum is cut in two", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await page.setViewportSize({ width: 280, height: 700 });
+  await openPage(page);
+  // As in a section, where any word may break before it leaves the page.
+  await page.addStyleTag({
+    content: "html{font-size:200%} body{padding:0 32px;overflow-wrap:anywhere}",
+  });
+  const lines = await page
+    .getByRole("button", { name: "Place order, €251.50" })
+    .locator("[data-slot=pay-button-label]")
+    .evaluate((label) => {
+      const text = document.createTreeWalker(label, NodeFilter.SHOW_TEXT).nextNode() as Text;
+      return ["Place", "order", "€251.50"].map((part) => {
+        const range = document.createRange();
+        range.setStart(text, text.data.indexOf(part));
+        range.setEnd(text, text.data.indexOf(part) + part.length);
+        return range.getClientRects().length;
+      });
+    });
+  expect(lines).toEqual([1, 1, 1]);
+});

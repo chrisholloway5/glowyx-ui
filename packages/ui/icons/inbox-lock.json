@@ -1,0 +1,14 @@
+{
+  "id": "inbox-lock",
+  "title": "Inbox with lock",
+  "category": "mail",
+  "tags": [
+    "private inbox",
+    "locked inbox",
+    "protected inbox",
+    "secure inbox",
+    "private incoming mail",
+    "locked incoming mail"
+  ],
+  "shapes": [{ "part": "inbox" }, { "part": "badge-lock" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "pill-check",
+  "title": "Pill with check",
+  "category": "medicine",
+  "tags": [
+    "medicine done",
+    "approved medicine",
+    "confirmed medicine",
+    "medicine complete",
+    "tablet done",
+    "approved tablet"
+  ],
+  "shapes": [{ "part": "pill" }, { "part": "badge-check" }]
+}

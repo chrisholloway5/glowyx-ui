@@ -1,0 +1,14 @@
+{
+  "id": "smoke-detector-check",
+  "title": "Smoke detector with check",
+  "category": "security",
+  "tags": [
+    "smoke alarm done",
+    "approved smoke alarm",
+    "confirmed smoke alarm",
+    "smoke alarm complete",
+    "fire alarm done",
+    "approved fire alarm"
+  ],
+  "shapes": [{ "part": "smoke-detector-beside" }, { "part": "badge-check" }]
+}

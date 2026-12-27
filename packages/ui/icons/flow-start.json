@@ -1,0 +1,11 @@
+{
+  "id": "flow-start",
+  "title": "Start of a flow",
+  "category": "diagrams",
+  "tags": ["flowchart", "begin", "terminator", "trigger"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 3.75, 19.5, 9, 4.5] },
+    { "role": "line", "line": [12, 12.75, 12, 21.75] },
+    { "role": "line", "points": [[8.25, 18], [12, 21.75], [15.75, 18]] }
+  ]
+}

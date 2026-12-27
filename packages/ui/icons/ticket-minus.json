@@ -1,0 +1,17 @@
+{
+  "id": "ticket-minus",
+  "title": "Ticket with minus",
+  "category": "travel",
+  "tags": [
+    "remove ticket",
+    "take away ticket",
+    "fewer ticket",
+    "less ticket",
+    "remove admission",
+    "take away admission"
+  ],
+  "shapes": [
+    { "part": "ticket-stub" },
+    { "part": "badge-minus", "inside": true, "move": [-6, -6.75] }
+  ]
+}

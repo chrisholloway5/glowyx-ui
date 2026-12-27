@@ -1,0 +1,17 @@
+{
+  "id": "presentation-chart",
+  "title": "Presentation with bars",
+  "category": "work",
+  "tags": [
+    "chart on a board",
+    "slides statistics",
+    "slides report",
+    "slides analytics",
+    "slides numbers",
+    "pitch statistics",
+    "report",
+    "meeting",
+    "slides"
+  ],
+  "shapes": [{ "part": "board" }, { "part": "badge-chart", "inside": true, "move": [-6.75, -9] }]
+}

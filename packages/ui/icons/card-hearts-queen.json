@@ -1,0 +1,11 @@
+{
+  "id": "card-hearts-queen",
+  "title": "Queen of hearts",
+  "category": "games",
+  "tags": ["q of hearts", "playing card", "queen card", "hearts", "poker"],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 2.25, 16.5, 19.5, 3] },
+    { "role": "cut", "letters": ["Q", 8.25, 5.25] },
+    { "part": "pip-heart" }
+  ]
+}

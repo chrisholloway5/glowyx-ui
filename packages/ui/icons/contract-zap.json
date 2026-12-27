@@ -1,0 +1,14 @@
+{
+  "id": "contract-zap",
+  "title": "Contract with bolt",
+  "category": "business",
+  "tags": [
+    "fast agreement",
+    "instant agreement",
+    "agreement power",
+    "agreement automation",
+    "fast contract",
+    "instant contract"
+  ],
+  "shapes": [{ "part": "contract" }, { "part": "badge-bolt" }]
+}

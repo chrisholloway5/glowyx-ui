@@ -1,0 +1,14 @@
+{
+  "id": "dice-star",
+  "title": "Dice with star",
+  "category": "games",
+  "tags": [
+    "favorite dice",
+    "featured dice",
+    "best dice",
+    "rate dice",
+    "favorite chance",
+    "featured chance"
+  ],
+  "shapes": [{ "part": "dice" }, { "part": "badge-star" }]
+}

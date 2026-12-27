@@ -1,0 +1,21 @@
+{
+  "id": "carbon-lattice",
+  "title": "Carbon lattice",
+  "category": "science",
+  "tags": ["graphene", "molecule", "chemistry", "structure", "atoms"],
+  "shapes": [
+    {
+      "role": "line",
+      "points": [[7.25, 2.25], [12, 5], [12, 10.75], [7.25, 13.5], [2.25, 10.75], [2.25, 5]],
+      "close": true
+    },
+    {
+      "role": "line",
+      "points": [[12, 5], [16.75, 2.25], [21.75, 5], [21.75, 10.75], [16.75, 13.5], [12, 10.75]]
+    },
+    {
+      "role": "line",
+      "points": [[16.75, 13.5], [16.75, 19], [12, 21.75], [7.25, 19], [7.25, 13.5]]
+    }
+  ]
+}

@@ -22,12 +22,13 @@ glowyx-ui/
 │  ├─ src/content/items/       one entry for each piece
 │  ├─ src/examples/            the examples on the pages
 │  ├─ src/variants/            draws one combination of a piece's variants
-│  ├─ src/blocks/              templates
+│  ├─ src/blocks/              sections
 │  ├─ src/guides/              the guide pages, with the files they show in src/snippets/
 │  ├─ src/theme/               the theme maker
 │  ├─ src/site/                the site's own parts
 │  ├─ src/lists/               lists written by sync, in Git
 │  └─ e2e/                     the site's browser tests
+├─ apps/figma/                 the plugin that draws the Figma kit
 ├─ scripts/                    builds and checks, written in TypeScript and run by Node
 ├─ registry.json               copy-registry manifest, written by sync
 ├─ docs/                       guides for contributors and for releasing
@@ -36,7 +37,7 @@ glowyx-ui/
 
 ## Pieces
 
-A piece is a component, a chart, an effect, an animated icon, a hook, a template, a theme, a font, or code that several pieces share. It adds files of its own only, so that many people can add pieces at once. Its **entry**, `apps/docs/src/content/items/<id>.ts`, is data: kind, title, description, category, examples, props, variants and whatever else its page needs. Its page, its registry item and its place in every list are made from it.
+A piece is a component, a chart, an effect, an animated icon, a hook, a section, a theme, a font, or code that several pieces share. It adds files of its own only, so that many people can add pieces at once. Its **entry**, `apps/docs/src/content/items/<id>.ts`, is data: kind, title, description, category, examples, props, variants and whatever else its page needs. Its page, its registry item and its place in every list are made from it.
 
 `npm run new` writes a piece's files and `npm run item -- <id>` checks it alone. [Adding a piece](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/adding-a-piece.md) says how.
 
@@ -48,7 +49,7 @@ Every CSS variable is listed once: the shared ones in `packages/ui/src/tokens/`,
 
 ## Icons
 
-The icon set is drawn as data. `scripts/icons/build.ts`, part of `npm run build`, works out five styles from each drawing and writes a module for it, imported as `glowyx-ui/icons/<id>`. [Drawing icons](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/icons.md) has the rules.
+The icon set is drawn as data. `scripts/icons/build.ts`, part of `npm run build`, works out five styles from each drawing and writes them into modules that drawings share, so that thousands of icons stay a few hundred files. Each is imported as `glowyx-ui/icons/<id>`, and a build keeps only the icons it uses. [Drawing icons](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/icons.md) has the rules.
 
 ## Building blocks
 
@@ -70,14 +71,14 @@ The icon set is drawn as data. `scripts/icons/build.ts`, part of `npm run build`
 - Each component also has a path of its own, such as `glowyx-ui/button`.
 - `glowyx-ui/styles.css` is a **prebuilt** stylesheet for apps without Tailwind.
 - `glowyx-ui/theme.css` is for Tailwind CSS v4 apps. It holds the theme tokens and tells Tailwind to scan the package for class names.
-- `glowyx-ui/theme-only.css` holds the tokens without that.
+- `glowyx-ui/theme-only.css` holds the tokens without that. The package's command, `glowyx-ui sources`, writes the lines that tell Tailwind which files an app uses. It is plain JavaScript in `packages/ui/bin`.
 - More stylesheets come with it: the colour scales (`glowyx-ui/colors.css`), the themes (`glowyx-ui/themes/<name>.css`) and the tokens for design tools (`glowyx-ui/tokens.json`).
 
 ## Route 2: the copy registry
 
 - Uses the shadcn registry format, served from the docs site at `/r/<name>.json`.
 - Items are built from the **same files** as the package. They declare their npm dependencies, other Glowyx items they need and any extra CSS variables.
-- Templates and fonts come by this route only.
+- Sections and fonts come by this route only.
 - CI installs the items into fresh apps through the shadcn CLI and builds them, so the copy route can't silently break.
 
 ## The docs site
@@ -85,6 +86,18 @@ The icon set is drawn as data. `scripts/icons/build.ts`, part of `npm run build`
 A static export of Next.js. `npm run docs:build` builds the package, the registry and the files beside it (search, coloured code, share images, `sitemap.xml`, Markdown copies of pages), then the site, and then looks for dead links and other faults. A route for every piece is written before each build and isn't in Git. The pictures in the lists are taken separately, by `scripts/docs/pictures.ts`, and `scripts/docs/limits.ts` says when a kind of page has grown too heavy.
 
 Two things keep a page light. The site's own frame draws the same tabs, buttons and keys on every page, each with 2 kB of the library's class names, so it wears them by one name: `apps/docs/src/site/looks.ts` lists the looks, and `scripts/docs/write-looks.ts` writes the classes behind them before each build. And a tab that nobody has opened holds words, commands and links alone, until the press that opens it (`apps/docs/src/site/tab-opened.ts`).
+
+## The Figma kit
+
+Nobody draws it by hand. `npm run figma:kit` opens the table of variants of every component in a browser and reads what is there: boxes, gaps, colours, corners, shadows, words and drawings, and the state of a control under a mouse or a finger. `scripts/figma/` turns that into layers with auto layout, and builds a Figma plugin with the data in it, in `apps/figma/dist`.
+
+- **Which variable a colour came from** is found out by dyeing: every variable gets a value that nothing else has, the page is read again, and what comes out names the variable.
+- **The plugin** (`apps/figma/src/`) makes variables, styles, icons and component sets. It marks what it makes, so a second run changes the same layers and leaves a designer's own alone. It has no access to the network.
+- **A stand-in for Figma** (`scripts/figma/stand-in/`) refuses what Figma refuses, such as text in a font that isn't loaded. The tests run the plugin in it, and `npm run figma:check` draws a picture of what the plugin made and lays it beside one of the real component, by day and by night.
+- What Figma can't show, such as a canvas or a video, is left out, and the script says why.
+- **The size** is kept in `scripts/figma/gather.ts`, since a file in Figma has 2 GB of memory: a set has at most 600 layers. On Figma's free plan each set is there twice, by day and by night, and has at most 150. Where a set has fewer combinations of its variants for that, its description says so.
+
+It isn't a part of the npm package. [Figma kit](https://glowyx-ui.com/docs/figma-kit/) is the page for designers.
 
 ## What CI checks
 
@@ -104,7 +117,7 @@ The [CI workflow](https://github.com/chrisholloway5/glowyx-ui/blob/main/.github/
 | Package | Builds and checks the packed file, on Node 22 and 24 |
 | Copy registry | Installs items into fresh apps |
 | Pieces on a server | Renders and hydrates every example with React 18 and 19 |
-| Pieces | The same browser checks for every example, template and table of variants of the touched pieces: console, accessibility, narrow screens, large text, right to left, focus, reduced motion, forced colours and more |
+| Pieces | The same browser checks for every example, section and table of variants of the touched pieces: console, accessibility, narrow screens, large text, right to left, focus, reduced motion, forced colours and more |
 | Browser tests | The prebuilt stylesheet, and the touched pieces' own tests; some also in Firefox and WebKit |
 | Docs site, and in a browser | Builds the site as it goes online, weighs it and tests it |
 | CI passed | One result for all of the above. It is red when a job that had to run failed or was left out (`scripts/repo/passed.ts`) |

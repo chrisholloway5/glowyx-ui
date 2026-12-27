@@ -1,0 +1,14 @@
+{
+  "id": "traffic-light-plus",
+  "title": "Traffic light with plus",
+  "category": "roads",
+  "tags": [
+    "add traffic light",
+    "new traffic light",
+    "create traffic light",
+    "extra traffic light",
+    "add signal",
+    "new signal"
+  ],
+  "shapes": [{ "part": "traffic-light-beside" }, { "part": "badge-plus" }]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "shape-frame",
+  "title": "Frame shape",
+  "category": "shapes",
+  "tags": ["border", "geometry", "figure", "polygon", "form"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 2.25, 19.5, 19.5, 1.5] },
+    { "role": "hole", "rect": [7.5, 7.5, 9, 9, 0.75] }
+  ]
+}

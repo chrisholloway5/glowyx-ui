@@ -1,0 +1,7 @@
+{
+  "id": "web-erp",
+  "title": "Business software",
+  "category": "development",
+  "tags": ["erp", "planning", "stock", "accounting", "company"],
+  "shapes": [{ "part": "window-top" }, { "role": "cut", "letters": ["ERP", 12, 14.25] }]
+}

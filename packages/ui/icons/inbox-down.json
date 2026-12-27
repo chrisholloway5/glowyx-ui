@@ -1,0 +1,14 @@
+{
+  "id": "inbox-down",
+  "title": "Inbox with arrow down",
+  "category": "mail",
+  "tags": [
+    "download inbox",
+    "inbox down",
+    "save inbox",
+    "lower inbox",
+    "download incoming mail",
+    "incoming mail down"
+  ],
+  "shapes": [{ "part": "inbox" }, { "part": "badge-arrow-down" }]
+}

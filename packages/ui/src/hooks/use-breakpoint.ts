@@ -1,7 +1,8 @@
 "use client";
 
-import { useMemo, useSyncExternalStore } from "react";
+import { useMemo } from "react";
 import { mediaStore } from "../lib/media-store.js";
+import { useStore } from "../lib/use-store.js";
 
 /** Tailwind's own widths, from which on a class such as `md:flex` holds. */
 export const breakpoints = {
@@ -54,7 +55,7 @@ function useLargest(widths: [name: string, width: string][], server: string): st
   // The text stands for the widths: a record written in the render is another object each time.
   const key = JSON.stringify(widths);
   const { subscribe, largest } = useMemo(() => widthStore(JSON.parse(key)), [key]);
-  return useSyncExternalStore(subscribe, largest, () => server);
+  return useStore(subscribe, largest, () => server);
 }
 
 /**

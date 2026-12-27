@@ -1,0 +1,14 @@
+{
+  "id": "drone-x",
+  "title": "Drone with cross",
+  "category": "aviation",
+  "tags": [
+    "delete drone",
+    "cancel drone",
+    "drone failed",
+    "close drone",
+    "delete quadcopter",
+    "cancel quadcopter"
+  ],
+  "shapes": [{ "part": "drone-beside" }, { "part": "badge-cross" }]
+}

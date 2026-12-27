@@ -28,6 +28,7 @@ export default function UseIsomorphicLayoutEffectBasic() {
             // Over the thumb, and never past either end.
             insetInlineStart: `clamp(0px, calc(${price / 20}% - ${half}), calc(100% - ${half} * 2))`,
           }}
+          suppressHydrationWarning
         >
           {text}
         </div>

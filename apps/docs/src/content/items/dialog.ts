@@ -89,23 +89,32 @@ export default {
       type: "radius",
       default: "var(--glowyx-radius-card, calc(var(--radius) * 1.25))",
       description: "The corner.",
+      part: "dialog-content",
     },
     {
       name: "--glowyx-dialog-width",
       default: "var(--glowyx-width-dialog, 32rem)",
       description: "The width of the middle size, which never gets wider than the screen.",
+      part: "dialog-content",
     },
     {
       name: "--glowyx-dialog-pad",
       default: "var(--glowyx-pad-dialog, 1.5rem)",
       description: "The space inside, in the parts of a framed one too.",
+      part: "dialog-content",
     },
-    { name: "--glowyx-dialog-gap", default: "1.25rem", description: "Between its parts." },
+    {
+      name: "--glowyx-dialog-gap",
+      default: "1.25rem",
+      description: "Between its parts.",
+      part: "dialog-content",
+    },
     {
       name: "--glowyx-dialog-shadow",
       type: "shadow",
       default: "0 12px 32px oklch(0.18 0.02 265 / 0.2)",
       description: "The shadow.",
+      part: "dialog-content",
     },
   ],
 } as const satisfies Item;

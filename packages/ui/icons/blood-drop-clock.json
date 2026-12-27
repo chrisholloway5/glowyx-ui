@@ -1,0 +1,14 @@
+{
+  "id": "blood-drop-clock",
+  "title": "Blood drop with clock",
+  "category": "medicine",
+  "tags": [
+    "blood history",
+    "recent blood",
+    "scheduled blood",
+    "blood time",
+    "donation history",
+    "recent donation"
+  ],
+  "shapes": [{ "part": "blood-drop" }, { "part": "badge-clock" }]
+}

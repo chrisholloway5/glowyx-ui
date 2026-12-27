@@ -1,0 +1,7 @@
+{
+  "id": "calendar-day-12",
+  "title": "12th of the month",
+  "category": "time",
+  "tags": ["12", "day 12", "date 12", "12th day"],
+  "shapes": [{ "part": "calendar" }, { "role": "cut", "letters": ["12", 12, 12.75] }]
+}

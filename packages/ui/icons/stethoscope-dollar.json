@@ -1,0 +1,14 @@
+{
+  "id": "stethoscope-dollar",
+  "title": "Stethoscope with dollar sign",
+  "category": "medicine",
+  "tags": [
+    "doctor price",
+    "doctor cost",
+    "paid doctor",
+    "doctor payment",
+    "check-up price",
+    "check-up cost"
+  ],
+  "shapes": [{ "part": "stethoscope-beside" }, { "part": "badge-dollar" }]
+}

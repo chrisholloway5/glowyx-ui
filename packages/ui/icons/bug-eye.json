@@ -1,0 +1,7 @@
+{
+  "id": "bug-eye",
+  "title": "Bug with eye",
+  "category": "development",
+  "tags": ["view bug", "preview bug", "watch bug", "visible bug", "view defect", "preview defect"],
+  "shapes": [{ "part": "bug" }, { "part": "badge-eye" }]
+}

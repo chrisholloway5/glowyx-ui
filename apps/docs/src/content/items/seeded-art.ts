@@ -71,6 +71,7 @@ export default {
     "seeded-art-long-list",
     "seeded-art-download",
   ],
+  picture: { example: "seeded-art-all-kinds", whole: true },
   exampleTitles: {
     "seeded-art-blog": "Covers for a blog",
     "seeded-art-all-kinds": "One name in eight drawings",

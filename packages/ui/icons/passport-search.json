@@ -1,0 +1,17 @@
+{
+  "id": "passport-search",
+  "title": "Passport search",
+  "category": "travel",
+  "tags": [
+    "find passport",
+    "look for passport",
+    "browse passport",
+    "passport lookup",
+    "find travel document",
+    "look for travel document"
+  ],
+  "shapes": [{ "part": "passport" }, { "part": "badge-search" }],
+  "allow": {
+    "weight": "a passport is known by its globe, and the globe stays clear beside the badge at 16 px"
+  }
+}

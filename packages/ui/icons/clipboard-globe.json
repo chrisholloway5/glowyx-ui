@@ -1,0 +1,18 @@
+{
+  "id": "clipboard-globe",
+  "title": "Clipboard with globe",
+  "category": "files",
+  "tags": [
+    "form online",
+    "public form",
+    "world form",
+    "form language",
+    "checklist online",
+    "public checklist"
+  ],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 3.75, 16.5, 18, 3.75] },
+    { "role": "body", "rect": [8.25, 2.25, 7.5, 3, 1.5], "clear": 1.5 },
+    { "part": "badge-globe", "inside": true, "scale": 1.25, "move": [-6.75, -5.25] }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "seat-x",
+  "title": "Seat with cross",
+  "category": "travel",
+  "tags": [
+    "delete seat",
+    "cancel seat",
+    "seat failed",
+    "close seat",
+    "delete place to sit",
+    "cancel place to sit"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "seat" },
+    { "part": "badge-cross", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

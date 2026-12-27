@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef, useState } from "react";
 import { describe, expect, it, vi } from "vitest";
@@ -170,6 +170,29 @@ describe("PreferenceMatrix", () => {
     expect(onValueChange).not.toHaveBeenCalled();
     // On a phone nothing hovers: a press shows the reason too.
     expect(document.querySelector("[data-slot=tooltip-content]")).toHaveTextContent(reason);
+  });
+
+  it("shows the reason of a press that comes before the tooltip, and keeps the focus there", async () => {
+    vi.resetModules();
+    const { PreferenceMatrix: Fresh } = await import("./preference-matrix.js");
+    const reason = "We always tell you about these.";
+    render(
+      <Fresh
+        label="Notifications"
+        columns={columns}
+        groups={groups}
+        locks={{ "comments:email": reason }}
+      />,
+    );
+    const early = box("Email: Comments");
+    expect(early).toHaveAccessibleDescription(reason);
+    early.focus();
+    early.click();
+    await waitFor(() =>
+      expect(document.querySelector("[data-slot=tooltip-content]")).toHaveTextContent(reason),
+    );
+    expect(early.isConnected).toBe(false);
+    expect(box("Email: Comments")).toHaveFocus();
   });
 
   it("takes a column out of use, and says why at each control", () => {

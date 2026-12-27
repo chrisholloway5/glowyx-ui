@@ -1,5 +1,6 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import { fixture } from "../support.js";
+import { fingersOn } from "./fingers.js";
 import type {} from "./use-grid-cells.fixture.js";
 
 const open = fixture("../items/use-grid-cells.fixture", "body{margin:8px}");
@@ -97,9 +98,7 @@ test.describe("touch", () => {
     expect(await range(page)).toBe("1:1>1:1");
     const from = await middleOf(page.locator("[data-range-handle=end]"));
     const to = await middleOf(cell(page, "3/2"));
-    const finger = await page.context().newCDPSession(page);
-    const touch = (type: string, points: { x: number; y: number }[]) =>
-      finger.send("Input.dispatchTouchEvent", { type: type as "touchStart", touchPoints: points });
+    const touch = await fingersOn(page);
     await touch("touchStart", [from]);
     for (const part of [0.3, 0.6, 1]) {
       await touch("touchMove", [

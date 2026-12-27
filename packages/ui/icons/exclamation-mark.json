@@ -1,0 +1,14 @@
+{
+  "id": "exclamation-mark",
+  "title": "Exclamation mark",
+  "category": "text",
+  "tags": ["shout", "punctuation", "typing", "writing", "character"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[9.25, 2.25, 1.5], [14.75, 2.25, 1.5], [13.5, 14.25, 1], [10.5, 14.25, 1]],
+      "close": true
+    },
+    { "role": "body", "circle": [12, 19.5, 2.25] }
+  ]
+}

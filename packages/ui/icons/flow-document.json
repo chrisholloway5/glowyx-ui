@@ -1,0 +1,14 @@
+{
+  "id": "flow-document",
+  "title": "Document step",
+  "category": "diagrams",
+  "tags": ["flowchart", "report", "print", "paper"],
+  "shapes": [
+    { "role": "line", "line": [12, 2.25, 12, 6.75] },
+    {
+      "role": "body",
+      "path": "M2.25 6.75h19.5v11.25c-3.5-2.25-6.25-2.25-9.75-.75s-6.25 1.75-9.75 0z"
+    },
+    { "role": "line", "line": [12, 17.25, 12, 21.75] }
+  ]
+}

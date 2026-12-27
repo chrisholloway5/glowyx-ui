@@ -1,0 +1,14 @@
+{
+  "id": "download-minus",
+  "title": "Download with minus",
+  "category": "interface",
+  "tags": [
+    "remove download",
+    "take away download",
+    "fewer download",
+    "less download",
+    "remove save file",
+    "take away save file"
+  ],
+  "shapes": [{ "part": "download" }, { "part": "badge-minus" }]
+}

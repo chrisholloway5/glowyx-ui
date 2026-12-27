@@ -1,0 +1,14 @@
+{
+  "id": "hard-hat-user",
+  "title": "Hard hat with person",
+  "category": "construction",
+  "tags": [
+    "my safety helmet",
+    "assigned safety helmet",
+    "safety helmet owner",
+    "personal safety helmet",
+    "my construction site",
+    "assigned construction site"
+  ],
+  "shapes": [{ "part": "hard-hat" }, { "part": "badge-user" }]
+}

@@ -11,8 +11,10 @@ import { DrawerTitle } from "./drawer.js";
 export type DrawerBodyProps = PartProps<"div">;
 
 const ScrollingBody = forwardRef<HTMLElement, DrawerBodyProps>(function ScrollingBody(props, ref) {
-  const body = useDialogBody(ref);
-  return usePart("div", "drawer-body", frame.body, props, body.ref, { ...body.bodyProps });
+  const body = useDialogBody(ref, { measured: true });
+  return usePart("div", "drawer-body", cn(frame.body, frame.leastBody), props, body.ref, {
+    ...body.bodyProps,
+  });
 });
 
 const PlainBody = forwardRef<HTMLElement, DrawerBodyProps>(function PlainBody(props, ref) {
@@ -57,7 +59,7 @@ export const DrawerBar = forwardRef<HTMLElement, DrawerBarProps>(function Drawer
     "div",
     "drawer-bar",
     cn(
-      "flex min-h-14 shrink-0 items-center gap-2 ps-3",
+      "flex min-h-(--glowyx-drawer-layout-bar-height,--spacing(14)) shrink-0 items-center gap-2 ps-3",
       closeButton ? "pe-12" : "pe-3",
       framed ? divided && frame.headDivided : "-mx-3 -mt-6",
       !framed && divided && "border-b border-border",

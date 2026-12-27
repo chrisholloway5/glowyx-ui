@@ -1,0 +1,14 @@
+{
+  "id": "brain-share",
+  "title": "Brain with arrow out",
+  "category": "ai",
+  "tags": [
+    "share brain",
+    "open brain",
+    "export brain",
+    "external brain",
+    "share mind",
+    "open mind"
+  ],
+  "shapes": [{ "part": "brain" }, { "part": "badge-arrow-out" }]
+}

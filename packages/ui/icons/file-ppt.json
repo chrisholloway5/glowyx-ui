@@ -1,0 +1,7 @@
+{
+  "id": "file-ppt",
+  "title": "Presentation file",
+  "category": "files",
+  "tags": ["slides", "ppt", "talk", "office"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["PPT", 12, 14.25] }]
+}

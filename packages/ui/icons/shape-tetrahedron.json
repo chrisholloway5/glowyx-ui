@@ -1,0 +1,17 @@
+{
+  "id": "shape-tetrahedron",
+  "title": "Tetrahedron",
+  "category": "shapes",
+  "tags": ["four faces", "solid", "die", "geometry"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[12, 3.75], [21.75, 20.25], [2.25, 20.25]],
+      "close": true,
+      "r": 1
+    },
+    { "role": "cut", "line": [12, 3.75, 12, 14.25] },
+    { "role": "cut", "line": [12, 14.25, 2.25, 20.25] },
+    { "role": "cut", "line": [12, 14.25, 21.75, 20.25] }
+  ]
+}

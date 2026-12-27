@@ -1,0 +1,7 @@
+{
+  "id": "washbasin-snow",
+  "title": "Washbasin with snowflake",
+  "category": "bathroom",
+  "tags": ["cold sink", "frozen sink", "winter sink", "sink cooling", "cold basin", "frozen basin"],
+  "shapes": [{ "part": "washbasin" }, { "part": "badge-snow" }]
+}

@@ -1,9 +1,16 @@
+import { PassThrough } from "node:stream";
 import { act, render, screen } from "@testing-library/react";
-import { memo, type ReactNode, StrictMode, Suspense } from "react";
+import { lazy, memo, type ReactNode, StrictMode, Suspense } from "react";
 import { hydrateRoot } from "react-dom/client";
-import { renderToString } from "react-dom/server";
+import { renderToPipeableStream, renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { DocumentOrder, useDocumentOrder, useOrderLookup } from "./use-document-order.js";
+import { hasServerComponents } from "../../test/from-server.js";
+import {
+  DocumentOrder,
+  type OrderLookup,
+  useDocumentOrder,
+  useOrderLookup,
+} from "./use-document-order.js";
 
 const renders = vi.fn();
 
@@ -251,6 +258,111 @@ describe("useDocumentOrder", () => {
   });
 });
 
+/** A part of a text that a server component has sent, and that is still on its way when React comes to it. */
+function onItsWay(element: ReactNode, wait = 5): ReactNode {
+  const part = lazy(
+    () =>
+      new Promise<never>((resolve) => {
+        setTimeout(() => resolve({ default: element } as never), wait);
+      }),
+  );
+  return part as unknown as ReactNode;
+}
+
+const Odd = ({ children }: { children: unknown }) => (
+  <i>{typeof children === "function" ? children() : Object.keys(children as object)}</i>
+);
+
+/** What a server sends in all. It has no document, which jsdom has. */
+async function sent(page: ReactNode): Promise<HTMLElement> {
+  vi.stubGlobal("document", undefined);
+  try {
+    const html = await new Promise<string>((resolve, reject) => {
+      let text = "";
+      const out = new PassThrough();
+      out.on("data", (chunk) => {
+        text += chunk;
+      });
+      out.on("end", () => resolve(text));
+      const { pipe } = renderToPipeableStream(page, {
+        onAllReady: () => pipe(out),
+        onError: reject,
+      });
+    });
+    vi.unstubAllGlobals();
+    const place = document.createElement("div");
+    place.innerHTML = html;
+    return place;
+  } finally {
+    vi.unstubAllGlobals();
+  }
+}
+
+// React 18 has no server components, so nothing comes to it in parts.
+describe.runIf(hasServerComponents)("a text that comes to a server in parts", () => {
+  const marks = (page: HTMLElement) =>
+    [...page.querySelectorAll("b")].map(({ textContent }) => textContent).join("");
+
+  it("is counted in its order, and a list behind it has all", async () => {
+    const page = await sent(
+      inOrder(
+        <>
+          <p>
+            <Item id="a" />
+          </p>
+          <section>
+            {onItsWay(
+              <p>
+                <Item id="b" />
+                {onItsWay(<Item id="c" />)}
+              </p>,
+              20,
+            )}
+            {onItsWay(<Item id="d" />)}
+          </section>
+          <Item id="e" />
+          <All />
+        </>,
+      ),
+    );
+    expect(marks(page)).toBe("12345");
+    expect(page.textContent).toContain("a:0 b:1 c:2 d:3 e:4");
+  });
+
+  it("doesn't wait for what has a fallback of its own", async () => {
+    let seen = "";
+    await sent(
+      inOrder(
+        <>
+          <Item id="a" />
+          <Suspense fallback={<i>Soon</i>}>{onItsWay(<Item id="b" />, 20)}</Suspense>
+          <Look
+            onRender={(found) => {
+              seen ||= (found as OrderLookup).items.map(({ id }) => id).join("");
+            }}
+          />
+        </>,
+      ),
+    );
+    expect(seen).toBe("a");
+  });
+
+  it("leaves a function and other things among the children alone", async () => {
+    const page = await sent(
+      inOrder(
+        <>
+          <Odd>{() => <Item id="a" />}</Odd>
+          <Odd>{{ made: true }}</Odd>
+          {onItsWay(<Item id="b" />)}
+          <Item id="c" />
+        </>,
+      ),
+    );
+    expect(marks(page)).toBe("123");
+    expect(page.textContent).toContain("made");
+  });
+});
+
 describe("useOrderLookup", () => {
   it("finds what stands further down, and hears of new data", () => {
     const page = (title: string) =>
@@ -284,5 +396,53 @@ describe("useOrderLookup", () => {
     rerender(page());
     rerender(page());
     expect(seen.size).toBe(first);
+  });
+
+  it("gives a server's part what came before it, and that doesn't grow later", () => {
+    const seen: OrderLookup[] = [];
+    const look = <Look onRender={(found) => seen.push(found as OrderLookup)} />;
+    renderToString(
+      inOrder(
+        <>
+          {look}
+          <Item id="a" />
+          {look}
+          {look}
+          <Item id="b" />
+          {look}
+        </>,
+      ),
+    );
+    expect(seen.map(({ items }) => items.map(({ id }) => id).join(""))).toEqual([
+      "",
+      "a",
+      "a",
+      "ab",
+    ]);
+    expect(seen.map(({ get }) => get("b")?.index)).toEqual([undefined, undefined, undefined, 1]);
+    expect(seen[1]).toBe(seen[2]);
+    expect(seen[1]?.items).toBe(seen[2]?.items);
+    expect(seen[3]?.get("a")).toBe(seen[3]?.items[0]);
+  });
+
+  it("costs a server four times the work for four times as many, and not sixteen times", () => {
+    /** All that is written into a Map while a page with so many marks is made. */
+    const work = (count: number) => {
+      const set = vi.spyOn(Map.prototype, "set");
+      renderToString(
+        inOrder(
+          Array.from({ length: count }, (_, i) => `n${i}`).map((id) => (
+            <p key={id}>
+              <Item id={id} />
+              <Pointer to={id} />
+            </p>
+          )),
+        ),
+      );
+      const calls = set.mock.calls.length;
+      set.mockRestore();
+      return calls;
+    };
+    expect(work(400)).toBeLessThan(5 * work(100));
   });
 });

@@ -1,0 +1,14 @@
+{
+  "id": "sim-card-question",
+  "title": "SIM card with question mark",
+  "category": "calls",
+  "tags": [
+    "sim help",
+    "unknown sim",
+    "sim missing",
+    "which sim",
+    "mobile plan help",
+    "unknown mobile plan"
+  ],
+  "shapes": [{ "part": "sim-card-beside" }, { "part": "badge-question" }]
+}

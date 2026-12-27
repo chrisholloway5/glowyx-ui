@@ -73,4 +73,25 @@ export default {
   accessibility:
     "Decorative: hidden from assistive tech, and clicks pass through it. The pattern fades behind text in the middle of the section, so a hero stays readable. Put body text that sits anywhere else on a card, or add `opacity-30`. Without Tailwind, set it in `style`: `{ opacity: 0.3 }`. Use lines behind cards and large type only. That holds for the default colours on the page background: check your own, and don't put a second background effect in the same section. Give people a button that sets `paused`.",
   motion: `The pattern stands still and two lights slide behind it, using transform only. ${pausesNote}`,
+  variables: [
+    {
+      name: "--glowyx-grid-pattern-dot-size",
+      default: "2px",
+      description: "How large a dot is. Where the light is, it is larger.",
+      part: ">div",
+    },
+    {
+      name: "--glowyx-grid-pattern-line",
+      default: "1px",
+      description: "How thick a line is.",
+      part: ">div",
+    },
+    {
+      name: "--glowyx-grid-pattern-strength",
+      type: "number",
+      default: "0.22",
+      description: "How much of the pattern one sees where the light isn't, from 0 to 1.",
+      part: ">div",
+    },
+  ],
 } as const satisfies Item;

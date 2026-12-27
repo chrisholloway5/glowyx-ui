@@ -1,0 +1,14 @@
+{
+  "id": "ice-cream-x",
+  "title": "Ice cream with cross",
+  "category": "food",
+  "tags": [
+    "delete ice cream",
+    "cancel ice cream",
+    "ice cream failed",
+    "close ice cream",
+    "delete dessert",
+    "cancel dessert"
+  ],
+  "shapes": [{ "part": "ice-cream" }, { "part": "badge-cross" }]
+}

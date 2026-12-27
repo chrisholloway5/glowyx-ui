@@ -1,0 +1,17 @@
+{
+  "id": "droplet-minus",
+  "title": "Drop with minus",
+  "category": "weather",
+  "tags": [
+    "remove water",
+    "take away water",
+    "fewer water",
+    "less water",
+    "remove liquid",
+    "take away liquid"
+  ],
+  "shapes": [
+    { "part": "droplet-blank" },
+    { "part": "badge-minus", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

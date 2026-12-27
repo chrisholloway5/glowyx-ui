@@ -1,0 +1,14 @@
+{
+  "id": "puzzle-pencil",
+  "title": "Puzzle piece edit",
+  "category": "development",
+  "tags": [
+    "edit extension",
+    "change extension",
+    "rename extension",
+    "write extension",
+    "edit plugin",
+    "change plugin"
+  ],
+  "shapes": [{ "part": "puzzle" }, { "part": "badge-pencil" }]
+}

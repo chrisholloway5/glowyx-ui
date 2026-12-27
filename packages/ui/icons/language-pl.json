@@ -1,0 +1,7 @@
+{
+  "id": "language-pl",
+  "title": "Polish",
+  "category": "letters",
+  "tags": ["pl", "language", "poland", "polski", "slavic"],
+  "shapes": [{ "part": "bubble-word" }, { "role": "cut", "letters": ["PL", 12, 7.5] }]
+}

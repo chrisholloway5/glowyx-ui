@@ -1,0 +1,41 @@
+/* Every value of the settings in content/look.ts. */
+@import "glowyx-ui/themes/preset-brand.css";
+@import "glowyx-ui/themes/preset-gray.css";
+@import "glowyx-ui/themes/preset-radius.css";
+@import "glowyx-ui/themes/preset-shadow.css";
+@import "glowyx-ui/themes/preset-density.css";
+@import "glowyx-ui/themes/preset-motion.css";
+
+/* The fonts, Gallery Pairing. Others: https://glowyx-ui.com/docs/fonts/ */
+@import "./font-fallbacks.css";
+@import "@fontsource-variable/syne";
+@import "@fontsource-variable/work-sans";
+@import "@fontsource/space-mono/400.css";
+@import "@fontsource/space-mono/700.css";
+
+:root {
+  --font-heading: "Syne Variable", "Syne Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Work Sans Variable", "Work Sans Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-mono:
+    "Space Mono", "Space Mono Fallback", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+code,
+kbd,
+pre,
+samp {
+  font-family: var(--font-mono);
+}

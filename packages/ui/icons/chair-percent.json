@@ -1,0 +1,17 @@
+{
+  "id": "chair-percent",
+  "title": "Chair with percent sign",
+  "category": "furniture",
+  "tags": [
+    "chair discount",
+    "chair rate",
+    "chair offer",
+    "chair sale",
+    "seat discount",
+    "seat rate"
+  ],
+  "shapes": [
+    { "part": "chair-beside" },
+    { "part": "badge-percent", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

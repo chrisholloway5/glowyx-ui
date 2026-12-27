@@ -1,0 +1,16 @@
+{
+  "id": "lab-balance",
+  "title": "Laboratory balance",
+  "category": "science",
+  "tags": ["weigh", "laboratory", "chemistry", "experiment", "glassware"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 15.75, 19.5, 6, 1.5] },
+    {
+      "role": "line",
+      "points": [[3.75, 15.75], [3.75, 2.25, 1], [20.25, 2.25, 1], [20.25, 15.75]]
+    },
+    { "role": "line", "line": [8.25, 11.25, 15.75, 11.25] },
+    { "role": "line", "line": [12, 11.25, 12, 15.75] },
+    { "role": "cut", "line": [9, 18.75, 15, 18.75] }
+  ]
+}

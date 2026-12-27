@@ -1,0 +1,14 @@
+{
+  "id": "file-heart",
+  "title": "File with heart",
+  "category": "files",
+  "tags": [
+    "loved document",
+    "liked document",
+    "document wishlist",
+    "health document",
+    "loved page",
+    "liked page"
+  ],
+  "shapes": [{ "part": "file" }, { "part": "badge-heart" }]
+}

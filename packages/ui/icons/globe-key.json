@@ -1,0 +1,14 @@
+{
+  "id": "globe-key",
+  "title": "Globe with key",
+  "category": "connectivity",
+  "tags": [
+    "website access",
+    "website permission",
+    "unlock website",
+    "website credentials",
+    "internet access",
+    "internet permission"
+  ],
+  "shapes": [{ "part": "globe" }, { "part": "badge-key" }]
+}

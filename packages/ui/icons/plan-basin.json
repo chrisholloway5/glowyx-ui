@@ -1,0 +1,11 @@
+{
+  "id": "plan-basin",
+  "title": "Washbasin on a plan",
+  "category": "construction",
+  "tags": ["floor plan", "architect", "bathroom", "sink"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 3.75, 19.5, 16.5, 1.5] },
+    { "role": "cut", "ellipse": [12, 14, 6, 3.25] },
+    { "role": "cut", "line": [12, 3.75, 12, 7.5] }
+  ]
+}

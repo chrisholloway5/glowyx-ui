@@ -1,0 +1,14 @@
+{
+  "id": "cloud-pencil",
+  "title": "Cloud edit",
+  "category": "cloud",
+  "tags": [
+    "edit hosting",
+    "change hosting",
+    "rename hosting",
+    "write hosting",
+    "edit online storage",
+    "change online storage"
+  ],
+  "shapes": [{ "part": "cloud" }, { "part": "badge-pencil" }]
+}

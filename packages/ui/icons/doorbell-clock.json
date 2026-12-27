@@ -1,0 +1,14 @@
+{
+  "id": "doorbell-clock",
+  "title": "Doorbell with clock",
+  "category": "security",
+  "tags": [
+    "doorbell history",
+    "recent doorbell",
+    "scheduled doorbell",
+    "doorbell time",
+    "ring history",
+    "recent ring"
+  ],
+  "shapes": [{ "part": "doorbell-beside" }, { "part": "badge-clock" }]
+}

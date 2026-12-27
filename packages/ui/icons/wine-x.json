@@ -1,0 +1,14 @@
+{
+  "id": "wine-x",
+  "title": "Wine glass with cross",
+  "category": "drinks",
+  "tags": [
+    "delete wine",
+    "cancel wine",
+    "wine failed",
+    "close wine",
+    "delete drink",
+    "cancel drink"
+  ],
+  "shapes": [{ "part": "wine" }, { "part": "badge-cross" }]
+}

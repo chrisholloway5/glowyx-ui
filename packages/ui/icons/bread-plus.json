@@ -1,0 +1,10 @@
+{
+  "id": "bread-plus",
+  "title": "Bread with plus",
+  "category": "food",
+  "tags": ["add bread", "new bread", "create bread", "extra bread", "add bakery", "new bakery"],
+  "shapes": [
+    { "part": "bread-blank" },
+    { "part": "badge-plus", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "skull-check",
+  "title": "Skull with check",
+  "category": "games",
+  "tags": [
+    "danger done",
+    "approved danger",
+    "confirmed danger",
+    "danger complete",
+    "death done",
+    "approved death"
+  ],
+  "shapes": [{ "part": "skull-beside" }, { "part": "badge-check" }]
+}

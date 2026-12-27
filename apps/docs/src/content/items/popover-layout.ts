@@ -74,6 +74,7 @@ export default {
     "popover-layout-edge-to-edge",
     "popover-layout-sizes",
   ],
+  picture: { example: "popover-layout-form", whole: true },
   exampleTitles: {
     "popover-layout-arrow": "An arrow on each side",
     "popover-layout-filters": "A long list, and buttons that stay",

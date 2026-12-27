@@ -40,14 +40,8 @@ import {
 } from "./art";
 import { iconHere, loadIcon } from "./load";
 import { StyleSwitch } from "./look-settings";
-import type { IconName } from "./rows";
+import type { IconEntry } from "./rows";
 import { PixelView, VectorView } from "./views";
-
-/** An icon that this one leads to. */
-interface Neighbour {
-  icon: IconName;
-  category: string;
-}
 
 export interface IconSheetProps {
   open: boolean;
@@ -63,8 +57,8 @@ export interface IconSheetProps {
   look: Look;
   onNpm: boolean;
   /** The icons beside it in the list. Without them it is alone. */
-  previous: Neighbour | undefined;
-  next: Neighbour | undefined;
+  previous: IconEntry | undefined;
+  next: IconEntry | undefined;
   /** Shows another icon in its place. */
   onMove: (id: string) => void;
   onStyle: (style: IconStyle) => void;
@@ -184,9 +178,9 @@ function Step({
   way,
   onMove,
 }: {
-  to: Neighbour;
+  to: IconEntry;
   way: "Previous" | "Next";
-  onMove: (to: Neighbour) => void;
+  onMove: (to: IconEntry) => void;
 }) {
   const Arrow = way === "Next" ? ChevronRight : ChevronLeft;
   return (
@@ -210,7 +204,7 @@ export function IconSheet(props: IconSheetProps) {
   };
   const [moved, setMoved] = useState(false);
   if (moved && !open) setMoved(false);
-  const move = (to: Neighbour) => {
+  const move = (to: IconEntry) => {
     setMoved(true);
     onMove(to.icon[0]);
   };

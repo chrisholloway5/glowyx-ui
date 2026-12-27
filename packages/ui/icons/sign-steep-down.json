@@ -1,0 +1,10 @@
+{
+  "id": "sign-steep-down",
+  "title": "Steep way down",
+  "category": "roads",
+  "tags": ["gradient", "road sign", "traffic sign", "warning", "caution"],
+  "shapes": [
+    { "part": "warning-sign" },
+    { "role": "dot", "points": [[8.25, 11.75], [17, 17.25], [8.25, 17.25]], "close": true }
+  ]
+}

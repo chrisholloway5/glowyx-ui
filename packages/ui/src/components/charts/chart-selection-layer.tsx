@@ -22,7 +22,7 @@ const percent = (at: number) => `${round(at)}%`;
 
 /** Shows itself while somebody can take it: under a mouse, and while the slider has the focus. */
 const grip =
-  "absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-primary bg-card opacity-0 [transition:opacity_150ms] motion-reduce:[transition:none] forced-colors:border-[Highlight] [[data-slot$='-view']:has(:focus-visible)_&]:opacity-100 [[data-slot$='-view']:hover_&]:opacity-100 print:hidden";
+  "absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-(color:--glowyx-chart-selection-box-fill,--theme(--color-primary)) bg-card opacity-0 [transition:opacity_150ms] motion-reduce:[transition:none] forced-colors:border-[Highlight] [[data-slot$='-view']:has(:focus-visible)_&]:opacity-100 [[data-slot$='-view']:hover_&]:opacity-100 print:hidden";
 
 /** The boxes over a plot, with a pill beside the newest that says how many are in. */
 export function SelectionLayer({
@@ -64,7 +64,7 @@ export function SelectionLayer({
           // biome-ignore lint/suspicious/noArrayIndexKey: boxes have no names, and only their places change
           key={i}
           data-slot={`${slot}-selection-box`}
-          className="absolute min-h-px min-w-px border border-primary bg-primary/10 [print-color-adjust:exact] forced-colors:border-[Highlight] forced-colors:bg-transparent shadow-[0_0_8px_color-mix(in_oklch,var(--primary)_calc(35%_*_var(--glow-dark,0)),transparent)]"
+          className="absolute min-h-px min-w-px border border-(color:--glowyx-chart-selection-box-fill,--theme(--color-primary)) bg-(--glowyx-chart-selection-box-fill,--theme(--color-primary))/10 [print-color-adjust:exact] forced-colors:border-[Highlight] forced-colors:bg-transparent shadow-[0_0_8px_color-mix(in_oklch,var(--glowyx-chart-selection-box-fill,var(--primary))_calc(35%_*_var(--glow-dark,0)),transparent)]"
           style={{
             left: percent(box.left),
             top: percent(box.top),
@@ -99,7 +99,11 @@ export function SelectionLayer({
               : { right: `calc(${percent(100 - right)} + 0.5rem)`, marginTop: "0.5rem" }),
         }}
       >
-        <span data-slot={`${slot}-selection-pill-count`} aria-hidden="true">
+        <span
+          data-slot={`${slot}-selection-pill-count`}
+          aria-hidden="true"
+          suppressHydrationWarning
+        >
           {count}
         </span>
         {drawing ? null : (
@@ -192,7 +196,12 @@ export function SelectionToolbar({
         className="flex h-5 min-w-0 flex-1 flex-wrap justify-end overflow-hidden text-muted-foreground text-sm tabular-nums leading-5"
       >
         <span data-slot={`${slot}-selection-room`} className="h-5 w-px" />
-        <span data-slot={`${slot}-selection-count`} dir="auto" className="whitespace-nowrap">
+        <span
+          data-slot={`${slot}-selection-count`}
+          dir="auto"
+          className="whitespace-nowrap"
+          suppressHydrationWarning
+        >
           {text}
         </span>
       </span>

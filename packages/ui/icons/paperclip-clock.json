@@ -1,0 +1,14 @@
+{
+  "id": "paperclip-clock",
+  "title": "Paperclip with clock",
+  "category": "files",
+  "tags": [
+    "attachment history",
+    "recent attachment",
+    "scheduled attachment",
+    "attachment time",
+    "attached file history",
+    "recent attached file"
+  ],
+  "shapes": [{ "part": "paperclip" }, { "part": "badge-clock" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "balloon-heart",
+  "title": "Balloon with heart",
+  "category": "events",
+  "tags": [
+    "loved balloon",
+    "liked balloon",
+    "balloon wishlist",
+    "health balloon",
+    "loved party",
+    "liked party"
+  ],
+  "shapes": [{ "part": "balloon" }, { "part": "badge-heart" }]
+}

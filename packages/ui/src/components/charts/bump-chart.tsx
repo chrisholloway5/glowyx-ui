@@ -302,6 +302,7 @@ function Marks({
                 // Too small a dot has no number, rather than half of one.
                 className="text-[length:clamp(0px,(var(--glowyx-bump-chart-dot)-0.85rem)*9999,0.6875rem)]"
                 style={{ color: shadeOf(color["--chart-color" as never], 0).text }}
+                suppressHydrationWarning
               >
                 {write.format(places[item.index]?.[row] ?? 0)}
               </span>

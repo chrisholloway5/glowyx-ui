@@ -1,0 +1,18 @@
+{
+  "id": "package-undo",
+  "title": "Package with arrow back",
+  "category": "logistics",
+  "tags": [
+    "return policy",
+    "restore parcel",
+    "undo parcel",
+    "return parcel",
+    "revert parcel",
+    "restore box",
+    "send back",
+    "refund",
+    "30 days"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "package" }, { "part": "badge-undo" }]
+}

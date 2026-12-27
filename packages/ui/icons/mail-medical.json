@@ -1,0 +1,14 @@
+{
+  "id": "mail-medical",
+  "title": "Mail with medical cross",
+  "category": "mail",
+  "tags": [
+    "medical email",
+    "health email",
+    "email for patients",
+    "emergency email",
+    "medical message",
+    "health message"
+  ],
+  "shapes": [{ "part": "mail" }, { "part": "badge-medical" }]
+}

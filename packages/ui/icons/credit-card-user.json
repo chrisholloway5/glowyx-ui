@@ -1,0 +1,14 @@
+{
+  "id": "credit-card-user",
+  "title": "Credit card with person",
+  "category": "payments",
+  "tags": [
+    "my bank card",
+    "assigned bank card",
+    "bank card owner",
+    "personal bank card",
+    "my payment card",
+    "assigned payment card"
+  ],
+  "shapes": [{ "part": "card" }, { "part": "badge-user" }]
+}

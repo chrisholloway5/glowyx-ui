@@ -1,0 +1,17 @@
+{
+  "id": "seal-dollar",
+  "title": "Quality seal with dollar sign",
+  "category": "shapes",
+  "tags": [
+    "quality seal price",
+    "quality seal cost",
+    "paid quality seal",
+    "quality seal payment",
+    "award badge price",
+    "award badge cost"
+  ],
+  "shapes": [
+    { "part": "seal" },
+    { "part": "badge-dollar", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

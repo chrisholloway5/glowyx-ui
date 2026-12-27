@@ -1,0 +1,14 @@
+{
+  "id": "keyboard-plus",
+  "title": "Keyboard with plus",
+  "category": "devices",
+  "tags": [
+    "add keyboard",
+    "new keyboard",
+    "create keyboard",
+    "extra keyboard",
+    "add typing",
+    "new typing"
+  ],
+  "shapes": [{ "part": "keyboard" }, { "part": "badge-plus" }]
+}

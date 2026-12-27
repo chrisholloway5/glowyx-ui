@@ -1,0 +1,14 @@
+{
+  "id": "lipstick-heart",
+  "title": "Lipstick with heart",
+  "category": "beauty",
+  "tags": [
+    "loved makeup",
+    "liked makeup",
+    "makeup wishlist",
+    "health makeup",
+    "loved cosmetics",
+    "liked cosmetics"
+  ],
+  "shapes": [{ "part": "lipstick" }, { "part": "badge-heart" }]
+}

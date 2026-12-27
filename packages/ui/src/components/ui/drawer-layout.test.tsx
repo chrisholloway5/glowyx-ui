@@ -4,6 +4,7 @@ import { useState } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { defaultClasses } from "../../../test/default-classes.js";
+import { overlayFrameClasses } from "../../lib/overlay-frame.js";
 import {
   Drawer,
   DrawerContent,
@@ -114,7 +115,10 @@ describe("DrawerContent's layout", () => {
   it("lets only the body scroll with scroll body", async () => {
     render(<Order scroll="body" />);
     expect(slot("drawer-inner")).toHaveClass("p-0", "gap-0");
-    expect(slot("drawer-body")).toHaveClass("overflow-y-auto", "min-h-0");
+    expect(slot("drawer-body")).toHaveClass(
+      "overflow-y-auto",
+      ...overlayFrameClasses.leastBody.split(" "),
+    );
     expect(slot("drawer-footer")).toHaveClass("shrink-0");
     await expectNoA11yViolations(document.body);
   });

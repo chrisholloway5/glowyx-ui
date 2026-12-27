@@ -1,0 +1,10 @@
+{
+  "id": "warning-home",
+  "title": "Unsafe building",
+  "category": "status",
+  "tags": ["house", "do not enter", "collapse", "property"],
+  "shapes": [
+    { "part": "warning-sign" },
+    { "part": "badge-home", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

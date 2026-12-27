@@ -1,0 +1,16 @@
+{
+  "id": "constellation-cassiopeia",
+  "title": "Cassiopeia",
+  "category": "space",
+  "tags": ["w of stars", "night sky", "astronomy", "star map"],
+  "shapes": [
+    {
+      "role": "line",
+      "points": [[4, 7.5], [7.5, 16.5], [12.75, 9.75], [17.25, 17.25], [20, 6.75]]
+    },
+    {
+      "role": "dot",
+      "path": "M1.5 7.5a2.5 2.5 0 1 1 5 0a2.5 2.5 0 1 1-5 0zM5 16.5a2.5 2.5 0 1 1 5 0a2.5 2.5 0 1 1-5 0zM10.25 9.75a2.5 2.5 0 1 1 5 0a2.5 2.5 0 1 1-5 0zM14.75 17.25a2.5 2.5 0 1 1 5 0a2.5 2.5 0 1 1-5 0zM17.5 6.75a2.5 2.5 0 1 1 5 0a2.5 2.5 0 1 1-5 0z"
+    }
+  ]
+}

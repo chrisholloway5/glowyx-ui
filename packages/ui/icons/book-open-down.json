@@ -1,0 +1,14 @@
+{
+  "id": "book-open-down",
+  "title": "Open book with arrow down",
+  "category": "education",
+  "tags": [
+    "download reading",
+    "reading down",
+    "save reading",
+    "lower reading",
+    "download story",
+    "story down"
+  ],
+  "shapes": [{ "part": "book-open" }, { "part": "badge-arrow-down" }]
+}

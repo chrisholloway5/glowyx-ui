@@ -241,14 +241,18 @@ function useSortable<Id extends string>(
 
 const listClasses = {
   // Forced colours take the fill of the gap away, so it gets a line there.
-  base: "relative col-start-1 row-start-1 m-0 min-w-0 list-none p-0 data-gap:before:pointer-events-none data-gap:before:absolute data-gap:before:start-(--glowyx-sortable-list-start) data-gap:before:top-(--glowyx-sortable-list-top) data-gap:before:h-(--glowyx-sortable-list-height) data-gap:before:w-(--glowyx-sortable-list-width) data-gap:before:rounded-md data-gap:before:bg-muted data-gap:before:content-[''] forced-colors:data-gap:before:border forced-colors:data-gap:before:border-dashed",
+  base: "relative col-start-1 row-start-1 m-0 min-w-0 list-none p-0 data-gap:before:pointer-events-none data-gap:before:absolute data-gap:before:start-(--sortable-list-start) data-gap:before:top-(--sortable-list-top) data-gap:before:h-(--sortable-list-height) data-gap:before:w-(--sortable-list-width) data-gap:before:rounded-(--glowyx-sortable-list-radius,--theme(--radius-md)) data-gap:before:bg-muted data-gap:before:content-[''] forced-colors:data-gap:before:border forced-colors:data-gap:before:border-dashed",
   orientation: {
     vertical: "flex flex-col",
     // The padding keeps the ring of the dragged item, which the scrolling would cut off.
     horizontal: "-m-1 flex overflow-x-auto overflow-y-hidden overscroll-x-contain p-1",
     grid: "grid grid-cols-[repeat(auto-fill,minmax(min(100%,var(--glowyx-sortable-list-tile,7rem)),1fr))]",
   },
-  gap: { sm: "gap-1.5", md: "gap-2", lg: "gap-3" },
+  gap: {
+    sm: "gap-(--glowyx-sortable-list-gap,--spacing(1.5))",
+    md: "gap-(--glowyx-sortable-list-gap,--spacing(2))",
+    lg: "gap-(--glowyx-sortable-list-gap,--spacing(3))",
+  },
   empty: { sm: "min-h-10", md: "min-h-14", lg: "min-h-18" },
 };
 
@@ -334,10 +338,10 @@ function useGap(
         ? [start + before, top, `${own.width}px`, `calc(100% - ${2 * top}px)`]
         : [start, top + before, `calc(100% - ${2 * start}px)`, `${own.height}px`];
     }
-    element.style.setProperty("--glowyx-sortable-list-start", `${place[0]}px`);
-    element.style.setProperty("--glowyx-sortable-list-top", `${place[1]}px`);
-    element.style.setProperty("--glowyx-sortable-list-width", place[2]);
-    element.style.setProperty("--glowyx-sortable-list-height", place[3]);
+    element.style.setProperty("--sortable-list-start", `${place[0]}px`);
+    element.style.setProperty("--sortable-list-top", `${place[1]}px`);
+    element.style.setProperty("--sortable-list-width", place[2]);
+    element.style.setProperty("--sortable-list-height", place[3]);
     // eslint-disable-next-line -- it is made to be changed, and nothing drawn depends on it
     element.dataset.gap = "";
     return () => {
@@ -549,15 +553,15 @@ const itemClasses = {
   base: [
     "relative min-w-0 border border-border bg-card text-card-foreground",
     // The hook moves the item itself, so what lifts it is only its look.
-    "data-dragging:rounded-md data-dragging:border-transparent data-dragging:bg-popover data-dragging:text-popover-foreground data-dragging:ring-1 data-dragging:ring-primary/30",
+    "data-dragging:rounded-(--glowyx-sortable-list-radius,--theme(--radius-md)) data-dragging:border-transparent data-dragging:bg-popover data-dragging:text-popover-foreground data-dragging:ring-1 data-dragging:ring-primary/30",
     "forced-colors:data-dragging:border-[Highlight]",
     "data-dragging:shadow-[shadow:var(--glowyx-shadow-drag,var(--popup-shadow,0_12px_32px_oklch(0.18_0.02_265_/_0.2)))]",
   ].join(" "),
   row: "wrap-anywhere flex items-center",
   rowSize: {
-    sm: "min-h-8 gap-1.5 py-0.75 text-sm",
-    md: "min-h-10 gap-2 py-1.75 text-sm",
-    lg: "min-h-13 gap-3 py-2.75 text-base",
+    sm: "min-h-(--glowyx-sortable-list-height,--spacing(8)) gap-1.5 py-0.75 text-sm",
+    md: "min-h-(--glowyx-sortable-list-height,--spacing(10)) gap-2 py-1.75 text-sm",
+    lg: "min-h-(--glowyx-sortable-list-height,--spacing(13)) gap-3 py-2.75 text-base",
   },
   // A handle has room of its own around the grip.
   start: {
@@ -568,11 +572,13 @@ const itemClasses = {
     text: { sm: "pe-2.5", md: "pe-3", lg: "pe-4" },
     handle: { sm: "pe-1", md: "pe-1.5", lg: "pe-2" },
   },
-  tile: "wrap-anywhere isolate overflow-hidden rounded-md text-sm",
+  tile: "wrap-anywhere isolate overflow-hidden rounded-(--glowyx-sortable-list-radius,--theme(--radius-md)) text-sm",
   lines: {
-    vertical: "not-first:-mt-px first:rounded-t-md last:rounded-b-md",
-    horizontal: "not-first:-ms-px first:rounded-s-md last:rounded-e-md",
-    grid: "rounded-md",
+    vertical:
+      "not-first:-mt-px first:rounded-t-(--glowyx-sortable-list-radius,--theme(--radius-md)) last:rounded-b-(--glowyx-sortable-list-radius,--theme(--radius-md))",
+    horizontal:
+      "not-first:-ms-px first:rounded-s-(--glowyx-sortable-list-radius,--theme(--radius-md)) last:rounded-e-(--glowyx-sortable-list-radius,--theme(--radius-md))",
+    grid: "rounded-(--glowyx-sortable-list-radius,--theme(--radius-md))",
   },
 };
 
@@ -637,7 +643,7 @@ export const SortableItem = forwardRef<HTMLLIElement, SortableItemProps>(functio
             itemClasses.start[edgeOf(parts[0])][size],
             itemClasses.end[edgeOf(parts.at(-1))][size],
           ],
-      variant === "separated" && "rounded-md",
+      variant === "separated" && "rounded-(--glowyx-sortable-list-radius,--theme(--radius-md))",
       variant === "lines" && itemClasses.lines[orientation],
       orientation === "horizontal" && "max-w-full shrink-0",
       held && "cursor-(--glowyx-cursor-drag,grab) data-dragging:cursor-grabbing",

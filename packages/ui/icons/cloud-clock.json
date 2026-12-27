@@ -1,0 +1,14 @@
+{
+  "id": "cloud-clock",
+  "title": "Cloud with clock",
+  "category": "cloud",
+  "tags": [
+    "hosting history",
+    "recent hosting",
+    "scheduled hosting",
+    "hosting time",
+    "online storage history",
+    "recent online storage"
+  ],
+  "shapes": [{ "part": "cloud" }, { "part": "badge-clock" }]
+}

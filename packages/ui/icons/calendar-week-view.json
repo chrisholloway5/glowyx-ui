@@ -1,0 +1,12 @@
+{
+  "id": "calendar-week-view",
+  "title": "Week view",
+  "category": "time",
+  "tags": ["seven days", "agenda", "schedule", "columns"],
+  "shapes": [
+    { "part": "calendar" },
+    { "role": "cut", "line": [8.25, 12.75, 8.25, 18] },
+    { "role": "cut", "line": [12, 12.75, 12, 18] },
+    { "role": "cut", "line": [15.75, 12.75, 15.75, 18] }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "age-16",
+  "title": "From the age of 16",
+  "category": "signs",
+  "tags": ["16", "16+", "age rating", "children"],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 3.75, 16.5, 16.5, 1.5] },
+    { "role": "cut", "letters": ["16", 12, 9] }
+  ]
+}

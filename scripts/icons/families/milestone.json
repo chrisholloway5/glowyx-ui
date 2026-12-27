@@ -1,0 +1,26 @@
+{
+  "id": "milestone",
+  "title": "Milestone",
+  "category": "work",
+  "names": ["milestone", "checkpoint"],
+  "mirror": true,
+  "shapes": [{ "part": "milestone" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "user",
+    "star",
+    "flag",
+    "search",
+    "dollar",
+    "clock",
+    "pin",
+    "lock",
+    "pencil",
+    "cog",
+    "up",
+    "sparkle"
+  ]
+}

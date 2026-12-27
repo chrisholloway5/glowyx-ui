@@ -1,0 +1,17 @@
+{
+  "id": "ship-pin",
+  "title": "Ship with map pin",
+  "category": "marine",
+  "tags": [
+    "ship location",
+    "ship place",
+    "nearby ship",
+    "track ship",
+    "cruise location",
+    "cruise place"
+  ],
+  "shapes": [
+    { "part": "ship-beside" },
+    { "part": "badge-pin", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

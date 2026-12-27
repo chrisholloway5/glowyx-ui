@@ -1,0 +1,14 @@
+{
+  "id": "laptop-shield",
+  "title": "Laptop with shield",
+  "category": "devices",
+  "tags": [
+    "notebook computer protection",
+    "safe notebook computer",
+    "notebook computer security",
+    "insured notebook computer",
+    "computer protection",
+    "safe computer"
+  ],
+  "shapes": [{ "part": "laptop" }, { "part": "badge-shield", "inside": true, "move": [-6.75, -9] }]
+}

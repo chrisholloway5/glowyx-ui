@@ -1,0 +1,7 @@
+{
+  "id": "shape-star-twelve",
+  "title": "Twelve-pointed star",
+  "category": "shapes",
+  "tags": ["burst", "geometry", "figure", "polygon", "form"],
+  "shapes": [{ "role": "body", "star": [12, 12, 9.75, 7.5, 12], "r": 0.5 }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "tent-search",
+  "title": "Tent search",
+  "category": "outdoors",
+  "tags": [
+    "find camping",
+    "look for camping",
+    "browse camping",
+    "camping lookup",
+    "find campsite",
+    "look for campsite"
+  ],
+  "shapes": [{ "part": "tent" }, { "part": "badge-search" }]
+}

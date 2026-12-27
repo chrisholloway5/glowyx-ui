@@ -71,6 +71,23 @@ describe("the tests of some pieces", () => {
     ]);
   });
 
+  // CI builds each template in a job of its own, where the tests of another one find no site.
+  it("are those of one whole template, and those that hold for every one", async () => {
+    const every = "every.spec.ts";
+    expect(specsOf(new Set(), "templates")).toEqual([every]);
+    const specs = readdirSync(join(repo, "packages/ui/e2e/templates")).filter((name) =>
+      name.endsWith(".spec.ts"),
+    );
+    for (const name of specs.filter((name) => name !== every)) {
+      const id = name.replace(/\.spec\.ts$/, "");
+      expect(specsOf(new Set([id]), "templates").sort()).toEqual([every, name].sort());
+    }
+    vi.stubEnv("ONLY_PIECES", "button");
+    const { default: config } = await import("../../playwright.config.ts");
+    const templates = config.projects?.find(({ name }) => name === "templates");
+    expect(templates?.testMatch).toEqual([`**/e2e/templates/${every}`]);
+  });
+
   it("are together all there are", async () => {
     const every = new Set(
       readdirSync(join(repo, "apps/docs/src/content/items")).map((name) =>

@@ -1,7 +1,7 @@
 {
   "id": "turtle",
   "title": "Turtle",
-  "category": "nature",
+  "category": "animals",
   "tags": ["slow", "tortoise", "animal", "speed"],
   "mirror": true,
   "shapes": [

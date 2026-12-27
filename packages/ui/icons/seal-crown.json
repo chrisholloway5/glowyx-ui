@@ -1,0 +1,17 @@
+{
+  "id": "seal-crown",
+  "title": "Quality seal with crown",
+  "category": "shapes",
+  "tags": [
+    "premium quality seal",
+    "vip quality seal",
+    "quality seal leader",
+    "top quality seal",
+    "premium award badge",
+    "vip award badge"
+  ],
+  "shapes": [
+    { "part": "seal" },
+    { "part": "badge-crown", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

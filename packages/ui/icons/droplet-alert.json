@@ -1,0 +1,17 @@
+{
+  "id": "droplet-alert",
+  "title": "Drop with alert",
+  "category": "weather",
+  "tags": [
+    "water warning",
+    "water problem",
+    "water error",
+    "check water",
+    "liquid warning",
+    "liquid problem"
+  ],
+  "shapes": [
+    { "part": "droplet-blank" },
+    { "part": "badge-alert", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

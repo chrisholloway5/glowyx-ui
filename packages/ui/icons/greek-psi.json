@@ -1,0 +1,10 @@
+{
+  "id": "greek-psi",
+  "title": "Psi, a Greek letter",
+  "category": "math",
+  "tags": ["psi", "psychology", "wave function", "science"],
+  "shapes": [
+    { "role": "line", "path": "M4.5 5.25V9a7.5 7.5 0 0 0 15 0V5.25" },
+    { "role": "line", "line": [12, 2.25, 12, 21.75] }
+  ]
+}

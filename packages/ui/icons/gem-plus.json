@@ -1,0 +1,7 @@
+{
+  "id": "gem-plus",
+  "title": "Gem with plus",
+  "category": "games",
+  "tags": ["add gem", "new gem", "create gem", "extra gem", "add jewel", "new jewel"],
+  "shapes": [{ "part": "gem" }, { "part": "badge-plus" }]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "helicopter-camera",
+  "title": "Helicopter with camera",
+  "category": "aviation",
+  "tags": [
+    "photo of helicopter",
+    "helicopter picture",
+    "scan helicopter",
+    "helicopter snapshot",
+    "photo of chopper",
+    "chopper picture"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "helicopter-beside" }, { "part": "badge-camera" }]
+}

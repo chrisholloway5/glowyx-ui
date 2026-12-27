@@ -21,6 +21,7 @@ const list = (prefix: string) => (
   </div>
 );
 
+// Every link has a tabIndex, because Safari's Tab leaves out those without one.
 export function Page() {
   useEffect(() => {
     window.go = (id, options, within) =>
@@ -32,7 +33,9 @@ export function Page() {
   return (
     <>
       <header style={{ position: "sticky", top: 0, height: 60, background: "white", zIndex: 1 }}>
-        Header
+        <a tabIndex={0} href="#own-list">
+          Rows
+        </a>
       </header>
       <aside style={{ position: "fixed", insetInlineEnd: 0, top: 100, width: 200 }}>
         {list("fixed")}
@@ -42,7 +45,9 @@ export function Page() {
       <h2 id="prices" style={{ margin: 0, height: 40, scrollMarginTop: 10 }}>
         Prices
       </h2>
-      <a href="#terms">Terms</a>
+      <a tabIndex={0} href="#terms">
+        Terms
+      </a>
       <div style={{ height: 3000 }} />
       <h2 id="terms">Terms</h2>
     </>

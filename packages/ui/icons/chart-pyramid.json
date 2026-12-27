@@ -1,0 +1,14 @@
+{
+  "id": "chart-pyramid",
+  "title": "Population pyramid",
+  "category": "charts",
+  "tags": ["age", "layers", "share", "graph"],
+  "shapes": [
+    { "role": "body", "rect": [6.75, 2.25, 3.75, 4.5, 1] },
+    { "role": "body", "rect": [4.5, 9.75, 6, 4.5, 1] },
+    { "role": "body", "rect": [2.25, 17.25, 8.25, 4.5, 1] },
+    { "role": "body", "rect": [13.5, 2.25, 3.75, 4.5, 1] },
+    { "role": "body", "rect": [13.5, 9.75, 6, 4.5, 1] },
+    { "role": "body", "rect": [13.5, 17.25, 8.25, 4.5, 1] }
+  ]
+}

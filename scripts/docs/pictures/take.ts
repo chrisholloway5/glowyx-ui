@@ -1,7 +1,8 @@
 /** Takes the pictures of a piece in the pieces' app (packages/ui/e2e/pieces), where any example stands alone. */
-import type { Browser, Page } from "@playwright/test";
+import type { Browser, Locator, Page } from "@playwright/test";
 import sharp from "sharp";
 import type { BlockItem, DrawnItem, PictureNotes } from "../../../apps/docs/src/content/item.ts";
+import { addressIn } from "../../../apps/docs/src/content/live-address.ts";
 import { pictureSizes } from "../../../apps/docs/src/site/picture-src.ts";
 import type { Box } from "../../../packages/ui/e2e/pieces/app/probes/motion.ts";
 import type { Drawn } from "../../../packages/ui/e2e/pieces/app/probes/picture.ts";
@@ -170,11 +171,32 @@ async function makeRoom(page: Page): Promise<void> {
 }
 
 /**
+ * What is pressed to open something: the button of that name, else whatever else has it and can be pressed.
+ * A button that opens a list to search in says that it is a combobox.
+ */
+async function opener(page: Page, name: string): Promise<Locator> {
+  const main = page.getByRole("main");
+  const named = (
+    ...roles: ("button" | "checkbox" | "combobox" | "link" | "menuitem" | "switch")[]
+  ) =>
+    roles
+      .map((role) => main.getByRole(role, { name }))
+      .reduce((all, more) => all.or(more))
+      .first();
+  const button = named("button", "combobox");
+  return (await button.count()) > 0 ? button : named("menuitem", "checkbox", "switch", "link");
+}
+
+/** What can be typed into. */
+const FIELDS =
+  "input:not([type=checkbox], [type=radio], [type=hidden]), textarea, [contenteditable=true]";
+
+/**
  * Opens what the piece opens: what the entry says, else what the page finds by itself. Says whether it
  * is open only as long as the pointer is there.
  */
 async function act(page: Page, id: string, notes: PictureNotes, wait: number): Promise<boolean> {
-  const { press, hover, after } = notes;
+  const { press, hover, type, after } = notes;
   const main = page.getByRole("main");
   let acted = true;
   let hovers = hover !== undefined;
@@ -182,10 +204,11 @@ async function act(page: Page, id: string, notes: PictureNotes, wait: number): P
     const named = main
       .getByText(hover)
       .or(main.getByLabel(hover))
+      .or(main.getByAltText(hover))
       .or(main.getByRole("link", { name: hover }));
     await named.filter({ visible: true }).first().hover();
-  } else if (press) await main.getByRole("button", { name: press }).first().click();
-  else {
+  } else if (press) await (await opener(page, press)).click();
+  else if (type === undefined) {
     const find = (id: string) => window.probes.opener(id);
     const how = press === false ? undefined : await page.evaluate(find, id);
     const part = page.locator("[data-picture]");
@@ -196,6 +219,11 @@ async function act(page: Page, id: string, notes: PictureNotes, wait: number): P
     if (how === "press") await part.click();
     if (how === "menu") await part.click({ button: "right" });
     acted = how !== undefined;
+  }
+  if (type !== undefined) {
+    const field = main.locator(FIELDS).filter({ visible: true }).first();
+    await field.click();
+    await field.pressSequentially(type);
   }
   // The pointer leaves again, or what opened under it looks touched.
   if (acted && !hovers) await page.mouse.move(0, 0);
@@ -219,10 +247,10 @@ function reachesOut(page: Page, { x, y, width, height }: Box): boolean {
 async function frame(
   page: Page,
   fills: boolean,
-  { end, after }: PictureNotes,
+  notes: PictureNotes,
 ): Promise<{ crop: Box; popup: boolean }> {
   // What is over in a moment doesn't wait for anything to come to rest.
-  const now = await (after === undefined ? calm(page) : drawn(page));
+  const now = await (notes.after === undefined ? calm(page) : drawn(page));
   if (now.popup && now.covered) {
     for (const window of PAGES) {
       const { long } = await resize(page, window);
@@ -234,7 +262,7 @@ async function frame(
   const alone = now.piece && now.popup && farApart(now.piece, now.popup);
   const box = alone ? now.popup : round(now.piece, now.popup);
   if (!box) throw new Error("draws nothing");
-  const crop = fills ? cropInside(box, await wordsOf(page)) : cropRound(box, end);
+  const crop = fills ? cropInside(box, await wordsOf(page)) : cropRound(box, notes);
   return { crop, popup: now.popup !== undefined };
 }
 
@@ -278,21 +306,26 @@ const small = (image: Buffer, { width, height }: { width: number; height: number
 
 export type Pictures = Map<string, Buffer>;
 
-const setMode = (page: Page, mode: Mode) =>
-  page.evaluate((mode) => window.probes.setMode(mode === "dark" ? mode : ""), mode);
+/** Shows the page by day or by night. The system says the same, for a piece that asks it. */
+async function setMode(page: Page, mode: Mode): Promise<void> {
+  await page.emulateMedia({ colorScheme: mode });
+  await page.evaluate((mode) => window.probes.setMode(mode === "dark" ? mode : ""), mode);
+}
 
 /** The two pictures of a component, chart, effect or animated icon. */
 export async function takePiece(browser: Browser, item: DrawnItem): Promise<Pictures> {
   const { id, picture = {} } = item;
   const taken: Pictures = new Map();
-  const fills = item.category === "background-effects";
+  const fills = item.category === "background-effects" && !picture.whole;
   // What is over in a moment has to happen once for each mode.
   const times = picture.after === undefined ? [modes] : modes.map((mode) => [mode]);
   for (const once of times) {
-    const page = await open(browser, { id, show: exampleOf(item) }, ROOMY, SHARP, picture.during);
+    const window = { ...ROOMY, width: picture.window ?? ROOMY.width };
+    const page = await open(browser, { id, show: exampleOf(item) }, window, SHARP, picture.during);
     try {
       if (once[0]) await setMode(page, once[0]);
-      await (fills ? layOutBackground(page) : layOut(page));
+      if (fills) await layOutBackground(page);
+      else if (!picture.window) await layOut(page);
       if (picture.end) await scrollToEnd(page);
       // An effect is shown as it leaves the page. One that never ends is on its way by then.
       const wait = item.kind === "effect" ? 2000 : 0;
@@ -314,10 +347,28 @@ export async function takePiece(browser: Browser, item: DrawnItem): Promise<Pict
   return taken;
 }
 
-/** The pictures of a template: its first window on a desktop, a tablet and a phone. */
+/** What stands at the top of a page. */
+const AT_THE_TOP = /^(?:announcements|site-headers)/;
+/** Of the window. What leaves more of it free is only a strip. */
+const STRIP = 0.3;
+
+/** Alone in a window a strip would leave its picture empty below it: it goes to the middle, a footer to the end. */
+async function place(page: Page, family = ""): Promise<void> {
+  if (AT_THE_TOP.test(family)) return;
+  await page.evaluate(
+    ([least, share]) => {
+      const root = document.getElementById("root");
+      const free = innerHeight - (root?.getBoundingClientRect().height ?? innerHeight);
+      if (root && free > least * innerHeight) root.style.paddingTop = `${free * share}px`;
+    },
+    [STRIP, family.startsWith("site-footers") ? 1 : 0.5] as const,
+  );
+}
+
+/** The pictures of a section: its first window on a desktop, a tablet and a phone. */
 export async function takeTemplate(
   browser: Browser,
-  { id }: BlockItem,
+  { id, family, picture }: BlockItem,
   shots: readonly Shot[],
 ): Promise<Pictures> {
   const taken: Pictures = new Map();
@@ -325,11 +376,21 @@ export async function takeTemplate(
     const width = shot.width ?? 1280;
     const size = pictureSizes[width];
     const window = { width, height: Math.round((width * size.height) / size.width) };
-    // A page of its own for each: some templates look at the window once.
+    // A page of its own for each: some sections look at the window once.
     const page = await open(browser, { id, show: "block" }, window, width === 360 ? 2 : 1);
     try {
       await page.waitForTimeout(600);
       await settle(page);
+      await place(page, family);
+      if (picture) {
+        // A section that is a dialog shows one button until that is pressed.
+        const button = await opener(page, picture.press);
+        // On a phone a header has its menus behind another button.
+        if (width === 1280 || (await button.count()) > 0) await button.click();
+        await page.mouse.move(0, 0);
+        await page.waitForTimeout(700);
+        await settle(page);
+      }
       for (const mode of modes) {
         await setMode(page, mode);
         const image = await photograph(page, { x: 0, y: 0, ...window });
@@ -337,6 +398,41 @@ export async function takeTemplate(
       }
     } finally {
       await page.close();
+    }
+  }
+  return taken;
+}
+
+/** The pictures of a whole template: the first window of each of its pages on a desktop, from the site that it is. */
+export async function takeLive(
+  browser: Browser,
+  /** Where the site stands, with a slash at its end. */
+  live: string,
+  shots: readonly Shot[],
+): Promise<Pictures> {
+  const taken: Pictures = new Map();
+  for (const shot of shots) {
+    const size = pictureSizes[shot.width ?? 1280];
+    const width = shot.width ?? 1280;
+    const window = { width, height: Math.round((width * size.height) / size.width) };
+    for (const mode of modes) {
+      // With less motion nothing is on its way into the page any more.
+      const page = await browser.newPage({ viewport: window, reducedMotion: "reduce" });
+      try {
+        // The key of ThemeProvider for whoever gives it none.
+        await page.addInitScript((mode) => localStorage.setItem("theme", mode), mode);
+        const { page: path = "/", query } = shot;
+        const answer = await page.goto(addressIn(live, { path, query }), {
+          waitUntil: "networkidle",
+        });
+        if (!answer?.ok()) throw new Error(`${path}: ${answer?.status()}`);
+        await page.evaluate(() => document.fonts.ready.then(() => undefined));
+        await page.waitForTimeout(600);
+        const image = await photograph(page, { x: 0, y: 0, ...window });
+        taken.set(pictureFile(shot, mode), await small(image, size));
+      } finally {
+        await page.close();
+      }
     }
   }
   return taken;

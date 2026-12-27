@@ -1,0 +1,7 @@
+{
+  "id": "book-play",
+  "title": "Book with play",
+  "category": "education",
+  "tags": ["start book", "run book", "play book", "resume book", "start manual", "run manual"],
+  "shapes": [{ "part": "book" }, { "part": "badge-play" }]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "shopping-list-plus",
+  "title": "Shopping list with plus",
+  "category": "commerce",
+  "tags": [
+    "add shopping list",
+    "new shopping list",
+    "create shopping list",
+    "extra shopping list",
+    "add groceries",
+    "new groceries"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "shopping-list" }, { "part": "badge-plus" }]
+}

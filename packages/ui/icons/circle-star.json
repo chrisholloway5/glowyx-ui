@@ -1,0 +1,17 @@
+{
+  "id": "circle-star",
+  "title": "Circle with star",
+  "category": "shapes",
+  "tags": [
+    "favorite round",
+    "featured round",
+    "best round",
+    "rate round",
+    "favorite circle",
+    "featured circle"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-star", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

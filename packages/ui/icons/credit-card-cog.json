@@ -1,0 +1,14 @@
+{
+  "id": "credit-card-cog",
+  "title": "Credit card settings",
+  "category": "payments",
+  "tags": [
+    "bank card settings",
+    "configure bank card",
+    "manage bank card",
+    "bank card options",
+    "payment card settings",
+    "configure payment card"
+  ],
+  "shapes": [{ "part": "card" }, { "part": "badge-gear" }]
+}

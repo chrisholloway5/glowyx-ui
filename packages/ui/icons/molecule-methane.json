@@ -1,0 +1,17 @@
+{
+  "id": "molecule-methane",
+  "title": "Methane molecule",
+  "category": "science",
+  "tags": ["natural gas", "molecule", "chemistry", "structure", "atoms"],
+  "shapes": [
+    { "role": "body", "circle": [12, 12, 3.75] },
+    { "role": "body", "circle": [4.5, 4.5, 2.25] },
+    { "role": "line", "line": [6, 6, 9.25, 9.25] },
+    { "role": "body", "circle": [19.5, 4.5, 2.25] },
+    { "role": "line", "line": [18, 6, 14.75, 9.25] },
+    { "role": "body", "circle": [4.5, 19.5, 2.25] },
+    { "role": "line", "line": [6, 18, 9.25, 14.75] },
+    { "role": "body", "circle": [19.5, 19.5, 2.25] },
+    { "role": "line", "line": [18, 18, 14.75, 14.75] }
+  ]
+}

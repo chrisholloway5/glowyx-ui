@@ -1,0 +1,14 @@
+{
+  "id": "thermometer-search",
+  "title": "Thermometer search",
+  "category": "medicine",
+  "tags": [
+    "find temperature",
+    "look for temperature",
+    "browse temperature",
+    "temperature lookup",
+    "find fever",
+    "look for fever"
+  ],
+  "shapes": [{ "part": "thermometer" }, { "part": "badge-search" }]
+}

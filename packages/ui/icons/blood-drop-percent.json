@@ -1,0 +1,14 @@
+{
+  "id": "blood-drop-percent",
+  "title": "Blood drop with percent sign",
+  "category": "medicine",
+  "tags": [
+    "blood discount",
+    "blood rate",
+    "blood offer",
+    "blood sale",
+    "donation discount",
+    "donation rate"
+  ],
+  "shapes": [{ "part": "blood-drop" }, { "part": "badge-percent" }]
+}

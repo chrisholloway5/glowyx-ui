@@ -1,0 +1,14 @@
+{
+  "id": "vending-machine-snow",
+  "title": "Vending machine with snowflake",
+  "category": "commerce",
+  "tags": [
+    "cold vending machine",
+    "frozen vending machine",
+    "winter vending machine",
+    "vending machine cooling",
+    "cold snacks",
+    "frozen snacks"
+  ],
+  "shapes": [{ "part": "vending-machine" }, { "part": "badge-snow" }]
+}

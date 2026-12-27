@@ -1,11 +1,13 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import { fixture } from "../support.js";
+import { fingersOn } from "./fingers.js";
 
 const open = fixture("../items/truncate.fixture");
 const everywhere = { tag: "@engines" };
 const file = "minutes of the spring meeting, final-2.pdf";
 
-const tooltip = (page: Page) => page.locator("[data-slot=tooltip-content]");
+/** The one that is open: another may still be fading away. */
+const tooltip = (page: Page) => page.locator("[data-slot=tooltip-content][data-open]");
 const text = (place: Locator) => place.locator("[data-slot=truncate]").first();
 
 /** What the selection holds when all of an element is selected, which is what copying takes. */
@@ -145,11 +147,11 @@ test.describe("on a touch screen", () => {
   test.use({ hasTouch: true });
   test("a finger that rests opens it until the next touch", async ({ page }) => {
     await open(page);
-    const cdp = await page.context().newCDPSession(page);
+    const glass = await fingersOn(page);
     const box = await text(page.getByTestId("middle")).boundingBox();
     const point = { x: (box?.x ?? 0) + 20, y: (box?.y ?? 0) + 8 };
     const touch = (type: "touchStart" | "touchEnd", touchPoints: (typeof point)[]) =>
-      cdp.send("Input.dispatchTouchEvent", { type, touchPoints });
+      glass(type, touchPoints);
     await touch("touchStart", [point]);
     await expect(tooltip(page)).toHaveText(file);
     await touch("touchEnd", []);

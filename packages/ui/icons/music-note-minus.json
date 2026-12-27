@@ -1,0 +1,14 @@
+{
+  "id": "music-note-minus",
+  "title": "Music note with minus",
+  "category": "audio",
+  "tags": [
+    "remove song",
+    "take away song",
+    "fewer song",
+    "less song",
+    "remove track",
+    "take away track"
+  ],
+  "shapes": [{ "part": "music-note" }, { "part": "badge-minus" }]
+}

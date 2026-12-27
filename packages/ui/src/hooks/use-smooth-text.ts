@@ -93,7 +93,10 @@ export function useSmoothText(
 
   useEffect(() => {
     const now = pace.current;
-    if (now.text !== text) {
+    // On a slow page a frame may already have gone further than what is drawn now. That is no new text, and starting
+    // anew each time would hold the last words back for as long as it is slow.
+    const isBehind = full.startsWith(now.text) && now.text.startsWith(text);
+    if (now.text !== text && !isBehind) {
       now.text = text;
       now.at = text.length;
       now.due = [];

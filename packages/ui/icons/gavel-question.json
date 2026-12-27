@@ -1,0 +1,17 @@
+{
+  "id": "gavel-question",
+  "title": "Gavel with question mark",
+  "category": "law",
+  "tags": [
+    "auction help",
+    "unknown auction",
+    "auction missing",
+    "which auction",
+    "verdict help",
+    "unknown verdict"
+  ],
+  "shapes": [
+    { "part": "gavel" },
+    { "part": "badge-question", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

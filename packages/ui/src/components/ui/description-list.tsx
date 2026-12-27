@@ -83,7 +83,7 @@ const layoutClasses: Record<Layout, string> = {
     "[:where(&)>:where(:has(>dd~dd))>:where(dt)]:row-span-12",
   ),
   table: cn(
-    "overflow-hidden rounded-lg border border-border",
+    "overflow-hidden rounded-(--glowyx-description-list-radius,--theme(--radius-lg)) border border-border",
     "[:where(&)>*]:grid [:where(&)>*]:content-start",
     "[:where(&)>*>:where(dt)]:bg-muted/50",
     "@min-[24rem]/description-list:[:where(&)>*]:grid-cols-[minmax(0,min(var(--glowyx-description-list-term),40%))_minmax(0,1fr)] @min-[24rem]/description-list:[:where(&)>*]:content-stretch",
@@ -108,7 +108,11 @@ const stackedTerms: Record<Size, string> = {
   lg: "[:where(&)>*>:where(dt)]:text-sm/5",
 };
 
-const gaps: Record<Size, string> = { sm: "gap-y-2", md: "gap-y-3", lg: "gap-y-4" };
+const gaps: Record<Size, string> = {
+  sm: "gap-y-(--glowyx-description-list-gap,--spacing(2))",
+  md: "gap-y-(--glowyx-description-list-gap,--spacing(3))",
+  lg: "gap-y-(--glowyx-description-list-gap,--spacing(4))",
+};
 const linedPairs: Record<Size, string> = {
   sm: "[:where(&)>:not(br)]:py-2",
   md: "[:where(&)>:not(br)]:py-3",
@@ -219,7 +223,7 @@ export const DescriptionList = forwardRef<HTMLElement, DescriptionListProps>(
         textClasses[size],
         isInline
           ? "flex flex-wrap gap-x-6 gap-y-1"
-          : "@container/description-list grid w-full [:where(&)>*]:min-w-0",
+          : "@container/description-list grid w-full content-start [:where(&)>*]:min-w-0",
         layoutClasses[layout],
         layout === "stacked" && stackedTerms[size],
         isTable && cells[size],

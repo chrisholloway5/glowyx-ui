@@ -1,0 +1,14 @@
+{
+  "id": "book-check",
+  "title": "Book with check",
+  "category": "education",
+  "tags": [
+    "book done",
+    "approved book",
+    "confirmed book",
+    "book complete",
+    "manual done",
+    "approved manual"
+  ],
+  "shapes": [{ "part": "book" }, { "part": "badge-check" }]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "hand-coin-alert",
+  "title": "Hand with coin with alert",
+  "category": "payments",
+  "tags": [
+    "payout warning",
+    "payout problem",
+    "payout error",
+    "check payout",
+    "donation warning",
+    "donation problem"
+  ],
+  "shapes": [
+    { "part": "hand-coin-beside" },
+    { "part": "badge-alert", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

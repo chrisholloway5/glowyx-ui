@@ -362,6 +362,7 @@ export const PeriodPickerTrigger = forwardRef<HTMLButtonElement, PeriodPickerTri
                 <bdi
                   data-slot="period-picker-dates"
                   className={cn("truncate tabular-nums", name && "text-muted-foreground")}
+                  suppressHydrationWarning
                 >
                   {name && (
                     <span data-slot="period-picker-comma" className="sr-only">
@@ -384,7 +385,11 @@ export const PeriodPickerTrigger = forwardRef<HTMLButtonElement, PeriodPickerTri
                 <span data-slot="period-picker-compared-with" className="sr-only">
                   , {words.comparedWith}{" "}
                 </span>
-                <bdi data-slot="period-picker-previous" className="truncate tabular-nums">
+                <bdi
+                  data-slot="period-picker-previous"
+                  className="truncate tabular-nums"
+                  suppressHydrationWarning
+                >
                   {compared}
                 </bdi>
               </span>

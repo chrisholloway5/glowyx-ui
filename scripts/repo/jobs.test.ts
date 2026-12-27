@@ -9,8 +9,10 @@ import { type Touched, touched } from "./touched.ts";
 
 const library = await loadLibrary();
 const plan = (what: Partial<Touched>) =>
-  planFor(library, { pieces: true, site: true, only: [], because: [], ...what });
-const without = (...jobs: string[]) => everyJob.filter((id) => !jobs.includes(id)).sort();
+  planFor(library, { pieces: true, site: true, only: [], templates: [], because: [], ...what });
+/** Every job but these. The one for whole templates has tests of its own. */
+const without = (...jobs: string[]) =>
+  everyJob.filter((id) => id !== "templates" && !jobs.includes(id)).sort();
 
 describe("the jobs of a run", () => {
   it("are all of them for every piece, in as many parts as they need", () => {
@@ -56,6 +58,11 @@ describe("the jobs of a run", () => {
     ]);
   });
 
+  it("build a whole template only when something touches it", () => {
+    expect([...plan({ templates: ["portfolio"] }).jobs]).toContain("templates");
+    expect([...plan({ only: "all" }).jobs]).not.toContain("templates");
+  });
+
   it("say in words what is checked, and why it is everything", () => {
     expect(plan({ only: ["button", "dialog"] }).words).toMatch(
       /^2 of \d+ pieces are checked one by one: .*button/,
@@ -69,12 +76,14 @@ describe("the jobs of a run", () => {
 
 describe("the outputs", () => {
   it("are lines that GitHub reads, with a list that the tests take", () => {
-    const lines = outputsOf(plan({ only: ["button", "dialog"] })).split("\n");
+    const templates = ["portfolio", "shop"];
+    const lines = outputsOf(plan({ only: ["button", "dialog"], templates })).split("\n");
     const outputs = Object.fromEntries(lines.map((line) => line.split("=")));
     expect(Object.keys(outputs)).toEqual([
       ...["jobs", "only", "shards", "parts", "browser_shards", "browser_parts"],
-      ...["test_shards", "test_parts"],
+      ...["test_shards", "test_parts", "templates"],
     ]);
+    expect(JSON.parse(outputs.templates)).toEqual(templates);
     expect(JSON.parse(outputs.jobs)).toContain("pieces");
     expect(JSON.parse(outputs.browser_parts)).toEqual([1, 2]);
     expect([...(onlyPieces(outputs.only) ?? [])].sort()).toEqual(["button", "dialog"]);
@@ -92,6 +101,7 @@ describe("the outputs", () => {
     });
     expect(stdout).toContain("\nonly=all\n");
     const [, jobs = "[]"] = /^jobs=(.*)$/m.exec(stdout) ?? [];
-    expect((JSON.parse(jobs) as string[]).sort()).toEqual(without());
+    const ran = (JSON.parse(jobs) as string[]).filter((id) => id !== "templates");
+    expect(ran.sort()).toEqual(without());
   });
 });

@@ -1,0 +1,16 @@
+{
+  "id": "spider",
+  "title": "Spider",
+  "category": "animals",
+  "tags": ["arachnid", "web", "halloween", "crawler"],
+  "shapes": [
+    { "role": "body", "ellipse": [12, 14.25, 4.5, 5.25] },
+    { "role": "body", "circle": [12, 6.75, 2.25] },
+    { "role": "line", "points": [[8.25, 11.25], [3.75, 9, 1.5], [3.75, 4.5]] },
+    { "role": "line", "points": [[15.75, 11.25], [20.25, 9, 1.5], [20.25, 4.5]] },
+    { "role": "line", "points": [[8.25, 17.25], [3.75, 19.5, 1.5], [3.75, 21.75]] },
+    { "role": "line", "points": [[15.75, 17.25], [20.25, 19.5, 1.5], [20.25, 21.75]] },
+    { "role": "line", "line": [7.5, 14.25, 2.25, 14.25] },
+    { "role": "line", "line": [16.5, 14.25, 21.75, 14.25] }
+  ]
+}

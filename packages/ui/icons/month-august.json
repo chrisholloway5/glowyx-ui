@@ -1,0 +1,7 @@
+{
+  "id": "month-august",
+  "title": "August",
+  "category": "time",
+  "tags": ["aug", "month 8", "calendar page", "summer"],
+  "shapes": [{ "part": "calendar-top" }, { "role": "cut", "letters": ["AUG", 12, 14.25] }]
+}

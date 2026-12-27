@@ -1,0 +1,14 @@
+{
+  "id": "bag-alert",
+  "title": "Shopping bag with alert",
+  "category": "commerce",
+  "tags": [
+    "purchase warning",
+    "purchase problem",
+    "purchase error",
+    "check purchase",
+    "order warning",
+    "order problem"
+  ],
+  "shapes": [{ "part": "bag" }, { "part": "badge-alert" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "terminal-up",
+  "title": "Terminal with arrow up",
+  "category": "development",
+  "tags": [
+    "upload command line",
+    "command line up",
+    "send command line",
+    "raise command line",
+    "upload console",
+    "console up"
+  ],
+  "shapes": [{ "part": "terminal-beside" }, { "part": "badge-arrow-up" }]
+}

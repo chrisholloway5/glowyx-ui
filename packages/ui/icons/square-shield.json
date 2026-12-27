@@ -1,0 +1,17 @@
+{
+  "id": "square-shield",
+  "title": "Square with shield",
+  "category": "shapes",
+  "tags": [
+    "box protection",
+    "safe box",
+    "box security",
+    "insured box",
+    "square protection",
+    "safe square"
+  ],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-shield", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

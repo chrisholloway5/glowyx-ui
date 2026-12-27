@@ -1,0 +1,17 @@
+{
+  "id": "dishwasher-zap",
+  "title": "Dishwasher with bolt",
+  "category": "appliances",
+  "tags": [
+    "fast dishwasher",
+    "instant dishwasher",
+    "dishwasher power",
+    "dishwasher automation",
+    "fast dishes",
+    "instant dishes"
+  ],
+  "shapes": [
+    { "part": "dishwasher-beside" },
+    { "part": "badge-bolt", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

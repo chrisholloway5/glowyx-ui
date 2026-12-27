@@ -5,7 +5,9 @@
  */
 import { iconGroups, variableGroups } from "../lists/groups.ts";
 import { categoryHeading, categoryWords, hasWords } from "./category-words.ts";
+import { CHANGELOG, inWords, releases } from "./changelog.ts";
 import { type GuideData, guideHref, guideList } from "./guides.ts";
+import { isHelper } from "./helpers.ts";
 import { iconsTitle, iconWord } from "./icon-word.ts";
 import type { DrawnItem, FontItem, Item, PageItem } from "./item.ts";
 import {
@@ -28,7 +30,7 @@ export interface SitePage {
   description: string;
   /** What people type for it. */
   names: readonly string[];
-  group: "guides" | "browse" | "tools" | ItemCategory | null;
+  group: "guides" | "browse" | "tools" | "changelog" | ItemCategory | null;
   /** No real page yet: links, search, sitemap and llms.txt leave it out. */
   soon?: true;
 }
@@ -67,12 +69,21 @@ export const ownPages: readonly SitePage[] = [
     group: "browse",
   },
   {
-    path: "/docs/blocks/",
+    path: "/docs/templates/",
     title: "Templates",
-    searchTitle: "React templates: sections and whole pages",
+    searchTitle: "Free Next.js templates made of React components",
+    description:
+      "Whole websites and apps to begin with, each a Next.js project of its own, made of the sections and components here.",
+    names: ["templates", "starter", "nextjs template", "website template", "whole site", "theme"],
+    group: "browse",
+  },
+  {
+    path: "/docs/blocks/",
+    title: "Sections",
+    searchTitle: "React sections and whole pages to copy",
     description:
       "Sections and whole pages made of the components, for websites, apps and shops, to copy and make your own.",
-    names: ["templates", "blocks", "sections", "examples of pages", "landing page"],
+    names: ["sections", "blocks", "examples of pages", "landing page", "page sections"],
     group: "browse",
   },
   {
@@ -112,12 +123,30 @@ export const ownPages: readonly SitePage[] = [
     group: "browse",
   },
   {
+    path: "/docs/variables/components/",
+    title: "Variables: components",
+    searchTitle: "CSS variables of single components",
+    description:
+      "Every component that has CSS variables of its own, by category, with the way to each of them.",
+    names: ["components variables", "component variables"],
+    group: null,
+  },
+  {
     path: "/docs/hooks/",
     title: "Hooks",
     searchTitle: "React hooks with types and examples",
     description:
       "The hooks that the components use themselves, for components of your own, each with an example and its types.",
     names: ["hooks", "react hooks", "utilities"],
+    group: "browse",
+  },
+  {
+    path: "/docs/helpers/",
+    title: "Helper functions",
+    searchTitle: "Helper functions for dates, files and more",
+    description:
+      "The functions that the components work with, for code of your own: dates, numbers, files, colours, barcodes and more.",
+    names: ["helpers", "helper functions", "utilities", "utils", "lib"],
     group: "browse",
   },
   {
@@ -128,6 +157,15 @@ export const ownPages: readonly SitePage[] = [
       "Choose a colour, corners and fonts, see them on real components, and copy the CSS for light and dark mode.",
     names: ["theme generator", "theme editor", "customize", "color picker", "make a theme"],
     group: "tools",
+  },
+  {
+    path: CHANGELOG,
+    title: "Changelog",
+    searchTitle: "Changelog: what each version brought",
+    description:
+      "Every version of Glowyx UI with its day, what is new in it, what it mended, and what to know before you update. With a feed.",
+    names: ["changelog", "releases", "release notes", "what's new", "versions", "updates", "feed"],
+    group: "changelog",
   },
 ];
 
@@ -178,11 +216,19 @@ const rules = {
     ]),
   }),
   block: ({ title, description }: PageItem) => ({
-    searchTitle: fitting([`${title}: React template`, title]),
+    searchTitle: fitting([`${title}: React section`, title]),
     description: described(description, [
-      "A React template to copy, change and keep, for phone, tablet and desktop.",
-      "A React template to copy and change.",
+      "A React section to copy, change and keep, for phone, tablet and desktop.",
+      "A React section to copy and change.",
       "To copy and change.",
+    ]),
+  }),
+  template: ({ title, description }: PageItem) => ({
+    searchTitle: fitting([`${title}: free Next.js template`, `${title}: Next.js template`, title]),
+    description: described(description, [
+      "A whole Next.js app to start with one command or to download, free and yours to change.",
+      "A Next.js app to start with one command.",
+      "A free Next.js template.",
     ]),
   }),
   theme: ({ id, title, description }: PageItem) => {
@@ -277,17 +323,36 @@ const variablePages = (): SitePage[] =>
     group: null,
   }));
 
-/** Every page: the site's own, one for each category, icon category and group of variables, and one for each piece. */
+/** A page for each version that npm has, the newest first. */
+const versionPages = (): SitePage[] =>
+  releases().map(({ version, day, path, parts }) => ({
+    path,
+    title: `Version ${version}`,
+    searchTitle: `Version ${version}: what changed`,
+    description: described(
+      `What changed in Glowyx UI ${version}, which came out on ${inWords(day)}.`,
+      parts.length > 0
+        ? [`${someOf(parts.map(({ title }) => title))}.`, "What is new, and what it mended."]
+        : ["What is new, and what it mended."],
+    ),
+    names: [version, `glowyx-ui ${version}`, `changes in ${version}`],
+    group: "changelog",
+  }));
+
+/** Every page: the site's own, one for each category, icon category, group of variables and version, and one for each piece. */
 export function allPages(items: readonly Item[]): readonly SitePage[] {
   const pieces = items.filter(hasPage);
   const folders = new Set(pieces.map(({ kind }) => `/docs/${kinds[kind].page}/`));
   const galleries = new Set(Object.values(kinds).map(({ page }) => `/docs/${page}/`));
   return [
-    // A gallery without a piece has no route.
-    ...ownPages.filter(({ path }) => !galleries.has(path) || folders.has(path)),
+    // A gallery without a piece has no route, nor has the page of helper functions without one.
+    ...ownPages.filter(({ path }) =>
+      path === "/docs/helpers/" ? items.some(isHelper) : !galleries.has(path) || folders.has(path),
+    ),
     ...categoryPages(pieces),
     ...iconPages(),
     ...variablePages(),
+    ...versionPages(),
     ...pieces.map(pageOf),
   ];
 }

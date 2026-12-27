@@ -642,6 +642,7 @@ export const DateRangeField = forwardRef<HTMLDivElement, DateRangeFieldProps>(
               dir={start.dir}
               data-slot="date-range-field-length"
               className="shrink-0 whitespace-nowrap ps-1 text-muted-foreground tabular-nums"
+              suppressHydrationWarning
             >
               {length}
             </span>

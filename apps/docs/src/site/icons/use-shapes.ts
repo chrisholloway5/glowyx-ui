@@ -1,103 +1,91 @@
 "use client";
 
-import { type RefObject, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { type IconStyle, inside, type Shapes } from "./art";
-import { loadShapes } from "./load";
+import { useEffect, useState } from "react";
+import type { Art, IconStyle, Shapes } from "./art";
+import { loadShapes, shapesHere } from "./load";
+import type { IconEntry } from "./rows";
 
-/** How far beyond the window icons are drawn, so that scrolling finds them there. */
-const BEYOND = "800px 0px";
-/** After another word, this many are drawn in the same frame, and the rest when they turn out to be near. */
-const AT_ONCE = 80;
+/** A drawing and the style that it is in, which may still be the last one. */
+export interface Drawn {
+  art: Art;
+  style: IconStyle;
+}
 
 /**
- * Draws the icons of a list, those near the window alone: a thousand are names in boxes. The
- * drawings are written into the page past React, which would compare a thousand cells for each
- * change of style.
- *
- * `list` says that other icons are in the list. The last shapes stay until those of another style are
- * there: `waiting`. `failed` when they don't come.
+ * The shapes of icons in a style. Those of the categories in `near` are fetched, each category a file
+ * of its own. Until an icon has come in another style, it stays as it was: `waiting`. `failed` when
+ * some don't come.
  */
-export function useShapes(
-  root: RefObject<HTMLElement | null>,
-  {
-    style,
-    category,
-    first,
-    list,
-  }: {
-    style: IconStyle;
-    /** Fetches the shapes of this category alone. */
-    category: string | undefined;
-    /** Outline shapes that the page has already. */
-    first: Shapes;
-    list: unknown;
-  },
-): { waiting: boolean; failed: boolean; retry: () => void } {
-  const shapes = useRef<{ style: IconStyle; of: Shapes }>({ style: "outline", of: first });
-  const near = useRef(new Set<Element>());
-  const [failed, setFailed] = useState(false);
+export function useShapes({
+  style,
+  near,
+  first,
+  whole,
+  rest,
+}: {
+  style: IconStyle;
+  near: readonly string[];
+  /** Outline shapes that the page has already. */
+  first: Shapes;
+  /** A category of which `first` has every icon. */
+  whole: string | undefined;
+  /** Milliseconds in which nothing else may become near before files are fetched. */
+  rest: number;
+}): {
+  drawnOf: (entry: IconEntry) => Drawn | undefined;
+  waiting: boolean;
+  failed: boolean;
+  retry: () => void;
+} {
+  /** The last style that was there for everything near. */
   const [shown, setShown] = useState<IconStyle>("outline");
+  const [failed, setFailed] = useState(false);
+  const [, setCome] = useState(0);
   const [turn, setTurn] = useState(0);
 
-  const draw = useRef((cell: Element) => {
-    const svg = cell.querySelector("svg");
-    const art = shapes.current.of[(cell as HTMLElement).dataset.icon ?? ""];
-    const drawn = `${shapes.current.style} ${(cell as HTMLElement).dataset.icon}`;
-    if (!svg || !art || svg.dataset.drawn === drawn) return;
-    svg.innerHTML = inside(art);
-    svg.dataset.drawn = drawn;
-  });
+  const isHere = (category: string) =>
+    (style === "outline" && category === whole) || shapesHere(style, category) !== undefined;
+  const missing = near.filter((category) => !isHere(category)).join();
+  if (near.length > 0 && !missing && shown !== style) setShown(style);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: another style and another turn begin anew
+  useEffect(() => setFailed(false), [style, turn]);
   // biome-ignore lint/correctness/useExhaustiveDependencies: `turn` asks again after a failure
   useEffect(() => {
+    if (!missing) return;
     let current = true;
-    setFailed(false);
-    loadShapes(style, category).then(
-      (of) => {
-        if (!current) return;
-        shapes.current = { style, of };
-        setShown(style);
-        for (const cell of near.current) draw.current(cell);
-      },
-      () => {
-        if (current) setFailed(true);
-      },
-    );
+    const fetchAll = () => {
+      for (const category of missing.split(",")) {
+        loadShapes(style, category).then(
+          () => {
+            if (current) setCome((before) => before + 1);
+          },
+          () => {
+            if (current) setFailed(true);
+          },
+        );
+      }
+    };
+    const timer = rest > 0 ? setTimeout(fetchAll, rest) : undefined;
+    if (rest === 0) fetchAll();
     return () => {
       current = false;
+      clearTimeout(timer);
     };
-  }, [style, category, turn]);
+  }, [style, missing, turn, rest]);
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: another list has other cells
-  useLayoutEffect(() => {
-    const cells = [...(root.current?.querySelectorAll("[data-icon]") ?? [])];
-    for (const cell of cells.slice(0, AT_ONCE)) draw.current(cell);
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const { target, isIntersecting } of entries) {
-          if (isIntersecting) {
-            near.current.add(target);
-            draw.current(target);
-            continue;
-          }
-          near.current.delete(target);
-          const svg = target.querySelector("svg");
-          if (svg?.firstChild) svg.replaceChildren();
-          if (svg) delete svg.dataset.drawn;
-        }
-      },
-      { rootMargin: BEYOND },
-    );
-    for (const cell of cells) observer.observe(cell);
-    return () => {
-      observer.disconnect();
-      near.current.clear();
-    };
-  }, [root, list]);
-
+  const drawnOf = ({ icon: [id], category }: IconEntry): Drawn | undefined => {
+    for (const each of new Set([style, shown])) {
+      const art = shapesHere(each, category)?.[id];
+      if (art) return { art, style: each };
+    }
+    const art = first[id];
+    return art && { art, style: "outline" };
+  };
   return {
-    waiting: shown !== style && !failed,
-    failed,
+    drawnOf,
+    waiting: missing !== "" && shown !== style && !failed,
+    failed: failed && missing !== "",
     retry: () => setTurn((before) => before + 1),
   };
 }

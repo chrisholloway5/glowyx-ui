@@ -1,0 +1,10 @@
+{
+  "id": "letters-qa",
+  "title": "Quality assurance",
+  "category": "development",
+  "tags": ["qa", "testing", "checks", "release"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 5.25, 19.5, 13.5, 3] },
+    { "role": "cut", "letters": ["QA", 12, 9] }
+  ]
+}

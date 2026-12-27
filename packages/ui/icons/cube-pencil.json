@@ -1,0 +1,14 @@
+{
+  "id": "cube-pencil",
+  "title": "Cube edit",
+  "category": "design",
+  "tags": [
+    "edit 3d model",
+    "change 3d model",
+    "rename 3d model",
+    "write 3d model",
+    "edit object",
+    "change object"
+  ],
+  "shapes": [{ "part": "cube" }, { "part": "badge-pencil" }]
+}

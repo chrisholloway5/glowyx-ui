@@ -1,0 +1,11 @@
+{
+  "id": "page-number",
+  "title": "Page number",
+  "category": "text",
+  "tags": ["footer", "document", "pagination", "print"],
+  "shapes": [
+    { "part": "page" },
+    { "role": "cut", "line": [9, 6.75, 15, 6.75] },
+    { "role": "cut", "points": [[10.5, 13.5], [12.75, 12], [12.75, 18]] }
+  ]
+}

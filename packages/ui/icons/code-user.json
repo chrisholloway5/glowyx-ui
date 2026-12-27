@@ -1,0 +1,14 @@
+{
+  "id": "code-user",
+  "title": "Code with person",
+  "category": "development",
+  "tags": [
+    "my code",
+    "assigned code",
+    "code owner",
+    "personal code",
+    "my source",
+    "assigned source"
+  ],
+  "shapes": [{ "part": "code-beside" }, { "part": "badge-user" }]
+}

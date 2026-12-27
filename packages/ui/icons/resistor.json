@@ -1,0 +1,21 @@
+{
+  "id": "resistor",
+  "title": "Resistor",
+  "category": "electronics",
+  "tags": ["circuit symbol", "ohm", "schematic", "component"],
+  "shapes": [
+    {
+      "role": "line",
+      "points": [
+        [2.25, 12],
+        [5.25, 12],
+        [6.75, 7.5],
+        [10.25, 16.5],
+        [13.75, 7.5],
+        [17.25, 16.5],
+        [18.75, 12],
+        [21.75, 12]
+      ]
+    }
+  ]
+}

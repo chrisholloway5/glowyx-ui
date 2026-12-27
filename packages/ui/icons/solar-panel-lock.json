@@ -1,0 +1,14 @@
+{
+  "id": "solar-panel-lock",
+  "title": "Solar panel with lock",
+  "category": "energy",
+  "tags": [
+    "private solar power",
+    "locked solar power",
+    "protected solar power",
+    "secure solar power",
+    "private photovoltaic",
+    "locked photovoltaic"
+  ],
+  "shapes": [{ "part": "solar-panel" }, { "part": "badge-lock" }]
+}

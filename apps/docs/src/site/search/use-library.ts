@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
-import type { NameRow } from "../find-pieces";
+import { type NameRow, readyInSteps } from "../find-pieces";
+import { pause } from "../pause";
 import { type Library, makeReady } from "./rank";
 import { type Folder, folders, loadParts, loadRows, loadTexts } from "./rows";
 
@@ -7,19 +8,14 @@ import { type Folder, folders, loadParts, loadRows, loadTexts } from "./rows";
 let kept: Library = { rows: {} };
 
 const hasNames = ({ rows }: Library) => rows.components !== undefined;
-const isWhole = (library: Library) =>
-  hasNames(library) && library.texts !== undefined && library.parts !== undefined;
+const isWhole = ({ rows, texts, parts }: Library) =>
+  folders.every((folder) => rows[folder]) && texts !== undefined && parts !== undefined;
 
-/** Lets the browser draw and take keys in between. */
-const pause = () =>
-  new Promise<void>((resolve) => {
-    if ("requestIdleCallback" in window) requestIdleCallback(() => resolve(), { timeout: 100 });
-    else setTimeout(resolve, 0);
-  });
+const pieces = folders.filter((folder) => folder !== "icons");
 
 /** Does the slow part of a first search in short steps, one folder at a time. */
 async function prepare({ rows, ...rest }: Library): Promise<void> {
-  for (const folder of folders) {
+  for (const folder of pieces) {
     await pause();
     makeReady({ rows: { [folder]: rows[folder] }, ...rest });
   }
@@ -28,22 +24,30 @@ async function prepare({ rows, ...rest }: Library): Promise<void> {
 async function bring(show: (library: Library) => void): Promise<void> {
   if (!hasNames(kept)) {
     const lists = await Promise.all(
-      folders.map(async (folder): Promise<[Folder, readonly NameRow[]]> => {
+      pieces.map(async (folder): Promise<[Folder, readonly NameRow[]]> => {
         return [folder, await loadRows(folder)];
       }),
     );
     show({ rows: Object.fromEntries(lists) });
   }
   if (isWhole(kept)) return;
-  const [texts, parts] = await Promise.all([loadTexts(), loadParts(), prepare(kept)]);
-  const whole = { rows: kept.rows, texts, parts };
-  await prepare(whole);
-  show(whole);
+  const words = async () => {
+    const [texts, parts] = await Promise.all([loadTexts(), loadParts(), prepare(kept)]);
+    await prepare({ rows: kept.rows, texts, parts });
+    show({ ...kept, texts, parts });
+  };
+  /** The names of the drawings are more than all others, which don't wait for them. */
+  const drawings = async () => {
+    const icons = await loadRows("icons");
+    await readyInSteps(icons, pause);
+    show({ ...kept, rows: { ...kept.rows, icons } });
+  };
+  await Promise.all([words(), drawings()]);
 }
 
 /**
- * What search knows so far: first the names, which find most things, then props, headings and
- * sentences. Each file is fetched once a visit, and nothing before this is called.
+ * What search knows so far: first the names of the pieces, which find most things, then props, headings,
+ * sentences and the drawings. Each file is fetched once a visit, and nothing before this is called.
  */
 export function useLibrary() {
   const [library, setLibrary] = useState(kept);

@@ -5,12 +5,16 @@ const { open } = itemPage("scroll-to");
 
 const top = (page: Page, id: string) =>
   page.evaluate((id) => document.getElementById(id)?.getBoundingClientRect().top ?? Number.NaN, id);
-const places = (page: Page) =>
-  page.evaluate(() => ({
-    page: Math.round(scrollY),
-    own: document.getElementById("own-list")?.scrollTop,
-    fixed: document.getElementById("fixed-list")?.scrollTop,
-  }));
+/** Within a pixel: Firefox may rest between two. */
+const expectPlaces = async (page: Page, wanted: { page: number; own: number; fixed: number }) => {
+  const found = await page.evaluate(() => {
+    const at = (id: string) => document.getElementById(id)?.scrollTop ?? Number.NaN;
+    return { page: scrollY, own: at("own-list"), fixed: at("fixed-list") };
+  });
+  for (const box of ["page", "own", "fixed"] as const) {
+    expect(Math.abs(found[box] - wanted[box]), `${box} at ${found[box]}`).toBeLessThan(1);
+  }
+};
 
 test("glides to a heading below the sticky header, and gives it the focus", {
   tag: "@engines",
@@ -40,10 +44,10 @@ test("keeps a row in view and leaves the page where it is", async ({ page }) => 
   expect(await page.evaluate(() => window.go("own-20", { block: "nearest" }, "own-list"))).toBe(
     true,
   );
-  expect(await places(page)).toEqual({ page: 50, own: 600, fixed: 0 });
+  await expectPlaces(page, { page: 50, own: 600, fixed: 0 });
   // A box that stands still while the page scrolls isn't followed by it.
   expect(await page.evaluate(() => window.go("fixed-20"))).toBe(true);
-  expect(await places(page)).toEqual({ page: 50, own: 600, fixed: 760 });
+  await expectPlaces(page, { page: 50, own: 600, fixed: 760 });
 });
 
 test("moves the box and the page to bring a row to the middle", async ({ page }) => {
@@ -57,14 +61,23 @@ test("moves the box and the page to bring a row to the middle", async ({ page })
   expect(row).toBeLessThan(700);
 });
 
-test("a wheel on the way ends it", async ({ page }) => {
+test("a wheel on the way ends it", { tag: "@engines" }, async ({ page }) => {
   await open(page, "Page");
   await page.mouse.move(100, 500);
-  const way = page.evaluate(() => window.go("terms", { focus: true }));
-  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0);
+  await page.evaluate(() => {
+    void window.go("terms", { focus: true }).then((arrived) => {
+      document.title = `${arrived} ${Math.round(scrollY)}`;
+    });
+  });
+  // By the frame: Safari's glide is over soon.
+  await page.waitForFunction(() => scrollY > 0);
   await page.mouse.wheel(0, -40);
-  expect(await way).toBe(false);
+  await expect(page).toHaveTitle(/^false /);
+  const ended = Number((await page.title()).split(" ")[1]);
   expect(await page.evaluate(() => document.activeElement === document.body)).toBe(true);
+  // It stays ended: Firefox used to glide on to the place all the same.
+  await page.waitForTimeout(900);
+  expect(Math.abs((await page.evaluate(() => scrollY)) - ended)).toBeLessThan(60);
   expect(await top(page, "terms")).toBeGreaterThan(700);
 });
 
@@ -78,7 +91,8 @@ test("goes on when a picture above has pushed the heading off", async ({ page })
     return way;
   });
   expect(arrived).toBe(true);
-  expect(await top(page, "prices")).toBeCloseTo(10, 0);
+  // By whole pixels, as above.
+  expect(Math.abs((await top(page, "prices")) - 10)).toBeLessThan(1);
 });
 
 test.describe("with reduced motion", () => {

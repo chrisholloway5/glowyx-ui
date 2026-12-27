@@ -1,0 +1,14 @@
+{
+  "id": "party-popper-alert",
+  "title": "Party popper with alert",
+  "category": "events",
+  "tags": [
+    "celebration warning",
+    "celebration problem",
+    "celebration error",
+    "check celebration",
+    "confetti warning",
+    "confetti problem"
+  ],
+  "shapes": [{ "part": "party-popper" }, { "part": "badge-alert" }]
+}

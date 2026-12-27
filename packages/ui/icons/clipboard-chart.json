@@ -1,0 +1,18 @@
+{
+  "id": "clipboard-chart",
+  "title": "Clipboard with bars",
+  "category": "files",
+  "tags": [
+    "form statistics",
+    "form report",
+    "form analytics",
+    "form numbers",
+    "checklist statistics",
+    "checklist report"
+  ],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 3.75, 16.5, 18, 3.75] },
+    { "role": "body", "rect": [8.25, 2.25, 7.5, 3, 1.5], "clear": 1.5 },
+    { "part": "badge-chart", "inside": true, "scale": 1.25, "move": [-6.75, -5.25] }
+  ]
+}

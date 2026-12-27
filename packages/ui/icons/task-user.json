@@ -1,0 +1,7 @@
+{
+  "id": "task-user",
+  "title": "Task with person",
+  "category": "work",
+  "tags": ["my task", "assigned task", "task owner", "personal task", "my to-do", "assigned to-do"],
+  "shapes": [{ "part": "task" }, { "part": "badge-user" }]
+}

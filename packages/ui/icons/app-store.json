@@ -1,0 +1,13 @@
+{
+  "id": "app-store",
+  "title": "App store",
+  "category": "interface",
+  "tags": ["marketplace", "download apps", "browse", "shop"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 2.25, 7.5, 7.5, 2.25] },
+    { "role": "body", "rect": [14.25, 2.25, 7.5, 7.5, 2.25] },
+    { "role": "body", "rect": [2.25, 14.25, 7.5, 7.5, 2.25] },
+    { "role": "line", "line": [18, 13.5, 18, 21.75] },
+    { "role": "line", "points": [[14.25, 18], [18, 21.75], [21.75, 18]] }
+  ]
+}

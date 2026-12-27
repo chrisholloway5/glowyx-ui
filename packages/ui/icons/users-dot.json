@@ -1,0 +1,18 @@
+{
+  "id": "users-dot",
+  "title": "Users with dot",
+  "category": "people",
+  "tags": [
+    "new people",
+    "unread people",
+    "people active",
+    "people update",
+    "new team",
+    "unread team"
+  ],
+  "shapes": [
+    { "part": "user-beside", "move": [6, 0] },
+    { "part": "user-beside", "clear": 1.5 },
+    { "part": "badge-dot" }
+  ]
+}

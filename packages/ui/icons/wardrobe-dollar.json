@@ -1,0 +1,14 @@
+{
+  "id": "wardrobe-dollar",
+  "title": "Wardrobe with dollar sign",
+  "category": "furniture",
+  "tags": [
+    "closet price",
+    "closet cost",
+    "paid closet",
+    "closet payment",
+    "wardrobe price",
+    "wardrobe cost"
+  ],
+  "shapes": [{ "part": "wardrobe" }, { "part": "badge-dollar" }]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "bpmn-error",
+  "title": "Error event",
+  "category": "diagrams",
+  "tags": ["failure", "bpmn", "process", "workflow", "notation"],
+  "shapes": [
+    { "role": "body", "circle": [12, 12, 9.75] },
+    { "role": "cut", "circle": [12, 12, 6.75] },
+    { "role": "cut", "points": [[9, 14.25], [10.75, 10.5], [13.25, 13.5], [15, 9.75]] }
+  ]
+}

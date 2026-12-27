@@ -1,0 +1,7 @@
+{
+  "id": "target-plus",
+  "title": "Target with plus",
+  "category": "charts",
+  "tags": ["add goal", "new goal", "create goal", "extra goal", "add objective", "new objective"],
+  "shapes": [{ "part": "target" }, { "part": "badge-plus" }]
+}

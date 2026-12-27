@@ -1,0 +1,17 @@
+{
+  "id": "flow-sort",
+  "title": "Sort step",
+  "category": "diagrams",
+  "tags": ["flowchart", "order", "arrange", "diamond"],
+  "shapes": [
+    { "role": "line", "line": [12, 2.25, 12, 5.25] },
+    {
+      "role": "body",
+      "points": [[12, 5.25], [21.75, 12], [12, 18.75], [2.25, 12]],
+      "close": true,
+      "r": 0.75
+    },
+    { "role": "line", "line": [12, 18.75, 12, 21.75] },
+    { "role": "cut", "line": [2.25, 12, 21.75, 12] }
+  ]
+}

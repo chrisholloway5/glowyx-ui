@@ -1,0 +1,23 @@
+{
+  "id": "warehouse",
+  "title": "Warehouse",
+  "category": "logistics",
+  "names": ["warehouse", "stock"],
+  "shapes": [{ "part": "warehouse" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "down",
+    "pin",
+    "up",
+    "search",
+    "sync",
+    "clock",
+    "swap",
+    "star",
+    "snow",
+    "dollar"
+  ]
+}

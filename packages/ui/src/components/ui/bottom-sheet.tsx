@@ -312,7 +312,7 @@ const sheetClasses = {
   // Its padding is what the keyboard covers, so that the sheet stands on the keyboard.
   viewport: `fixed inset-0 z-50 flex flex-col items-center justify-end pb-[var(--drawer-keyboard-inset,0px)] ${frame.room}`,
   popup: [
-    "relative flex max-h-[min(100cqh-1.5rem,var(--glowyx-bottom-sheet-most,100cqh))] min-h-0 w-full shrink-0 flex-col rounded-t-[1.25rem] border border-border border-b-0 bg-popover text-popover-foreground outline-none",
+    "relative flex max-h-[min(100cqh-1.5rem,var(--glowyx-bottom-sheet-most,100cqh))] min-h-0 w-full shrink-0 flex-col rounded-t-(--glowyx-bottom-sheet-radius,1.25rem) border border-border border-b-0 bg-popover text-popover-foreground outline-none",
     popupClasses.shadow,
     // Pulled higher than it goes, it shows no gap below.
     "after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-24 after:bg-popover after:content-['']",
@@ -402,7 +402,7 @@ export const BottomSheetContent = forwardRef<HTMLDivElement, BottomSheetContentP
               className={mergeClassName(
                 cn(
                   sheetClasses.popup,
-                  width === "md" && "max-w-[40rem]",
+                  width === "md" && "max-w-(--glowyx-bottom-sheet-width,40rem)",
                   modal === false && "data-open:pointer-events-auto",
                 ),
                 className,

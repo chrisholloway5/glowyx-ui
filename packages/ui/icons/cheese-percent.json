@@ -1,0 +1,14 @@
+{
+  "id": "cheese-percent",
+  "title": "Cheese with percent sign",
+  "category": "food",
+  "tags": [
+    "cheese discount",
+    "cheese rate",
+    "cheese offer",
+    "cheese sale",
+    "dairy discount",
+    "dairy rate"
+  ],
+  "shapes": [{ "part": "cheese" }, { "part": "badge-percent" }]
+}

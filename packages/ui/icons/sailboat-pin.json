@@ -1,0 +1,18 @@
+{
+  "id": "sailboat-pin",
+  "title": "Sailboat with map pin",
+  "category": "marine",
+  "tags": [
+    "sailing boat location",
+    "sailing boat place",
+    "nearby sailing boat",
+    "track sailing boat",
+    "yacht location",
+    "yacht place"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "sailboat-beside" },
+    { "part": "badge-pin", "clear": 0, "move": [-1.5, -10.5] }
+  ]
+}

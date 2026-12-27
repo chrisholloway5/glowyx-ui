@@ -72,7 +72,7 @@ export default {
       rows: avatarGroupProps,
       inherits: {
         ...renderNote("div"),
-        text: 'Put words such as "+5 others" after the group, not in it. Also takes any div attribute. More on render in',
+        text: 'Put words such as "+5 others" after the group, not in it. The page of Avatar Group has its other props: people, a limit and a number for the rest. Also takes any div attribute. More on render in',
       },
     },
   ],
@@ -100,6 +100,7 @@ export default {
       type: "radius",
       default: "calc(infinity * 1px)",
       description: "The corner of a round one, for people as squares.",
+      part: ["avatar", "avatar-fallback"],
     },
     {
       name: "--glowyx-avatar-ring",
@@ -110,6 +111,7 @@ export default {
       name: "--glowyx-avatar-overlap",
       default: "0.5rem",
       description: "How far a group's pictures lie over each other, at every size.",
+      part: "avatar-group",
     },
   ],
 } as const satisfies Item;

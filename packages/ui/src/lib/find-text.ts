@@ -33,9 +33,12 @@ const accent = new RegExp(`[${accents}]`, "g");
 const startsWithAccent = new RegExp(`^[${accents}]`);
 /** The two marks that turn a kana into another: か is no part of が. */
 const startsWithVoicing = /^[\u3099\u309a]/;
-/** What is folded at once: a run of space, or a sign with the accents that follow it. */
+/**
+ * What is folded at once: a run of plain letters that no accent follows, a run of space, or a sign with the
+ * accents that follow it. An English text has a curly quote here and there, and goes by almost as fast as without.
+ */
 // eslint-disable-next-line -- the marks stand for themselves
-const unit = new RegExp(`\\s+|[^][${accents}]*`, "gu");
+const unit = new RegExp(`(?:[!-~]| (?!\\s))+(?![${accents}])|\\s+|[^][${accents}]*`, "gu");
 /** Signs without a width: soft hyphens, joiners, marks of direction, variation selectors. */
 const unseen = /[\u00ad\u061c\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u2069]|[\ufe00-\ufe0f]/;
 
@@ -112,6 +115,14 @@ function fold(text: string, rules: Rules): Folded {
   const starts: number[] = [];
   const ends: number[] = [];
   for (const { 0: piece, index } of text.matchAll(unit)) {
+    if (piece.length > 1 && plain.test(piece) && /\S/.test(piece)) {
+      folded += fold(piece, rules).text;
+      for (let i = 0; i < piece.length; i += 1) {
+        starts.push(index + i);
+        ends.push(index + i + 1);
+      }
+      continue;
+    }
     const made = foldUnit(piece, rules);
     folded += made;
     for (let i = 0; i < made.length; i += 1) {

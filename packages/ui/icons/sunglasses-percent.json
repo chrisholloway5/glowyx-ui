@@ -1,0 +1,17 @@
+{
+  "id": "sunglasses-percent",
+  "title": "Sunglasses with percent sign",
+  "category": "fashion",
+  "tags": [
+    "glasses discount",
+    "glasses rate",
+    "glasses offer",
+    "glasses sale",
+    "shades discount",
+    "shades rate"
+  ],
+  "shapes": [
+    { "part": "sunglasses-beside" },
+    { "part": "badge-percent", "clear": 0, "move": [-6.75, -13.5] }
+  ]
+}

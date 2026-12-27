@@ -1,0 +1,14 @@
+{
+  "id": "mail-flag",
+  "title": "Mail with flag",
+  "category": "mail",
+  "tags": [
+    "report email",
+    "mark email",
+    "flagged email",
+    "important email",
+    "report message",
+    "mark message"
+  ],
+  "shapes": [{ "part": "mail" }, { "part": "badge-flag" }]
+}

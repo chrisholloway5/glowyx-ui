@@ -1,0 +1,14 @@
+{
+  "id": "settings-pencil",
+  "title": "Settings edit",
+  "category": "interface",
+  "tags": [
+    "edit preferences",
+    "change preferences",
+    "rename preferences",
+    "write preferences",
+    "edit options",
+    "change options"
+  ],
+  "shapes": [{ "part": "settings" }, { "part": "badge-pencil" }]
+}

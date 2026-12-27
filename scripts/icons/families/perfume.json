@@ -1,0 +1,8 @@
+{
+  "id": "perfume",
+  "title": "Perfume",
+  "category": "beauty",
+  "names": ["fragrance", "scent"],
+  "shapes": [{ "part": "perfume" }],
+  "badges": ["plus", "check", "x", "alert", "dollar", "star", "percent", "heart", "leaf"]
+}

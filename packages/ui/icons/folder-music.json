@@ -1,0 +1,14 @@
+{
+  "id": "folder-music",
+  "title": "Folder with note",
+  "category": "files",
+  "tags": [
+    "directory music",
+    "directory song",
+    "directory sound",
+    "directory audio",
+    "files music",
+    "files song"
+  ],
+  "shapes": [{ "part": "folder" }, { "part": "badge-music" }]
+}

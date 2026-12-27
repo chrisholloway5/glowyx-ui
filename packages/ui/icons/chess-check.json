@@ -1,0 +1,14 @@
+{
+  "id": "chess-check",
+  "title": "Chess piece with check",
+  "category": "games",
+  "tags": [
+    "chess done",
+    "approved chess",
+    "confirmed chess",
+    "chess complete",
+    "strategy done",
+    "approved strategy"
+  ],
+  "shapes": [{ "part": "chess" }, { "part": "badge-check" }]
+}

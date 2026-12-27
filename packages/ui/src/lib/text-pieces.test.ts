@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { cutInOrder, rightToLeft, textOf, textPieces } from "./text-pieces.js";
+import {
+  cutInOrder,
+  orderOf,
+  type PieceOrder,
+  placeOfSpace,
+  rightToLeft,
+  textOf,
+  textPieces,
+} from "./text-pieces.js";
 
 /** The words and the spaces between them, as text. */
 const words = (text: string) =>
@@ -115,6 +123,61 @@ describe("cutInOrder", () => {
 
   it("cuts into whole words when any of it runs right to left", () => {
     expect(cutInOrder("Hello عالم")).toEqual({ ltr: false, pieces: ["Hello", " ", "عالم"] });
+  });
+});
+
+describe("orderOf", () => {
+  it.each<[PieceOrder, number[]]>([
+    ["start", [0, 1, 2, 3, 4]],
+    ["end", [4, 3, 2, 1, 0]],
+    ["center", [2, 1, 0, 1, 2]],
+    ["center", [1, 0, 0, 1]],
+    ["edges", [0, 1, 2, 1, 0]],
+    ["edges", [0, 1, 1, 0]],
+    ["scattered", [3, 1, 5, 2, 0, 4]],
+  ])("gives each piece its place: %s, %j", (order, places) => {
+    expect(orderOf(places.length, order)).toEqual(places);
+  });
+
+  it("begins at the start unless it is told otherwise", () => {
+    expect(orderOf(3)).toEqual([0, 1, 2]);
+  });
+
+  it.each<[PieceOrder, 1 | 2]>([
+    ["start", 1],
+    ["end", 1],
+    ["scattered", 1],
+    ["center", 2],
+    ["edges", 2],
+  ])("leaves no place out, for 0 to 200 pieces: %s, %i on each", (order, each) => {
+    for (let count = 0; count <= 200; count++) {
+      const taken = new Map<number, number>();
+      for (const place of orderOf(count, order)) taken.set(place, (taken.get(place) ?? 0) + 1);
+      const places = Math.ceil(count / each);
+      expect([...taken.keys()].sort((a, b) => a - b)).toEqual(
+        Array.from({ length: places }, (_, place) => place),
+      );
+      // With an odd number the piece in the middle has its place alone.
+      expect([...taken.values()].filter((pieces) => pieces !== each)).toHaveLength(
+        each === 2 ? count % 2 : 0,
+      );
+    }
+  });
+
+  it("never goes on to the piece next door when it is scattered", () => {
+    for (let count = 4; count <= 200; count++) {
+      const places = orderOf(count, "scattered");
+      const near = places.filter((place, i) => Math.abs(place - (places[i + 1] ?? -9)) === 1);
+      expect(near, `${count} pieces`).toEqual([]);
+    }
+  });
+});
+
+describe("placeOfSpace", () => {
+  it("lets a space come with the later one of its neighbours", () => {
+    expect([0, 1, 2, 3].map((next) => placeOfSpace(orderOf(3), next))).toEqual([0, 1, 2, 3]);
+    expect([1, 2].map((next) => placeOfSpace(orderOf(3, "end"), next))).toEqual([2, 1]);
+    expect([1, 2].map((next) => placeOfSpace(orderOf(3, "center"), next))).toEqual([1, 1]);
   });
 });
 

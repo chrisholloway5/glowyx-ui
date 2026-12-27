@@ -1,0 +1,15 @@
+{
+  "id": "list-clock",
+  "title": "List with clock",
+  "category": "text",
+  "tags": [
+    "list history",
+    "recent list",
+    "scheduled list",
+    "list time",
+    "items history",
+    "recent items"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "list" }, { "part": "badge-clock" }]
+}

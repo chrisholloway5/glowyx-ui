@@ -1,0 +1,14 @@
+{
+  "id": "map-route-swap",
+  "title": "Route with two arrows",
+  "category": "maps",
+  "tags": [
+    "transfer route",
+    "exchange route",
+    "swap route",
+    "replace route",
+    "transfer directions",
+    "exchange directions"
+  ],
+  "shapes": [{ "part": "route-beside" }, { "part": "badge-swap" }]
+}

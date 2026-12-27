@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { classesOf } from "../../../../scripts/theme/effects/sheets.ts";
+import { needs } from "./engines.js";
 import { openStyled } from "./styled-page.js";
 
 const everywhere = { tag: "@engines" };
@@ -41,9 +42,13 @@ for (const [name, value] of [
   ["prefers-reduced-transparency", "reduce"],
   ["prefers-contrast", "more"],
 ] as const) {
-  test(`is solid with ${name}: ${value}`, async ({ page }) => {
-    const client = await page.context().newCDPSession(page);
-    await client.send("Emulation.setEmulatedMedia", { features: [{ name, value }] });
+  test(`is solid with ${name}: ${value}`, async ({ page, browserName }) => {
+    if (name === "prefers-contrast") await page.emulateMedia({ contrast: value });
+    else {
+      needs("less transparency", browserName);
+      const client = await page.context().newCDPSession(page);
+      await client.send("Emulation.setEmulatedMedia", { features: [{ name, value }] });
+    }
     for (const root of ["", "dark"]) {
       await openStyled(page, panes, { root });
       for (const { alpha, filter } of await seen(page, ".pane, .pane > p")) {

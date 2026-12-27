@@ -135,4 +135,17 @@ export default {
   ],
   accessibility:
     "After a submit with errors the focus goes to the summary, a group named by its title, so a screen reader reads the title and the list follows. The links are real links to the ids of the controls. In a group of options, a link goes to the option that Tab would go to. An icon stands beside the colour.",
+  variables: [
+    {
+      name: "--glowyx-error-summary-radius",
+      type: "radius",
+      default: "var(--radius)",
+      description: "The corner.",
+    },
+    {
+      name: "--glowyx-error-summary-pad",
+      default: "1rem",
+      description: "The space inside the frame.",
+    },
+  ],
 } as const satisfies Item;

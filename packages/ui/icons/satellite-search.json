@@ -1,0 +1,14 @@
+{
+  "id": "satellite-search",
+  "title": "Satellite search",
+  "category": "space",
+  "tags": [
+    "find satellite",
+    "look for satellite",
+    "browse satellite",
+    "satellite lookup",
+    "find orbit",
+    "look for orbit"
+  ],
+  "shapes": [{ "part": "satellite-beside" }, { "part": "badge-search" }]
+}

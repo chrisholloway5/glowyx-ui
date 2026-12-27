@@ -1,0 +1,17 @@
+{
+  "id": "pill-bottle-minus",
+  "title": "Pill bottle with minus",
+  "category": "medicine",
+  "tags": [
+    "remove medication",
+    "take away medication",
+    "fewer medication",
+    "less medication",
+    "remove prescription",
+    "take away prescription"
+  ],
+  "shapes": [
+    { "part": "pill-bottle-blank" },
+    { "part": "badge-minus", "inside": true, "scale": 1.25, "move": [-6.75, -4.5] }
+  ]
+}

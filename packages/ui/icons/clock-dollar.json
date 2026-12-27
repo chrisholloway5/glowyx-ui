@@ -1,0 +1,17 @@
+{
+  "id": "clock-dollar",
+  "title": "Clock face with dollar sign",
+  "category": "time",
+  "tags": [
+    "time is money",
+    "time price",
+    "time cost",
+    "paid time",
+    "time payment",
+    "clock price",
+    "hourly rate",
+    "cost",
+    "value"
+  ],
+  "shapes": [{ "part": "dial" }, { "part": "badge-dollar" }]
+}

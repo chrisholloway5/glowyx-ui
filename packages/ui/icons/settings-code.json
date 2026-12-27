@@ -1,0 +1,14 @@
+{
+  "id": "settings-code",
+  "title": "Settings with angle brackets",
+  "category": "interface",
+  "tags": [
+    "preferences code",
+    "preferences source",
+    "embed preferences",
+    "developer preferences",
+    "options code",
+    "options source"
+  ],
+  "shapes": [{ "part": "settings" }, { "part": "badge-code" }]
+}

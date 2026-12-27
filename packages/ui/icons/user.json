@@ -2,10 +2,6 @@
   "id": "user",
   "title": "User",
   "category": "people",
-  "tags": ["person", "account", "profile", "member", "customer", "avatar"],
-  "shapes": [
-    {
-      "part": "user"
-    }
-  ]
+  "tags": ["profile", "person", "account", "member", "customer", "avatar", "profile picture"],
+  "shapes": [{ "part": "user" }]
 }

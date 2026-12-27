@@ -1,0 +1,14 @@
+{
+  "id": "shower-x",
+  "title": "Shower with cross",
+  "category": "bathroom",
+  "tags": [
+    "delete shower",
+    "cancel shower",
+    "shower failed",
+    "close shower",
+    "delete bathroom",
+    "cancel bathroom"
+  ],
+  "shapes": [{ "part": "shower-beside" }, { "part": "badge-cross", "clear": 0, "move": [-4.5, 0] }]
+}

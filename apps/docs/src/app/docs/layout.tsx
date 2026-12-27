@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { DocsSidebar } from "../../site/docs-sidebar";
+import { DocsVersion } from "../../site/docs-version";
 import { PageNav } from "../../site/page-nav";
 import { SiteHeader } from "../../site/site-header";
 
@@ -16,6 +17,7 @@ export default function DocsLayout({ children }: { children: ReactNode }) {
         <main id="content" tabIndex={-1} className="wrap-break-word min-w-0 py-10 outline-none">
           {children}
           <PageNav />
+          <DocsVersion />
         </main>
       </div>
     </>

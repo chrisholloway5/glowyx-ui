@@ -429,7 +429,9 @@ function Reading({ folding, showValue, tooltip, words, children }: ReadingProps)
                   dir="ltr"
                   className="absolute inset-y-0 left-full flex w-(--chart-names-end) items-center justify-end whitespace-nowrap pl-2 text-foreground tabular-nums"
                 >
-                  <bdi>{value === null ? "–" : frame.formatValue(value, s)}</bdi>
+                  <bdi suppressHydrationWarning>
+                    {value === null ? "–" : frame.formatValue(value, s)}
+                  </bdi>
                 </span>
               ) : null}
             </div>
@@ -516,7 +518,12 @@ function Key({ folding, own, low, high, format, words, text, rangeLabel }: KeyPr
   return (
     <div data-slot={`${slot}-help`} className="flex flex-col gap-2 pb-1 text-muted-foreground">
       {sentence ? (
-        <p data-slot={`${slot}-help-text`} dir="auto" className="wrap-break-word">
+        <p
+          data-slot={`${slot}-help-text`}
+          dir="auto"
+          className="wrap-break-word"
+          suppressHydrationWarning
+        >
           {sentence}
         </p>
       ) : null}

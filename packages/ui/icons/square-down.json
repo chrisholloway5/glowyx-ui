@@ -1,0 +1,10 @@
+{
+  "id": "square-down",
+  "title": "Square with arrow down",
+  "category": "shapes",
+  "tags": ["download box", "box down", "save box", "lower box", "download square", "square down"],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-arrow-down", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

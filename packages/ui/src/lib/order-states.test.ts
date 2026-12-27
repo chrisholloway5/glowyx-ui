@@ -15,7 +15,12 @@ import {
   type ShipmentStatusCode,
   shipmentStatus,
 } from "./order-states.js";
-import type { Order, OrderStatus, ReturnStatus, ShipmentStatus } from "./shop-data.js";
+import type {
+  ShopOrder,
+  ShopOrderStatus,
+  ShopReturnStatus,
+  ShopShipmentStatus,
+} from "./shop-data.js";
 
 const vienna: OrderActionsOptions = { timeZone: "Europe/Vienna", locale: "en-GB" };
 const now = "2026-01-12T14:05:00+01:00";
@@ -32,10 +37,10 @@ const actionsOf = (
 const parcels = (...states: ShipmentStatusCode[]) => states.map((status) => ({ status }));
 
 it("speaks the codes of the shop templates, and the steps of Delivery Tracker", () => {
-  expectTypeOf<OrderStatusCode>().toEqualTypeOf<OrderStatus>();
-  expectTypeOf<ShipmentStatusCode>().toEqualTypeOf<ShipmentStatus>();
-  expectTypeOf<ReturnStatusCode>().toEqualTypeOf<ReturnStatus>();
-  expectTypeOf<Order>().toExtend<ActionableOrder>();
+  expectTypeOf<OrderStatusCode>().toEqualTypeOf<ShopOrderStatus>();
+  expectTypeOf<ShipmentStatusCode>().toEqualTypeOf<ShopShipmentStatus>();
+  expectTypeOf<ReturnStatusCode>().toEqualTypeOf<ShopReturnStatus>();
+  expectTypeOf<ShopOrder>().toExtend<ActionableOrder>();
   expectTypeOf<OrderStep>().toExtend<DeliveryTrackerStepData>();
 });
 

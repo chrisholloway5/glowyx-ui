@@ -1,0 +1,10 @@
+{
+  "id": "greek-delta",
+  "title": "Delta, a Greek letter",
+  "category": "math",
+  "tags": ["delta", "change", "difference", "science"],
+  "shapes": [
+    { "role": "line", "circle": [12, 15, 5.25] },
+    { "role": "line", "path": "M16 11.5C13 9 8.25 8 8.25 5.25c0-2.75 4.5-3.5 8.25-1.5" }
+  ]
+}

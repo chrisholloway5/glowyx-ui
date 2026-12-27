@@ -1,0 +1,14 @@
+{
+  "id": "parking-x",
+  "title": "Parking with cross",
+  "category": "roads",
+  "tags": [
+    "delete parking lot",
+    "cancel parking lot",
+    "parking lot failed",
+    "close parking lot",
+    "delete car park",
+    "cancel car park"
+  ],
+  "shapes": [{ "part": "parking" }, { "part": "badge-cross" }]
+}

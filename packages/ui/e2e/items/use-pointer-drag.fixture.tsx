@@ -28,7 +28,7 @@ function Area({ name, axis }: { name: string; axis: "x" | "both" }) {
         {/* A browser drags a picture away by itself. */}
         <img src={flower} alt="A flower" width={100} height={100} />
         Some words to mark
-        <input ref={range} type="range" aria-label={name} className="sr-only" />
+        <input ref={range} type="range" aria-label={name} className="glowyx sr-only" />
       </div>
       {/* A frame swallows the pointer from whoever listens on the document. */}
       <iframe

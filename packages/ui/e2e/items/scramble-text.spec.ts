@@ -387,3 +387,89 @@ test("counts as painted from the start, though its letters still wait", {
   // The last letter lands after .96 s. Not "first paint": hidden letters would delay that as well.
   expect(await largestPaint(page)).toBeLessThan(500);
 });
+
+/** Counts the runs that a pointer or keyboard focus begins, from now on. */
+const countRuns = (root: Locator) =>
+  root.evaluate((el) => {
+    let runs = 0;
+    const name = "data-scramble-text-hover";
+    new MutationObserver((changes) => {
+      for (const { oldValue } of changes) if (oldValue === null) runs++;
+    }).observe(el, { attributeFilter: [name], attributeOldValue: true });
+    Object.assign(window, { runs: () => runs });
+  });
+const runs = (page: Page) =>
+  page.evaluate(() => (window as unknown as { runs: () => number }).runs());
+
+test("plays once when the pointer enters the button's padding, and moves nothing", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await watch(page, "button, a, [data-glowyx-scramble-text], [data-scramble-text-cell]");
+  const root = await open(page, "Near");
+  const label = root.first();
+  await countRuns(label);
+  await expectShown(label, ["letter"]);
+  const button = page.getByRole("button", { name: "Contact us" });
+  await button.hover({ position: { x: 10, y: 10 } });
+  await expect(label).toHaveAttribute("data-scramble-text-hover", "");
+  // To the label itself and back into the padding.
+  await label.hover();
+  await button.hover({ position: { x: 5, y: 5 } });
+  await expect(button).toBeVisible();
+  await expect(label).not.toHaveAttribute("data-scramble-text-hover");
+  await expectShown(label, ["letter"]);
+  expect(await runs(page)).toBe(1);
+  expect(await places(page)).toBe(1);
+});
+
+test("takes a letter away only while its marks run, and shows the label within 0.3 s", {
+  tag: "@engines",
+}, async ({ page }) => {
+  const root = await open(page, "Held");
+  await page.getByRole("button").hover();
+  await expect(root).toHaveAttribute("data-scramble-text-hover", "");
+  await rewind(root);
+  const times = Array.from({ length: 400 }, (_, i) => 9_900 + i * 2);
+  await expectShown(root, ["letter", "mark 0", "mark 1", "mark 2"], times);
+  // At no time are letters and marks missing both, and by then all letters are back.
+  await expectShown(root, ["letter"], [10_300]);
+  await expectShown(root, ["letter"], [9_999]);
+});
+
+test("plays for the keyboard, and once for a click", { tag: "@engines" }, async ({ page }) => {
+  const root = await open(page, "Near");
+  const label = root.first();
+  await countRuns(label);
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("button")).toBeFocused();
+  await expect.poll(() => runs(page)).toBe(1);
+  await expect(label).not.toHaveAttribute("data-scramble-text-hover");
+  await page.keyboard.press("Tab");
+  await page.getByRole("button").click();
+  await expect.poll(() => runs(page)).toBe(2);
+  // Longer than a run, so that a second one would have begun.
+  await page.waitForTimeout(1200);
+  expect(await runs(page)).toBe(2);
+});
+
+test("plays as it is seen and again on hover when it is told both", { tag: "@engines" }, async ({
+  page,
+}) => {
+  await open(page, "Near");
+  const link = page.getByRole("link", { name: "Work" });
+  const root = link.locator("[data-glowyx-scramble-text]");
+  await expect(root).toHaveAttribute("data-reveal", "done");
+  await link.hover();
+  await expect(root).toHaveAttribute("data-reveal", "playing");
+  await expect(root).toHaveAttribute("data-reveal", "done");
+});
+
+test("answers no pointer with reduced motion", { tag: "@engines" }, async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const root = await open(page, "Near");
+  await countRuns(root.first());
+  await page.getByRole("button").hover();
+  await page.getByRole("link", { name: "Notes" }).hover();
+  await page.waitForTimeout(200);
+  expect(await runs(page)).toBe(0);
+});

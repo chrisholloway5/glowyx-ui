@@ -1,0 +1,14 @@
+{
+  "id": "star-cog",
+  "title": "Star settings",
+  "category": "favorites",
+  "tags": [
+    "favorite settings",
+    "configure favorite",
+    "manage favorite",
+    "favorite options",
+    "rating settings",
+    "configure rating"
+  ],
+  "shapes": [{ "part": "star" }, { "part": "badge-gear" }]
+}

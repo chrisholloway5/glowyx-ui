@@ -1,0 +1,14 @@
+{
+  "id": "calendar-cog",
+  "title": "Calendar settings",
+  "category": "time",
+  "tags": [
+    "event settings",
+    "configure event",
+    "manage event",
+    "event options",
+    "date settings",
+    "configure date"
+  ],
+  "shapes": [{ "part": "calendar" }, { "part": "badge-gear" }]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "hand-coin-percent",
+  "title": "Hand with coin with percent sign",
+  "category": "payments",
+  "tags": [
+    "payout discount",
+    "payout rate",
+    "payout offer",
+    "payout sale",
+    "donation discount",
+    "donation rate"
+  ],
+  "shapes": [
+    { "part": "hand-coin-beside" },
+    { "part": "badge-percent", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

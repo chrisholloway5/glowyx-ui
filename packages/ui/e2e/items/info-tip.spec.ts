@@ -1,5 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
-import { fixture } from "../support.js";
+import { fixture, settled } from "../support.js";
 
 const open = fixture("../items/info-tip.fixture");
 const tip = (page: Page, name: string) => page.getByRole("button", { name });
@@ -9,9 +9,8 @@ test("the mouse opens it, can go into it, and closes it by leaving", async ({ pa
   await open(page);
   await tip(page, "About the secret").hover();
   const shown = popup(page, "About the secret");
-  await expect(shown).toBeVisible();
   // Playwright's own hover may scroll the page when the popup still grows, and then it turns over.
-  await shown.evaluate((el) => Promise.all(el.getAnimations().map(({ finished }) => finished)));
+  await settled(shown);
   const link = await shown.getByRole("link").boundingBox();
   if (!link) throw new Error("The link has no place.");
   await page.mouse.move(link.x + link.width / 2, link.y + link.height / 2, { steps: 5 });

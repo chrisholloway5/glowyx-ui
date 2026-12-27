@@ -1,0 +1,14 @@
+{
+  "id": "ghost-user",
+  "title": "Ghost with person",
+  "category": "games",
+  "tags": [
+    "my ghost",
+    "assigned ghost",
+    "ghost owner",
+    "personal ghost",
+    "my spooky",
+    "assigned spooky"
+  ],
+  "shapes": [{ "part": "ghost" }, { "part": "badge-user" }]
+}

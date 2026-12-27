@@ -1,0 +1,14 @@
+{
+  "id": "robot-vacuum-plus",
+  "title": "Robot vacuum with plus",
+  "category": "cleaning",
+  "tags": [
+    "add robot vacuum",
+    "new robot vacuum",
+    "create robot vacuum",
+    "extra robot vacuum",
+    "add cleaner",
+    "new cleaner"
+  ],
+  "shapes": [{ "part": "robot-vacuum" }, { "part": "badge-plus" }]
+}

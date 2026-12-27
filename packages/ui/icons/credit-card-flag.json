@@ -1,0 +1,14 @@
+{
+  "id": "credit-card-flag",
+  "title": "Credit card with flag",
+  "category": "payments",
+  "tags": [
+    "report bank card",
+    "mark bank card",
+    "flagged bank card",
+    "important bank card",
+    "report payment card",
+    "mark payment card"
+  ],
+  "shapes": [{ "part": "card" }, { "part": "badge-flag" }]
+}

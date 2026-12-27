@@ -1,0 +1,14 @@
+{
+  "id": "wifi-check",
+  "title": "Wi-Fi with check",
+  "category": "connectivity",
+  "tags": [
+    "wireless done",
+    "approved wireless",
+    "confirmed wireless",
+    "wireless complete",
+    "network done",
+    "approved network"
+  ],
+  "shapes": [{ "part": "wifi" }, { "part": "badge-check" }]
+}

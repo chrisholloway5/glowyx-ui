@@ -359,6 +359,7 @@ function Quantity({ cell, quantity, disabled, look }: QuantityProps) {
       <span
         data-slot="variant-matrix-quantity"
         className={cn("block py-1.5 text-center", list.end)}
+        suppressHydrationWarning
       >
         {quantity > 0 ? count(quantity) : ""}
       </span>
@@ -435,6 +436,7 @@ function Quantity({ cell, quantity, disabled, look }: QuantityProps) {
           setTyped(null);
           look.paste(variant, text, event.nativeEvent);
         }}
+        suppressHydrationWarning
       />
       {(isAbove || shown.length > 0) && (
         <span
@@ -455,13 +457,19 @@ function Quantity({ cell, quantity, disabled, look }: QuantityProps) {
                 data-slot="variant-matrix-only-icon"
                 className="size-3 shrink-0"
               />
-              <span data-slot="variant-matrix-only-text" dir="auto">
+              <span data-slot="variant-matrix-only-text" dir="auto" suppressHydrationWarning>
                 {limit === 0 ? words.soldOut : words.only(count(limit))}
               </span>
             </span>
           ) : (
             shown.map((text) => (
-              <span key={text} dir="auto" data-slot="variant-matrix-detail" className="block">
+              <span
+                key={text}
+                dir="auto"
+                data-slot="variant-matrix-detail"
+                className="block"
+                suppressHydrationWarning
+              >
                 {text}
               </span>
             ))
@@ -486,12 +494,14 @@ function Sum({ slot, quantity, money, onlyMoney = false, look }: SumProps) {
     <span
       data-slot={slot}
       className={cn("block whitespace-nowrap", quantity === 0 && "text-muted-foreground")}
+      suppressHydrationWarning
     >
       {!onlyMoney && look.count(quantity)}
       {money !== null && quantity > 0 && (
         <span
           data-slot="variant-matrix-money"
           className={cn("block", !onlyMoney && "font-normal text-muted-foreground text-xs")}
+          suppressHydrationWarning
         >
           {money}
         </span>
@@ -1104,7 +1114,7 @@ export const VariantMatrix = forwardRef<HTMLDivElement, VariantMatrixProps>(func
         <div data-slot="variant-matrix-notes" className="flex min-w-0 flex-col gap-1">
           {pack !== null && pack > 1 && !readOnly && (
             <p data-slot="variant-matrix-pack" className="m-0 text-muted-foreground">
-              <span dir="auto" data-slot="variant-matrix-pack-text">
+              <span dir="auto" data-slot="variant-matrix-pack-text" suppressHydrationWarning>
                 {words.packs(count(pack))}
               </span>
             </p>
@@ -1120,7 +1130,12 @@ export const VariantMatrix = forwardRef<HTMLDivElement, VariantMatrixProps>(func
                 data-slot="variant-matrix-problem-icon"
                 className="mt-[calc((1lh-1rem)/2)] size-4 shrink-0"
               />
-              <span data-slot="variant-matrix-problem-text" dir="auto" className="min-w-0">
+              <span
+                data-slot="variant-matrix-problem-text"
+                dir="auto"
+                className="min-w-0"
+                suppressHydrationWarning
+              >
                 {text}
               </span>
             </p>

@@ -1,0 +1,14 @@
+{
+  "id": "mail-eye",
+  "title": "Mail with eye",
+  "category": "mail",
+  "tags": [
+    "view email",
+    "preview email",
+    "watch email",
+    "visible email",
+    "view message",
+    "preview message"
+  ],
+  "shapes": [{ "part": "mail" }, { "part": "badge-eye" }]
+}

@@ -238,4 +238,16 @@ export default {
     "The panel is a group named by its title, and so is the chart in it. It is no landmark, or a page of twenty would have twenty. A change of status is said once and politely, with the title before it, and never the numbers. The content has aria-busy while figures are on their way. Try again keeps the focus while it works; what had the focus and goes hands it to the content. The skeleton is hidden from screen readers.",
   motion:
     "A slow band of light goes through the skeleton, and a thin line runs while figures are refreshed. With reduced motion both stand still.",
+  variables: [
+    {
+      name: "--glowyx-chart-panel-gap",
+      default: "1rem",
+      description: "The space between the head, the chart and the foot.",
+    },
+    {
+      name: "--glowyx-chart-panel-pad",
+      default: "1.25rem",
+      description: "The space inside the card.",
+    },
+  ],
 } as const satisfies Item;

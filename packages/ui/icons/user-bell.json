@@ -1,0 +1,14 @@
+{
+  "id": "user-bell",
+  "title": "User with bell",
+  "category": "people",
+  "tags": [
+    "person reminder",
+    "person notification",
+    "person alarm",
+    "notify about person",
+    "account reminder",
+    "account notification"
+  ],
+  "shapes": [{ "part": "user" }, { "part": "badge-bell" }]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "toilet",
+  "title": "Toilet",
+  "category": "bathroom",
+  "names": ["toilet", "wc"],
+  "mirror": true,
+  "shapes": [{ "part": "toilet" }],
+  "badges": ["plus", "check", "x", "alert", "drop", "search", "clock", "user", "lock", "leaf"],
+  "corner": "top"
+}

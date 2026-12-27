@@ -1,0 +1,14 @@
+{
+  "id": "thermometer-plus",
+  "title": "Thermometer with plus",
+  "category": "medicine",
+  "tags": [
+    "add temperature",
+    "new temperature",
+    "create temperature",
+    "extra temperature",
+    "add fever",
+    "new fever"
+  ],
+  "shapes": [{ "part": "thermometer" }, { "part": "badge-plus" }]
+}

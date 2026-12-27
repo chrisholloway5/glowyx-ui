@@ -1,0 +1,14 @@
+{
+  "id": "plug-off",
+  "title": "Plug off",
+  "category": "energy",
+  "tags": [
+    "no plug",
+    "plug disabled",
+    "turn off plug",
+    "without plug",
+    "no power connection",
+    "power connection disabled"
+  ],
+  "shapes": [{ "part": "plug" }, { "part": "slash" }]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "gavel-alert",
+  "title": "Gavel with alert",
+  "category": "law",
+  "tags": [
+    "auction warning",
+    "auction problem",
+    "auction error",
+    "check auction",
+    "verdict warning",
+    "verdict problem"
+  ],
+  "shapes": [
+    { "part": "gavel" },
+    { "part": "badge-alert", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

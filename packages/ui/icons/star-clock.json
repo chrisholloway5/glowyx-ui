@@ -1,0 +1,14 @@
+{
+  "id": "star-clock",
+  "title": "Star with clock",
+  "category": "favorites",
+  "tags": [
+    "favorite history",
+    "recent favorite",
+    "scheduled favorite",
+    "favorite time",
+    "rating history",
+    "recent rating"
+  ],
+  "shapes": [{ "part": "star" }, { "part": "badge-clock" }]
+}

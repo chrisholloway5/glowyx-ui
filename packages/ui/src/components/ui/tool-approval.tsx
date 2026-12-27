@@ -452,8 +452,8 @@ function useContextOf(part: string): Approval {
 }
 
 const sizeClasses = {
-  sm: "gap-2.5 p-3 text-[0.8125rem]/5",
-  md: "gap-3 p-4 text-sm",
+  sm: "gap-2.5 p-(--glowyx-tool-approval-pad,--spacing(3)) text-[0.8125rem]/5",
+  md: "gap-3 p-(--glowyx-tool-approval-pad,--spacing(4)) text-sm",
 };
 
 const edgeClasses: Record<ToolApprovalRisk, string> = {
@@ -501,7 +501,7 @@ export const ToolApproval = forwardRef<HTMLElement, ToolApprovalProps>(function 
         "div",
         "tool-approval",
         cn(
-          "relative @container/approval flex w-full min-w-0 flex-col rounded-lg border text-card-foreground",
+          "relative @container/approval flex w-full min-w-0 flex-col rounded-(--glowyx-tool-approval-radius,--theme(--radius-lg)) border text-card-foreground",
           sizeClasses[approval.size],
           approval.waiting
             ? ["bg-card shadow-foreground/6 shadow-xs", edgeClasses[approval.risk]]
@@ -635,7 +635,7 @@ export const ToolApprovalDetails = forwardRef<HTMLElement, ToolApprovalDetailsPr
         id={`${id}details`}
         hidden={!waiting && !open}
         className={cn(
-          "max-h-80 rounded-md bg-muted px-3 py-2.5 text-foreground",
+          "max-h-(--glowyx-tool-approval-list-height,--spacing(80)) rounded-md bg-muted px-3 py-2.5 text-foreground",
           !waiting && "mt-1.5",
           // There is more below: a shade, which goes at the end.
           "data-overflows:not-data-end:shadow-[inset_0_-0.75rem_0.5rem_-0.5rem_--theme(--color-foreground/15%)]",

@@ -1,0 +1,15 @@
+{
+  "id": "shopping-list-home",
+  "title": "Shopping list with house",
+  "category": "commerce",
+  "tags": [
+    "home shopping list",
+    "shopping list at home",
+    "household shopping list",
+    "house shopping list",
+    "home groceries",
+    "groceries at home"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "shopping-list" }, { "part": "badge-home" }]
+}

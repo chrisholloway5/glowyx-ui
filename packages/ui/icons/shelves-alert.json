@@ -1,0 +1,20 @@
+{
+  "id": "shelves-alert",
+  "title": "Shelves with alert",
+  "category": "logistics",
+  "tags": [
+    "shelf warning",
+    "shelf problem",
+    "shelf error",
+    "check shelf",
+    "stock warning",
+    "stock problem"
+  ],
+  "shapes": [
+    { "part": "shelves-beside" },
+    { "part": "badge-alert", "clear": 0, "move": [-1.5, -13.5] }
+  ],
+  "allow": {
+    "weight": "the badge weighs more than the thing, which stays clear beside it at 16 px"
+  }
+}

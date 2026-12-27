@@ -1,0 +1,14 @@
+{
+  "id": "hand-check",
+  "title": "Hand with check",
+  "category": "gestures",
+  "tags": [
+    "hand done",
+    "approved hand",
+    "confirmed hand",
+    "hand complete",
+    "palm done",
+    "approved palm"
+  ],
+  "shapes": [{ "part": "hand" }, { "part": "badge-check" }]
+}

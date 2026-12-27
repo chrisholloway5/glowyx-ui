@@ -1,0 +1,14 @@
+{
+  "id": "tram-alert",
+  "title": "Tram with alert",
+  "category": "rail",
+  "tags": [
+    "tram warning",
+    "tram problem",
+    "tram error",
+    "check tram",
+    "streetcar warning",
+    "streetcar problem"
+  ],
+  "shapes": [{ "part": "tram" }, { "part": "badge-alert" }]
+}

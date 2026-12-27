@@ -1,0 +1,14 @@
+{
+  "id": "lipstick-percent",
+  "title": "Lipstick with percent sign",
+  "category": "beauty",
+  "tags": [
+    "makeup discount",
+    "makeup rate",
+    "makeup offer",
+    "makeup sale",
+    "cosmetics discount",
+    "cosmetics rate"
+  ],
+  "shapes": [{ "part": "lipstick" }, { "part": "badge-percent" }]
+}

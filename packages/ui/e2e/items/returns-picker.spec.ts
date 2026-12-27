@@ -17,6 +17,10 @@ test("sends every picture, also those of an earlier choice, and none that was ta
 }) => {
   await openPage(page);
   await page.getByRole("checkbox", { name: /^Stoneware mug/ }).click();
+  // Unfolded, or it moves away under the mouse before that is let go, and a list closes again then.
+  const panel = page.locator("[data-slot=collapsible-content]");
+  await expect(panel).toBeVisible();
+  await expect.poll(() => panel.evaluate((el) => el.getAnimations().length)).toBe(0);
   await page.getByRole("combobox").click();
   await page.getByRole("option", { name: "Damaged" }).click();
 
@@ -74,4 +78,24 @@ test("the refund stands beside the list where there is room, and below it on a p
   expect(await places()).toEqual({ beside: true, below: false });
   await page.setViewportSize({ width: 360, height: 700 });
   expect(await places()).toEqual({ beside: false, below: true });
+});
+
+test("words stay whole at 320 px with text of twice the size", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await openPage(page);
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = "200%";
+  });
+  // "Stoneware mug" has two words, so two lines are the most that it may take.
+  for (const slot of ["name", "all-label"]) {
+    const lines = await page
+      .locator(`[data-slot=returns-picker-${slot}]`)
+      .first()
+      .evaluate((el) => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        return new Set([...range.getClientRects()].map(({ top }) => Math.round(top))).size;
+      });
+    expect(lines, slot).toBeLessThanOrEqual(2);
+  }
 });

@@ -1,0 +1,17 @@
+{
+  "id": "cpu-trend",
+  "title": "Processor with line going up",
+  "category": "hardware",
+  "tags": [
+    "processor growth",
+    "rising processor",
+    "processor trend",
+    "processor performance",
+    "chip growth",
+    "rising chip"
+  ],
+  "shapes": [
+    { "part": "chip" },
+    { "part": "badge-trend", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

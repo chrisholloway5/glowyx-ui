@@ -1,0 +1,21 @@
+{
+  "id": "dishwasher-down",
+  "title": "Dishwasher with arrow down",
+  "category": "appliances",
+  "tags": [
+    "download dishwasher",
+    "dishwasher down",
+    "save dishwasher",
+    "lower dishwasher",
+    "download dishes",
+    "dishes down"
+  ],
+  "shapes": [
+    { "part": "dishwasher-beside" },
+    {
+      "part": "badge-arrow-down",
+      "move": [0, -13.5],
+      "clear": { "rect": [13.5, 12, 12, 12, 3.75] }
+    }
+  ]
+}

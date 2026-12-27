@@ -1,0 +1,14 @@
+{
+  "id": "perfume-star",
+  "title": "Perfume with star",
+  "category": "beauty",
+  "tags": [
+    "favorite fragrance",
+    "featured fragrance",
+    "best fragrance",
+    "rate fragrance",
+    "favorite scent",
+    "featured scent"
+  ],
+  "shapes": [{ "part": "perfume" }, { "part": "badge-star" }]
+}

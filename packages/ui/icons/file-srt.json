@@ -1,0 +1,7 @@
+{
+  "id": "file-srt",
+  "title": "SRT file",
+  "category": "files",
+  "tags": ["subtitles", "captions", "translation", "timing"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["SRT", 12, 14.25] }]
+}

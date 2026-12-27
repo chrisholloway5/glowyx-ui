@@ -1,0 +1,14 @@
+{
+  "id": "leaf-alert",
+  "title": "Leaf with alert",
+  "category": "plants",
+  "tags": [
+    "nature warning",
+    "nature problem",
+    "nature error",
+    "check nature",
+    "organic warning",
+    "organic problem"
+  ],
+  "shapes": [{ "part": "leaf" }, { "part": "badge-alert" }]
+}

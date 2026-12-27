@@ -1,0 +1,8 @@
+{
+  "title": "Chip with pins, with room for a mark",
+  "shapes": [
+    { "role": "line", "line": [9.75, 2.25, 9.75, 5.25], "repeat": [4, 12, 12] },
+    { "role": "line", "line": [14.25, 2.25, 14.25, 5.25], "repeat": [4, 12, 12] },
+    { "role": "body", "rect": [5.25, 5.25, 13.5, 13.5, 3] }
+  ]
+}

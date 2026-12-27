@@ -1,0 +1,7 @@
+{
+  "id": "contract",
+  "title": "Contract",
+  "category": "business",
+  "tags": ["agreement", "sign", "terms", "legal"],
+  "shapes": [{ "part": "contract" }]
+}

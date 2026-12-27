@@ -55,7 +55,7 @@ describe("SplitButton", () => {
     await waitFor(() => expect(screen.getByRole("menuitem")).toHaveFocus());
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(button("More ways to send")).toHaveFocus());
-    expect(screen.queryByRole("menu")).toBeNull();
+    await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
   });
 
   it("closes the menu and acts once when the main part is pressed meanwhile", async () => {

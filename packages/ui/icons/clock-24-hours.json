@@ -1,0 +1,13 @@
+{
+  "id": "clock-24-hours",
+  "title": "Around the clock",
+  "category": "time",
+  "tags": ["24", "all day", "open", "service"],
+  "shapes": [
+    { "role": "line", "arc": [12, 12, 9.75, -65, 80] },
+    { "role": "line", "arc": [12, 12, 9.75, 115, 260] },
+    { "role": "line", "points": [[18.25, 2.25], [16.25, 3.25], [17.25, 5.5]] },
+    { "role": "line", "points": [[5.75, 21.75], [7.75, 20.75], [6.75, 18.5]] },
+    { "role": "line", "letters": ["24", 12, 9] }
+  ]
+}

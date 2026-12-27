@@ -1,0 +1,14 @@
+{
+  "id": "bag-bell",
+  "title": "Shopping bag with bell",
+  "category": "commerce",
+  "tags": [
+    "purchase reminder",
+    "purchase notification",
+    "purchase alarm",
+    "notify about purchase",
+    "order reminder",
+    "order notification"
+  ],
+  "shapes": [{ "part": "bag" }, { "part": "badge-bell" }]
+}

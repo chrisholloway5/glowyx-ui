@@ -1,0 +1,14 @@
+{
+  "id": "tv-clock",
+  "title": "Television with clock",
+  "category": "video",
+  "tags": [
+    "television history",
+    "recent television",
+    "scheduled television",
+    "television time",
+    "tv set history",
+    "recent tv set"
+  ],
+  "shapes": [{ "part": "tv" }, { "part": "badge-clock", "inside": true, "move": [-9, -4.5] }]
+}

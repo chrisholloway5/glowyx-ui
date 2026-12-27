@@ -1,0 +1,17 @@
+{
+  "id": "phone-home",
+  "title": "Phone with house",
+  "category": "calls",
+  "tags": [
+    "home call",
+    "call at home",
+    "household call",
+    "house call",
+    "home telephone",
+    "telephone at home"
+  ],
+  "shapes": [
+    { "part": "phone" },
+    { "part": "badge-home", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

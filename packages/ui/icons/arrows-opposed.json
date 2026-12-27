@@ -1,0 +1,12 @@
+{
+  "id": "arrows-opposed",
+  "title": "Against each other",
+  "category": "arrows",
+  "tags": ["conflict", "meet", "direction", "clash"],
+  "shapes": [
+    { "role": "line", "line": [2.25, 12, 9, 12] },
+    { "role": "line", "points": [[4.5, 7.5], [9, 12], [4.5, 16.5]] },
+    { "role": "line", "line": [21.75, 12, 15, 12] },
+    { "role": "line", "points": [[19.5, 7.5], [15, 12], [19.5, 16.5]] }
+  ]
+}

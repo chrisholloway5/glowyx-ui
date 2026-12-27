@@ -1,0 +1,14 @@
+{
+  "id": "brain-sparkle",
+  "title": "Brain with spark",
+  "category": "ai",
+  "tags": [
+    "brain with ai",
+    "generate brain",
+    "smart brain",
+    "magic brain",
+    "mind with ai",
+    "generate mind"
+  ],
+  "shapes": [{ "part": "brain" }, { "part": "badge-sparkle" }]
+}

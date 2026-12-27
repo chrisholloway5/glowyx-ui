@@ -1,0 +1,14 @@
+{
+  "id": "camera-plus",
+  "title": "Camera with plus",
+  "category": "photography",
+  "tags": [
+    "add photo camera",
+    "new photo camera",
+    "create photo camera",
+    "extra photo camera",
+    "add photos",
+    "new photos"
+  ],
+  "shapes": [{ "part": "camera" }, { "part": "badge-plus" }]
+}

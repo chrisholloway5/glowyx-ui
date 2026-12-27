@@ -1,0 +1,14 @@
+{
+  "id": "shower-snow",
+  "title": "Shower with snowflake",
+  "category": "bathroom",
+  "tags": [
+    "cold shower",
+    "frozen shower",
+    "winter shower",
+    "shower cooling",
+    "cold bathroom",
+    "frozen bathroom"
+  ],
+  "shapes": [{ "part": "shower-beside" }, { "part": "badge-snow", "clear": 0, "move": [-4.5, 0] }]
+}

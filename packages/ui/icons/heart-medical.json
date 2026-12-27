@@ -1,0 +1,14 @@
+{
+  "id": "heart-medical",
+  "title": "Heart with medical cross",
+  "category": "favorites",
+  "tags": [
+    "medical like",
+    "health like",
+    "like for patients",
+    "emergency like",
+    "medical love",
+    "health love"
+  ],
+  "shapes": [{ "part": "heart" }, { "part": "badge-medical" }]
+}

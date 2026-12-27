@@ -1,7 +1,7 @@
 {
   "id": "cloud-lock",
   "title": "Cloud with lock",
-  "category": "connectivity",
+  "category": "cloud",
   "tags": ["private cloud", "encrypted storage", "secure hosting", "cloud security"],
   "shapes": [
     {

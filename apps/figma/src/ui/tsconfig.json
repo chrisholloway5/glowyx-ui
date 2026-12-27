@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    // The window is a page.
+    "lib": ["ES2022", "DOM", "DOM.Iterable"]
+  },
+  "include": ["."],
+  "exclude": []
+}

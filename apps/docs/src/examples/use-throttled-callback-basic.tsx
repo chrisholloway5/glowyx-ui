@@ -35,7 +35,9 @@ export default function UseThrottledCallbackBasic() {
       </Slider>
       <div className="flex items-baseline justify-between gap-4 rounded-lg border border-border p-4">
         <p className="text-sm">Dinner for {offer.guests}</p>
-        <p className="font-semibold text-2xl tabular-nums">{euros.format(priceOf(offer.guests))}</p>
+        <p className="font-semibold text-2xl tabular-nums" suppressHydrationWarning>
+          {euros.format(priceOf(offer.guests))}
+        </p>
       </div>
       <p className="text-muted-foreground text-sm">Prices asked for: {offer.asked}</p>
     </div>

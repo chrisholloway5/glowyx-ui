@@ -1,0 +1,14 @@
+{
+  "id": "air-conditioner-check",
+  "title": "Air conditioner with check",
+  "category": "appliances",
+  "tags": [
+    "air conditioning done",
+    "approved air conditioning",
+    "confirmed air conditioning",
+    "air conditioning complete",
+    "cooling done",
+    "approved cooling"
+  ],
+  "shapes": [{ "part": "air-conditioner" }, { "part": "badge-check" }]
+}

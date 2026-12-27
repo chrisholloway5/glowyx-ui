@@ -1,0 +1,8 @@
+{
+  "id": "tree",
+  "title": "Tree",
+  "category": "plants",
+  "names": ["tree", "forest"],
+  "shapes": [{ "part": "tree" }],
+  "badges": ["plus", "check", "x", "alert", "leaf", "heart", "flame", "star", "home"]
+}

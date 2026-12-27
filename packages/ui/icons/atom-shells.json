@@ -1,0 +1,14 @@
+{
+  "id": "atom-shells",
+  "title": "Electron shells",
+  "category": "science",
+  "tags": ["bohr model", "orbits", "nucleus", "physics"],
+  "shapes": [
+    { "role": "line", "circle": [12, 12, 8.25] },
+    { "role": "line", "circle": [12, 12, 4.5] },
+    { "role": "dot", "circle": [12, 12, 1.5] },
+    { "role": "dot", "circle": [12, 3.75, 1.75] },
+    { "role": "dot", "circle": [12, 20.25, 1.75] },
+    { "role": "dot", "circle": [16.5, 12, 1.75] }
+  ]
+}

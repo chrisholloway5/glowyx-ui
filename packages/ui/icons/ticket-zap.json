@@ -1,0 +1,17 @@
+{
+  "id": "ticket-zap",
+  "title": "Ticket with bolt",
+  "category": "travel",
+  "tags": [
+    "fast ticket",
+    "instant ticket",
+    "ticket power",
+    "ticket automation",
+    "fast admission",
+    "instant admission"
+  ],
+  "shapes": [
+    { "part": "ticket-stub" },
+    { "part": "badge-bolt", "inside": true, "move": [-6, -6.75] }
+  ]
+}

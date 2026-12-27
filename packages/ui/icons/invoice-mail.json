@@ -1,0 +1,14 @@
+{
+  "id": "invoice-mail",
+  "title": "Invoice with envelope",
+  "category": "billing",
+  "tags": [
+    "bill by mail",
+    "email bill",
+    "bill newsletter",
+    "send bill by post",
+    "invoice by mail",
+    "email invoice"
+  ],
+  "shapes": [{ "part": "invoice-beside" }, { "part": "badge-mail" }]
+}

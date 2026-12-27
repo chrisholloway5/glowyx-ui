@@ -1,0 +1,14 @@
+{
+  "id": "thermostat-up",
+  "title": "Thermostat with arrow up",
+  "category": "appliances",
+  "tags": [
+    "upload thermostat",
+    "thermostat up",
+    "send thermostat",
+    "raise thermostat",
+    "upload room temperature",
+    "room temperature up"
+  ],
+  "shapes": [{ "part": "thermostat" }, { "part": "badge-arrow-up" }]
+}

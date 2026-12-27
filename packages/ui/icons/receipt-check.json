@@ -1,0 +1,14 @@
+{
+  "id": "receipt-check",
+  "title": "Receipt with check",
+  "category": "billing",
+  "tags": [
+    "receipt done",
+    "approved receipt",
+    "confirmed receipt",
+    "receipt complete",
+    "proof of purchase done",
+    "approved proof of purchase"
+  ],
+  "shapes": [{ "part": "receipt" }, { "part": "badge-check" }]
+}

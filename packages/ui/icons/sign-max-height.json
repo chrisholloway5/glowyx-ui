@@ -1,0 +1,11 @@
+{
+  "id": "sign-max-height",
+  "title": "Height limit",
+  "category": "roads",
+  "tags": ["low bridge", "road sign", "traffic sign", "driving", "prohibited"],
+  "shapes": [
+    { "part": "disc" },
+    { "role": "dot", "points": [[8.25, 5.75], [15.75, 5.75], [12, 9.75]], "close": true },
+    { "role": "dot", "points": [[8.25, 18.25], [15.75, 18.25], [12, 14.25]], "close": true }
+  ]
+}

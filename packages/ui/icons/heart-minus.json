@@ -1,0 +1,14 @@
+{
+  "id": "heart-minus",
+  "title": "Heart with minus",
+  "category": "favorites",
+  "tags": [
+    "remove like",
+    "take away like",
+    "fewer like",
+    "less like",
+    "remove love",
+    "take away love"
+  ],
+  "shapes": [{ "part": "heart" }, { "part": "badge-minus" }]
+}

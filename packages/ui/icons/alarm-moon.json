@@ -1,0 +1,14 @@
+{
+  "id": "alarm-moon",
+  "title": "Alarm clock with moon",
+  "category": "time",
+  "tags": [
+    "alarm at night",
+    "night alarm",
+    "sleeping alarm",
+    "alarm do not disturb",
+    "wake-up call at night",
+    "night wake-up call"
+  ],
+  "shapes": [{ "part": "alarm" }, { "part": "badge-moon" }]
+}

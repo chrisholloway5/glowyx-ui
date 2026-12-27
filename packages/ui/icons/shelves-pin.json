@@ -1,0 +1,17 @@
+{
+  "id": "shelves-pin",
+  "title": "Shelves with map pin",
+  "category": "logistics",
+  "tags": [
+    "shelf location",
+    "shelf place",
+    "nearby shelf",
+    "track shelf",
+    "stock location",
+    "stock place"
+  ],
+  "shapes": [
+    { "part": "shelves-beside" },
+    { "part": "badge-pin", "clear": 0, "move": [-1.5, -13.5] }
+  ]
+}

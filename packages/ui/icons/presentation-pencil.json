@@ -1,0 +1,14 @@
+{
+  "id": "presentation-pencil",
+  "title": "Presentation edit",
+  "category": "work",
+  "tags": [
+    "edit slides",
+    "change slides",
+    "rename slides",
+    "write slides",
+    "edit pitch",
+    "change pitch"
+  ],
+  "shapes": [{ "part": "board" }, { "part": "badge-pencil", "inside": true, "move": [-6.75, -9] }]
+}

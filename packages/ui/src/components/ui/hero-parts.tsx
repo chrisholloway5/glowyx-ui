@@ -1,6 +1,6 @@
 import { forwardRef, type JSX } from "react";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
-import { textClasses } from "../../lib/type-classes.js";
+import { scriptRoom, textClasses } from "../../lib/type-classes.js";
 
 /**
  * The parts read the Hero's align, size and tone from its data attributes through `group/hero`, not
@@ -27,9 +27,9 @@ export type HeroProps = PartProps<"section"> & HeroOwnProps;
 const tones: Readonly<Record<NonNullable<HeroOwnProps["tone"]>, string>> = {
   default: "",
   muted: "bg-muted/50",
-  inverse: "dark bg-card text-foreground",
+  inverse: "dark bg-card text-foreground [print-color-adjust:exact]",
   // Its ground shows until the picture is there, and when it never comes.
-  "over-media": "dark bg-background text-foreground",
+  "over-media": "dark bg-background text-foreground [print-color-adjust:exact]",
 };
 
 /**
@@ -60,9 +60,14 @@ export const Hero = forwardRef<HTMLElement, HeroProps>(function Hero(
   ref,
 ) {
   const inner = [
-    "mx-auto grid w-full max-w-6xl grow grid-cols-[minmax(0,1fr)] content-center items-center gap-x-12 gap-y-10",
-    "[--glowyx-hero-gutter:1rem] px-(--glowyx-hero-gutter) pb-(--glowyx-hero-below) @2xl:[--glowyx-hero-gutter:2rem]",
+    "mx-auto grid w-full grow grid-cols-[minmax(0,1fr)] content-center items-center gap-x-12 gap-y-10",
+    // Container's width and margins, by the window as there, so that the words begin below the site's logo.
+    "max-w-[calc(var(--glowyx-width-page,72rem)+2*var(--glowyx-hero-gutter))] px-(--glowyx-hero-gutter) pb-(--glowyx-hero-below)",
+    "[--glowyx-hero-gutter:var(--glowyx-pad-page,1rem)] sm:[--glowyx-hero-gutter:var(--glowyx-pad-page,1.5rem)] lg:[--glowyx-hero-gutter:var(--glowyx-pad-page,2rem)]",
     spaces[size],
+    // A Section on the same ground brings the space between the two.
+    tone === "default" &&
+      "group-has-[+[data-slot=section][data-tone=default]:not([data-separate])]/hero:[--glowyx-hero-below:0px] @2xl:group-has-[+[data-slot=section][data-tone=default]:not([data-separate])]/hero:[--glowyx-hero-below:0px] @5xl:group-has-[+[data-slot=section][data-tone=default]:not([data-separate])]/hero:[--glowyx-hero-below:0px]",
     // In a hero as high as the window the rows share the height, so that the picture reaches the edge.
     "has-[>[data-slot=hero-media][data-bleed=bottom]]:content-stretch",
     // Sizes for the whole width would break words of ten letters in half of it. Up to this one 13 fit.
@@ -73,7 +78,8 @@ export const Hero = forwardRef<HTMLElement, HeroProps>(function Hero(
     "section",
     "hero",
     // Clip, not hidden: a hidden overflow would hold what is sticky inside.
-    `group/hero @container relative isolate flex w-full scroll-mt-[var(--glowyx-inset-top,0px)] flex-col overflow-clip ${
+    // And all text in it takes this over: a word that is longer than its line breaks.
+    `group/hero wrap-break-word @container relative isolate flex w-full scroll-mt-[max(0px,var(--glowyx-inset-top,0px)-var(--glowyx-kept-top,0px))] flex-col overflow-clip ${
       height === "screen" ? "min-h-[calc(100svh-var(--glowyx-inset-top,0px))]" : ""
     } ${tones[tone]}`,
     {
@@ -171,12 +177,13 @@ export const HeroTitle = forwardRef<HTMLElement, HeroTitleProps>(function HeroTi
     headings[headingLevel] ?? "h1",
     "hero-title",
     [
-      "wrap-break-word max-w-full text-balance font-[number:var(--glowyx-heading-weight,800)] tracking-[-0.02em] not-first:mt-3",
+      "wrap-break-word max-w-full text-balance font-[number:var(--glowyx-heading-weight,800)] tracking-[calc(-0.02em*var(--glowyx-text-tracking,1))] not-first:mt-3",
+      scriptRoom,
       // Only long words are cut, and only by browsers that can be told so: the others would cut any.
       "[hyphenate-limit-chars:14_6_6] supports-[hyphenate-limit-chars:14]:hyphens-auto",
-      "text-[length:calc(clamp(2.25rem,1.57rem_+_3.4cqi,var(--glowyx-hero-title-max,3.75rem))*var(--glowyx-type-scale,1)*var(--glowyx-type-base,1))] leading-[1.08]",
-      "group-data-[size=sm]/hero:text-[length:calc(clamp(1.875rem,1.59rem_+_1.42cqi,2.5rem)*var(--glowyx-type-scale,1)*var(--glowyx-type-base,1))] group-data-[size=sm]/hero:leading-[1.15]",
-      "group-data-[size=lg]/hero:text-[length:calc(clamp(2.5rem,1.44rem_+_5.3cqi,var(--glowyx-hero-title-max,5.25rem))*var(--glowyx-type-scale,1)*var(--glowyx-type-base,1))] group-data-[size=lg]/hero:leading-[1.03]",
+      "text-[length:calc(clamp(2.25rem,1.57rem_+_3.4cqi,var(--glowyx-hero-title-max,3.75rem))*var(--glowyx-type-scale,1)*var(--glowyx-type-base,1))] leading-[calc(1.08+var(--glowyx-text-leading-extra,var(--glowyx-script-room,0)))]",
+      "group-data-[size=sm]/hero:text-[length:calc(clamp(1.875rem,1.59rem_+_1.42cqi,2.5rem)*var(--glowyx-type-scale,1)*var(--glowyx-type-base,1))] group-data-[size=sm]/hero:leading-[calc(1.15+var(--glowyx-text-leading-extra,var(--glowyx-script-room,0)))]",
+      "group-data-[size=lg]/hero:text-[length:calc(clamp(2.5rem,1.44rem_+_5.3cqi,var(--glowyx-hero-title-max,5.25rem))*var(--glowyx-type-scale,1)*var(--glowyx-type-base,1))] group-data-[size=lg]/hero:leading-[calc(1.03+var(--glowyx-text-leading-extra,var(--glowyx-script-room,0)))]",
     ].join(" "),
     props,
     ref,
@@ -204,7 +211,12 @@ export const HeroActions = forwardRef<HTMLElement, HeroActionsProps>(
     return usePart(
       "div",
       "hero-actions",
-      "@container flex w-full min-w-0 flex-wrap items-center gap-3 not-first:mt-8 @max-[25rem]:*:w-full group-data-[align=center]/hero:justify-center",
+      [
+        "@container flex w-full min-w-0 flex-wrap items-center gap-3 not-first:mt-8 @max-[25rem]:*:w-full group-data-[align=center]/hero:justify-center",
+        // A long label, or large text, takes two lines there: a button that can't break would lose the end of it.
+        "@max-[25rem]:[&>.glowyx:not([data-slot=icon-button])]:h-auto @max-[25rem]:[&>.glowyx:not([data-slot=icon-button])]:min-h-(--glowyx-control-lg,--spacing(11)) @max-[25rem]:[&>.glowyx:not([data-slot=icon-button])]:max-w-full",
+        "@max-[25rem]:[&>.glowyx:not([data-slot=icon-button])]:whitespace-normal @max-[25rem]:[&>.glowyx:not([data-slot=icon-button])]:wrap-anywhere @max-[25rem]:[&>.glowyx:not([data-slot=icon-button])]:py-2 @max-[25rem]:[&>.glowyx:not([data-slot=icon-button])]:text-center",
+      ].join(" "),
       props,
       ref,
     );
@@ -233,8 +245,8 @@ export type HeroMediaProps = PartProps<"div"> & HeroMediaOwnProps;
 
 const bleeds: Readonly<Record<NonNullable<HeroMediaOwnProps["bleed"]>, string>> = {
   none: "",
-  // The space at the side, and what a wide Hero has beyond its content's 72rem.
-  end: "me-[calc(max(0px,(100cqi-72rem)/2)*-1-var(--glowyx-hero-gutter,0px))]",
+  // The space at the side, or what a wide Hero has beyond its content where that is more.
+  end: "me-[calc(-1*max(var(--glowyx-hero-gutter,0px),(100cqi-var(--glowyx-width-page,72rem))/2))]",
   bottom: "-mb-(--glowyx-hero-below,0px) self-end",
 };
 

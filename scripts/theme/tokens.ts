@@ -72,6 +72,8 @@ export interface Token {
   edge?: readonly string[];
   utility?: false;
   switch?: true;
+  /** Of a component's own: the `data-slot` of each part that it changes. */
+  parts?: readonly string[];
 }
 
 export interface TokenGroup {
@@ -153,13 +155,16 @@ export function componentGroups(items: readonly Item[]): TokenGroup[] {
   return items.flatMap((item) => {
     const variables = "variables" in item ? (item.variables ?? []) : [];
     if (variables.length === 0) return [];
-    const tokens = variables.map(({ name, type = "size", default: derives, description }) => ({
-      name: name.slice(2),
-      group: item.id,
-      type,
-      description,
-      derives,
-    }));
+    const tokens = variables.map(
+      ({ name, type = "size", default: derives, description, part = item.id }) => ({
+        name: name.slice(2),
+        group: item.id,
+        type,
+        description,
+        derives,
+        parts: [part].flat(),
+      }),
+    );
     const { id, title } = item;
     return [{ id, title, description: `Set by ${title}.`, tokens, utilities: {} }];
   });
@@ -287,7 +292,8 @@ function checkToken(
 ) {
   const { name, group, type, description, light, dark, value, derives, theme, wireframe } = token;
   for (const key of Object.keys(token)) {
-    if (!["name", "group", ...own].includes(key)) say(`has a "${key}", which nothing reads`);
+    if (!["name", "group", ...own, ...(fromEntry ? ["parts"] : [])].includes(key))
+      say(`has a "${key}", which nothing reads`);
   }
   if (!tokenTypes.includes(type)) say(`is of the type "${type}", and there is none by that name`);
   if (!description?.endsWith(".")) say("has no sentence on what it is for, with a full stop");

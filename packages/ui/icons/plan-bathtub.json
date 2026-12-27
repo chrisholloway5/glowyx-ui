@@ -1,0 +1,11 @@
+{
+  "id": "plan-bathtub",
+  "title": "Bathtub on a plan",
+  "category": "construction",
+  "tags": ["floor plan", "architect", "bathroom", "tub"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 5.25, 19.5, 13.5, 1] },
+    { "role": "cut", "rect": [5.25, 8.25, 13.5, 7.5, 3.75] },
+    { "role": "dot", "circle": [9, 12, 1.25] }
+  ]
+}

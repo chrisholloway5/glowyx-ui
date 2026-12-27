@@ -1,0 +1,14 @@
+{
+  "id": "drive-alert",
+  "title": "Drive with alert",
+  "category": "hardware",
+  "tags": [
+    "hard drive warning",
+    "hard drive problem",
+    "hard drive error",
+    "check hard drive",
+    "disk warning",
+    "disk problem"
+  ],
+  "shapes": [{ "part": "drive-beside" }, { "part": "badge-alert" }]
+}

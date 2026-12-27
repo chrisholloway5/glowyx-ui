@@ -1,0 +1,14 @@
+{
+  "id": "parking-zap",
+  "title": "Parking with bolt",
+  "category": "roads",
+  "tags": [
+    "fast parking lot",
+    "instant parking lot",
+    "parking lot power",
+    "parking lot automation",
+    "fast car park",
+    "instant car park"
+  ],
+  "shapes": [{ "part": "parking" }, { "part": "badge-bolt" }]
+}

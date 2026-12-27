@@ -1,0 +1,17 @@
+{
+  "id": "sneaker-heart",
+  "title": "Sneaker with heart",
+  "category": "fashion",
+  "tags": [
+    "loved shoe",
+    "liked shoe",
+    "shoe wishlist",
+    "health shoe",
+    "loved trainers",
+    "liked trainers"
+  ],
+  "shapes": [
+    { "part": "sneaker-beside" },
+    { "part": "badge-heart", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "wardrobe-home",
+  "title": "Wardrobe with house",
+  "category": "furniture",
+  "tags": [
+    "home closet",
+    "closet at home",
+    "household closet",
+    "house closet",
+    "home wardrobe",
+    "wardrobe at home"
+  ],
+  "shapes": [{ "part": "wardrobe" }, { "part": "badge-home" }]
+}

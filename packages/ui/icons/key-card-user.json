@@ -1,0 +1,14 @@
+{
+  "id": "key-card-user",
+  "title": "Key card with person",
+  "category": "travel",
+  "tags": [
+    "my key card",
+    "assigned key card",
+    "key card owner",
+    "personal key card",
+    "my hotel key",
+    "assigned hotel key"
+  ],
+  "shapes": [{ "part": "key-card" }, { "part": "badge-user" }]
+}

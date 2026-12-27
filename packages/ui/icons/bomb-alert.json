@@ -1,0 +1,14 @@
+{
+  "id": "bomb-alert",
+  "title": "Bomb with alert",
+  "category": "games",
+  "tags": [
+    "bomb warning",
+    "bomb problem",
+    "bomb error",
+    "check bomb",
+    "explosion warning",
+    "explosion problem"
+  ],
+  "shapes": [{ "part": "bomb" }, { "part": "badge-alert" }]
+}

@@ -1,0 +1,8 @@
+{
+  "id": "palette",
+  "title": "Palette",
+  "category": "design",
+  "names": ["colors", "theme"],
+  "shapes": [{ "part": "palette" }],
+  "badges": ["plus", "check", "x", "alert", "pencil", "star", "sparkle", "heart", "sync"]
+}

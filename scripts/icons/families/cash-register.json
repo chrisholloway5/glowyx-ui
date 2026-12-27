@@ -1,0 +1,23 @@
+{
+  "id": "cash-register",
+  "title": "Cash register",
+  "category": "payments",
+  "names": ["checkout", "till"],
+  "shapes": [{ "part": "cash-register" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "minus",
+    "search",
+    "dollar",
+    "clock",
+    "user",
+    "lock",
+    "sync",
+    "cog",
+    "percent",
+    "off"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "beer-x",
+  "title": "Beer mug with cross",
+  "category": "drinks",
+  "tags": ["delete beer", "cancel beer", "beer failed", "close beer", "delete pub", "cancel pub"],
+  "shapes": [{ "part": "beer-beside" }, { "part": "badge-cross" }]
+}

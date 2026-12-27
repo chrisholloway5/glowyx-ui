@@ -1,0 +1,14 @@
+{
+  "id": "wardrobe-minus",
+  "title": "Wardrobe with minus",
+  "category": "furniture",
+  "tags": [
+    "remove closet",
+    "take away closet",
+    "fewer closet",
+    "less closet",
+    "remove wardrobe",
+    "take away wardrobe"
+  ],
+  "shapes": [{ "part": "wardrobe" }, { "part": "badge-minus" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "keyboard-alert",
+  "title": "Keyboard with alert",
+  "category": "devices",
+  "tags": [
+    "keyboard warning",
+    "keyboard problem",
+    "keyboard error",
+    "check keyboard",
+    "typing warning",
+    "typing problem"
+  ],
+  "shapes": [{ "part": "keyboard" }, { "part": "badge-alert" }]
+}

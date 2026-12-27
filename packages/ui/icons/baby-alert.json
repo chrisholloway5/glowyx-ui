@@ -1,0 +1,14 @@
+{
+  "id": "baby-alert",
+  "title": "Baby with alert",
+  "category": "people",
+  "tags": [
+    "baby warning",
+    "baby problem",
+    "baby error",
+    "check baby",
+    "infant warning",
+    "infant problem"
+  ],
+  "shapes": [{ "part": "baby-beside" }, { "part": "badge-alert" }]
+}

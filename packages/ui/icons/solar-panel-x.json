@@ -1,0 +1,14 @@
+{
+  "id": "solar-panel-x",
+  "title": "Solar panel with cross",
+  "category": "energy",
+  "tags": [
+    "delete solar power",
+    "cancel solar power",
+    "solar power failed",
+    "close solar power",
+    "delete photovoltaic",
+    "cancel photovoltaic"
+  ],
+  "shapes": [{ "part": "solar-panel" }, { "part": "badge-cross" }]
+}

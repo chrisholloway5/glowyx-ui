@@ -1,0 +1,13 @@
+{
+  "id": "handcuffs",
+  "title": "Handcuffs",
+  "category": "security",
+  "tags": ["arrest", "police", "crime", "custody"],
+  "shapes": [
+    { "role": "line", "circle": [12, 4.25, 4.25], "turn": [45, 12, 12] },
+    { "role": "line", "circle": [12, 19.75, 4.25], "turn": [45, 12, 12] },
+    { "role": "dot", "rect": [9, 8.25, 6, 2.25, 0.75], "turn": [45, 12, 12] },
+    { "role": "dot", "rect": [9, 13.5, 6, 2.25, 0.75], "turn": [45, 12, 12] },
+    { "role": "line", "line": [12, 8.5, 12, 15.5], "turn": [45, 12, 12] }
+  ]
+}

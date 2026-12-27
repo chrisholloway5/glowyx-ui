@@ -1,0 +1,17 @@
+{
+  "id": "credit-card-minus",
+  "title": "Credit card with minus",
+  "category": "payments",
+  "tags": [
+    "debit",
+    "remove bank card",
+    "take away bank card",
+    "fewer bank card",
+    "less bank card",
+    "remove payment card",
+    "account",
+    "withdraw",
+    "direct"
+  ],
+  "shapes": [{ "part": "card" }, { "part": "badge-minus" }]
+}

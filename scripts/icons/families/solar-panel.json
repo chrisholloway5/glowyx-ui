@@ -1,0 +1,8 @@
+{
+  "id": "solar-panel",
+  "title": "Solar panel",
+  "category": "energy",
+  "names": ["solar power", "photovoltaic"],
+  "shapes": [{ "part": "solar-panel" }],
+  "badges": ["plus", "check", "x", "alert", "zap", "search", "leaf", "clock", "down", "lock", "up"]
+}

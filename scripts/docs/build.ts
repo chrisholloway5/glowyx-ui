@@ -1,6 +1,7 @@
 /**
  * Builds the docs site end to end: the package, the registry into apps/docs/public/r, the other
- * files beside it, then the static Next.js export in apps/docs/out. Environment:
+ * files beside it, the whole templates as sites of their own, then the static Next.js export in
+ * apps/docs/out, into which those go. Environment:
  *   DOCS_BASE_PATH     URL prefix of the site (default "": the site has an address of its own)
  *   REGISTRY_BASE_URL  absolute URL the registry items point at (default http://localhost:4320)
  *   NPM_VERSION, NPM_EXPORTS  what npm has today (scripts/docs/ask-npm.ts); without them, everything
@@ -17,10 +18,12 @@ import { join } from "node:path";
 import type { Item } from "../../apps/docs/src/content/item.ts";
 import { SITE_URL } from "../../apps/docs/src/content/site.ts";
 import { blockFiles, loadLibrary } from "../items/library.ts";
+import { templatesIn } from "../templates/files.ts";
 import { siteProblems, siteSettings } from "./deployed.ts";
 import { foundProblems } from "./found.ts";
 import { guideTwins } from "./guide-twins.ts";
-import { madeUpLinks } from "./made-up-links.ts";
+import { buildLive, putLive, putZips } from "./live-templates.ts";
+import { madeUpLinks, sectionsOn } from "./made-up-links.ts";
 import { removeSegments } from "./remove-segments.ts";
 import { searchProblems } from "./search-links.ts";
 import { writeShares } from "./share.ts";
@@ -48,8 +51,17 @@ run(process.execPath, [
   "--out",
   "apps/docs/public",
 ]);
+// The site's own build writes these lists too, but words.json is made of one of them, and a fresh checkout has none.
+run(process.execPath, [join(repo, "scripts", "docs", "write-pages.ts")]);
 run(process.execPath, [join(repo, "scripts", "docs", "write-assets.ts")]);
 const library = await loadLibrary();
+// Each template is a site of its own. They come first, because a mistake in one shows sooner than in ours.
+const templates = templatesIn(library);
+const began = performance.now();
+const built = await buildLive(library, templates);
+console.log(
+  `\ntemplates: ${built.length} of ${templates.length} built in ${((performance.now() - began) / 1000).toFixed(1)} s`,
+);
 // From the pictures that are there, so after them; without one a page has the site's own image.
 const shares = await writeShares(library.items);
 console.log(`share images: ${shares.written} drawn, ${shares.removed} removed`);
@@ -57,8 +69,12 @@ run("npm", ["run", "build", "-w", "docs"]);
 // Out of the finished pages, so after them.
 console.log(`\nguides as Markdown: ${await guideTwins(out)}`);
 
+putLive(out, templates);
+// After the templates are in, because their links fetch nothing ahead either.
 const { files, bytes } = await removeSegments(out);
 console.log(`\nremoved ${files} files that no link fetches, ${(bytes / 1e6).toFixed(1)} MB`);
+const zipped = putZips(out, templates);
+console.log(`templates: ${templates.length} live, ${zipped.length} to download`);
 
 // What the pictures were made of, for the next run of their scripts.
 for (const folder of ["pictures", "share"]) {
@@ -72,8 +88,15 @@ const examplesOf = (item: Item) => [
     existsSync(join(repo, path)),
   ),
 ];
+/** A section's own files, and those of all that its stage draws around it. */
+const filesOf = (id: string) => {
+  const stage = `apps/docs/src/stages/${id}.tsx`;
+  if (!existsSync(join(repo, stage))) return blockFiles(library, id);
+  const drawn = new Set([id, ...sectionsOn(library.read(stage))]);
+  return [stage, ...[...drawn].flatMap((one) => blockFiles(library, one))];
+};
 const madeUp = madeUpLinks(library.items, (item) =>
-  (item.kind === "block" ? blockFiles(library, item.id) : examplesOf(item)).map(library.read),
+  (item.kind === "block" ? filesOf(item.id) : examplesOf(item)).map(library.read),
 );
 // The table of props leads to a control, and the panel unfolds the part that it stands in.
 const allowed = (page: string) => [...madeUp(page), /^#control-/];

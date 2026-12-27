@@ -1,0 +1,17 @@
+{
+  "id": "circle-message",
+  "title": "Circle with speech bubble",
+  "category": "shapes",
+  "tags": [
+    "round comment",
+    "round chat",
+    "round feedback",
+    "discuss round",
+    "circle comment",
+    "circle chat"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-message", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

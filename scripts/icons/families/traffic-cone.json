@@ -1,0 +1,18 @@
+{
+  "id": "traffic-cone",
+  "title": "Traffic cone",
+  "category": "roads",
+  "names": ["roadworks", "under construction"],
+  "shapes": [{ "part": "traffic-cone" }],
+  "badges": ["plus", "check", "x", "alert", "pin", "search", "info", "clock"],
+  "own": {
+    "plus": { "category": "roads" },
+    "check": { "category": "roads" },
+    "x": { "category": "roads" },
+    "alert": { "category": "roads" },
+    "pin": { "category": "roads" },
+    "search": { "category": "roads" },
+    "info": { "category": "roads" },
+    "clock": { "category": "roads" }
+  }
+}

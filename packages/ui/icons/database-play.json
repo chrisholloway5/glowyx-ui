@@ -1,0 +1,14 @@
+{
+  "id": "database-play",
+  "title": "Database with play",
+  "category": "data",
+  "tags": [
+    "start records",
+    "run records",
+    "play records",
+    "resume records",
+    "start storage",
+    "run storage"
+  ],
+  "shapes": [{ "part": "database" }, { "part": "badge-play" }]
+}

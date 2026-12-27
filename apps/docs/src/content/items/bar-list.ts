@@ -185,4 +185,25 @@ export default {
     limit: 3_500,
     why: "Ranking, shares, changes, links, a filter, folding and gliding are its own: it has no axis and takes only the figure from the shared parts.",
   },
+  variables: [
+    {
+      name: "--glowyx-bar-list-height",
+      default: "2.25rem",
+      description: "The least height of a row.",
+      part: "bar-list-row",
+    },
+    {
+      name: "--glowyx-bar-list-gap",
+      default: "0.25rem",
+      description: "The space between two rows.",
+      part: "bar-list-list",
+    },
+    {
+      name: "--glowyx-bar-list-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 0.875)",
+      description: "The corner of a bar, and of its row under the keyboard.",
+      part: ["bar-list-row", "bar-list-bar"],
+    },
+  ],
 } as const satisfies Item;

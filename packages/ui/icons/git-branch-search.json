@@ -1,0 +1,14 @@
+{
+  "id": "git-branch-search",
+  "title": "Git branch search",
+  "category": "development",
+  "tags": [
+    "find branch",
+    "look for branch",
+    "browse branch",
+    "branch lookup",
+    "find version control",
+    "look for version control"
+  ],
+  "shapes": [{ "part": "git-branch" }, { "part": "badge-search" }]
+}

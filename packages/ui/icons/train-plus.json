@@ -1,0 +1,7 @@
+{
+  "id": "train-plus",
+  "title": "Train with plus",
+  "category": "rail",
+  "tags": ["add train", "new train", "create train", "extra train", "add railway", "new railway"],
+  "shapes": [{ "part": "train" }, { "part": "badge-plus" }]
+}

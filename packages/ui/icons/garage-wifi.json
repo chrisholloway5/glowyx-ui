@@ -1,0 +1,17 @@
+{
+  "id": "garage-wifi",
+  "title": "Garage with wireless signal",
+  "category": "buildings",
+  "tags": [
+    "wireless garage",
+    "connected garage",
+    "smart garage",
+    "garage online",
+    "wireless carport",
+    "connected carport"
+  ],
+  "shapes": [
+    { "part": "garage-open" },
+    { "part": "badge-wifi", "inside": true, "move": [-6.75, -3] }
+  ]
+}

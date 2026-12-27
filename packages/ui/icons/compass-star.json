@@ -1,0 +1,14 @@
+{
+  "id": "compass-star",
+  "title": "Compass with star",
+  "category": "maps",
+  "tags": [
+    "favorite compass",
+    "featured compass",
+    "best compass",
+    "rate compass",
+    "favorite direction",
+    "featured direction"
+  ],
+  "shapes": [{ "part": "compass-beside" }, { "part": "badge-star" }]
+}

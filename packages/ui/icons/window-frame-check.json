@@ -1,0 +1,14 @@
+{
+  "id": "window-frame-check",
+  "title": "Window frame with check",
+  "category": "buildings",
+  "tags": [
+    "window done",
+    "approved window",
+    "confirmed window",
+    "window complete",
+    "glazing done",
+    "approved glazing"
+  ],
+  "shapes": [{ "part": "window-frame" }, { "part": "badge-check" }]
+}

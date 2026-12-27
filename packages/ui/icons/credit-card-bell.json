@@ -1,0 +1,14 @@
+{
+  "id": "credit-card-bell",
+  "title": "Credit card with bell",
+  "category": "payments",
+  "tags": [
+    "bank card reminder",
+    "bank card notification",
+    "bank card alarm",
+    "notify about bank card",
+    "payment card reminder",
+    "payment card notification"
+  ],
+  "shapes": [{ "part": "card" }, { "part": "badge-bell" }]
+}

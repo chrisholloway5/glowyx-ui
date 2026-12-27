@@ -1,0 +1,19 @@
+{
+  "id": "chimney-industry",
+  "title": "Industrial chimney",
+  "category": "manufacturing",
+  "tags": ["smoke", "emission", "pollution", "factory"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[5.25, 21.75, 0.75], [6.75, 9.75], [11.25, 9.75], [12.75, 21.75, 0.75]],
+      "close": true
+    },
+    { "role": "cut", "line": [6.25, 14.25, 11.75, 14.25] },
+    {
+      "role": "line",
+      "path": "M9 6.75C9 4.25 10.75 3 12.75 3c1.5 0 1.75 1.5 3.25 1.5 2 0 2.25-1.5 4.25-1.5"
+    },
+    { "role": "line", "line": [15.75, 21.75, 20.25, 21.75] }
+  ]
+}

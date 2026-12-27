@@ -1,0 +1,14 @@
+{
+  "id": "bag-lock",
+  "title": "Shopping bag with lock",
+  "category": "commerce",
+  "tags": [
+    "private purchase",
+    "locked purchase",
+    "protected purchase",
+    "secure purchase",
+    "private order",
+    "locked order"
+  ],
+  "shapes": [{ "part": "bag" }, { "part": "badge-lock" }]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "file-tif",
+  "title": "TIF file",
+  "category": "files",
+  "tags": ["picture", "scan", "print", "lossless"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["TIF", 12, 14.25] }]
+}

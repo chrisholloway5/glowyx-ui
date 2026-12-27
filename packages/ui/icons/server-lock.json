@@ -1,0 +1,14 @@
+{
+  "id": "server-lock",
+  "title": "Server with lock",
+  "category": "cloud",
+  "tags": [
+    "private host",
+    "locked host",
+    "protected host",
+    "secure host",
+    "private machine",
+    "locked machine"
+  ],
+  "shapes": [{ "part": "server" }, { "part": "badge-lock" }]
+}

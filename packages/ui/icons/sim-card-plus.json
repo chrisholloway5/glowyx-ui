@@ -1,0 +1,7 @@
+{
+  "id": "sim-card-plus",
+  "title": "SIM card with plus",
+  "category": "calls",
+  "tags": ["add sim", "new sim", "create sim", "extra sim", "add mobile plan", "new mobile plan"],
+  "shapes": [{ "part": "sim-card-beside" }, { "part": "badge-plus" }]
+}

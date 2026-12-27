@@ -1,0 +1,158 @@
+{
+  "id": "warning",
+  "title": "Warning",
+  "category": "status",
+  "names": ["warning"],
+  "shapes": [{ "part": "warning-sign" }],
+  "inside": [12, 14.25],
+  "badges": [
+    "zap",
+    "flame",
+    "snow",
+    "paw",
+    "car",
+    "bus",
+    "plane",
+    "user",
+    "eye",
+    "wifi",
+    "cog",
+    "drop",
+    "leaf",
+    "wrench",
+    "camera",
+    "lock",
+    "cloud",
+    "sun",
+    "dollar",
+    "mail",
+    "phone",
+    "code",
+    "scissors",
+    "school",
+    "medical",
+    "fuel",
+    "dumbbell",
+    "clock",
+    "globe",
+    "pin",
+    "trash",
+    "swap",
+    "sync",
+    "tree",
+    "home"
+  ],
+  "own": {
+    "zap": {
+      "title": "High voltage",
+      "tags": ["electric shock", "danger", "electricity", "power line"]
+    },
+    "flame": {
+      "title": "Flammable",
+      "tags": ["fire hazard", "burns", "danger of fire", "chemical"]
+    },
+    "snow": { "title": "Danger of ice", "tags": ["slippery", "frost", "cold", "winter road"] },
+    "paw": { "title": "Beware of the dog", "tags": ["guard dog", "animals", "wildlife", "pets"] },
+    "car": {
+      "title": "Traffic jam ahead",
+      "tags": ["queue", "congestion", "slow traffic", "accident"]
+    },
+    "bus": {
+      "title": "Buses crossing",
+      "tags": ["bus stop ahead", "school bus", "traffic", "road sign"]
+    },
+    "plane": { "title": "Low-flying aircraft", "tags": ["airport", "jets", "noise", "road sign"] },
+    "user": {
+      "title": "Pedestrians crossing",
+      "tags": ["people on the road", "walkers", "crosswalk", "slow down"]
+    },
+    "eye": {
+      "title": "Bright light",
+      "tags": ["laser", "optical radiation", "glare", "protect your eyes"]
+    },
+    "wifi": {
+      "title": "Radio waves",
+      "tags": ["radiation", "antenna", "transmitter", "radio field"]
+    },
+    "cog": { "title": "Moving parts", "tags": ["machine", "gears", "crush", "keep clear"] },
+    "drop": { "title": "Wet floor", "tags": ["slippery", "spill", "leak", "cleaning"] },
+    "leaf": {
+      "title": "Harmful to nature",
+      "tags": ["environment", "pollution", "toxic to fish", "chemical"]
+    },
+    "wrench": {
+      "title": "Work ahead",
+      "tags": ["road works", "maintenance", "repair", "under construction"]
+    },
+    "camera": {
+      "title": "Video surveillance",
+      "tags": ["cctv", "monitored", "recorded", "security camera"]
+    },
+    "lock": {
+      "title": "Security warning",
+      "tags": ["breach", "locked account", "risk", "protection"]
+    },
+    "cloud": {
+      "title": "Weather warning",
+      "tags": ["storm", "severe weather", "forecast", "alert"]
+    },
+    "sun": { "title": "Heat warning", "tags": ["heatwave", "sunburn", "uv", "hot day"] },
+    "dollar": { "title": "Fraud warning", "tags": ["scam", "money", "payment risk", "swindle"] },
+    "mail": {
+      "title": "Suspicious mail",
+      "tags": ["phishing", "spam", "fake sender", "email scam"]
+    },
+    "phone": {
+      "title": "Suspicious call",
+      "tags": ["phone scam", "spam call", "unknown caller", "fraud"]
+    },
+    "code": { "title": "Unsafe code", "tags": ["vulnerability", "exploit", "lint", "bug"] },
+    "scissors": { "title": "Sharp edges", "tags": ["cut", "blade", "injury", "careful"] },
+    "school": {
+      "title": "School ahead",
+      "tags": ["children crossing", "slow down", "pupils", "road sign"]
+    },
+    "medical": {
+      "title": "Health warning",
+      "tags": ["risk", "side effects", "hospital", "disease"]
+    },
+    "fuel": { "title": "Low fuel", "tags": ["tank nearly empty", "petrol", "gas", "range"] },
+    "dumbbell": { "title": "Heavy load", "tags": ["lift", "weight", "back injury", "two people"] },
+    "clock": {
+      "title": "Time is running out",
+      "tags": ["deadline", "last minutes", "session ending", "hurry"]
+    },
+    "globe": {
+      "title": "Travel warning",
+      "tags": ["unsafe region", "foreign office", "trip", "advice"]
+    },
+    "pin": {
+      "title": "Danger zone",
+      "tags": ["accident spot", "unsafe area", "avoid", "map warning"]
+    },
+    "trash": {
+      "title": "Hazardous waste",
+      "tags": ["dispose", "chemical", "special waste", "container"]
+    },
+    "swap": {
+      "title": "Two-way traffic",
+      "tags": ["oncoming traffic", "both directions", "road sign", "narrow road"]
+    },
+    "sync": {
+      "title": "Roundabout ahead",
+      "tags": ["traffic circle", "road sign", "give way", "junction"]
+    },
+    "cart": {
+      "title": "Recall of a product",
+      "tags": ["unsafe product", "shop", "return", "consumer"]
+    },
+    "tree": {
+      "title": "Falling branches",
+      "tags": ["forest", "storm damage", "trees", "footpath"]
+    },
+    "home": {
+      "title": "Unsafe building",
+      "tags": ["house", "do not enter", "collapse", "property"]
+    }
+  }
+}

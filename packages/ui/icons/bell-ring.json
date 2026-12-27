@@ -1,7 +1,7 @@
 {
   "id": "bell-ring",
   "title": "Ringing bell",
-  "category": "interface",
+  "category": "notifications",
   "tags": ["new notification", "alarm", "active", "sound"],
   "shapes": [
     { "part": "bell" },

@@ -1,0 +1,11 @@
+{
+  "id": "key-f12",
+  "title": "Key F12",
+  "category": "hardware",
+  "tags": ["f12", "function key", "keyboard shortcut", "press f12"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 2.25, 19.5, 15, 3] },
+    { "role": "line", "line": [5.25, 21.75, 18.75, 21.75] },
+    { "role": "cut", "letters": ["F12", 12, 6.75] }
+  ]
+}

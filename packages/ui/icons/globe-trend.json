@@ -1,0 +1,14 @@
+{
+  "id": "globe-trend",
+  "title": "Globe with line going up",
+  "category": "connectivity",
+  "tags": [
+    "website growth",
+    "rising website",
+    "website trend",
+    "website performance",
+    "internet growth",
+    "rising internet"
+  ],
+  "shapes": [{ "part": "globe" }, { "part": "badge-trend" }]
+}

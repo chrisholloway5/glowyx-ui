@@ -1,0 +1,28 @@
+{
+  "id": "list",
+  "title": "List",
+  "category": "text",
+  "names": ["list", "items"],
+  "mirror": true,
+  "shapes": [{ "part": "list" }],
+  "badges": [
+    "check",
+    "alert",
+    "pencil",
+    "minus",
+    "filter",
+    "search",
+    "sparkle",
+    "clock",
+    "sync",
+    "trash",
+    "book"
+  ],
+  "own": {
+    "trash": { "tags": ["delete several", "bulk delete", "remove many", "clear a list", "batch"] },
+    "book": {
+      "title": "Bibliography",
+      "tags": ["references", "reading list", "sources", "works cited", "literature"]
+    }
+  }
+}

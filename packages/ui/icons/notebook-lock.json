@@ -1,0 +1,14 @@
+{
+  "id": "notebook-lock",
+  "title": "Notebook with lock",
+  "category": "work",
+  "tags": [
+    "private journal",
+    "locked journal",
+    "protected journal",
+    "secure journal",
+    "private notes",
+    "locked notes"
+  ],
+  "shapes": [{ "part": "notebook" }, { "part": "badge-lock" }]
+}

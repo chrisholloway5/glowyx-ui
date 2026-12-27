@@ -1,0 +1,14 @@
+{
+  "id": "star-check",
+  "title": "Star with check",
+  "category": "favorites",
+  "tags": [
+    "favorite done",
+    "approved favorite",
+    "confirmed favorite",
+    "favorite complete",
+    "rating done",
+    "approved rating"
+  ],
+  "shapes": [{ "part": "star" }, { "part": "badge-check" }]
+}

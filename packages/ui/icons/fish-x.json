@@ -1,0 +1,15 @@
+{
+  "id": "fish-x",
+  "title": "Fish with cross",
+  "category": "animals",
+  "tags": [
+    "delete fish",
+    "cancel fish",
+    "fish failed",
+    "close fish",
+    "delete seafood",
+    "cancel seafood"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "fish" }, { "part": "badge-cross" }]
+}

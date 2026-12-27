@@ -167,4 +167,12 @@ export default {
     "The img keeps its alt while it loads, and nothing says “loading”: dozens of pictures would talk at once. When it can't be loaded, an image with the same name takes its place, and one without a name stays silent. What you put into fallback is read after that name, and a button in it can be pressed.",
   motion:
     "A picture that comes late fades in within 200 ms, and the shimmer runs until then. With reduced motion there is no fade, and the surface stands still.",
+  variables: [
+    {
+      name: "--glowyx-image-radius",
+      type: "radius",
+      default: "var(--glowyx-radius-media, calc(var(--radius) * 1.25))",
+      description: "The corner of a `rounded` one.",
+    },
+  ],
 } as const satisfies Item;

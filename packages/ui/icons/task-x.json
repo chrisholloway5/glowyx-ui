@@ -1,0 +1,14 @@
+{
+  "id": "task-x",
+  "title": "Task with cross",
+  "category": "work",
+  "tags": [
+    "delete task",
+    "cancel task",
+    "task failed",
+    "close task",
+    "delete to-do",
+    "cancel to-do"
+  ],
+  "shapes": [{ "part": "task" }, { "part": "badge-cross" }]
+}

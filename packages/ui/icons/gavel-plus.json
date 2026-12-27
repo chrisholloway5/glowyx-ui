@@ -1,0 +1,17 @@
+{
+  "id": "gavel-plus",
+  "title": "Gavel with plus",
+  "category": "law",
+  "tags": [
+    "add auction",
+    "new auction",
+    "create auction",
+    "extra auction",
+    "add verdict",
+    "new verdict"
+  ],
+  "shapes": [
+    { "part": "gavel" },
+    { "part": "badge-plus", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

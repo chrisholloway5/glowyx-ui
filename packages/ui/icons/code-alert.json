@@ -1,0 +1,14 @@
+{
+  "id": "code-alert",
+  "title": "Code with alert",
+  "category": "development",
+  "tags": [
+    "code warning",
+    "code problem",
+    "code error",
+    "check code",
+    "source warning",
+    "source problem"
+  ],
+  "shapes": [{ "part": "code-beside" }, { "part": "badge-alert" }]
+}
