@@ -1,20 +1,29 @@
 "use client";
 
-import { parseDashboardState, useDashboardState } from "glowyx-ui";
+import { describeDashboardState, parseDashboardState, useDashboardState } from "glowyx-ui";
 
 const options = {
-  schema: {
-    team: { kind: "options", values: ["north", "south"], label: "Team" },
-    total: { kind: "number", label: "Total" },
-  },
+  fields: [
+    {
+      id: "team",
+      label: "Team",
+      kind: "choice",
+      options: [
+        { value: "north", label: "North" },
+        { value: "south", label: "South" },
+      ],
+    },
+    { id: "total", label: "Total", kind: "number" },
+  ],
 } as const;
 
-/** What a server gets from the link, here written out. */
-const link = "?period=last-90-days&team=north&total=>100";
+/** What a server gets from the link, here written out. The team "east" is gone. */
+const link = "?period=last-90-days&team=north,east&total=>100";
 
 export default function UseDashboardStateServer() {
-  // The same function reads the link in your server code, before anything is drawn.
+  // The same functions read the link in your server code, before anything is drawn.
   const read = parseDashboardState(link, options);
+  const title = describeDashboardState(read, options);
   const state = useDashboardState({ ...options, store: "memory", initial: link });
 
   return (
@@ -26,19 +35,24 @@ export default function UseDashboardStateServer() {
         </dd>
       </div>
       <div>
-        <dt className="font-medium">What the server reads</dt>
+        <dt className="font-medium">What the server says</dt>
         <dd className="text-muted-foreground">
-          <bdi>
-            {read.filters.length} filters and{" "}
-            {"preset" in read.period ? read.period.preset : "dates"}
-          </bdi>
+          <bdi>{title}</bdi>
         </dd>
       </div>
       <div>
         <dt className="font-medium">What the page says</dt>
-        <dd className="text-muted-foreground" suppressHydrationWarning>
-          {state.describe()}
+        <dd className="text-muted-foreground">
+          <bdi suppressHydrationWarning>{state.describe()}</bdi>
         </dd>
+      </div>
+      <div>
+        <dt className="font-medium">What the link asked for in vain</dt>
+        {state.dropped.map(({ name, label, text }) => (
+          <dd key={name} className="text-muted-foreground">
+            {label}: <bdi>{text}</bdi>
+          </dd>
+        ))}
       </div>
     </dl>
   );

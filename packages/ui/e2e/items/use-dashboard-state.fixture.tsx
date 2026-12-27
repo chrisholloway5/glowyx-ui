@@ -1,13 +1,21 @@
 import { useDashboardState } from "glowyx-ui";
 
-const schema = {
-  country: { kind: "options", values: ["de", "it"], names: { de: "Germany", it: "Italy" } },
-  name: { kind: "text", label: "Name" },
-} as const;
+const fields = [
+  {
+    id: "country",
+    label: "Country",
+    kind: "choice",
+    options: [
+      { value: "de", label: "Germany" },
+      { value: "it", label: "Italy" },
+    ],
+  },
+  { id: "name", label: "Name", kind: "text" },
+] as const;
 
 /** Two filters in the address, one pressed and one typed, and the sentence for them. */
 export function Dashboard() {
-  const state = useDashboardState({ schema });
+  const state = useDashboardState({ fields });
   const name = state.filters.find((each) => each.field === "name")?.value;
   return (
     <>

@@ -1,4 +1,4 @@
-import type { DashboardOptions, DashboardState } from "./dashboard-state.js";
+import type { DashboardChange, DashboardOptions } from "./dashboard-state.js";
 import { formatDateRange } from "./date-format.js";
 import { dateRangePresets } from "./date-periods.js";
 import { type QueryWords, queryToText } from "./query-conditions.js";
@@ -10,12 +10,19 @@ import { type QueryWords, queryToText } from "./query-conditions.js";
 
 /** The words of `describe()`. */
 export interface DashboardStateLabels {
-  /** Names of periods by their id. Default: the labels of `dateRangePresets` and `presets`. */
+  /** Names of periods by their id. Default: the labels of `presets` and `dateRangePresets`. */
   presets: Readonly<Record<string, string>>;
-  /** Before the dates of a period nobody named. */
+  /** What a period is compared with. Default "the period before" and its like. */
   comparisons: Readonly<Record<"previous-period" | "previous-year" | "same-weekdays", string>>;
   /** Default "compared with the period before". */
   comparedWith: (what: string) => string;
+  /**
+   * What to say for an option where its label alone says too little: `{ device: { phone: "on phones" } }`.
+   * Default: the option's label.
+   */
+  values: Readonly<Record<string, Readonly<Record<string, string>>>>;
+  /** In place of four options and more. Default "Country: 12 chosen", or "Country: 12 left out". */
+  chosen: (count: number, field: string, isNot: boolean) => string;
   /** Default "not Germany". */
   not: (what: string) => string;
   /** The words of the conditions on numbers, days and texts. */
@@ -30,60 +37,60 @@ const english: DashboardStateLabels = {
     "same-weekdays": "the same weekdays a year before",
   },
   comparedWith: (what) => `compared with ${what}`,
+  values: {},
+  chosen: (count, field, isNot) =>
+    `${field}: ${count.toLocaleString("en-US")} ${isNot ? "left out" : "chosen"}`,
   not: (what) => `not ${what}`,
   conditions: {},
 };
 
-export interface DescribeDashboardOptions extends Pick<DashboardOptions, "schema" | "presets"> {
+export interface DescribeDashboardOptions
+  extends Partial<Pick<DashboardOptions, "fields" | "presets">> {
   /** For numbers, dates and lists. Default "en-US". */
   locale?: Intl.LocalesArgument | undefined;
   labels?: Partial<DashboardStateLabels> | undefined;
 }
 
-/** "Last 30 days, Germany, on phones": the period, the comparison and the filters of a state. */
+/**
+ * "Last 30 days, Germany, on phones": the period, the comparison and the filters. What isn't given
+ * isn't said, so `{ filters }` names the filters alone.
+ */
 export function describeDashboardState(
-  state: Pick<DashboardState, "period" | "filters">,
-  options: DescribeDashboardOptions,
+  { period, filters = [] }: DashboardChange,
+  options: DescribeDashboardOptions = {},
 ): string {
-  const { schema, locale = "en-US" } = options;
+  const { fields = [], presets = [], locale = "en-US" } = options;
   const words = { ...english, ...options.labels };
-  const list = (parts: string[], type: "disjunction" | "unit") =>
+  const list = (parts: readonly string[], type: "disjunction" | "unit") =>
     new Intl.ListFormat(locale, { type, style: "short" }).format(parts);
-  const { period } = state;
   const said: string[] = [];
-  if ("preset" in period) {
-    const preset = [...(options.presets ?? []), ...dateRangePresets].find(
-      ({ id }) => id === period.preset,
-    );
-    said.push(words.presets[period.preset] ?? preset?.label ?? period.preset);
-  } else said.push(formatDateRange(period, { locale }));
-  const { compare = "none" } = period;
-  if (compare !== "none") {
-    const what =
-      typeof compare === "object"
-        ? formatDateRange(compare, { locale })
-        : words.comparisons[compare];
-    said.push(words.comparedWith(what));
-  }
-  for (const condition of state.filters) {
-    const { kind, label = condition.field, names, values } = schema[condition.field] ?? {};
-    if (kind === "options" && /^is(-not)?$/.test(condition.operator)) {
-      const what = list(
-        [condition.value].flat().map((value) => names?.[String(value)] ?? String(value)),
-        "disjunction",
-      );
-      said.push(condition.operator === "is" ? what : words.not(what));
-    } else {
-      const asField = {
-        id: condition.field,
-        label: label ?? condition.field,
-        kind: kind === "options" ? "choice" : (kind ?? "text"),
-        ...(values && {
-          options: values.map((value) => ({ value, label: names?.[value] ?? value })),
-        }),
-      } as const;
-      said.push(queryToText(condition, [asField], { locale, words: words.conditions }));
+  if (period) {
+    if ("preset" in period) {
+      const preset = [...presets, ...dateRangePresets].find(({ id }) => id === period.preset);
+      said.push(words.presets[period.preset] ?? preset?.label ?? period.preset);
+    } else said.push(formatDateRange(period, { locale }));
+    const { compare = "none" } = period;
+    if (compare !== "none") {
+      const isDates = typeof compare === "object";
+      const what = isDates ? formatDateRange(compare, { locale }) : words.comparisons[compare];
+      said.push(words.comparedWith(what));
     }
+  }
+  for (const condition of filters) {
+    const { operator, value } = condition;
+    const field = fields.find(({ id }) => id === condition.field);
+    const isChoice = field?.kind === "choice" && !field.describe;
+    if (isChoice && /^(is|include|is-not|exclude)$/.test(operator)) {
+      const own = new Map(Object.entries(words.values[field.id] ?? {}));
+      const names = [value].flat().map((each) => {
+        const label = field.options?.find((option) => option.value === each)?.label;
+        return own.get(String(each)) ?? label ?? String(each);
+      });
+      const isNot = operator !== "is" && operator !== "include";
+      const some = list(names, "disjunction");
+      if (names.length > 3) said.push(words.chosen(names.length, field.label, isNot));
+      else said.push(isNot ? words.not(some) : some);
+    } else said.push(queryToText(condition, fields, { locale, words: words.conditions }));
   }
   return list(said, "unit");
 }

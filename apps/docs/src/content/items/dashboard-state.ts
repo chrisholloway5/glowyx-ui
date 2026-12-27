@@ -7,10 +7,11 @@ export default {
   description:
     "Writes a dashboard's period and filters into an address, and reads them on a server.",
   exports: [
-    "DashboardField",
+    "DashboardChange",
+    "DashboardDropped",
     "DashboardOptions",
     "DashboardPeriod",
-    "DashboardSchema",
+    "DashboardQueryOptions",
     "DashboardSearch",
     "DashboardState",
     "dashboardStateToQuery",

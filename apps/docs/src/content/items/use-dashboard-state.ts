@@ -1,18 +1,24 @@
-import type { UseDashboardStateOptions, UseDashboardStateResult } from "glowyx-ui";
+import type { UseDashboardStateOptions } from "glowyx-ui";
 import type { Item } from "../item.ts";
 import type { PropDocs } from "../types.ts";
 
 const options: PropDocs<UseDashboardStateOptions> = {
-  schema: {
-    type: "{ [field]: { kind, values?, label?, names? } }",
+  fields: {
+    type: "QueryField[]",
     description:
-      'What people can filter by. kind is "options", "number", "date" or "text"; names are what describe() says for a value.',
+      "What people can filter by: the same list that FilterBar and testQuery take. The options of a choice are the only values that a link can choose; without options any is taken.",
   },
   defaults: {
-    type: "Partial<DashboardState>",
+    type: "DashboardChange",
     default: '{ period: { preset: "last-30-days" } }',
     description:
-      "What the page begins with. It never stands in the address. A default that people take away stays away.",
+      "What the page begins with: period, filters and selection, or some of them. It never stands in the address. A default that people take away stays away.",
+  },
+  prefix: {
+    type: "string",
+    default: '""',
+    description:
+      'Stands before every name in the address, so that two dashboards, or one and a table, keep apart: "sales-".',
   },
   presets: {
     type: "DatePresetOption[]",
@@ -40,7 +46,8 @@ const options: PropDocs<UseDashboardStateOptions> = {
   },
   labels: {
     type: "Partial<DashboardStateLabels>",
-    description: 'Your own words for describe(): names of periods, comparisons, "not".',
+    description:
+      'Your own words for describe(): names of periods and comparisons, "not", and values for an option whose label alone says too little.',
   },
 };
 
@@ -60,7 +67,7 @@ export default {
   ],
   imports: ["useDashboardState"],
   usage:
-    'const schema = {\n  country: { kind: "options", values: ["de", "it"] },\n} as const;\n\nexport function Sales() {\n  const state = useDashboardState({ schema });\n\n  return (\n    <button type="button" onClick={() => state.toggleFilter("country", "de")}>\n      {state.describe()}\n    </button>\n  );\n}',
+    'const fields = [\n  {\n    id: "country",\n    label: "Country",\n    kind: "choice",\n    options: [\n      { value: "de", label: "Germany" },\n      { value: "it", label: "Italy" },\n    ],\n  },\n] as const;\n\nexport function Sales() {\n  const state = useDashboardState({ fields });\n\n  return (\n    <button type="button" onClick={() => state.toggleFilter("country", "de")}>\n      {state.describe()}\n    </button>\n  );\n}',
   clientUsage: true,
   examples: ["use-dashboard-state-cross-filter", "use-dashboard-state-server"],
   exampleTitles: {
@@ -71,28 +78,51 @@ export default {
     {
       id: "data",
       title: "Your data",
-      text: "It loads nothing. Ask your server with query, or with period and filters: resolvePeriod makes dates of the period, and testQuery tests records against the filters. A card that can't follow a filter should say so.",
+      text: "It loads nothing. Ask your server with query, or with period and filters: resolvePeriod makes dates of the period, and testQuery tests records against the filters. A chart shouldn't be filtered by its own pick, or its other bars are gone and nothing is left to press: leave the filter of its field out, as the first example does. A card that can't follow a filter should say so.",
+      code: 'const others = state.filters.filter((filter) => filter.field !== "country");\nconst bars = orders.filter((order) => testQuery(others, order, fields));',
     },
     {
       id: "server",
       title: "On a server",
-      text: "parseDashboardState reads the same link without React, and dashboardStateToQuery writes one. Give the hook the same query as initial, and the first render has the figures and the filters that belong together. Put the path before a query, because an empty href keeps the old one.",
-      code: 'const options = { schema };\nconst { period, filters } = parseDashboardState(await searchParams, options);\nconst link = "/sales" + dashboardStateToQuery({ period }, options);',
+      text: "parseDashboardState reads the same link without React, and dashboardStateToQuery writes one; its search is the query as it is now, whose other parameters stay. Give the hook the same query as initial, and the first render has the figures and the filters that belong together. Put the path before a query, because an empty href keeps the old one.",
+      code: 'const options = { fields };\nconst search = await searchParams;\nconst { filters } = parseDashboardState(search, options);\nconst week = { period: { preset: "last-7-days" }, filters };\nconst link = "/sales" + dashboardStateToQuery(week, { ...options, search });',
+    },
+    {
+      id: "strangers",
+      title: "A link is anybody's to write",
+      text: "It can choose periods, filters and marks, and nothing else. But it can ask for a thousand years by the hour, so let your server limit how long a period may be, and hold its bucket against bucketsFor. What dropped holds comes from the link: show it as text, and as what the link says, not as words of your own.",
+    },
+    {
+      id: "tomorrow",
+      title: "Tomorrow, and elsewhere",
+      text: 'A preset stays a name in the address: "Last 7 days" are other days tomorrow, and whoever opens the link sees them by the time zone and the first day of the week that you give resolvePeriod. For a link that always shows the same days, write the days.',
+      code: "const days = resolvePeriod(state.period, today);\nconst link = state.queryFor({ period: days ? days.current : state.period });",
+    },
+    {
+      id: "minutes",
+      title: "The last minutes",
+      text: "A period is made of days. For a page that watches the last minutes, keep the value of LiveTimeWindow in useAddressState beside it: both write the same address, and a link holds both. describeDashboardState({ filters }, { fields }) then says the filters without a period.",
     },
     {
       id: "history",
       title: "Back",
-      text: 'A choice adds a step to the browser\'s history. What is typed into a "text" or "number" filter replaces the entry. Each setter but toggleFilter, setSelection, apply and clear takes { history } to say otherwise.',
+      text: 'A choice adds a step to the browser\'s history. What is typed into a "text" or "number" filter replaces the entry. Every setter but clear takes { history } to say otherwise.',
+    },
+    {
+      id: "routers",
+      title: "With a router",
+      text: "Next.js follows without more. Where a server component reads the query, let its router write the address, so that it asks the server. Routers that keep a state of their own always need navigate.",
+      code: '// Next.js, when the server reads the query\nnavigate: (search, history) => router[history](pathname + search, { scroll: false })\n\n// React Router\nnavigate: (search, history) =>\n  navigate({ search, hash }, { replace: history === "replace", preventScrollReset: true })\n\n// TanStack Router\nnavigate: (search, history) =>\n  router.history[history](location.pathname + search + location.hash)',
     },
     {
       id: "old-links",
       title: "Old links",
-      text: "A period, a value or a filter that nobody knows any more is left out, counts as its default and is named in dropped. The address keeps it until the next change. Parameters that are no field of the schema stay as they are.",
+      text: "A period or a value that nobody knows any more is left out, counts as its default and is named in dropped; the rest of the link holds. The address keeps it until the next change. A field that is gone can't be told from a parameter of somebody else, so it stays in the address and does nothing. Leave the options of a field out until they are loaded, or a link's values count as unknown. A link says only what differs from your defaults: with other defaults it means something else, and so does a view that you have saved.",
     },
     {
       id: "waiting",
       title: "While it loads",
-      text: "The values follow a press at once. pending is true while a router that navigate calls, or with memory React, is still at work. An app that loads with Suspense from the address alone can pass query through useDeferredValue.",
+      text: "The values follow a press at once. pending is true while a router that navigate calls is still at work. An app that loads with Suspense from the values alone can pass query through useDeferredValue.",
     },
     {
       id: "marks",
@@ -107,8 +137,9 @@ export default {
   ],
   signature: "useDashboardState(options: UseDashboardStateOptions): UseDashboardStateResult",
   parameters: {
-    "options.schema": options.schema,
+    "options.fields": options.fields,
     "options.defaults": options.defaults,
+    "options.prefix": options.prefix,
     "options.presets": options.presets,
     "options.store": options.store,
     "options.initial": options.initial,
@@ -126,7 +157,7 @@ export default {
       },
       filters: {
         type: "QueryCondition[]",
-        description: "At most one for each field, in the order of the schema.",
+        description: "At most one for each field, in the order of the fields.",
       },
       selection: { type: "Record<string, string>", description: "The chosen marks." },
       setPeriod: { type: "(period, options?) => void", description: "Takes the picker's value." },
@@ -136,29 +167,40 @@ export default {
           "Sets one field, or takes its filter away. An unfinished filter counts as none.",
       },
       toggleFilter: {
-        type: "(field, value) => void",
+        type: "(field, value, options?) => void",
         description: 'Adds a value to "is", or takes it out. Twice is back where it was.',
       },
-      setSelection: { type: "(name, value | null) => void", description: "Marks, or unmarks." },
+      setSelection: {
+        type: "(name, value | null, options?) => void",
+        description: "Marks, or unmarks.",
+      },
       set: {
         type: "(change, options?) => void",
-        description: "Several things in one step of the history, as a sheet with Apply does.",
+        description:
+          "Several things in one step of the history, as a sheet with Apply does. Of two filters for a field the last one counts.",
       },
-      apply: { type: "(search) => void", description: "Takes over a saved view." },
+      apply: {
+        type: "(search, options?) => void",
+        description: "Takes over a saved view, as if its link had been opened.",
+      },
       queryFor: { type: "(change) => string", description: "The query a change would give." },
       normalize: {
         type: "(search) => string",
         description: "Another query in its shortest form, to compare with query.",
       },
       clear: { type: "() => void", description: "Back to the defaults." },
-      dropped: { type: "string[]", description: 'What a link said that is unknown: "Team: east".' },
+      dropped: {
+        type: "{ name, label, text }[]",
+        description:
+          'What a link said that is unknown: { name: "team", label: "Team", text: "east" }. A text is cut after 60 signs.',
+      },
       isDefault: { type: "boolean", description: "Nothing differs from the defaults." },
       describe: {
         type: "() => string",
         description: "The sentence for a status line: period, comparison and filters.",
       },
       query: { type: "string", description: 'The dashboard\'s part of the query, or "".' },
-      pending: { type: "boolean", description: "A router or React is still at work." },
+      pending: { type: "boolean", description: "The router that navigate calls is at work." },
     },
   },
   accessibility:

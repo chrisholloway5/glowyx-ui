@@ -1,17 +1,12 @@
+import { readConditionText, writeConditionText } from "./address-conditions.js";
 import {
   type DatePresetOption,
   dateRangePresets,
   type PeriodBucket,
   type PeriodSelection,
 } from "./date-periods.js";
-import { isPlainDate } from "./date-utils.js";
-import {
-  conditionsToSearch,
-  isConditionComplete,
-  type QueryCondition,
-  type QueryField,
-  searchToConditions,
-} from "./query-conditions.js";
+import { type DateRange, isPlainDate, orderDateRange } from "./date-utils.js";
+import type { QueryCondition, QueryField } from "./query-conditions.js";
 
 /*
  * The period, the filters and the chosen marks of a page as the query of its address. Kept free of
@@ -21,112 +16,81 @@ import {
  *   const href = "/sales" + dashboardStateToQuery({ filters }, options);
  */
 
-/** What a filter holds: one of a few texts, a number, a day or any text. */
-export interface DashboardField {
-  kind: "options" | "number" | "date" | "text";
-  /** The values that "options" may have. Without them any is taken. */
-  values?: readonly string[] | undefined;
-  /** What people read for the field. Default: its name. */
-  label?: string | undefined;
-  /** What people read for a value: `{ de: "Germany", phone: "on phones" }`. */
-  names?: Readonly<Record<string, string>> | undefined;
-}
-
-export type DashboardSchema = Readonly<Record<string, DashboardField>>;
-
 /** The value of a PeriodPicker: a preset or dates, the comparison and the step of a chart. */
 export type DashboardPeriod = PeriodSelection & { bucket?: PeriodBucket | undefined };
 
 export interface DashboardState {
   period: DashboardPeriod;
-  /** At most one for each field of the schema, in its order. Each has the field's name as its id. */
+  /** At most one for each field, in the order of the fields. Each has the field's id as its own. */
   filters: readonly QueryCondition[];
   /** Marks that people chose on the page, such as a bar of a chart. */
   selection: Readonly<Record<string, string>>;
 }
 
+/** Some of a state. What isn't given stays as it is, or is the default where there was nothing. */
+export type DashboardChange = { [Part in keyof DashboardState]?: DashboardState[Part] | undefined };
+
+/** What a link says that nobody knows any more. */
+export interface DashboardDropped {
+  /** Its name in the address without the prefix: "period", "compare", "bucket", "mark" or a field's. */
+  name: string;
+  /** What people read for it: the label of the field, or else the name. */
+  label: string;
+  /** What the link says there, cut after 60 signs. It comes from whoever wrote the link. */
+  text: string;
+}
+
 export interface DashboardOptions {
-  /** The names of the filters and what each holds. */
-  schema: DashboardSchema;
+  /** What people can filter by: the same fields as for `FilterBar` and `testQuery`. */
+  fields: readonly QueryField[];
   /** What the page begins with. It never stands in the address. Default: the last 30 days. */
-  defaults?: Partial<DashboardState> | undefined;
+  defaults?: DashboardChange | undefined;
   /** Periods of your own beside `dateRangePresets`. */
   presets?: readonly DatePresetOption[] | undefined;
+  /** Stands before every name in the address, so that two on a page keep apart: `"sales-"`. */
+  prefix?: string | undefined;
 }
 
 /** The query of an address: its text, a `URLSearchParams`, or the object that Next.js gives a page. */
 export type DashboardSearch =
   string | URLSearchParams | Readonly<Record<string, string | readonly string[] | undefined>>;
 
-/** The texts of each parameter. None: it isn't in the address. */
+export interface DashboardQueryOptions extends DashboardOptions {
+  /** The query as it is now. What it says of other things than this dashboard is kept, and comes first. */
+  search?: DashboardSearch | undefined;
+}
+
+/** The texts of each parameter, by its name without the prefix. None: it isn't in the address. */
 export type DashboardTexts = Readonly<Record<string, readonly string[]>>;
 
-const fixed = ["period", "compare", "bucket", "mark"] as const;
 const clash = /^_*(-|(period|compare|bucket|mark)$)/;
 /** A field that is called "period" gets a line before its name. */
 const nameOf = (id: string) => (clash.test(id) ? `_${id}` : id);
 
 /** Every parameter of a dashboard, in the order of its address. */
-export function dashboardParams(schema: DashboardSchema): string[] {
-  const filters = Object.keys(schema).flatMap((id) => [nameOf(id), `-${nameOf(id)}`]);
-  return [...fixed.slice(0, 3), ...filters, fixed[3]];
-}
-
-const queryField = (id: string, { kind, values, names }: DashboardField): QueryField => ({
-  id,
-  label: id,
-  kind: kind === "options" ? "choice" : kind,
-  ...(values && { options: values.map((value) => ({ value, label: names?.[value] ?? value })) }),
-});
-
-/** A condition as the text of a parameter, or `undefined` while it isn't whole. */
-function writeFilter(
-  { operator, value }: Pick<QueryCondition, "operator" | "value">,
-  field: QueryField,
-): { isNot: boolean; text: string } | undefined {
-  const plain = { ...field, id: "x" };
-  const condition = { id: "x", field: "x", operator, value };
-  if (!isConditionComplete(condition, [plain])) return undefined;
-  const said = conditionsToSearch([condition]);
-  const isNot = said.startsWith("-");
-  return { isNot, text: said.slice(isNot ? 3 : 2) };
-}
-
-/** The one condition that a text says, or `undefined` for none or more. */
-function readFilter(isNot: boolean, text: string, field: QueryField) {
-  const one = (part: string) => {
-    const { conditions, rest } = searchToConditions(`${isNot ? "-" : ""}x:${part}`, [
-      { ...field, id: "x" },
-    ]);
-    return rest || conditions.length !== 1 ? undefined : conditions[0];
-  };
-  const whole = one(text);
-  if (whole || field.kind !== "choice") return { condition: whole, lost: whole ? "" : text };
-  // An option that is gone takes only itself away.
-  const parts = text.match(/(?:"(?:\\.|[^"\\])*"|[^,"])+/g) ?? [];
-  const good = parts.filter((part) => one(part));
-  return {
-    condition: good.length > 0 ? one(good.join(",")) : undefined,
-    lost: parts.filter((part) => !good.includes(part)).join(",") || text,
-  };
+export function dashboardParams(fields: readonly QueryField[]): string[] {
+  const filters = fields.flatMap(({ id }) => [nameOf(id), `-${nameOf(id)}`]);
+  return ["period", "compare", "bucket", ...filters, "mark"];
 }
 
 const isKnownPreset = (id: string, presets: readonly DatePresetOption[] = []) =>
   [...presets, ...dateRangePresets].some((preset) => preset.id === id);
 
 /** "2026-01-01..2026-01-31", where one side may be open. */
-function readDates(text: string): { start: string | null; end: string | null } | undefined {
+function readDates(text: string): DateRange | undefined {
   const [start = "", end, more] = text.split("..");
   if (end === undefined || more !== undefined || !(start || end)) return undefined;
   if ((start && !isPlainDate(start)) || (end && !isPlainDate(end))) return undefined;
-  return { start: start || null, end: end || null };
+  return orderDateRange({ start: start || null, end: end || null });
 }
 
-const writeDates = ({ start, end }: { start: string | null; end: string | null }) =>
-  `${start ?? ""}..${end ?? ""}`;
+function writeDates(range: DateRange) {
+  const { start, end } = orderDateRange(range);
+  return `${start ?? ""}..${end ?? ""}`;
+}
 
 const comparisons = ["none", "previous-period", "previous-year", "same-weekdays"];
-const buckets = ["hour", "day", "week", "month"];
+const buckets = ["", "hour", "day", "week", "month"];
 
 const periodTexts = (period: DashboardPeriod) => {
   const { compare = "none", bucket = "" } = period;
@@ -137,110 +101,135 @@ const periodTexts = (period: DashboardPeriod) => {
   };
 };
 
-const start: DashboardPeriod = { preset: "last-30-days" };
+const usualPeriod: DashboardPeriod = { preset: "last-30-days" };
+
+/** Options in the order of the field and each once, so that one choice has one address. */
+function inOrder({ kind, options }: QueryField, value: unknown): unknown {
+  if (kind !== "choice" || !Array.isArray(value)) return value;
+  const chosen = new Set(value);
+  return options
+    ? options.flatMap((each) => (chosen.has(each.value) ? each.value : []))
+    : [...chosen];
+}
+
+/** The filter of a field as a text. Of several that are whole the newest counts, which is the last. */
+const filterText = (filters: DashboardState["filters"] = [], field: QueryField) =>
+  filters
+    .flatMap(({ field: id, operator, value }) => {
+      const whole = id === field.id && { operator, value: inOrder(field, value) };
+      return (whole && writeConditionText(whole, field)) || [];
+    })
+    .at(-1);
+
+/** "row:7,chart:north": one parameter, as some routers write a list of them in a way of their own. */
+const writeMarks = (selection: DashboardState["selection"] = {}) =>
+  Object.entries(selection)
+    .sort(([a], [b]) => (a < b ? -1 : 1))
+    .map((pair) => pair.map((part) => part.replace(/[%,:]/g, encodeURIComponent)).join(":"))
+    .join(",");
 
 /** The texts that stand for a state, those at the default left out. */
 export function dashboardTexts(
-  state: Partial<DashboardState>,
-  { schema, defaults = {} }: DashboardOptions,
+  state: DashboardChange,
+  { fields, defaults = {} }: DashboardOptions,
 ): DashboardTexts {
   const texts: Record<string, string[]> = {};
-  const usual = periodTexts(defaults.period ?? start);
-  const now = periodTexts(state.period ?? defaults.period ?? start);
+  const usual = periodTexts(defaults.period ?? usualPeriod);
+  const now = periodTexts(state.period ?? defaults.period ?? usualPeriod);
   for (const name of ["period", "compare", "bucket"] as const) {
     texts[name] = now[name] === usual[name] ? [] : [now[name]];
   }
-  for (const [id, field] of Object.entries(schema)) {
-    const as = queryField(id, field);
-    const write = (filters: DashboardState["filters"] = []) => {
-      const condition = filters.find((each) => each.field === id);
-      return condition && writeFilter(condition, as);
-    };
-    const before = write(defaults.filters);
-    const after = write(state.filters ?? defaults.filters);
+  for (const field of fields) {
+    const before = filterText(defaults.filters, field);
+    const after = filterText(state.filters ?? defaults.filters, field);
     const same = before?.text === after?.text && before?.isNot === after?.isNot;
-    const name = nameOf(id);
+    const name = nameOf(field.id);
     // A default that was taken away has to be said: an empty text.
-    texts[name] = same || after?.isNot ? [] : after ? [after.text] : [""];
+    texts[name] = same || after?.isNot ? [] : [after?.text ?? ""];
     texts[`-${name}`] = !same && after?.isNot ? [after.text] : [];
   }
-  const marks = (selection: DashboardState["selection"] = {}) =>
-    Object.entries(selection)
-      .sort(([a], [b]) => (a < b ? -1 : 1))
-      .map(([key, value]) => `${encodeURIComponent(key)}:${value}`);
-  const chosen = marks(state.selection ?? defaults.selection);
-  const same = JSON.stringify(chosen) === JSON.stringify(marks(defaults.selection));
-  texts.mark = same ? [] : chosen.length > 0 ? chosen : [""];
+  const marks = writeMarks(state.selection ?? defaults.selection);
+  texts.mark = marks === writeMarks(defaults.selection) ? [] : [marks];
   return texts;
 }
 
 /** The state that some texts stand for, and what of them nobody knows any more. */
 export function dashboardFromTexts(
   texts: DashboardTexts,
-  options: DashboardOptions,
-): DashboardState & { dropped: string[] } {
-  const { schema, defaults = {}, presets } = options;
-  const dropped: string[] = [];
-  const lose = (label: string, text: string) => dropped.push(`${label}: ${text}`);
-  const usual = periodTexts(defaults.period ?? start);
-  const textOf = (name: "period" | "compare" | "bucket", isGood: (text: string) => boolean) => {
-    const [text] = texts[name] ?? [];
-    if (text === undefined) return usual[name];
-    if (isGood(text)) return text;
-    lose(name, text);
-    return usual[name];
+  { fields, defaults = {}, presets }: DashboardOptions,
+): DashboardState & { dropped: readonly DashboardDropped[] } {
+  const dropped: DashboardDropped[] = [];
+  const lose = (name: string, label: string, parts: readonly string[]) => {
+    const signs = [...parts.filter(Boolean).join(", ")];
+    const text = signs.length > 60 ? `${signs.slice(0, 60).join("")}…` : signs.join("");
+    if (text) dropped.push({ name, label, text });
   };
 
-  const periodText = textOf(
-    "period",
-    (text) => isKnownPreset(text, presets) || readDates(text) !== undefined,
-  );
-  const compare = textOf(
-    "compare",
-    (text) => comparisons.includes(text) || readDates(text) !== undefined,
-  );
-  const bucket = textOf("bucket", (text) => text === "" || buckets.includes(text));
+  const usual = periodTexts(defaults.period ?? usualPeriod);
+  const textOf = (name: keyof typeof usual, isGood: (text: string) => boolean) => {
+    const [text, ...more] = texts[name] ?? [];
+    const good = text !== undefined && isGood(text);
+    lose(name, name, good ? more : [text ?? "", ...more]);
+    return good ? text : usual[name];
+  };
+  const isDates = (text: string) => readDates(text) !== undefined;
+  const periodText = textOf("period", (text) => isKnownPreset(text, presets) || isDates(text));
+  const compare = textOf("compare", (text) => comparisons.includes(text) || isDates(text));
+  const bucket = textOf("bucket", (text) => buckets.includes(text));
   const period = {
     ...(readDates(periodText) ?? { preset: periodText }),
     ...(compare !== "none" && { compare: readDates(compare) ?? compare }),
     ...(bucket && { bucket }),
   } as DashboardPeriod;
 
-  const filters: QueryCondition[] = [];
-  for (const [id, field] of Object.entries(schema)) {
-    const as = queryField(id, field);
+  const filters = fields.flatMap((field): QueryCondition[] => {
+    const { id, kind, label } = field;
+    const read = (isNot: boolean, text: string) => {
+      const said = readConditionText(isNot, text, field);
+      if (said.condition) return said;
+      // Two words without quotes, as a hand or a form writes them, are a text or an option too.
+      const { condition } = readConditionText(isNot, `"${text.replace(/["\\]/g, "\\$&")}"`, field);
+      return text && condition?.value ? { condition, lost: "" } : said;
+    };
     const name = nameOf(id);
-    const [not] = texts[`-${name}`] ?? [];
-    const [is] = texts[name] ?? [];
-    const isNot = not !== undefined;
-    let text = not ?? is;
-    if (text === undefined) {
-      const usual = defaults.filters?.find((each) => each.field === id);
-      const written = usual && writeFilter(usual, as);
-      if (!written) continue;
-      text = written.text;
-      const { condition } = readFilter(written.isNot, text, as);
-      if (condition) filters.push({ ...condition, id, field: id });
-      continue;
+    const [is = [], not = []] = [texts[name], texts[`-${name}`]];
+    const isNot = not.length > 0;
+    const [first, ...more] = isNot ? not : is;
+    let condition: QueryCondition | undefined;
+    if (first !== undefined) {
+      // A form without script says country=de&country=it.
+      const said = read(isNot, kind === "choice" ? [first, ...more].join(",") : first);
+      lose(name, label, [said.lost, ...(kind === "choice" ? [] : more), ...(isNot ? is : [])]);
+      condition = said.condition;
+      // An empty text: the default was taken away.
+      if (!condition && !said.lost) return [];
     }
-    const { condition, lost } = readFilter(isNot, text, as);
-    if (condition) filters.push({ ...condition, id, field: id });
-    if (lost) lose(field.label ?? id, lost);
-  }
+    if (!condition) {
+      const text = filterText(defaults.filters, field);
+      condition = text && read(text.isNot, text.text).condition;
+    }
+    if (!condition) return [];
+    const { operator, value } = condition;
+    return [
+      { id, field: id, operator, ...("value" in condition && { value: inOrder(field, value) }) },
+    ];
+  });
 
   let selection = defaults.selection ?? {};
-  if (texts.mark?.length) {
-    const pairs = texts.mark.filter(Boolean).flatMap((mark) => {
-      const [, key, value = ""] = /^([^:]+):([\s\S]*)$/.exec(mark) ?? [];
+  const [marks, ...more] = texts.mark ?? [];
+  if (marks !== undefined) {
+    const pairs = marks.split(",").flatMap((mark) => {
       try {
-        if (key !== undefined) return [[decodeURIComponent(key), value]];
+        const [key, value, rest] = mark.split(":").map(decodeURIComponent);
+        if (key && value !== undefined && rest === undefined) return [[key, value]];
       } catch {
         // A broken sign: dropped below.
       }
-      lose("mark", mark);
+      more.push(mark);
       return [];
     });
-    selection = Object.fromEntries(pairs);
+    if (pairs.length > 0 || !more.some(Boolean)) selection = Object.fromEntries(pairs);
+    lose("mark", "mark", more);
   }
   return { period, filters, selection, dropped };
 }
@@ -257,32 +246,37 @@ function paramsOf(search: DashboardSearch): URLSearchParams {
 }
 
 /** The texts of the dashboard's parameters in a query. */
-export function dashboardTextsIn(search: DashboardSearch, schema: DashboardSchema): DashboardTexts {
+export function dashboardTextsIn(
+  search: DashboardSearch,
+  { fields, prefix = "" }: DashboardOptions,
+): DashboardTexts {
   const params = paramsOf(search);
-  return Object.fromEntries(dashboardParams(schema).map((name) => [name, params.getAll(name)]));
+  return Object.fromEntries(
+    dashboardParams(fields).map((name) => [name, params.getAll(prefix + name)]),
+  );
 }
 
 /** The state of a link, on a server too. What nobody knows is in `dropped`, and counts as default. */
 export function parseDashboardState(
   search: DashboardSearch,
   options: DashboardOptions,
-): DashboardState & { dropped: string[] } {
-  return dashboardFromTexts(dashboardTextsIn(search, options.schema), options);
+): DashboardState & { dropped: readonly DashboardDropped[] } {
+  return dashboardFromTexts(dashboardTextsIn(search, options), options);
 }
 
 /** The query of a state for a link: `"?period=last-7-days&country=de"`, or `""` for the defaults. */
 export function dashboardStateToQuery(
-  state: Partial<DashboardState>,
-  options: DashboardOptions,
+  state: DashboardChange,
+  { search = "", ...options }: DashboardQueryOptions,
 ): string {
+  const { fields, prefix = "" } = options;
   const texts = dashboardTexts(state, options);
-  const parts = dashboardParams(options.schema).flatMap((name) =>
-    (texts[name] ?? []).map((text) =>
-      // Signs that may stand in a query as they are, and are easier to read so.
-      new URLSearchParams([[name, text]])
-        .toString()
-        .replace(/%(?:2C|3A|2F|40)/g, decodeURIComponent),
-    ),
-  );
-  return parts.length > 0 ? `?${parts.join("&")}` : "";
+  const params = paramsOf(search);
+  for (const name of dashboardParams(fields)) {
+    params.delete(prefix + name);
+    for (const text of texts[name] ?? []) params.append(prefix + name, text);
+  }
+  // Signs that may stand in a query as they are, and are easier to read so.
+  const query = params.toString().replace(/%(?:2C|3A|2F|40)/g, decodeURIComponent);
+  return query && `?${query}`;
 }
