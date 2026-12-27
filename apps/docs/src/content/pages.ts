@@ -143,7 +143,7 @@ export const ownPages: readonly SitePage[] = [
   {
     path: "/docs/helpers/",
     title: "Helper functions",
-    searchTitle: "Helper functions for dates, numbers, files and more",
+    searchTitle: "Helper functions for dates, files and more",
     description:
       "The functions that the components work with, for code of your own: dates, numbers, files, colours, barcodes and more.",
     names: ["helpers", "helper functions", "utilities", "utils", "lib"],
