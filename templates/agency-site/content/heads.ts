@@ -1,10 +1,10 @@
 /** What stands on the steps at the top of a page: a | begins a new one. Two to four short lines look best. */
 export const heads = {
   work: {
-    title: "What we built,|what it cost,|and what we got wrong",
+    title: "What we built,|what it cost,|what we got wrong",
   },
   services: {
-    title: "You have a stair|that you need,|or one that you doubt",
+    title: "You need a stair,|or you have one|that you doubt",
   },
   people: {
     title: "We all came by the stairs",

@@ -12,5 +12,5 @@ export const groundOf: Readonly<Record<Ground, string>> = {
 export const colourOf: Readonly<Record<Ground, string>> = {
   paper: "var(--background)",
   lime: "var(--lime)",
-  ink: "oklch(0.15 0.008 116)",
+  ink: "oklch(0.14 0.008 116)",
 };

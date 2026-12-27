@@ -2,6 +2,9 @@ import { cn } from "cn";
 import type { CSSProperties, ReactNode } from "react";
 import { colourOf, type Ground } from "./ground";
 
+/** How deep a step is, in hundredths of the title's room: the same as --tread in app/globals.css. */
+const TREAD = 7;
+
 /** About how wide a text is in the weight of the titles, in em. */
 const widthOf = (text: string) =>
   Array.from(text).reduce((sum, sign) => {
@@ -18,7 +21,10 @@ export function linesOf(title: string): string[] {
   if (title.includes("|")) return title.split("|").map((line) => line.trim());
   const words = title.split(/\s+/);
   const whole = widthOf(title);
-  const count = Math.max(1, Math.min(4, words.length, Math.round(whole / 6.5)));
+  const count = Math.max(
+    Math.min(2, words.length),
+    Math.min(4, words.length, Math.round(whole / 6.5)),
+  );
   const lines = [""];
   for (const word of words) {
     const line = lines.at(-1) ?? "";
@@ -55,7 +61,8 @@ export function StairTitle({
 }: StairTitleProps) {
   const lines = linesOf(title);
   const Title = `h${level}` as "h1";
-  const longest = Math.max(...lines.map((line, at) => widthOf(line) + at * 0.6));
+  // Each line begins a tread further in than the one before.
+  const room = Math.min(...lines.map((line, at) => (97 - at * TREAD) / widthOf(line)));
   const widest = Math.max(...title.replaceAll("|", " ").split(/\s+/).map(widthOf));
   const whole = lines.reduce((sum, line) => sum + widthOf(line) + 0.2, 0);
   const style = {
@@ -63,18 +70,14 @@ export function StairTitle({
     "--below": colourOf[below],
     "--whole": (whole * 1.02).toFixed(2),
     // As large as the longest line may be, and never so large that a word breaks.
-    "--size": `clamp(1.5rem, min(${(100 / longest).toFixed(2)}cqi, ${(88 / widest).toFixed(2)}cqi), 6.5rem)`,
+    "--size": `clamp(1.5rem, min(${room.toFixed(2)}cqi, ${(88 / widest).toFixed(2)}cqi), 6.5rem)`,
+    counterIncrement: `steps ${lines.length} cm ${lines.length * 17}`,
   } as CSSProperties;
   const [stop] = spread ? (/[.!]$/.exec(lines.at(-1) ?? "") ?? []) : [];
   const hasStop = stop === ".";
   return (
     <div className={cn("@container relative", className)} style={style}>
-      <Title
-        id={id}
-        className="stair-title"
-        style={{ counterIncrement: `steps ${lines.length} cm ${lines.length * 17}` }}
-        data-spread={spread ? "" : undefined}
-      >
+      <Title id={id} className="stair-title" data-spread={spread ? "" : undefined}>
         {lines.map((line, at) => (
           <span
             // biome-ignore lint/suspicious/noArrayIndexKey: a line has no other name, and never moves

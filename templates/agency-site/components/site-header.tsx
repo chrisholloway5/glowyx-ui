@@ -13,7 +13,7 @@ export function SiteHeader() {
         note,
         picture: <Picture file={picture} alt="" sizes="40vw" />,
       }))}
-      className="after:hidden"
+      className="bg-background after:hidden"
     />
   );
 }

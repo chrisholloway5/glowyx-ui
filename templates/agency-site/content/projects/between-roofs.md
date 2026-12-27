@@ -6,7 +6,6 @@ description: Two flat roofs in Ardlacken, a gap of a metre and a half in height,
 finished: 2023-06-16
 kind: Homes
 place: Ardlacken
-home: yes
 about: Two households, one watering can
 steps: 9
 rise: 17

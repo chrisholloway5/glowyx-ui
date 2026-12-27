@@ -11,6 +11,7 @@ export function SiteEnd() {
   return (
     <SiteFooterWordmark
       tone="inverse"
+      className="on-ink [--glowyx-depth-lift:0%] [--glowyx-depth-step:0%]"
       home={pages.home.href}
       reveals={false}
       title={

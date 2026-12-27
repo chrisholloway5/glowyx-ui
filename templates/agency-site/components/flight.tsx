@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
+import { pictureOf } from "@/lib/pictures";
 import { colourOf, type Ground } from "./ground";
-import { Somebody } from "./somebody";
+import { PER_CM, Somebody } from "./somebody";
 
 export interface FlightProps {
   /** The ground that ends here, and the one that begins. */
@@ -25,8 +26,17 @@ interface Walker {
   turned?: boolean;
 }
 
+/** How far somebody may reach into the empty end of the part above, in centimetres. */
+const REACH = 16;
+
 /** Steps from one part of the page to the next, as large as they are at a pixel to the centimetre. */
 export function Flight({ from, to, steps = 9, side = "end", who = [] }: FlightProps) {
+  const upOf = ({ on }: Walker) => Math.min(Math.max(0, on), steps) * 17;
+  const highest = Math.max(
+    0,
+    ...who.map((each) => upOf(each) + pictureOf(each.cut).height / PER_CM),
+  );
+  const air = Math.max(0, Math.round(highest - steps * 17 - REACH));
   let path = "M0 0";
   for (let step = 0; step < steps; step++) path += "h29v17";
   return (
@@ -37,6 +47,7 @@ export function Flight({ from, to, steps = 9, side = "end", who = [] }: FlightPr
       style={
         {
           "--steps": steps,
+          "--air": air,
           "--below": colourOf[to],
           background: colourOf[from],
         } as CSSProperties
@@ -54,15 +65,18 @@ export function Flight({ from, to, steps = 9, side = "end", who = [] }: FlightPr
         </svg>
         <b />
       </div>
-      {who.map(({ cut, on, walks = false, turned = false }) => (
-        <Somebody
-          key={cut}
-          cut={cut}
-          at={(on - (walks || on < 0 ? 0 : 0.5)) * 29}
-          up={Math.min(Math.max(0, on), steps) * 17}
-          turned={turned !== (side === "start")}
-        />
-      ))}
+      {who.map((each) => {
+        const { cut, on, walks = false, turned = false } = each;
+        return (
+          <Somebody
+            key={cut}
+            cut={cut}
+            at={(on - (walks || on < 0 ? 0 : 0.5)) * 29}
+            up={upOf(each)}
+            turned={turned !== (side === "start")}
+          />
+        );
+      })}
     </div>
   );
 }

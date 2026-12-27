@@ -8,10 +8,10 @@ import {
 } from "glowyx-ui";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Face } from "@/components/face";
 import { FeaturesProjects } from "@/components/features-projects/features-projects";
 import { Flight } from "@/components/flight";
 import { groundOf } from "@/components/ground";
-import { Picture } from "@/components/picture";
 import { cardsOf } from "@/components/project-cards";
 import { StairBoard } from "@/components/stair-board";
 import { StairTitle } from "@/components/stair-title";
@@ -88,7 +88,7 @@ export default async function OneService(props: Props) {
             )}
             <div className="flex min-w-0 items-start gap-4">
               <div className="aspect-4/5 w-20 shrink-0 overflow-hidden *:size-full *:object-cover">
-                <Picture file={ask.picture} alt="" sizes="5rem" />
+                <Face person={ask} />
               </div>
               <div className="min-w-0">
                 <dt className={term}>{words.service.ask}</dt>

@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import { pictureOf } from "@/lib/pictures";
 
 /** So many pixels of a picture of somebody cut out are a centimetre. */
-const PER_CM = 2.5;
+export const PER_CM = 2.5;
 
 export interface SomebodyProps {
   /** A picture of somebody without anything around them, in public/pictures/: "cut-orla.webp". */

@@ -40,7 +40,13 @@ export function OwnStair({ project: { stair, price } }: { project: Project }) {
     ],
   ].filter((fact): fact is string[] => Boolean(fact));
   return (
-    <section aria-labelledby={titleId} className="own-stair">
+    // It counts its steps for the foot of the page. Only the outermost of these elements can: what a container holds is
+    // counted for itself.
+    <section
+      aria-labelledby={titleId}
+      className="own-stair"
+      style={{ counterIncrement: `steps ${stair.steps} cm ${Math.round(height)}` }}
+    >
       <div>
         <div className="own-stair-words">
           <h2 id={titleId} className="font-semibold text-3xl/tight tracking-tight">
@@ -64,12 +70,7 @@ export function OwnStair({ project: { stair, price } }: { project: Project }) {
         <div
           aria-hidden="true"
           className="own-stair-body"
-          style={
-            {
-              "--wide": Math.round((lead + length) * scale),
-              counterIncrement: `steps ${stair.steps} cm ${Math.round(height)}`,
-            } as CSSProperties
-          }
+          style={{ "--wide": Math.round((lead + length) * scale) } as CSSProperties}
         >
           <i style={{ height: `${((height / (height + head)) * 100).toFixed(3)}%` }} />
           <svg

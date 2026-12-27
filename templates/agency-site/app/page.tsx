@@ -51,7 +51,7 @@ export default function Home() {
         steps={11}
         side="start"
         who={[
-          { cut: "cut-down.webp", on: 6, walks: true },
+          { cut: "cut-down.webp", on: 4, walks: true },
           { cut: "cut-orla.webp", on: -2 },
         ]}
       />
@@ -76,7 +76,7 @@ export default function Home() {
         to="ink"
         steps={8}
         side="start"
-        who={[{ cut: "cut-femi.webp", on: 5 }]}
+        who={[{ cut: "cut-femi.webp", on: 2 }]}
       />
     </>
   );

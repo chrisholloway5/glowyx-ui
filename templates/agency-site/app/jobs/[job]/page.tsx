@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Application } from "@/components/application";
+import { Face } from "@/components/face";
 import { Flight } from "@/components/flight";
 import { JobPage } from "@/components/job-page/job-page";
 import { files, type Job as JobOnPage, questions } from "@/components/job-page/job-page-data";
-import { Picture } from "@/components/picture";
 import { application } from "@/content/forms";
 import { address, email, isSample, phone, timeZone, url } from "@/content/office";
 import { jobsHref, pageOfJob, site } from "@/content/site";
@@ -28,10 +28,10 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   return metadataOf(pageOfJob(await jobOf(props)));
 }
 
-const faceOf = ({ name, role, picture }: Person) => ({
-  name,
-  role,
-  picture: <Picture file={picture} alt="" sizes="4rem" />,
+const faceOf = (person: Person) => ({
+  name: person.name,
+  role: person.role,
+  picture: <Face person={person} />,
 });
 
 export default async function OneJob(props: Props) {

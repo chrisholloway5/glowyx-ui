@@ -1,5 +1,6 @@
 import { Link, Section, SectionTitle } from "glowyx-ui";
 import { ContactBooking } from "@/components/contact-booking/contact-booking";
+import { Face } from "@/components/face";
 import { Flight } from "@/components/flight";
 import { groundOf } from "@/components/ground";
 import { Picture } from "@/components/picture";
@@ -29,7 +30,7 @@ export default function Contact() {
                 id: host.id,
                 name: host.name,
                 role: host.role,
-                picture: <Picture file={host.picture} alt="" sizes="5rem" />,
+                picture: <Face person={host} />,
               }
             : null
         }
@@ -52,7 +53,7 @@ export default function Contact() {
           <div className="grid grid-cols-1 gap-x-12 gap-y-10 @4xl/section:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] @4xl/section:items-end">
             <div className="min-w-0">
               <SectionTitle>{visit.title}</SectionTitle>
-              <address className="mt-6 font-[family-name:var(--font-sans)] text-lg/8 not-italic">
+              <address className="mt-6 font-serif text-lg/8 not-italic">
                 {address.street}
                 <br />
                 {[address.postcode, address.city].filter(Boolean).join(" ")}

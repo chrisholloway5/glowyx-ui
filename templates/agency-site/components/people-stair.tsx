@@ -2,6 +2,7 @@ import { cn } from "cn";
 import type { CSSProperties, ReactNode } from "react";
 import type { Person } from "@/lib/people";
 import { pictureOf } from "@/lib/pictures";
+import { PER_CM } from "./somebody";
 
 /** As many as have room beside each other. */
 const MOST = 9;
@@ -33,7 +34,7 @@ export function PeopleStair({
                 width={width}
                 height={height}
                 className="h-auto max-w-none"
-                style={{ width: `calc(${width / 2.5} * var(--cm))` }}
+                style={{ width: `calc(${width / PER_CM} * var(--cm))` }}
               />
               <p className={cn("max-lg:hidden", "wrap-anywhere text-sm/5")}>
                 <strong className="block font-semibold">{firstName}</strong>

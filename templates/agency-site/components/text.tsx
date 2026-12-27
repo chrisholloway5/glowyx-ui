@@ -37,7 +37,10 @@ export function Text({ blocks }: { blocks: readonly Block[] }) {
     }
     if (block.kind === "list") {
       return (
-        <ul key={block.line} className="mt-5 max-w-[62ch] list-none border-border border-b p-0">
+        <ul
+          key={block.line}
+          className="mt-5 max-w-[62ch] list-none font-serif border-border border-b p-0"
+        >
           {block.items.map((item, at) => (
             // biome-ignore lint/suspicious/noArrayIndexKey: as in Words
             <li key={at} className="text-pretty border-border border-t py-3">
