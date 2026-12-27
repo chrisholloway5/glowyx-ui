@@ -180,7 +180,7 @@ describe("Gauge", () => {
       for (const indicator of ["fill", "needle"] as const) {
         const { unmount } = render(gauge({ sweep, indicator }));
         expect(part("reading")).toHaveAttribute("aria-hidden", "true");
-        seen.add(style());
+        seen.add(`${style()} ${part("plot")?.getAttribute("class")}`);
         unmount();
       }
     expect(seen.size).toBe(4);

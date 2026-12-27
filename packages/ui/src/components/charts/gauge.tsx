@@ -108,6 +108,7 @@ export const Gauge = forwardRef<HTMLElement, GaugeProps>(function Gauge(
   const known = scale.fraction !== null && typeof value === "number";
   const text = known ? number.format(value) : noValueLabel;
   const half = sweep / 2;
+  const under = sweep === 180 && indicator === "needle" && showValue;
   const angle = (at: number) => round(at * sweep - half);
   const stretch = (from: number, to: number, gap = 0) =>
     arcPath({ start: angle(from), end: angle(to), inner: INNER, outer: OUTER, gap });
@@ -159,7 +160,12 @@ export const Gauge = forwardRef<HTMLElement, GaugeProps>(function Gauge(
       ...props,
       children: (
         <>
-          <div data-slot={`${slot}-plot`} dir="ltr" className="relative w-full">
+          <div
+            data-slot={`${slot}-plot`}
+            dir="ltr"
+            // A half circle has no room below its hub: the number of a needle stands under the dial.
+            className={cn("relative w-full", under && "pb-9")}
+          >
             <svg
               data-slot={`${slot}-dial`}
               aria-hidden="true"
@@ -270,7 +276,7 @@ export const Gauge = forwardRef<HTMLElement, GaugeProps>(function Gauge(
                 // Below the hub of a needle, and on the base line of a half circle.
                 style={
                   sweep === 180
-                    ? { bottom: indicator === "needle" ? "-0.75rem" : 0 }
+                    ? { bottom: 0 }
                     : { top: place(indicator === "needle" ? 34 : -4), translate: "0 -35%" }
                 }
               >

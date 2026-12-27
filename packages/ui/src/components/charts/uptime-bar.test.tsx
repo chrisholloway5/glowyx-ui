@@ -214,8 +214,15 @@ describe("UptimeBar", () => {
 
   it("swaps Left and Right where the page runs from the right", () => {
     const computed = window.getComputedStyle.bind(window);
-    vi.spyOn(window, "getComputedStyle").mockImplementation((element) =>
-      Object.assign(computed(element), { direction: "rtl" }),
+    vi.spyOn(window, "getComputedStyle").mockImplementation(
+      (element) =>
+        new Proxy(computed(element), {
+          get: (style, name) => {
+            if (name === "direction") return "rtl";
+            const value = Reflect.get(style, name);
+            return typeof value === "function" ? value.bind(style) : value;
+          },
+        }),
     );
     render(bar());
     fireEvent.focus(slider());
