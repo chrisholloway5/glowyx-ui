@@ -2,7 +2,7 @@
 
 import { cn } from "cn";
 import { LinkIcon } from "lucide-react";
-import { type ForwardedRef, forwardRef, useRef } from "react";
+import { type ForwardedRef, forwardRef, useEffect, useRef } from "react";
 import { useAsyncAction } from "../../hooks/use-async-action.js";
 import { useFocusHandover } from "../../hooks/use-focus-handover.js";
 import { useFormatLocale } from "../../hooks/use-format-locale.js";
@@ -51,16 +51,23 @@ export const AccessListLink = forwardRef<HTMLDivElement, AccessListLinkProps>(
   ) {
     const words = { ...accessListLabels, ...labels };
     const locale = useFormatLocale(given);
-    const action = useAsyncAction(async (_, next: AccessLink) => {
-      await onLinkChange?.(next);
-    });
+    // The latest change counts, and a late answer to an older one says nothing.
+    const action = useAsyncAction(
+      async (_, next: AccessLink) => {
+        await onLinkChange?.(next);
+      },
+      { overlap: "replace" },
+    );
     const isOpen = link.right !== null;
     const root = useRef<HTMLDivElement>(null);
     const merged = useMergedRefs(root, ref);
     // A link that is closed from outside takes the address and the switch with it.
-    useFocusHandover(root, isOpen, () =>
-      root.current?.querySelector<HTMLElement>("[role=combobox]"),
+    useFocusHandover(root, `${isOpen} ${!onLinkChange}`, () =>
+      root.current?.querySelector<HTMLElement>("[role=combobox], input"),
     );
+    // What was refused is no longer news once the link is another.
+    // biome-ignore lint/correctness/useExhaustiveDependencies: it runs when the link changes
+    useEffect(() => action.reset(), [link.right, link.password]);
 
     return usePart(
       "div",
@@ -77,28 +84,40 @@ export const AccessListLink = forwardRef<HTMLDivElement, AccessListLinkProps>(
               <span data-slot="access-list-text" className="font-medium">
                 {words.link}
               </span>
-              <AccessRightSelect
-                name={words.link}
-                none={words.linkOff}
-                value={link.right ?? ""}
-                rights={rights}
-                size={size}
-                onChange={(right) => action.run({ ...link, right: right || null })}
-              />
+              {onLinkChange ? (
+                <AccessRightSelect
+                  name={words.link}
+                  none={words.linkOff}
+                  value={link.right ?? ""}
+                  rights={rights}
+                  size={size}
+                  onChange={(right) => action.run({ ...link, right: right || null })}
+                />
+              ) : (
+                <span data-slot="access-list-fixed">
+                  {isOpen
+                    ? (rights.find((each) => each.id === link.right)?.label ?? link.right)
+                    : words.linkOff}
+                </span>
+              )}
             </div>
             {isOpen && (
               <>
                 <CopyField size={size} label={words.address} value={link.url} />
-                <div data-slot="access-list-line" className="flex flex-wrap items-center gap-2">
-                  <Switch
-                    aria-label={words.password}
-                    checked={link.password ?? false}
-                    onCheckedChange={(password) => action.run({ ...link, password })}
-                  />
-                  <span data-slot="access-list-text" aria-hidden="true">
-                    {words.password}
-                  </span>
-                </div>
+                {onLinkChange ? (
+                  <div data-slot="access-list-line" className="flex flex-wrap items-center gap-2">
+                    <Switch
+                      aria-label={words.password}
+                      checked={link.password ?? false}
+                      onCheckedChange={(password) => action.run({ ...link, password })}
+                    />
+                    <span data-slot="access-list-text" aria-hidden="true">
+                      {words.password}
+                    </span>
+                  </div>
+                ) : (
+                  link.password && <p data-slot="access-list-detail">{words.password}</p>
+                )}
               </>
             )}
             {isOpen && link.until !== undefined && (
