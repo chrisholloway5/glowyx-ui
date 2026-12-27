@@ -200,7 +200,8 @@ export function useGridClipboard<Row>(
     const grid = held.current;
     const target = event.target as Element | null;
     if (!grid || event.defaultPrevented || grid.getState().edit) return;
-    if (!target?.closest?.("[data-grid-cell]") || target.matches(FIELDS)) return;
+    // One of the app's own in a cell, too.
+    if (target?.matches?.(FIELDS)) return;
     const area = markedArea(grid.getState());
     if (!area) return;
     const isPaste = event.type.endsWith("paste");

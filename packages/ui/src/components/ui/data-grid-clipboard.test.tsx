@@ -61,15 +61,17 @@ let table: ReturnType<typeof useDataTable<Row>>;
 function Sheet({
   options,
   rows: given = start,
+  cols = columns,
   ...props
 }: Partial<Omit<DataGridProps<Row>, "table">> & {
   options?: UseGridClipboardOptions<Row>;
+  cols?: DataColumn<Row>[];
   rows?: Row[];
 }) {
   const [rows, setRows] = useState(given);
   rowsNow = rows;
   put = setRows;
-  table = useDataTable({ rows, columns, getRowId, defaultState: { pageSize: "all" } });
+  table = useDataTable({ rows, columns: cols, getRowId, defaultState: { pageSize: "all" } });
   clipboard = useGridClipboard<Row>({ locale: "en-US", ...options });
   const history = useGridHistory<Row>();
   return (
@@ -187,6 +189,18 @@ describe("useGridClipboard", () => {
     expect(send("copy").isTaken).toBe(false);
     act(() => (document.activeElement as HTMLElement).blur());
     expect(send("copy").isTaken).toBe(false);
+  });
+
+  it("leaves it to a field of the app's in a cell, and takes it at a box to tick", () => {
+    const own: DataColumn<Row>[] = [
+      { id: "id", header: "Number", cell: () => <input aria-label="Own" /> },
+      { id: "name", header: "Name", cell: () => <input type="checkbox" aria-label="Tick" /> },
+    ];
+    render(<Sheet cols={own} />);
+    act(() => (screen.getAllByLabelText("Own")[0] as HTMLElement).focus());
+    expect(send("copy").isTaken).toBe(false);
+    act(() => (screen.getAllByLabelText("Tick")[0] as HTMLElement).focus());
+    expect(send("copy")).toMatchObject({ isTaken: true, "text/plain": "Oak" });
   });
 
   it("asks Safari for the events, which it sends only when somebody wants them", () => {
@@ -426,7 +440,8 @@ describe("filling", () => {
   });
 
   it("runs on when the corner is dragged, and leaves it all when it is dragged back", async () => {
-    render(<Sheet />);
+    const onMessage = vi.fn();
+    render(<Sheet options={{ onMessage }} />);
     mark(["a", "stock"], ["b", "due"]);
     const drag = async (to: HTMLElement) => {
       const corner = document.querySelector("[data-slot=data-grid-fill]") as HTMLElement;
@@ -445,8 +460,10 @@ describe("filling", () => {
       [4, null],
     ]);
     asked.mockClear();
+    onMessage.mockClear();
     await drag(cell(1, "stock"));
     expect(asked).not.toHaveBeenCalled();
+    expect(onMessage).not.toHaveBeenCalled();
     mark(["a", "due"]);
     await drag(cell(2, "due"));
     expect(rowsNow.map(({ due }) => due)).toEqual(["2026-12-30", "2026-12-31", "2027-01-01", null]);
