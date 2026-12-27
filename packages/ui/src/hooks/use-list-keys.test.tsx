@@ -690,6 +690,10 @@ describe("useListKeys", () => {
     press("ArrowDown");
     press("x");
     expect(heard.mock.calls).toEqual([["x"]]);
+    // Beside the rows, such as on a heading of the table, and while a word is put together.
+    expect(fireEvent.keyDown(screen.getByRole("grid"), { key: "ArrowDown" })).toBe(true);
+    expect(press("ArrowDown", { isComposing: true })).toBe(true);
+    expect(place()).toBe("c subject");
   });
 
   it("tells screen readers what is chosen and what can be", () => {
