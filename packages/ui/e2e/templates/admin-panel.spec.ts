@@ -157,7 +157,8 @@ test.describe("the list of orders", () => {
   });
 
   test("does something to all that match, on every page of the list", async ({ page }) => {
-    // More than one page of them, whichever day it is.
+    // A Wednesday has more than one page of them. On a Sunday and a Monday hardly any order is under way.
+    await page.clock.install({ time: new Date("2027-03-10T10:00:00") });
     await open(page, "/orders/?state=sent&size=25");
     await expect(rows(page)).toHaveCount(25);
     const all = await countOf(about(page));
