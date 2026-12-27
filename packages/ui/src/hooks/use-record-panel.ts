@@ -9,6 +9,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { addEntry, letScroll } from "../lib/history-entry.js";
 import { recordPosition, recordStep, stepRows } from "../lib/record-steps.js";
 import { tabbableIn } from "../lib/tabbable.js";
 import type { TableFeature } from "../lib/table-model.js";
@@ -123,37 +124,6 @@ function markOf(state: unknown): string | null {
 function isSamePage(address: string): boolean {
   const { hash, pathname, search } = new URL(address, location.href);
   return hash === "" && pathname + search === location.pathname + location.search;
-}
-
-/** What the page has set for going back to a place, while an entry of the list has something else. */
-let restoration: ScrollRestoration | undefined;
-/** Whether the list has its setting for a moment longer. */
-let isResting = false;
-/** After so long, in ms, a browser that goes back has scrolled, if it was to. */
-const SETTLED = 300;
-
-/**
- * Adds an entry for a record, and tells the browser not to scroll when it goes back to the one before. The
- * list has been there all the time, and would jump to where it was when the record was opened.
- */
-function addEntry(state: unknown, address: string) {
-  const own = (isResting && restoration) || history.scrollRestoration;
-  restoration = own;
-  history.scrollRestoration = "manual";
-  history.pushState(state, "", address);
-  // Put back in the middle of a way back, it has to wait as the list does: WebKit scrolls afterwards, to the
-  // place of the entry that is there by then, and a new one stands at the top.
-  if (!isResting) history.scrollRestoration = own;
-}
-
-/** Back at the list: from another page the browser is to find its place there as ever. */
-function letScroll() {
-  if (restoration === undefined) return;
-  isResting = true;
-  setTimeout(() => {
-    isResting = false;
-    history.scrollRestoration = restoration as ScrollRestoration;
-  }, SETTLED);
 }
 
 /**
