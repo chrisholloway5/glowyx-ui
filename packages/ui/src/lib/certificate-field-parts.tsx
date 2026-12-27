@@ -3,11 +3,23 @@ import { cn } from "cn";
 import { CircleAlertIcon, CircleCheckIcon, CircleHelpIcon, UploadIcon } from "lucide-react";
 import { type ReactNode, useEffect, useId, useRef } from "react";
 import { Button } from "../components/ui/button.js";
+import type { CertificateFieldLabels } from "../components/ui/certificate-field.js";
+import { CopyButton } from "../components/ui/copy-button.js";
+import {
+  DescriptionItem,
+  DescriptionList,
+  DescriptionTerm,
+  DescriptionValue,
+} from "../components/ui/description-list.js";
 import { Textarea } from "../components/ui/textarea.js";
 import { useFileDrop } from "../hooks/use-file-drop.js";
 import { useIsomorphicLayoutEffect } from "../hooks/use-isomorphic-layout-effect.js";
+import type { CertificateInfo } from "./certificate-field-read.js";
 
-/** A field of the form that holds the text and writes it nowhere into the page. */
+/**
+ * A field of the form that holds the text and writes it nowhere into the page. Without autocomplete
+ * the browser keeps none of it: some write each field down, to fill it in again after a new load.
+ */
 export function Sent({
   name,
   value,
@@ -28,6 +40,7 @@ export function Sent({
       disabled={disabled}
       hidden
       readOnly
+      autoComplete="off"
       data-slot="certificate-field-sent"
     />
   );
@@ -63,6 +76,55 @@ export function Note({
         {children}
       </span>
     </p>
+  );
+}
+
+/** What a certificate says, as a list. */
+export function Facts({
+  info,
+  words,
+  day,
+}: {
+  info: CertificateInfo;
+  words: CertificateFieldLabels;
+  day: (instant: string) => string;
+}) {
+  const rows: [string, string, string?][] = [
+    [words.subject, info.subject],
+    [words.issuer, info.issuer],
+    [words.names, info.names.join("\n")],
+    [words.from, day(info.from)],
+    [words.to, day(info.to)],
+    [words.serial, info.serial, info.serial],
+  ];
+  if (info.fingerprint) rows.push([words.fingerprint, info.fingerprint, info.fingerprint]);
+  return (
+    <DescriptionList data-slot="certificate-field-facts" layout="stacked" size="sm">
+      {rows.map(([term, text, copy]) => (
+        <DescriptionItem key={term}>
+          <DescriptionTerm>{term}</DescriptionTerm>
+          <DescriptionValue>
+            <bdi
+              data-slot="certificate-field-fact"
+              suppressHydrationWarning
+              className={cn("whitespace-pre-line", copy && "break-all font-mono")}
+              dir={copy ? "ltr" : undefined}
+            >
+              {text || words.unknown}
+            </bdi>
+            {copy && (
+              <CopyButton
+                size="xs"
+                value={copy}
+                label={words.copy(term)}
+                copiedLabel={words.copied}
+                errorLabel={words.notCopied}
+              />
+            )}
+          </DescriptionValue>
+        </DescriptionItem>
+      ))}
+    </DescriptionList>
   );
 }
 
@@ -105,6 +167,11 @@ export function Entry({
     paste: true,
     enabled: usable,
   });
+  // React writes the value of a field into the page's HTML too, where others can read it: not half a key.
+  const secret = part === "key";
+  useIsomorphicLayoutEffect(() => {
+    if (secret && field.current && field.current.value !== text) field.current.value = text;
+  });
   // The browser keeps a form from being sent while the text is wrong.
   useEffect(() => field.current?.setCustomValidity(problem ?? ""), [problem]);
   return (
@@ -114,7 +181,12 @@ export function Entry({
       data-over={over ? "" : undefined}
       className="grid gap-2 rounded-lg data-over:outline-2 data-over:outline-ring data-over:outline-dashed"
     >
-      <label data-slot="certificate-field-label" htmlFor={id} className="font-medium">
+      <label
+        id={`${id}-label`}
+        data-slot="certificate-field-label"
+        htmlFor={id}
+        className="font-medium"
+      >
         {label}
       </label>
       {/* In a Field, Base UI would give both texts the Field's one label and id. */}
@@ -122,7 +194,7 @@ export function Entry({
         <Textarea
           ref={field}
           id={id}
-          value={text}
+          value={secret ? undefined : text}
           onChange={(event) => onText(event.target.value)}
           onBlur={onLeave}
           required={required}
@@ -144,7 +216,8 @@ export function Entry({
           variant="outline"
           size="sm"
           disabled={disabled}
-          aria-describedby={id}
+          // By the label: the field itself would give its text, and half a key was read out.
+          aria-describedby={`${id}-label`}
           data-slot="certificate-field-choose"
           data-part={part}
           className="justify-self-start"

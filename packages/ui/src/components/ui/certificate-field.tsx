@@ -5,6 +5,7 @@ import {
   type ComponentPropsWithoutRef,
   forwardRef,
   type ReactNode,
+  useCallback,
   useEffect,
   useRef,
   useState,
@@ -12,27 +13,26 @@ import {
 import { useAnnounce } from "../../hooks/use-announce.js";
 import { useDateSettings } from "../../hooks/use-date-settings.js";
 import { useFocusHandover } from "../../hooks/use-focus-handover.js";
+import { useFormReset } from "../../hooks/use-form-reset.js";
+import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
+import { useNow } from "../../hooks/use-now.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
-import { Entry, Note, Sent } from "../../lib/certificate-field-parts.js";
+import { Entry, Facts, Note, Sent } from "../../lib/certificate-field-parts.js";
 import type { CertificateInfo } from "../../lib/certificate-field-read.js";
 import {
-  BEGINS,
+  type CertificateFieldFault,
   covers,
   DAY,
   defaultLabels,
-  KEYS,
-  WHOLE,
+  faultOf,
+  hasKey,
+  momentOf,
+  plainSerial,
+  withoutKeys,
 } from "../../lib/certificate-field-words.js";
-import { epochOf, type InstantLike, type TimeZoneId } from "../../lib/time-zone.js";
+import type { InstantLike, TimeZoneId } from "../../lib/time-zone.js";
 import { Button } from "./button.js";
-import { CopyButton } from "./copy-button.js";
-import {
-  DescriptionItem,
-  DescriptionList,
-  DescriptionTerm,
-  DescriptionValue,
-} from "./description-list.js";
 
 export type CertificateFieldPart = "certificate" | "key";
 
@@ -92,7 +92,7 @@ export interface CertificateFieldLabels {
   said: (subject: string, issuer: string, until: string) => string;
   /** Default "2 certificates. The first one counts." */
   chain: (count: number, text: string) => string;
-  /** Default "Ends in 12 days". */
+  /** The whole days that are left. Default "Ends in 12 days", and "Ends in less than a day" for 0. */
   endsIn: (days: number, text: string) => string;
   /** Default "Ended on January 1, 2026". */
   ended: (date: string) => string;
@@ -110,6 +110,8 @@ export interface CertificateFieldLabels {
   notCertificate: string;
   /** Default "This is a key, not a certificate". */
   keyInstead: string;
+  /** Default "A private key stood in the text. It was left out." */
+  keyLeft: string;
   /** Default "This certificate can't be read". */
   broken: string;
   /** Default "This isn't a private key in PEM form". */
@@ -118,6 +120,8 @@ export interface CertificateFieldLabels {
   certificateInstead: string;
   /** Default "This file couldn't be read". */
   unreadable: string;
+  /** When the reader of certificates didn't load. Default "It can't be read here right now, and is taken as it is". */
+  noReader: string;
 }
 
 export interface CertificateFieldOwnProps {
@@ -151,7 +155,7 @@ export interface CertificateFieldOwnProps {
   locale?: Intl.LocalesArgument | undefined;
   /** The time zone of the dates. Default: the reader's. */
   timeZone?: TimeZoneId | undefined;
-  /** What time it is. Default: the reader's clock. */
+  /** The time on the server, so that its HTML says already whether it ends. Default: none. */
   now?: InstantLike | undefined;
   /** The words, for another language. Default: English. */
   labels?: Partial<CertificateFieldLabels> | undefined;
@@ -162,18 +166,18 @@ export type CertificateFieldProps = CertificateFieldOwnProps &
 
 type Reader = typeof import("../../lib/certificate-field-read.js");
 
-/** The reader of certificates, which comes after the page. */
-function useReader(): Reader | undefined {
-  const [reader, setReader] = useState<Reader>();
-  useEffect(() => {
-    let gone = false;
-    import("../../lib/certificate-field-read.js").then((module) => gone || setReader(module));
-    return () => {
-      gone = true;
-    };
+/** The reader of certificates, which comes after the page. `null` when it didn't come, as without a network. */
+function useReader(): [reader: Reader | null | undefined, load: () => void] {
+  const [reader, setReader] = useState<Reader | null>();
+  const load = useCallback(() => {
+    import("../../lib/certificate-field-read.js").then(setReader, () => setReader(null));
   }, []);
-  return reader;
+  useEffect(load, [load]);
+  return [reader, load];
 }
+
+/** No certificate and no key is as long as this. A longer file isn't even read. */
+const LARGEST = 1_000_000;
 
 const sizeClasses = { sm: "gap-3 text-xs", md: "gap-4 text-sm", lg: "gap-5 text-base" };
 
@@ -211,13 +215,10 @@ export const CertificateField = forwardRef<HTMLDivElement, CertificateFieldProps
       timeZone: timeZoneProp,
       now: nowProp,
     });
+    const time = useNow({ now });
     const root = useRef<HTMLDivElement>(null);
-    const ref = useMergedRefs(root, forwardedRef);
-    const reader = useReader();
-    /** The reader's clock, read once the page is there. */
-    const [clock, setClock] = useState<number>();
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- the server has no clock of the reader's
-    useEffect(() => setClock(Date.now()), []);
+    const { key: resets, ref } = useFormReset(useMergedRefs(root, forwardedRef));
+    const [reader, load] = useReader();
     const { announce, region } = useAnnounce({ delay: 100 });
     const [own, setOwn] = useState<CertificateFieldValue>(defaultValue ?? {});
     const value = valueProp ?? own;
@@ -225,10 +226,17 @@ export const CertificateField = forwardRef<HTMLDivElement, CertificateFieldProps
     /** The parts that have been left, so that their problem may show. */
     const [left, setLeft] = useState<Partial<Record<CertificateFieldPart, boolean>>>({});
     /** What was wrong with the last text or file, and isn't in the value. */
-    const [refused, setRefused] = useState<Partial<Record<CertificateFieldPart, string>>>({});
-    const [, setResets] = useState(0);
+    const [refused, setRefused] = useState<
+      Partial<Record<CertificateFieldPart, CertificateFieldFault | undefined>>
+    >({});
+    /** What somebody typed into the field of the key. No other text of it is ever written there. */
+    const [typedKey, setTypedKey] = useState("");
     const turns = useRef({ certificate: 0, key: 0 });
     const wanted = useRef<CertificateFieldPart>("certificate");
+    /** Whether somebody has entered something: what was there from the start isn't said. */
+    const touched = useRef(false);
+    /** A text that the app got without its facts, because the reader wasn't there yet. */
+    const untold = useRef(false);
     const alive = useRef(true);
     useEffect(() => {
       alive.current = true;
@@ -236,83 +244,126 @@ export const CertificateField = forwardRef<HTMLDivElement, CertificateFieldProps
         alive.current = false;
       };
     }, []);
+    /** The newest value, also before it is drawn: two files may arrive in one moment. */
+    const latest = useRef(value);
+    useIsomorphicLayoutEffect(() => {
+      latest.current = value;
+    });
 
-    const day = (instant: InstantLike) =>
-      new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone }).format(epochOf(instant));
+    const day = (instant: InstantLike) => {
+      const at = momentOf(instant);
+      return Number.isNaN(at)
+        ? words.unknown
+        : new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone }).format(at);
+    };
     const number = (count: number) => new Intl.NumberFormat(locale).format(count);
 
     /** The facts in a text, once the reader is there and the text holds a certificate. */
-    const factsOf = (pem: string) => {
+    const factsOf = (pem: string | undefined) => {
       const read = pem ? reader?.readCertificate(pem) : undefined;
       return read && !("error" in read) ? read : undefined;
     };
 
-    const set = useStableCallback((part: CertificateFieldPart, given: string) => {
-      turns.current[part] += 1;
-      let text = given;
-      const next: CertificateFieldValue = { ...value };
-      let problem: string | undefined;
-      // A key in the field of the certificate would show, and go wherever the certificate goes.
-      if (part === "certificate" && BEGINS.test(text)) {
-        const keys = text.match(KEYS)?.join("") ?? "";
-        text = text.replace(KEYS, "");
-        if (!text.trim()) text = "";
-        if (parts.includes("key") && WHOLE.test(keys)) next.key = keys;
-        else if (!text) problem = words.keyInstead;
-      }
-      next[part] = text;
-      setRefused((last) => ({ ...last, [part]: problem }));
-      setLeft((last) => ({ ...last, [part]: false }));
+    const change = (next: CertificateFieldValue) => {
+      latest.current = next;
       setOwn(next);
-      const info = factsOf(next.certificate ?? "");
-      onValueChange?.(next, { info });
-      if (part === "certificate" && info) {
-        announce(
-          words.said(info.subject || words.unknown, info.issuer || words.unknown, day(info.to)),
-        );
+      onValueChange?.(next, { info: factsOf(next.certificate) });
+    };
+    /** Takes away all that was entered, and what is still on its way. */
+    const forget = () => {
+      turns.current = { certificate: turns.current.certificate + 1, key: turns.current.key + 1 };
+      setTypedKey("");
+      setRefused({});
+      if (value.certificate || value.key) change({});
+    };
+
+    const set = useStableCallback((part: CertificateFieldPart, given: string) => {
+      touched.current = true;
+      turns.current[part] += 1;
+      wanted.current = part;
+      const next: CertificateFieldValue = { ...latest.current, [part]: given };
+      let fault: CertificateFieldFault | undefined;
+      if (part === "key") setTypedKey(hasKey(given) ? "" : given);
+      else {
+        // A key in the field of the certificate would show, and go wherever the certificate goes.
+        const { rest, keys } = withoutKeys(given);
+        next.certificate = rest;
+        if (keys && parts.includes("key") && hasKey(keys)) next.key = keys;
+        else if (keys) fault = rest ? "keyLeft" : "keyInstead";
       }
+      setRefused((last) => ({ ...last, [part]: fault }));
+      setLeft((last) => ({ ...last, [part]: false }));
+      if (!reader) {
+        untold.current = true;
+        load();
+      }
+      change(next);
     });
+    const tellFacts = useStableCallback(() => {
+      const info = untold.current && factsOf(latest.current.certificate);
+      untold.current = false;
+      if (info) onValueChange?.(latest.current, { info });
+    });
+    useEffect(() => {
+      if (reader) tellFacts();
+    }, [reader, tellFacts]);
 
     /** A file that has been read: only if nothing else has come meanwhile. */
     const arrive = useStableCallback(
-      (part: CertificateFieldPart, turn: number, before: string, text: string) => {
-        const late = turn !== turns.current[part] || (value[part] ?? "") !== before;
+      (part: CertificateFieldPart, turn: number, before: string, text: string | null) => {
+        const late = turn !== turns.current[part] || (latest.current[part] ?? "") !== before;
         if (!alive.current || late || disabled || readOnly) return;
-        set(part, text);
+        const fault = text === null ? "unreadable" : faultOf(part, text);
+        if (fault) setRefused((last) => ({ ...last, [part]: fault }));
+        else set(part, text as string);
       },
     );
     const take = (part: CertificateFieldPart, file: File) => {
+      touched.current = true;
       turns.current[part] += 1;
       const turn = turns.current[part];
       const before = value[part] ?? "";
-      file.text().then(
-        (text) => arrive(part, turn, before, text),
-        () => {
-          if (turn === turns.current[part]) {
-            setRefused((last) => ({ ...last, [part]: words.unreadable }));
-          }
-        },
-      );
+      if (file.size > LARGEST) arrive(part, turn, before, "");
+      else {
+        file.text().then(
+          (text) => arrive(part, turn, before, text),
+          () => arrive(part, turn, before, null),
+        );
+      }
     };
 
-    const reset = useStableCallback(() => {
-      turns.current = { certificate: turns.current.certificate + 1, key: turns.current.key + 1 };
+    const [seen, setSeen] = useState(resets);
+    if (seen !== resets) {
+      setSeen(resets);
       setOwn({ ...defaultValue });
+      setTypedKey("");
       setRefused({});
-      // The form has emptied the fields that are sent: draw again, so that they are filled.
-      setResets((count) => count + 1);
-    });
+      setReplacing(false);
+    }
     useEffect(() => {
-      const form = root.current?.closest("form");
-      form?.addEventListener("reset", reset);
-      return () => form?.removeEventListener("reset", reset);
-    }, [reset]);
+      // A file that was chosen before the reset belongs to what has gone.
+      if (resets) turns.current = { certificate: -resets, key: -resets };
+    }, [resets]);
 
-    const certificate = (value.certificate ?? "").replace(KEYS, "");
+    const certificate = withoutKeys(value.certificate ?? "").rest;
     const key = value.key ?? "";
-    const keyAdded = WHOLE.test(key);
+    const keyAdded = hasKey(key);
     const read = certificate ? reader?.readCertificate(certificate) : undefined;
     const info = read && !("error" in read) ? read : undefined;
+
+    // Once the server has what was entered here, its facts show, and the texts are forgotten. Facts of
+    // another certificate, from a colleague or late, take nothing away from somebody at work.
+    const serial = plainSerial(stored?.serial);
+    const [knownSerial, setKnownSerial] = useState(serial);
+    if (knownSerial !== serial) {
+      setKnownSerial(serial);
+      const saved = info !== undefined && plainSerial(info.serial) === serial;
+      setReplacing(Boolean(stored && !saved && (replacing || value.certificate || value.key)));
+      if (saved) {
+        setOwn({});
+        setTypedKey("");
+      }
+    }
     const shownStored = stored && !replacing ? stored : undefined;
     const facts = shownStored ?? info;
 
@@ -321,7 +372,7 @@ export const CertificateField = forwardRef<HTMLDivElement, CertificateFieldProps
       `${Boolean(shownStored)} ${Boolean(stored)} ${Boolean(info)} ${keyAdded} ${readOnly} ${parts.join()}`,
       () =>
         root.current?.querySelector<HTMLElement>(
-          `[data-part="${wanted.current}"] textarea, [data-part="${wanted.current}"] button`,
+          `[data-part="${wanted.current}"] :is(textarea, [data-slot=certificate-field-label][tabindex])`,
         ) ??
         root.current?.querySelector<HTMLElement>(
           "textarea:not([hidden]), [data-slot=certificate-field-replace]",
@@ -331,14 +382,13 @@ export const CertificateField = forwardRef<HTMLDivElement, CertificateFieldProps
 
     const problemOf = (part: CertificateFieldPart): string | undefined => {
       const given = refused[part];
-      if (given) return given;
+      if (given) return words[given];
       const text = part === "key" ? key : certificate;
       // While a text is being typed nothing is said: once it ends, or the field is left.
-      if (!text || !(left[part] || text.includes("-----END"))) return undefined;
-      if (part === "key") {
-        if (keyAdded) return undefined;
-        return text.includes("CERTIFICATE-----") ? words.certificateInstead : words.notKey;
-      }
+      const typing = part === "certificate" || key === typedKey;
+      if (!text || (typing && !left[part] && !text.includes("-----END"))) return undefined;
+      const fault = part === "key" && faultOf("key", key);
+      if (fault) return words[fault];
       if (!read || !("error" in read)) return undefined;
       return {
         "not-pem": words.notCertificate,
@@ -347,62 +397,34 @@ export const CertificateField = forwardRef<HTMLDivElement, CertificateFieldProps
       }[read.error];
     };
 
-    const factsList = (shown: CertificateInfo) => {
-      const rows: [string, ReactNode, string?][] = [
-        [words.subject, shown.subject],
-        [words.issuer, shown.issuer],
-        [words.names, shown.names.join("\n")],
-        [words.from, day(shown.from)],
-        [words.to, day(shown.to)],
-        [words.serial, shown.serial, shown.serial],
-      ];
-      if (shown.fingerprint) {
-        rows.push([words.fingerprint, shown.fingerprint, shown.fingerprint]);
-      }
-      return (
-        <DescriptionList data-slot="certificate-field-facts" layout="stacked" size="sm">
-          {rows.map(([term, text, copy]) => (
-            <DescriptionItem key={term}>
-              <DescriptionTerm>{term}</DescriptionTerm>
-              <DescriptionValue>
-                <bdi
-                  data-slot="certificate-field-fact"
-                  suppressHydrationWarning
-                  className={cn("whitespace-pre-line", copy && "break-all font-mono")}
-                  dir={copy ? "ltr" : undefined}
-                >
-                  {text || words.unknown}
-                </bdi>
-                {copy && (
-                  <CopyButton
-                    size="xs"
-                    value={copy}
-                    label={words.copy(term)}
-                    copiedLabel={words.copied}
-                    errorLabel={words.notCopied}
-                  />
-                )}
-              </DescriptionValue>
-            </DescriptionItem>
-          ))}
-        </DescriptionList>
-      );
-    };
-
-    const time = now ?? clock;
     let state: string | undefined;
-    if (facts && time !== undefined) {
-      const at = epochOf(time);
-      const days = Math.ceil((epochOf(facts.to) - at) / DAY);
-      if (at > epochOf(facts.to)) state = words.ended(day(facts.to));
-      else if (at < epochOf(facts.from)) state = words.early(day(facts.from));
-      else if (days <= warnDays) state = words.endsIn(days, number(days));
+    if (facts && time !== null) {
+      // A day that can't be read is NaN, and calls nothing ended, early or near.
+      const rest = momentOf(facts.to) - time;
+      const days = Math.floor(rest / DAY);
+      if (rest < 0) state = words.ended(day(facts.to));
+      else if (time < momentOf(facts.from)) state = words.early(day(facts.from));
+      else if (rest <= warnDays * DAY) state = words.endsIn(days, number(days));
     }
     const chain = shownStored ? 0 : (reader?.countCertificates(certificate) ?? 0);
     const fit =
       !shownStored && info && parts.includes("key") && keyAdded
         ? reader?.matchKey(certificate, key)
         : undefined;
+
+    const said =
+      !shownStored && info
+        ? words.said(info.subject || words.unknown, info.issuer || words.unknown, day(info.to))
+        : "";
+    const told = useRef<readonly string[]>([]);
+    // Every line with a sign is said once when it comes, together with the facts.
+    useEffect(() => {
+      const lines = root.current?.querySelectorAll("[data-slot=certificate-field-words]") ?? [];
+      const all = [said, ...Array.from(lines, (line) => line.textContent ?? "")];
+      const news = all.filter((text) => text && !told.current.includes(text));
+      told.current = all;
+      if (touched.current && news.length) announce(news.join(". ").replaceAll("..", "."));
+    });
 
     const replaceButton = (part: CertificateFieldPart, label: string) =>
       !readOnly && (
@@ -413,10 +435,7 @@ export const CertificateField = forwardRef<HTMLDivElement, CertificateFieldProps
           data-slot="certificate-field-replace"
           className="justify-self-start"
           aria-label={label}
-          onClick={() => {
-            wanted.current = part;
-            set(part, "");
-          }}
+          onClick={() => set(part, "")}
         >
           {words.replace}
         </Button>
@@ -435,7 +454,7 @@ export const CertificateField = forwardRef<HTMLDivElement, CertificateFieldProps
       >
         {shownStored ? (
           <>
-            {factsList(shownStored)}
+            <Facts info={shownStored} words={words} day={day} />
             {!readOnly && (
               <Button
                 variant="outline"
@@ -445,6 +464,7 @@ export const CertificateField = forwardRef<HTMLDivElement, CertificateFieldProps
                 className="justify-self-start"
                 onClick={() => {
                   wanted.current = "certificate";
+                  forget();
                   setReplacing(true);
                 }}
               >
@@ -466,15 +486,24 @@ export const CertificateField = forwardRef<HTMLDivElement, CertificateFieldProps
               >
                 {done ? (
                   <>
-                    <span data-slot="certificate-field-label" className="font-medium">
+                    <span
+                      data-slot="certificate-field-label"
+                      tabIndex={-1}
+                      className="justify-self-start rounded-sm font-medium focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
+                    >
                       {label}
                     </span>
                     {part === "certificate" && info ? (
-                      factsList(info)
+                      <Facts info={info} words={words} day={day} />
                     ) : (
                       <Note slot="key-added" good>
                         {words.keyAdded}
                         {/ENCRYPTED/.test(key) && ` ${words.keyLocked}`}
+                      </Note>
+                    )}
+                    {part === "certificate" && refused.certificate && (
+                      <Note slot="left-out" good="unknown">
+                        {words[refused.certificate]}
                       </Note>
                     )}
                     {replaceButton(
@@ -485,7 +514,7 @@ export const CertificateField = forwardRef<HTMLDivElement, CertificateFieldProps
                 ) : (
                   <Entry
                     part={part}
-                    text={part === "key" ? key : certificate}
+                    text={part === "key" ? (key === typedKey ? key : "") : certificate}
                     label={label}
                     problem={problemOf(part)}
                     size={size}
@@ -508,6 +537,11 @@ export const CertificateField = forwardRef<HTMLDivElement, CertificateFieldProps
               </div>
             );
           })
+        )}
+        {reader === null && certificate.includes("-----END") && (
+          <Note slot="no-reader" good="unknown">
+            {words.noReader}
+          </Note>
         )}
         {chain > 1 && (
           <Note slot="chain" good="unknown">
@@ -538,6 +572,7 @@ export const CertificateField = forwardRef<HTMLDivElement, CertificateFieldProps
             className="justify-self-start"
             onClick={() => {
               wanted.current = "certificate";
+              forget();
               setReplacing(false);
             }}
           >

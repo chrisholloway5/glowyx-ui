@@ -89,7 +89,7 @@ describe("readCertificate, with what no authority would give out", () => {
     const whole = [...bytesOf(ecCertificate)];
     for (let at = 0; at < whole.length; at++) {
       for (const byte of [0, 0x30, 0x31, 0x39, 0x80, 0x84, 0xff, (whole[at] as number) ^ 1]) {
-        const read = readCertificate(pem(whole.with(at, byte)));
+        const read = readCertificate(pem(whole.map((old, i) => (i === at ? byte : old))));
         if ("error" in read) continue;
         for (const day of [read.from, read.to]) {
           expect(new Date(day).toISOString(), `byte ${at}`).toBe(day.replace("Z", ".000Z"));
