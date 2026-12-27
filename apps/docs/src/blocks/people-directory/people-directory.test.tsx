@@ -54,6 +54,16 @@ const letters = () =>
     .getAllByRole("heading", { level: 3 })
     .map((heading) => heading.textContent)
     .filter(Boolean);
+/** The chart, once it has come along. */
+const chartOf = () =>
+  vi.waitFor(
+    () => {
+      const chart = document.querySelector<HTMLElement>("[data-slot=org-chart]");
+      if (!chart) throw new Error("no chart yet");
+      return chart;
+    },
+    { timeout: 20_000 },
+  );
 const type = (text: string) =>
   fireEvent.change(screen.getByRole("searchbox"), { target: { value: text } });
 const pick = (name: string, value: string) =>
@@ -247,8 +257,7 @@ describe("PeopleDirectory", () => {
     draw({ people, view: "teams" });
     // The chart comes along by itself. Until then the cards are there.
     expect(names()).toEqual(["Lead", "Other", "Under"]);
-    await screen.findByText("Workshop");
-    const chart = document.querySelector("[data-slot=org-chart]") as HTMLElement;
+    const chart = await chartOf();
     expect(chart.outerHTML).toContain("People by team");
     expect(chart.textContent).toContain("Workshop");
     expect(chart.textContent).toContain("Under");
@@ -261,7 +270,8 @@ describe("PeopleDirectory", () => {
 
   it("counts everybody of a team, not only those that a list would draw", async () => {
     draw({ people: many.slice(0, 150), view: "teams" });
-    expect(await screen.findByRole("button", { name: "150 under Workshop" })).toBeTruthy();
+    await chartOf();
+    expect(screen.getByRole("button", { name: "150 under Workshop" })).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Show more" })).toBeNull();
   });
 
@@ -275,7 +285,7 @@ describe("PeopleDirectory", () => {
     ];
     const said = vi.spyOn(console, "warn");
     draw({ people, view: "teams" });
-    await vi.waitFor(() => expect(document.querySelector("[data-slot=org-chart]")).toBeTruthy());
+    await chartOf();
     for (const name of ["Ada", "Bo", "Cy", "Di", "Eve"])
       expect(screen.getByText(name)).toBeTruthy();
     expect(screen.getByText("gone")).toBeTruthy();

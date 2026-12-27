@@ -14,6 +14,14 @@ test("a letter leads to its names, and the search finds without accents", async 
   await expect(page.getByRole("heading", { level: 4 })).toHaveText(["Åsa Lind"]);
 });
 
+test("each letter stands once, in every browser's own order", async ({ page }) => {
+  const people = ["Dahl", "Đặng", "Duke", "Æbel", "Adams", "3M desk"].map((name, at) => ({
+    ...{ id: String(at), name, role: "Tools", team: "shop", place: "malmo" },
+  }));
+  await openPiece(page, show, { props: { people } });
+  await expect(page.getByRole("heading", { level: 3 })).toHaveText(["#", "A", "D"]);
+});
+
 test("on a narrow screen with long words nothing goes sideways", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
   const long = "Aktiengesellschaftsversammlungsprotokoll".repeat(2);
