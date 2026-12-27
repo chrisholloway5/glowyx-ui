@@ -47,7 +47,7 @@ describe("what a pull request touches", () => {
     "wiki/Home.md",
     "docs/releasing.md",
     "SECURITY.md",
-    ".bestpractices.json",
+    "COMMERCIAL-LICENSE.md",
     ".changeset/card.md",
   ];
 

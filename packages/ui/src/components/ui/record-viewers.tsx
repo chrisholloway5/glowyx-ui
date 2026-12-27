@@ -410,13 +410,6 @@ export const RecordViewers = forwardRef<HTMLElement, RecordViewersProps>(functio
                 went.current = false;
                 if (!next) setHeld(true);
               }}
-              onOpenChangeComplete={(next) => {
-                // The focus comes back to the button a moment later, if at all.
-                if (next) return;
-                settle.current = setTimeout(() => {
-                  if (button.current !== document.activeElement) setHeld(false);
-                }, 50);
-              }}
             >
               {/* The button lies over the faces: their initials are no part of its name. */}
               <span
@@ -449,6 +442,12 @@ export const RecordViewers = forwardRef<HTMLElement, RecordViewersProps>(functio
               <PopoverContent
                 size="sm"
                 finalFocus={() => {
+                  // Asked as the focus is about to come back, which it does before any timer runs:
+                  // by then the button has it, or won't get it.
+                  clearTimeout(settle.current);
+                  settle.current = setTimeout(() => {
+                    if (button.current !== document.activeElement) setHeld(false);
+                  });
                   // The app may have moved it to the part, and there it stays.
                   const active = document.activeElement;
                   const moved =

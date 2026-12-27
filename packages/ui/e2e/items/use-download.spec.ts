@@ -18,7 +18,8 @@ test("a file lands on the disk under its name @engines", async ({ page }) => {
   const waiting = page.waitForEvent("download");
   await page.getByRole("button", { name: "Orders" }).click();
   const file = await waiting;
-  expect(file.suggestedFilename()).toBe("Café orders.csv");
+  // WebKit on Linux writes a space in the name as "_".
+  expect(file.suggestedFilename().replace("_", " ")).toBe("Café orders.csv");
   expect(await readFile(await file.path(), "utf8")).toBe("a,b\n1,2\n");
   await expect(page.getByRole("paragraph")).toHaveText("success 8");
 });

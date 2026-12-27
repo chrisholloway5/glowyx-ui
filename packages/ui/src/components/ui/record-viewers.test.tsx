@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef } from "react";
+import { flushSync } from "react-dom";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -172,6 +173,28 @@ describe("RecordViewers", () => {
     expect(screen.getByText("Nobody else has this open")).toBeInTheDocument();
     await user.tab();
     expect(container).toBeEmptyDOMElement();
+  });
+
+  it("waits for the focus to come back, however long that takes", async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(<RecordViewers viewers={[ana]} />);
+    await user.click(trigger());
+    rerender(<RecordViewers viewers={[]} />);
+    await waitFor(() => expect(document.activeElement).not.toBe(document.body));
+    // A slow machine: any short time the component might allow is up, and the page drawn, before the
+    // focus is back. Frames (under 20 ms) and the patience of `waitFor` (seconds) are left as they are.
+    const real = window.setTimeout;
+    const slow = vi.spyOn(window, "setTimeout").mockImplementation(((run: () => void, ms = 0) => {
+      if (ms < 20 || ms > 500) return real(run, ms);
+      queueMicrotask(() => flushSync(run));
+      return 0;
+    }) as typeof window.setTimeout);
+    try {
+      await user.keyboard("{Escape}");
+      await waitFor(() => expect(trigger()).toHaveFocus());
+    } finally {
+      slow.mockRestore();
+    }
   });
 
   it("goes when a press outside closed the list of nobody", async () => {

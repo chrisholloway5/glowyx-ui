@@ -1,7 +1,10 @@
 # FAQ
 
-### Is it really free?
-Yes. It's MIT-licensed, so you can use it in personal and commercial projects. There's no paid tier. The fonts in the docs are other people's work, and each font's page names its licence.
+### Is it free?
+For anything that isn't commercial, yes: to learn, for a hobby, and in schools, charities, public research and government. The licence is PolyForm Noncommercial 1.0.0. The fonts in the docs are other people's work, and each font's page names its licence.
+
+### May I use it at work, or for a client?
+With a commercial licence: see [licence and prices](https://glowyx-ui.com/docs/pricing/). Versions up to 0.3.0 came out under the MIT licence and keep it, so what you built with them may stay as it is.
 
 ### How is this different from shadcn/ui?
 shadcn/ui is source code you copy into your project. You can use Glowyx UI the same way, with the same CLI, or install it from npm and get updates like any other package.

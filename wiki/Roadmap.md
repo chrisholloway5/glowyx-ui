@@ -2,7 +2,7 @@
 
 # Roadmap
 
-Glowyx UI is a free set of ready-made parts for websites and apps that are built with React: buttons, calendars, charts, whole pages and more. This page says what is finished, what is begun and which steps it lacks, and what comes in each version, piece by piece.
+Glowyx UI is a set of ready-made parts for websites and apps that are built with React: buttons, calendars, charts, whole pages and more. It is free for non-commercial use, and [a licence for commercial use](https://glowyx-ui.com/docs/pricing/) can be bought. This page says what is finished, what is begun and which steps it lacks, and what comes in each version, piece by piece.
 
 **Out now:** version 0.3.0. It is what `npm install glowyx-ui` gives you.
 
@@ -362,7 +362,6 @@ This needs no version.
 - [x] The first release that does it, which is 0.2.2.
 - [x] Once a week, a long round of tests with inputs that nobody thought of.
 - [x] That round without a fault, on 26 December 2026. The first one had found three, which 0.2.2 mends.
-- [ ] The [OpenSSF Best Practices](https://www.bestpractices.dev/projects/18728) badge: the project is registered. All answers but two are written, and none is sent.
 
 ### Easier to find and to try
 
