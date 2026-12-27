@@ -38,6 +38,7 @@ import { type CellPosition, type CellRange, useGridCells } from "../../hooks/use
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import type { PartProps } from "../../hooks/use-part.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
+import { rangeBetween } from "../../lib/cell-range.js";
 import { placeColumns } from "../../lib/data-grid-columns.js";
 import { type DataGridLabels, dataGridLabels } from "../../lib/data-grid-labels.js";
 import { rowHeights } from "../../lib/data-grid-look.js";
@@ -376,18 +377,13 @@ function DataGridRender<Row>(props: DataGridProps<Row>, ref: ForwardedRef<HTMLEl
   const onMark = useStableCallback<Parameters<MarkWhole>, void>((row, column, extend) => {
     if (rows.length === 0 || selection === "cell") return;
     const at = { row: Math.max(0, active?.row ?? 0), column: active?.column ?? 0 };
-    const last = { row: rows.length - 1, column: columns.length - 1 };
-    const span = (axis: "row" | "column", to: number | null): [number, number] => {
-      if (to === null) return [0, last[axis]];
-      return extend ? [Math.min(at[axis], to), Math.max(at[axis], to)] : [to, to];
-    };
-    const [top, bottom] = span("row", row);
-    const [start, end] = span("column", column);
     const next = extend ? at : { row: row ?? at.row, column: column ?? at.column };
-    setSpots(() => ({
-      active: next,
-      range: { start: { row: top, column: start }, end: { row: bottom, column: end } },
-    }));
+    // All rows of a column, and all columns of a row.
+    const whole = rangeBetween(
+      { row: row === null ? 0 : next.row, column: column === null ? 0 : next.column },
+      { row: row ?? rows.length - 1, column: column ?? columns.length - 1 },
+    );
+    setSpots(() => ({ active: next, range: whole }));
     const drawn = scroller.current?.querySelector<HTMLElement>(
       `[data-grid-cell="${next.row}:${next.column}"]`,
     );

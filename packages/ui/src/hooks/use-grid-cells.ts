@@ -11,6 +11,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { rangeBetween } from "../lib/cell-range.js";
 import { isApple } from "../lib/hotkey.js";
 import { tabbableIn } from "../lib/tabbable.js";
 import { useControllableState } from "./use-controllable-state.js";
@@ -142,11 +143,6 @@ const nameOf = ({ row, column }: CellPosition) => `${row}:${column}`;
 const between = (value: number, low: number, high: number) =>
   Math.max(low, Math.min(Math.trunc(value) || 0, high));
 
-/** The rectangle between any two corners. */
-const box = (a: CellPosition, b: CellPosition): CellRange => ({
-  start: { row: Math.min(a.row, b.row), column: Math.min(a.column, b.column) },
-  end: { row: Math.max(a.row, b.row), column: Math.max(a.column, b.column) },
-});
 const holds = ({ start, end }: CellRange, { row, column }: CellPosition) =>
   row >= start.row && row <= end.row && column >= start.column && column <= end.column;
 
@@ -401,7 +397,7 @@ export function useGridCells(options: UseGridCellsOptions): UseGridCellsReturn {
     if (grows) {
       const from = anchorOf(range, clamp(active, 0));
       const now = range ?? { start: next, end: next };
-      const whole = box(from, next);
+      const whole = rangeBetween(from, next);
       // What was marked across stays, such as a whole row that grows downwards.
       const axis = (name: "row" | "column") => (next[name] === active[name] && range ? now : whole);
       setRange({
@@ -580,7 +576,7 @@ export function useGridCells(options: UseGridCellsOptions): UseGridCellsReturn {
   const cellUnder = useStableCallback(cellAt);
   const markTo = useStableCallback((anchor: CellPosition, place: CellPosition) => {
     setActive(place);
-    setRange(box(anchor, place));
+    setRange(rangeBetween(anchor, place));
   });
   const land = useStableCallback(() => {
     if (active) find(active)?.focus({ preventScroll: true });
@@ -663,7 +659,7 @@ export function useGridCells(options: UseGridCellsOptions): UseGridCellsReturn {
     event.preventDefault();
     const anchor = event.shiftKey ? anchorOf(range, clamp(active, 0)) : place;
     setActive(place);
-    setRange(box(anchor, place));
+    setRange(rangeBetween(anchor, place));
     cell.focus({ preventScroll: true });
     drag("mouse", anchor, event.clientX, event.clientY);
   }

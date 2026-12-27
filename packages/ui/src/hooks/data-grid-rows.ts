@@ -1,6 +1,7 @@
 "use client";
 
 import { useInsertionEffect, useMemo, useState } from "react";
+import { rangeBetween } from "../lib/cell-range.js";
 import type { GridFeature } from "../lib/data-grid-store.js";
 import type { DataColumn, DataTableState } from "../lib/table-model.js";
 import type { DataTableModel } from "./use-data-table.js";
@@ -203,12 +204,8 @@ export function useGridSpots<Row>(
     if (range && isSameQuestion) {
       const [top, bottom] = [rowNow(range.start.row), rowNow(range.end.row)];
       const [start, end] = [columnNow(range.start.column), columnNow(range.end.column)];
-      if (Math.min(top, bottom, start, end) >= 0) {
-        marked = {
-          start: { row: Math.min(top, bottom), column: Math.min(start, end) },
-          end: { row: Math.max(top, bottom), column: Math.max(start, end) },
-        };
-      }
+      if (Math.min(top, bottom, start, end) >= 0)
+        marked = rangeBetween({ row: top, column: start }, { row: bottom, column: end });
     }
     spots = { active: next, range: marked };
     setHeld({ rows, columns, question, spots });

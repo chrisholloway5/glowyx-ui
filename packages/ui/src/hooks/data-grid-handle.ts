@@ -2,6 +2,7 @@
 
 import { type Ref, type RefObject, useImperativeHandle, useState } from "react";
 import { flushSync } from "react-dom";
+import { rangeBetween } from "../lib/cell-range.js";
 import type { DataGridHandle, GridPlace, GridRange, GridStore } from "../lib/data-grid-store.js";
 import type { DataColumn } from "../lib/table-model.js";
 import type { GridSpots } from "./data-grid-rows.js";
@@ -45,13 +46,7 @@ export function useGridHandle<Row>(options: GridHandleOptions<Row>): DataGridHan
     options.hush();
     options.setSpots(({ active }) => ({
       active: from ?? active,
-      range:
-        from && to
-          ? {
-              start: { row: Math.min(from.row, to.row), column: Math.min(from.column, to.column) },
-              end: { row: Math.max(from.row, to.row), column: Math.max(from.column, to.column) },
-            }
-          : null,
+      range: from && to && rangeBetween(from, to),
     }));
   });
   const edit = useStableCallback((place: GridPlace, firstKey?: string) => {
