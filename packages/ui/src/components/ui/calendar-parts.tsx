@@ -1,5 +1,6 @@
 "use client";
 
+import { Field as BaseField } from "@base-ui/react/field";
 import { cn } from "cn";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import {
@@ -655,6 +656,8 @@ export const CalendarFrame = forwardRef<HTMLDivElement, CalendarFrameProps>(func
   );
 });
 
+const contentsOnly = (props: { children?: ReactNode }) => <>{props.children}</>;
+
 function CalendarMenus({ calendar }: { calendar: UseCalendarMonthsReturn }) {
   const { menus, settings, disabled } = calendar;
   if (!menus) return null;
@@ -675,29 +678,31 @@ function CalendarMenus({ calendar }: { calendar: UseCalendarMonthsReturn }) {
   return (
     <div data-slot="calendar-menus" className="-ms-2 flex min-w-0 flex-wrap">
       {choices.map(({ label, value, items, go }) => (
-        <Select
-          key={label}
-          items={items}
-          value={value}
-          disabled={disabled}
-          onValueChange={(next) => next && go(next)}
-        >
-          <SelectTrigger
-            size="sm"
-            variant="plain"
-            aria-label={label}
-            className="w-auto gap-1 px-2 font-medium data-disabled:opacity-100"
+        // In a Field of its own: the control of the one around the calendar is the day.
+        <BaseField.Root key={label} render={contentsOnly}>
+          <Select
+            items={items}
+            value={value}
+            disabled={disabled}
+            onValueChange={(next) => next && go(next)}
           >
-            <SelectValue suppressHydrationWarning />
-          </SelectTrigger>
-          <SelectContent>
-            {items.map((item) => (
-              <SelectItem key={item.value} value={item.value}>
-                {item.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+            <SelectTrigger
+              size="sm"
+              variant="plain"
+              aria-label={label}
+              className="w-auto gap-1 px-2 font-medium data-disabled:opacity-100"
+            >
+              <SelectValue suppressHydrationWarning />
+            </SelectTrigger>
+            <SelectContent>
+              {items.map((item) => (
+                <SelectItem key={item.value} value={item.value}>
+                  {item.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </BaseField.Root>
       ))}
     </div>
   );
