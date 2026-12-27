@@ -366,6 +366,19 @@ describe("changing its facts", () => {
     );
   });
 
+  it("counts nothing as changed that nobody has touched", async () => {
+    const own = server();
+    // As some servers send it.
+    const facts = { ...sample.facts, partner: " Norrby", phone: null as unknown as string };
+    await draw({ server: own, first: { record: { ...sample, facts } } });
+    await press(labels.changeGroup("Service contract"));
+    await change("Contract", "NC-2292");
+    await press(labels.save);
+    await waitFor(() =>
+      expect(own.save).toHaveBeenCalledWith("C-14", { contract: "NC-2292" }, sample.version),
+    );
+  });
+
   it("keeps what was written when it can’t be saved, and says a server’s own reason", async () => {
     const own = server();
     await draw({ server: own });
@@ -436,6 +449,15 @@ describe("changing its facts", () => {
     expect(await screen.findByRole("alertdialog", { name: labels.leave })).toBeTruthy();
     await press(labels.stay);
     away.remove();
+  });
+
+  it("takes twelve thousand for no twelve", () => {
+    const cost = { id: "cost", label: "", kind: "money" } as const;
+    expect(written(cost, "12,000", "en-US")).toBeUndefined();
+    expect(written(cost, "12.375", "en-US")).toBe(12.375);
+    expect(written(cost, "12.000", "de-DE")).toBeUndefined();
+    expect(written(cost, "12,375", "de-DE")).toBe(12.375);
+    expect(written(cost, "12000", "en-US")).toBe(12_000);
   });
 
   it("reads and writes each kind of fact", () => {

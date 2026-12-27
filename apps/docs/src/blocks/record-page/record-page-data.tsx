@@ -261,7 +261,7 @@ export const labels = {
   save: "Save",
   saved: "Saved",
   needed: "This can’t be empty.",
-  needNumber: "Write a number, such as 24.5.",
+  needNumber: "Write a number, such as 24.5 or 12000.",
   nothing: "Nothing there",
   taken:
     "Somebody else has changed this too, so nothing was saved. Save again to put yours in its place.",

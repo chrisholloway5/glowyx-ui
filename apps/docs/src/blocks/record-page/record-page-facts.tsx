@@ -42,11 +42,21 @@ export const factName = ({ label, unit }: Fact) => (unit ? `${label} (${unit})` 
 
 const isNumber = ({ kind }: Fact) => kind === "number" || kind === "money";
 
+/** What stands in the field when it opens. */
+const textOf = (value: string | number | null) => String(value ?? "");
+
 /** What somebody has written, as your server gets it: null for nothing, undefined for no such number. */
-export function written(fact: Fact, text: string): string | number | null | undefined {
+export function written(
+  fact: Fact,
+  text: string,
+  locale?: string,
+): string | number | null | undefined {
   const plain = text.trim();
   if (!isNumber(fact)) return plain || (fact.kind === "day" ? null : "");
   if (!plain) return null;
+  // Where "12,000" is twelve thousand, it must not be saved as twelve.
+  const parts = new Intl.NumberFormat(locale).formatToParts(1_234_567);
+  if (plain.at(-4) === parts.find(({ type }) => type === "group")?.value) return undefined;
   return /^\d+([.,]\d+)?$/.test(plain) ? Number(plain.replace(",", ".")) : undefined;
 }
 
@@ -89,8 +99,11 @@ export function FactGroup({
   const isOpen = form !== undefined && onSave !== undefined;
   const changes = form
     ? group.facts.flatMap((fact) => {
-        const value = written(fact, form.texts[fact.id] ?? "");
-        return value === form.before[fact.id] ? [] : [[fact.id, value] as const];
+        const text = form.texts[fact.id] ?? "";
+        const before = form.before[fact.id];
+        const value = written(fact, text, locale);
+        // By the text, too: what nobody has touched isn't changed, however your server writes it.
+        return value === before || text === textOf(before) ? [] : [[fact.id, value] as const];
       })
     : [];
   const isWriting = isOpen && changes.length > 0;
@@ -166,7 +179,7 @@ export function FactGroup({
                   setForm({
                     before: facts,
                     texts: Object.fromEntries(
-                      group.facts.map((fact) => [fact.id, String(facts[fact.id] ?? "")]),
+                      group.facts.map((fact) => [fact.id, textOf(facts[fact.id])]),
                     ),
                   });
                 }}
@@ -209,8 +222,9 @@ export function FactGroup({
               name={fact.id}
               validate={(text) => {
                 if (fact.isNeeded && !String(text ?? "").trim()) return labels.needed;
-                if (written(fact, String(text ?? "")) === undefined) return labels.needNumber;
-                return null;
+                const isSame = text === textOf(form.before[fact.id]);
+                const isWrong = !isSame && written(fact, String(text ?? ""), locale) === undefined;
+                return isWrong ? labels.needNumber : null;
               }}
             >
               <FieldLabel>{factName(fact)}</FieldLabel>
