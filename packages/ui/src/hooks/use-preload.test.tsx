@@ -66,7 +66,7 @@ function makeAudio() {
 function makeFontFace(family: string, source: string) {
   const made = new FakeFontFace();
   made.family = family;
-  made.src = source.slice(4, -1);
+  made.src = JSON.parse(source.slice(4, -1));
   fonts.push(made);
   return made;
 }

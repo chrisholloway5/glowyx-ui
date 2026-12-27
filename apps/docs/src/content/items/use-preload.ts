@@ -69,7 +69,12 @@ export default {
     {
       id: "fonts",
       title: "Fonts and the first paint",
-      text: "A font loaded here is in `document.fonts`, but text already drawn with the fallback stays as it is until it is drawn again. To have the page redrawn, wait for `status` to be `done` before you show the text, or set the family on the element yourself once it is there.",
+      text: "Text that already names the family changes to it as soon as the font is there, and may jump. Show it when `status` is `done`, or give the fallback the same widths with `size-adjust`.",
+    },
+    {
+      id: "sounds-on-a-phone",
+      title: "Sounds on a phone",
+      text: "Safari on a phone may load no sound before somebody has pressed something, and then the list isn't done until it does. So always offer a way to go on, as the second example does.",
     },
   ],
   signature:

@@ -59,7 +59,7 @@ function load(file: PreloadFile): Promise<boolean> {
   }
   // A font without a name can't be added to document.fonts, so it is never asked for.
   if (!file.family) return Promise.resolve(false);
-  const face = new FontFace(file.family, `url(${file.src})`);
+  const face = new FontFace(file.family, `url(${JSON.stringify(file.src)})`);
   return face.load().then(
     () => {
       document.fonts?.add(face);
