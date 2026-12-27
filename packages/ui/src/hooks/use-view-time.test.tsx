@@ -167,7 +167,7 @@ describe("useViewTime", () => {
     const onTime = () => {
       throw error;
     };
-    render(<Probe options={{ onTime }} />);
+    const { unmount } = render(<Probe options={{ onTime }} />);
     const el = screen.getByTestId("el");
     act(() => triggerIntersection(el, true));
     act(() => vi.advanceTimersByTime(1000));
@@ -176,6 +176,7 @@ describe("useViewTime", () => {
     act(() => triggerIntersection(el, true));
     act(() => vi.advanceTimersByTime(1000));
     expect(screen.getByTestId("el")).toHaveTextContent("2");
+    unmount();
     vi.unstubAllGlobals();
   });
 
