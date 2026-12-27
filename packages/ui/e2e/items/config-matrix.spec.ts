@@ -8,12 +8,12 @@ test("copies from a cell's menu with the keyboard, and asks for a protected plac
 }, async ({ page }) => {
   await open(page);
   const button = page.getByRole("button", {
-    name: "Copy TIMEOUT_SECONDS of live to another place",
+    name: "Copy TIMEOUT_SECONDS of Live to another place",
   });
   await button.press("Enter");
   await page.getByRole("menuitem", { name: "Copy to Staging" }).press("Enter");
   await expect(button).toBeFocused();
-  const source = page.getByRole("button", { name: "Copy BANNER of test to another place" });
+  const source = page.getByRole("button", { name: "Copy BANNER of Test to another place" });
   await source.press("Enter");
   await page.getByRole("menuitem", { name: "Copy to Live" }).press("Enter");
   await expect(page.getByRole("alertdialog")).toContainText("Live is protected");

@@ -41,7 +41,7 @@ const keys = () =>
   );
 const copyButton = (key: string, place: string) =>
   within(cell(key, place)).getByRole("button", {
-    name: `Copy ${key} of ${place} to another place`,
+    name: `Copy ${key} of ${places.find((one) => one.id === place)?.label} to another place`,
   });
 const only = () => screen.getByRole("switch", { name: "Only what differs" });
 const root = () => document.querySelector("[data-slot=config-matrix]") as HTMLElement;
@@ -237,12 +237,18 @@ describe("ConfigMatrix", () => {
     const user = userEvent.setup();
     const view = render(<Matrix onChange={() => {}} />);
     act(() => copyButton("timeout", "test").focus());
+    // The row that has taken its place.
     view.rerender(<Matrix onChange={() => {}} settings={[region]} />);
-    expect(root()).toHaveFocus();
+    expect(cell("region", "test")).toHaveFocus();
     await user.click(copyButton("region", "test"));
     await screen.findByRole("menu");
     view.rerender(<Matrix onChange={() => {}} settings={[timeout]} />);
-    await waitFor(() => expect(root()).toHaveFocus());
+    await waitFor(() => expect(cell("timeout", "test")).toHaveFocus());
+    act(() => copyButton("timeout", "live").focus());
+    view.rerender(<Matrix onChange={() => {}} settings={[timeout]} places={places.slice(0, 2)} />);
+    expect(cell("timeout", "test")).toHaveFocus();
+    view.rerender(<Matrix onChange={() => {}} settings={[]} />);
+    expect(only()).toHaveFocus();
   });
 
   it("keeps the focus in the cell when its button goes", () => {
@@ -323,7 +329,9 @@ describe("ConfigMatrix", () => {
     render(<Matrix onChange={() => Promise.reject(new Error("no"))} />);
     await copy(user, "timeout", "live", "Staging");
     await waitFor(() =>
-      expect(root().querySelector("[role=status]")).toHaveTextContent("Not saved"),
+      expect(root().querySelector("[role=status]")).toHaveTextContent(
+        "timeout not copied to Staging",
+      ),
     );
   });
 
@@ -360,10 +368,129 @@ describe("ConfigMatrix", () => {
         settings={[{ ...timeout, group: "Server" }, { ...region, group: "Server" }, banner]}
       />,
     );
-    expect(document.querySelectorAll("[data-slot=config-matrix-group]")).toHaveLength(1);
+    expect(screen.getAllByRole("rowheader", { name: "Server" })).toHaveLength(1);
     expect(document.querySelector("[data-slot=config-matrix-none]")).toBeNull();
     fireEvent.click(only());
     expect(document.querySelector("[data-slot=config-matrix-none]")).toBeNull();
+  });
+
+  it("says why the question went, also when only the value it would replace has changed", async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    const view = render(<Matrix onChange={onChange} />);
+    await copy(user, "timeout", "test", "Live");
+    const next = { ...timeout, values: { ...timeout.values, live: "90" } };
+    view.rerender(<Matrix onChange={onChange} settings={[next]} />);
+    await waitFor(() => expect(dialog()).toBeNull());
+    const note = () => document.querySelector("[data-slot=config-matrix-note]");
+    const text = "timeout has changed meanwhile. Nothing was copied.";
+    expect(note()).toHaveTextContent(text);
+    await waitFor(() => expect(root().querySelector("[role=status]")).toHaveTextContent(text));
+    expect(onChange).not.toHaveBeenCalled();
+    // Until somebody goes on.
+    await copy(user, "timeout", "test", "Live");
+    expect(note()).toBeNull();
+  });
+
+  it("doesn't take a value from what every object has", () => {
+    const odd = [
+      { id: "constructor", label: "One" },
+      { id: "toString", label: "Two" },
+    ];
+    render(<Matrix places={odd} settings={[{ key: "a", values: { toString: "x" } }]} />);
+    expect(state("a", "constructor")).toBe("Missing");
+    expect(cell("a", "toString")).toHaveTextContent("x");
+  });
+
+  it("says that a secret is empty, not that it is set", () => {
+    render(<Matrix settings={[{ ...secret, values: { test: "", staging: "a", live: null } }]} />);
+    expect(cell("api_key", "test")).toHaveTextContent("Empty text");
+    expect(cell("api_key", "staging")).toHaveTextContent("Set");
+    expect(cell("api_key", "live")).toHaveTextContent("Not set");
+  });
+
+  it("doesn't put a setting without a group under the group before it", () => {
+    render(<Matrix settings={[region, { ...timeout, group: "Server" }, banner, secret]} />);
+    const names = Array.from(
+      document.querySelectorAll("[data-slot=config-matrix-group],[data-slot=config-matrix-row]"),
+      (row) => row.getAttribute("data-setting") ?? row.textContent,
+    );
+    expect(names).toEqual(["region", "Server", "timeout", "Other", "banner", "api_key"]);
+  });
+
+  it("tells the buttons for long values apart", () => {
+    const long = "v".repeat(300);
+    render(<Matrix settings={[{ key: "long", values: { test: long, live: long } }]} />);
+    const buttons = screen.getAllByRole("button", { name: "Show all" });
+    expect(buttons[0]).toHaveAccessibleDescription("long Test");
+    expect(buttons[1]).toHaveAccessibleDescription("long Live");
+  });
+
+  it("says aloud that nothing differs", async () => {
+    render(<Matrix settings={[region]} />);
+    fireEvent.click(only());
+    await waitFor(() =>
+      expect(root().querySelector("[role=status]")).toHaveTextContent("Nothing differs."),
+    );
+  });
+
+  it("gives an answer to the cell it is about, whatever came between", async () => {
+    const user = userEvent.setup();
+    const { onChange, answers } = held();
+    const view = render(<Matrix onChange={onChange} />);
+    await copy(user, "timeout", "live", "Staging");
+    await copy(user, "timeout", "live", "Test");
+    expect([state("timeout", "test"), state("timeout", "staging")]).toEqual(["Saving", "Saving"]);
+    // The later one is answered first, and the rows have changed their places.
+    view.rerender(<Matrix onChange={onChange} settings={[region, timeout]} />);
+    await answers[1]?.no();
+    expect([state("timeout", "test"), state("timeout", "staging")]).toEqual([
+      "Not saved",
+      "Saving",
+    ]);
+    view.rerender(<Matrix onChange={onChange} settings={[region]} />);
+    await answers[0]?.ok();
+    view.rerender(<Matrix onChange={onChange} />);
+    expect(state("timeout", "staging")).toBe("Differs");
+  });
+
+  it("can write every word in another language", async () => {
+    const user = userEvent.setup();
+    const labels = Object.fromEntries(
+      ["table", "setting", "missing", "notSet", "empty", "set", "differs", "saving", "refused"]
+        .concat(["confirm", "cancel", "showAll", "showLess", "only", "none", "other"])
+        .map((name) => [name, "ß"]),
+    );
+    const functions = Object.fromEntries(
+      ["sameAs", "copy", "copyTo", "copied", "notCopied", "question", "warning", "outdated"].map(
+        (name) => [name, () => "ß"],
+      ),
+    );
+    render(
+      <Matrix
+        labels={{ ...labels, ...functions }}
+        places={places.map((place) => ({ ...place, label: "ß" }))}
+        onChange={() => Promise.reject(new Error("no"))}
+        settings={[
+          { key: "1", group: "2", values: { test: "3", live: null } },
+          { key: "4", values: { test: "", staging: "5".repeat(200) } },
+          { key: "6", secret: true, values: { test: "7", staging: "8" } },
+        ]}
+      />,
+    );
+    const words = () => {
+      const names = Array.from(document.querySelectorAll("[aria-label]"), (element) =>
+        element.getAttribute("aria-label"),
+      );
+      return `${document.body.textContent} ${names.join(" ")}`;
+    };
+    await user.click(within(cell("1", "test")).getByRole("button"));
+    expect(words()).not.toMatch(/[a-z]{2}/i);
+    await user.click((await screen.findAllByRole("menuitem"))[1] as HTMLElement);
+    expect(dialog()).not.toBeNull();
+    expect(words()).not.toMatch(/[a-z]{2}/i);
+    await user.click(within(dialog() as HTMLElement).getAllByRole("button")[0] as HTMLElement);
+    expect(words()).not.toMatch(/[a-z]{2}/i);
   });
 
   it("takes the words of another language", () => {

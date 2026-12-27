@@ -7,6 +7,7 @@ import {
   type FocusEvent,
   Fragment,
   forwardRef,
+  useEffect,
   useMemo,
   useRef,
   useState,
@@ -15,7 +16,7 @@ import { useAnnounce } from "../../hooks/use-announce.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
-import { attention, compare, Row } from "../../lib/config-matrix-row.js";
+import { attention, compare, Row, valueAt } from "../../lib/config-matrix-row.js";
 import { ConfirmDialog } from "./confirm.js";
 import { Switch } from "./switch.js";
 
@@ -58,12 +59,19 @@ export interface ConfigMatrixLabels {
   saving: string;
   /** Default "Not saved". */
   refused: string;
-  /** The name of a cell's button. Default "Copy timeout of test to another place". */
+  /** The name of a cell's button. Default "Copy timeout of Test to another place". */
   copy: (key: string, place: string) => string;
   /** Default "Copy to Live". */
   copyTo: (place: string) => string;
   /** Said once saved. Default "timeout copied to Live". */
   copied: (key: string, place: string) => string;
+  /** Said when it was refused. Default "timeout not copied to Live". */
+  notCopied: (key: string, place: string) => string;
+  /**
+   * When the question went because the values are others now. Default "timeout has changed meanwhile.
+   * Nothing was copied."
+   */
+  outdated: (key: string) => string;
   /** Default "Copy timeout to Live?". */
   question: (key: string, place: string) => string;
   /** Default "Live is protected. The value from Test replaces its value." */
@@ -80,6 +88,8 @@ export interface ConfigMatrixLabels {
   only: string;
   /** Default "Nothing differs." */
   none: string;
+  /** Over settings without a group that stand below a group. Default "Other". */
+  other: string;
 }
 
 export interface ConfigMatrixOwnProps {
@@ -114,6 +124,8 @@ const defaultLabels: ConfigMatrixLabels = {
   copy: (key, place) => `Copy ${key} of ${place} to another place`,
   copyTo: (place) => `Copy to ${place}`,
   copied: (key, place) => `${key} copied to ${place}`,
+  notCopied: (key, place) => `${key} not copied to ${place}`,
+  outdated: (key) => `${key} has changed meanwhile. Nothing was copied.`,
   question: (key, place) => `Copy ${key} to ${place}?`,
   warning: (to, from) => `${to} is protected. The value from ${from} replaces its value.`,
   confirm: "Copy",
@@ -122,6 +134,7 @@ const defaultLabels: ConfigMatrixLabels = {
   showLess: "Show less",
   only: "Only what differs",
   none: "Nothing differs.",
+  other: "Other",
 };
 
 /** A save that runs, or one that was refused while the cell had this value. */
@@ -134,6 +147,8 @@ const cellName = (key: string, place: string) => JSON.stringify([key, place]);
 
 interface Question {
   setting: ConfigSetting;
+  /** The place of its row. */
+  at: number;
   from: ConfigPlace;
   to: ConfigPlace;
 }
@@ -165,14 +180,15 @@ export const ConfigMatrix = forwardRef<HTMLDivElement, ConfigMatrixProps>(functi
   const { announce, region } = useAnnounce({ delay: 100 });
   const [saves, setSaves] = useState<ReadonlyMap<string, Save>>(new Map());
   const [asked, setAsked] = useState<Question | null>(null);
+  /** Why a question went by itself, until somebody goes on. */
+  const [note, setNote] = useState("");
   /** The rows that show while only what differs does; `null` shows all. */
   const [kept, setKept] = useState<ReadonlySet<string> | null>(null);
 
   const differentOf = (setting: ConfigSetting) => expected?.(setting) === "different";
-  const needing =
-    kept === null
-      ? []
-      : settings.filter((setting) => attention(compare(setting, places, differentOf(setting))));
+  const needs = (setting: ConfigSetting) =>
+    attention(compare(setting, places, differentOf(setting)));
+  const needing = kept === null ? [] : settings.filter(needs);
   // A row that has begun to differ joins; one that became the same stays until the switch.
   if (kept && needing.some((setting) => !kept.has(setting.key))) {
     setKept(new Set([...kept, ...needing.map((setting) => setting.key)]));
@@ -191,7 +207,9 @@ export const ConfigMatrix = forwardRef<HTMLDivElement, ConfigMatrixProps>(functi
   const save = useStableCallback((key: string, place: ConfigPlace, value: string | null) => {
     if (!onChange) return;
     const name = cellName(key, place.id);
-    const was = settings.find((setting) => setting.key === key)?.values[place.id];
+    const now = settings.find((setting) => setting.key === key);
+    const was = now && valueAt(now, place.id);
+    setNote("");
     settle(name, { refused: false, was });
     new Promise((resolve) => resolve(onChange(key, place.id, value))).then(
       () => {
@@ -200,14 +218,15 @@ export const ConfigMatrix = forwardRef<HTMLDivElement, ConfigMatrixProps>(functi
       },
       () => {
         settle(name, { refused: true, was });
-        announce(words.refused);
+        announce(words.notCopied(key, place.label));
       },
     );
   });
 
   const onCopy = useStableCallback((setting: ConfigSetting, from: ConfigPlace, to: ConfigPlace) => {
-    if (to.protected) setAsked({ setting, from, to });
-    else save(setting.key, to, setting.values[from.id] as string | null);
+    setNote("");
+    if (to.protected) setAsked({ setting, from, to, at: rows.indexOf(setting) });
+    else save(setting.key, to, valueAt(setting, from.id) as string | null);
   });
 
   // The question holds only while what it asks about is as it was.
@@ -217,24 +236,41 @@ export const ConfigMatrix = forwardRef<HTMLDivElement, ConfigMatrixProps>(functi
     (!onChange ||
       !now ||
       now.secret ||
-      !places.some((place) => place.id === asked.to.id) ||
-      now.values[asked.from.id] !== asked.setting.values[asked.from.id] ||
-      now.values[asked.to.id] === now.values[asked.from.id]);
-  if (stale) setAsked(null);
+      [asked.from, asked.to].some(
+        ({ id }) =>
+          !places.some((place) => place.id === id) ||
+          valueAt(now, id) !== valueAt(asked.setting, id),
+      ));
+  if (stale) {
+    setAsked(null);
+    setNote(words.outdated(asked.setting.key));
+  }
+  useEffect(() => {
+    if (note) announce(note);
+  }, [note, announce]);
   // What was asked about stays for the dialog's way out.
   const [last, setLast] = useState<Question | null>(null);
   if (asked && asked !== last) setLast(asked);
 
-  const cellOf = (key: string, place: string) =>
-    Array.from(root.current?.querySelectorAll<HTMLElement>("[data-setting]") ?? [])
-      .find((row) => row.dataset.setting === key)
-      ?.querySelector<HTMLElement>(`[data-place="${CSS.escape(place)}"]`);
+  /** The cell of a setting and a place, or what has taken its place; at last the switch. */
+  const landing = (key: string | undefined, place: string | undefined, at: number) => {
+    const lines = Array.from(root.current?.querySelectorAll<HTMLElement>("[data-setting]") ?? []);
+    const line =
+      lines.find((row) => row.dataset.setting === key) ?? lines[Math.min(at, lines.length - 1)];
+    const cells = Array.from(line?.querySelectorAll<HTMLElement>("[data-place]") ?? []);
+    return (
+      cells.find((cell) => cell.dataset.place === place) ??
+      cells[0] ??
+      root.current?.querySelector<HTMLElement>("[role=switch]")
+    );
+  };
 
   /** Where the focus was, also in a menu, which stands outside the table. */
   const focused = useRef<{
     element: Element;
     key?: string | undefined;
     place?: string | undefined;
+    at: number;
   } | null>(null);
   const noteFocus = (event: FocusEvent<HTMLDivElement>) => {
     onFocus?.(event);
@@ -243,9 +279,12 @@ export const ConfigMatrix = forwardRef<HTMLDivElement, ConfigMatrixProps>(functi
       if (focused.current) focused.current.element = target;
       return;
     }
+    const line = target.closest<HTMLElement>("[data-setting]");
+    const lines = Array.from(root.current.querySelectorAll("[data-setting]"));
     focused.current = {
       element: target,
-      key: target.closest<HTMLElement>("[data-setting]")?.dataset.setting,
+      key: line?.dataset.setting,
+      at: line ? lines.indexOf(line) : 0,
       place: target.closest<HTMLElement>("[data-place]")?.dataset.place,
     };
   };
@@ -264,16 +303,13 @@ export const ConfigMatrix = forwardRef<HTMLDivElement, ConfigMatrixProps>(functi
     const { activeElement, body } = was.element.ownerDocument;
     if (activeElement && activeElement !== body) return;
     focused.current = null;
-    const cell = was.key !== undefined && was.place !== undefined && cellOf(was.key, was.place);
-    (cell || root.current)?.focus();
+    landing(was.key, was.place, was.at)?.focus();
   });
 
   const finalFocus = () => {
     if (!last) return true;
-    const cell = cellOf(last.setting.key, last.from.id);
-    return (
-      cell?.querySelector<HTMLElement>("[data-slot=config-matrix-copy]") ?? cell ?? root.current
-    );
+    const cell = landing(last.setting.key, last.from.id, last.at);
+    return cell?.querySelector<HTMLElement>("[data-slot=config-matrix-copy]") ?? cell;
   };
 
   const savesOf = (setting: ConfigSetting) =>
@@ -282,7 +318,7 @@ export const ConfigMatrix = forwardRef<HTMLDivElement, ConfigMatrixProps>(functi
         const running = saves.get(cellName(setting.key, place.id));
         if (!running) return "";
         if (!running.refused) return "saving";
-        return Object.is(running.was, setting.values[place.id]) ? "refused" : "";
+        return running.was === valueAt(setting, place.id) ? "refused" : "";
       })
       .join(",");
 
@@ -292,9 +328,8 @@ export const ConfigMatrix = forwardRef<HTMLDivElement, ConfigMatrixProps>(functi
       ref={ref}
       data-slot="config-matrix"
       data-size={size}
-      tabIndex={-1}
       className={cn(
-        "@container grid w-full min-w-0 [contain-intrinsic-inline-size:min(16rem,75vw)] gap-3 focus-visible:outline-hidden",
+        "@container grid w-full min-w-0 [contain-intrinsic-inline-size:min(16rem,75vw)] gap-3",
         sizeClasses[size],
         className,
       )}
@@ -306,7 +341,10 @@ export const ConfigMatrix = forwardRef<HTMLDivElement, ConfigMatrixProps>(functi
         <Switch
           checked={kept !== null}
           // The rows that differ join at once.
-          onCheckedChange={(on: boolean) => setKept(on ? new Set() : null)}
+          onCheckedChange={(on: boolean) => {
+            setKept(on ? new Set() : null);
+            if (on && !settings.some(needs)) announce(words.none);
+          }}
         />
         {words.only}
       </label>
@@ -341,7 +379,8 @@ export const ConfigMatrix = forwardRef<HTMLDivElement, ConfigMatrixProps>(functi
         <tbody data-slot="config-matrix-body" className="@max-xl:block">
           {rows.map((setting, at) => (
             <Fragment key={setting.key}>
-              {setting.group !== undefined && setting.group !== rows[at - 1]?.group && (
+              {/* One without a group must not look like a part of the group above it. */}
+              {setting.group !== (at ? rows[at - 1]?.group : undefined) && (
                 <tr role="row" data-slot="config-matrix-group" className="@max-xl:block">
                   {/* biome-ignore lint/a11y/useSemanticElements: it is one, and says so */}
                   <th
@@ -351,7 +390,7 @@ export const ConfigMatrix = forwardRef<HTMLDivElement, ConfigMatrixProps>(functi
                     data-slot="config-matrix-group-name"
                     className="border-border border-t p-2 text-start font-semibold @max-xl:block"
                   >
-                    {setting.group}
+                    {setting.group ?? words.other}
                   </th>
                 </tr>
               )}
@@ -369,6 +408,7 @@ export const ConfigMatrix = forwardRef<HTMLDivElement, ConfigMatrixProps>(functi
         </tbody>
       </table>
       {kept !== null && rows.length === 0 && <p data-slot="config-matrix-none">{words.none}</p>}
+      {note && <p data-slot="config-matrix-note">{note}</p>}
       <ConfirmDialog
         open={asked !== null}
         onOpenChange={(next) => {
@@ -381,7 +421,7 @@ export const ConfigMatrix = forwardRef<HTMLDivElement, ConfigMatrixProps>(functi
         finalFocus={finalFocus}
         onConfirm={() => {
           if (asked)
-            save(asked.setting.key, asked.to, asked.setting.values[asked.from.id] as string);
+            save(asked.setting.key, asked.to, valueAt(asked.setting, asked.from.id) as string);
         }}
       />
       {region}
