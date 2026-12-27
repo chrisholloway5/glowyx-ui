@@ -284,29 +284,35 @@ describe("ErrorBudget", () => {
   });
 
   it("colours the bar by the pace, marks the end, and names a fast burn", () => {
-    const bar = () => meter()?.innerHTML;
+    const tone = () => meter()?.getAttribute("data-tone");
     const burn = [{ over: 24, warnAt: 2 }];
     const last = (bad: number) => chart({ points: [point(10, 0), point(11, bad)], burn });
     const { rerender } = render(last(1));
-    const calm = bar();
+    expect(tone()).toBe("success");
     expect(slot("burn")[0]).not.toHaveAttribute("data-warn");
     expect(slot("burn")[0]?.textContent).toBe("Last 24 hr: 0.7 times the even pace");
     expect(document.querySelector("[data-slot*=annotation]")).toBeNull();
     rerender(last(30));
-    const fast = bar();
+    expect(tone()).toBe("warning");
     expect(document.querySelector("[data-slot*=annotation]")).not.toBeNull();
     expect(slot("burn")[0]).toHaveAttribute("data-warn");
     expect(slot("burn")[0]).toHaveTextContent(/^Burning fast\. /);
     expect(slot("burn")[0]?.className).toContain("border-destructive");
     rerender(last(50));
-    expect(new Set([calm, fast, bar()]).size).toBe(3);
+    expect(tone()).toBe("error");
     // Nothing to say about an hour of daily points, and no list of nothing.
     rerender(chart({ points: [point(10, 0), point(11, 30)] }));
     expect(slot("burn")).toHaveLength(0);
     expect(slot("burns")).toHaveLength(0);
-    // Too early to tell is no reason to warn.
+    // Too early to tell is neither good nor bad.
     rerender(chart({ points: [{ at: "2026-05-01T02:00", bad: 1, total: 120 }] }));
-    expect(bar()?.replace(/\d+(\.\d+)?%/g, "")).toBe(calm?.replace(/\d+(\.\d+)?%/g, ""));
+    expect(tone()).toBe("brand");
+    // Where no failure is allowed the first one fills the bar.
+    rerender(chart({ target: 1, points: whole(11, 0) }));
+    expect([tone(), meter()?.getAttribute("aria-valuenow")]).toEqual(["success", "0"]);
+    rerender(chart({ target: 1, points: whole(11, 1) }));
+    expect([tone(), meter()?.getAttribute("aria-valuenow")]).toEqual(["error", "100"]);
+    expect(screen.getAllByRole("columnheader")[0]).toHaveTextContent("Time");
   });
 
   it("has no axe violations", async () => {
