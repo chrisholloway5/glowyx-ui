@@ -3,6 +3,7 @@ import { renderToString } from "react-dom/server";
 import { prerender } from "react-dom/static";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { itemHref } from "../../content/kinds.ts";
+import { proTemplates } from "../../content/licence.ts";
 import { items } from "../../lists/items.ts";
 import { TemplatePage } from "./template-page";
 import { TemplatesPage } from "./templates-page";
@@ -37,6 +38,16 @@ describe("the list of templates", () => {
       expect(cards[i]?.textContent).toMatch(new RegExp(`${item.pages.length} pages?`));
     }
   });
+
+  it("names the one that stays free, and leads to what a licence costs", () => {
+    const page = read(renderToString(<TemplatesPage />));
+    const free = templates.find((item) => item.id === proTemplates.free);
+    expect(free).toBeDefined();
+    expect(page.body.textContent).toContain(
+      `With version ${proTemplates.since}, ${free?.title} stays free`,
+    );
+    expect(hrefs(page)).toContain("/docs/pricing/");
+  });
 });
 
 describe.each(templates.map((item) => [item.id, item] as const))("the page of %s", (id, item) => {
@@ -64,6 +75,12 @@ describe.each(templates.map((item) => [item.id, item] as const))("the page of %s
     expect(page.body.textContent).not.toMatch(/undefined|\[object|`/);
     for (const code of page.querySelectorAll("#make-it-yours ~ * code"))
       expect(code.textContent).not.toBe("");
+  });
+
+  it("says whether it moves to Pro", async () => {
+    const page = await drawn();
+    const says = page.body.textContent?.includes("this template moves to Pro");
+    expect(says).toBe(id !== proTemplates.free);
   });
 
   it("gives the command and the file as soon as npm has its package, and neither before", async () => {

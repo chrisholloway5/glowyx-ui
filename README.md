@@ -123,7 +123,7 @@ The icons aren't in the table: there are <!-- sync:icons -->7,085 icons<!-- /syn
 
 **Sections** are parts of a page, and whole pages, made of these components, such as the [Analytics dashboard](https://glowyx-ui.com/docs/blocks/analytics-dashboard/). They aren't in the package: copy that one with `npx shadcn@latest add https://glowyx-ui.com/r/analytics-dashboard.json`. The CLI brings our Card, Table and the rest with it, and asks before it replaces files of the same names from shadcn/ui: the dashboard needs ours.
 
-**Templates** are whole sites to start from, with their pages linked and their words in place. [Look at them live](https://glowyx-ui.com/docs/templates/), at phone, tablet and desktop width.
+**Templates** are whole sites to start from, with their pages linked and their words in place. [Look at them live](https://glowyx-ui.com/docs/templates/), at phone, tablet and desktop width. With 1.1.0, nine of the ten templates move to Pro, which every licence for commercial use includes. Software Product stays free for non-commercial use.
 
 ## What makes it different
 

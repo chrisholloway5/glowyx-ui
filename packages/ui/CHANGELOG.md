@@ -44,6 +44,8 @@ Both run without a key or a service, because a stand-in answers in place of your
 npx create-next-app@latest my-shop --example "https://github.com/chrisholloway5/glowyx-ui/tree/v1.0.1/templates/shop"
 ```
 
+**Nine of the ten templates move to Pro with 1.1.0,** which every [licence for commercial use](https://glowyx-ui.com/docs/pricing/) includes. Software Product stays free for non-commercial use. A copy that you made before then is yours to use as its LICENSE file says.
+
 ### Also new
 
 - **Sections and pages.** [12 more to copy](https://glowyx-ui.com/docs/blocks/), 160 in all, among them Approval Queue, People Directory, Deals Board, Merge Duplicates, Payment Failed, and Usage and Limits.

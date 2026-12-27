@@ -1,12 +1,14 @@
 import type { TemplateItem } from "../../content/item.ts";
 import { itemHref } from "../../content/kinds.ts";
+import { proTemplates } from "../../content/licence.ts";
 import { items } from "../../lists/items.ts";
 import { Picture } from "../picture";
-import { PageHeader, TextLink } from "../prose";
+import { P, PageHeader, TextLink } from "../prose";
 import { SiteLink } from "../site-link";
 import { factsOf } from "./template-page";
 
 const templates = items.filter((item) => item.kind === "template");
+const free = templates.find(({ id }) => id === proTemplates.free);
 
 /** A template by its picture, its name, what it is for and how many pages it has. All of it is one link. */
 function Card({ item }: { item: TemplateItem }) {
@@ -40,6 +42,13 @@ export function TemplatesPage() {
         words and a look of its own. For one part of a page, to copy into an app that you have, take
         one of the <TextLink href="/docs/blocks/">sections</TextLink> that they are made of.
       </PageHeader>
+      {free && (
+        <P>
+          With version {proTemplates.since}, {free.title} stays free for non-commercial use, and the
+          others move to Pro. Every{" "}
+          <TextLink href="/docs/pricing/">licence for commercial use</TextLink> includes Pro.
+        </P>
+      )}
       <div className="@container">
         <ul className="grid gap-x-6 gap-y-10 @2xl:grid-cols-2">
           {templates.map((item) => (

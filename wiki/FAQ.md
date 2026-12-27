@@ -3,6 +3,8 @@
 ### Is it free?
 For anything that isn't commercial, yes: to learn, for a hobby, and in schools, charities, public research and government. The licence is PolyForm Noncommercial 1.0.0. The fonts in the docs are other people's work, and each font's page names its licence.
 
+With 1.1.0, nine of the ten templates move to Pro, which every licence for commercial use includes. Software Product stays free for non-commercial use.
+
 ### May I use it at work, or for a client?
 With a commercial licence: see [licence and prices](https://glowyx-ui.com/docs/pricing/). Versions up to 0.3.0 came out under the MIT licence and keep it, so what you built with them may stay as it is.
 

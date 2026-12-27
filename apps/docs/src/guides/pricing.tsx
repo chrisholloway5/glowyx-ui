@@ -1,5 +1,5 @@
 import { Button } from "glowyx-ui";
-import { ASK_FOR_LICENCE, licencePlans } from "../content/licence.ts";
+import { ASK_FOR_LICENCE, licencePlans, proTemplates } from "../content/licence.ts";
 import { sourceUrl } from "../content/site.ts";
 import { A, List } from "../site/guide-parts";
 import { P } from "../site/prose";
@@ -63,7 +63,10 @@ export const guide: Guide = {
           )}
           <P>With each licence you get:</P>
           <List>
-            <li>All components, charts, effects, hooks, icons, sections and templates.</li>
+            <li>
+              All components, charts, effects, hooks, icons, sections and templates, also those that
+              move to Pro with version {proTemplates.since}.
+            </li>
             <li>As many projects as you like, your own and those of your clients.</li>
             <li>
               Every new version for 12 months. The versions of that time stay yours to use for good.
@@ -91,6 +94,10 @@ export const guide: Guide = {
           <P>
             You may change it and pass it on, with its licence. The terms are the{" "}
             <A href={sourceUrl("LICENSE")}>PolyForm Noncommercial License 1.0.0</A>.
+          </P>
+          <P>
+            From version {proTemplates.since} on, one <A href="/docs/templates/">whole template</A>{" "}
+            is free in this way, and the others are for those who have a licence for commercial use.
           </P>
         </>
       ),

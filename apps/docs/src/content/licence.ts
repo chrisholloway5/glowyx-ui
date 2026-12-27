@@ -35,5 +35,11 @@ export const licencePlans: readonly LicencePlan[] = [
   },
 ];
 
+/**
+ * The one whole template that stays free. The others move to Pro with `since`, which comes with every
+ * licence for commercial use.
+ */
+export const proTemplates = { free: "software-site", since: "1.1.0" } as const;
+
 /** Where somebody asks for a licence, or for more developers than a plan has. */
 export const ASK_FOR_LICENCE = `${GITHUB_URL}/discussions/new?category=q-a&title=Commercial%20licence`;

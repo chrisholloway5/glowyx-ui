@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { tradeTitle } from "../../content/families.ts";
 import type { TemplateItem } from "../../content/item.ts";
 import { itemHref } from "../../content/kinds.ts";
+import { proTemplates } from "../../content/licence.ts";
 import { addressIn } from "../../content/live-address.ts";
 import { sourceUrl } from "../../content/site.ts";
 import { presetOf } from "../../content/template-look.ts";
@@ -170,6 +171,13 @@ function Licence({ item }: { item: TemplateItem }) {
         <TextLink href="/docs/pricing/">a licence for commercial use</TextLink>. The LICENSE file
         stays with the code. Your site needs no word about us.
       </P>
+      {item.id !== proTemplates.free && (
+        <P>
+          With version {proTemplates.since} this template moves to Pro, which every licence for
+          commercial use includes. A copy that you made before is yours to use as its LICENSE file
+          says.
+        </P>
+      )}
       {[...byLicence].map(([name, ids]) => (
         <P key={name}>
           <ComponentLinks slugs={ids} /> {ids.length === 1 ? "is" : "are"} under the {name}, which
