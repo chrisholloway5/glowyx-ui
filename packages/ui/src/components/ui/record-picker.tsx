@@ -7,6 +7,7 @@ import {
   type ReactElement,
   type ReactNode,
   type RefAttributes,
+  useEffect,
   useRef,
   useState,
 } from "react";
@@ -19,6 +20,7 @@ import {
   PickerList,
   type PickerListLabels,
   type PickerListProps,
+  type PickerRow,
   pickerListLabels,
 } from "../../lib/people-picker-list.js";
 import { safeUrl } from "../../lib/safe-url.js";
@@ -222,6 +224,14 @@ const Root = forwardRef(function RecordPicker(
     latest.current = { value, change, key, chosen };
   });
 
+  const isGone = useRef(false);
+  useEffect(() => {
+    isGone.current = false;
+    return () => {
+      isGone.current = true;
+    };
+  }, []);
+
   // How often the list was closed: an answer closes only the one it was asked from.
   const openings = useRef(0);
 
@@ -233,6 +243,7 @@ const Root = forwardRef(function RecordPicker(
     setFailed(undefined);
     new Promise<unknown>((resolve) => resolve(onCreate(text))).then(
       (item) => {
+        if (isGone.current) return;
         busy.current = false;
         setCreating(undefined);
         // Back to the field, unless somebody has gone on to something else.
@@ -258,16 +269,25 @@ const Root = forwardRef(function RecordPicker(
         }
       },
       (error: unknown) => {
+        (props.onError ?? console.error)(error);
+        if (isGone.current) return;
         busy.current = false;
         setCreating(undefined);
         setFailed(text);
         announce(words.createFailed(text));
-        (props.onError ?? console.error)(error);
       },
     );
   };
 
   const hasRoom = max === undefined || !multiple || value.length < max;
+  /** Whether one of them, or a chosen one, is called that already. */
+  const isNamed = (text: string, rows: readonly PickerRow<unknown>[]) => {
+    const { compare } = new Intl.Collator(undefined, { sensitivity: "accent" });
+    const chosenOnes = value.flatMap((id) => known.get(id) ?? []);
+    return [...rows.map(({ item }) => item), ...chosenOnes].some(
+      (item) => compare(getTitle(item).trim(), text) === 0,
+    );
+  };
 
   const renderRow = ({ item }: { item: unknown }) => (
     <span data-slot="record-picker-option" className="@container block">
@@ -316,6 +336,12 @@ const Root = forwardRef(function RecordPicker(
       getId={getId}
       getText={getTitle}
       knownItems={[...knownRecords, ...made]}
+      // Those made here come after: your server may not find them yet, or has answered before.
+      arrange={(items, query) => {
+        const wanted = query.toLowerCase();
+        const mine = made.filter((item) => getTitle(item).toLowerCase().includes(wanted));
+        return [{ rows: [...items, ...mine].map((item) => ({ id: getId(item), item })) }];
+      }}
       renderRow={renderRow}
       reasonOf={
         canChoose &&
@@ -326,9 +352,10 @@ const Root = forwardRef(function RecordPicker(
       }
       add={
         onCreate &&
-        ((query) => {
+        ((query, rows) => {
           const text = creating ?? query;
           if (text === "" || !hasRoom) return undefined;
+          if (creating === undefined && isNamed(text, rows)) return undefined;
           return {
             label: creating === undefined ? words.create(text) : words.creating(text),
             busy: creating !== undefined,

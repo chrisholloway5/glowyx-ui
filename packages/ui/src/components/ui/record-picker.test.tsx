@@ -151,6 +151,71 @@ describe("RecordPicker", () => {
     expect(screen.getByRole("listbox")).toBeInTheDocument();
   });
 
+  it("offers the one it made, and no second of that name", async () => {
+    const onCreate = vi.fn(async (name: string) => ({ id: "9", name, town: "Oslo" }));
+    render(<RecordPicker<Customer, true> {...shared} multiple onCreate={onCreate} />);
+    await type("Dune");
+    await userEvent.click(await createRow());
+    await waitFor(() => expect(options()).toEqual(["Dune, Town: Oslo"]));
+    await userEvent.click(screen.getByRole("option"));
+    expect(chips()).toEqual([]);
+    // The server still knows nothing of it.
+    await userEvent.clear(input());
+    await userEvent.keyboard("dun");
+    await waitFor(() => expect(options()).toEqual(["Dune, Town: Oslo", "Create “dun”"]));
+    await userEvent.keyboard("e");
+    await waitFor(() => expect(options()).toEqual(["Dune, Town: Oslo"]));
+    expect(onCreate).toHaveBeenCalledTimes(1);
+  });
+
+  it("offers to make none that is there or chosen already", async () => {
+    const known = { id: "7", name: "Elm", town: "Leeds" };
+    render(
+      <RecordPicker<Customer, true>
+        {...shared}
+        multiple
+        knownRecords={[known]}
+        defaultValue={["7"]}
+        onCreate={async () => null}
+      />,
+    );
+    await type("ACME");
+    await waitFor(() => expect(options()).toEqual(["Acme, Town: Hamburg"]));
+    await userEvent.clear(input());
+    await userEvent.keyboard("elm");
+    expect(await screen.findByText("No customers found")).toBeInTheDocument();
+    expect(options()).toEqual([]);
+  });
+
+  it("shows the title that the server gave the new one", async () => {
+    render(
+      <RecordPicker<Customer>
+        {...shared}
+        onCreate={async () => ({ id: "9", name: "Dune Ltd", town: "Oslo" })}
+      />,
+    );
+    await type("Dune");
+    await userEvent.click(await createRow());
+    await waitFor(() => expect(input()).toHaveValue("Dune Ltd"));
+  });
+
+  it("says nothing of a record that comes when the field is gone", async () => {
+    let done: (value: Customer) => void = () => {};
+    const onValueChange = vi.fn();
+    const { unmount } = render(
+      <RecordPicker<Customer>
+        {...shared}
+        onValueChange={onValueChange}
+        onCreate={() => new Promise<Customer>((resolve) => (done = resolve))}
+      />,
+    );
+    await type("Dune");
+    await userEvent.click(await createRow());
+    unmount();
+    await act(async () => done({ id: "9", name: "Dune", town: "Oslo" }));
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+
   it("keeps the text when creating is refused, and says why in the row", async () => {
     render(
       <RecordPicker<Customer>
@@ -167,6 +232,17 @@ describe("RecordPicker", () => {
       expect(screen.getByRole("option")).toHaveTextContent("“Dune” couldn't be created."),
     );
     expect(input()).toHaveValue("Dune");
+  });
+
+  it("hears of no change when a text goes that was no choice", async () => {
+    const onValueChange = vi.fn();
+    render(<RecordPicker<Customer> {...shared} onValueChange={onValueChange} />);
+    await type("zz");
+    await userEvent.clear(input());
+    expect(onValueChange).not.toHaveBeenCalled();
+    await userEvent.click(await screen.findByRole("option", { name: /Acme/ }));
+    await userEvent.clear(input());
+    expect(onValueChange.mock.calls.map(([value]) => value)).toEqual(["1", null]);
   });
 
   it("chooses nothing when the person gives up", async () => {
@@ -201,6 +277,12 @@ describe("RecordPicker", () => {
     await userEvent.click(option);
     await userEvent.keyboard("{ArrowDown}{Enter}");
     expect(onValueChange).not.toHaveBeenCalled();
+    expect(screen.getByRole("listbox")).toBeInTheDocument();
+    // The refusal is over: the next choice closes the list as ever.
+    await userEvent.clear(input());
+    await userEvent.click(await screen.findByRole("option", { name: /Acme/ }));
+    expect(onValueChange).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(screen.queryByRole("listbox")).toBeNull());
   });
 
   it("links a chip to its record, but never to a script", async () => {
