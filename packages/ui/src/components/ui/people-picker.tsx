@@ -190,7 +190,7 @@ interface LooseProps
 
 /** A row of the list. `team` is the id of the row that it stands in. */
 interface PersonRow extends PickerRow<PickerPerson> {
-  me?: boolean;
+  me?: boolean | undefined;
   team?: string | undefined;
 }
 
