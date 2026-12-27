@@ -127,27 +127,23 @@ export function diffObjects(
   /** What holds the values looked at, and how far up. */
   const openBefore = new Map<unknown, number>();
   const openAfter = new Map<unknown, number>();
-  /** Below a hidden path. */
-  let covered = false;
   const skipped = (path: Path) => ignore?.(textsOf(path)) ?? false;
 
   const note = (entry: ObjectDiffEntry) => {
-    if (!entry.path.length || !skipped(entry.path)) found.push(entry);
+    if (!skipped(entry.path)) found.push(entry);
   };
 
   function walk(rawBefore: unknown, rawAfter: unknown, path: (string | number)[]): void {
     if (path.length && skipped(path)) return;
-    if (covered || !path.length || !hidden?.(textsOf(path))) {
+    if (!path.length || !hidden?.(textsOf(path))) {
       compare(rawBefore, rawAfter, path);
       return;
     }
     const above = found;
     found = [];
-    covered = true;
     compare(rawBefore, rawAfter, path);
     const kind = found.some((entry) => entry.kind !== "same") ? "changed" : "same";
     found = above;
-    covered = false;
     if (kind === "changed" || same) {
       found.push({ path, kind, before: plainValue(rawBefore), after: plainValue(rawAfter) });
     }

@@ -25,6 +25,7 @@ describe("diffObjects", () => {
     ["another moment", { at: day("2027-01-01") }, { at: day("2027-01-02") }, ["changed at"]],
     ["two dates that are none", day("no"), day("never"), []],
     ["a date and its text", day("2027-01-01"), "2027-01-01", ["changed "]],
+    ["a text that became a date", "2027-01-01", day("2027-01-01"), ["changed "]],
     ["a nested value", { a: { b: { c: 1 } } }, { a: { b: { c: 2 } } }, ["changed a.b.c"]],
     ["a record that became a list", { x: {} }, { x: [] }, ["changed x"]],
     ["a record that became nothing", { x: {} }, { x: null }, ["changed x"]],
@@ -48,6 +49,10 @@ describe("diffObjects", () => {
     ],
     ["a key that is there twice", [a, a], [a, b], ["changed 1.id", "changed 1.n"], byId],
     ["a key that some lack", [a, {}], [a], ["removed 1"], byId],
+    ["a key that some new ones lack", [a], [a, {}], ["added 1"], byId],
+    ["a key that is a number", [{ id: 1 }, { id: 2 }], [{ id: 2 }, { id: 1 }], ["moved 2"], byId],
+    ["the whole, which nobody can ignore", 1, 2, ["changed "], { ignore: () => true }],
+    ["the whole, which nobody can hide", { a: 1 }, { a: 2 }, ["changed a"], { hidden: () => true }],
     [
       "a key named for one list",
       { x: [a, b] },
@@ -95,6 +100,11 @@ describe("diffObjects", () => {
   it("follows a value that stands twice but doesn't hold itself", () => {
     const shared = { n: 1 };
     expect(short({ a: shared, b: shared }, { a: { n: 2 }, b: { n: 3 } })).toEqual([
+      "changed a.n",
+      "changed b.n",
+    ]);
+    expect(short({ a: { n: 1 }, b: { n: 1 } }, { a: shared, b: shared })).toEqual([]);
+    expect(short({ a: { n: 2 }, b: { n: 3 } }, { a: shared, b: shared })).toEqual([
       "changed a.n",
       "changed b.n",
     ]);
@@ -252,6 +262,23 @@ describe("writeEntry", () => {
         "…",
       ]);
     }
+  });
+
+  it("finds the holder of a value in a list, by its id and by its place", () => {
+    const item: Record<string, unknown> = { id: 7, inner: {} };
+    (item.inner as Record<string, unknown>).up = item;
+    const old = { id: 7, inner: { up: 1 } };
+    const after = [{ id: 1 }, item];
+    expect(written([old, { id: 1 }], after, { listKey: "id" }).at(-1)).toEqual(["1", "…"]);
+    expect(written([{ id: 1 }, old], after)).toEqual([["1", "…"]]);
+  });
+
+  it("writes what has no text of its own, and no further than people read", () => {
+    let deep: unknown = 1;
+    for (let i = 0; i < 1000; i++) deep = [deep];
+    const texts = written({}, { f: () => {}, none: day("no"), nothing: null, deep });
+    expect(texts.slice(0, 3).map(([, text]) => text)).toEqual(["function", "Invalid Date", "null"]);
+    expect(texts[3]?.[1]).toMatch(/^\[{100}…\]{100}$/);
   });
 
   it("puts in quotes and spells out only what would be missed", () => {
