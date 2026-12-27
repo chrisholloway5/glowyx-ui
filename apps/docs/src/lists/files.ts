@@ -4490,6 +4490,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "components/ui/container",
     "components/ui/input-group",
     "components/ui/kbd",
+    "components/ui/link",
     "components/ui/list",
     "components/ui/sample-scenes",
     "components/ui/scroll-fade",

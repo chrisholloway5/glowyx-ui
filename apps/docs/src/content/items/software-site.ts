@@ -61,7 +61,7 @@ export default {
       path: "/changelog/one-number",
       title: "One piece of news",
       does: "Tells in full what is new, whom it helps and what there is to do, with every change of the release below it. For the few that need more than a line.",
-      sections: ["article-header", "article-end", "cta-bar"],
+      sections: ["page-intro-plain", "cta-bar"],
     },
     {
       path: "/terms",

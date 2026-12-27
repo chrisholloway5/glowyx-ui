@@ -1,9 +1,9 @@
-import { Callout, Prose, Section } from "glowyx-ui";
+import { Callout, NextLink, PreviousLink, PreviousNext, Section } from "glowyx-ui";
 import { Fragment } from "react";
-import { ArticleEnd } from "@/components/article-end/article-end";
-import { ArticleHeader } from "@/components/article-header/article-header";
 import { labels, releases } from "@/components/changelog-page/changelog-page-data";
 import { CtaBar } from "@/components/cta-bar/cta-bar";
+import { PageIntroPlain } from "@/components/page-intro-plain/page-intro-plain";
+import { StoryText } from "@/components/story-text";
 import { pages, storyPages } from "@/content/site";
 import { type Story, stories } from "@/content/stories";
 import { storyContent, storyLabels } from "@/content/story-pages";
@@ -16,6 +16,8 @@ export const generateStaticParams = () => Object.keys(stories).map((story) => ({
 
 /** The releases that have a page, the newest first as in the list. */
 const told = releases.filter(({ id }) => id in stories);
+const pageOf = (release: (typeof told)[number] | undefined) =>
+  release && storyPages[release.id as Story["id"]];
 
 export async function generateMetadata({ params }: Params) {
   return newsHead(storyPages[(await params).story]);
@@ -32,36 +34,22 @@ export default async function StoryPage({ params }: Params) {
     );
   }
   const { date, version, notice, changes = {} } = release;
-  const { href } = storyPages[id];
-  const beside = (step: 1 | -1) => {
-    const next = told[at + step];
-    return next ? { title: next.title, href: storyPages[next.id as Story["id"]].href } : null;
-  };
+  const older = pageOf(told[at + 1]);
+  const newer = pageOf(told[at - 1]);
   const kinds = kindsOf(release);
   return (
     <>
-      <ArticleHeader
-        article={{
-          id,
-          href,
-          title,
-          summary: description,
-          // Leads to its place among all releases.
-          topics: version
-            ? [
-                {
-                  id: "version",
-                  name: `${labels.version} ${version}`,
-                  href: `${pages.news.href}#${id}`,
-                },
-              ]
-            : [],
-          authors: [],
-          published: date,
-        }}
-        back={{ label: pages.news.title, href: pages.news.href }}
-        picture={null}
-        portraits={null}
+      <PageIntroPlain
+        trail={[
+          { label: "Home", href: pages.home.href },
+          { label: pages.news.title, href: pages.news.href },
+          { label: title },
+        ]}
+        title={title}
+        description={description}
+        date={date}
+        labels={{ changed: version ? `${labels.version} ${version},` : "" }}
+        action={null}
       />
       <Section width="sm" spacing="sm">
         {notice && (
@@ -69,7 +57,7 @@ export default async function StoryPage({ params }: Params) {
             <strong>{labels.notice}</strong> {notice}
           </Callout>
         )}
-        <Prose size="lg" measure="none">
+        <StoryText>
           {storyContent[id]}
           {kinds.length > 0 && <h2>{storyLabels.changes}</h2>}
           {kinds.map((kind) => (
@@ -82,9 +70,14 @@ export default async function StoryPage({ params }: Params) {
               </ul>
             </Fragment>
           ))}
-        </Prose>
+        </StoryText>
+        <PreviousNext label={storyLabels.more} variant="plain" className="mt-14">
+          {newer && (
+            <PreviousLink label={storyLabels.newer} title={newer.title} href={newer.href} />
+          )}
+          {older && <NextLink label={storyLabels.older} title={older.title} href={older.href} />}
+        </PreviousNext>
       </Section>
-      <ArticleEnd article={id} topics={[]} question={false} older={beside(1)} newer={beside(-1)} />
       <CtaBar />
     </>
   );

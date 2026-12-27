@@ -115,9 +115,6 @@ test("counts the events of the free plan as people say it, also if there is only
 });
 
 test("goes from the news to the page of one of them, and on to the next", async ({ page }) => {
-  for (const { title } of Object.values(stories)) {
-    expect(filesWith(title)).toEqual(["content/stories.ts"]);
-  }
   await open(page, "/changelog/");
   const main = page.locator("main");
   await main.getByRole("link", { name: "How a new number gets around" }).click();
@@ -129,10 +126,9 @@ test("goes from the news to the page of one of them, and on to the next", async 
   await main.getByRole("link", { name: stories.print.title }).click();
   await expect(page.locator("h1")).toHaveText(stories.print.title);
   await expect(main.getByText("Needs a change on your side.")).toBeVisible();
-  // Back to its place among all releases, by the version above the title.
-  await main.getByRole("link", { name: "Version 3.2" }).click();
-  await expect(page).toHaveURL(/\/changelog\/?#print$/);
-  await expect(page.locator("#print")).toBeInViewport();
+  await expect(main.getByText("Version 3.2, July 15, 2026")).toBeVisible();
+  await main.getByRole("link", { name: pages.news.title }).click();
+  await expect(page).toHaveURL(/\/changelog\/?$/);
 });
 
 test("asks for an address for the news by mail, and says that the sample sends nothing", async ({

@@ -1,4 +1,4 @@
-import { Figure, FigureCaption, Link } from "glowyx-ui";
+import { Link } from "glowyx-ui";
 import type { ReactNode } from "react";
 import { ProductPicture } from "@/components/product-picture";
 import { prices } from "./prices";
@@ -8,10 +8,14 @@ import type { Story } from "./stories";
 export const storyLabels = {
   /** Above the changes of the release, below the story. */
   changes: "All that is different",
+  /** The name of the links to the stories beside this one, for a screen reader, and what stands on them. */
+  more: "More news",
+  newer: "Newer",
+  older: "Older",
 };
 
 /**
- * What stands on the page of each story: plain elements, such as paragraphs, `h2`, lists and pictures. Its title
+ * What stands on the page of each story: plain elements, which components/story-text.tsx sets. Its title
  * is in stories.ts. Below it the page itself writes every change of the release, so none has to be said twice.
  */
 export const storyContent: Record<Story["id"], ReactNode> = {
@@ -26,14 +30,12 @@ export const storyContent: Record<Story["id"], ReactNode> = {
         Now you change the number of guests, and nothing else. {site.name} works out what hangs on
         it, and shows you the old numbers beside the new ones before anybody else sees them.
       </p>
-      <Figure>
+      <figure>
         <div className="overflow-hidden rounded-xl border border-border">
           <ProductPicture name="change" />
         </div>
-        <FigureCaption>
-          Five things hang on the number here, and somebody knows of each.
-        </FigureCaption>
-      </Figure>
+        <figcaption>Five things hang on the number here, and somebody knows of each.</figcaption>
+      </figure>
       <h2>How it knows</h2>
       <p>
         When you write down a job, you can say what it counts: a chair for each guest, two glasses
@@ -85,12 +87,12 @@ export const storyContent: Record<Story["id"], ReactNode> = {
         So the day now lies on the phone itself. Open the list once where there is a connection, and
         it goes down the stairs with you.
       </p>
-      <Figure>
+      <figure>
         <div className="overflow-hidden rounded-xl border border-border">
           <ProductPicture name="checklist" />
         </div>
-        <FigureCaption>The list says when it can’t reach the others, and goes on.</FigureCaption>
-      </Figure>
+        <figcaption>The list says when it can’t reach the others, and goes on.</figcaption>
+      </figure>
       <h2>What works down there</h2>
       <ul>
         <li>Read the list, the notes, and who does what.</li>
