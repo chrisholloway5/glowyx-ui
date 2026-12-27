@@ -4,7 +4,9 @@ import { createRef, type ReactNode } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
-import { type AccessCheck, AccessGate, AccessProvider, useAccess } from "./access-gate.js";
+import type { AccessCheck } from "../../lib/access-store.js";
+import { AccessGate, AccessProvider, useAccess } from "./access-gate.js";
+import { NumberField } from "./number-field.js";
 
 const page = (check: AccessCheck, content: ReactNode, version?: number) => (
   <AccessProvider check={check} version={version}>
@@ -700,5 +702,19 @@ describe("AccessGate", () => {
       "aria-disabled",
       "true",
     );
+  });
+
+  it("says that it is off where the focus is, also in a part of several elements", () => {
+    render(
+      page(
+        () => "Only owners",
+        <AccessGate can="x" refused="disable">
+          <NumberField aria-label="Days" defaultValue={3} />
+        </AccessGate>,
+      ),
+    );
+    const field = screen.getByLabelText("Days");
+    expect(field).toHaveAttribute("aria-disabled", "true");
+    expect(field).toHaveAccessibleDescription("Only owners");
   });
 });

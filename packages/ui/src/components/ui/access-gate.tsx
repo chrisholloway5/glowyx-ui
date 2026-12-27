@@ -25,95 +25,13 @@ import { useFocusHandover } from "../../hooks/use-focus-handover.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
+import { type AccessCheck, combine, createStore, type Known } from "../../lib/access-store.js";
 import { refusalText, runOrRefuse } from "../../lib/refusal-text.js";
 import { tabbableIn } from "../../lib/tabbable.js";
 import { unwrapElement } from "../../lib/unwrap-element.js";
 import { Button } from "./button.js";
 import { Skeleton } from "./skeleton.js";
 import { Tooltip, TooltipContent, TooltipTrigger } from "./tooltip.js";
-
-/** `true` for yes. `false` or a text, which is the reason, for no. */
-export type AccessAnswer = boolean | string;
-
-export type AccessCheck = (can: string, on?: unknown) => AccessAnswer | Promise<AccessAnswer>;
-
-interface Known {
-  status: "pending" | "yes" | "no" | "failed";
-  reason?: string | undefined;
-}
-
-type GetKey = ((on: unknown) => string) | undefined;
-
-/**
- * What tells one thing from another: its id where it has one, and what it is, for an order and an
- * invoice may both be number 7.
- */
-function nameOf(on: unknown): string {
-  const { id, kind, type } = (on ?? {}) as { id?: unknown; kind?: unknown; type?: unknown };
-  return JSON.stringify([id ?? on, kind, type], (_, part) =>
-    typeof part === "bigint" ? `${part}n` : part,
-  );
-}
-
-/** The answers that are known, each asked once. */
-function createStore(first: AccessCheck, firstKey: GetKey) {
-  const known = new Map<string, Known>();
-  const listeners = new Set<() => void>();
-  let stamp = 0;
-  let check = first;
-  let getKey = firstKey;
-  const store = {
-    /** The check of this render. */
-    use(next: AccessCheck, nextKey: GetKey) {
-      check = next;
-      getKey = nextKey;
-    },
-    nameOf: (on: unknown) => (getKey && on !== undefined ? getKey(on) : nameOf(on)),
-    subscribe(listener: () => void) {
-      listeners.add(listener);
-      return () => {
-        listeners.delete(listener);
-      };
-    },
-    stamp: () => stamp,
-    read(key: string, can: string, on: unknown): Known {
-      const have = known.get(key);
-      if (have) return have;
-      const keep = (answer: Known) => {
-        known.set(key, answer);
-        return answer;
-      };
-      const from = (answer: AccessAnswer): Known =>
-        answer === true
-          ? { status: "yes" }
-          : { status: "no", reason: answer === false ? undefined : answer };
-      const later = (answer: Known) => {
-        keep(answer);
-        stamp += 1;
-        for (const listener of listeners) listener();
-      };
-      try {
-        const answer = check(can, on);
-        if (typeof answer !== "object") return keep(from(answer));
-        answer.then(
-          (value) => later(from(value)),
-          () => later({ status: "failed" }),
-        );
-        return keep({ status: "pending" });
-      } catch {
-        return keep({ status: "failed" });
-      }
-    },
-    forget(keys: readonly string[]) {
-      for (const key of keys) {
-        if (known.get(key)?.status === "failed") known.delete(key);
-      }
-      stamp += 1;
-      for (const listener of listeners) listener();
-    },
-  };
-  return store;
-}
 
 const StoreContext = createContext<ReturnType<typeof createStore> | null>(null);
 
@@ -151,17 +69,6 @@ function useAnswers(can: readonly string[], on: unknown) {
   const keys = can.map((each) => `${each} ${about}`);
   const answers = can.map((each, at) => store.read(keys[at] as string, each, on));
   return { answers, store, about: keys.join("\n"), retry: () => store.forget(keys) };
-}
-
-function combine(answers: readonly Known[], need: "all" | "one"): Known {
-  const yes = answers.filter((each) => each.status === "yes").length;
-  if (need === "one" ? yes > 0 : yes === answers.length) return { status: "yes" };
-  const refused = answers.find((each) => each.status === "no" || each.status === "failed");
-  const pending = answers.some((each) => each.status === "pending");
-  // With "all" one no is enough. With "one" the others may still say yes.
-  if (pending && (need === "one" || !refused)) return { status: "pending" };
-  // One of none at all is a no.
-  return refused ?? { status: "no" };
 }
 
 /** Whether somebody may, for what an AccessGate can't draw. */
@@ -228,6 +135,7 @@ const KEYS = /^(Enter| |Arrow.+)$/;
 const FREE = /^(Tab|Escape|Shift|Control|Alt|Meta|F\d+)$/;
 const FIELD =
   "input:not([type=checkbox],[type=radio],[type=button],[type=submit],[type=reset]),textarea,select,[contenteditable]";
+const CONTROLS = "input:not([type=hidden]),button,select,textarea,[tabindex]";
 /** What changes a field without a key, and what opens a link in a new tab. */
 const OTHERS = ["beforeinput", "paste", "cut", "drop", "auxclick"];
 
@@ -262,6 +170,17 @@ function Disabled({
       for (const name of OTHERS) part.removeEventListener(name, stop, true);
     };
   }, [isOne]);
+  // A part of several elements, such as a field with buttons, may keep what it is given to its box.
+  // What takes the focus has to say it.
+  useEffect(() => {
+    for (const control of box.current?.querySelectorAll(CONTROLS) ?? []) {
+      control.setAttribute("aria-disabled", "true");
+      const described = control.getAttribute("aria-describedby") ?? "";
+      if (!described.includes(id)) {
+        control.setAttribute("aria-describedby", `${described} ${id}`.trim());
+      }
+    }
+  });
 
   const again = retry && (
     <Button variant="link" size="sm" data-slot="access-gate-retry" onClick={retry}>
