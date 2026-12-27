@@ -1,8 +1,9 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef, useState } from "react";
+import { createRef, StrictMode, useState } from "react";
+import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { triggerResize } from "../../../test/observers.js";
 import type { RightsGroup, RightsRole, RightsValue } from "../../lib/right-source.js";
@@ -54,6 +55,20 @@ describe("RightsTable", () => {
     expect(cell(/^Editor, See plans: allowed, from Member$/)).toHaveAttribute("data-inherited", "");
     expect(cell(/^Member, Delete plans: denied$/)).toBeInTheDocument();
     expect(screen.getAllByText("Not possible")).toHaveLength(3);
+  });
+
+  it("keeps a search that was typed before a server's page woke up, and looks for it", async () => {
+    const page = <StrictMode>{table({ search: true })}</StrictMode>;
+    const host = document.createElement("div");
+    host.innerHTML = renderToString(page);
+    document.body.append(host);
+    onTestFinished(() => host.remove());
+    (screen.getByRole("searchbox") as HTMLInputElement).value = "delete";
+    const root = await act(async () => hydrateRoot(host, page));
+    expect(screen.getByRole("searchbox")).toHaveValue("delete");
+    expect(screen.queryByRole("rowheader", { name: /^See plans/ })).not.toBeInTheDocument();
+    expect(screen.getByRole("rowheader", { name: /^Delete plans/ })).toBeInTheDocument();
+    act(() => root.unmount());
   });
 
   it("takes the next allowed state at a press and switches on what it needs", async () => {

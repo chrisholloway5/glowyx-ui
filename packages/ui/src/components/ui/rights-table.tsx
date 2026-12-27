@@ -14,6 +14,7 @@ import {
 import { useAnnounce } from "../../hooks/use-announce.js";
 import { useAttach } from "../../hooks/use-attach.js";
 import { useControllableState } from "../../hooks/use-controllable-state.js";
+import { useEarlyText } from "../../hooks/use-early-text.js";
 import { useFocusHandover } from "../../hooks/use-focus-handover.js";
 import { useGridCells } from "../../hooks/use-grid-cells.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
@@ -123,6 +124,8 @@ export const RightsTable = forwardRef<HTMLDivElement, RightsTableProps>(function
   const root = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const corner = useRef<HTMLTableCellElement>(null);
+  const field = useRef<HTMLInputElement>(null);
+  useEarlyText(field, ({ value }) => setQuery(value));
   const ref = useMergedRefs(root, forwardedRef);
   const wide = useRef(0);
   const fit = useCallback(() => setNarrow(isNarrow(wide.current)), []);
@@ -243,13 +246,14 @@ export const RightsTable = forwardRef<HTMLDivElement, RightsTableProps>(function
             {search && (
               <Field render={<span />} className="contents">
                 <Input
+                  ref={field}
                   type="search"
                   size="sm"
                   className="min-w-0 max-w-64 flex-1"
                   aria-label={words.search}
                   placeholder={words.search}
                   value={query}
-                  onChange={(event) => setQuery(event.target.value)}
+                  onValueChange={setQuery}
                   // It searches as one types. In a form Enter would send all rights away.
                   onKeyDown={(event) => event.key === "Enter" && event.preventDefault()}
                 />
