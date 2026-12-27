@@ -18,7 +18,8 @@ const ownProps: PropDocs<AccessListAddOwnProps> = {
   },
   defaultRight: {
     type: "string",
-    description: "The right chosen at first. Default the first one.",
+    description:
+      "The right chosen at first, and again when the chosen one is no longer offered. Default the first one.",
   },
   size: {
     type: '"sm" | "md" | "lg"',

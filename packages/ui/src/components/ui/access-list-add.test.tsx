@@ -156,4 +156,76 @@ describe("AccessListAdd", () => {
     // Ours runs as well.
     expect(screen.getByRole("alert")).toBeInTheDocument();
   });
+
+  const toggle: AccessListAddProps["picker"] = ({ value, onValueChange }) => (
+    <button type="button" onClick={() => onValueChange(value.length ? [] : ["ana"])}>
+      {value.length} chosen
+    </button>
+  );
+  it("doesn't send a form round the dialog it stands in", async () => {
+    const outer = vi.fn((event: { preventDefault: () => void }) => event.preventDefault());
+    render(
+      <div onSubmit={outer}>
+        <AccessListAdd picker={toggle} rights={rights} onAdd={() => {}} />
+      </div>,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Add" }));
+    expect(outer).not.toHaveBeenCalled();
+  });
+
+  it("gives nothing while there are no rights to give", async () => {
+    const onAdd = vi.fn();
+    render(<AccessListAdd picker={toggle} rights={[]} onAdd={onAdd} />);
+    await userEvent.click(screen.getByRole("button", { name: "0 chosen" }));
+    await userEvent.click(screen.getByRole("button", { name: "Add" }));
+    expect(onAdd).not.toHaveBeenCalled();
+  });
+
+  it("falls back to the default right, not to the highest one", async () => {
+    const high = [
+      { id: "own", label: "Owner" },
+      { id: "edit", label: "Can edit" },
+      { id: "view", label: "Can view" },
+    ];
+    const { rerender } = render(
+      <AccessListAdd picker={toggle} rights={high} defaultRight="view" onAdd={() => {}} />,
+    );
+    await userEvent.click(screen.getByRole("combobox"));
+    await userEvent.click(await screen.findByRole("option", { name: "Can edit" }));
+    rerender(
+      <AccessListAdd
+        picker={toggle}
+        rights={high.filter((r) => r.id !== "edit")}
+        defaultRight="view"
+        onAdd={() => {}}
+      />,
+    );
+    expect(screen.getByRole("combobox")).toHaveTextContent("Can view");
+  });
+
+  it("says one thing at a time", async () => {
+    render(
+      <AccessListAdd
+        picker={toggle}
+        rights={rights}
+        onAdd={() => Promise.reject(new Error("No seats"))}
+      />,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "0 chosen" }));
+    await userEvent.click(screen.getByRole("button", { name: "Add" }));
+    expect(await screen.findByText("No seats")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "1 chosen" }));
+    await userEvent.click(screen.getByRole("button", { name: "Add" }));
+    expect(screen.getAllByRole("alert")).toHaveLength(1);
+  });
+  it.each([
+    [undefined, "That didn't work"],
+    ["No seats", "No seats"],
+    [new Error(""), "That didn't work"],
+  ])("has our words for %s", async (why, text) => {
+    render(<AccessListAdd picker={toggle} rights={rights} onAdd={() => Promise.reject(why)} />);
+    await userEvent.click(screen.getByRole("button", { name: "0 chosen" }));
+    await userEvent.click(screen.getByRole("button", { name: "Add" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent(text);
+  });
 });
