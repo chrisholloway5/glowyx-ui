@@ -103,6 +103,17 @@ export {
   type ChartBarsProps,
 } from "./components/charts/chart-bars.js";
 export {
+  ChartBrush,
+  type ChartBrushLabels,
+  type ChartBrushOwnProps,
+  type ChartBrushProps,
+  type ChartBrushRowsProps,
+  type ChartRangeOption,
+  ChartRangePresets,
+  type ChartRangePresetsOwnProps,
+  type ChartRangePresetsProps,
+} from "./components/charts/chart-brush.js";
+export {
   ChartExport,
   type ChartExportFile,
   type ChartExportFormat,
@@ -156,6 +167,15 @@ export {
   ChartPath,
   type ChartPathProps,
 } from "./components/charts/chart-lines.js";
+export {
+  type ChartOption,
+  type ChartOptionChoice,
+  ChartOptions,
+  type ChartOptionsLabels,
+  type ChartOptionsOwnProps,
+  type ChartOptionsProps,
+  type ChartOptionsValue,
+} from "./components/charts/chart-options.js";
 export {
   ChartPanel,
   ChartPanelActions,
@@ -419,6 +439,13 @@ export {
   type MirrorBarChartSide,
 } from "./components/charts/mirror-bar-chart.js";
 export {
+  MissingDataChart,
+  type MissingDataChartLabels,
+  type MissingDataChartOwnProps,
+  type MissingDataChartProps,
+  type MissingDataColumn,
+} from "./components/charts/missing-data-chart.js";
+export {
   ParetoChart,
   type ParetoChartOwnProps,
   type ParetoChartProps,
@@ -475,6 +502,14 @@ export {
   type SequenceDiagramOwnProps,
   type SequenceDiagramProps,
 } from "./components/charts/sequence-diagram.js";
+export {
+  SeriesPicker,
+  type SeriesPickerLabels,
+  type SeriesPickerOwnProps,
+  type SeriesPickerProps,
+  type SeriesPickerSeries,
+  useSeriesColors,
+} from "./components/charts/series-picker.js";
 export {
   ShareBar,
   type ShareBarOwnProps,
@@ -553,6 +588,12 @@ export {
   type UptimeBarProps,
   type UptimeStatus,
 } from "./components/charts/uptime-bar.js";
+export {
+  UsualRangeChart,
+  type UsualRangeChartLabels,
+  type UsualRangeChartOwnProps,
+  type UsualRangeChartProps,
+} from "./components/charts/usual-range-chart.js";
 export {
   VennDiagram,
   type VennDiagramOwnProps,
@@ -9802,6 +9843,15 @@ export {
   spokenTime,
 } from "./lib/media-time.js";
 export {
+  isHole,
+  isMissingValue,
+  type MissingColumn,
+  type MissingData,
+  missingData,
+  missingOrder,
+  missingStrips,
+} from "./lib/missing-data-math.js";
+export {
   type FormatMoneyOptions,
   formatMoney,
   formatMoneyRange,
@@ -10278,6 +10328,12 @@ export {
   unitLabel,
   unitSets,
 } from "./lib/unit-data.js";
+export {
+  type UsualRangeDay,
+  type UsualRangeOptions,
+  type UsualRangePoint,
+  usualRange,
+} from "./lib/usual-range-math.js";
 export {
   type ChosenOptions,
   findVariant,

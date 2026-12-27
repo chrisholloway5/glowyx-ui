@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->722 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->159 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->727 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->159 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->7,085 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -18,7 +18,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Layout](#layout) (23) ·
 [Overlays](#overlays) (30) ·
 [Feedback](#feedback) (52) ·
-[Charts](#charts) (76) ·
+[Charts](#charts) (81) ·
 [Text effects](#text-effects) (16) ·
 [Background effects](#background-effects) (9) ·
 [Interactive effects](#interactive-effects) (35) ·
@@ -513,10 +513,12 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Cause Diagram](https://glowyx-ui.com/docs/components/cause-diagram/) | A problem and its causes by group, along one spine. |
 | [Chart Annotations](https://glowyx-ui.com/docs/components/chart-annotations/) | Targets, limits, shaded periods, events and notes drawn over a chart. |
 | [Chart Axis](https://glowyx-ui.com/docs/components/chart-axis/) | The axes, gridlines and cursor lines of every chart, with labels that never collide. |
+| [Chart Brush](https://glowyx-ui.com/docs/components/chart-brush/) | A small overview under a chart whose window picks the stretch the chart shows. |
 | [Chart Export](https://glowyx-ui.com/docs/components/chart-export/) | Saves a chart as PNG, SVG or CSV, copies it, or prints it, exactly as it looks. |
 | [Chart Frame](https://glowyx-ui.com/docs/components/chart-frame/) | The base every x and y chart stands on, and the way to build one of your own. |
 | [Chart Group](https://glowyx-ui.com/docs/components/chart-group/) | Ties several charts together: one cursor, one range, one legend, one scale. |
 | [Chart Legend](https://glowyx-ui.com/docs/components/chart-legend/) | Names the series of a chart, and lets people hide them or single one out. |
+| [Chart Options](https://glowyx-ui.com/docs/components/chart-options/) | The row above a chart: period, by day or week, compared with what, and drawn how. |
 | [Chart Panel](https://glowyx-ui.com/docs/components/chart-panel/) | Title, figure, actions and loading, empty and error states around any chart. |
 | [Chart Player](https://glowyx-ui.com/docs/components/chart-player/) | Plays a chart through time: a play button, a slider and the date, large. |
 | [Chart Selection Box](https://glowyx-ui.com/docs/components/chart-selection-box/) | Draw a box over a chart to pick many points or bars at once, to filter the rest. |
@@ -550,6 +552,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Lollipop Chart](https://glowyx-ui.com/docs/components/lollipop-chart/) | Dots on thin stems, or alone: a light ranking of many rows. |
 | [Marimekko Chart](https://glowyx-ui.com/docs/components/marimekko-chart/) | Shares inside columns whose width shows how big each column is. |
 | [Mirror Bar Chart](https://glowyx-ui.com/docs/components/mirror-bar-chart/) | Two sides growing out from a shared middle, such as age groups or money in and out. |
+| [Missing Data Chart](https://glowyx-ui.com/docs/components/missing-data-chart/) | Where a table has holes: which columns, which rows, and which gaps come together. |
 | [Pareto Chart](https://glowyx-ui.com/docs/components/pareto-chart/) | Sorted bars with a rising line of their share, to find the few causes that matter. |
 | [Pie Chart](https://glowyx-ui.com/docs/components/pie-chart/) | Two to six parts of a whole as slices, each with its name beside it. |
 | [Progress Ring](https://glowyx-ui.com/docs/components/progress-ring/) | One to four goals as rings that close, and go on past 100%. |
@@ -560,6 +563,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Range Bar Chart](https://glowyx-ui.com/docs/components/range-bar-chart/) | Bars that float between a start and an end, such as pay bands, shifts or the coldest and warmest of a month. |
 | [Ridgeline Chart](https://glowyx-ui.com/docs/components/ridgeline-chart/) | Many overlapping curves on one axis, one row for each group or month. |
 | [Sequence Diagram](https://glowyx-ui.com/docs/components/sequence-diagram/) | Who sends what to whom, in order: a sign-in, a payment, an API call. |
+| [Series Picker](https://glowyx-ui.com/docs/components/series-picker/) | Picks the few lines to read out of many, and keeps the colour of each. |
 | [Share Bar](https://glowyx-ui.com/docs/components/share-bar/) | Parts of a whole on one line: storage used, a budget, a vote. |
 | [Slope Chart](https://glowyx-ui.com/docs/components/slope-chart/) | Compares before and after for many things at once with one straight line each. |
 | [Small Multiples](https://glowyx-ui.com/docs/components/small-multiples/) | The same small chart once for each group, on shared axes, for honest comparison. |
@@ -571,6 +575,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Tornado Chart](https://glowyx-ui.com/docs/components/tornado-chart/) | Which assumption matters most: bars for low and high around one base result. |
 | [Trace Chart](https://glowyx-ui.com/docs/components/trace-chart/) | Nested steps of a request or a run on one time axis, to find where the time went. |
 | [Uptime Bar](https://glowyx-ui.com/docs/components/uptime-bar/) | A thin strip of days or checks that shows when a service was up, slow or down. |
+| [Usual Range Chart](https://glowyx-ui.com/docs/components/usual-range-chart/) | This year's line over the band of all years before, to see what is out of the ordinary. |
 | [Venn Diagram](https://glowyx-ui.com/docs/components/venn-diagram/) | Two or three groups and what they have in common. |
 | [Violin Chart](https://glowyx-ui.com/docs/components/violin-chart/) | Shows the full shape of each group's spread, with its median and middle half. |
 | [Waffle Chart](https://glowyx-ui.com/docs/components/waffle-chart/) | A share as filled squares out of a hundred, easier to read than an angle. |

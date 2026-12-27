@@ -20,8 +20,8 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | Version | Where it stands | Its pieces by name |
 |:---|:---|:---|
-| [0.3.1: apps for companies, with rights, approvals, logs and a data grid](#031-apps-for-companies-with-rights-approvals-logs-and-a-data-grid) | finished, not released yet | 120 finished |
-| [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 997 to come |
+| [0.3.1: apps for companies, with rights, approvals, logs and a data grid](#031-apps-for-companies-with-rights-approvals-logs-and-a-data-grid) | finished, not released yet | 125 finished |
+| [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 992 to come |
 | [0.5.0: maps, networks and 4,000 React components](#050-maps-networks-and-4000-react-components) | planned | 768 to come |
 | [0.6.0: 6,000 React components](#060-6000-react-components) | planned | 641 to come |
 | [0.3.0: from 416 components to 669](#030-from-416-components-to-669) | **out, the newest** |  |
@@ -34,7 +34,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | | Released | Finished for 0.3.1 | Being made | Together | Goal | Version | Finished in all |
 |:---|---:|---:|---:|---:|---:|:---|:---|
-| **React components**, with sections and pages to copy | 817 | +61 | 0 | **878** | 6,000 or more | 0.6.0 | 14 % `■□□□□□□□□□` |
+| **React components**, with sections and pages to copy | 817 | +66 | 0 | **883** | 6,000 or more | 0.6.0 | 14 % `■□□□□□□□□□` |
 | **Whole templates**: a finished website or app to start from | 8 | +2 | 0 | **10** | 30 or more | 0.6.0 | 33 % `■■■□□□□□□□` |
 | **Icons**, each counted once, though every one comes in five styles | 7,085 | 0 | 0 | **7,085** | 30,000 or more | 0.6.0 | 23 % `■■□□□□□□□□` |
 | **Fonts**, without the pairings | 532 | 0 | 0 | **532** | 1,500 or more | 0.6.0 | 35 % `■■■□□□□□□□` |
@@ -71,7 +71,7 @@ The React components by group, each with a goal of its own for 0.6.0:
 | Commerce | 62 | 0 | 49 | 139 | 250 | 24 % `■■□□□□□□□□` |
 | Typography | 24 | 0 | 32 | 84 | 140 | 17 % `■□□□□□□□□□` |
 | Tools for themes | 0 | 0 | 17 | 3 | 20 | 0 % `□□□□□□□□□□` |
-| Charts | 71 | +5 | 131 | 183 | 390 | 19 % `■□□□□□□□□□` |
+| Charts | 71 | +10 | 126 | 183 | 390 | 20 % `■■□□□□□□□□` |
 | Text effects | 16 | 0 | 35 | 54 | 105 | 15 % `■□□□□□□□□□` |
 | Background effects | 9 | 0 | 63 | 88 | 160 | 5 % `□□□□□□□□□□` |
 | Interactive effects | 35 | 0 | 96 | 134 | 265 | 13 % `■□□□□□□□□□` |
@@ -79,7 +79,7 @@ The React components by group, each with a goal of its own for 0.6.0:
 | Sections and pages for websites | 86 | 0 | 442 | 482 | 1,010 | 8 % `□□□□□□□□□□` |
 | Sections and pages for apps | 42 | +8 | 422 | 548 | 1,020 | 4 % `□□□□□□□□□□` |
 | Sections and pages for shops and bookings | 20 | 0 | 121 | 119 | 260 | 7 % `□□□□□□□□□□` |
-| **Together** | 817 | +61 | 2,286 | 3,196 | 6,360 | 13 % `■□□□□□□□□□` |
+| **Together** | 817 | +66 | 2,281 | 3,196 | 6,360 | 13 % `■□□□□□□□□□` |
 
 - **Released** is what the newest version has.
 - **Finished for 0.3.1** is new and checked, and waits for that version. You can't install it yet.
@@ -229,7 +229,7 @@ The components work in Safari's engine and on a screen as small as a phone's, an
 
 Checked, and brought together on [a branch of its own](https://github.com/chrisholloway5/glowyx-ui/tree/pieces). `npm install glowyx-ui` doesn't have it yet.
 
-**120 pieces wait for 0.3.1.** [The page on 0.3.1](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.3.1.md) says of each what it is.
+**125 pieces wait for 0.3.1.** [The page on 0.3.1](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.3.1.md) says of each what it is.
 
 <details>
 <summary>Components: 48</summary>
@@ -243,9 +243,9 @@ Checked, and brought together on [a branch of its own](https://github.com/chrish
 </details>
 
 <details>
-<summary>Charts: 5</summary>
+<summary>Charts: 10</summary>
 
-Bullet Chart, Error Budget, Event Strip, Gauge, Uptime Bar
+Bullet Chart, Chart Brush, Chart Options, Error Budget, Event Strip, Gauge, Missing Data Chart, Series Picker, Uptime Bar, Usual Range Chart
 
 </details>
 
@@ -450,12 +450,12 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 - [x] **Less script, and less work for the browser:** a bundler leaves out the parts of our files that an app doesn't use, Mobile Nav fetches its drawer later, and a menu opens without the whole page being styled again, in apps with Tailwind CSS too.
 - [x] **Repairs:** among them words that were lost when somebody typed before a page from a server had woken up, forms that an old error held back, and parts that ran out of a phone with large text. The changelog names each. What is still open stands under [Faults that we know](#faults-that-we-know).
 
-**By name:** 120 finished. [The page on 0.3.1](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.3.1.md) names all of them and says of each what it is. With all of these, there are 878 React components.
+**By name:** 125 finished. [The page on 0.3.1](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.3.1.md) names all of them and says of each what it is. With all of these, there are 883 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
 | Components | 48 | 0 | 0 |
-| Charts | 5 | 0 | 0 |
+| Charts | 10 | 0 | 0 |
 | Sections and pages for apps | 8 | 0 | 0 |
 | Whole templates | 2 | 0 | 0 |
 | For developers | 54 | 0 | 0 |
@@ -472,12 +472,12 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 - [x] Each of the ten templates tried from its first command to a running website.
 - [ ] All of it through GitHub's checks in three browser engines, the changelog, and npm.
 
-**Ready so far, and not released yet: 61 more React components, 2 more whole templates, 54 more hooks and 3 more themes.** Until it is out, `npm install glowyx-ui` gives you 0.3.0.
+**Ready so far, and not released yet: 66 more React components, 2 more whole templates, 54 more hooks and 3 more themes.** Until it is out, `npm install glowyx-ui` gives you 0.3.0.
 
 | In 0.3.1 | In all | New | What they are |
 |:---|---:|---:|:---|
-| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 722 | 53 | Each with a live preview, its code, its props and accessibility notes |
-| The same in every variant, size and state | 30,335 | 362 | Every combination that you can ask for with props |
+| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 727 | 58 | Each with a live preview, its code, its props and accessibility notes |
+| The same in every variant, size and state | 30,372 | 399 | Every combination that you can ask for with props |
 | [Whole templates](https://glowyx-ui.com/docs/templates/) | 10 | 2 | A finished website or app to start from |
 | [Hooks](https://glowyx-ui.com/docs/hooks/) | 159 | 54 | Among the new ones: useScript, useListKeys, useSelection, useFilePicker |
 | [Sections](https://glowyx-ui.com/docs/blocks/) | 156 | 8 | Parts of a page and whole pages, to copy |
@@ -493,7 +493,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 | [Data display](https://glowyx-ui.com/docs/categories/data-display/) | 85 | 21 | Data Grid, Log Viewer, Access List, Approval Chain, Data Grid Editing, On Duty |
 | [Overlays](https://glowyx-ui.com/docs/categories/overlays/) | 30 | 5 | Save Clash, Deletion Check, Mute Window, Change Summary, Reason for Change |
 | [Feedback](https://glowyx-ui.com/docs/categories/feedback/) | 52 | 8 | Dry Run, Access Gate, Alarm Strip, Bulk Result, Draft Notice, Error Details |
-| [Charts](https://glowyx-ui.com/docs/categories/charts/) | 76 | 5 | Gauge, Uptime Bar, Event Strip, Bullet Chart, Error Budget |
+| [Charts](https://glowyx-ui.com/docs/categories/charts/) | 81 | 10 | Gauge, Uptime Bar, Chart Brush, Event Strip, Bullet Chart, Error Budget |
 
 </details>
 
@@ -514,12 +514,12 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 - [ ] **More hooks, 250 or more in all,** each for a job that people otherwise solve by hand.
 - [ ] **Repairs:** the [faults that we know](#faults-that-we-know).
 
-**By name:** 997 to come. [The page on 0.4.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,832 React components.
+**By name:** 992 to come. [The page on 0.4.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,832 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
 | Components | 0 | 0 | 432 |
-| Charts | 0 | 0 | 31 |
+| Charts | 0 | 0 | 26 |
 | Effects | 0 | 0 | 53 |
 | Animated icons | 0 | 0 | 19 |
 | Sections and pages for websites | 0 | 0 | 216 |
@@ -550,9 +550,9 @@ Still to come in 0.4.0:
 </details>
 
 <details>
-<summary>Charts: 31</summary>
+<summary>Charts: 26</summary>
 
-Break Even Chart, Burndown Chart, Chart Brush, Chart from Cells, Chart Options, Data Lineage, Decision Tree, Density Map, Finish Forecast, Flow Diagram, History Timeline, Missing Data Chart, Path Explorer, Picture Heatmap, Place Among Others, Plant Diagram, Price History, Process Lanes, Resource Load, Sankey Chart, Scatter Chart, Scroll Depth, Series Picker, Service Map, Size Comparison, Task Network, Track Replay, Treemap, Typical Day Chart, Usual Range Chart, Work in Progress Chart
+Break Even Chart, Burndown Chart, Chart from Cells, Data Lineage, Decision Tree, Density Map, Finish Forecast, Flow Diagram, History Timeline, Path Explorer, Picture Heatmap, Place Among Others, Plant Diagram, Price History, Process Lanes, Resource Load, Sankey Chart, Scatter Chart, Scroll Depth, Service Map, Size Comparison, Task Network, Track Replay, Treemap, Typical Day Chart, Work in Progress Chart
 
 </details>
 

@@ -215,6 +215,11 @@ import chartAxisItem from "../content/items/chart-axis.ts";
 import chartAxisMathItem from "../content/items/chart-axis-math.ts";
 import chartBarsItem from "../content/items/chart-bars.ts";
 import chartBoxesItem from "../content/items/chart-boxes.ts";
+import chartBrushItem from "../content/items/chart-brush.ts";
+import chartBrushDragItem from "../content/items/chart-brush-drag.ts";
+import chartBrushMathItem from "../content/items/chart-brush-math.ts";
+import chartBrushPreviewItem from "../content/items/chart-brush-preview.ts";
+import chartBrushRowsItem from "../content/items/chart-brush-rows.ts";
 import chartCanvasItem from "../content/items/chart-canvas.ts";
 import chartColorScaleItem from "../content/items/chart-color-scale.ts";
 import chartContextItem from "../content/items/chart-context.ts";
@@ -232,6 +237,7 @@ import chartLayoutItem from "../content/items/chart-layout.ts";
 import chartLegendItem from "../content/items/chart-legend.ts";
 import chartLinesItem from "../content/items/chart-lines.ts";
 import chartMarksItem from "../content/items/chart-marks.ts";
+import chartOptionsItem from "../content/items/chart-options.ts";
 import chartPanelItem from "../content/items/chart-panel.ts";
 import chartPartsItem from "../content/items/chart-parts.ts";
 import chartPatternsItem from "../content/items/chart-patterns.ts";
@@ -1400,6 +1406,8 @@ import messageVersionsItem from "../content/items/message-versions.ts";
 import meterItem from "../content/items/meter.ts";
 import microphonePickerItem from "../content/items/microphone-picker.ts";
 import mirrorBarChartItem from "../content/items/mirror-bar-chart.ts";
+import missingDataChartItem from "../content/items/missing-data-chart.ts";
+import missingDataMathItem from "../content/items/missing-data-math.ts";
 import mobileNavItem from "../content/items/mobile-nav.ts";
 import modeContrastItem from "../content/items/mode-contrast.ts";
 import modeSignalsItem from "../content/items/mode-signals.ts";
@@ -1745,6 +1753,9 @@ import separatorItem from "../content/items/separator.ts";
 import sequenceDiagramItem from "../content/items/sequence-diagram.ts";
 import sequenceDiagramLinesItem from "../content/items/sequence-diagram-lines.ts";
 import sequenceDiagramRowsItem from "../content/items/sequence-diagram-rows.ts";
+import seriesPickerItem from "../content/items/series-picker.ts";
+import seriesPickerColorsItem from "../content/items/series-picker-colors.ts";
+import seriesPickerPartsItem from "../content/items/series-picker-parts.ts";
 import sessionTimeoutItem from "../content/items/session-timeout.ts";
 import settingsAccountItem from "../content/items/settings-account.ts";
 import settingsAppearanceItem from "../content/items/settings-appearance.ts";
@@ -2222,6 +2233,8 @@ import useWindowOrderItem from "../content/items/use-window-order.ts";
 import useWindowSizeItem from "../content/items/use-window-size.ts";
 import useWorkerItem from "../content/items/use-worker.ts";
 import userMenuItem from "../content/items/user-menu.ts";
+import usualRangeChartItem from "../content/items/usual-range-chart.ts";
+import usualRangeMathItem from "../content/items/usual-range-math.ts";
 import variantMatrixItem from "../content/items/variant-matrix.ts";
 import variantOptionsItem from "../content/items/variant-options.ts";
 import variantPickerItem from "../content/items/variant-picker.ts";
@@ -2703,10 +2716,12 @@ export const items = listOf(
   causeDiagramItem,
   chartAnnotationsItem,
   chartAxisItem,
+  chartBrushItem,
   chartExportItem,
   chartFrameItem,
   chartGroupItem,
   chartLegendItem,
+  chartOptionsItem,
   chartPanelItem,
   chartPlayerItem,
   chartSelectionBoxItem,
@@ -2740,6 +2755,7 @@ export const items = listOf(
   lollipopChartItem,
   marimekkoChartItem,
   mirrorBarChartItem,
+  missingDataChartItem,
   paretoChartItem,
   pieChartItem,
   progressRingItem,
@@ -2750,6 +2766,7 @@ export const items = listOf(
   rangeBarChartItem,
   ridgelineChartItem,
   sequenceDiagramItem,
+  seriesPickerItem,
   shareBarItem,
   slopeChartItem,
   smallMultiplesItem,
@@ -2761,6 +2778,7 @@ export const items = listOf(
   tornadoChartItem,
   traceChartItem,
   uptimeBarItem,
+  usualRangeChartItem,
   vennDiagramItem,
   violinChartItem,
   waffleChartItem,
@@ -3995,6 +4013,10 @@ export const items = listOf(
   chartAxisMathItem,
   chartBarsItem,
   chartBoxesItem,
+  chartBrushDragItem,
+  chartBrushMathItem,
+  chartBrushPreviewItem,
+  chartBrushRowsItem,
   chartCanvasItem,
   chartColorScaleItem,
   chartContextItem,
@@ -4264,6 +4286,7 @@ export const items = listOf(
   messageFormMailItem,
   messageFormPartsItem,
   messageFormSentItem,
+  missingDataMathItem,
   moneyItem,
   multiSelectItemsItem,
   muteWindowPreviewItem,
@@ -4390,6 +4413,8 @@ export const items = listOf(
   selectionSumsWorkItem,
   sequenceDiagramLinesItem,
   sequenceDiagramRowsItem,
+  seriesPickerColorsItem,
+  seriesPickerPartsItem,
   settingsFormsItem,
   settingsLeaveItem,
   settingsPartsItem,
@@ -4525,6 +4550,7 @@ export const items = listOf(
   useThemeScopeItem,
   useTightRowItem,
   useWindowOrderItem,
+  usualRangeMathItem,
   variantOptionsItem,
   vennCirclesItem,
   vennLabelsItem,

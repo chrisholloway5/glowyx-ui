@@ -564,6 +564,10 @@
       "types": "./dist/components/charts/chart-bars.d.ts",
       "default": "./dist/components/charts/chart-bars.js"
     },
+    "./chart-brush": {
+      "types": "./dist/components/charts/chart-brush.d.ts",
+      "default": "./dist/components/charts/chart-brush.js"
+    },
     "./chart-canvas": {
       "types": "./dist/lib/chart-canvas.d.ts",
       "default": "./dist/lib/chart-canvas.js"
@@ -599,6 +603,10 @@
     "./chart-lines": {
       "types": "./dist/components/charts/chart-lines.d.ts",
       "default": "./dist/components/charts/chart-lines.js"
+    },
+    "./chart-options": {
+      "types": "./dist/components/charts/chart-options.d.ts",
+      "default": "./dist/components/charts/chart-options.js"
     },
     "./chart-panel": {
       "types": "./dist/components/charts/chart-panel.d.ts",
@@ -2048,6 +2056,14 @@
       "types": "./dist/components/charts/mirror-bar-chart.d.ts",
       "default": "./dist/components/charts/mirror-bar-chart.js"
     },
+    "./missing-data-chart": {
+      "types": "./dist/components/charts/missing-data-chart.d.ts",
+      "default": "./dist/components/charts/missing-data-chart.js"
+    },
+    "./missing-data-math": {
+      "types": "./dist/lib/missing-data-math.d.ts",
+      "default": "./dist/lib/missing-data-math.js"
+    },
     "./mobile-nav": {
       "types": "./dist/components/ui/mobile-nav.d.ts",
       "default": "./dist/components/ui/mobile-nav.js"
@@ -2943,6 +2959,10 @@
     "./sequence-diagram": {
       "types": "./dist/components/charts/sequence-diagram.d.ts",
       "default": "./dist/components/charts/sequence-diagram.js"
+    },
+    "./series-picker": {
+      "types": "./dist/components/charts/series-picker.d.ts",
+      "default": "./dist/components/charts/series-picker.js"
     },
     "./session-timeout": {
       "types": "./dist/components/ui/session-timeout.d.ts",
@@ -4243,6 +4263,14 @@
     "./user-menu": {
       "types": "./dist/components/ui/user-menu.d.ts",
       "default": "./dist/components/ui/user-menu.js"
+    },
+    "./usual-range-chart": {
+      "types": "./dist/components/charts/usual-range-chart.d.ts",
+      "default": "./dist/components/charts/usual-range-chart.js"
+    },
+    "./usual-range-math": {
+      "types": "./dist/lib/usual-range-math.d.ts",
+      "default": "./dist/lib/usual-range-math.js"
     },
     "./variant-matrix": {
       "types": "./dist/components/ui/variant-matrix.d.ts",

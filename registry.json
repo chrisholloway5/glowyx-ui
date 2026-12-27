@@ -5194,6 +5194,18 @@
       ]
     },
     {
+      "name": "chart-brush",
+      "type": "registry:ui",
+      "title": "Chart Brush",
+      "description": "A small overview under a chart whose window picks the stretch the chart shows.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/chart-brush.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "chart-export",
       "type": "registry:ui",
       "title": "Chart Export",
@@ -5237,6 +5249,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/charts/chart-legend.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "chart-options",
+      "type": "registry:ui",
+      "title": "Chart Options",
+      "description": "The row above a chart: period, by day or week, compared with what, and drawn how.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/chart-options.tsx",
           "type": "registry:ui"
         }
       ]
@@ -5638,6 +5662,18 @@
       ]
     },
     {
+      "name": "missing-data-chart",
+      "type": "registry:ui",
+      "title": "Missing Data Chart",
+      "description": "Where a table has holes: which columns, which rows, and which gaps come together.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/missing-data-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "pareto-chart",
       "type": "registry:ui",
       "title": "Pareto Chart",
@@ -5753,6 +5789,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/charts/sequence-diagram.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "series-picker",
+      "type": "registry:ui",
+      "title": "Series Picker",
+      "description": "Picks the few lines to read out of many, and keeps the colour of each.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/series-picker.tsx",
           "type": "registry:ui"
         }
       ]
@@ -5885,6 +5933,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/charts/uptime-bar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "usual-range-chart",
+      "type": "registry:ui",
+      "title": "Usual Range Chart",
+      "description": "This year's line over the band of all years before, to see what is out of the ordinary.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/usual-range-chart.tsx",
           "type": "registry:ui"
         }
       ]
@@ -25052,6 +25112,54 @@
       ]
     },
     {
+      "name": "chart-brush-drag",
+      "type": "registry:lib",
+      "title": "Chart Brush Drag",
+      "description": "What the pointer does with the window of Chart Brush.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/chart-brush-drag.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "chart-brush-math",
+      "type": "registry:lib",
+      "title": "Chart Brush Math",
+      "description": "Which rows a stretch of a chart holds, what a key means in it, and what a preset shows.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/chart-brush-math.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "chart-brush-preview",
+      "type": "registry:lib",
+      "title": "Chart Brush Preview",
+      "description": "The overview of Chart Brush: the lines or bars in small.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/chart-brush-preview.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "chart-brush-rows",
+      "type": "registry:lib",
+      "title": "Chart Brush Rows",
+      "description": "The rows of Chart Brush, its own or those of the chart around it.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/chart-brush-rows.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "chart-canvas",
       "type": "registry:lib",
       "title": "Chart Canvas",
@@ -28268,6 +28376,18 @@
       ]
     },
     {
+      "name": "missing-data-math",
+      "type": "registry:lib",
+      "title": "Missing Data Math",
+      "description": "Which values of a table are missing, and which gaps come together.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/missing-data-math.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "money",
       "type": "registry:lib",
       "title": "Money",
@@ -29775,6 +29895,30 @@
       "files": [
         {
           "path": "packages/ui/src/lib/sequence-diagram-rows.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "series-picker-colors",
+      "type": "registry:lib",
+      "title": "Series Picker Colours",
+      "description": "The colour that each chosen series keeps while others come and go.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/series-picker-colors.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "series-picker-parts",
+      "type": "registry:lib",
+      "title": "Series Picker Parts",
+      "description": "The options of Series Picker, its chosen lines, and the row under its list.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/series-picker-parts.tsx",
           "type": "registry:lib"
         }
       ]
@@ -31396,6 +31540,18 @@
         {
           "path": "packages/ui/src/hooks/use-window-order.ts",
           "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "usual-range-math",
+      "type": "registry:lib",
+      "title": "Usual Range Math",
+      "description": "Each day of a year beside the same day of the years before it.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/usual-range-math.ts",
+          "type": "registry:lib"
         }
       ]
     },
