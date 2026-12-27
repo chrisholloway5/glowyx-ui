@@ -206,7 +206,7 @@ export default {
     chartKeyboard[5],
     chartKeyboard[6],
     { keys: "Enter or Space", action: "On the button, plays, pauses or restarts." },
-    { keys: "Arrow keys", action: "On the time, pause and go to the next or the previous one." },
+    { keys: "Arrow keys", action: "On the time, pauses and goes to the next or the previous one." },
   ],
   accessibility: `The chart is a figure named by label, and described by description or by who has the first three places. The bars are one stop in the Tab order, a slider that reads each name with its value and its place. The player below is a button and a second slider. While it plays nothing is announced; when it stops, or when somebody moves the slider, the time and the first three places are said once. A table for screen readers has the last ranking and the best place of each name. Names stand beside or on their bars, so nobody has to tell colours apart.`,
   motion:

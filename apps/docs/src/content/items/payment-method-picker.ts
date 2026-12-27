@@ -159,7 +159,7 @@ export default {
     {
       id: "holds",
       title: "It holds a choice, and nothing about the payment",
-      text: "The picker knows which `value` is chosen. It reads no field, and keeps and sends nothing of what is typed. Card numbers belong into the fields of your payment provider: put those into a `PaymentMethodPanel`, in a `PaymentFieldFrame`. Buttons that pay at once, such as a phone's wallet, have a look of their own and stand above the picker.",
+      text: "The picker knows which `value` is chosen. It reads no field, and keeps and sends nothing of what is typed. Card numbers belong in the fields of your payment provider: put those into a `PaymentMethodPanel`, in a `PaymentFieldFrame`. Buttons that pay at once, such as a phone's wallet, have a look of their own and stand above the picker.",
     },
     {
       id: "typed",
