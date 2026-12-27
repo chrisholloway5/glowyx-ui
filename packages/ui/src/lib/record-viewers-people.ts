@@ -37,10 +37,13 @@ export function inOrder<Viewer extends Person>(
 export const partOf = (parts: Readonly<Record<string, string>>, id: string | undefined) =>
   id !== undefined && Object.hasOwn(parts, id) ? parts[id] : undefined;
 
-/** When somebody came, never later than now: the clock of a server may be ahead. */
-export function cameAt(since: InstantLike | undefined, now: InstantLike | undefined) {
+/**
+ * When somebody came, never later than now: the clock of a server may be ahead. By the clock of the
+ * device, as the server's time is that of the opening of the page.
+ */
+export function cameAt(since: InstantLike | undefined): number | null {
   const at = stampOf(since);
-  return at === null ? null : Math.min(at, stampOf(now) ?? Date.now());
+  return at === null ? null : Math.min(at, Date.now());
 }
 
 const PAUSE = 10_000;

@@ -267,7 +267,7 @@ function ViewerList({ people, parts, onGoTo, around, now }: ListProps) {
         <ul data-slot="record-viewers-entries" className="m-0 flex list-none flex-col gap-3 p-0">
           {people.map((viewer) => {
             const part = partOf(parts, viewer.part);
-            const came = cameAt(viewer.since, now);
+            const came = cameAt(viewer.since);
             return (
               <li
                 key={viewer.id}

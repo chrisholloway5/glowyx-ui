@@ -355,6 +355,16 @@ describe("RecordViewers", () => {
     expect(third).toHaveTextContent(/^Reading$/);
   });
 
+  it("who comes long after the page was opened came just now, whatever the server's time was", async () => {
+    const user = userEvent.setup();
+    const at = Date.now();
+    render(<RecordViewers viewers={[{ ...ana, since: at }]} now={at - 600_000} locale="en-US" />);
+    await user.click(trigger());
+    expect(document.querySelector("[data-slot=record-viewers-about]")).toHaveTextContent(
+      "Came now",
+    );
+  });
+
   it("writes how many more there are as the language does", () => {
     render(<RecordViewers viewers={[ana, ben, cleo, dov, eve]} max={2} locale="ar-EG" />);
     expect(document.querySelector("[data-slot=record-viewers-rest]")?.textContent).toContain("٣");

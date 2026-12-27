@@ -26,11 +26,10 @@ describe("record viewers people", () => {
   });
 
   it("lets nobody come later than now", () => {
-    expect(cameAt(500, 1000)).toBe(500);
-    expect(cameAt(1500, 1000)).toBe(1000);
-    expect(cameAt("soon", 1000)).toBeNull();
-    expect(cameAt(undefined, 1000)).toBeNull();
-    expect(cameAt(Date.now() + 60_000, undefined)).toBeLessThanOrEqual(Date.now());
+    expect(cameAt(500)).toBe(500);
+    expect(cameAt("soon")).toBeNull();
+    expect(cameAt(undefined)).toBeNull();
+    expect(cameAt(Date.now() + 60_000)).toBeLessThanOrEqual(Date.now());
   });
 
   describe("writingNews", () => {
