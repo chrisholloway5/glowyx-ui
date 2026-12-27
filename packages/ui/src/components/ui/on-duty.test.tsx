@@ -148,6 +148,30 @@ describe("OnDuty", () => {
     expect(sentence()).toBe("On duty: Ana Silva");
   });
 
+  it("tells whoever styles it where it stands", () => {
+    const { container, rerender } = render(view({}));
+    const root = container.firstElementChild;
+    expect(root).toHaveAttribute("data-state", "on");
+    rerender(view({ self: "a" }));
+    expect(root).toHaveAttribute("data-state", "you");
+    rerender(view({ duty: { ...duty, now: null }, self: "a" }));
+    expect(root).toHaveAttribute("data-state", "nobody");
+  });
+
+  it("speaks of a change, of old news and of another clock only when there is one", async () => {
+    vi.setSystemTime(new Date("2026-05-04T20:55:00Z"));
+    const { container } = render(view({ updatedAt: "2026-05-04T20:54:00Z" }));
+    await act(async () => {});
+    expect(container).toHaveTextContent("Night desk");
+    expect(container).not.toHaveTextContent("Changes in");
+    expect(container).not.toHaveTextContent("No news");
+    expect(container).not.toHaveTextContent("your time");
+    // An hour before it.
+    await passTime(5 * 60_000, 60_000);
+    expect(container).toHaveTextContent("Changes in 60 min");
+    expect(container).toHaveTextContent("No news for 6 min");
+  });
+
   it("takes no focus that it was not asked to keep", () => {
     render(view({ self: "a", onStandIn: () => {} }));
     expect(document.body).toHaveFocus();
