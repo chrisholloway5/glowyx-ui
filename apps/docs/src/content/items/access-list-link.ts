@@ -15,7 +15,7 @@ const ownProps: PropDocs<AccessListLinkOwnProps> = {
   onLinkChange: {
     type: "(next: AccessLink) => unknown",
     description:
-      "Runs with the link as it should be. A rejected promise shows its message. Without it the link is text.",
+      "Runs with the link as it should be, all changes that still wait included. Give a promise: the choice is shown while it runs, and a refusal takes it back with its message. Without it the link is text.",
   },
   size: {
     type: '"sm" | "md" | "lg"',
@@ -23,10 +23,23 @@ const ownProps: PropDocs<AccessListLinkOwnProps> = {
     description: "The size of the text and the controls.",
   },
   locale: { type: "Intl.LocalesArgument", description: "The language of days." },
+  timeZone: {
+    type: "string",
+    description: "Whose day it is. Default: that of DateSettingsProvider, else the visitor's.",
+  },
+  now: {
+    type: "InstantLike",
+    description:
+      "The time on the server, for a link that has ended. It keeps the first picture right.",
+  },
   labels: {
     type: "Partial<AccessListLabels>",
     description:
-      "The words, for another language: link, linkOff, address, password, until and failed.",
+      "The words, for another language: link, linkOff, address, password, until, ended, saving, changed and failed.",
+  },
+  copyLabels: {
+    type: "Partial<CopyFieldLabels>",
+    description: "The words of the button that copies, for another language.",
   },
 };
 

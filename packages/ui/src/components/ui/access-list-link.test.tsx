@@ -1,9 +1,10 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef } from "react";
+import { createRef, useState } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import type { AccessLink } from "../../lib/access-list-rules.js";
 import { AccessListLink } from "./access-list-link.js";
 
 const rights = [
@@ -11,6 +12,11 @@ const rights = [
   { id: "edit", label: "Can edit" },
 ];
 const url = "https://example.com/f/1";
+
+function Own() {
+  const [link, setLink] = useState<AccessLink>({ right: "view", url });
+  return <AccessListLink link={link} rights={rights} onLinkChange={setLink} />;
+}
 
 describe("AccessListLink", () => {
   it("opens and closes the link, and shows its address only while open", async () => {
@@ -31,7 +37,7 @@ describe("AccessListLink", () => {
       />,
     );
     expect(screen.getByDisplayValue(url)).toBeInTheDocument();
-    expect(screen.getByText("until May 3")).toBeInTheDocument();
+    expect(screen.getByText("until May 3, 2027")).toBeInTheDocument();
     await userEvent.click(screen.getByRole("switch", { name: "Ask for a password" }));
     expect(onLinkChange).toHaveBeenLastCalledWith({
       right: "view",
@@ -189,5 +195,123 @@ describe("AccessListLink", () => {
     expect(onFocus).toHaveBeenCalled();
     expect(onKeyDown).toHaveBeenCalled();
     expect(onKeyDownCapture).toHaveBeenCalled();
+  });
+
+  it("keeps the first of two quick changes in the second", async () => {
+    const onLinkChange = vi.fn(() => new Promise(() => {}));
+    render(
+      <AccessListLink link={{ right: "view", url }} rights={rights} onLinkChange={onLinkChange} />,
+    );
+    await userEvent.click(screen.getByRole("combobox"));
+    await userEvent.click(await screen.findByRole("option", { name: "Can edit" }));
+    await userEvent.click(screen.getByRole("switch"));
+    expect(onLinkChange).toHaveBeenLastCalledWith({ right: "edit", url, password: true });
+  });
+
+  it("says that a link has ended", () => {
+    const { container } = render(
+      <AccessListLink
+        link={{ right: "view", url, until: "2020-05-03" }}
+        rights={rights}
+        locale="en-US"
+      />,
+    );
+    expect(container).not.toHaveTextContent("until");
+  });
+
+  it("has words for the copy button", () => {
+    render(
+      <AccessListLink
+        link={{ right: "view", url }}
+        rights={rights}
+        copyLabels={{ copy: () => "Kopieren" }}
+      />,
+    );
+    expect(screen.getByRole("button", { name: "Kopieren" })).toBeInTheDocument();
+  });
+
+  it("turns the password on by its words too, once", async () => {
+    const onLinkChange = vi.fn();
+    render(
+      <AccessListLink link={{ right: "view", url }} rights={rights} onLinkChange={onLinkChange} />,
+    );
+    await userEvent.click(screen.getByText("Ask for a password"));
+    expect(onLinkChange).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps the focus when a link that can't be changed is closed", () => {
+    const { rerender } = render(<AccessListLink link={{ right: "view", url }} rights={rights} />);
+    screen.getByRole("button").focus();
+    rerender(<AccessListLink link={{ right: null, url }} rights={rights} />);
+    expect(document.body).not.toHaveFocus();
+  });
+
+  it("shows what was chosen while it waits, and that it waits", async () => {
+    render(
+      <AccessListLink
+        link={{ right: "view", url }}
+        rights={rights}
+        onLinkChange={() => new Promise(() => {})}
+      />,
+    );
+    await userEvent.click(screen.getByRole("combobox"));
+    await userEvent.click(await screen.findByRole("option", { name: "Can edit" }));
+    expect(screen.getByRole("combobox")).toHaveTextContent("Can edit");
+  });
+
+  it("says a change", async () => {
+    const { container } = render(<Own />);
+    await userEvent.click(screen.getByRole("combobox"));
+    await userEvent.click(await screen.findByRole("option", { name: "Gets nothing" }));
+    await waitFor(() =>
+      expect(container.querySelector("[data-slot=announcer]")).toHaveTextContent("Gets nothing"),
+    );
+  });
+
+  it("has our words for a refusal without any", async () => {
+    render(
+      <AccessListLink
+        link={{ right: "view", url }}
+        rights={rights}
+        onLinkChange={() => Promise.reject()}
+      />,
+    );
+    await userEvent.click(screen.getByRole("switch"));
+    expect(await screen.findByRole("alert")).toHaveTextContent("That didn't work");
+  });
+
+  it("shows what the app has when its handler gives no promise", async () => {
+    render(
+      <AccessListLink link={{ right: "view", url }} rights={rights} onLinkChange={() => {}} />,
+    );
+    await userEvent.click(screen.getByRole("switch"));
+    expect(screen.getByRole("switch")).not.toBeChecked();
+  });
+
+  it("goes back after a refusal, and asks anew from what the app has", async () => {
+    const { ask, answers } = waiting();
+    render(<AccessListLink link={{ right: "view", url }} rights={rights} onLinkChange={ask} />);
+    await userEvent.click(screen.getByRole("combobox"));
+    await userEvent.click(await screen.findByRole("option", { name: "Can edit" }));
+    expect(screen.getByText("Saving")).toBeInTheDocument();
+    await act(async () => answers[0]?.no());
+    expect(screen.getByRole("combobox")).toHaveTextContent("Can view");
+    await userEvent.click(screen.getByRole("switch"));
+    expect(ask).toHaveBeenLastCalledWith({ right: "view", url, password: true });
+    await act(() => new Promise((done) => setTimeout(done, 700)));
+    expect(document.querySelector("[data-slot=announcer]")).toHaveTextContent("");
+  });
+
+  it("believes the app again once it has given the link anew", async () => {
+    const { ask, answers } = waiting();
+    const page = () => (
+      <AccessListLink link={{ right: "view", url }} rights={rights} onLinkChange={ask} />
+    );
+    const { rerender } = render(page());
+    await userEvent.click(screen.getByRole("switch"));
+    await act(async () => answers[0]?.yes());
+    expect(screen.getByRole("switch")).toBeChecked();
+    rerender(page());
+    expect(screen.getByRole("switch")).not.toBeChecked();
   });
 });
