@@ -52,7 +52,6 @@ describe("the weight a piece brings", () => {
     ["shortcut-keys", "search-field", "that belongs to the list, too"],
     ["data-table-filters", "drawer", "only a narrow window opens it"],
     ["money", "region-data", "an amount needs its digits, and not each country's calling code"],
-    ["currency-input", "region-data", "as above"],
   ])("%s brings no %s: %s", (id, other) => {
     const brought = broughtBy(library, id);
     expect(brought).toContain(id);

@@ -13,7 +13,8 @@ export interface LateParts<Parts> {
 /**
  * For a button that opens something: fetches what it opens once the page stands. Until then the button is one of
  * our own, with `standIn` on it. Then the real one takes its place, and gets the focus and the press that ours
- * had. `ref` is for both of them.
+ * had. `ref` is for both of them. A button that the window's width hides fetches nothing: should it come into
+ * sight later, its first press does.
  */
 export function useLateParts<Parts>(late: LateParts<Parts>, own?: ForwardedRef<HTMLButtonElement>) {
   // A server has none of them, so its button is taken over as it is, even if another piece has fetched them by now.
@@ -51,7 +52,8 @@ export function useLateParts<Parts>(late: LateParts<Parts>, own?: ForwardedRef<H
 
   useEffect(() => {
     isHere.current = true;
-    if (!parts) load();
+    // Browsers before 2024 may not know the question, and then it is as if it were seen.
+    if (!parts && button.current?.checkVisibility?.() !== false) load();
     return () => {
       isHere.current = false;
     };

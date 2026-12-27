@@ -4,6 +4,7 @@ import { cn } from "cn";
 import { ChevronDownIcon, ListFilterIcon, RotateCwIcon } from "lucide-react";
 import {
   type ComponentType,
+  cloneElement,
   type ForwardedRef,
   forwardRef,
   type KeyboardEvent,
@@ -35,6 +36,7 @@ import {
   rangeText,
   withFilter,
 } from "../../lib/data-table-filter-values.js";
+import { type LateParts, useLateParts } from "../../lib/late-parts.js";
 import {
   operatorsFor,
   type QueryEditorProps,
@@ -48,15 +50,6 @@ import { columnField, facetCounts, leafColumns } from "../../lib/table-model.js"
 import { Badge } from "./badge.js";
 import { Button, type ButtonProps } from "./button.js";
 import { Checkbox } from "./checkbox.js";
-import {
-  Drawer,
-  DrawerClose,
-  DrawerContent,
-  DrawerFooter,
-  DrawerHeader,
-  DrawerTitle,
-  DrawerTrigger,
-} from "./drawer.js";
 import { Input } from "./input.js";
 import { NativeSelect, NativeSelectOption } from "./native-select.js";
 import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from "./popover.js";
@@ -1078,6 +1071,48 @@ const shownWhen = {
   panel: { all: "max-md:hidden", one: "md:hidden" },
 };
 
+type DrawerParts = typeof import("./drawer.js");
+const drawer: LateParts<DrawerParts> = { load: () => import("./drawer.js") };
+
+interface FiltersDrawerProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  title: string;
+  closeLabel: string;
+  trigger: ReactElement<ButtonProps & RefAttributes<HTMLButtonElement>>;
+  groups: () => ReactNode;
+  actions: (DrawerClose: DrawerParts["DrawerClose"]) => ReactNode;
+}
+
+/** The button for all filters. Its drawer weighs more than they do, and comes after a page that shows the button. */
+function FiltersDrawer({
+  open,
+  onOpenChange,
+  title,
+  closeLabel,
+  trigger,
+  groups,
+  actions,
+}: FiltersDrawerProps) {
+  const { parts, ref, standIn } = useLateParts(drawer);
+  if (!parts) return cloneElement(trigger, { ...standIn, "aria-haspopup": "dialog" });
+  const { Drawer, DrawerClose, DrawerContent, DrawerFooter, DrawerHeader, DrawerTitle } = parts;
+  return (
+    <Drawer open={open} onOpenChange={onOpenChange}>
+      <parts.DrawerTrigger ref={ref} render={trigger} />
+      <DrawerContent closeLabel={closeLabel}>
+        <DrawerHeader>
+          <DrawerTitle>{title}</DrawerTitle>
+        </DrawerHeader>
+        <div data-slot="data-table-filters-panel" className="flex flex-col gap-5">
+          {groups()}
+        </div>
+        <DrawerFooter>{actions(DrawerClose)}</DrawerFooter>
+      </DrawerContent>
+    </Drawer>
+  );
+}
+
 const Filters = forwardRef(function DataTableFilters<Row>(
   {
     table,
@@ -1192,44 +1227,38 @@ const Filters = forwardRef(function DataTableFilters<Row>(
   );
 
   const one = collapse !== "never" && (
-    <Drawer
+    <FiltersDrawer
       open={open}
       onOpenChange={(next) => {
         source.forget();
         setOpen(next);
       }}
-    >
-      <DrawerTrigger
-        render={
-          <Button
-            variant="outline"
-            size={size}
-            disabled={disabled}
-            data-slot="data-table-filters-open"
-            className={cn(
-              "self-start font-normal",
-              active > 0 && isOnClasses,
-              collapse === "auto" && when.one,
-            )}
-          />
-        }
-      >
-        <ListFilterIcon aria-hidden="true" />
-        {words.filters}
-        {active > 0 && (
-          <Badge className="-me-1.5 tabular-nums" suppressHydrationWarning>
-            {write(active)}
-          </Badge>
-        )}
-      </DrawerTrigger>
-      <DrawerContent closeLabel={words.close}>
-        <DrawerHeader>
-          <DrawerTitle>{words.filters}</DrawerTitle>
-        </DrawerHeader>
-        <div data-slot="data-table-filters-panel" className="flex flex-col gap-5">
-          {groups(() => setOpen(false))}
-        </div>
-        <DrawerFooter>
+      title={words.filters}
+      closeLabel={words.close}
+      trigger={
+        <Button
+          variant="outline"
+          size={size}
+          disabled={disabled}
+          data-slot="data-table-filters-open"
+          className={cn(
+            "self-start font-normal",
+            active > 0 && isOnClasses,
+            collapse === "auto" && when.one,
+          )}
+        >
+          <ListFilterIcon aria-hidden="true" />
+          {words.filters}
+          {active > 0 && (
+            <Badge className="-me-1.5 tabular-nums" suppressHydrationWarning>
+              {write(active)}
+            </Badge>
+          )}
+        </Button>
+      }
+      groups={() => groups(() => setOpen(false))}
+      actions={(DrawerClose) => (
+        <>
           {clear}
           {applyOn === "button" ? (
             <Button
@@ -1246,9 +1275,9 @@ const Filters = forwardRef(function DataTableFilters<Row>(
               {words.show(table.rowCount === undefined ? undefined : write(table.rowCount))}
             </DrawerClose>
           )}
-        </DrawerFooter>
-      </DrawerContent>
-    </Drawer>
+        </>
+      )}
+    />
   );
 
   return usePart(

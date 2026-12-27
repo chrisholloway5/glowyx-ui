@@ -86,3 +86,24 @@ it("takes the server's button over as it is, also when the popover is there alre
   act(() => root.unmount());
   page.remove();
 });
+
+it("fetches nothing for a button that can't be seen, until it is pressed", async () => {
+  // As the one for narrow windows in a wide one. jsdom hides nothing, and doesn't know the question.
+  const hidden = vi.fn(() => false);
+  HTMLElement.prototype.checkVisibility = hidden;
+  const fetched = vi.fn();
+  vi.doMock("../components/ui/popover.js", async (original) => {
+    fetched();
+    return original();
+  });
+  try {
+    render(await example());
+    await new Promise((done) => setTimeout(done, 50));
+    expect(hidden).toHaveBeenCalled();
+    expect(fetched).not.toHaveBeenCalled();
+    screen.getByRole("button", { name: "Why?" }).click();
+    expect(await screen.findByRole("dialog", { name: "About delivery" })).toBeTruthy();
+  } finally {
+    Reflect.deleteProperty(HTMLElement.prototype, "checkVisibility");
+  }
+});
