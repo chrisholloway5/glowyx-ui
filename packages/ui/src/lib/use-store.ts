@@ -8,6 +8,10 @@ import { useEffect, useRef, useSyncExternalStore, version } from "react";
  * React 18 forgets that it is taking over a server's page as soon as a component sets state while it renders: it
  * draws that one again at once, and asks for the browser's answer. What comes of it isn't what the server sent,
  * and stays wrong: a box is enabled that should be disabled. So the server's answer is kept until the page stands.
+ *
+ * The function that reads has to be a new one in each render. With the same one React 18 also forgets a later
+ * change that it sees in a render that sets state, and then takes the way back for no change: a dialog that the
+ * address has opened stays open after Back.
  */
 const useStoreOfReact18: typeof useSyncExternalStore = (subscribe, get, getOnServer) => {
   type Answer = ReturnType<typeof get>;
