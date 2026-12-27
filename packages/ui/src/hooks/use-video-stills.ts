@@ -37,11 +37,24 @@ const PATIENCE = 30_000;
 /** The film can't be read, or was let go. */
 const failures = ["error", "emptied"];
 
-/** Resolves once `isReady` is true after one of these events. */
-function until(video: HTMLVideoElement, events: string[], isReady: () => boolean): Promise<void> {
+/** Resolves once `isReady` is true after one of these events. `signs` say that the film still comes. */
+function until(
+  video: HTMLVideoElement,
+  events: string[],
+  isReady: () => boolean,
+  signs = ["progress"],
+): Promise<void> {
   return new Promise((resolve, reject) => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const wait = () => {
+      clearTimeout(timer);
+      // In a tab that nobody sees, a browser may load nothing at all.
+      timer = setTimeout(() => (document.hidden ? wait() : refuse()), PATIENCE);
+    };
     const end = (settle: () => void) => {
       clearTimeout(timer);
+      document.removeEventListener("visibilitychange", wait);
+      for (const event of signs) video.removeEventListener(event, wait);
       for (const event of events) video.removeEventListener(event, look);
       for (const event of failures) video.removeEventListener(event, refuse);
       settle();
@@ -50,7 +63,9 @@ function until(video: HTMLVideoElement, events: string[], isReady: () => boolean
       if (isReady()) end(resolve);
     };
     const refuse = () => end(() => reject(video.error));
-    const timer = setTimeout(refuse, PATIENCE);
+    wait();
+    document.addEventListener("visibilitychange", wait);
+    for (const event of signs) video.addEventListener(event, wait);
     for (const event of events) video.addEventListener(event, look);
     for (const event of failures) video.addEventListener(event, refuse);
   });
@@ -67,7 +82,9 @@ async function lengthOf(video: HTMLVideoElement) {
   // What a browser has recorded doesn't say how long it is, until somebody has been at its end.
   if (video.duration === Number.POSITIVE_INFINITY) {
     video.currentTime = Number.MAX_SAFE_INTEGER;
-    await until(video, ["durationchange", "seeked"], () => Number.isFinite(video.duration));
+    // A broadcast goes on coming and never says it, so what comes is no sign here.
+    const isKnown = () => Number.isFinite(video.duration);
+    await until(video, ["durationchange", "seeked"], isKnown, []);
   }
   return video.duration;
 }
@@ -76,12 +93,18 @@ function draw(video: HTMLVideoElement, width: number): Promise<Blob> {
   const canvas = document.createElement("canvas");
   canvas.width = Math.max(1, Math.round(Math.min(width, video.videoWidth)));
   canvas.height = Math.max(1, Math.round((canvas.width * video.videoHeight) / video.videoWidth));
-  canvas.getContext("2d")?.drawImage(video, 0, 0, canvas.width, canvas.height);
+  const pen = canvas.getContext("2d");
   return new Promise((resolve, reject) => {
-    canvas.toBlob(
-      (blob) => (blob ? resolve(blob) : reject(new Error("No picture."))),
-      "image/jpeg",
-    );
+    // Without memory for it there is no pen, and the picture would be black.
+    if (!pen) throw new Error("No canvas.");
+    pen.drawImage(video, 0, 0, canvas.width, canvas.height);
+    canvas.toBlob((blob) => {
+      // An iPhone has little memory for canvases, and frees it late.
+      canvas.width = 0;
+      canvas.height = 0;
+      if (blob) resolve(blob);
+      else reject(new Error("No picture."));
+    }, "image/jpeg");
   });
 }
 

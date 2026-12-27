@@ -95,7 +95,7 @@ export default {
     {
       id: "how-long",
       title: "How long it takes",
-      text: "Each picture is a jump in the film and a drawing, one after the other: mostly 50 to 200 ms, and more for a film of 4K. Show the pictures as they come, or ask for fewer. A film that says nothing for 30 seconds is given up.",
+      text: "Each picture is a jump in the film and a drawing, one after the other: mostly 50 to 200 ms, and more for a film of 4K. Show the pictures as they come, or ask for fewer. A film of which nothing comes for 30 seconds is given up, but not in a tab that nobody sees.",
     },
   ],
   signature:

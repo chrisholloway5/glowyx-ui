@@ -21,6 +21,29 @@ test("takes the right pictures out of a recording that doesn't know its length",
   for (const image of await page.locator("img").all()) {
     expect(await image.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBe(100);
   }
+  // The same film from two other sites, of which one lets this page read it.
+  const bytes = await page.evaluate(async () => {
+    const { film } = window as unknown as { film: Blob };
+    return [...new Uint8Array(await film.arrayBuffer())];
+  });
+  await page.route(/\.test\/film/, (route) =>
+    route.fulfill({
+      body: Buffer.from(bytes),
+      contentType: "video/webm",
+      // Without the header Playwright would write one that lets the page read it.
+      headers: {
+        "Access-Control-Allow-Origin": route.request().url().includes("open")
+          ? "*"
+          : "https://another.test",
+      },
+    }),
+  );
+  await page.getByRole("button", { name: "shut" }).click();
+  await expect(page.getByTestId("status")).toHaveText("error");
+  await expect(page.locator("img")).toHaveCount(0);
+  await page.getByRole("button", { name: "open" }).click();
+  await expect(page.getByTestId("status")).toHaveText("done");
+  await expect(page.locator("img")).toHaveCount(3);
   await page.getByRole("button", { name: "Break" }).click();
   await expect(page.getByTestId("status")).toHaveText("error");
   await expect(page.locator("img")).toHaveCount(0);

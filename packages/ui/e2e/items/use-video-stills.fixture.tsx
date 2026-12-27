@@ -40,7 +40,7 @@ async function colourOf(blob: Blob) {
 }
 
 function Page() {
-  const [film, setFilm] = useState<Blob>();
+  const [film, setFilm] = useState<Blob | string>();
   const [colours, setColours] = useState("");
   const { stills, status, duration } = useVideoStills(film, { times: [1.6, 0.4, 99], width: 100 });
   useEffect(() => {
@@ -51,9 +51,21 @@ function Page() {
 
   return (
     <>
-      <button type="button" onClick={async () => setFilm(await record())}>
+      <button
+        type="button"
+        onClick={async () => {
+          const film = await record();
+          Object.assign(window, { film });
+          setFilm(film);
+        }}
+      >
         Record
       </button>
+      {["shut", "open"].map((name) => (
+        <button key={name} type="button" onClick={() => setFilm(`https://${name}.test/film.webm`)}>
+          {name}
+        </button>
+      ))}
       <button type="button" onClick={() => setFilm(new Blob(["no film"], { type: "video/mp4" }))}>
         Break
       </button>

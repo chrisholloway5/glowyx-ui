@@ -12,6 +12,8 @@ const Activity = (
 
 const videos: HTMLVideoElement[] = [];
 const canvases: HTMLCanvasElement[] = [];
+/** How large each was when its picture was asked for. */
+const sizes: string[] = [];
 /** Every `currentTime` the hook sets, in order. */
 const seeks: number[] = [];
 /** Every video the hook lets go of at the end. */
@@ -115,8 +117,11 @@ function stubCanvas(answers: Answer[] = []) {
   });
   stub(HTMLCanvasElement.prototype, "toBlob", {
     configurable: true,
-    value: (...args: Parameters<HTMLCanvasElement["toBlob"]>) => {
-      const callback = args[0];
+    value: function (
+      this: HTMLCanvasElement,
+      ...[callback]: Parameters<HTMLCanvasElement["toBlob"]>
+    ) {
+      sizes.push(`${this.width}x${this.height}`);
       const answer = plan[calls++] ?? "picture";
       if (answer === "refused") {
         throw new DOMException("The canvas is not clean.", "SecurityError");
@@ -157,6 +162,7 @@ function Film({ source }: { source: string | undefined }) {
 beforeEach(() => {
   videos.length = 0;
   canvases.length = 0;
+  sizes.length = 0;
   seeks.length = 0;
   released.length = 0;
   made.length = 0;
@@ -217,9 +223,7 @@ describe("useVideoStills", () => {
     expect(seeks).toEqual([0.5, 1.5, 2.5, 3.5, 4.5, 5.5, 6.5, 7.5]);
     expect(result.current.stills.map((still) => still.time)).toEqual(seeks);
     expect(result.current.stills.map((still) => still.url)).toEqual(made);
-    expect(canvases).toHaveLength(8);
-    expect(at(canvases).width).toBe(160);
-    expect(at(canvases).height).toBe(90);
+    expect(sizes).toEqual(Array(8).fill("160x90"));
   });
 
   it("takes the times of its own and holds each inside the film", async () => {
@@ -292,6 +296,74 @@ describe("useVideoStills", () => {
     expect(result.current.status).toBe("error");
     expect(result.current.stills).toHaveLength(2);
     vi.useRealTimers();
+  });
+
+  it("waits for a long film as long as something of it comes", async () => {
+    vi.useFakeTimers();
+    stubFilm({ duration: 8 });
+    stubCanvas();
+    const { result } = renderHook(() => useVideoStills("/a.mp4", { count: 1 }));
+    for (let i = 0; i < 4; i++) {
+      await act(async () => vi.advanceTimersByTime(20_000));
+      at(videos).dispatchEvent(new Event("progress"));
+    }
+    expect(result.current.status).toBe("loading");
+    await act(async () => vi.advanceTimersByTime(30_000));
+    expect(result.current.status).toBe("error");
+    vi.useRealTimers();
+  });
+
+  it("gives no film up in a tab that nobody sees, where the browser loads nothing", async () => {
+    vi.useFakeTimers();
+    let isHidden = true;
+    stub(document, "hidden", { configurable: true, get: () => isHidden });
+    stubFilm({ duration: 8 });
+    stubCanvas();
+    const { result } = renderHook(() => useVideoStills("/a.mp4", { count: 1 }));
+    await act(async () => vi.advanceTimersByTime(80_000));
+    expect(result.current.status).toBe("loading");
+    // From here on it has its whole time again.
+    isHidden = false;
+    document.dispatchEvent(new Event("visibilitychange"));
+    await act(async () => vi.advanceTimersByTime(29_000));
+    expect(result.current.status).toBe("loading");
+    await act(async () => at(videos).dispatchEvent(new Event("loadedmetadata")));
+    expect(result.current.status).toBe("done");
+    expect(vi.getTimerCount()).toBe(0);
+    vi.useRealTimers();
+  });
+
+  it("gives up a broadcast, which has no end to come to", async () => {
+    vi.useFakeTimers();
+    stubFilm({ duration: Number.POSITIVE_INFINITY });
+    stubCanvas();
+    const { result } = renderHook(() => useVideoStills("/live"));
+    await act(async () => at(videos).dispatchEvent(new Event("loadedmetadata")));
+    for (let i = 0; i < 3; i++) {
+      await act(async () => vi.advanceTimersByTime(10_000));
+      at(videos).dispatchEvent(new Event("progress"));
+    }
+    await act(async () => {});
+    expect(result.current.status).toBe("error");
+    vi.useRealTimers();
+  });
+
+  it("gives the memory of each picture back, of which an iPhone has little", async () => {
+    stubFilm({ duration: 8 });
+    stubCanvas();
+    renderHook(() => useVideoStills("/a.mp4", { count: 3 }));
+    await act(async () => at(videos).dispatchEvent(new Event("loadedmetadata")));
+    expect(canvases.map(({ width, height }) => width * height)).toEqual([0, 0, 0]);
+    expect(sizes).toEqual(["160x90", "160x90", "160x90"]);
+  });
+
+  it("says error when the browser has no memory to draw in, and hands out no black picture", async () => {
+    stubFilm({ duration: 8 });
+    stubCanvas();
+    stub(HTMLCanvasElement.prototype, "getContext", { configurable: true, value: () => null });
+    const { result } = renderHook(() => useVideoStills("/a.mp4"));
+    await act(async () => at(videos).dispatchEvent(new Event("loadedmetadata")));
+    expect(result.current).toMatchObject({ status: "error", stills: [] });
   });
 
   it("begins anew with another source and takes no late picture of the old one", async () => {

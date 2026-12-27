@@ -123,7 +123,9 @@ describe("useShrinkImages", () => {
       file("c.avif", text(size, "ftypavis", size), "image/avif"),
       file("d.png", text([...png], "IHDR", size, "acTL"), "image/apng"),
     ];
+    const old = text("RIFF", size, "WEBPVP8 ", size, [2], "and the rest");
     const still = [
+      file("d.webp", old, "image/webp"),
       file("e.webp", webp(0x10), "image/webp"),
       file("f.png", text([...png], "IHDR", size, "IDAT", size, "acTL"), "image/png"),
       file("g.avif", text(size, "ftypavif", size), "image/avif"),
@@ -134,7 +136,7 @@ describe("useShrinkImages", () => {
     const out = await act(() => shrinkNow(result, [...moving, ...still]));
     expect(out.map(({ changed }) => changed)).toEqual([
       ...[false, false, false, false],
-      ...[true, true, true, true],
+      ...[true, true, true, true, true],
     ]);
   });
 
@@ -271,6 +273,34 @@ describe("useShrinkImages", () => {
     await act(async () => gate.settle(blob(400)));
     expect(await next).toHaveLength(1);
     expect(exportImage).toHaveBeenCalledTimes(2);
+    expect(result.current).toMatchObject({ pending: false, done: 0, total: 0 });
+  });
+
+  it("counts for a call that waits no picture of one that was called off", async () => {
+    const gates = [deferred<Blob>(), deferred<Blob>()];
+    for (const { promise } of gates) vi.mocked(exportImage).mockReturnValueOnce(promise);
+    const { result } = start();
+    const controller = new AbortController();
+    const first = shrinkNow(result, [photo("a.jpg")], { signal: controller.signal });
+    const rejected = expect(first).rejects.toThrow("Stopped");
+    const next = shrinkNow(result, [photo("b.jpg")]);
+    await flush();
+    await act(async () => controller.abort(new Error("Stopped")));
+    await rejected;
+    await act(async () => gates[0]?.settle(blob(400)));
+    // The first has ended, and the second is at its picture.
+    expect(exportImage).toHaveBeenCalledTimes(2);
+    expect(result.current).toMatchObject({ pending: true, done: 0, total: 1 });
+    await act(async () => gates[1]?.settle(blob(400)));
+    expect(await next).toHaveLength(1);
+    expect(result.current.pending).toBe(false);
+  });
+
+  it("stays at rest when the signal is aborted after the end", async () => {
+    const { result } = start();
+    const controller = new AbortController();
+    await act(() => shrinkNow(result, [photo("a.jpg")], { signal: controller.signal }));
+    await act(async () => controller.abort());
     expect(result.current).toMatchObject({ pending: false, done: 0, total: 0 });
   });
 
