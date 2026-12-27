@@ -171,8 +171,15 @@ export const labels = {
   needsField: "Choose what should change.",
   needsValue: "Choose a value.",
   nothingToDo: "Nothing would be another than it is.",
+  /** Where all that match are changed, and only some of them can be looked at. */
+  example: (shown: string, all: string) => `${shown} of the ${all} articles as an example.`,
   // On the way
   count: (count: string, all: string) => `Changes ${count} of ${all}`,
+  counting: "Counting how many this changes",
+  notCounted: "It could not be counted. Press Change to try again.",
+  /** Your server has counted another number than the one that stood there, or the first one. */
+  askAgain: (count: string, before: string | undefined) =>
+    `${count} would change${before === undefined ? "" : ` by now, not ${before}`}. Press Change again if that is right.`,
   submit: "Change",
   running: "Changing",
   stop: "Stop",

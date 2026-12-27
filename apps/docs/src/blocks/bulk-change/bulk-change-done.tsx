@@ -9,15 +9,14 @@ import {
   ResultTitle,
 } from "glowyx-ui";
 import type { Ref } from "react";
-import type { Entry } from "./bulk-change-apply";
 import type { labels as ourLabels } from "./bulk-change-data";
 
 export interface Outcome {
-  done: readonly Entry[];
+  done: number;
   /** Those that your server has refused, with why. */
-  failed: readonly { entry: Entry; reason: string }[];
-  /** Those that weren't reached. */
-  left: readonly Entry[];
+  failed: readonly { id: string; name: string; reason: string }[];
+  /** How many weren't reached. */
+  left: number;
   /** Whether that is because somebody has pressed Stop. */
   isStopped: boolean;
   /** After Undo: how many have their old values again, and how many were left alone. */
@@ -45,7 +44,7 @@ export function ChangeDone(props: ChangeDoneProps) {
   const { outcome, busy, onRest, onUndo, onClose, heading, labels, locale, sampleNote } = props;
   const { done, failed, left, isStopped, undone, note } = outcome;
   const written = (count: number) => new Intl.NumberFormat(locale).format(count);
-  const rest = failed.length + left.length;
+  const rest = failed.length + left;
   const isWhole = rest === 0;
   const ofLeft = isStopped ? labels.stopped : labels.notReached;
 
@@ -56,21 +55,21 @@ export function ChangeDone(props: ChangeDoneProps) {
           size="md"
           // The title says it already.
           statusLabel={null}
-          status={undone ? "info" : isWhole ? "success" : done.length > 0 ? "warning" : "error"}
+          status={undone ? "info" : isWhole ? "success" : done > 0 ? "warning" : "error"}
         >
           <ResultIcon />
           <ResultTitle ref={heading} tabIndex={-1} render={<p />}>
             {undone
               ? labels.undone(undone.back, written(undone.back))
-              : done.length === 0
+              : done === 0
                 ? labels.noneDone
                 : isWhole
-                  ? labels.done(done.length, written(done.length))
-                  : labels.partly(written(done.length), written(done.length + rest))}
+                  ? labels.done(done, written(done))
+                  : labels.partly(written(done), written(done + rest))}
           </ResultTitle>
           <ResultDescription>
             {undone && undone.later > 0 && labels.later(undone.later, written(undone.later))}
-            {!undone && left.length > 0 && ofLeft(left.length, written(left.length))}
+            {!undone && left > 0 && ofLeft(left, written(left))}
             {sampleNote && ` ${sampleNote}`}
           </ResultDescription>
         </Result>
@@ -78,9 +77,9 @@ export function ChangeDone(props: ChangeDoneProps) {
           <div className="flex flex-col gap-2 rounded-lg border border-border p-4 text-sm">
             <p className="font-medium">{labels.notDone(failed.length, written(failed.length))}</p>
             <ul className="flex max-h-56 list-none flex-col gap-1 overflow-y-auto text-muted-foreground">
-              {failed.map(({ entry, reason }) => (
-                <li key={entry.record.id} className="wrap-anywhere">
-                  <span className="text-foreground">{entry.record.name}</span>: {reason}
+              {failed.map(({ id, name, reason }) => (
+                <li key={id} className="wrap-anywhere">
+                  <span className="text-foreground">{name}</span>: {reason}
                 </li>
               ))}
             </ul>
@@ -95,7 +94,7 @@ export function ChangeDone(props: ChangeDoneProps) {
         >
           {note}
         </InlineMessage>
-        {!undone && done.length > 0 && onUndo && (
+        {!undone && done > 0 && onUndo && (
           <Button variant="outline" loading={busy} onClick={onUndo}>
             {labels.undo}
           </Button>

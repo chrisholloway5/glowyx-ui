@@ -1,11 +1,15 @@
 import { Button, Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "glowyx-ui";
 import { ChevronLeftIcon, ChevronRightIcon, LockIcon } from "lucide-react";
 import { useState } from "react";
-import type { Plan } from "./bulk-change-apply";
+import type { Plan, Tally } from "./bulk-change-apply";
 import type { BulkField, labels as ourLabels, Value, Values } from "./bulk-change-data";
 
 export interface ChangeLookProps {
   plan: Plan;
+  /** What your server has counted, where the page doesn't have all of them. */
+  tally: Tally | null;
+  /** How many match, where the plan is only an example. */
+  matching: number | undefined;
   /** The fields that are changed. Only these are shown. */
   fields: readonly BulkField[];
   labels: typeof ourLabels;
@@ -15,8 +19,16 @@ export interface ChangeLookProps {
 const perPage = 10;
 
 /** What the changes make of the records: ten at a time, and beneath them those that stay as they are. */
-export function ChangeLook({ plan, fields, labels, locale }: ChangeLookProps) {
-  const { changed, same, locked } = plan;
+export function ChangeLook({ plan, tally, matching, fields, labels, locale }: ChangeLookProps) {
+  const { changed, locked } = plan;
+  const isExample = matching !== undefined;
+  // An example says nothing about the others: what is written below it is your server's number.
+  const same = isExample
+    ? tally
+      ? tally.all - tally.changed - (tally.locked ?? 0)
+      : 0
+    : plan.same.length;
+  const lockedCount = isExample ? (tally?.locked ?? 0) : locked.length;
   const number = new Intl.NumberFormat(locale);
   const [wanted, setPage] = useState(0);
   // Another choice may leave fewer of them than the page that was open.
@@ -96,24 +108,29 @@ export function ChangeLook({ plan, fields, labels, locale }: ChangeLookProps) {
           </Table>
         )
       )}
-      {fields.length > 0 && same.length > 0 && (
+      {fields.length > 0 && isExample && (
         <p className="text-muted-foreground text-sm">
-          {labels.same(same.length, number.format(same.length))}
+          {labels.example(number.format(changed.length), number.format(tally?.all ?? matching))}
         </p>
       )}
-      {locked.length > 0 && (
+      {fields.length > 0 && same > 0 && (
+        <p className="text-muted-foreground text-sm">{labels.same(same, number.format(same))}</p>
+      )}
+      {lockedCount > 0 && (
         <div className="flex flex-col gap-1.5 text-sm">
           <p className="flex items-center gap-2 font-medium">
             <LockIcon aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
-            {labels.locked(locked.length, number.format(locked.length))}
+            {labels.locked(lockedCount, number.format(lockedCount))}
           </p>
-          <ul className="flex max-h-40 list-none flex-col gap-1 overflow-y-auto ps-6 text-muted-foreground">
-            {locked.map(({ id, name, locked }) => (
-              <li key={id} className="wrap-anywhere">
-                <span className="text-foreground">{name}</span>: {locked}
-              </li>
-            ))}
-          </ul>
+          {!isExample && (
+            <ul className="flex max-h-40 list-none flex-col gap-1 overflow-y-auto ps-6 text-muted-foreground">
+              {locked.map(({ id, name, locked }) => (
+                <li key={id} className="wrap-anywhere">
+                  <span className="text-foreground">{name}</span>: {locked}
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       )}
     </section>

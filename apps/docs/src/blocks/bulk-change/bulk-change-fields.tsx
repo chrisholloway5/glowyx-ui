@@ -84,7 +84,7 @@ export interface ChangeRowProps {
   onRemove: (() => void) | null;
   /** The fields that no other row has. */
   fields: readonly BulkField[];
-  /** The records, for what they have at present. */
+  /** The records, for what they have at present. Without any it says nothing of that. */
   records: readonly BulkRecord[];
   /** What is missing here, said once somebody has pressed Change. */
   wrong: string | null;
@@ -179,6 +179,7 @@ function Present({
 }: Pick<ChangeRowProps, "records" | "labels" | "locale"> & { field: BulkField }) {
   const number = new Intl.NumberFormat(locale);
   const counts = countsOf(records, field.id);
+  if (counts.length === 0) return null;
   const parts = counts
     .slice(0, 3)
     .map(([value, count]) => labels.nowOne(value ?? labels.nothing, number.format(count)));

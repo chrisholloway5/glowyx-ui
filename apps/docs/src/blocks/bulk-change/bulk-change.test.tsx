@@ -3,7 +3,13 @@ import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testi
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
-import { type BulkAnswer, BulkChange, type BulkOptions } from "./bulk-change";
+import {
+  type BulkAnswer,
+  BulkChange,
+  type BulkOptions,
+  type Matching,
+  type MatchingAnswer,
+} from "./bulk-change";
 import { applyTo, countsOf, isReady, isSame, planOf, undoTo, verbsOf } from "./bulk-change-apply";
 import * as data from "./bulk-change-data";
 
@@ -361,5 +367,149 @@ describe("BulkChange", () => {
     expect(screen.getByText("The server is asleep.")).toBeTruthy();
     expect(screen.getByText("Changes 2 of 4")).toBeTruthy();
     expect(document.activeElement?.textContent?.trim()).toBe(labels.submit);
+  });
+
+  describe("a count from the server before anything is changed", () => {
+    const done = async (ids: readonly string[]) => ({ done: ids, failed: [] });
+
+    it("changes nothing when more would change than somebody has read, until they press again", async () => {
+      const onChange = vi.fn(done);
+      const onCount = vi.fn(async () => ({ all: 4, changed: 3 }));
+      await reduced({ onChange, onCount });
+      await press(labels.submit);
+      expect(onCount).toHaveBeenCalledWith(
+        ["1", "3"],
+        [change("tax", "set", "Reduced rate")],
+        expect.anything(),
+      );
+      expect(onChange).not.toHaveBeenCalled();
+      expect(screen.getByText(labels.askAgain("3", "2"))).toBeTruthy();
+      expect(screen.getByText("Changes 3 of 4")).toBeTruthy();
+      await press(labels.submit);
+      expect(onChange).toHaveBeenCalledTimes(1);
+    });
+
+    it("goes on when fewer would change", async () => {
+      const onChange = vi.fn(async (_ids: readonly string[], ..._more: unknown[]) => ({
+        done: ["1"],
+        failed: [],
+      }));
+      await reduced({ onChange, onCount: async () => ({ all: 3, changed: 1 }) });
+      await press(labels.submit);
+      expect(onChange.mock.calls[0]?.[2]).toMatchObject({ count: 1 });
+      expect(screen.getByText("1 article changed")).toBeTruthy();
+    });
+
+    it("changes nothing when it could not be counted, or when it is closed meanwhile", async () => {
+      const onChange = vi.fn(done);
+      let answer = (_: { all: number; changed: number }) => {};
+      const onCount = vi
+        .fn()
+        .mockRejectedValueOnce(new TypeError("Failed to fetch"))
+        .mockReturnValueOnce(new Promise((resolve) => (answer = resolve)));
+      await reduced({ onChange, onCount });
+      await press(labels.submit);
+      expect(screen.getByText(labels.notCounted)).toBeTruthy();
+      await press(labels.submit);
+      await press(labels.cancel);
+      await act(async () => answer({ all: 4, changed: 2 }));
+      expect(onChange).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("all that match, without having them", () => {
+    function matching(more: Partial<Matching> = {}) {
+      return {
+        count: 9_140,
+        onCount: vi.fn<Matching["onCount"]>(async () => ({
+          all: 9_140,
+          changed: 9_000,
+          locked: 40,
+        })),
+        onChange: vi.fn<Matching["onChange"]>(async (_changes, { count }) => ({
+          done: count,
+          failed: [],
+        })),
+        ...more,
+      };
+    }
+
+    it("shows a few as an example, and the numbers of the server", async () => {
+      const all = matching();
+      await reduced({ matching: all });
+      expect(await screen.findByText("Changes 9,000 of 9,140")).toBeTruthy();
+      expect(within(look()).getByText(labels.example("2", "9,140"))).toBeTruthy();
+      expect(within(look()).getByText(labels.same(100, "100"))).toBeTruthy();
+      expect(within(look()).getByText(labels.locked(40, "40"))).toBeTruthy();
+      // What the four have is nothing to go by.
+      expect(screen.queryByText(/^Now:/)).toBeNull();
+      await press(labels.submit);
+      expect(all.onCount).toHaveBeenCalledTimes(2);
+      expect(all.onChange).toHaveBeenCalledWith(
+        [change("tax", "set", "Reduced rate")],
+        expect.objectContaining({ count: 9_000 }),
+      );
+      expect(screen.getByText("9,000 articles changed")).toBeTruthy();
+      expect(screen.queryByRole("button", { name: labels.undo })).toBeNull();
+      expect(screen.queryByText(/This is a sample/)).toBeNull();
+    });
+
+    it("drops the count of an earlier choice, however late it comes", async () => {
+      const answers: ((tally: { all: number; changed: number }) => void)[] = [];
+      const all = matching({ onCount: () => new Promise((resolve) => answers.push(resolve)) });
+      await reduced({ matching: all });
+      expect(screen.getByText(labels.counting)).toBeTruthy();
+      await pick(labels.value, "Free of tax");
+      await act(async () => answers[1]?.({ all: 9_140, changed: 12 }));
+      await act(async () => answers[0]?.({ all: 9_140, changed: 9_000 }));
+      expect(screen.getByText("Changes 12 of 9,140")).toBeTruthy();
+    });
+
+    it("asks once more when it is pressed before the number was there", async () => {
+      const onCount = vi
+        .fn<Matching["onCount"]>()
+        .mockRejectedValueOnce(new TypeError("Failed to fetch"))
+        .mockResolvedValue({ all: 9_140, changed: 9_000 });
+      const all = matching({ onCount });
+      await reduced({ matching: all });
+      expect(screen.getByText(labels.notCounted)).toBeTruthy();
+      await press(labels.submit);
+      expect(all.onChange).not.toHaveBeenCalled();
+      expect(screen.getByText(labels.askAgain("9,000", undefined))).toBeTruthy();
+      await press(labels.submit);
+      expect(all.onChange).toHaveBeenCalledTimes(1);
+    });
+
+    it("adds up two tries, and takes both back", async () => {
+      const undo = [vi.fn(async () => 5_000), vi.fn(async () => 3_990)] as const;
+      const answers: MatchingAnswer[] = [
+        {
+          done: 5_000,
+          failed: [{ id: "77", name: "Top", reason: "Open elsewhere." }],
+          undo: undo[0],
+        },
+        { done: 3_999, failed: [], undo: undo[1] },
+      ];
+      const onChange = vi.fn<Matching["onChange"]>(async () => answers.shift() as MatchingAnswer);
+      await reduced({ matching: matching({ onChange }) });
+      await press(labels.submit);
+      expect(screen.getByText("5,000 of 9,000 articles changed")).toBeTruthy();
+      expect(screen.getByText("Top")).toBeTruthy();
+      expect(screen.getByText(labels.notReached(3_999, "3,999"))).toBeTruthy();
+      await press(labels.retry("4,000"));
+      expect(onChange.mock.calls[1]?.[1]).toMatchObject({ count: 4_000 });
+      expect(screen.getByText("8,999 of 9,000 articles changed")).toBeTruthy();
+      await press(labels.undo);
+      expect(undo[1].mock.invocationCallOrder[0]).toBeLessThan(
+        undo[0].mock.invocationCallOrder[0] as number,
+      );
+      expect(screen.getByText("8,990 articles as before again")).toBeTruthy();
+      expect(screen.getByText(labels.later(9, "9"))).toBeTruthy();
+    });
+  });
+
+  it("draws the dialog alone where the page has a button of its own", () => {
+    const { container } = render(<BulkChange records={four} open={false} />);
+    expect(container.innerHTML).toBe("");
   });
 });

@@ -48,6 +48,16 @@ export interface Plan {
   locked: BulkRecord[];
 }
 
+/** What the changes would do, as your server counts it. The rest of `all` has the values already. */
+export interface Tally {
+  /** How many match, or how many of the picked ones are still there. */
+  all: number;
+  /** Those that will be another than before. */
+  changed: number;
+  /** Those that can't be changed. */
+  locked?: number;
+}
+
 /** What the changes would do to each of the records. */
 export function planOf(records: readonly BulkRecord[], changes: readonly Change[]): Plan {
   const plan: Plan = { changed: [], same: [], locked: [] };

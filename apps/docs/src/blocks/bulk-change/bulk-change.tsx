@@ -13,11 +13,12 @@ import {
   ResponsiveDialogFooter,
   ResponsiveDialogHeader,
   ResponsiveDialogTitle,
+  useStableCallback,
 } from "glowyx-ui";
 import { PencilLineIcon, PlusIcon } from "lucide-react";
 import { type ComponentPropsWithoutRef, type ReactNode, useEffect, useRef, useState } from "react";
 import { heard, type Refused } from "./bulk-change-answer";
-import { type Entry, isReady, planOf } from "./bulk-change-apply";
+import { type Entry, isReady, planOf, type Tally } from "./bulk-change-apply";
 import {
   type BulkField,
   type BulkRecord,
@@ -39,6 +40,8 @@ export interface BulkOptions {
   signal: AbortSignal;
   /** Tells how many are done. */
   onProgress: (done: number) => void;
+  /** The number that somebody has agreed to. Refuse the whole change when more would change by now. */
+  count: number;
 }
 
 export interface BulkAnswer {
@@ -46,6 +49,27 @@ export interface BulkAnswer {
   done: readonly string[];
   /** Those that could not be, with why. What is in neither list was not reached. */
   failed: readonly { id: string; reason: string }[];
+}
+
+/** All that match a search, which the page doesn't have. Your server changes them by that search. */
+export interface Matching {
+  /** How many there are as far as the page knows. */
+  count: number;
+  /** Counts what the changes would do now. It is asked after each choice, and again before anything is changed. */
+  onCount: (
+    changes: readonly Change[],
+    options: { signal: AbortSignal },
+  ) => Promise<Tally | Refused>;
+  onChange: (changes: readonly Change[], options: BulkOptions) => Promise<MatchingAnswer | Refused>;
+}
+
+export interface MatchingAnswer {
+  /** How many are changed. */
+  done: number;
+  /** Those that could not be, with why. */
+  failed: readonly { id: string; name: string; reason: string }[];
+  /** Puts the old values back, and answers with how many. Without it there is no Undo. */
+  undo?: () => Promise<number | Refused>;
 }
 
 /** A record that is changed, with its values before and after. */
@@ -63,6 +87,17 @@ export interface BulkChangeProps
   summary?: ReactNode;
   /** The picked records. While the dialog is open it keeps to those it was opened with. */
   records?: readonly BulkRecord[];
+  /** In place of the picked records all that match a search. `records` are then some of them to look at. */
+  matching?: Matching | undefined;
+  /**
+   * Counts on your server what the changes would do to the picked records now. It is asked before anything is
+   * changed: when more would change than the number somebody has read, they have to press again.
+   */
+  onCount?: (
+    ids: readonly string[],
+    changes: readonly Change[],
+    options: { signal: AbortSignal },
+  ) => Promise<Tally | Refused>;
   /** What can be changed. */
   fields?: readonly BulkField[];
   /**
@@ -79,6 +114,7 @@ export interface BulkChangeProps
    * Without it there is no Undo.
    */
   onUndo?: ((done: readonly Done[]) => Promise<readonly string[] | Refused>) | null;
+  /** With it your page has a button of its own, and this draws the dialog alone. */
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
   labels?: Partial<typeof ourLabels>;
@@ -90,10 +126,26 @@ interface Row extends Change {
 }
 
 type Phase =
-  | { is: "choosing"; note?: string | null; wrong?: boolean }
-  | { is: "running"; done: number; entries: readonly Entry[]; isStopping?: boolean }
-  | { is: "finished"; outcome: Outcome; busy?: boolean };
+  | { is: "choosing"; note?: string | null; wrong?: boolean; isCounting?: boolean }
+  | {
+      is: "running";
+      done: number;
+      count: number;
+      entries: readonly Entry[];
+      isStopping?: boolean;
+    }
+  | { is: "finished"; outcome: Result; busy?: boolean };
 
+/** What has come of it, with what a second try and Undo need. */
+interface Result extends Outcome {
+  /** Those that are changed. Nobody has them where all that match were. */
+  changed: readonly Entry[];
+  rest: readonly Entry[];
+  /** What your server gave to undo it with, one for each try. */
+  undos: readonly NonNullable<MatchingAnswer["undo"]>[];
+}
+
+const noRecords: readonly BulkRecord[] = [];
 const empty: Change = { field: "", verb: "set", value: null };
 
 /** Changes some fields of many records at once, and shows before what that makes of each of them. */
@@ -101,6 +153,8 @@ export function BulkChange({
   title = text.title,
   summary = text.summary,
   records = ourRecords,
+  matching,
+  onCount,
   fields = ourFields,
   onChange: givenChange,
   onUndo: givenUndo,
@@ -112,7 +166,7 @@ export function BulkChange({
   ...props
 }: BulkChangeProps) {
   const labels = { ...ourLabels, ...ownLabels };
-  const isSample = givenChange === undefined;
+  const isSample = givenChange === undefined && matching === undefined;
   const onChange = givenChange ?? sampleChange;
   // An Undo that only pretends has no place beside a change that was made.
   const onUndo = givenUndo ?? (isSample && givenUndo !== null ? sampleUndo : null);
@@ -120,12 +174,15 @@ export function BulkChange({
   const open = givenOpen ?? ownOpen;
   /** The records as they were when the dialog opened: what is ticked meanwhile isn't meant. */
   const [taken, setTaken] = useState(records);
+  const [all, setAll] = useState(matching);
+  const isAll = all !== undefined;
   const [given, setRows] = useState<readonly Row[]>([{ ...empty, key: 0 }]);
   // A field that is gone meanwhile isn't changed either: its row asks for another one.
   const rows = given.map((row) =>
     fields.some(({ id }) => id === row.field) ? row : { ...empty, key: row.key },
   );
   const [phase, setPhase] = useState<Phase>({ is: "choosing" });
+  const [tallied, setTallied] = useState<{ asked: string; tally: Tally | null } | null>(null);
   const isRunning = phase.is === "running";
   const isUnderWay = isRunning || (phase.is === "finished" && phase.busy === true);
   const [wasOpen, setWasOpen] = useState(open);
@@ -136,11 +193,14 @@ export function BulkChange({
     // The page can close it while it runs. What has come of it since is still to be seen.
     else if (!isUnderWay && (closedAt === null || phase === closedAt)) {
       setTaken(records);
+      setAll(matching);
+      setTallied(null);
       setRows([{ ...empty, key: 0 }]);
       setPhase({ is: "choosing" });
     }
   }
   const stop = useRef<AbortController | null>(null);
+  const counting = useRef<AbortController | null>(null);
   const heading = useRef<HTMLElement>(null);
   /** Stop while it runs, and Change before. */
   const main = useRef<HTMLButtonElement>(null);
@@ -166,8 +226,41 @@ export function BulkChange({
   const plan = planOf(taken, rows);
   const { changed } = plan;
   // On a second try only those are on their way that weren't changed by the first.
-  const seen = phase.is === "running" ? { ...plan, changed: [...phase.entries] } : plan;
+  const seen = phase.is === "running" && !isAll ? { ...plan, changed: [...phase.entries] } : plan;
   const ready = rows.filter(isReady);
+  const changes = ready.map(({ field, verb, value }) => ({ field, verb, value }));
+  const asked = JSON.stringify(changes);
+  /** What your server has counted for these changes: nothing yet, or `null` when it could not. */
+  const tally = tallied?.asked === asked ? tallied.tally : undefined;
+  /** The number that stands there. */
+  const count = tally?.changed ?? (isAll ? undefined : changed.length);
+  const isCounting = phase.is === "choosing" && phase.isCounting === true;
+
+  const askCount = useStableCallback((signal: AbortSignal) => {
+    // Without anybody to ask it is the number that the page has.
+    const known = { all: taken.length, changed: changed.length };
+    const ids = changed.map(({ record }) => record.id);
+    return heard(async () => {
+      if (all) return all.onCount(changes, { signal });
+      return onCount ? onCount(ids, changes, { signal }) : known;
+    }, labels.notCounted);
+  });
+  const wantsCount =
+    open && isAll && changes.length > 0 && tally === undefined && phase.is === "choosing";
+  useEffect(() => {
+    if (!wantsCount || isCounting) return;
+    const control = new AbortController();
+    void askCount(control.signal).then((result) => {
+      if (control.signal.aborted) return;
+      setTallied({ asked, tally: result.ok ? result.answer : null });
+    });
+    return () => control.abort();
+  }, [wantsCount, isCounting, asked, askCount]);
+  // Whoever closes it while it counts wants no change.
+  useEffect(() => {
+    if (!open) counting.current?.abort();
+    return () => counting.current?.abort();
+  }, [open]);
   const changedFields = fields.filter(({ id }) => ready.some(({ field }) => field === id));
   /** Tags can be added and others removed in one go. Any other field has one value to get. */
   const freeFor = (row: Row) =>
@@ -188,28 +281,27 @@ export function BulkChange({
     setPhase({ is: "choosing" });
   }
 
-  async function run(entries: readonly Entry[], last?: Outcome) {
+  async function run(entries: readonly Entry[], count: number, last?: Result) {
     const control = new AbortController();
     const { signal } = control;
     stop.current = control;
     wants.current = "main";
-    setPhase({ is: "running", done: 0, entries });
-    const result = await heard(
-      () =>
-        onChange(
-          entries.map(({ record }) => record.id),
-          ready.map(({ field, verb, value }) => ({ field, verb, value })),
-          {
-            signal,
-            // One that comes late would open again what is finished.
-            onProgress: (done) => {
-              if (stop.current !== control) return;
-              setPhase((now) => (now.is === "running" ? { ...now, done } : now));
-            },
-          },
-        ),
-      labels.failed,
-    );
+    setPhase({ is: "running", done: 0, count, entries });
+    const options: BulkOptions = {
+      signal,
+      count,
+      // One that comes late would open again what is finished.
+      onProgress: (done) => {
+        if (stop.current !== control) return;
+        setPhase((now) => (now.is === "running" ? { ...now, done } : now));
+      },
+    };
+    const ids = entries.map(({ record }) => record.id);
+    const result = await heard<MatchingAnswer | Told>(async () => {
+      if (all) return all.onChange(changes, options);
+      const answer = await onChange(ids, changes, options);
+      return "ok" in answer ? answer : toldOf(answer, entries);
+    }, labels.failed);
     stop.current = null;
     wants.current = result.ok || last ? "heading" : "main";
     if (!result.ok) {
@@ -217,55 +309,231 @@ export function BulkChange({
       setPhase(last ? { is: "finished", outcome: { ...last, note } } : { is: "choosing", note });
       return;
     }
-    const reasons = new Map(result.answer.failed.map(({ id, reason }) => [id, reason]));
-    // One that is in both lists isn't changed as it should be, and counts once.
-    const isDone = new Set(result.answer.done.filter((id) => !reasons.has(id)));
+    const { answer } = result;
+    const now = "changed" in answer ? answer.changed : [];
+    const undo = "undo" in answer && answer.undo;
     setPhase({
       is: "finished",
       outcome: {
-        done: [...(last?.done ?? []), ...entries.filter(({ record }) => isDone.has(record.id))],
-        failed: entries.flatMap((entry) => {
-          const reason = reasons.get(entry.record.id);
-          return reason === undefined ? [] : [{ entry, reason }];
-        }),
-        left: entries.filter(({ record: { id } }) => !isDone.has(id) && !reasons.has(id)),
+        done: (last?.done ?? 0) + answer.done,
+        failed: answer.failed,
+        left: Math.max(0, count - answer.done - answer.failed.length),
         isStopped: signal.aborted,
+        changed: [...(last?.changed ?? []), ...now],
+        rest: entries.filter((entry) => !now.includes(entry)),
+        undos: [...(undo ? [undo] : []), ...(last?.undos ?? [])],
       },
     });
   }
 
-  function submit() {
+  async function submit() {
     if (rows.some((row) => !isReady(row))) {
       wants.current = "wrong";
       return setPhase({ is: "choosing", wrong: true });
     }
-    if (changed.length === 0) return setPhase({ is: "choosing", note: labels.nothingToDo });
-    void run(changed);
+    if (!isAll && changed.length === 0) {
+      return setPhase({ is: "choosing", note: labels.nothingToDo });
+    }
+    if (!isAll && !onCount) return run(changed, changed.length);
+    // The number may be old by now. More than somebody has read is changed only when they press again.
+    const control = new AbortController();
+    counting.current = control;
+    setPhase({ is: "choosing", isCounting: true });
+    const result = await askCount(control.signal);
+    if (control.signal.aborted) return;
+    if (!result.ok) return setPhase({ is: "choosing", note: result.note });
+    const { changed: fresh } = result.answer;
+    setTallied({ asked, tally: result.answer });
+    if (fresh === 0) return setPhase({ is: "choosing", note: labels.nothingToDo });
+    if (count !== undefined && fresh <= count) return run(changed, fresh);
+    const before = count === undefined ? undefined : number.format(count);
+    setPhase({ is: "choosing", note: labels.askAgain(number.format(fresh), before) });
   }
 
-  async function undo(outcome: Outcome) {
-    if (!onUndo) return;
+  /** For all that match your server gave a way back with each try, the last one first here. */
+  const canUndo = ({ undos }: Result) => (isAll ? undos.length > 0 : onUndo !== null);
+  async function putBack({ undos, changed }: Result): Promise<number | Refused> {
+    if (!isAll) {
+      const answer = await onUndo?.(
+        changed.map(({ record, after }) => ({ id: record.id, before: record.values, after })),
+      );
+      if (!answer || "ok" in answer) return answer ?? 0;
+      const ids = new Set(answer);
+      return changed.filter(({ record }) => ids.has(record.id)).length;
+    }
+    let back = 0;
+    for (const one of undos) {
+      const answer = await one();
+      if (typeof answer !== "number") return answer;
+      back += answer;
+    }
+    return back;
+  }
+  async function undo(outcome: Result) {
     setPhase({ is: "finished", outcome: { ...outcome, note: null }, busy: true });
-    const { done } = outcome;
-    const result = await heard(
-      () =>
-        onUndo(done.map(({ record, after }) => ({ id: record.id, before: record.values, after }))),
-      labels.undoFailed,
-    );
+    const result = await heard(() => putBack(outcome), labels.undoFailed);
     if (!result.ok) {
       setPhase({ is: "finished", outcome: { ...outcome, note: result.note } });
       return;
     }
     wants.current = "heading";
-    const ids = new Set(result.answer);
-    const back = done.filter(({ record }) => ids.has(record.id)).length;
-    const undone = { back, later: done.length - back };
+    const back = result.answer;
+    const undone = { back, later: Math.max(0, outcome.done - back) };
     setPhase({ is: "finished", outcome: { ...outcome, note: null, undone } });
   }
 
   const isFinished = phase.is === "finished";
+  const standing =
+    count !== undefined
+      ? labels.count(number.format(count), number.format(tally?.all ?? all?.count ?? taken.length))
+      : tally === null
+        ? labels.notCounted
+        : labels.counting;
   const canAdd = freeFor({ ...empty, key: -1 }).length > 0 && rows.length < fields.length + 1;
 
+  const dialog = (
+    <ResponsiveDialog open={open} onOpenChange={change}>
+      <ResponsiveDialogContent
+        closeLabel={labels.close}
+        scroll="body"
+        className={cn(!isFinished && "sm:max-w-[60rem]")}
+      >
+        <ResponsiveDialogHeader>
+          <ResponsiveDialogTitle>{title}</ResponsiveDialogTitle>
+        </ResponsiveDialogHeader>
+        {phase.is === "finished" ? (
+          <ChangeDone
+            outcome={phase.outcome}
+            busy={phase.busy ?? false}
+            onRest={() => {
+              const { rest, failed, left } = phase.outcome;
+              void run(rest, failed.length + left, phase.outcome);
+            }}
+            onUndo={canUndo(phase.outcome) ? () => void undo(phase.outcome) : null}
+            onClose={() => change(false)}
+            heading={heading}
+            labels={labels}
+            locale={locale}
+            sampleNote={isSample ? sampleNote : null}
+          />
+        ) : (
+          <>
+            <ResponsiveDialogBody>
+              <div className="grid grid-cols-[minmax(0,1fr)] gap-x-8 gap-y-6 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+                <fieldset
+                  disabled={isRunning || isCounting}
+                  className="flex min-w-0 flex-col gap-3"
+                >
+                  <legend className="mb-3 flex min-h-8 items-center font-medium text-sm">
+                    {labels.what}
+                  </legend>
+                  <div ref={list} className="flex min-w-0 flex-col gap-3">
+                    {rows.map((row) => (
+                      <ChangeRow
+                        key={row.key}
+                        change={row}
+                        onChange={(next) => setRow(row, next)}
+                        onRemove={
+                          rows.length === 1
+                            ? null
+                            : () => {
+                                wants.current = "last";
+                                setRows(rows.filter((one) => one.key !== row.key));
+                                setPhase({ is: "choosing" });
+                              }
+                        }
+                        fields={freeFor(row)}
+                        // Of a few it would say what all of them have.
+                        records={isAll ? noRecords : taken}
+                        wrong={
+                          phase.is === "choosing" && phase.wrong && !isReady(row)
+                            ? row.field === ""
+                              ? labels.needsField
+                              : labels.needsValue
+                            : null
+                        }
+                        labels={labels}
+                        locale={locale}
+                      />
+                    ))}
+                  </div>
+                  {canAdd && (
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="self-start"
+                      onClick={() => {
+                        wants.current = "last";
+                        const key = Math.max(...rows.map((row) => row.key)) + 1;
+                        setRows([...rows, { ...empty, key }]);
+                      }}
+                    >
+                      <PlusIcon aria-hidden="true" />
+                      {labels.another}
+                    </Button>
+                  )}
+                </fieldset>
+                <ChangeLook
+                  plan={seen}
+                  tally={tally ?? null}
+                  matching={all?.count}
+                  fields={changedFields}
+                  labels={labels}
+                  locale={locale}
+                />
+              </div>
+            </ResponsiveDialogBody>
+            <ResponsiveDialogFooter className="flex-row flex-wrap items-center max-sm:[&>button]:flex-1">
+              {phase.is === "running" ? (
+                <>
+                  <Progress
+                    value={phase.done}
+                    max={phase.count}
+                    locale={locale}
+                    className="min-w-40 flex-1"
+                  >
+                    <ProgressLabel>{labels.running}</ProgressLabel>
+                    <ProgressValue />
+                  </Progress>
+                  <Button
+                    ref={main}
+                    variant="outline"
+                    loading={phase.isStopping ?? false}
+                    onClick={(event) => {
+                      // It stands where Change stood: the second press of a double click isn't meant.
+                      if (event.detail > 1) return;
+                      stop.current?.abort();
+                      setPhase({ ...phase, isStopping: true });
+                    }}
+                  >
+                    {labels.stop}
+                  </Button>
+                </>
+              ) : (
+                <>
+                  <div className="me-auto min-w-0 grow basis-48 max-sm:basis-full">
+                    <p role="status" className="text-sm">
+                      {ready.length > 0 && standing}
+                    </p>
+                    <InlineMessage tone="error" live="assertive">
+                      {phase.note}
+                    </InlineMessage>
+                  </div>
+                  <Button variant="outline" onClick={() => change(false)}>
+                    {labels.cancel}
+                  </Button>
+                  <Button ref={main} loading={isCounting} onClick={() => void submit()}>
+                    {labels.submit}
+                  </Button>
+                </>
+              )}
+            </ResponsiveDialogFooter>
+          </>
+        )}
+      </ResponsiveDialogContent>
+    </ResponsiveDialog>
+  );
+  if (givenOpen !== undefined) return dialog;
   return (
     <div
       {...props}
@@ -279,136 +547,27 @@ export function BulkChange({
         <PencilLineIcon aria-hidden="true" />
         {labels.open}
       </Button>
-      <ResponsiveDialog open={open} onOpenChange={change}>
-        <ResponsiveDialogContent
-          closeLabel={labels.close}
-          scroll="body"
-          className={cn(!isFinished && "sm:max-w-[60rem]")}
-        >
-          <ResponsiveDialogHeader>
-            <ResponsiveDialogTitle>{title}</ResponsiveDialogTitle>
-          </ResponsiveDialogHeader>
-          {phase.is === "finished" ? (
-            <ChangeDone
-              outcome={phase.outcome}
-              busy={phase.busy ?? false}
-              onRest={() => {
-                const { failed, left } = phase.outcome;
-                void run([...failed.map(({ entry }) => entry), ...left], phase.outcome);
-              }}
-              onUndo={onUndo && (() => void undo(phase.outcome))}
-              onClose={() => change(false)}
-              heading={heading}
-              labels={labels}
-              locale={locale}
-              sampleNote={isSample ? sampleNote : null}
-            />
-          ) : (
-            <>
-              <ResponsiveDialogBody>
-                <div className="grid grid-cols-[minmax(0,1fr)] gap-x-8 gap-y-6 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-                  <fieldset disabled={isRunning} className="flex min-w-0 flex-col gap-3">
-                    <legend className="mb-3 flex min-h-8 items-center font-medium text-sm">
-                      {labels.what}
-                    </legend>
-                    <div ref={list} className="flex min-w-0 flex-col gap-3">
-                      {rows.map((row) => (
-                        <ChangeRow
-                          key={row.key}
-                          change={row}
-                          onChange={(next) => setRow(row, next)}
-                          onRemove={
-                            rows.length === 1
-                              ? null
-                              : () => {
-                                  wants.current = "last";
-                                  setRows(rows.filter((one) => one.key !== row.key));
-                                  setPhase({ is: "choosing" });
-                                }
-                          }
-                          fields={freeFor(row)}
-                          records={taken}
-                          wrong={
-                            phase.is === "choosing" && phase.wrong && !isReady(row)
-                              ? row.field === ""
-                                ? labels.needsField
-                                : labels.needsValue
-                              : null
-                          }
-                          labels={labels}
-                          locale={locale}
-                        />
-                      ))}
-                    </div>
-                    {canAdd && (
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        className="self-start"
-                        onClick={() => {
-                          wants.current = "last";
-                          const key = Math.max(...rows.map((row) => row.key)) + 1;
-                          setRows([...rows, { ...empty, key }]);
-                        }}
-                      >
-                        <PlusIcon aria-hidden="true" />
-                        {labels.another}
-                      </Button>
-                    )}
-                  </fieldset>
-                  <ChangeLook plan={seen} fields={changedFields} labels={labels} locale={locale} />
-                </div>
-              </ResponsiveDialogBody>
-              <ResponsiveDialogFooter className="flex-row flex-wrap items-center max-sm:[&>button]:flex-1">
-                {phase.is === "running" ? (
-                  <>
-                    <Progress
-                      value={phase.done}
-                      max={phase.entries.length}
-                      locale={locale}
-                      className="min-w-40 flex-1"
-                    >
-                      <ProgressLabel>{labels.running}</ProgressLabel>
-                      <ProgressValue />
-                    </Progress>
-                    <Button
-                      ref={main}
-                      variant="outline"
-                      loading={phase.isStopping ?? false}
-                      onClick={(event) => {
-                        // It stands where Change stood: the second press of a double click isn't meant.
-                        if (event.detail > 1) return;
-                        stop.current?.abort();
-                        setPhase({ ...phase, isStopping: true });
-                      }}
-                    >
-                      {labels.stop}
-                    </Button>
-                  </>
-                ) : (
-                  <>
-                    <div className="me-auto min-w-0 grow basis-48 max-sm:basis-full">
-                      <p role="status" className="text-sm">
-                        {ready.length > 0 &&
-                          labels.count(number.format(changed.length), number.format(taken.length))}
-                      </p>
-                      <InlineMessage tone="error" live="assertive">
-                        {phase.note}
-                      </InlineMessage>
-                    </div>
-                    <Button variant="outline" onClick={() => change(false)}>
-                      {labels.cancel}
-                    </Button>
-                    <Button ref={main} onClick={submit}>
-                      {labels.submit}
-                    </Button>
-                  </>
-                )}
-              </ResponsiveDialogFooter>
-            </>
-          )}
-        </ResponsiveDialogContent>
-      </ResponsiveDialog>
+      {dialog}
     </div>
   );
+}
+
+interface Told extends Pick<Outcome, "done" | "failed"> {
+  changed: readonly Entry[];
+}
+
+/** What your server said of the picked records, with their names. What it was not asked for is left out. */
+function toldOf({ done, failed }: BulkAnswer, entries: readonly Entry[]): Told {
+  const reasons = new Map(failed.map(({ id, reason }) => [id, reason]));
+  const isDone = new Set(done);
+  // One that is in both lists isn't changed as it should be, and counts once.
+  const changed = entries.filter(({ record: { id } }) => isDone.has(id) && !reasons.has(id));
+  return {
+    done: changed.length,
+    failed: entries.flatMap(({ record: { id, name } }) => {
+      const reason = reasons.get(id);
+      return reason === undefined ? [] : [{ id, name, reason }];
+    }),
+    changed,
+  };
 }

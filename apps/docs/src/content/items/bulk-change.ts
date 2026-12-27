@@ -7,7 +7,16 @@ export default {
   family: "work-tables",
   title: "Bulk Change",
   description: "Changes some fields of many records at once, with a look at the result before.",
-  keywords: ["bulk edit", "mass update", "selection", "table", "tags", "undo", "dialog"],
+  keywords: [
+    "bulk edit",
+    "mass update",
+    "select all",
+    "selection",
+    "table",
+    "tags",
+    "undo",
+    "dialog",
+  ],
   makeItYours: [
     {
       text: "Pass the records that are picked in your table, and in `fields` what can be changed: one of some options, or tags. Only what somebody picks here is changed. An empty value is never taken for emptying a field: that is a choice of its own, for fields with `clearable`.",
@@ -40,6 +49,26 @@ export default {
   }
   return { done, failed };
 }`,
+    },
+    {
+      text: "For all that match a search, which your page doesn't have, pass `matching` with their number. `records` are then a few to look at, such as those on the page. Your server counts what the choices would do, and once more after the press: when more would change by then, nothing happens until somebody presses again. `count` is the number they agreed to. Refuse the change when it is more by the time you begin.",
+      code: `<BulkChange
+  open={open}
+  onOpenChange={setOpen}
+  title="Change all 9,140 articles that match"
+  records={rowsOnThisPage}
+  matching={{
+    count: 9140,
+    onCount: (changes, { signal }) => post("/api/articles/count", { query, changes }, signal),
+    onChange: async (changes, { count, signal }) => {
+      const { done, failed, token } = await post("/api/articles/change", { query, changes, count }, signal);
+      return { done, failed, undo: () => post("/api/articles/undo", { token }) };
+    },
+  }}
+/>`,
+    },
+    {
+      text: "For the picked records `onCount` does the same: without it the number is that of the values your page has. With `open` the page has a button of its own, and only the dialog is drawn. So it stands behind Change… in Table Screen.",
     },
     {
       text: "`onUndo` gets the values before and after. `undoTo` in `bulk-change-apply.ts` runs on your server too: it puts the old value back only where the new one still stands, so that what a colleague has changed since stays. The values before are those that the dialog was opened with: if your server keeps what it overwrites, let it put that back. Without `onUndo` there is no Undo.",
