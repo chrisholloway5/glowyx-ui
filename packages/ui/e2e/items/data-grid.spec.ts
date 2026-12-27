@@ -132,7 +132,8 @@ test("types a word into cell after cell without losing a letter", everywhere, as
   await expect(cell(page, "Small", "0:3")).toHaveText("3");
   await expect(cell(page, "Small", "1:1")).toHaveText("next");
   await expect(cell(page, "Small", "1:2")).toBeFocused();
-  // Tab leaves the grid from a cell, and comes back to the same one.
+  // Tab leaves the grid from a cell that nobody fills in a row from, and comes back to the same one.
+  await page.keyboard.press("Escape");
   await page.keyboard.press("Shift+Tab");
   await expect(page.getByRole("button", { name: "Before" })).toBeFocused();
   await page.keyboard.press("Tab");
