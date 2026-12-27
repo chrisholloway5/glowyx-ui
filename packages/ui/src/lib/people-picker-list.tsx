@@ -93,8 +93,8 @@ export interface PickerListProps<Item> extends InputProps {
   arrange?: ((items: readonly Item[], query: string) => readonly PickerGroup<Item>[]) | undefined;
   /** What a row shows. */
   renderRow: (row: PickerRow<Item>) => ReactNode;
-  /** What a row is called, for a screen reader. */
-  rowName: (row: PickerRow<Item>) => string;
+  /** What a row is called, for a screen reader. Default: what it shows. */
+  rowName?: ((row: PickerRow<Item>) => string) | undefined;
   /** Why a row can't be chosen. It stays within reach of the keys. */
   reasonOf?: ((item: Item) => string | undefined) | undefined;
   /** A key on the highlighted row. `true` when it was taken. */
@@ -130,7 +130,7 @@ export interface PickerListProps<Item> extends InputProps {
   below?: ReactNode | undefined;
 }
 
-const ADD = "glowyx:add";
+const ADD = "+add";
 type BaseKeyboardEvent = KeyboardEvent<HTMLInputElement> & { preventBaseUIHandler: () => void };
 
 function PickerListInner(
@@ -361,12 +361,7 @@ function PickerListInner(
   const drawRow = (id: string): ReactNode => {
     if (id === ADD && extra) {
       return (
-        <Item
-          key={ADD}
-          value={ADD}
-          data-slot="picker-add"
-          aria-busy={extra.busy || undefined}
-        >
+        <Item key={ADD} value={ADD} data-slot="picker-add" aria-busy={extra.busy || undefined}>
           <PickerAddText {...extra} />
         </Item>
       );
@@ -378,7 +373,9 @@ function PickerListInner(
       <Item
         key={id}
         value={id}
-        aria-label={reason ? `${rowName(row)}, ${reason}` : rowName(row)}
+        {...(rowName && {
+          "aria-label": reason ? `${rowName(row)}, ${reason}` : rowName(row),
+        })}
         // Base UI says it of its own for one that is out of use.
         {...(reason !== undefined && { "aria-disabled": true })}
         data-level={row.level || undefined}
