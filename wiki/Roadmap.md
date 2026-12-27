@@ -44,6 +44,8 @@ A tick means finished and checked. There are no dates: a version comes out when 
 | **A Figma kit** for designers | 0 | 0 | +1 | **1** | 1 | 1.1.0 | 0 % `▨▨▨▨▨▨▨▨▨▨` |
 | **Themes**: ready-made looks | 37 | 0 | 0 | **37** | 180 or more | 1.3.0 | 20 % `■■□□□□□□□□` |
 
+**Hooks have no number to reach.** There are [plenty already](https://glowyx-ui.com/docs/hooks/), and a new one comes only when it does a job that many apps have and that the browser or a hook of ours doesn't do already.
+
 On 26 December 2026 every goal was made three times as high as before. The earlier ones, such as 2,000 React components, are now steps on the way:
 
 | | 1.0.1, out | 1.1.0 | 1.2.0 | 1.3.0 |
@@ -387,6 +389,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 **Goal:** 2,000 or more React components, 18 whole templates, 14,000 or more icons, 800 or more fonts, 2,500 or more CSS variables and 40 or more themes. The 2,000 React components were planned for 1.3.0 before.
 
 - [ ] **Eight more whole templates:** Event, Course, Help Desk, Project Tool, Customer Management, Identity and Access, Staff Portal and System Monitoring.
+- [ ] **Pro:** nine of the ten whole templates move there, and so do the new ones. Every [licence for commercial use](https://glowyx-ui.com/docs/pricing/) includes it. Software Product stays free for non-commercial use.
 - [ ] **About 180 more sections and pages:** front pages for different trades, dashboards for money, sales, people and projects, mail and chat apps, and pages for tickets and bookings.
 - [ ] **About 90 components** for tables, boards, maps, files and texts, among them a file tree and a street map.
 - [ ] **More charts,** among them a scatter chart, a treemap and a sankey chart.

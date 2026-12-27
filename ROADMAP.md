@@ -410,6 +410,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 **Goal:** 2,000 or more React components, 18 whole templates, 14,000 or more icons, 800 or more fonts, 2,500 or more CSS variables and 40 or more themes. The 2,000 React components were planned for 1.3.0 before.
 
 - [ ] **Eight more whole templates:** Event, Course, Help Desk, Project Tool, Customer Management, Identity and Access, Staff Portal and System Monitoring.
+- [ ] **Pro:** nine of the ten whole templates move there, and so do the new ones. Every [licence for commercial use](https://glowyx-ui.com/docs/pricing/) includes it. Software Product stays free for non-commercial use.
 - [ ] **About 180 more sections and pages:** front pages for different trades, dashboards for money, sales, people and projects, mail and chat apps, and pages for tickets and bookings.
 - [ ] **About 90 components** for tables, boards, maps, files and texts, among them a file tree and a street map.
 - [ ] **More charts,** among them a scatter chart, a treemap and a sankey chart.
