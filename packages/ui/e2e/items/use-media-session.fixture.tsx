@@ -1,6 +1,9 @@
 import { useMediaSession } from "glowyx-ui";
 import { useState } from "react";
 
+/** The picture itself: Firefox and WebKit fetch what stands at an address, and here nothing would answer. */
+const cover = "data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=";
+
 function Player({ title, picture }: { title: string; picture: string }) {
   const [playing, setPlaying] = useState(false);
   const [position, setPosition] = useState(0);
@@ -25,8 +28,8 @@ export function Page() {
   const [isThere, setThere] = useState(true);
   return (
     <>
-      <Player title="Low Tide" picture="/cover.png" />
-      {isThere && <Player title="Night Bus" picture="/cover.png" />}
+      <Player title="Low Tide" picture={cover} />
+      {isThere && <Player title="Night Bus" picture={cover} />}
       <button type="button" onClick={() => setThere(false)}>
         Away
       </button>
