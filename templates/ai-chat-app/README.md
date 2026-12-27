@@ -57,4 +57,4 @@ Text from the assistant is never trusted. `lib/markdown.ts` reads it into paragr
 - [ ] The privacy page is your own. `content/privacy.tsx` is a sample for an orchard that doesn't exist, says so above, and is no legal advice. Yours has to name your provider, since all questions and files go there. Have a lawyer read it, and then empty `notices`.
 - [ ] The logo and `app/icon.svg` are yours.
 
-`npm run build` writes an app that any host for Next.js can serve. It needs a server, for the answers. If it stands below a path, such as `/ask`, set `NEXT_PUBLIC_BASE_PATH=/ask` when you build it.
+`npm run build` writes an app that any host for Next.js can serve. It needs a server, for the answers. If it stands below a path, such as `/ask`, set `NEXT_PUBLIC_BASE_PATH=/ask` both when you build it and when you start it with `npm start`.
