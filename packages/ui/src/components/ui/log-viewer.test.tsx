@@ -1,5 +1,5 @@
 import { act, fireEvent, render, renderHook, screen } from "@testing-library/react";
-import { createRef, Profiler } from "react";
+import { createRef, Profiler, StrictMode, useEffect, useRef } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, onTestFinished, vi } from "vitest";
@@ -69,8 +69,54 @@ describe("parseLogLine", () => {
     ['{"level":40,"msg":"slow"}', { level: "warn" }],
     ['{"level":30,"msg":"ok"}', { level: "info" }],
     ['{"level":20,"msg":"detail"}', { level: "debug" }],
+    // After a time a bare word is a level, however it is written. Without one only in capitals.
+    [`${time} Warning low`, { time, level: "warn", text: "low" }],
+    ["FATAL no memory", { level: "error", text: "no memory" }],
+    ["Critical section entered", { text: "Critical section entered" }],
+    ["notice the difference", { text: "notice the difference" }],
+    // Seconds since 1970, as many programs write them, and milliseconds.
+    ['{"ts":1766800000.5,"msg":"x"}', { time: "2025-12-27T01:46:40.500Z", text: "x" }],
+    ["ts=1766800000 msg=x", { time: "2025-12-27T01:46:40.000Z", text: "x" }],
+    ['{"ts":1766800000500,"msg":"x"}', { time: "2025-12-27T01:46:40.500Z", text: "x" }],
   ])("reads %s", (line, expected) => {
     expect(parseLogLine(line)).toMatchObject(expected);
+  });
+
+  it.each<[string, string]>([
+    // The fields without a place of their own.
+    [
+      '{"level":"error","msg":"failed","err":{"code":"E42"},"user":7,"path":"a b","name":""}',
+      'failed err={"code":"E42"} user=7 path="a b"',
+    ],
+    [
+      '{"msg":"failed","stack":"Error: no\\n  at a","user":7}',
+      "failed user=7\nstack=Error: no\n  at a",
+    ],
+    ['level=info msg="paid" order=1041 took=3ms', "paid order=1041 took=3ms"],
+    ['msg="one\\ntwo"', "one\ntwo"],
+    // What can't be read as a time or a level.
+    ['{"time":"soon","level":"loud","msg":"x"}', "x time=soon level=loud"],
+    ["2026-13-45T10:00:00Z it broke", "2026-13-45T10:00:00Z it broke"],
+    // A line that only mentions a field, and words beside the fields.
+    ["refused message=hello", "refused message=hello"],
+    ["msg=hello world", "msg=hello world"],
+    ["user=7 took=3ms", "user=7 took=3ms"],
+  ])("loses nothing of %s", (line, text) => {
+    expect(parseLogLine(line).text).toBe(text);
+  });
+
+  it("keeps the level and the source of a line that mentions a message", () => {
+    expect(parseLogLine(`${time} ERROR [api] refused message=hello`)).toMatchObject({
+      level: "error",
+      source: "api",
+      text: "refused message=hello",
+    });
+  });
+
+  it("reads a line of 100,000 letters at once, whatever is in it", () => {
+    const from = performance.now();
+    parseLogLine(`a=1 msg=2 ${"x".repeat(100_000)}`);
+    expect(performance.now() - from).toBeLessThan(1000);
   });
 
   it("gives every line an id of its own, and leaves broken JSON as text", () => {
@@ -79,6 +125,17 @@ describe("parseLogLine", () => {
     expect(parseLogLine("toString: x").level).toBeUndefined();
   });
 });
+
+function PushesOnce() {
+  const { lines, push } = useLogBuffer();
+  const began = useRef(false);
+  useEffect(() => {
+    if (began.current) return;
+    began.current = true;
+    push("history");
+  }, [push]);
+  return <p>{lines.length} there</p>;
+}
 
 describe("useLogBuffer", () => {
   it("draws once for a hundred pushes in one frame", async () => {
@@ -108,6 +165,34 @@ describe("useLogBuffer", () => {
     expect(result.current.dropped).toBe(15);
     act(() => result.current.clear());
     expect(result.current).toMatchObject({ lines: [], dropped: 0 });
+  });
+
+  it("shows the lines of a page that was hidden before its frame came", async () => {
+    vi.useFakeTimers();
+    vi.spyOn(window, "requestAnimationFrame").mockReturnValue(1);
+    const { result } = renderHook(() => useLogBuffer());
+    act(() => result.current.push("a"));
+    await passTime(200);
+    expect(result.current.lines).toHaveLength(1);
+  });
+
+  it("shows in strict mode what was pushed once at the start", async () => {
+    vi.useFakeTimers();
+    render(
+      <StrictMode>
+        <PushesOnce />
+      </StrictMode>,
+    );
+    await passTime(200);
+    expect(screen.getByText("1 there")).toBeInTheDocument();
+  });
+
+  it("draws nothing more once it is gone", async () => {
+    vi.useFakeTimers();
+    const { result, unmount } = renderHook(() => useLogBuffer());
+    act(() => result.current.push("a"));
+    unmount();
+    expect(vi.getTimerCount()).toBe(0);
   });
 });
 
