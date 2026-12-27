@@ -85,6 +85,7 @@ test("lets presses through, never makes the page scroll, and leaves nothing behi
   page,
 }) => {
   await open(page, "End");
+  await page.clock.install();
   const all = page.locator("[data-floating-reactions-one]");
   await page.getByRole("button", { name: "Send eight" }).click();
   await expect(all).toHaveCount(8);
@@ -100,9 +101,8 @@ test("lets presses through, never makes the page scroll, and leaves nothing behi
     expect(over).toEqual([true, true]);
   }
   await expect(all).toHaveCount(8);
-  await all.evaluateAll((ones) => {
-    for (const animation of ones.flatMap((one) => one.getAnimations())) animation.play();
-  });
+  // They go when their time of ten seconds is over.
+  await page.clock.fastForward(10_000);
   await expect(all).toHaveCount(0);
 });
 
