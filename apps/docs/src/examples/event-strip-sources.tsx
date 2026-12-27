@@ -1,3 +1,5 @@
+"use client";
+
 import { EventStrip } from "glowyx-ui";
 import { useState } from "react";
 

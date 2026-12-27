@@ -21,7 +21,7 @@ export interface ErrorBudgetOptions {
   burn?: readonly { over: number; warnAt: number }[] | undefined;
 }
 
-export interface ErrorBudget {
+export interface ErrorBudgetResult {
   allowed: number;
   used: number;
   /** Below zero once more than allowed is used. */
@@ -66,7 +66,7 @@ export function errorBudget({
     { over: 1, warnAt: 14.4 },
     { over: 6, warnAt: 6 },
   ],
-}: ErrorBudgetOptions): ErrorBudget {
+}: ErrorBudgetOptions): ErrorBudgetResult {
   const { start, end, until, within } = budgetPoints({ window, points, now });
   const length = end - start;
   const elapsed = until - start;

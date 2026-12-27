@@ -1,3 +1,5 @@
+"use client";
+
 import { UptimeBar, type UptimeBarItem } from "glowyx-ui";
 import { useState } from "react";
 
