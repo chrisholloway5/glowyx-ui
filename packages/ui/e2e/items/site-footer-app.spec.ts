@@ -10,10 +10,10 @@ const choice = (page: Page, name: string) => page.getByRole("radio", { name });
 
 test("is one slim row on a wide page, two on a phone, and never sticks out", async ({ page }) => {
   await openPiece(page, show, { props: known });
-  // The state, a link and the switch, by the middle of each.
+  // The state, the links and the switch, by the middle of each. In a wide font the links may take two lines.
   const rows = () =>
     page.locator("footer").evaluate((root) => {
-      const middles = ['a[href="/status"]', "nav a", "[role=radiogroup]"].map((one) => {
+      const middles = ['a[href="/status"]', "nav", "[role=radiogroup]"].map((one) => {
         const box = root.querySelector(one)?.getBoundingClientRect();
         return box ? box.top + box.height / 2 : 0;
       });
