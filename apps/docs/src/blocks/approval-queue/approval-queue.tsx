@@ -63,6 +63,7 @@ import { sampleActions } from "./approval-queue-sample";
 
 /** Buttons don't react for so long after another thing has taken the place of one. */
 const HOLD = 400;
+const YEAR = 366 * 86_400_000;
 /** After somebody's words went with a thing, letters are no shortcuts until there was a pause. */
 const QUIET = 1000;
 /** After so long without an answer the page says that nobody knows. */
@@ -224,7 +225,14 @@ export const ApprovalQueue = forwardRef<HTMLElement, ApprovalQueueProps>(functio
   );
   const wanted = value ?? address.open;
   /** The one that was drawn, and where it stood: what takes its place when it has gone. */
-  const [last, setLast] = useState({ id: "", at: 0 });
+  const [last, setLast] = useState(() => {
+    // Right from the start: whoever sets it while the first is drawn gets other ids than the server on React 18.
+    const start = Math.max(
+      0,
+      queue.findIndex((item) => item.id === wanted),
+    );
+    return { id: queue[start]?.id ?? "", at: start };
+  });
   const target = wanted || last.id;
   const current =
     queue.find((item) => item.id === target) ?? queue[Math.min(last.at, queue.length - 1)];
@@ -512,11 +520,13 @@ export const ApprovalQueue = forwardRef<HTMLElement, ApprovalQueueProps>(functio
   };
 
   const age = (item: ApprovalItem) => {
-    if (now === null || Number.isNaN(Date.parse(item.at))) return null;
+    const asked = Date.parse(item.at);
+    // Of a day that isn't one, or has a slip in its year, nothing is said.
+    if (now === null || !(asked > 0 && asked < now + YEAR)) return null;
     // By the calendar: yesterday evening is a day ago this morning.
     const dayOf = (time: number) =>
       toWallTime(time, timeZone).slice(0, 10) as `${number}-${number}-${number}`;
-    const days = Math.max(0, daysBetween(dayOf(Date.parse(item.at)), dayOf(now)));
+    const days = Math.max(0, daysBetween(dayOf(asked), dayOf(now)));
     return labels.days(days, written.format(days));
   };
   const money = (amount: number) => formatMoney(amount, { locale, currency });

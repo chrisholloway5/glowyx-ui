@@ -260,7 +260,8 @@ export const MergeDuplicates = forwardRef<HTMLElement, MergeDuplicatesProps>(
     const queue = waiting
       .filter((pair) => !isHeld(pair))
       .sort((a, b) => putOff.indexOf(a.id) - putOff.indexOf(b.id));
-    const [last, setLast] = useState({ id: "", at: 0 });
+    // Right from the start: whoever sets it while the first is drawn gets other ids than the server on React 18.
+    const [last, setLast] = useState({ id: queue[0]?.id ?? "", at: 0 });
     const current =
       queue.find((pair) => pair.id === last.id) ?? queue[Math.min(last.at, queue.length - 1)];
     const at = current ? queue.indexOf(current) : 0;

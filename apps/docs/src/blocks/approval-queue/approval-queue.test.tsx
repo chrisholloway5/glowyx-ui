@@ -565,6 +565,11 @@ describe("ApprovalQueue", () => {
     expect(screen.queryByRole("link", { name: "Open its page" })).toBeNull();
   });
 
+  it.each(["", "soon", "0000-01-01", "20260-05-01"])("says no age of %j", (at) => {
+    draw({ items: [item(1, { at })] });
+    expect(screen.getByRole("button", { name: /^Thing 1/ }).textContent).not.toMatch(/waiting/);
+  });
+
   it("counts days as the calendar does", () => {
     vi.setSystemTime(new Date("2026-05-04T08:00:00+02:00"));
     const items = [
