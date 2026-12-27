@@ -64,6 +64,22 @@ function OnServer({ initial }: { initial?: LoadedPage<Row> | undefined }) {
   return createElement("p", null, `${status} ${items.length}`);
 }
 
+function Orders({ load }: { load: ReturnType<typeof server>["load"] }) {
+  const pages = useLoadPages("orders", load, { getId });
+  return createElement(
+    "div",
+    null,
+    createElement("button", { type: "button", onClick: () => void pages.reload() }, "Load anew"),
+    createElement(LoadMore, {
+      hasMore: pages.hasMore,
+      loading: pages.status === "loading",
+      error: pages.error,
+      loaded: pages.items.length,
+      onLoadMore: pages.loadMore,
+    }),
+  );
+}
+
 describe("useLoadPages", () => {
   it("loads page by page, without doubles, to an end", async () => {
     const { load, call } = server();
@@ -142,24 +158,12 @@ describe("useLoadPages", () => {
 
   it("offers another try in Load More when the first page or a reload fails", async () => {
     const { load, call } = server();
-    let reload = async () => {};
-    function Orders() {
-      const pages = useLoadPages("orders", load, { getId });
-      reload = pages.reload;
-      return createElement(LoadMore, {
-        hasMore: pages.hasMore,
-        loading: pages.status === "loading",
-        error: pages.error,
-        loaded: pages.items.length,
-        onLoadMore: pages.loadMore,
-      });
-    }
-    render(createElement(Orders));
+    render(createElement(Orders, { load }));
     await call(0).fail();
     act(() => screen.getByRole("button", { name: "Try again" }).click());
     await call(1).give(["a"], "2");
     expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
-    act(() => void reload());
+    act(() => screen.getByRole("button", { name: "Load anew" }).click());
     await call(2).fail();
     act(() => screen.getByRole("button", { name: "Try again" }).click());
     expect(call(3).cursor).toBeUndefined();
