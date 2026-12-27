@@ -167,7 +167,7 @@ export const pickerLabels = {
   yearly: "By the year",
   saving: (percent: string, upTo: boolean) =>
     upTo ? `Up to ${percent} less by the year` : `${percent} less by the year`,
-  periodShown: (period: "month" | "year") => `Prices by the ${period} are shown`,
+  shown: (period: "month" | "year") => `Prices by the ${period} are shown`,
   current: (otherPeriod: "month" | "year" | "once" | null) =>
     otherPeriod === "month"
       ? "Yours, by the month"
