@@ -14,7 +14,7 @@ import { useOwnState } from "../../hooks/chart-context.js";
 import { useFocusHandover } from "../../hooks/use-focus-handover.js";
 import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import type { PartProps } from "../../hooks/use-part.js";
-import { fillTemplate } from "../../lib/chart-summary.js";
+import { round } from "../../lib/chart-utils.js";
 import { limitText } from "../../lib/limit-text.js";
 import {
   isMissingValue,
@@ -44,9 +44,12 @@ export interface MissingDataChartLabels {
   pair: (first: string, second: string, rows: number, rowsText: string) => string;
   /** Default "And 3 more pairs." */
   more: (count: number, countText: string) => string;
-  /** The summary. Default "3 of 8 columns have holes in 100 rows. Phone has the most, 2.1%." */
-  summary: (holed: string, columns: string, rows: number, rowsText: string) => string;
-  most: (name: string, share: string) => string;
+  /** The summary. Default "3 of 8 columns have holes. Phone has the most, 2.1% of 100 rows." */
+  summary: (holed: number, columns: number, holedText: string, columnsText: string) => string;
+  /** One column, or `count` that have as many holes each. Default "Phone and Mail have the most, each 2.1% of 100 rows." */
+  most: (names: string, count: number, share: string, rows: number, rowsText: string) => string;
+  /** In place of more than three names. Default "5 columns". */
+  several: (count: number, countText: string) => string;
   /** Default "No column has a hole in 100 rows." */
   none: (rows: number, rowsText: string) => string;
 }
@@ -55,7 +58,7 @@ export interface MissingDataChartOwnProps<T extends object = object>
   extends Omit<ChartFigureProps, "animate" | "indexLabel" | "noValueLabel"> {
   rows: readonly T[];
   columns: readonly MissingDataColumn<T>[];
-  /** Whether a value isn't there. Default null, undefined, "" and NaN. */
+  /** Whether a value isn't there. Default null, undefined, "", NaN and a date that is none. */
   isMissing?: ((value: unknown) => boolean) | undefined;
   /** The columns as given, or the one with the most holes first. Default "data". */
   sort?: "data" | "most-missing" | undefined;
@@ -91,9 +94,11 @@ const english: MissingDataChartLabels = {
   pair: (first, second, rows, text) =>
     `${first} and ${second} are missing together in ${text} ${rowsWord(rows)}.`,
   more: (count, text) => `And ${text} more ${count === 1 ? "pair" : "pairs"}.`,
-  summary: (holed, columns, rows, text) =>
-    `${holed} of ${columns} columns have holes in ${text} ${rowsWord(rows)}.`,
-  most: (name, share) => `${name} has the most, ${share}.`,
+  summary: (holed, columns, text, all) =>
+    `${text} of ${all} ${columns === 1 ? "column" : "columns"} ${holed === 1 ? "has" : "have"} holes.`,
+  most: (names, count, share, rows, text) =>
+    `${names} ${count === 1 ? "has the most," : "have the most, each"} ${share} of ${text} ${rowsWord(rows)}.`,
+  several: (_, text) => `${text} columns`,
   none: (rows, text) => `No column has a hole in ${text} ${rowsWord(rows)}.`,
 };
 
@@ -101,10 +106,23 @@ const english: MissingDataChartLabels = {
 const STRIPS = 200;
 /** The most pairs that are written. */
 const PAIRS = 5;
-/** How strong a strip is by the share of it that is missing. The faintest is still plain to see. */
-const strength = (share: number) =>
-  share > 0.75 ? 1 : share > 0.5 ? 0.8 : share > 0.25 ? 0.65 : 0.5;
+/** How strong a strip is. The faintest is still plain to see, and the full ink is one that is missing wholly. */
 const LEVELS = [0.5, 0.65, 0.8, 1];
+const levelOf = (share: number) => (share === 1 ? 3 : share > 0.5 ? 2 : share > 0.25 ? 1 : 0);
+
+/** The strips of a column as one path for each strength. Neighbours of one strength are one block. */
+function strokes(shares: readonly number[], left: number, width: number, high: number): string[] {
+  const paths = LEVELS.map(() => "");
+  for (let from = 0, to = 1; from < shares.length; from = to++) {
+    const share = shares[from] as number;
+    if (!share) continue;
+    const level = levelOf(share);
+    while (shares[to] && levelOf(shares[to] as number) === level) to++;
+    paths[level] +=
+      `M${round(left)} ${round(from * high)}h${round(width)}V${round(to * high)}h${round(-width)}z`;
+  }
+  return paths;
+}
 
 const Chart = forwardRef<HTMLElement, Erased>(function MissingDataChart(
   {
@@ -128,8 +146,14 @@ const Chart = forwardRef<HTMLElement, Erased>(function MissingDataChart(
 ) {
   const locale = useFormatLocale(given);
   const words = { ...english, ...own } as MissingDataChartLabels;
-  // Once for a table, not for a press.
-  const data = useMemo(() => missingData(rows, columns, isMissing), [rows, columns, isMissing]);
+  // Columns written in the app's render are new each time, and a press must not count the whole table again.
+  const [kept, setKept] = useState(columns);
+  const isSame =
+    kept.length === columns.length &&
+    kept.every(({ id, value }, c) => id === columns[c]?.id && value === columns[c]?.value);
+  if (!isSame) setKept(columns);
+  const counted = isSame ? kept : columns;
+  const data = useMemo(() => missingData(rows, counted, isMissing), [rows, counted, isMissing]);
   const by = view === "together" ? "pattern" : columns.find((one) => one.id === sortRowsBy);
   const sorted =
     by === "pattern" || !by
@@ -137,7 +161,7 @@ const Chart = forwardRef<HTMLElement, Erased>(function MissingDataChart(
       : { value: by.value ?? ((row: object) => (row as Record<string, unknown>)[by.id]) };
   // biome-ignore lint/correctness/useExhaustiveDependencies: `sorted` is made anew each time, and these two say when it changes
   const strips = useMemo(
-    () => missingStrips(data.holes, missingOrder(rows, data, sorted), STRIPS),
+    () => missingStrips(data.holes, missingOrder(rows, data, sorted, isMissing), STRIPS),
     // eslint-disable-next-line -- `sorted` is made anew each time, and these two say when it changes
     [data, rows, view, sortRowsBy],
   );
@@ -164,11 +188,25 @@ const Chart = forwardRef<HTMLElement, Erased>(function MissingDataChart(
     list.current?.querySelector<HTMLElement>('[tabindex="0"]'),
   );
 
-  const holed = data.columns.filter((column) => column.missing > 0);
-  const worst = [...holed].sort((a, b) => b.missing - a.missing)[0];
-  const summaryText = worst
-    ? `${words.summary(whole.format(holed.length), whole.format(columns.length), data.total, whole.format(data.total))} ${words.most(nameOf(worst.id), shareOf(worst.missing))}`
-    : words.none(data.total, whole.format(data.total));
+  const holed = data.columns.filter((column) => column.missing > 0).length;
+  const most = Math.max(0, ...data.columns.map((column) => column.missing));
+  // Those that share the first place are named together: none of them has the most by itself.
+  const worst = data.columns.filter((column) => column.missing === most);
+  const total = whole.format(data.total);
+  const summaryText = holed
+    ? [
+        words.summary(holed, columns.length, whole.format(holed), whole.format(columns.length)),
+        words.most(
+          worst.length > 3
+            ? words.several(worst.length, whole.format(worst.length))
+            : new Intl.ListFormat(locale as string).format(worst.map(({ id }) => nameOf(id))),
+          worst.length,
+          shareOf(most),
+          data.total,
+          total,
+        ),
+      ].join(" ")
+    : words.none(data.total, total);
   const marked = pointed ?? picked;
   const heights = { sm: "h-32", md: "h-48", lg: "h-72" }[size];
   const wide = 100 / Math.max(1, columns.length);
@@ -208,14 +246,7 @@ const Chart = forwardRef<HTMLElement, Erased>(function MissingDataChart(
         >
           {order.map((c, place) => {
             const id = ids[place] as string;
-            // One path for each strength, however many rows there are.
-            const paths = LEVELS.map(() => "");
-            strips[c]?.forEach((share, strip) => {
-              if (share <= 0) return;
-              const level = LEVELS.indexOf(strength(share));
-              paths[level] +=
-                `M${place * wide + wide * 0.1} ${strip * high}h${wide * 0.8}v${high}h${-wide * 0.8}z`;
-            });
+            const paths = strokes(strips[c] ?? [], (place + 0.1) * wide, wide * 0.8, high);
             return (
               <g
                 key={id}
@@ -282,8 +313,10 @@ const Chart = forwardRef<HTMLElement, Erased>(function MissingDataChart(
                 className={cn(
                   "flex min-h-6 min-w-0 cursor-(--glowyx-cursor-action,pointer) items-center justify-between gap-2 rounded-sm border border-transparent px-1.5 text-start focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
                   column.id === marked && "bg-accent text-accent-foreground",
-                  column.id === picked &&
-                    "border-primary font-medium forced-colors:border-[Highlight]",
+                  // A border without a colour has one in forced colours.
+                  column.id === picked
+                    ? "border-primary font-medium forced-colors:border-[Highlight]"
+                    : "forced-colors:border-[Canvas]",
                 )}
                 onClick={() => setPicked(column.id === picked ? null : column.id)}
                 onFocus={() => {
@@ -334,12 +367,11 @@ const Chart = forwardRef<HTMLElement, Erased>(function MissingDataChart(
           >
             {data.together.slice(0, PAIRS).map(({ ids: [first = "", second = ""], count }) => (
               <li
-                key={fillTemplate("{a}\n{b}", { a: first, b: second })}
+                key={`${first}\n${second}`}
                 data-slot="missing-data-chart-pair"
+                suppressHydrationWarning
               >
-                <bdi data-slot="missing-data-chart-pair-text" suppressHydrationWarning>
-                  {words.pair(nameOf(first), nameOf(second), count, whole.format(count))}
-                </bdi>
+                {words.pair(nameOf(first), nameOf(second), count, whole.format(count))}
               </li>
             ))}
           </ul>

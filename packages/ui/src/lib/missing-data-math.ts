@@ -17,9 +17,12 @@ export interface MissingData {
   holes: Uint32Array[];
 }
 
-/** Not there: null, undefined, "" and what is no number. 0 and false are there. */
+/** What a value is sorted by: a day or a time by when it is, and not by the name of its weekday. */
+const sortable = (value: unknown) => (value instanceof Date ? value.getTime() : value);
+
+/** Not there: null, undefined, "", and a number or a date that is none. 0 and false are there. */
 export const isMissingValue = (value: unknown): boolean =>
-  value === null || value === undefined || value === "" || Number.isNaN(value);
+  value === null || value === undefined || value === "" || Number.isNaN(sortable(value));
 
 /** How many bits of a word are set. */
 function bits(word: number): number {
@@ -96,11 +99,15 @@ export function missingStrips(
   );
 }
 
-/** The rows in the order they are drawn: as they are, by a column's value, or those with the same holes together. */
+/**
+ * The rows in the order they are drawn: as they are, by a column's value with those that are missing last, or those with
+ * the same holes together.
+ */
 export function missingOrder<T>(
   rows: readonly T[],
   { holes }: MissingData,
   by: { value: (row: T) => unknown } | "pattern" | undefined,
+  isMissing: (value: unknown) => boolean = isMissingValue,
 ): Uint32Array {
   const order = Uint32Array.from({ length: rows.length }, (_, row) => row);
   if (!by) return order;
@@ -118,12 +125,16 @@ export function missingOrder<T>(
     });
   }
   const values = rows.map(by.value);
-  const gone = (value: unknown) => isMissingValue(value);
+  const gone = values.map((value) => Number(isMissing(value)));
+  const keys = values.map(sortable);
+  // One for all of them: made anew for each two, it took 20 s for 100,000 names.
+  const { compare } = new Intl.Collator("en", { numeric: true });
   return order.sort((a, b) => {
-    const [x, y] = [values[a], values[b]];
+    const apart = (gone[a] as number) - (gone[b] as number);
     // What is missing stands last, where it can't be told where it belongs.
-    if (gone(x) || gone(y)) return Number(gone(x)) - Number(gone(y)) || a - b;
+    if (apart || gone[a]) return apart || a - b;
+    const [x, y] = [keys[a], keys[b]];
     if (typeof x === "number" && typeof y === "number") return x - y || a - b;
-    return String(x).localeCompare(String(y), "en", { numeric: true }) || a - b;
+    return compare(String(x), String(y)) || a - b;
   });
 }

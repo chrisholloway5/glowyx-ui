@@ -13,7 +13,8 @@ const ownProps: PropDocs<MissingDataChartOwnProps> = {
   isMissing: {
     type: "(value: unknown) => boolean",
     default: 'null, undefined, "", NaN',
-    description: "Whether a value isn't there. 0 and false are there.",
+    description:
+      "Whether a value isn't there. 0 and false are there, and a date that is none is not. Write it outside the render: a new one counts the table again.",
   },
   sort: {
     type: '"data" | "most-missing"',
@@ -79,7 +80,7 @@ export default {
     {
       id: "reading",
       title: "Reading it",
-      text: "The drawing has a column for each column of the table and runs from the first row at the top to the last. Ink is a hole. With more than 200 rows one stroke stands for several, the darker the more of them are missing, and a single hole is still drawn. It fills nothing in.",
+      text: "The drawing has a column for each column of the table and runs from the first row at the top to the last. Ink is a hole. With more than 200 rows one stroke stands for several, the darker the more of them are missing: a single hole is still drawn, and the full ink is a stroke of which nothing is there. It fills nothing in.",
     },
     layoutNote(
       "The drawing is 8, 12 or 18rem high; the list of columns stands beside it, and below it in a narrow place.",

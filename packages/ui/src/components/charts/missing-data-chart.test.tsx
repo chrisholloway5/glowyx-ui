@@ -3,7 +3,6 @@ import { createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
-import { quickest } from "../../../test/quickest.js";
 import { isHole, missingData, missingOrder, missingStrips } from "../../lib/missing-data-math.js";
 import { MissingDataChart, type MissingDataChartProps } from "./missing-data-chart.js";
 
@@ -72,14 +71,29 @@ describe("missingData", () => {
     expect([...missingOrder(table, data, { value: (row) => row.a })]).toEqual([3, 0, 2, 1]);
   });
 
-  it("handles 100,000 rows by 30 columns in 100 ms", () => {
-    const rows = Array.from({ length: 100_000 }, (_, i) =>
-      Object.fromEntries(
-        Array.from({ length: 30 }, (_, c) => [`c${c}`, (i * 7 + c * 3) % 11 === 0 ? null : i]),
-      ),
-    );
+  it("reads each row and each value of 100,000 by 30 once, and counts pairs 32 rows at a time", () => {
+    // Work that is counted, and no time that is taken: a computer that has other work as well is slower.
     const wide = Array.from({ length: 30 }, (_, c) => ({ id: `c${c}` }));
-    expect(quickest(100, () => missingData(rows, wide))).toBeLessThan(100);
+    const row = Object.fromEntries(wide.map(({ id }, c) => [id, c < 2 ? null : c]));
+    let fetched = 0;
+    const rows = new Proxy(
+      Array.from({ length: 100_000 }, () => row),
+      {
+        get(all, at, own) {
+          if (typeof at === "string" && /^\d+$/.test(at)) fetched++;
+          return Reflect.get(all, at, own);
+        },
+      },
+    );
+    let asked = 0;
+    const { holes, together } = missingData(rows, wide, (value) => {
+      asked++;
+      return value === null;
+    });
+    expect(fetched).toBe(100_000);
+    expect(asked).toBe(3_000_000);
+    expect(together).toEqual([{ ids: ["c0", "c1"], count: 100_000 }]);
+    expect(holes.map((one) => one.length)).toEqual(wide.map(() => 3125));
   });
 
   it("finds a single hole in 100,000 rows in a strip of its own strength", () => {
@@ -104,6 +118,33 @@ describe("missingData", () => {
     expect([...missingOrder(rows, missingData(rows, [{ id: "a" }]), "pattern")]).toEqual([
       1, 3, 0, 2,
     ]);
+  });
+
+  it("orders days by when they are, and what the app calls missing last", () => {
+    const days = ["2026-05-05", "2026-05-08", "soon", "2026-05-04"].map((day) => ({
+      day: new Date(day),
+    }));
+    const data = missingData(days, [{ id: "day" }]);
+    // A date that is none is a hole, like a number that is none.
+    expect(data.columns).toEqual([{ id: "day", missing: 1 }]);
+    expect([...missingOrder(days, data, { value: (row) => row.day })]).toEqual([3, 0, 1, 2]);
+    const ages = [{ age: -1 }, { age: 3 }, { age: 2 }];
+    const unknown = (value: unknown) => value === -1;
+    const own = missingData(ages, [{ id: "age" }], unknown);
+    expect([...missingOrder(ages, own, { value: (row) => row.age }, unknown)]).toEqual([2, 1, 0]);
+  });
+
+  it("makes one collator for all names, and none for each two", () => {
+    const made = vi.spyOn(Intl, "Collator");
+    const compared = vi.spyOn(String.prototype, "localeCompare");
+    const rows = Array.from({ length: 200 }, (_, i) => ({ name: `Name ${(i * 7) % 200}` }));
+    const order = missingOrder(rows, missingData(rows, [{ id: "name" }]), {
+      value: (row) => row.name,
+    });
+    expect(rows[order[2] as number]?.name).toBe("Name 2");
+    expect(made).toHaveBeenCalledTimes(1);
+    expect(compared).not.toHaveBeenCalled();
+    vi.restoreAllMocks();
   });
 });
 
@@ -138,10 +179,66 @@ describe("MissingDataChart", () => {
     expect(pairs()[1]).toBe("Phone and News are missing together in 1 row.");
     expect(holes("name")).toEqual([]);
     expect(holes("phone")).toEqual(["1"]);
+    // Mail has as many as Phone: neither has the most by itself.
     const figure = screen.getByRole("figure", { name: "People" });
     expect(figure).toHaveAccessibleDescription(
-      "4 of 5 columns have holes in 4 rows. Phone has the most, 50%.",
+      "4 of 5 columns have holes. Phone and Mail have the most, each 50% of 4 rows.",
     );
+  });
+
+  it("says how many have the most: one, a few by name, or their number", () => {
+    const said = () => screen.getByRole("figure").getAttribute("aria-describedby") ?? "";
+    const text = () => document.getElementById(said())?.textContent;
+    const { rerender } = render(
+      chart({ rows: [{ name: "Ada", phone: null }], columns: columns.slice(0, 2) }),
+    );
+    expect(text()).toBe("1 of 2 columns has holes. Phone has the most, 100% of 1 row.");
+    const empty = [{ name: "" }];
+    rerender(chart({ rows: empty, columns: columns.slice(0, 3) }));
+    expect(text()).toBe(
+      "3 of 3 columns have holes. Name, Phone, and Mail have the most, each 100% of 1 row.",
+    );
+    rerender(chart({ rows: empty }));
+    expect(text()).toBe("5 of 5 columns have holes. 5 columns have the most, each 100% of 1 row.");
+    rerender(chart({ rows: empty, columns: columns.slice(0, 1) }));
+    expect(text()).toBe("1 of 1 column has holes. Name has the most, 100% of 1 row.");
+  });
+
+  it("draws the full ink only where nothing is there, and one block for strips that are alike", () => {
+    // 1,000 rows, five to a strip. One mail is there, and one phone is missing.
+    const rows = Array.from({ length: 1000 }, (_, i) => ({
+      name: "",
+      phone: i === 502 ? null : "1",
+      mail: i === 2 ? "x" : "",
+    }));
+    render(chart({ rows, columns: columns.slice(0, 3) }));
+    expect(holes("name")).toEqual(["1"]);
+    expect(holes("mail")).toEqual(["0.8", "1"]);
+    expect(holes("phone")).toEqual(["0.5"]);
+    const d = (column: string) =>
+      [...document.querySelectorAll(`g[data-column="${column}"] path`)].map((one) =>
+        one.getAttribute("d"),
+      );
+    expect(d("name")).toEqual(["M3.333 0h26.667V100h-26.667z"]);
+    expect(d("phone")).toEqual(["M36.667 50h26.667V50.5h-26.667z"]);
+    expect(d("mail")).toEqual(["M70 0h26.667V0.5h-26.667z", "M70 0.5h26.667V100h-26.667z"]);
+  });
+
+  it("counts the table once, though the app writes its columns anew in each render", () => {
+    const isMissing = vi.fn((value: unknown) => value === null);
+    const { rerender } = render(chart({ isMissing, value: null }));
+    const before = isMissing.mock.calls.length;
+    rerender(chart({ isMissing, value: "mail", columns: columns.map((one) => ({ ...one })) }));
+    expect(isMissing).toHaveBeenCalledTimes(before);
+    expect(items()[2]).toHaveAttribute("aria-pressed", "true");
+    // Another name is written, and another way to read a column counts anew.
+    rerender(
+      chart({ isMissing, columns: columns.map((one) => ({ ...one, label: `${one.label}!` })) }),
+    );
+    expect(items()[1]).toHaveAccessibleName(/^Phone!/);
+    expect(isMissing).toHaveBeenCalledTimes(before);
+    rerender(chart({ isMissing, columns: columns.map((one) => ({ ...one, value: () => null })) }));
+    expect(items()[0]).toHaveTextContent("100%");
   });
 
   it("never reads a share as none or all when it isn't", () => {
