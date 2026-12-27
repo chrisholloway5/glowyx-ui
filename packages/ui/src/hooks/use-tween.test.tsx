@@ -169,6 +169,23 @@ describe("useTween", () => {
     expect(onDone).toHaveBeenCalledExactlyOnceWith(100);
     rerender({ value: 100, duration: 400, easing: linear, onDone });
     expect(result.current).toBe(100);
+    expect(onDone).toHaveBeenCalledTimes(1);
+  });
+
+  it("never draws an old number for a jump, nor counts from one that isn't finite", () => {
+    const wrong: number[][] = [];
+    const { rerender } = renderHook(
+      ({ value, jump }: Props) => {
+        const shown = useTween(value, { jump, easing: linear });
+        if (!Object.is(shown, value)) wrong.push([value, shown]);
+      },
+      { initialProps: { value: 0, jump: true } as Props },
+    );
+    rerender({ value: 100, jump: true });
+    rerender({ value: Number.POSITIVE_INFINITY });
+    rerender({ value: 5 });
+    expect(frames.pending()).toBe(0);
+    expect(wrong).toEqual([]);
   });
 
   it("keeps the easing and the duration of the way under way", () => {

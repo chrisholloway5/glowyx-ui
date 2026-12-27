@@ -21,16 +21,17 @@ const easeOut = (time: number) => 1 - (1 - time) ** 3;
  * A number on its way to `value`, for charts, meters and sums. The first render has the value at once:
  * a page never begins by counting up. A new value in the middle starts from what is shown.
  *
- * It jumps there for people who asked for less motion, on a server, with `jump`, and to a value that
- * isn't finite.
+ * It jumps there for people who asked for less motion, on a server, with `jump`, and to or from a value
+ * that isn't finite.
  */
 export function useTween(
   value: number,
   { duration = 400, easing = easeOut, jump = false, onDone }: UseTweenOptions = {},
 ): number {
   const isStill = useReducedMotion();
-  const isAtOnce = jump || isStill || !(duration > 0) || !Number.isFinite(value);
   const [shown, setShown] = useState(value);
+  // There is no way to a value that isn't finite, nor from one.
+  const isAtOnce = jump || isStill || !(duration > 0) || !Number.isFinite(value - shown);
   /** The same without waiting for a render. */
   const now = useRef(value);
   const isOnWay = useRef(false);
@@ -53,7 +54,7 @@ export function useTween(
       if (isOnWay.current) arrive();
       return;
     }
-    if (isAtOnce || !Number.isFinite(from)) return arrive();
+    if (isAtOnce) return arrive();
 
     isOnWay.current = true;
     const { duration, easing } = wayOf();
