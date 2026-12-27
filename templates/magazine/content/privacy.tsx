@@ -26,7 +26,7 @@ export const privacy = {
   ],
   summary: [
     { text: "This website sets no cookies and counts nobody.", part: "website" },
-    { text: "What you search for stays in your browser.", part: "search" },
+    { text: "The search of the archive runs in your browser.", part: "search" },
     {
       text: "We keep your address for the letters that you chose, and for nothing else.",
       part: "letters",
@@ -50,16 +50,16 @@ export const privacy = {
       clauses: [
         "This website sets no cookies, counts nobody, and loads its pictures and typefaces from our own server.",
         "Our server learns the address of your connection, the page that you ask for and the time, as every server does. It keeps them for seven days, to find faults and attacks.",
-        "If you choose day or night, your browser remembers it for this website.",
+        "Whether its pages are light or dark follows your device. Nothing is stored for that.",
       ],
     },
     {
       id: "search",
       title: "When you search the archive",
-      note: "The search runs on your device.",
+      note: "The search runs on your device. The words also stand in the address.",
       clauses: [
-        "Your browser loads the words of all pieces and looks through them itself. We never learn what you were looking for.",
-        "The words stand in the address of the page, so that you can come back to them or send them to somebody.",
+        "Your browser loads the words of all pieces and looks through them itself. While you type, nothing of that is sent to us.",
+        "The words also stand in the address of the page, so that you can come back to them or send them to somebody. Whoever opens that address asks our server for it, and so do you if you load the page anew. Then it is noted there like any other address, for seven days.",
       ],
     },
     {
