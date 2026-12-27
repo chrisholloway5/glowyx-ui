@@ -5,14 +5,15 @@ import {
   type ComponentPropsWithoutRef,
   type FormEvent,
   forwardRef,
+  type MutableRefObject,
   type ReactElement,
   type ReactNode,
   type RefObject,
+  useEffect,
   useId,
   useRef,
   useState,
 } from "react";
-import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { Alert, AlertDescription } from "./alert.js";
 import { Button } from "./button.js";
 import {
@@ -157,15 +158,20 @@ export const ChangeReasonDialog = forwardRef<HTMLDivElement, ChangeReasonDialogP
     const open = openProp ?? ownOpen;
     const actions = useRef<Actions | null>(null);
     const form = useRef<HTMLFormElement>(null);
-    /** Set while the answer is on its way. */
-    const busy = useRef(false);
-    const hold = useStableCallback((next: boolean) => {
-      busy.current = next;
-    });
-    const isBusy = useStableCallback(() => busy.current);
+    /** Set while the answer is on its way: one for each time it is sent. */
+    const work = useRef<object | null>(null);
     // Each opening starts anew, also one that comes while the last is still fading.
     const [opening, setOpening] = useState({ open, count: 0 });
     if (opening.open !== open) setOpening({ open, count: opening.count + (open ? 1 : 0) });
+
+    // Closed or gone while the answer was on its way: it is about an opening that is over.
+    // biome-ignore lint/correctness/useExhaustiveDependencies: closing it ends what the opening began
+    useEffect(
+      () => () => {
+        work.current = null;
+      },
+      [open],
+    );
 
     return (
       <Dialog
@@ -173,7 +179,7 @@ export const ChangeReasonDialog = forwardRef<HTMLDivElement, ChangeReasonDialogP
         actionsRef={actions}
         onOpenChange={(next, details) => {
           // Closing it now would look as if that had been stopped.
-          if (!next && busy.current) {
+          if (!next && work.current) {
             details.cancel();
             return;
           }
@@ -193,7 +199,7 @@ export const ChangeReasonDialog = forwardRef<HTMLDivElement, ChangeReasonDialogP
           <ReasonForm
             key={opening.count}
             {...{ changes, reasons, minLength, lastReason, title, description, labels }}
-            {...{ onConfirm, hold, isBusy, form }}
+            {...{ onConfirm, open, work, form }}
             close={() => actions.current?.close()}
           />
         </DialogContent>
@@ -204,8 +210,8 @@ export const ChangeReasonDialog = forwardRef<HTMLDivElement, ChangeReasonDialogP
 
 interface ReasonFormProps extends QuestionOptions {
   onConfirm: ((reason: ChangeReason) => unknown) | undefined;
-  hold: (busy: boolean) => void;
-  isBusy: () => boolean;
+  open: boolean;
+  work: MutableRefObject<object | null>;
   form: RefObject<HTMLFormElement | null>;
   close: () => void;
 }
@@ -228,8 +234,8 @@ function ReasonForm({
   description,
   labels,
   onConfirm,
-  hold,
-  isBusy,
+  open,
+  work,
   form,
   close,
 }: ReasonFormProps) {
@@ -256,7 +262,8 @@ function ReasonForm({
     event.preventDefault();
     // React hands it on to a form around the trigger, although the dialog isn't in it.
     event.stopPropagation();
-    if (isBusy()) return;
+    // It can still be pressed while it fades.
+    if (!open || work.current) return;
     const wrong = problem();
     setMissing(wrong);
     if (wrong) {
@@ -266,15 +273,19 @@ function ReasonForm({
       return;
     }
     setFailure(null);
+    const own = {};
+    // eslint-disable-next-line -- it is made to be changed, and nothing drawn depends on it
+    work.current = own;
     try {
       const result = onConfirm?.({ ...(chosen ? { reason: chosen.id } : {}), text: text.trim() });
-      hold(true);
       setPending(true);
       await result;
-      hold(false);
+      if (work.current !== own) return;
+      work.current = null;
       close();
     } catch (error) {
-      hold(false);
+      if (work.current !== own) return;
+      work.current = null;
       failures.current += 1;
       const message = error instanceof Error ? error.message : error;
       setFailure({
@@ -287,7 +298,15 @@ function ReasonForm({
   }
 
   const errorId = `${id}error`;
+  /** What is missing, beside what it is about. */
+  const missingAt = (at: "reason" | "text") =>
+    missing?.at === at && (
+      <p id={errorId} data-slot="change-reason-missing" className="text-destructive text-sm">
+        {missing.message}
+      </p>
+    );
   return (
+    // eslint-disable-next-line -- as above
     <form
       ref={form as RefObject<HTMLFormElement>}
       noValidate
@@ -358,6 +377,7 @@ function ReasonForm({
           ))}
         </RadioGroup>
       )}
+      {missingAt("reason")}
       <div data-slot="change-reason-field" className="flex min-w-0 flex-col gap-1.5">
         <label htmlFor={`${id}text`} data-slot="change-reason-text-label" className="text-sm">
           {words.text}
@@ -376,6 +396,7 @@ function ReasonForm({
             setMissing(null);
           }}
         />
+        {missingAt("text")}
       </div>
       {lastReason && (
         <Button
@@ -395,11 +416,6 @@ function ReasonForm({
         >
           {words.last}
         </Button>
-      )}
-      {missing && (
-        <p id={errorId} data-slot="change-reason-missing" className="text-destructive text-sm">
-          {missing.message}
-        </p>
       )}
       {failure && (
         // A new one each time, so that the same words are read again.
@@ -431,12 +447,22 @@ export interface AskReasonOptions
 
 /** One question after the other, so that no two stand on each other. */
 let queue: Promise<unknown> = Promise.resolve();
+/** The questions with an id that have no answer yet, also those that still wait in the queue. */
+const asked = new Map<string, Promise<ChangeReason | null>>();
 
 /**
  * Asks why in one line of code: resolves with the reason once `onConfirm` has gone well, and with
  * `null` when somebody gives up. It never rejects. It needs a `<DialogHost />` in the app.
  */
-export function askReason({ id, signal, host, ...options }: AskReasonOptions) {
+export function askReason({
+  id,
+  signal,
+  host,
+  ...options
+}: AskReasonOptions): Promise<ChangeReason | null> {
+  const key = id === undefined ? "" : `${host ?? "default"} ${id}`;
+  const same = asked.get(key);
+  if (same) return same;
   const answer = queue.then(async (): Promise<ChangeReason | null> => {
     const { onConfirm, ...question } = options;
     let said: ChangeReason | null = null;
@@ -456,6 +482,10 @@ export function askReason({ id, signal, host, ...options }: AskReasonOptions) {
     );
     return said;
   });
-  queue = answer.catch(() => {});
+  const forget = () => {
+    if (key) asked.delete(key);
+  };
+  if (key) asked.set(key, answer);
+  queue = answer.then(forget, forget);
   return answer;
 }

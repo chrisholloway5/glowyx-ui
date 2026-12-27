@@ -42,7 +42,11 @@ const ownProps: PropDocs<ChangeReasonDialogOwnProps> = {
 };
 
 const callOptions: PropDocs<Omit<AskReasonOptions, keyof ChangeReasonDialogOwnProps>> = {
-  id: { type: "string", description: "Asking again with this id shows no second dialog." },
+  id: {
+    type: "string",
+    description:
+      "While it has no answer, asking again with this id shows no second dialog: both get the answer.",
+  },
   signal: { type: "AbortSignal", description: "Closes the dialog, as when the record has gone." },
   host: { type: "string", default: '"default"', description: "The name of the DialogHost." },
 };
