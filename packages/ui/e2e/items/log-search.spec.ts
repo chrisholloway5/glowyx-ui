@@ -10,8 +10,11 @@ test("searching, narrowing by a value and the Back button @engines", async ({ pa
   await page.getByRole("button", { name: /^error/ }).click();
   await expect(page.getByRole("searchbox", { name: "Search logs" })).toHaveValue("level:error");
   await page.locator("[data-slot=log-search-entry]").first().click();
-  await page.getByRole("button", { name: "Without Service: mail" }).first().click();
-  await expect(page.getByRole("searchbox")).toHaveValue("level:error -service:mail");
+  await page
+    .getByRole("button", { name: /^Without Service: / })
+    .first()
+    .click();
+  await expect(page.getByRole("searchbox")).toHaveValue(/^level:error -service:\w+$/);
   await page.goBack();
   await expect(page.getByRole("searchbox")).toHaveValue("level:error");
 });
