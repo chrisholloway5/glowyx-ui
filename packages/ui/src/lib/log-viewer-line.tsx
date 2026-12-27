@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "cn";
-import { type ReactNode, useState } from "react";
+import type { ReactNode } from "react";
 import type { LogEntry, LogLevel } from "./log-viewer-data.js";
 import { type AnsiSpan, ansiStyle, parseAnsi } from "./parse-ansi.js";
 
@@ -56,6 +56,9 @@ export interface LogLineProps {
   ansi: boolean;
   open: boolean;
   onOpen: (open: boolean) => void;
+  /** Whether its details show, and the change of that. */
+  detailed: boolean;
+  onDetail: (detailed: boolean) => void;
   detail: ((entry: LogEntry) => ReactNode) | undefined;
   words: LineWords;
 }
@@ -68,7 +71,7 @@ const levelClasses: Record<LogLevel, string> = {
 };
 
 const press =
-  "min-h-6 shrink-0 cursor-pointer rounded-sm px-1.5 font-sans text-primary text-xs underline underline-offset-4 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring";
+  "min-h-6 shrink-0 cursor-(--glowyx-cursor-action,pointer) rounded-sm px-1.5 font-sans text-primary text-xs underline underline-offset-4 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring";
 
 /** The pieces of the text up to `end`, cut where a hit begins or ends. */
 function pieces({ spans }: LineText, props: LogLineProps, end: number) {
@@ -122,7 +125,7 @@ function pieces({ spans }: LineText, props: LogLineProps, end: number) {
 
 export function LogLine(props: LogLineProps) {
   const { entry, hits, current, clock, number, wrap, open, onOpen, detail, words } = props;
-  const [detailed, setDetailed] = useState(false);
+  const { detailed, onDetail } = props;
   const text = lineText(entry);
   const { plain } = text;
   const broken = plain.indexOf("\n");
@@ -192,7 +195,7 @@ export function LogLine(props: LogLineProps) {
             type="button"
             aria-expanded={detailed}
             className={press}
-            onClick={() => setDetailed(!detailed)}
+            onClick={() => onDetail(!detailed)}
           >
             {words.details}
           </button>

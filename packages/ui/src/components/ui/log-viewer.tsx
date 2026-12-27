@@ -262,6 +262,13 @@ export const LogViewer = forwardRef<HTMLElement, LogViewerProps>(function LogVie
   };
 
   const [open, setOpen] = useState<ReadonlySet<string>>(new Set());
+  const toggle = (key: string, on: boolean) =>
+    setOpen((was) => {
+      const set = new Set(was);
+      if (on) set.add(key);
+      else set.delete(key);
+      return set;
+    });
   const older = useAsyncAction(async () => onLoadOlder?.());
 
   const clock = useMemo(
@@ -389,14 +396,9 @@ export const LogViewer = forwardRef<HTMLElement, LogViewerProps>(function LogVie
                         wrap={wrap}
                         ansi={ansi}
                         open={open.has(entry.id)}
-                        onOpen={(next) =>
-                          setOpen((was) => {
-                            const set = new Set(was);
-                            if (next) set.add(entry.id);
-                            else set.delete(entry.id);
-                            return set;
-                          })
-                        }
+                        onOpen={(next) => toggle(entry.id, next)}
+                        detailed={open.has(`details of ${entry.id}`)}
+                        onDetail={(next) => toggle(`details of ${entry.id}`, next)}
                         detail={renderDetail}
                         words={lineWords}
                       />
