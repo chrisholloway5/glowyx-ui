@@ -41,6 +41,13 @@ const rows = () => screen.getAllByRole("listitem").filter((li) => li.hasAttribut
 const sentence = (i: number) =>
   rows()[i]?.querySelector("[data-slot=approval-chain-sentence]")?.textContent;
 const status = (i: number) => rows()[i]?.getAttribute("data-status");
+const spoken = () =>
+  screen
+    .getAllByRole("status")
+    .map((region) => region.textContent)
+    .join("");
+/** Longer than an announcement takes. */
+const pause = () => new Promise((done) => setTimeout(done, 700));
 const approve = () => screen.getByRole("button", { name: "Approve step 2, Finance" });
 
 /** The second step with others in it. */
@@ -56,6 +63,21 @@ function Live({ send }: { send: (done: () => void) => unknown }) {
       <input aria-label="Other" />
       <ApprovalChain steps={shown} self="ben" onDecide={() => send(done)} {...props} />
     </>
+  );
+}
+
+/** A step that waits for one more once Ben has decided. */
+function Both() {
+  const [people, setPeople] = useState([person("ben", "Ben"), person("cleo", "Cleo")]);
+  const done = [person("ben", "Ben", "yes"), person("cleo", "Cleo")];
+  return (
+    <ApprovalChain
+      steps={[{ id: "finance", title: "Finance", need: "all", people }]}
+      self="ben"
+      onDecide={async () => setPeople(done)}
+      decisionLabels={{ yes: "OK", decided: (decision, subject) => `${decision}: ${subject}` }}
+      {...props}
+    />
   );
 }
 
@@ -145,13 +167,15 @@ describe("ApprovalChain", () => {
     expect(screen.getByText("Everyone in this step is away")).toBeVisible();
   });
 
-  it("marks an overdue step with a word", () => {
-    const { rerender } = render(<ApprovalChain steps={steps} {...props} />);
+  it("marks the open step with a word from the day after it was due, and no later step", () => {
+    const due = steps.map((step) => ({ ...step, due: "2026-05-04" }));
+    vi.setSystemTime("2026-05-04T23:59:00Z");
+    const { rerender } = render(<ApprovalChain steps={due} {...props} />);
     expect(screen.queryByText("overdue")).not.toBeInTheDocument();
     vi.setSystemTime("2026-05-05T00:00:00Z");
-    rerender(<ApprovalChain key="later" steps={steps} {...props} />);
+    rerender(<ApprovalChain key="later" steps={due} {...props} />);
     expect(screen.getByText("overdue")).toBeVisible();
-    expect(rows()[1]).toHaveAttribute("data-overdue", "");
+    expect(rows().map((row) => row.hasAttribute("data-overdue"))).toEqual([false, true, false]);
   });
 
   it("shows the decision box only for self in the open step", () => {
@@ -185,11 +209,76 @@ describe("ApprovalChain", () => {
     render(<Live send={async (done) => done()} />);
     await userEvent.click(approve());
     expect(rows()[2]).toHaveFocus();
-    await vi.waitFor(() =>
-      expect(screen.getAllByRole("status").map((region) => region.textContent)).toContain(
-        "done: step 2, Finance",
-      ),
+    await vi.waitFor(() => expect(spoken()).toBe("You approved step 2, Finance"));
+  });
+
+  it("says what you did, not that the step is done while it waits for others", async () => {
+    render(<Both />);
+    await userEvent.click(screen.getByRole("button", { name: "OK step 1, Finance" }));
+    expect(rows()[0]).toHaveFocus();
+    await vi.waitFor(() => expect(spoken()).toBe("yes: step 1, Finance"));
+  });
+
+  it("says a decision once when the app changes the steps later", async () => {
+    const { rerender } = render(
+      <ApprovalChain steps={steps} self="ben" onDecide={async () => {}} {...props} />,
     );
+    await userEvent.click(approve());
+    expect(screen.getByText("You approved step 2, Finance").closest("p")).toHaveFocus();
+    rerender(
+      <ApprovalChain
+        steps={withFinance(person("ben", "Ben", "yes"))}
+        self="ben"
+        onDecide={async () => {}}
+        {...props}
+      />,
+    );
+    expect(rows()[2]).toHaveFocus();
+    await pause();
+    expect(spoken()).toBe("");
+  });
+
+  it("keeps the focus when somebody else decides while you write", async () => {
+    const chain = (cleo: ApprovalPerson["state"]) => (
+      <ApprovalChain
+        steps={withFinance(person("ben", "Ben"), person("cleo", "Cleo", cleo))}
+        self="ben"
+        onDecide={vi.fn()}
+        {...props}
+      />
+    );
+    const { rerender } = render(chain("waiting"));
+    await userEvent.click(screen.getByRole("button", { name: "Refuse step 2, Finance" }));
+    rerender(chain("yes"));
+    expect(rows()[2]).toHaveFocus();
+  });
+
+  it("leaves the focus on another button of the chain", async () => {
+    let finish!: () => void;
+    const chain = (ben: ApprovalPerson["state"]) => (
+      <ApprovalChain
+        steps={steps.map((step) =>
+          step.id === "finance"
+            ? { ...step, need: "all", people: [person("ben", "Ben", ben), person("cleo", "Cleo")] }
+            : step,
+        )}
+        self="ben"
+        onRemind={vi.fn()}
+        onDecide={() =>
+          new Promise<void>((resolve) => {
+            finish = resolve;
+          })
+        }
+        {...props}
+      />
+    );
+    const { rerender } = render(chain("waiting"));
+    await userEvent.click(approve());
+    const remind = screen.getByRole("button", { name: "Remind Cleo" });
+    act(() => remind.focus());
+    await act(async () => finish());
+    rerender(chain("yes"));
+    expect(remind).toHaveFocus();
   });
 
   it("leaves the focus alone when somebody has gone on meanwhile", async () => {
@@ -218,6 +307,51 @@ describe("ApprovalChain", () => {
     expect(onRemind).toHaveBeenCalledWith(steps[1], ["cleo", "dov"]);
     expect(within(rows()[1] as HTMLElement).getByText("Reminded Cleo and Dov")).toBeVisible();
     expect(remind).toHaveFocus();
+    await vi.waitFor(() => expect(spoken()).toBe("Reminded Cleo and Dov"));
+  });
+
+  it("can remind somebody who came later, and doesn't say that it has", async () => {
+    const onRemind = vi.fn(async () => {});
+    const chain = (...people: ApprovalPerson[]) => (
+      <ApprovalChain steps={withFinance(...people)} onRemind={onRemind} {...props} />
+    );
+    const { rerender } = render(chain(person("cleo", "Cleo")));
+    await userEvent.click(screen.getByRole("button", { name: "Remind Cleo" }));
+    rerender(chain(person("cleo", "Cleo"), person("dov", "Dov")));
+    expect(screen.getByText("Reminded Cleo", { selector: "span" })).toBeVisible();
+    await userEvent.click(screen.getByRole("button", { name: "Remind Cleo and Dov" }));
+    expect(onRemind).toHaveBeenCalledTimes(2);
+  });
+
+  it("shows the words of a reminder that failed, and lets you try again", async () => {
+    const onRemind = vi.fn(() => Promise.reject(new Error("No mail today.")));
+    render(<ApprovalChain steps={steps} onRemind={onRemind} {...props} />);
+    const remind = screen.getByRole("button", { name: "Remind Ben, Cleo, and Dov" });
+    await userEvent.click(remind);
+    expect(screen.getByRole("alert")).toHaveTextContent("No mail today.");
+    await userEvent.click(remind);
+    expect(onRemind).toHaveBeenCalledTimes(2);
+  });
+
+  it("gives the focus of Remind to the next step when nobody is awaited any more", async () => {
+    const chain = (ben: ApprovalPerson["state"]) => (
+      <ApprovalChain
+        steps={withFinance(person("ben", "Ben", ben))}
+        onRemind={async () => {}}
+        {...props}
+      />
+    );
+    const { rerender } = render(chain("waiting"));
+    await userEvent.click(screen.getByRole("button", { name: "Remind Ben" }));
+    rerender(chain("yes"));
+    expect(rows()[2]).toHaveFocus();
+  });
+
+  it("has the state of the whole for styles", () => {
+    const { container, rerender } = render(<ApprovalChain steps={steps} {...props} />);
+    expect(container.firstElementChild).toHaveAttribute("data-state", "running");
+    rerender(<ApprovalChain steps={steps} self="ben" {...props} />);
+    expect(container.firstElementChild).toHaveAttribute("data-state", "mine");
   });
 
   it("says why earlier approvals don't count", () => {
@@ -232,6 +366,25 @@ describe("ApprovalChain", () => {
     expect(container).toBeEmptyDOMElement();
     rerender(<ApprovalActions steps={steps} self="ben" onDecide={vi.fn()} />);
     expect(approve()).toBeInTheDocument();
+  });
+
+  it("alone, keeps saying what you decided until it is your turn again", async () => {
+    const box = (ben: ApprovalPerson["state"]) => (
+      <ApprovalActions
+        steps={withFinance(person("ben", "Ben", ben))}
+        self="ben"
+        onDecide={async () => {}}
+      />
+    );
+    const { container, rerender } = render(box("waiting"));
+    await userEvent.click(approve());
+    rerender(box("yes"));
+    expect(screen.getByText("You approved step 2, Finance").closest("p")).toHaveFocus();
+    rerender(box("waiting"));
+    expect(approve()).toBeVisible();
+    // Taken away by somebody else: there is nothing of yours to say.
+    rerender(box("yes"));
+    expect(container).toBeEmptyDOMElement();
   });
 
   it("merges className last and forwards ref", () => {

@@ -11,18 +11,11 @@ import {
   Undo2Icon,
   XIcon,
 } from "lucide-react";
-import {
-  type ComponentPropsWithoutRef,
-  type ForwardedRef,
-  forwardRef,
-  type ReactNode,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import { type ForwardedRef, forwardRef, type ReactNode, useEffect, useRef, useState } from "react";
 import { useAnnounce } from "../../hooks/use-announce.js";
 import { useAsyncAction } from "../../hooks/use-async-action.js";
 import { useDateSettings } from "../../hooks/use-date-settings.js";
+import { useFocusHandover } from "../../hooks/use-focus-handover.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { useNow } from "../../hooks/use-now.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
@@ -34,11 +27,14 @@ import {
   approvalChainLabels,
   dayOf,
   factsOf,
-  initials,
+  isAway,
+  markTones,
   readSteps,
+  stateOf,
   today,
   turnOf,
 } from "../../lib/approval-steps.js";
+import { initialsOf } from "../../lib/avatar-initials.js";
 import type { InstantLike, TimeZoneId } from "../../lib/time-zone.js";
 import { Avatar, AvatarFallback, AvatarImage } from "./avatar.js";
 import { Button } from "./button.js";
@@ -47,6 +43,7 @@ import {
   type DecisionAnswer,
   DecisionBox,
   type DecisionBoxLabels,
+  decisionBoxLabels,
 } from "./decision-box.js";
 import { RelativeTime } from "./relative-time.js";
 
@@ -71,26 +68,49 @@ export interface ApprovalActionsOwnProps {
 }
 
 export type ApprovalActionsProps = Omit<
-  ComponentPropsWithoutRef<"div">,
+  PartProps<"div">,
   keyof ApprovalActionsOwnProps | "children"
 > &
   ApprovalActionsOwnProps;
 
-/** The DecisionBox of the open step alone, for a page's foot. It draws nothing when it isn't your turn. */
+/**
+ * The DecisionBox of the open step alone, for a page's foot. It draws nothing when it isn't your turn,
+ * but for what you have just decided.
+ */
 export const ApprovalActions = forwardRef<HTMLDivElement, ApprovalActionsProps>(
   function ApprovalActions({ steps, self, onDecide, size, labels, decisionLabels, ...props }, ref) {
     const turn = turnOf(steps, self);
-    if (!turn || !onDecide) return null;
+    // One's own decision takes the turn away. The box stays to say it, until there is another turn.
+    const [mine, setMine] = useState<{ turn: typeof turn; gone: boolean; round: number }>({
+      turn: null,
+      gone: false,
+      round: 0,
+    });
+    if (mine.turn && !turn && !mine.gone) setMine({ ...mine, gone: true });
+    const again = turn?.step.id === mine.turn?.step.id;
+    // The same step once more, such as after a send back, begins anew.
+    if (mine.turn && turn && (mine.gone || !again))
+      setMine({ turn: null, gone: false, round: mine.round + (again ? 1 : 0) });
+    const shown = turn ?? mine.turn;
+    if (!shown || !onDecide) return null;
     const words = { ...approvalChainLabels, ...labels };
     return (
       <DecisionBox
         ref={ref}
-        key={turn.step.id}
+        key={mine.round}
         data-slot="approval-actions"
         size={size}
         labels={decisionLabels}
-        subject={words.subject(turn.number, turn.step.title)}
-        onDecide={(decision, answer) => onDecide(decision, { ...answer, step: turn.step })}
+        subject={words.subject(shown.number, shown.step.title)}
+        onDecide={async (decision, answer) => {
+          setMine((last) => ({ ...last, turn: shown }));
+          try {
+            await onDecide(decision, { ...answer, step: shown.step });
+          } catch (error) {
+            setMine((last) => ({ ...last, turn: null, gone: false }));
+            throw error;
+          }
+        }}
         {...props}
       />
     );
@@ -115,13 +135,13 @@ export interface ApprovalChainOwnProps extends ApprovalActionsOwnProps {
 export type ApprovalChainProps = Omit<PartProps<"div">, keyof ApprovalChainOwnProps | "children"> &
   ApprovalChainOwnProps;
 
-const marks: Record<ApprovalStepStatus, [LucideIcon, string]> = {
-  done: [CheckIcon, "border-success bg-success text-success-foreground"],
-  open: [ArrowRightIcon, "border-primary text-primary [&>svg]:rtl:-scale-x-100"],
-  later: [ClockIcon, "border-input border-dashed text-muted-foreground"],
-  refused: [XIcon, "border-destructive bg-destructive text-destructive-foreground"],
-  back: [Undo2Icon, "border-warning bg-warning text-warning-foreground [&>svg]:rtl:-scale-x-100"],
-  skipped: [MinusIcon, "border-input border-dashed text-muted-foreground"],
+const marks: Record<ApprovalStepStatus, LucideIcon> = {
+  done: CheckIcon,
+  open: ArrowRightIcon,
+  later: ClockIcon,
+  refused: XIcon,
+  back: Undo2Icon,
+  skipped: MinusIcon,
 };
 
 const sizes = { sm: "text-[0.8125rem]/5", md: "text-sm", lg: "text-base" };
@@ -141,12 +161,11 @@ function Remind({
   words: ApprovalChainLabels;
   announce: (message: string) => void;
 }) {
-  const [sent, setSent] = useState(false);
+  /** Whom it has reminded. Somebody who comes later can be reminded too. */
+  const [sent, setSent] = useState<{ ids: string[]; names: string } | null>(null);
+  const ids = people.map((person) => person.id);
   const action = useAsyncAction(async () => {
-    await onRemind(
-      step,
-      people.map((person) => person.id),
-    );
+    await onRemind(step, ids);
   });
   return (
     <div data-slot="approval-chain-remind" className="flex flex-wrap items-center gap-2">
@@ -154,13 +173,13 @@ function Remind({
         size="sm"
         variant="outline"
         loading={action.pending}
-        disabled={sent}
+        disabled={ids.every((id) => sent?.ids.includes(id))}
         focusableWhenDisabled
         aria-label={words.remindWho(names)}
         onClick={async () => {
           const result = await action.run();
           if (!result.ok) return;
-          setSent(true);
+          setSent({ ids: [...(sent?.ids ?? []), ...ids], names });
           announce(words.reminded(names));
         }}
       >
@@ -168,7 +187,7 @@ function Remind({
       </Button>
       {sent && (
         <span data-slot="approval-chain-text" className="text-muted-foreground">
-          {words.reminded(names)}
+          {words.reminded(sent.names)}
         </span>
       )}
       {action.error !== null && (
@@ -214,12 +233,15 @@ export const ApprovalChain = forwardRef<HTMLDivElement, ApprovalChainProps>(func
   const turn = turnOf(steps, self);
   const list = new Intl.ListFormat(locale, { type: "conjunction" });
 
-  // The one that was just decided about, until the app has taken the box away.
-  const decided = useRef<{ step: string; decision: Decision; ok: boolean } | null>(null);
+  // What was just decided, until the app has taken the box away.
+  const decided = useRef<{ step: string; words: string; ok: boolean; said: boolean } | null>(null);
   const [, setSettled] = useState(0);
   const decide = onDecide
     ? async (decision: Decision, answer: ApprovalDecision) => {
-        decided.current = { step: answer.step.id, decision, ok: false };
+        const { step } = answer;
+        const subject = words.subject(turn?.number ?? 0, step.title);
+        const said = { ...decisionBoxLabels, ...decisionLabels }.decided(decision, subject);
+        decided.current = { step: step.id, words: said, ok: false, said: false };
         try {
           await onDecide(decision, answer);
         } catch (error) {
@@ -231,42 +253,27 @@ export const ApprovalChain = forwardRef<HTMLDivElement, ApprovalChainProps>(func
       }
     : undefined;
 
-  useEffect(() => {
-    const last = decided.current;
-    if (!last?.ok || turn?.step.id === last.step) return;
-    decided.current = null;
-    const box = root.current;
-    if (!box) return;
-    const number = steps.findIndex((step) => step.id === last.step);
-    const boxWords = decisionLabels?.decided;
-    const subject = words.subject(number + 1, steps[number]?.title);
-    announce(
-      boxWords
-        ? boxWords(last.decision, subject)
-        : `${words.status(last.decision === "yes" ? "done" : last.decision === "no" ? "refused" : "back")}: ${subject}`,
+  /** The step that had its turn last. */
+  const lastOpen = useRef<string | undefined>(undefined);
+  // The box goes with the turn, and Remind with those who wait: the step that comes next takes the focus.
+  useFocusHandover(root, steps, () => {
+    const next = steps[open]?.id ?? lastOpen.current;
+    return [...(root.current?.querySelectorAll<HTMLElement>("[data-step]") ?? [])].find(
+      (row) => row.dataset.step === next,
     );
-    const next = steps[open]?.id ?? last.step;
-    const active = box.ownerDocument.activeElement;
-    // Not from somewhere else, where somebody has gone to meanwhile.
-    if (active && active !== box.ownerDocument.body && !box.contains(active)) return;
-    [...box.querySelectorAll<HTMLElement>("[data-step]")]
-      .find((row) => row.dataset.step === next)
-      ?.focus();
+  });
+  useEffect(() => {
+    lastOpen.current = steps[open]?.id ?? lastOpen.current;
+    const last = decided.current;
+    if (!last?.ok) return;
+    // While the box stands, it says by itself what was decided.
+    if (turn?.step.id === last.step) last.said = true;
+    else {
+      if (!last.said) announce(last.words);
+      decided.current = null;
+    }
   });
 
-  const isRefused = statuses.includes("refused");
-  const isBack = statuses.includes("back");
-  const state = isRefused
-    ? "refused"
-    : isBack
-      ? "back"
-      : steps.length > 0 && open < 0
-        ? "done"
-        : turn
-          ? "mine"
-          : steps.every((step) => step.people.every((person) => person.state === "waiting"))
-            ? "waiting"
-            : "running";
   const todayIs = time === null ? null : today(time, timeZone);
   const horizontal = orientation === "horizontal";
 
@@ -310,7 +317,7 @@ export const ApprovalChain = forwardRef<HTMLDivElement, ApprovalChainProps>(func
           >
             {steps.map((step, i) => {
               const status = statuses[i] as ApprovalStepStatus;
-              const [Icon, tone] = marks[status];
+              const Icon = marks[status];
               const overdue =
                 status === "open" &&
                 step.due !== undefined &&
@@ -322,7 +329,6 @@ export const ApprovalChain = forwardRef<HTMLDivElement, ApprovalChainProps>(func
                 (person) => person.state === "waiting" && person.id !== self,
               );
               const names = list.format(waiting.map((person) => person.name));
-              const away = count > 0 && step.people.every((p) => p.state === "away" && !p.standIn);
               return (
                 <li
                   key={step.id}
@@ -354,7 +360,7 @@ export const ApprovalChain = forwardRef<HTMLDivElement, ApprovalChainProps>(func
                     data-slot="approval-chain-mark"
                     className={cn(
                       "flex size-6 shrink-0 items-center justify-center rounded-full border-2 bg-card [print-color-adjust:exact] [&>svg]:size-3.5",
-                      tone,
+                      markTones[status],
                     )}
                   >
                     <Icon />
@@ -392,7 +398,7 @@ export const ApprovalChain = forwardRef<HTMLDivElement, ApprovalChainProps>(func
                         </span>
                       )}
                     </p>
-                    {count === 0 || away ? (
+                    {isAway(step) ? (
                       <p
                         data-slot="approval-chain-warning"
                         data-tone="warning"
@@ -423,7 +429,7 @@ export const ApprovalChain = forwardRef<HTMLDivElement, ApprovalChainProps>(func
                         >
                           <Avatar size="sm" aria-hidden="true">
                             {person.src && <AvatarImage src={person.src} alt="" />}
-                            <AvatarFallback>{initials(person.name)}</AvatarFallback>
+                            <AvatarFallback>{initialsOf(person.name)}</AvatarFallback>
                           </Avatar>
                           <div data-slot="approval-chain-box" className="min-w-0 flex-1">
                             <p>
@@ -501,6 +507,6 @@ export const ApprovalChain = forwardRef<HTMLDivElement, ApprovalChainProps>(func
       ),
     },
     ref as ForwardedRef<HTMLElement>,
-    { "data-state": state, "data-orientation": orientation, "data-size": size },
+    { "data-state": stateOf(steps, self), "data-orientation": orientation, "data-size": size },
   );
 });

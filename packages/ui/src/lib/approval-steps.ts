@@ -112,6 +112,16 @@ export const approvalChainLabels: ApprovalChainLabels = {
   failed: "That didn’t work. Try again.",
 };
 
+/** The look of a step's mark. */
+export const markTones: Record<ApprovalStepStatus, string> = {
+  done: "border-success bg-success text-success-foreground",
+  open: "border-primary text-primary [&>svg]:rtl:-scale-x-100",
+  later: "border-input border-dashed text-muted-foreground",
+  refused: "border-destructive bg-destructive text-destructive-foreground",
+  back: "border-warning bg-warning text-warning-foreground [&>svg]:rtl:-scale-x-100",
+  skipped: "border-input border-dashed text-muted-foreground",
+};
+
 /** How many yes a step needs. */
 function required({ need, people }: ApprovalStep) {
   return need === "all" ? people.length : need === "one" ? 1 : Math.min(need, people.length);
@@ -150,12 +160,20 @@ export function turnOf(steps: readonly ApprovalStep[], self: string | undefined)
   return waits ? { step, number: open + 1 } : null;
 }
 
-export const initials = (name: string) =>
-  name
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((part) => [...part][0] ?? "")
-    .join("");
+/** Where the whole chain is, for `data-state`. */
+export function stateOf(steps: readonly ApprovalStep[], self: string | undefined) {
+  const { statuses, open } = readSteps(steps);
+  if (statuses.includes("refused")) return "refused";
+  if (statuses.includes("back")) return "back";
+  if (steps.length > 0 && open < 0) return "done";
+  if (turnOf(steps, self)) return "mine";
+  const isNew = steps.every(({ people }) => people.every((person) => person.state === "waiting"));
+  return isNew ? "waiting" : "running";
+}
+
+/** Whether nobody can decide on a step: none is set, or all are away and nobody stands in. */
+export const isAway = ({ people }: ApprovalStep) =>
+  people.every((person) => person.state === "away" && !person.standIn);
 
 /** The day of a date or a moment, in words. A day without a time is the same everywhere. */
 export function dayOf(

@@ -4,8 +4,10 @@ import {
   type ApprovalStep,
   approvalChainLabels,
   dayOf,
-  initials,
+  factsOf,
+  isAway,
   readSteps,
+  stateOf,
   today,
   turnOf,
 } from "./approval-steps.js";
@@ -43,6 +45,36 @@ describe("turnOf", () => {
     expect(turnOf(steps, "a0")?.number).toBe(1);
     expect(turnOf(steps, "x")).toBeNull();
   });
+
+  it("is nobody's once a later step is refused or sent back", () => {
+    for (const state of ["no", "back"] as const) {
+      const steps = [step("a", "one", "waiting"), step("b", "one", state)];
+      expect(turnOf(steps, "a0")).toBeNull();
+    }
+  });
+});
+
+describe("stateOf", () => {
+  it("says where the whole chain is", () => {
+    const states = (self: string | undefined, ...steps: ApprovalStep[]) => stateOf(steps, self);
+    expect(states(undefined)).toBe("waiting");
+    expect(states("x", step("a", "one", "waiting"))).toBe("waiting");
+    expect(states("a0", step("a", "one", "waiting"))).toBe("mine");
+    expect(states("a0", step("a", "all", "yes", "waiting"))).toBe("running");
+    expect(states("a0", step("a", "all", "yes"))).toBe("done");
+    expect(states("b0", step("a", "all", "no"), step("b", "all", "waiting"))).toBe("refused");
+    expect(states("b0", step("a", "all", "back"), step("b", "all", "waiting"))).toBe("back");
+  });
+});
+
+describe("isAway", () => {
+  it("is a step on which nobody can decide", () => {
+    expect(isAway(step("a", "all"))).toBe(true);
+    expect(isAway(step("a", "all", "away", "away"))).toBe(true);
+    expect(isAway(step("a", "all", "away", "waiting"))).toBe(false);
+    const people = [{ id: "a", name: "A", state: "away" as const, standIn: "Gil" }];
+    expect(isAway({ id: "a", need: "all", people })).toBe(false);
+  });
 });
 
 describe("the words and days", () => {
@@ -61,7 +93,15 @@ describe("the words and days", () => {
     expect(today(Date.parse("2026-05-04T01:00:00Z"), "America/New_York")).toBe("2026-05-03");
   });
 
-  it("takes two letters of a name", () => {
-    expect(initials("Mara Holt Lee")).toBe("MH");
+  it("has a step wait since the last decision before it, not the first", () => {
+    const at = (id: string, day: string) => ({ id, name: id, state: "yes" as const, at: day });
+    const steps: ApprovalStep[] = [
+      { id: "a", need: "all", people: [at("a", "2026-05-06"), at("b", "2026-05-02")] },
+      step("b", "all", "waiting"),
+    ];
+    const day = (value: string | number) => dayOf(value, "en-US", "UTC");
+    expect(factsOf(steps, 1, "open", approvalChainLabels, day)).toBe(
+      "one person, waiting since May 6",
+    );
   });
 });

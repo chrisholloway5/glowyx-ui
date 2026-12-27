@@ -87,12 +87,12 @@ export default {
     {
       id: "rules",
       title: "The rules are yours",
-      text: "It draws the state you give it. Who may decide, how many are needed and what a refusal does are decided and checked on your server. The first step that hasn't enough yes has its turn; a refusal or a send back ends the steps after it.",
+      text: "It draws the state you give it. Who may decide, how many are needed and what a refusal does are decided and checked on your server. The first step that hasn't enough yes has its turn; a refusal or a send back ends the steps after it. Somebody who is away still counts with need all: give their state as yes, or leave them out, once another has decided for them.",
     },
     {
       id: "live",
       title: "After a decision",
-      text: "Give new steps once your server has the decision. The focus then goes to the step that comes next, if it has not moved elsewhere. ApprovalActions draws the buttons alone, for the foot of a page.",
+      text: "Give new steps once your server has the decision. The focus then goes to the step that comes next, if it has not moved elsewhere. ApprovalActions draws the buttons alone, for the foot of a page. It keeps saying what you decided until it is your turn again, and draws nothing for others.",
     },
   ],
   props: [
