@@ -36,6 +36,13 @@ describe("shortAddress", () => {
     },
   );
 
+  it("reads a stranger's long row of slashes at once", () => {
+    const path = `${"/".repeat(100_000)}a`;
+    const began = performance.now();
+    expect(shortAddress(`https://harbour.example${path}//`)).toBe(`harbour.example${path}`);
+    expect(performance.now() - began).toBeLessThan(1000);
+  });
+
   it("has nothing to say about no address", () => {
     expect(shortAddress(undefined)).toBe("");
     expect(shortAddress("  ")).toBe("");

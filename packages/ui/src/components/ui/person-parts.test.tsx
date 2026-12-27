@@ -246,6 +246,16 @@ describe("PersonLinks", () => {
     expect(all.map((link) => link.getAttribute("href"))).toEqual(["tel:+351220123456"]);
   });
 
+  it("writes out an address at once, however many question marks a stranger puts behind it", () => {
+    const href = `a@b.example${"?".repeat(100_000)}\nx`;
+    const began = performance.now();
+    const html = renderToString(
+      <PersonLinks person={ines} links={[{ kind: "email", href }]} show="text" />,
+    );
+    expect(performance.now() - began).toBeLessThan(1000);
+    expect(html).toContain(">a@b.example<");
+  });
+
   it("draws a kind that it doesn't know as a profile", () => {
     const unknown = { kind: "fax", href: "https://fax.example/ines", label: "Fax" };
     render(<PersonLinks person={ines} links={[unknown as unknown as PersonLink]} />);

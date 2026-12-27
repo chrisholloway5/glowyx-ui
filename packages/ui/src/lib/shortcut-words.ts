@@ -27,7 +27,7 @@ const signNames: Readonly<Record<string, string>> = {
 export const listOf = (keys: string | readonly string[]) =>
   typeof keys === "string" ? [keys] : keys;
 /** The steps of a sequence: `"g then h"` has two. */
-export const stepsOf = (keys: string) => keys.trim().split(/\s+then\s+/i);
+export const stepsOf = (keys: string) => keys.trim().split(/(?<!\s)\s+then\s+/i);
 
 /** The keys of one step as words: `["Control", "Shift", "P"]`. */
 export function wordsOf(

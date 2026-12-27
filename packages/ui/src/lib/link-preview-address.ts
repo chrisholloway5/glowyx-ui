@@ -20,5 +20,8 @@ export function shortAddress(href: string | null | undefined): string {
   const safe = safeUrl(given);
   if (!safe) return given;
   const path = safe.external ? new URL(safe.href).pathname : safe.href.replace(/^mailto:/i, "");
-  return sourceHost(safe.href) + readable(path.replace(/[?#].*$/, "").replace(/\/+$/, "")) || given;
+  return (
+    sourceHost(safe.href) + readable(path.replace(/[?#].*$/, "").replace(/(?<!\/)\/+$/, "")) ||
+    given
+  );
 }
