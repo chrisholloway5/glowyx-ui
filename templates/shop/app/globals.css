@@ -219,6 +219,13 @@ h4,
 .site-header[data-away] > div:first-child {
   box-shadow: 0 3px 0 var(--enamel);
 }
+/*
+ * At 320 px with letters of twice the size the row of the name, the country and the basket was wider than the phone.
+ * The words grow all the same. What is around them grows only as far as there is room.
+ */
+.site-header > div:first-child > div > * {
+  --spacing: min(0.25rem, 1.4vw);
+}
 /* The front page has the search in large. */
 .site-header[data-front] search {
   display: none;

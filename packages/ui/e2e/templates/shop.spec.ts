@@ -1273,6 +1273,37 @@ test.describe("an order", () => {
   });
 });
 
+test("fits the narrowest phone at 200 % text, with the name and the basket in its header", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await fill(page, { "SW-102": 12 });
+  for (const show of ["/", "/shelves/sweep/", "/goods/enamel-bucket/", "/cart/"]) {
+    for (const dir of ["ltr", "rtl"]) {
+      await openTemplate(page, { id, show });
+      await page.evaluate((dir) => {
+        document.documentElement.dir = dir;
+      }, dir);
+      await page.addStyleTag({ content: "html { font-size: 200%; }" });
+      const header = page.getByRole("banner");
+      const country = header.getByLabel(countryWords.label);
+      await expect(country).toBeVisible();
+      const [name, place] = [
+        await header.getByText(site.name, { exact: true }).first().boundingBox(),
+        await country.boundingBox(),
+      ];
+      if (!name || !place) throw new Error("The header has no name or no country");
+      const gap =
+        dir === "ltr" ? place.x - (name.x + name.width) : name.x - (place.x + place.width);
+      expect(gap, `${show} ${dir}`).toBeGreaterThanOrEqual(0);
+      // As large as a thumb wants it, all the same.
+      expect(place.width, `${show} ${dir}`).toBeGreaterThanOrEqual(44);
+      const width = await page.evaluate(() => document.documentElement.scrollWidth);
+      expect(width, `${show} ${dir}`).toBeLessThanOrEqual(320);
+    }
+  }
+});
+
 test.describe("without scripts", () => {
   test.use({ javaScriptEnabled: false });
 
