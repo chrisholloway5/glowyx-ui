@@ -60,7 +60,7 @@ withClipboard(
     await page.keyboard.press("ControlOrMeta+c");
     await cell(page, "Many", 4, "name").click();
     await page.keyboard.press("ControlOrMeta+v");
-    await expect(last(page, "Many")).toHaveText("Pasted 6 cells");
+    await expect(last(page, "Many")).toHaveText("Pasted 6 cells, 1 marked as wrong");
     await expect(cell(page, "Many", 4, "amount")).toHaveText("1234.5");
     await expect(cell(page, "Many", 4, "day")).toHaveText("Feb 2, 2027");
     await expect(cell(page, "Many", 5, "amount")).toHaveAttribute("aria-invalid", "true");
@@ -147,7 +147,7 @@ withClipboard(
     await expect(yes).toBeFocused();
     await page.keyboard.press("Enter");
     await expect(question).toBeHidden();
-    await expect(last(page, "Few")).toHaveText("Pasted 240 cells");
+    await expect(last(page, "Few")).toHaveText("Pasted 240 cells, 80 marked as wrong");
     await expect(cell(page, "Few", 1, "name")).toBeFocused();
     await page.keyboard.press("Control+End");
     await expect(cell(page, "Few", 80, "name")).toHaveText("New 79");
