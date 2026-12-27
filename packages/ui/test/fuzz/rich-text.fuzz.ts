@@ -1,6 +1,5 @@
 // @vitest-environment jsdom
 /** What strangers send as a rich text, and what becomes of one that is written, pasted and formatted. */
-import { createEmptyHistoryState, registerHistory } from "@lexical/history";
 import { registerList } from "@lexical/list";
 import { registerRichText } from "@lexical/rich-text";
 import * as fc from "fast-check";
@@ -46,6 +45,7 @@ import {
 import { plainText } from "../../src/lib/rich-text-letters.js";
 import { $paste } from "../../src/lib/rich-text-paste.js";
 import { $keepPlace, $putPlace } from "../../src/lib/rich-text-place.js";
+import { registerUndo } from "../../src/lib/rich-text-undo.js";
 import { holds, reads, textOf } from "./fuzz.js";
 
 const tags =
@@ -240,7 +240,7 @@ holds(
   ],
   (text, steps) => {
     const editor = editorOf(text);
-    registerHistory(editor, createEmptyHistoryState(), 0);
+    registerUndo(editor, 0);
     editor.update(() => $getRoot().selectStart(), discrete);
     const first = written(editor);
     for (const [step, from, to] of steps) {

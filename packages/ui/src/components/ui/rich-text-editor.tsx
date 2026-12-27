@@ -1,7 +1,6 @@
 "use client";
 
 import { registerCodeIndentation } from "@lexical/code-core";
-import { createEmptyHistoryState, registerHistory } from "@lexical/history";
 import { registerList } from "@lexical/list";
 import { registerMarkdownShortcuts } from "@lexical/markdown";
 import { DRAG_DROP_PASTE, registerRichText } from "@lexical/rich-text";
@@ -110,6 +109,7 @@ import {
 import { plainText } from "../../lib/rich-text-letters.js";
 import { $paste, isPictureOfText } from "../../lib/rich-text-paste.js";
 import { $keepPlace, $putPlace } from "../../lib/rich-text-place.js";
+import { registerUndo } from "../../lib/rich-text-undo.js";
 import { FormValue, type FormValueField } from "./form-value.js";
 
 /** Everything a rich text can have, in the order of a toolbar. */
@@ -585,7 +585,7 @@ function useLexical(options: Options) {
         registerRichText(editor),
         registerList(editor),
         registerCodeIndentation(editor, 2),
-        registerHistory(editor, createEmptyHistoryState(), 300),
+        registerUndo(editor),
         editor.registerUpdateListener(({ tags, dirtyElements, dirtyLeaves }) =>
           onUpdate(tags, dirtyElements.size > 0 || dirtyLeaves.size > 0),
         ),

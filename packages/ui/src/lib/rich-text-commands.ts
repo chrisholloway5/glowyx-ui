@@ -32,7 +32,6 @@ import {
   $isQuoteNode,
 } from "@lexical/rich-text";
 import {
-  $addUpdateTag,
   $caretFromPoint,
   $create,
   $createLineBreakNode,
@@ -50,7 +49,6 @@ import {
   $isRootNode,
   $isTextNode,
   type ElementNode,
-  HISTORY_PUSH_TAG,
   INDENT_CONTENT_COMMAND,
   type LexicalEditor,
   type LexicalNode,
@@ -322,8 +320,6 @@ export function $setLink(address: string | null): void {
     }
     return;
   }
-  // A link that only gets another address counts as no change otherwise, and Undo would pass over it.
-  $addUpdateTag(HISTORY_PUSH_TAG);
   $toggleLink(address, { rel: null });
 }
 
