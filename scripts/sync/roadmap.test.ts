@@ -215,7 +215,7 @@ describe("the numbers beside the goals", () => {
       entry("block", "price-list"),
       plan({
         steps: {
-          components: { "0.10.0": 9000, "0.5.0": 1200 },
+          components: { "0.10.0": 9000, "0.4.0": 1, "0.5.0": 1200 },
           hooks: { "0.5.0": 4 },
         },
         groups: { forms: 8, "Sections and pages for apps": 4 },
@@ -474,6 +474,20 @@ Bar Chart
     expect(textOf(parts["plan-0.6.0"] ?? {})).toContain("there are 7 React components.");
   });
 
+  it("leave a small version before the next what is planned for it, unless it is there already", async () => {
+    const own = plan({
+      pieces: {
+        "0.4.2": { forms: { late: "Late | It was forgotten." } },
+        "0.4.3": { forms: { dial: "Dial | A knob.", tree: "Tree | It grows." } },
+        "0.5.0": { forms: { knob: "Knob | It turns." } },
+      },
+    });
+    const parts = roadmapParts(await made(...files.slice(0, 2), entry("component", "dial"), own));
+    expect(textOf(parts["plan-0.4.3"] ?? {})).toContain("**By name:** 1 to come.");
+    expect(textOf(parts["plan-0.4.3"] ?? {})).toContain("- **Forms and inputs:** Tree\n");
+    expect(textOf(parts["plan-0.5.0"] ?? {})).toContain("**By name:** 1 finished, 2 to come.");
+  });
+
   it("have a page for each version, with a tick at what is finished", async () => {
     const library = await made(...files, {
       "packages/ui/src/components/ui/field.tsx": "export const Field = ({ hint = 1 }) => hint=1;",
@@ -698,7 +712,10 @@ One component
       [ROADMAP]: files[ROADMAP].replace("- [x] A dial\n\n", `- [x] A dial\n\n${steps}`),
       ...plan({
         pieces: {
-          "0.2.0": { forms: { dial: "Dial | A knob.", tree: "Tree | It grows." } },
+          "0.2.0": {
+            forms: { dial: "Dial | A knob.", tree: "Tree | It grows." },
+            helpers: { angle: "Angle | Its degrees." },
+          },
           "0.3.0": {
             forms: { bird: "Bird | It sings." },
             hooks: { "use-bird": "useBird | Sings." },
@@ -707,16 +724,27 @@ One component
         variables: { "0.2.0": { forms: { field: "radius" } } },
         templates: { "0.2.0": { shop: { title: "Shop", for: "All.", pages: {}, parts: "" } } },
       }),
+      ...entry("lib", "angle", { title: "Angle", exports: ["angle"] }),
+      "packages/ui/src/lib/angle.ts": "export const angle = 1;",
+      ...making({
+        begun: {
+          forms: { bird: "Bird | It sings." },
+          helpers: { angle: "Angle | Its degrees." },
+        },
+      }),
     });
     await sync(root);
-    expect(read(root, ROADMAP)).toContain("**By name:** 1 finished, 2 to come.");
+    expect(read(root, ROADMAP)).toContain("**By name:** 2 finished, 2 to come.");
     expect(read(root, "docs/roadmap/0.2.0.md")).toContain("- [ ] **Tree**: It grows.");
 
     const written = recordRelease(await loadLibrary(root), "0.2.0");
     const PAGE = "docs/roadmap/0.2.0.md";
     const LIST = "scripts/roadmap/plan.json";
-    expect(written.map(([path]) => path)).toEqual([ROADMAP, PAGE, RELEASED, LIST]);
+    const MADE = "scripts/roadmap/making.json";
+    expect(written.map(([path]) => path)).toEqual([ROADMAP, PAGE, RELEASED, LIST, MADE]);
     writeFiles(written, root);
+    // A helper has no place in released.json, so nothing but this keeps it from being made once more.
+    expect(JSON.parse(read(root, MADE)).begun).toEqual({ forms: { bird: "Bird | It sings." } });
     expect(JSON.parse(read(root, LIST))).toMatchObject({
       pieces: {
         "0.3.0": {

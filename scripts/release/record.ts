@@ -13,11 +13,21 @@ import { DAYS, withDay } from "./days.ts";
 try {
   const library = await loadLibrary();
   const { version } = JSON.parse(library.read("packages/ui/package.json")) as { version: string };
-  const files = recordRelease(library, version);
-  if (files.length > 0) files.push([DAYS, withDay(library.read(DAYS), version, new Date())]);
+  const days = library.read(DAYS);
+  // The day comes first. The site's pages are counted along with the rest, and they include one for every
+  // version in the changelog, which can't be made without its day.
+  writeFiles([[DAYS, withDay(days, version, new Date())]]);
+  let files: [string, string][];
+  try {
+    files = recordRelease(library, version);
+  } catch (error) {
+    // Nothing was recorded, so the version gets its day the next time.
+    writeFiles([[DAYS, days]]);
+    throw error;
+  }
   writeFiles(files);
-  for (const [path] of files) console.log(`wrote ${path}`);
   if (files.length === 0) console.log(`nothing to record: ${version} is the last version already`);
+  else for (const path of [DAYS, ...files.map(([path]) => path)]) console.log(`wrote ${path}`);
 } catch (error) {
   if (!(error instanceof Problems)) throw error;
   console.log(error.message);
