@@ -277,7 +277,7 @@ function Setting<T>(
                 variant="link"
                 size="sm"
                 data-slot="inherited-setting-back"
-                className="h-auto min-h-6 whitespace-normal p-0 text-start"
+                className="h-auto min-h-6 max-w-full whitespace-normal p-0 text-start"
                 disabled={disabled}
                 focusableWhenDisabled
                 onClick={(event) => swap(event, "button")}
@@ -320,7 +320,7 @@ function Setting<T>(
                         variant="link"
                         size="sm"
                         data-slot="inherited-setting-chain"
-                        className="h-auto min-h-6 whitespace-normal p-0 text-start"
+                        className="h-auto min-h-6 max-w-full whitespace-normal p-0 text-start"
                       />
                     }
                   >
