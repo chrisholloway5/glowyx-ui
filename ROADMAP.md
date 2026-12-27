@@ -20,7 +20,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | Version | Where it stands | Its pieces by name |
 |:---|:---|:---|
-| [0.3.1: a data grid, rights, approvals and two more templates](#031-a-data-grid-rights-approvals-and-two-more-templates) | finished, not released yet | 112 finished |
+| [0.3.1: apps for companies, with rights, approvals, logs and a data grid](#031-apps-for-companies-with-rights-approvals-logs-and-a-data-grid) | finished, not released yet | 112 finished |
 | [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 998 to come |
 | [0.5.0: maps, networks and 4,000 React components](#050-maps-networks-and-4000-react-components) | planned | 768 to come |
 | [0.6.0: 6,000 React components](#060-6000-react-components) | planned | 641 to come |
@@ -453,19 +453,21 @@ The tests run on a computer, in Firefox and in the engines of Chrome and Safari.
 
 Nothing in this part is released yet. A tick means that it is finished and waits for its version. The rest is still to do.
 
-### 0.3.1: a data grid, rights, approvals and two more templates
+### 0.3.1: apps for companies, with rights, approvals, logs and a data grid
 
-**Goal:** ten whole templates, a data grid, the first components for apps in which many people work on the same records, the pages for settings that 0.3.0 lacked, and repairs.
+**Goal:** what apps for companies need, where many people work on the same records and not all of them may do everything. With it come the two whole templates and the pages for settings that 0.3.0 lacked, and repairs.
 
-- [x] **Two more whole templates:** Online Shop, and Accounts and Billing. With them there are ten.
+- [x] **Rights:** who may see and do what, why somebody can't, which rights come from where, and a way to give, ask for and take them.
+- [x] **Approvals:** who has to agree, who did and who is next, a decision with its reason, and what has to be released by two people.
+- [x] **Logs and proof:** what was changed, by whom and why, two versions beside each other, and a viewer for the lines that a server writes.
 - [x] **A data grid** to read, mark and fill in with the keyboard, as in a spreadsheet: editors for words, numbers, days and choices, undo, sums, and copying to and from a spreadsheet. It draws only what is in view, so 100,000 rows stay quick.
-- [x] **Rights, approvals and logs:** who may see what and why, who has to agree and who did, what was changed and by whom, who is on duty, and which alarms are on.
 - [x] **Two people on one record:** who has it open, which field somebody else is typing in, what has changed since the last visit, a draft that was left unfinished, and which of two saves stays.
+- [x] **Watching systems:** charts for how a service runs and for figures against their targets, who is on duty, which alarms are on, and when to keep them quiet.
 - [x] **Finding people and records:** colleagues by name, team or role, records from another list, parts of an organisation, and a firm in a register.
 - [x] **A rich text editor** for comments, articles and mails. It needs seven more packages, so it has an address of its own, `glowyx-ui/rich-text-editor`, and an app that doesn't use it needs none of them.
-- [x] **Five more charts,** for figures against their targets and for how a service runs.
-- [x] **Eight more sections and pages for apps:** three for settings that 0.3.0 lacked, and five for daily work, such as a queue of approvals, a directory of people and a board of deals.
-- [x] **46 more hooks,** each for a job that people otherwise solve by hand.
+- [x] **More sections and pages for apps,** for settings that 0.3.0 lacked and for daily work, such as a queue of approvals, a directory of people and a board of deals.
+- [x] **More hooks,** each for a job that people otherwise solve by hand.
+- [x] **Two more whole templates:** Online Shop, and Accounts and Billing. With them there are ten.
 - [x] **Three more themes:** Forest, Ink and Teal.
 - [x] **Less script, and less work for the browser:** a bundler leaves out the parts of our files that an app doesn't use, Mobile Nav fetches its drawer later, and a menu opens without the whole page being styled again, in apps with Tailwind CSS too.
 - [x] **Repairs:** among them words that were lost when somebody typed before a page from a server had woken up, forms that an old error held back, and parts that ran out of a phone with large text. The changelog names each. What is still open stands under [Faults that we know](#faults-that-we-know).
@@ -539,7 +541,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 - [ ] **About 170 more React components** that still need a name.
 - [ ] **About 7,000 more icons,** 3,000 of them from [the list](docs/roadmap/icons.md).
 - [ ] **About 270 more fonts,** first for scripts that have only a few so far. Only fonts that everybody may use for free in any work.
-- [ ] **About 100 more hooks,** each for a job that people otherwise solve by hand.
+- [ ] **More hooks, 250 or more in all,** each for a job that people otherwise solve by hand.
 - [ ] **Repairs:** the [faults that we know](#faults-that-we-know).
 
 <!-- sync:plan-0.4.0 -->
@@ -1011,7 +1013,7 @@ The [changelog](packages/ui/CHANGELOG.md) has every detail, and the [Component C
 
 ### 0.3.0: from 416 components to 669
 
-- **Eight whole templates:** Software Product, Portfolio, Documentation, Restaurant, Admin Panel, AI Chat, Magazine and Agency. Each is a finished website or app with 6 to 11 pages, to start with one command or to download. Ten were planned: Online Shop, and Accounts and Billing are in [0.3.1](#031-a-data-grid-rights-approvals-and-two-more-templates), so that nobody had to wait for the eight.
+- **Eight whole templates:** Software Product, Portfolio, Documentation, Restaurant, Admin Panel, AI Chat, Magazine and Agency. Each is a finished website or app with 6 to 11 pages, to start with one command or to download. Ten were planned: Online Shop, and Accounts and Billing are in [0.3.1](#031-apps-for-companies-with-rights-approvals-logs-and-a-data-grid), so that nobody had to wait for the eight.
 - **More than 140 sections and pages to copy:** for websites, such as menus, prices and questions; for apps, such as sign-in, settings and dashboards; and for shops, such as product, cart and checkout.
 - **A Figma kit,** made from the components themselves: the colours, sizes and corners as variables for light and dark, the text and shadow styles, the icons, and the components with their variants.
 - **500 or more fonts,** also for more of the world's scripts, with more pairings that go well together.
