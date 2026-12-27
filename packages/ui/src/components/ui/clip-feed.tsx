@@ -869,7 +869,7 @@ function Line() {
       <span
         data-slot="clip-feed-line-played"
         className={cn(
-          "block h-full origin-left bg-(--glowyx-clip-feed-line,#fff) rtl:origin-right forced-colors:bg-[Highlight]",
+          "block h-full origin-left bg-(--glowyx-clip-feed-line-fill,#fff) rtl:origin-right forced-colors:bg-[Highlight]",
           // The browser tells the time four times a second. Back at the start it doesn't run backwards.
           share > 0 && "transition-[scale] duration-250 ease-linear motion-reduce:transition-none",
         )}

@@ -792,7 +792,7 @@ export const tokenNames = [
   "--glowyx-carousel-inset",
   "--glowyx-carousel-thumbnail-radius",
   "--glowyx-clip-feed-radius",
-  "--glowyx-clip-feed-line",
+  "--glowyx-clip-feed-line-fill",
   "--glowyx-document-viewer-radius",
   "--glowyx-document-viewer-height",
   "--glowyx-file-preview-radius",

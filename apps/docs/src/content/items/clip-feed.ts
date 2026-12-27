@@ -237,7 +237,7 @@ export default {
       part: "clip-feed-item",
     },
     {
-      name: "--glowyx-clip-feed-line",
+      name: "--glowyx-clip-feed-line-fill",
       type: "color",
       default: "#fff",
       description: "The line that shows how much of a clip is over.",
