@@ -92,7 +92,7 @@ export function errorBudget({
   const whole = unit === "minutes" ? length / 60_000 : elapsed > 0 ? (total * length) / elapsed : 0;
   const allowed = tidy(share * whole);
   // Without traffic nobody knows how many requests may fail: that isn't a promise that allows none.
-  const early = elapsed < length / 100 || elapsed === 0 || (share > 0 && allowed === 0);
+  const early = elapsed < length / 100 || (share > 0 && allowed === 0);
 
   let goneAt: number | null = null;
   if (used >= allowed) {

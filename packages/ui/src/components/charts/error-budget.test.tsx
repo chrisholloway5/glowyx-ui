@@ -91,6 +91,22 @@ describe("errorBudget", () => {
     expect(rates({ burn: [{ over: 24, warnAt: 1 }], now: "2026-05-20" })).toEqual([null]);
   });
 
+  it("knows nothing yet at the very start, and of a window without points", () => {
+    const start = errorBudget({ ...base, now: "2026-05-01" });
+    expect(start).toMatchObject({ allowed: 43.2, pace: null, measured: null, early: true });
+    expect(errorBudget({ ...base, points: [] })).toEqual({ ...start, used: 0, left: 43.2 });
+    const open = { from: "2026-05-01", to: "the end" };
+    expect(errorBudget({ ...base, window: open }).allowed).toBe(0);
+    // The first point speaks of the time since the window began.
+    const first = [{ at: "2026-05-01T01:00", bad: 6, total: 60 }];
+    expect(errorBudget({ ...base, points: first }).burn[0]?.rate).toBe(100);
+  });
+
+  it("is gone at the point that used up the last of it, not at the first bad one", () => {
+    const points = [point(3, 20), point(4, 20), point(5, 20), point(6, 20)];
+    expect(errorBudget({ ...base, points }).goneAt).toBe(Date.UTC(2026, 4, 5));
+  });
+
   it("reads days without a time in the time zone that it is given", () => {
     const timeZone = "America/New_York";
     const budget = errorBudget({ ...base, timeZone, now: "2026-05-11" });

@@ -103,13 +103,15 @@ describe("BulletChart", () => {
     render(chart({ compareKey: "last", labels: { compare: "Last year" } }));
     expect(parts("Revenue", "compare")).toHaveLength(1);
     expect(parts("Complaints", "compare")).toHaveLength(0);
-    expect(row("Revenue")).toHaveTextContent("$210");
+    expect(heard("Revenue")).toEqual(["Revenue", "$270", "$250", "Good", "$210"]);
+    expect(slot("key")[0]).toHaveAttribute("aria-hidden", "true");
     expect(screen.getByRole("columnheader", { name: "Last year" })).toBeInTheDocument();
   });
 
   it("stands upright for the eye and stays a table for a screen reader", () => {
     const { container } = render(chart({ orientation: "vertical" }));
     expect(container.querySelectorAll("[data-slot=bullet-chart-column]")).toHaveLength(3);
+    expect(slot("columns")[0]).toHaveAttribute("aria-hidden", "true");
     expect(container.querySelector("[data-slot=bullet-chart-rows]")).toHaveClass("sr-only");
     expect(row("Revenue")).toHaveTextContent("$270");
     expect(parts("Revenue", "drawing")).toHaveLength(0);
