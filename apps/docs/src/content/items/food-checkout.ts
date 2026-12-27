@@ -19,11 +19,11 @@ export default {
   ],
   makeItYours: [
     {
-      text: "The section orders nothing by itself. Pass `onOrder` from a file that begins with “use client”, and delete `food-checkout-sample.ts`. What it throws counts as no answer: the page then asks again with the same `id`, so let your server cook each `id` once.",
+      text: "The section orders nothing by itself. Pass `onOrder` from a file that begins with “use client”, and delete `food-checkout-sample.ts`. What it throws counts as no answer: the page then asks again with the same `id`, so let your server cook each `id` once. Until the answer is there the browser asks before the page is left. Whoever leaves all the same comes back with a new `id`: let your server look for the same order of the last minutes.",
       code: '<FoodCheckout\n  lines={lines}\n  onOrder={async (order, { signal }) => {\n    const reply = await fetch("/api/orders", {\n      method: "POST",\n      headers: { "content-type": "application/json", "idempotency-key": order.id },\n      body: JSON.stringify(order),\n      signal,\n    });\n    if (reply.status === 402) return { ok: false, declined: true };\n    if (reply.status === 409) return { ok: false, gone: (await reply.json()).gone };\n    if (!reply.ok) throw new Error("Nobody knows whether the kitchen has it");\n    const { number } = await reply.json();\n    return { ok: true, number, href: "/orders/" + number };\n  }}\n/>',
     },
     {
-      text: "Work every sum out again on your server, as a browser can send any. `total` is what stood on the button: if yours is another, answer with a `message` and let the guest press again.",
+      text: "Work every sum out again on your server, as a browser can send any. `total` is what stood on the button: if yours is another, take no order, answer with a `message`, and give the section the new `lines` and `fees` with another `key`. So nobody pays a sum that they haven't seen.",
     },
     {
       text: "`lines` are the dishes from your menu, `usual` what you know of the guest, and `places` where they had it brought before. With all of it set, the same again takes one press. For a first order pass `null` and `[]`.",
@@ -41,7 +41,7 @@ export default {
       code: "export const at: string | null = null;",
     },
     {
-      text: "If a dish has run out, answer with `gone` and what you would cook in its place. The page names both, and keeps the address, the time and the note.",
+      text: "If a dish has run out, answer with `gone` and what you would cook in its place. The page names both, and keeps the address, the time and the note. A dish that is in the order already is added to its line.",
       code: 'return {\n  ok: false,\n  gone: [{ line: "oranges", instead: { id: "almond-cake", name: "Almond cake", price: "5.80" } }],\n};',
     },
     {

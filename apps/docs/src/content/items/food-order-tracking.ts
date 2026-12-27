@@ -43,7 +43,7 @@ export default {
     },
   ],
   accessibility:
-    "A region named by its title. The four parts are an ordered list in which the present one is marked and says “now”. A new part, a stop less and a delay are read out politely in one sentence; a time that moves by itself isn't. The map is a picture whose name says how much of the way is done. What came of the stars and of a missing dish takes the focus.",
+    "A region named by its title. The four parts are an ordered list in which the present one is marked and says “now”. A new part, a stop less and each delay of ten minutes or more are read out politely in one sentence; a time that moves by itself isn't. The map is a picture whose name says how much of the way is done. What came of the stars and of a missing dish takes the focus.",
   motion:
     "The present part of the bar moves softly while there is news. With reduced motion it stands still, half filled.",
 } as const satisfies Item;
