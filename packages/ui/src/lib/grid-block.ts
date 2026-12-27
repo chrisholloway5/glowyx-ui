@@ -91,16 +91,29 @@ export function writeBlock<Row>(
 /** The cells of the first table in some HTML. It is only read: nothing in it runs, loads or gets onto the page. */
 function readTable(html: string): string[][] {
   const table = new DOMParser().parseFromString(html, "text/html").querySelector("table");
-  return [...(table?.rows ?? [])].map((row) =>
-    [...row.cells].flatMap((cell) => {
-      for (const line of cell.querySelectorAll("br")) line.replaceWith("\n");
+  /** How many more lines each column is taken in by a cell above. */
+  const taken: number[] = [];
+  return [...(table?.rows ?? [])].map((row) => {
+    const line: string[] = [];
+    const fill = () => {
+      while (taken[line.length]) {
+        (taken[line.length] as number)--;
+        line.push("");
+      }
+    };
+    for (const cell of row.cells) {
+      fill();
+      for (const end of cell.querySelectorAll("br")) end.replaceWith("\n");
       // A joined cell stands in the first of its places, and the others are empty.
-      return [
-        (cell.textContent ?? "").replace(/\u00a0/g, " ").trim(),
-        ...Array<string>(Math.max(0, cell.colSpan - 1)).fill(""),
-      ];
-    }),
-  );
+      const text = (cell.textContent ?? "").replace(/\u00a0/g, " ").trim();
+      for (let at = 0; at < cell.colSpan; at++) {
+        taken[line.length] = cell.rowSpan - 1;
+        line.push(at === 0 ? text : "");
+      }
+    }
+    fill();
+    return line;
+  });
 }
 
 const widthOf = (block: readonly (readonly string[])[]) =>

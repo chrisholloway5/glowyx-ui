@@ -328,6 +328,15 @@ describe("useGridClipboard", () => {
       ["Both", ""],
     ]);
     expect(readBlock("a\tb", "<table><tr><td>only one</td></tr></table>")).toEqual([["a", "b"]]);
+    // What is beside a cell of two lines stays in its own column.
+    const joined =
+      '<table><tr><td rowspan="2">Oak</td><td>1</td><td rowspan="3">x</td></tr><tr><td>2</td></tr><tr><td colspan="2">Elm</td></tr><tr><td>Fir</td></tr></table>';
+    expect(readBlock("Oak 1 x 2 Elm Fir", joined)).toEqual([
+      ["Oak", "1", "x"],
+      ["", "2", ""],
+      ["Elm", "", ""],
+      ["Fir"],
+    ]);
     expect(document.querySelector("img")).toBeNull();
     expect(globalThis).not.toHaveProperty("ran");
   });
