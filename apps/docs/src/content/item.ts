@@ -242,6 +242,8 @@ export interface BlockItem extends WithPage {
    * For one that shows little alone: a header that says where on the page people are, say.
    */
   stage?: true;
+  /** For its pictures, where it opens with too little: the name of the button that opens what it is about. */
+  picture?: { press: string };
   /** The code of its use, where it takes more than its one element inside `main`. */
   usage?: string;
   /** What to change, and where. What stands between backticks is shown as code. */

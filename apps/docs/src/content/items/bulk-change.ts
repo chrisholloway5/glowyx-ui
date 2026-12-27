@@ -17,6 +17,7 @@ export default {
     "undo",
     "dialog",
   ],
+  picture: { press: "Change…" },
   makeItYours: [
     {
       text: "Pass the records that are picked in your table, and in `fields` what can be changed: one of some options, or tags. Only what somebody picks here is changed. An empty value is never taken for emptying a field: that is a choice of its own, for fields with `clearable`.",

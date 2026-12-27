@@ -8,6 +8,7 @@ export default {
   title: "Export Dialog",
   description: "Which rows, which columns and in what form: a file that arrives as expected.",
   keywords: ["export", "csv", "json", "download", "spreadsheet", "columns", "dialog"],
+  picture: { press: "Export…" },
   makeItYours: [
     {
       text: "The rows people can choose from, the columns and the saved forms are in the data file. Give each choice of rows the number that your server counts. A column that somebody may not export gets its reason in `locked`: it is listed with it and never in the file. The dialog is fetched when somebody is about to open it, so the page with your table doesn't carry it.",
