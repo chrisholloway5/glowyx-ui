@@ -202,7 +202,7 @@ describe("EscalationPolicy", () => {
       { id: "1", after: 0, targets: [ana], ways: ["call"] },
       { id: "2", after: 0, targets: [], ways: [] },
     ];
-    render(<EscalationPolicy steps={faulty} />);
+    render(<EscalationPolicy steps={faulty} locale="en-US" />);
     const [good, bad] = screen.getAllByRole("listitem");
     expect(good).toHaveTextContent(/^At once: call Ana$/);
     expect(good).not.toHaveClass("border-warning");
@@ -219,11 +219,56 @@ describe("EscalationPolicy", () => {
     expect(current).toHaveTextContent(/^Now\. At once/);
     expect(next).not.toHaveAttribute("aria-current");
     expect(next).not.toHaveTextContent("Now.");
+    expect(current).toHaveTextContent("Next in");
+    expect(next).not.toHaveTextContent("Next in");
     rerender(<EscalationPolicy steps={steps} active={{ ...active, answeredBy: "Ben" }} />);
     expect(current).toHaveTextContent("Ben answered");
     expect(current).not.toHaveTextContent("Now.");
     expect(current).not.toHaveTextContent("Next in");
     expect(next).not.toHaveTextContent("answered");
+  });
+
+  it("names who a rota is right now", () => {
+    const desk = { kind: "rota" as const, id: "n", name: "Night desk", now: "Ben" };
+    render(<EscalationPolicy steps={[{ id: "1", after: 0, targets: [desk], ways: ["call"] }]} />);
+    expect(items()).toEqual(["At once: call Night desk (now Ben)"]);
+  });
+
+  it("keeps the focus when somebody else takes the step away that is being changed", async () => {
+    const own = { onStepsChange: () => {} };
+    const { container, rerender } = render(<EscalationPolicy steps={steps} {...own} />);
+    await userEvent.click(screen.getByRole("button", { name: "Edit step 2" }));
+    expect(field()).toHaveFocus();
+    rerender(<EscalationPolicy steps={steps.slice(0, 1)} {...own} />);
+    expect(screen.getByRole("button", { name: "Add a step" })).toHaveFocus();
+    // And when it may only be read from now on, the fields go.
+    await userEvent.click(screen.getByRole("button", { name: "Edit step 1" }));
+    rerender(<EscalationPolicy steps={[]} {...own} readOnly />);
+    expect(container.firstElementChild).toHaveFocus();
+    rerender(<EscalationPolicy steps={steps} {...own} readOnly />);
+    expect(screen.queryByRole("textbox")).toBeNull();
+  });
+
+  it("offers only the test where nothing can be changed, one at a time", async () => {
+    let refuse = (_: unknown) => {};
+    const onTest = vi
+      .fn()
+      .mockResolvedValueOnce(undefined)
+      .mockImplementation(() => new Promise((_, no) => (refuse = no)));
+    const { container } = render(<EscalationPolicy steps={steps} onTest={onTest} />);
+    const buttons = screen.getAllByRole("button");
+    expect(buttons.map((button) => button.textContent)).toEqual(["Test on me", "Test on me"]);
+    const [first, second] = buttons as [HTMLElement, HTMLElement];
+    await userEvent.click(first);
+    expect(await screen.findByRole("status")).toHaveTextContent("The test is on its way to you");
+    await userEvent.click(first);
+    // What came of the last one says nothing of this one.
+    expect(container.querySelector("[data-slot=escalation-policy-tested]")).toBeNull();
+    await userEvent.click(second);
+    expect(second).toHaveAttribute("aria-disabled", "true");
+    expect(onTest).toHaveBeenCalledTimes(2);
+    await act(async () => refuse("no"));
+    expect(screen.getByRole("alert")).toHaveTextContent("That didn’t work. Try again.");
   });
 
   it("adds a step after the last, opens it, and goes back when it is removed", async () => {
