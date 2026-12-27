@@ -200,6 +200,37 @@ describe("useAppUpdate", () => {
     expect(update).toHaveBeenCalledTimes(2);
   });
 
+  it("looks once an hour, and not each time that somebody comes back to the tab", async () => {
+    const { update } = container.registration;
+    await setUp();
+    show("hidden");
+    await act(async () => show("visible"));
+    expect(update).not.toHaveBeenCalled();
+    await act(async () => void vi.advanceTimersByTime(3_600_000));
+    expect(update).toHaveBeenCalledTimes(1);
+    await act(async () => void vi.advanceTimersByTime(3_599_000));
+    show("hidden");
+    await act(async () => show("visible"));
+    expect(update).toHaveBeenCalledTimes(1);
+    await act(async () => void vi.advanceTimersByTime(3_600_000));
+    expect(update).toHaveBeenCalledTimes(2);
+  });
+
+  it("does nothing while it is turned off, nor when nothing waits", async () => {
+    const waiting = new Worker();
+    container.registration.waiting = waiting;
+    const off = await setUp({ enabled: false });
+    expect(off.result.current.status).toBe("none");
+    act(() => off.result.current.apply());
+    expect(waiting.postMessage).not.toHaveBeenCalled();
+
+    container.registration.waiting = null;
+    const on = await setUp();
+    act(() => on.result.current.apply());
+    expect(on.result.current.status).toBe("none");
+    expect(reload).not.toHaveBeenCalled();
+  });
+
   it("doesn't ask without end for a time that no timer can wait", async () => {
     await setUp({ every: Number.POSITIVE_INFINITY });
     await act(async () => void vi.advanceTimersByTime(HOURS));
@@ -217,7 +248,12 @@ describe("useAppUpdate", () => {
     await act(async () => {});
     unmount();
     container.dispatchEvent(new Event("controllerchange"));
+    show("hidden");
+    show("visible");
+    vi.advanceTimersByTime(HOURS);
+    show("visible");
     expect(reload).not.toHaveBeenCalled();
+    expect(registration.update).not.toHaveBeenCalled();
     expect(vi.getTimerCount()).toBe(0);
   });
 
