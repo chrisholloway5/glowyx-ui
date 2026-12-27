@@ -215,11 +215,28 @@ describe("useAppUpdate", () => {
     expect(result.current.status).toBe("none");
     rerender({});
     await act(async () => {});
-    act(() => result.current.apply());
     unmount();
     container.dispatchEvent(new Event("controllerchange"));
     expect(reload).not.toHaveBeenCalled();
     expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it("still loads the page when the notice closes at the press, but not for a change much later", async () => {
+    container.registration.install(new Worker());
+    const { result, unmount } = await setUp();
+    act(() => result.current.apply());
+    unmount();
+    expect(vi.getTimerCount()).toBe(0);
+    container.dispatchEvent(new Event("controllerchange"));
+    container.dispatchEvent(new Event("controllerchange"));
+    expect(reload).toHaveBeenCalledTimes(1);
+
+    const second = await setUp();
+    act(() => second.result.current.apply());
+    second.unmount();
+    vi.advanceTimersByTime(HOURS);
+    container.dispatchEvent(new Event("controllerchange"));
+    expect(reload).toHaveBeenCalledTimes(1);
   });
 
   it("does nothing without service workers, where asking throws, nor on a server", async () => {

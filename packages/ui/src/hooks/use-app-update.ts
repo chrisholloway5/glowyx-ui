@@ -138,8 +138,7 @@ function createWatch() {
           isOld ||= controller !== null;
           controller = container.controller;
           // Another tab may have changed to it. This one keeps what somebody is writing.
-          if (status === "applying") location.reload();
-          else look();
+          look();
         },
         { signal },
       );
@@ -165,8 +164,14 @@ function createWatch() {
       set("applying");
       // Also when somebody stays, because the page asks whether to leave what isn't saved.
       patience = setTimeout(() => set(isThere() ? "ready" : "none"), PATIENCE);
-      if (waiting) waiting.postMessage(options.message ?? { type: "SKIP_WAITING" });
-      else location.reload();
+      if (!waiting) return location.reload();
+      // Also when the notice with the button has gone by then: people have said yes.
+      const until = Date.now() + PATIENCE;
+      const load = () => {
+        if (Date.now() < until) location.reload();
+      };
+      navigator.serviceWorker.addEventListener("controllerchange", load, { once: true });
+      waiting.postMessage(options.message ?? { type: "SKIP_WAITING" });
     },
   };
 }
