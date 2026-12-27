@@ -42,12 +42,6 @@ export const notHere: readonly NotHere[] = [
     title: "Simple Icons",
   },
   {
-    names: ["license", "mit"],
-    note: "Glowyx UI is free and MIT licensed, for paid work too.",
-    href: sourceUrl("LICENSE"),
-    title: "the licence",
-  },
-  {
     names: ["github", "repository"],
     note: "The source, the issues and the wiki are on GitHub.",
     href: GITHUB_URL,

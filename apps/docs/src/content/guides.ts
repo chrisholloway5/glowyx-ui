@@ -182,6 +182,25 @@ export const guideList = [
       "Put the components, icons and colours of the library into a Figma file, with the same names as in the code.",
     keywords: ["figma", "design file", "ui kit", "figma plugin", "figma variables", "designer"],
   },
+  {
+    slug: "pricing",
+    title: "Licence and prices",
+    searchTitle: "Licence and prices",
+    description:
+      "Glowyx UI is free for non-commercial use. What counts as commercial, what a licence for it costs, and what you get.",
+    keywords: [
+      "license",
+      "pricing",
+      "price",
+      "buy",
+      "commercial use",
+      "cost",
+      "mit",
+      "free",
+      "terms",
+      "client work",
+    ],
+  },
 ] as const satisfies readonly GuideData[];
 
 export type GuideSlug = (typeof guideList)[number]["slug"];

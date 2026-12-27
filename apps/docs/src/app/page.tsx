@@ -29,7 +29,8 @@ function Words() {
       <h1>{inDigits(counts.components)} React components in your colour</h1>
       <p>
         Forms, charts, effects and whole pages, tested from the keyboard and{" "}
-        <To href="/docs/accessibility/">built to WCAG 2.2 AA</To>. Free and MIT licensed.
+        <To href="/docs/accessibility/">built to WCAG 2.2 AA</To>. Free for non-commercial use,{" "}
+        <To href="/docs/pricing/">from $149 for work</To>.
       </p>
       <div className="home-acts">
         <SiteLink
