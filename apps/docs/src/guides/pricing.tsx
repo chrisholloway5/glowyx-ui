@@ -50,8 +50,9 @@ export const guide: Guide = {
           <Plans />
           {onSale && (
             <P>
-              The seller is Progressive Robot Ltd. You pay on a page of Stripe, by card and in your
-              own currency if you like. The receipt comes by mail, and it is your licence: keep it.
+              Glowyx UI belongs to Progressive Robot Ltd. You pay on a page of Stripe, by card and
+              in your own currency if you like. The receipt comes by mail, and it is your licence:
+              keep it.
             </P>
           )}
           {!onSale && (
@@ -73,7 +74,8 @@ export const guide: Guide = {
             </li>
           </List>
           <P>
-            More than 10 developers? <A href={ASK_FOR_LICENCE}>Ask for a price</A>. All terms are in{" "}
+            More than 10 developers? <A href={ASK_FOR_LICENCE}>Ask for a price on GitHub</A>.
+            Everybody can read what you write there, so leave out what is private. All terms are in{" "}
             <A href={sourceUrl("COMMERCIAL-LICENSE.md")}>the commercial licence</A>.
           </P>
         </>
@@ -118,18 +120,11 @@ export const guide: Guide = {
             Count the people who write or change code with Glowyx UI in it. Designers, testers and
             the people who use what you made need no licence.
           </P>
+          <P>
+            The licence here holds from version 1.0.1 on. Fonts, the drawings from Lucide and other
+            people's work keep the licences they came with.
+          </P>
         </>
-      ),
-    },
-    {
-      id: "older-versions",
-      title: "Versions up to 0.3.0",
-      content: (
-        <P>
-          They came out under the MIT licence, and they keep it: what you built with one of them may
-          stay as it is. The licence here holds from version 1.0.1 on. Fonts, the drawings from
-          Lucide and other people's work keep the licences they came with.
-        </P>
       ),
     },
   ],
