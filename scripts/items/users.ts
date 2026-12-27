@@ -77,7 +77,7 @@ function readUsers(library: Library): Users {
       text.matchAll(/\b(?:fixture|\w+Page)\(\s*["'`](?:\.\.\/items\/)?([\w-]+)/g),
       ([, name]) => `packages/ui/e2e/items/${name}.fixture.tsx`,
     );
-    const sources = Array.from(text.matchAll(/["'`/]([\w-]+\.tsx?)["'`]/g), ([, name = ""]) => [
+    const sources = Array.from(text.matchAll(/["'`/]([\w.-]+\.tsx?)["'`]/g), ([, name = ""]) => [
       ...(named.get(name) ?? []),
       posix.join(posix.dirname(path), name),
     ]);
