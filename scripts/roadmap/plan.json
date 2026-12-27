@@ -1182,7 +1182,6 @@
       "themes": {
         "theme-blue": "Blue | A clear, friendly blue on white that suits nearly any product.",
         "theme-emerald": "Emerald | A deep, trustworthy green with a clean white page.",
-        "theme-contrast": "High Contrast | Every text at 7:1 or more, every edge drawn: for low vision and bright sun.",
         "theme-ink": "Ink | Black on white and nothing else; colour is left to the content.",
         "theme-orange": "Orange | Warm orange with near-black text: lively, never shouting.",
         "theme-red": "Red | A confident red with neutral greys, and danger told apart by shape.",
@@ -1194,8 +1193,7 @@
         "theme-pocket": "Pocket | Large titles, rounded groups and see-through bars: at home on a phone, light and dark."
       },
       "modes": {
-        "mode-system": "System mode | Follows the light or dark setting of the device without a class or a script.",
-        "mode-wireframe": "Wireframe mode | Turns every component inside into calm greys and plain shapes, by day and night."
+        "mode-system": "System mode | Follows the light or dark setting of the device without a class or a script."
       },
       "styles": {
         "effect-glows": "Glows | Sixty-four glows: eight forms of light in eight tones, for what matters most."
@@ -1922,7 +1920,6 @@
         "theme-citrus": "Citrus | Lemon page, lime button, grapefruit on the side.",
         "theme-civic": "Civic | For public services: square, plain, big targets and a loud focus.",
         "theme-clay": "Clay | Puffed, matt shapes you would like to press with a thumb.",
-        "theme-clear-signals": "Clear Signals | Status in blue and orange, so red and green never have to be told apart.",
         "theme-clinic": "Clinic | White, aqua and wide spacing: clean, legible and unalarming.",
         "theme-concrete": "Concrete | Raw grey, stencilled lettering, a strip of safety yellow.",
         "theme-desert": "Desert | Sand underfoot, terracotta walls and one cool shadow.",
