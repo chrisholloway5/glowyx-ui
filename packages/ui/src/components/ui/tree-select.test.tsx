@@ -55,7 +55,12 @@ const draw = (props?: Partial<TreeSelectProps>, parts?: Parts) => render(element
 const field = () => screen.getByRole("combobox", { name: "Place" });
 const open = async () => {
   await userEvent.click(field());
-  return screen.findByRole("tree", { name: "Place" });
+  const tree = await screen.findByRole("tree", { name: "Place" });
+  // The focus comes a moment after the list: a key that is quicker would go to the field.
+  await waitFor(() =>
+    expect(screen.getByRole("dialog")).toContainElement(document.activeElement as HTMLElement),
+  );
+  return tree;
 };
 const row = (name: string) => screen.getByRole("treeitem", { name });
 const press = (name: string) => userEvent.click(row(name));
