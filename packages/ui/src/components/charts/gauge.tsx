@@ -352,9 +352,8 @@ export const Gauge = forwardRef<HTMLElement, GaugeProps>(function Gauge(
               data-slot={`${slot}-caption`}
               id={id}
               className="wrap-anywhere max-w-full text-center text-muted-foreground text-xs"
-              suppressHydrationWarning
             >
-              <bdi>{words}</bdi>
+              <bdi suppressHydrationWarning>{words}</bdi>
             </p>
           ) : null}
         </>
