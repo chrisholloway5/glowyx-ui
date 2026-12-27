@@ -876,7 +876,7 @@ export function keepAllowed(editor: LexicalEditor, allowed: Allowed): () => void
     }),
     editor.registerNodeTransform(LinkNode, (node) => {
       const url = allowed.has("link") ? linkAddress(node.getURL()) : null;
-      if (!url) {
+      if (!url || node.isEmpty()) {
         $unwrap(node);
         return;
       }

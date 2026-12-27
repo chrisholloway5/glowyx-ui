@@ -3,7 +3,7 @@ import { registerRichText } from "@lexical/rich-text";
 import { $create, $getRoot, createEditor, type LexicalEditor } from "lexical";
 import { describe, expect, it } from "vitest";
 import { richTextFeatures } from "../components/ui/rich-text-editor.js";
-import { $insertObject } from "./rich-text-commands.js";
+import { $insertObject, $setLink } from "./rich-text-commands.js";
 import {
   $appendBlocks,
   $readHtml,
@@ -82,4 +82,17 @@ describe("a divider or a picture", () => {
   ])("splits %s", (html, wanted) => {
     expect(after(html, () => $insertObject($create(DividerNode)))).toBe(wanted);
   });
+});
+
+it("puts no empty link beside a selection without letters", () => {
+  const picture = '<img src="https://example.com/c.png" alt="C">';
+  const text = `<p>a</p>${picture}<p>b</p>`;
+  const out = after(text, () => {
+    const [before, behind] = $getRoot().getAllTextNodes();
+    const selection = $getRoot().select(0, 0);
+    selection.anchor.set(before?.getKey() ?? "", 1, "text");
+    selection.focus.set(behind?.getKey() ?? "", 0, "text");
+    $setLink("https://example.com/b");
+  });
+  expect(out).toBe(text);
 });
