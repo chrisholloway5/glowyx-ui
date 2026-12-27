@@ -224,6 +224,19 @@ describe("useTween", () => {
     expect(frames.pending()).toBe(0);
   });
 
+  it("keeps the page when onDone throws, for those too who see no motion", () => {
+    const report = vi.fn();
+    vi.stubGlobal("reportError", report);
+    const error = new Error("ours");
+    const onDone = () => {
+      throw error;
+    };
+    const { result, rerender } = start({ value: 0, jump: true, onDone });
+    rerender({ value: 100, jump: true, onDone });
+    expect(result.current).toBe(100);
+    expect(report.mock.calls).toEqual([[error]]);
+  });
+
   it("calls onDone once, and not for a way that was broken off", () => {
     const onDone = vi.fn();
     const { result, rerender, unmount } = start({

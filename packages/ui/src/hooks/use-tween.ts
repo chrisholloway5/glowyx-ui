@@ -47,7 +47,12 @@ export function useTween(
     const arrive = () => {
       isOnWay.current = false;
       show(value);
-      done(value);
+      try {
+        done(value);
+      } catch (error) {
+        // In an effect it would take the whole page away.
+        reportError(error);
+      }
     };
     if (Object.is(from, value)) {
       // Back to where it stands, before it has got anywhere else.
