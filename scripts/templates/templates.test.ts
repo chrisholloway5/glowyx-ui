@@ -145,7 +145,7 @@ describe("sync of a template", () => {
 
   it("names beside the look where else the main colour stands", () => {
     const [, comment = ""] = /\/\*\*([\s\S]*?)\*\//.exec(read("content/look.ts")) ?? [];
-    expect(comment).toContain("`colour` in content/site.ts");
+    expect(comment).toContain("`colour` in content/, beside");
     expect(comment).toContain("app/icon.svg");
   });
 
