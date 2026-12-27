@@ -107,6 +107,7 @@ export default {
     },
     { component: "ClashField", rows: fieldRows },
   ],
+  variants: null,
   keyboard: [
     { keys: "Tab", action: "Moves from field to field and to the buttons." },
     { keys: "Arrow keys", action: "Choose within a field." },

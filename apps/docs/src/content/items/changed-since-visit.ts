@@ -80,6 +80,7 @@ export default {
     { component: "ChangedPart", rows: partRows, inherits: renderNote("div") },
     { component: "ChangedBar", rows: barRows, inherits: renderNote("div") },
   ],
+  variants: null,
   keyboard: [
     { keys: "Tab", action: "Moves to Previous, Next and Mark all as seen." },
     {
