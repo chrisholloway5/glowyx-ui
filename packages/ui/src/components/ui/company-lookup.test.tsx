@@ -360,15 +360,31 @@ describe("CompanyLookup", () => {
     expect(onValueChange).not.toHaveBeenCalled();
   });
 
-  it("keeps the company when the list of an emptied field is only closed", async () => {
+  it("leaves an emptied field empty while somebody works in it", async () => {
     const onValueChange = vi.fn();
     render(<CompanyLookup {...shared} defaultValue={hamburg} onValueChange={onValueChange} />);
     await userEvent.click(screen.getByRole("button", { name: "Change" }));
     await userEvent.clear(input());
+    expect(input()).toHaveValue("");
     await userEvent.click(document.querySelector("[data-slot=combobox-trigger]") as HTMLElement);
-    await waitFor(() => expect(input()).toHaveValue("Nordwind GmbH"));
-    await userEvent.tab();
-    await userEvent.tab();
+    expect(input()).toHaveValue("");
+    expect(onValueChange).not.toHaveBeenCalled();
+    await userEvent.click(input());
+    await userEvent.keyboard("{Escape}");
+    expect(card()).toBeInTheDocument();
+    // Begun again, it has the name again.
+    await userEvent.click(screen.getByRole("button", { name: "Change" }));
+    expect(input()).toHaveValue("Nordwind GmbH");
+  });
+
+  it("tells nothing when the same company is chosen again", async () => {
+    const onValueChange = vi.fn();
+    render(<CompanyLookup {...shared} defaultValue={hamburg} onValueChange={onValueChange} />);
+    await userEvent.click(screen.getByRole("button", { name: "Change" }));
+    await userEvent.clear(input());
+    await search();
+    await userEvent.click(screen.getByRole("option", { name: /Hamburg/ }));
+    expect(card()).toBeInTheDocument();
     expect(onValueChange).not.toHaveBeenCalled();
   });
 });

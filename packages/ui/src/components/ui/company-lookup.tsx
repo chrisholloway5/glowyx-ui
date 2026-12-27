@@ -203,8 +203,9 @@ export const CompanyLookup = forwardRef(function CompanyLookup(
   const [instant, setInstant] = useState(false);
   const [open, setOpen] = useState(false);
   const typed = useRef("");
-  /** Whether the text was taken away. The list writes the name back as it closes. */
-  const emptied = useRef(false);
+  /** Whether the name was taken away, for now. Without this the list would write it back at once. */
+  const [emptied, setEmptied] = useState(false);
+  const isBlank = useRef(false);
   const [seenKey, setSeenKey] = useState(key);
   if (seenKey !== key) {
     setSeenKey(key);
@@ -221,6 +222,7 @@ export const CompanyLookup = forwardRef(function CompanyLookup(
   const cardRef = useRef<HTMLDivElement>(null);
   // What the app gives comes before what somebody was about to do.
   const isFixed = readOnly || disabled;
+  const held = emptied ? null : value;
   const isByHand = wantsHand && value === null;
   const shownCard = value !== null && (!editing || isFixed);
   // The card, the field and your own fields take each other's place.
@@ -373,7 +375,7 @@ export const CompanyLookup = forwardRef(function CompanyLookup(
             size="sm"
             disabled={disabled}
             onClick={() => {
-              emptied.current = false;
+              setEmptied(false);
               setEditing(true);
             }}
           >
@@ -392,7 +394,7 @@ export const CompanyLookup = forwardRef(function CompanyLookup(
           form={form}
           size={size}
           placeholder={placeholder}
-          required={required && value === null}
+          required={required && held === null}
           readOnly={readOnly}
           disabled={disabled}
           labels={words}
@@ -413,28 +415,27 @@ export const CompanyLookup = forwardRef(function CompanyLookup(
           knownItems={value ? [value] : []}
           isItemDisabled={(company) => !allowClosed && company?.state === "closed"}
           renderItem={renderItem}
-          value={value?.id ?? null}
+          value={held?.id ?? null}
           onValueChange={(id, details) => {
             const company = id === null ? null : (details.items[0] ?? null);
             // While the card's company is being changed, an emptied field takes it away on leaving
             // only: until then Escape gives it back.
             if (company === null && editing) {
-              emptied.current = true;
-              return;
-            }
-            if (!choose(company, company ? "choose" : "clear")) details.cancel();
+              isBlank.current = true;
+              setEmptied(true);
+            } else if (company && company.id === value?.id) setEditing(false);
+            else if (!choose(company, company ? "choose" : "clear")) details.cancel();
             else if (company) setEditing(false);
           }}
           open={open}
           onOpenChange={(isOpen, details) => {
             setOpen(isOpen);
-            if (details.reason === "trigger-press") emptied.current = false;
             // The same one again, which changes nothing.
             if (!isOpen && details.reason === "item-press" && editing) setEditing(false);
           }}
           onChange={(event) => {
             onChange?.(event);
-            emptied.current = event.target.value.trim() === "";
+            isBlank.current = event.target.value.trim() === "";
           }}
           onPaste={(event: ClipboardEvent<HTMLInputElement>) => {
             onPaste?.(event);
@@ -478,7 +479,10 @@ export const CompanyLookup = forwardRef(function CompanyLookup(
     if (to?.closest("[data-slot=combobox-content]")) return;
     // Another window has come before this one: whoever comes back types on.
     if (to === null && currentTarget.ownerDocument.activeElement === input.current) return;
-    if (!emptied.current) return;
+    if (!emptied) return;
+    setEmptied(false);
+    // Half a word is no wish to have none: the name comes back.
+    if (!isBlank.current) return;
     choose(null, "clear");
     setEditing(false);
   };
