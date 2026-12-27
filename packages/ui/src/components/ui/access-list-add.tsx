@@ -58,18 +58,6 @@ export const AccessListAdd = forwardRef<HTMLFormElement, AccessListAddProps>(fun
     cn("flex w-full min-w-0 flex-col items-start gap-2", sizes[size]),
     {
       className,
-      noValidate: true,
-      onSubmit: async (event: FormEvent) => {
-        event.preventDefault();
-        setMissing(ids.length === 0);
-        if (ids.length === 0) return;
-        const result = await action.run();
-        if (!result.ok) return;
-        // What was chosen or written while it was on its way stays.
-        setIds((now) => now.filter((id) => !ids.includes(id)));
-        setNote((now) => (now === note ? "" : now));
-        announce(words.added(ids.length));
-      },
       ...props,
       children: (
         <>
@@ -119,5 +107,19 @@ export const AccessListAdd = forwardRef<HTMLFormElement, AccessListAddProps>(fun
       ),
     },
     ref as ForwardedRef<HTMLElement>,
+    {
+      noValidate: true,
+      onSubmit: async (event: FormEvent) => {
+        event.preventDefault();
+        setMissing(ids.length === 0);
+        if (ids.length === 0) return;
+        const result = await action.run();
+        if (!result.ok) return;
+        // What was chosen or written while it was on its way stays.
+        setIds((now) => now.filter((id) => !ids.includes(id)));
+        setNote((now) => (now === note ? "" : now));
+        announce(words.added(ids.length));
+      },
+    },
   );
 });

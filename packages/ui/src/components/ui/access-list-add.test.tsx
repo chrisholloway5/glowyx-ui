@@ -128,4 +128,32 @@ describe("AccessListAdd", () => {
     await userEvent.click(screen.getByRole("button", { name: "Add" }));
     expect(onAdd).toHaveBeenCalledWith(["ana"], "view", "");
   });
+
+  it("keeps the app's own handlers and label", () => {
+    const onFocus = vi.fn();
+    const onKeyDown = vi.fn();
+    const onKeyDownCapture = vi.fn();
+    const onSubmit = vi.fn();
+    const { container } = render(
+      <AccessListAdd
+        picker={picker}
+        rights={rights}
+        onAdd={() => {}}
+        onSubmit={onSubmit}
+        {...{ onFocus, onKeyDown, onKeyDownCapture }}
+        aria-label="Ours"
+      />,
+    );
+    const part = container.querySelector("[data-slot=access-list-add]") as HTMLElement;
+    expect(part).toHaveAttribute("aria-label", "Ours");
+    fireEvent.focus(part);
+    fireEvent.keyDown(part, { key: "a" });
+    expect(onFocus).toHaveBeenCalled();
+    expect(onKeyDown).toHaveBeenCalled();
+    expect(onKeyDownCapture).toHaveBeenCalled();
+    fireEvent.submit(part);
+    expect(onSubmit).toHaveBeenCalled();
+    // Ours runs as well.
+    expect(screen.getByRole("alert")).toBeInTheDocument();
+  });
 });
