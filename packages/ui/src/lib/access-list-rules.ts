@@ -147,3 +147,10 @@ export function focusAfter(list: HTMLElement, ids: readonly string[]): HTMLEleme
   );
   return near ?? add ?? list;
 }
+
+/** The record without what is kept for one id. */
+export function without<Value>(record: Record<string, Value>, id: string): Record<string, Value> {
+  const rest = { ...record };
+  delete rest[id];
+  return rest;
+}

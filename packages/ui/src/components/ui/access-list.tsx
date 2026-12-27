@@ -5,6 +5,7 @@ import { UsersIcon, XIcon } from "lucide-react";
 import {
   type ForwardedRef,
   forwardRef,
+  type MutableRefObject,
   memo,
   type RefObject,
   useId,
@@ -29,6 +30,7 @@ import {
   focusAfter,
   isLastOwner,
   isStillAsked,
+  without,
 } from "../../lib/access-list-rules.js";
 import { Avatar, AvatarFallback, AvatarImage } from "./avatar.js";
 import { Badge } from "./badge.js";
@@ -108,7 +110,7 @@ interface RowProps {
   owner: string | undefined;
   canChange: boolean;
   canRemove: boolean;
-  held: RefObject<string | null>;
+  held: MutableRefObject<string | null>;
   /** A right for an entry, or `null` to remove it. */
   onPick: (id: string, right: string | null) => void;
 }
@@ -144,6 +146,7 @@ const Row = memo(function AccessListRow({
       aria-busy={isBusy || undefined}
       // Which row had the focus, for when it goes.
       onFocus={() => {
+        // eslint-disable-next-line -- a ref of the list, which the rows write to
         held.current = entry.id;
       }}
       className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 py-2"
@@ -344,7 +347,7 @@ export const AccessList = forwardRef<HTMLDivElement, AccessListProps>(function A
     if (!entry) return;
     const turn = (turns.current[id] ?? 0) + 1;
     turns.current[id] = turn;
-    setFailures(({ [id]: _, ...rest }) => rest);
+    setFailures((all) => without(all, id));
     const choice = { right: right ?? rightOf(entry), was: entry.right, turn, busy: true };
     setChoices((all) => ({ ...all, [id]: choice }));
     try {
@@ -362,7 +365,7 @@ export const AccessList = forwardRef<HTMLDivElement, AccessListProps>(function A
     } catch (error) {
       // An answer to what has been chosen anew since says nothing.
       if (turns.current[id] !== turn) return;
-      setChoices(({ [id]: _, ...rest }) => rest);
+      setChoices((all) => without(all, id));
       const text = (error instanceof Error && error.message) || words.failed;
       setFailures((all) => ({ ...all, [id]: { text, was: entry.right } }));
     }

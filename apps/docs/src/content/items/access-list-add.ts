@@ -39,6 +39,7 @@ export default {
   category: "data-display",
   keywords: ["invite people", "add members", "share with", "add collaborators"],
   imports: ["AccessListAdd"],
+  clientUsage: true,
   usage:
     'export function Invite() {\n  return <AccessListAdd rights={[{ id: "view", label: "Can view" }]} picker={() => null} onAdd={() => {}} />;\n}',
   examples: ["access-list-add-basic"],

@@ -18,7 +18,7 @@ const ownProps: PropDocs<AccessListOwnProps> = {
   onRightChange: {
     type: "(id: string, right: string) => unknown",
     description:
-      "Runs when a right is chosen. A promise keeps the row waiting; a refusal brings the old right back with its message.",
+      "Runs when a right is chosen. A promise keeps the row waiting; a refusal brings the old right back with its message. Without it the rights are text.",
   },
   onRemove: {
     type: "(id: string) => unknown",

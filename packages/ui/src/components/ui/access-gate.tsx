@@ -43,8 +43,12 @@ function createStore(first: AccessCheck) {
   const known = new Map<string, Known>();
   const listeners = new Set<() => void>();
   let stamp = 0;
+  let check = first;
   const store = {
-    check: first,
+    /** The check of this render. */
+    use(next: AccessCheck) {
+      check = next;
+    },
     subscribe(listener: () => void) {
       listeners.add(listener);
       return () => {
@@ -69,7 +73,7 @@ function createStore(first: AccessCheck) {
         for (const listener of listeners) listener();
       };
       try {
-        const answer = store.check(can, on);
+        const answer = check(can, on);
         if (typeof answer !== "object") return keep(from(answer));
         answer.then(
           (value) => later(from(value)),
@@ -103,11 +107,9 @@ export interface AccessProviderProps {
 
 /** Gives the gates below it the way to ask. */
 export function AccessProvider({ check, version, children }: AccessProviderProps) {
-  // biome-ignore lint/correctness/useExhaustiveDependencies: the check of now is set below
-  const store = useMemo(() => createStore(check), [version]);
-  useIsomorphicLayoutEffect(() => {
-    store.check = check;
-  });
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the check of now is given below
+  const store = useMemo(() => createStore(check), [version]); // eslint-disable-line -- as above
+  useIsomorphicLayoutEffect(() => store.use(check));
   return <StoreContext.Provider value={store}>{children}</StoreContext.Provider>;
 }
 
@@ -175,7 +177,7 @@ export interface AccessGateOwnProps {
   /** What is asked for, such as "invoice.delete". */
   can: string | readonly string[];
   /** The thing it is about. Its `id` tells it from others. Default none. */
-  on?: unknown;
+  on?: unknown | undefined;
   /** Whether all of `can` are needed, or one is enough. Default `"all"`. */
   need?: "all" | "one" | undefined;
   /** What becomes of the part when the answer is no. Default `"hide"`. */

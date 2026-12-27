@@ -14,7 +14,8 @@ const ownProps: PropDocs<AccessListLinkOwnProps> = {
   },
   onLinkChange: {
     type: "(next: AccessLink) => unknown",
-    description: "Runs with the link as it should be. A rejected promise shows its message.",
+    description:
+      "Runs with the link as it should be. A rejected promise shows its message. Without it the link is text.",
   },
   size: {
     type: '"sm" | "md" | "lg"',

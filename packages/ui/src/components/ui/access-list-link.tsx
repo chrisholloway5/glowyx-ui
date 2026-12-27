@@ -66,8 +66,9 @@ export const AccessListLink = forwardRef<HTMLDivElement, AccessListLinkProps>(
       root.current?.querySelector<HTMLElement>("[role=combobox], input"),
     );
     // What was refused is no longer news once the link is another.
+    const { reset } = action;
     // biome-ignore lint/correctness/useExhaustiveDependencies: it runs when the link changes
-    useEffect(() => action.reset(), [link.right, link.password]);
+    useEffect(() => reset(), [reset, link.right, link.password]);
 
     return usePart(
       "div",
