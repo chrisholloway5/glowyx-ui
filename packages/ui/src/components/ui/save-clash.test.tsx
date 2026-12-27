@@ -341,7 +341,7 @@ describe("SaveClash", () => {
     expect(choice("Due", /Mine/)).not.toHaveAttribute("aria-invalid");
     rerender(draw({ fields: [{ ...title, theirs: "Newer" }, due, note] }));
     expect(first()).not.toHaveAttribute("aria-invalid");
-    expect(root()).not.toHaveTextContent("still to choose");
+    expect(root().querySelector("[data-slot=save-clash-still]")).toBeNull();
   });
 
   it("says how many choices no longer fit, and writes empty for every kind of nothing", async () => {
