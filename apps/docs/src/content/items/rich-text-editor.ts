@@ -195,7 +195,7 @@ export default {
     {
       id: "nodes-of-your-own",
       title: "Mentions and other nodes",
-      text: "For something that the editor doesn't have, such as a mention, a comment or a place to fill in, write a node of Lexical and give it in `additions`. `$read` makes it of an element in HTML, also of a pasted one, so check what is in it. `$write` says which element it is, also when it is copied. The editor escapes it, but an address in an attribute is for you to check. A node holds words, in a line or as a block of its own, and no paragraphs, lists or tables. A child of the editor puts it in, with the `editor` of `useRichText`.",
+      text: "For something that the editor doesn't have, such as a mention, a comment or a place to fill in, write a node of Lexical and give it in `additions`. `$read` makes it of an element in HTML, also of a pasted one, so check what is in it. `$write` says which element it is, also when it is copied. The editor escapes it, but an address in an attribute is for you to check. A node holds words, in a line or as a block of its own, and no paragraphs, lists or tables. It draws itself in `createDOM`: what `decorate` gives back isn't shown. A child of the editor puts it in, with the `editor` of `useRichText`.",
       code: `const mention: RichTextAddition<MentionNode> = {
   node: MentionNode,
   $read: (element) => {
