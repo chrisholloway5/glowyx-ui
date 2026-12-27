@@ -44,8 +44,8 @@ export function VariablesPage() {
   return (
     <div data-full-width="" className="flex flex-col gap-8">
       <PageHeader title="Variables">
-        {inDigits(total)} CSS variables hold every colour, corner and text style. Set one, and everything that
-        uses it follows, in light, dark and wireframe mode.
+        {inDigits(total)} CSS variables hold every colour, corner and text style. Set one, and
+        everything that uses it follows, in light, dark and wireframe mode.
       </PageHeader>
       <VariableFinder groups={groups}>
         {ofTheme.map((group) => (
