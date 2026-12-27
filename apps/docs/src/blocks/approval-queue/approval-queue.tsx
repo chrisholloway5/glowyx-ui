@@ -458,6 +458,11 @@ export const ApprovalQueue = forwardRef<HTMLElement, ApprovalQueueProps>(functio
     event.stopPropagation();
   };
 
+  /** The second half of a double press may land beside the buttons. The title keeps the focus. */
+  const keep = (event: MouseEvent) => {
+    if (Date.now() - changedAt.current < HOLD) event.preventDefault();
+  };
+
   const onKeys = (event: KeyboardEvent<HTMLElement>) => {
     onKeyDown?.(event);
     if (!keys || event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
@@ -680,6 +685,7 @@ export const ApprovalQueue = forwardRef<HTMLElement, ApprovalQueueProps>(functio
               key={currentKey}
               aria-labelledby={`${id}item`}
               className="flex min-w-0 flex-col gap-4 rounded-lg border border-border bg-card p-4 text-card-foreground"
+              onMouseDown={keep}
             >
               <div className="flex flex-col gap-1">
                 <Below
