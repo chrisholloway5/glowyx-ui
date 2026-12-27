@@ -914,6 +914,38 @@ describe("useListKeys", () => {
     expect(archive).toHaveBeenLastCalledWith(["d"]);
   });
 
+  it("hears the keys again when somebody goes to another row by hand", () => {
+    draw();
+    act(() => screen.getByRole("textbox", { name: "Note b" }).focus());
+    act(() => setIds(["a", "c", "d"]));
+    go("d");
+    press("e");
+    expect(archive).toHaveBeenLastCalledWith(["d"]);
+  });
+
+  it("waits no more for a row when somebody goes elsewhere", async () => {
+    const extra = <Alone id="e" begin={false} />;
+    draw(<Mail drawn={["a", "b"]} extra={extra} />);
+    act(() => keys.focus("e"));
+    go("a");
+    await act(async () => show(true));
+    expect(place()).toBe("a subject");
+    await act(async () => show(false));
+    act(() => keys.focus("e"));
+    act(() => screen.getByRole("button", { name: "Outside" }).focus());
+    await act(async () => show(true));
+    expect(at()).toBe(screen.getByRole("button", { name: "Outside" }));
+  });
+
+  it("keeps its place while the window is left", () => {
+    draw();
+    go("b");
+    // The browser says that the focus goes, and leaves it where it is.
+    act(() => void fireEvent.blur(at()));
+    act(() => setIds(["a", "c"]));
+    expect(place()).toBe("c subject");
+  });
+
   it("gets the focus back from a menu that goes with its row", () => {
     draw(<Opened />);
     act(() => document.querySelector<HTMLElement>('[data-list-row="b"]')?.focus());

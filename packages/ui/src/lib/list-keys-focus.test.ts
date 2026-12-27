@@ -1,11 +1,17 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   arrange,
+  askChoice,
   enterCell,
+  extendChoice,
   focusInstead,
   focusRow,
+  followChoice,
+  holdList,
+  listRowProps,
   placeOf,
   successor,
+  toggleChoice,
 } from "./list-keys-focus.js";
 
 afterEach(() => document.body.replaceChildren());
@@ -117,5 +123,71 @@ describe("list keys and the focus", () => {
     // All are new.
     expect(successor(["a", "b"], ["x", "y"], "b")).toBe("x");
     expect(successor(["a"], [], "a")).toBeNull();
+  });
+});
+
+describe("list keys and the choice", () => {
+  const held = (chosen: string[], anchor: { id: string; base: string[] } | null = null) => ({
+    ...holdList<string>(["a", "b", "c", "d"], chosen),
+    anchor,
+  });
+
+  it("extends from the row that somebody added elsewhere, one after the other", () => {
+    const list = held([]);
+    followChoice(list, ["a"]);
+    expect(list.anchor).toEqual({ id: "a", base: [] });
+    followChoice(list, ["a", "b"]);
+    expect(list.anchor).toEqual({ id: "b", base: ["a"] });
+    // One in place of another.
+    followChoice(list, ["d"]);
+    expect(list.anchor).toEqual({ id: "d", base: [] });
+  });
+
+  it("has no row to extend from when several came at once", () => {
+    const list = held(["a"], { id: "a", base: [] });
+    followChoice(list, ["a", "b", "c"]);
+    expect(list.anchor).toBeNull();
+  });
+
+  it("doesn't bring back what was taken out", () => {
+    const list = held(["a", "c"], { id: "a", base: ["c"] });
+    followChoice(list, ["a"]);
+    expect(list.anchor).toEqual({ id: "a", base: [] });
+    followChoice(list, []);
+    expect(list.anchor).toBeNull();
+    followChoice(held(["a"]), []);
+  });
+
+  it("asks for another choice only, whatever the order", () => {
+    const list = held(["a", "b"]);
+    expect(askChoice(list, ["a", "b"], ["b", "a"])).toBe(false);
+    expect(list.chosen).toEqual(["a", "b"]);
+    expect(askChoice(list, ["a", "b"], ["a", "c"])).toBe(true);
+    expect(list.chosen).toEqual(["a", "c"]);
+  });
+
+  it("extends from the row that was toggled, and anew when that has gone", () => {
+    const list = held([]);
+    expect(toggleChoice(list, ["a"], "b")).toEqual(["a", "b"]);
+    expect(extendChoice(list, ["a", "b", "c", "d"], ["a", "b"], "c", "d")).toEqual([
+      "a",
+      "b",
+      "c",
+      "d",
+    ]);
+    // Row b is no more: it begins where the focus is.
+    expect(extendChoice(list, ["a", "c", "d"], ["a"], "c", "d")).toEqual(["a", "c", "d"]);
+    expect(list.anchor).toEqual({ id: "c", base: ["a"] });
+  });
+
+  it("gives a row its stop and its state before the page is drawn", () => {
+    expect(listRowProps("a", true, null, true, false)).toMatchObject({
+      tabIndex: 0,
+      "data-selected": "",
+    });
+    const other = listRowProps("b", false, null, false, false);
+    expect(other).toMatchObject({ role: "row", tabIndex: -1 });
+    expect(other["data-selected"]).toBeUndefined();
+    expect(listRowProps("a", true, "subject", false, false).tabIndex).toBeUndefined();
   });
 });
