@@ -160,6 +160,68 @@ describe("QueueStatus", () => {
     expect(screen.queryByText("Closed")).toBeNull();
   });
 
+  it("has a shape and a mark for each state, and ends near the target where over it begins", () => {
+    const none = { free: 0, busy: 0, away: 0 };
+    const waits = (longest: string) => ({ waiting: 1, longest, target: 5 });
+    const { container } = render(
+      view(
+        [
+          queue("none", { ...late, agents: none }),
+          queue("over", waits("2026-05-04T09:54:00Z")),
+          queue("just", waits("2026-05-04T09:55:00Z")),
+          queue("near", waits("2026-05-04T09:56:00Z")),
+          queue("calm", waits("2026-05-04T09:57:00Z")),
+          queue("closed", { agents: none }),
+        ],
+        { sort: "data" },
+      ),
+    );
+    const items = screen.getAllByRole("listitem");
+    expect(items.map((item) => item.getAttribute("data-level"))).toEqual([
+      ...["nobody", "over", "near", "near", "calm", "closed"],
+    ]);
+    const shapes = [...container.querySelectorAll("svg")].map((icon) => icon.innerHTML);
+    expect(new Set(shapes).size).toBe(5);
+  });
+
+  it("puts whoever has waited longest first among equals", () => {
+    const more = { ...late, longest: "2026-05-04T09:40:00Z" };
+    render(view([queue("a"), queue("b", late), queue("c", more), queue("d", { target: 5 })]));
+    expect(names()).toEqual(["Queue c", "Queue b", "Queue a", "Queue d"]);
+  });
+
+  it("keeps the order of the data when asked to, and links each queue", () => {
+    const getHref = (id: string) => `#${id}`;
+    const { container, rerender } = render(
+      view([queue("a"), queue("b", late)], { sort: "data", getHref, updatedAt: Date.now() }),
+    );
+    expect(names()).toEqual(["Queue a", "Queue b"]);
+    expect(screen.getAllByRole("link")[1]).toHaveAttribute("href", "#b");
+    expect(screen.queryByRole("button")).toBeNull();
+    expect(container).not.toHaveTextContent("No news");
+    rerender(view([queue("a")]));
+    expect(screen.queryByRole("link")).toBeNull();
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+
+  it("holds the order until both the pointer and the focus have gone", () => {
+    const props = { onQueueClick: () => {} };
+    const { container, rerender } = render(view([queue("a", late), queue("b")], props));
+    const root = container.firstElementChild as HTMLElement;
+    fireEvent.pointerEnter(root);
+    const [first, second] = screen.getAllByRole("button");
+    act(() => first?.focus());
+    act(() => second?.focus());
+    rerender(view([queue("a", late), queue("b"), queue("c", { ...late, waiting: 9 })], props));
+    act(() => second?.blur());
+    expect(names()).toEqual(["Queue a", "Queue b", "Queue c"]);
+    act(() => first?.focus());
+    fireEvent.pointerLeave(root);
+    expect(names()).toEqual(["Queue a", "Queue b", "Queue c"]);
+    act(() => first?.blur());
+    expect(names()).toEqual(["Queue a", "Queue c", "Queue b"]);
+  });
+
   it("lets the page listen too", () => {
     const heard = { onFocus: vi.fn(), onBlur: vi.fn(), onPointerEnter: vi.fn() };
     const { container } = render(<QueueStatus queues={[queue("a")]} {...heard} />);
