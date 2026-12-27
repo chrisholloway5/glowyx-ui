@@ -14,7 +14,7 @@ Glowyx UI is a set of ready-made parts for websites and apps that are built with
 4. [What comes next](#what-comes-next): for each version its pieces by name, the steps, and what it still needs before it can go out.
 5. [What is out](#what-is-out): what each version has brought.
 
-The versions to come have new numbers since 27 December 2026: 1.0.1 became 1.0.1, 1.1.0 became 1.1.0, 1.2.0 became 1.2.0, and 1.3.0 became 1.3.0. What is in them stayed the same.
+The versions to come have new numbers since 27 December 2026: 0.3.1 became 1.0.1, 0.4.0 became 1.1.0, 0.5.0 became 1.2.0, and 0.6.0 became 1.3.0. What is in them stayed the same.
 
 A tick means finished and checked. There are no dates: a version comes out when it is finished. Until then a planned piece can still change, get another name, move to another version or fall away.
 
