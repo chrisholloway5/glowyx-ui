@@ -1,3 +1,4 @@
+import { Field } from "../components/ui/field.js";
 import {
   Select,
   SelectContent,
@@ -45,39 +46,42 @@ export function AccessRightSelect({
     ...rights.map(({ id, label, hint }) => ({ value: id, label, hint })),
   ];
   return (
-    <Select
-      items={items}
-      value={value}
-      disabled={disabled}
-      onValueChange={(next) => onChange(next as string)}
-    >
-      <SelectTrigger
-        size={size}
-        aria-label={name}
-        aria-describedby={describedBy}
-        className="w-auto min-w-0 max-w-full"
+    // A field of its own: one round the list would give its name and its id to every select in it.
+    <Field render={<span />} className="contents">
+      <Select
+        items={items}
+        value={value}
+        disabled={disabled}
+        onValueChange={(next) => onChange(next as string)}
       >
-        <SelectValue />
-      </SelectTrigger>
-      <SelectContent>
-        {items.map((item) => (
-          <SelectItem
-            key={item.value}
-            value={item.value}
-            disabled={only !== undefined && item.value !== only}
-          >
-            <span data-slot="access-list-choice" className="flex flex-col">
-              {item.label}
-              {item.hint !== undefined && (
-                <span data-slot="access-list-hint" className="text-muted-foreground text-xs">
-                  {item.hint}
-                </span>
-              )}
-            </span>
-          </SelectItem>
-        ))}
-      </SelectContent>
-    </Select>
+        <SelectTrigger
+          size={size}
+          aria-label={name}
+          aria-describedby={describedBy}
+          className="w-auto min-w-0 max-w-full"
+        >
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          {items.map((item) => (
+            <SelectItem
+              key={item.value}
+              value={item.value}
+              disabled={only !== undefined && item.value !== only}
+            >
+              <span data-slot="access-list-choice" className="flex flex-col">
+                {item.label}
+                {item.hint !== undefined && (
+                  <span data-slot="access-list-hint" className="text-muted-foreground text-xs">
+                    {item.hint}
+                  </span>
+                )}
+              </span>
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    </Field>
   );
 }
 

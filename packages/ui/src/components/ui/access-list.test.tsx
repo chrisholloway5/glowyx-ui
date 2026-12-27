@@ -7,6 +7,7 @@ import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import type { AccessEntry, AccessListLabels } from "../../lib/access-list-rules.js";
 import { AccessList, type AccessListProps } from "./access-list.js";
+import { Field, FieldLabel } from "./field.js";
 
 const rights = [
   { id: "view", label: "Can view" },
@@ -674,5 +675,20 @@ describe("AccessList", () => {
     const from = (name: ReactNode) => <>{name} (oben)</>;
     render(list({ labels: { from } }));
     expect(screen.getByText("Marketing").closest("li")).toHaveTextContent("Company (oben)");
+  });
+
+  it("keeps the names of its selects, and posts none of them, inside a field of a form", () => {
+    const { container } = render(
+      <form>
+        <Field name="sharing">
+          <FieldLabel>Sharing</FieldLabel>
+          {withOwners()}
+        </Field>
+      </form>,
+    );
+    expect(screen.getAllByRole("combobox", { name: /^Right of / })).toHaveLength(3);
+    const ids = [...container.querySelectorAll("[id]")].map((element) => element.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect([...new FormData(container.querySelector("form") as HTMLFormElement)]).toEqual([]);
   });
 });
