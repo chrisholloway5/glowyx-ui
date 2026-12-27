@@ -126,10 +126,13 @@ export const Preview = () => (
 
 const chats = ["Rowing club", "Community radio", "School kitchen", "Harbour office", "Print shop"];
 
-/** By the width of the frame, as a template does it with its classes. */
+/**
+ * By the width of the frame, as a template does it with its classes. Without a "<", which React 18 writes as
+ * "&lt;" into a style element on the server and then finds another text in the browser.
+ */
 const narrow =
-  "@container screen (width < 48rem) { .folders { display: none } }" +
-  "@container screen (width < 36rem) { .chats { display: none } }";
+  "@container screen not (min-width: 48rem) { .folders { display: none } }" +
+  "@container screen not (min-width: 36rem) { .chats { display: none } }";
 
 export const Panes = (props: AppScreenProps) => {
   const [chat, setChat] = useState(chats[0] as string);
