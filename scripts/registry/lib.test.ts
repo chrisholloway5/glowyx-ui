@@ -926,7 +926,8 @@ export const title = cn("text-lg");
       :root { --primary: red; --primary-hover: maroon; } .dark { --primary: pink; --primary-hover: ivory; } }`;
     const wireframe = { light: { primary: "gray" }, dark: { primary: "silver" } };
     const moss = { ...theme, name: "moss" };
-    const { css } = buildItem(moss, { ...context, wireframe, read: () => sheet });
+    const painted = ["primary-hover"];
+    const { css } = buildItem(moss, { ...context, wireframe, painted, read: () => sheet });
     expect(css).toMatchObject({
       ".wireframe.wireframe": { "--primary": "gray", "--primary-hover": "initial" },
       ".wireframe.dark, .wireframe .dark, .dark .wireframe": {
@@ -934,6 +935,12 @@ export const title = cn("text-lg");
         "--primary-hover": "initial",
       },
     });
+  });
+
+  it("takes the hover of the theme before back with the default theme", () => {
+    const { cssVars } = buildItem(theme, { ...context, painted: ["primary-hover"] });
+    expect(cssVars?.light).toMatchObject({ ...tokens.light, "primary-hover": "initial" });
+    expect(cssVars?.dark).toMatchObject({ ...tokens.dark, "primary-hover": "initial" });
   });
 
   it("passes a font on as the CLI takes it", () => {

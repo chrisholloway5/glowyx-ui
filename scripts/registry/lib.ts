@@ -466,6 +466,8 @@ interface BuildContext {
   baseUrl: string;
   /** The default theme's. */
   tokens: Tokens;
+  /** The names that only a theme states, for the default one works them out from another colour. */
+  painted?: readonly string[];
   /** What stands in for each colour that is declared nowhere, by its name. */
   roles?: TokenMap;
   wireframe?: Tokens;
@@ -531,19 +533,16 @@ function themeRules(name: string, ctx: BuildContext): Pick<RegistryItem, "cssVar
   // What a theme leaves out stays as the default has it, as in an app that installed the package.
   const own = name === "theme" ? ctx.tokens : parseTokens(ctx.read(file), file);
   const { wireframe } = ctx;
-  // What only a theme states goes back to its default, as in tokens.css, or the theme's colour would show.
-  const back = Object.fromEntries(
-    Object.keys(own.light)
-      .filter((token) => !(token in ctx.tokens.light))
-      .map((token) => [token, "initial"]),
-  );
+  // What only a theme states goes back to its default, as in tokens.css: in the greys of the wireframe mode, and
+  // in a project that takes the default theme after another. Or that one's colour would show.
+  const back = Object.fromEntries((ctx.painted ?? []).map((token) => [token, "initial"]));
   const grey = (tokens: TokenMap) => asRule({ ...back, ...withSidebar(tokens) });
   return {
     cssVars: {
       // shadcn's own steps give other corners from the same --radius.
       theme: parseCorners(ctx.read(`${SRC_ROOT}/styles/theme-only.css`)),
-      light: withSidebar({ ...ctx.tokens.light, ...own.light }),
-      dark: withSidebar({ ...ctx.tokens.dark, ...own.dark }),
+      light: withSidebar({ ...ctx.tokens.light, ...back, ...own.light }),
+      dark: withSidebar({ ...ctx.tokens.dark, ...back, ...own.dark }),
     },
     // Not a variable, so it can't go in cssVars. In a layer, as in tokens.css, so that the CLI
     // doesn't write it over a color-scheme in the project's own :root.
