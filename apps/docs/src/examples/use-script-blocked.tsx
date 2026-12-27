@@ -6,7 +6,7 @@ import { useState } from "react";
 // An address that isn't there, so that the script fails as it does behind an ad blocker.
 const blocked = "/glowyx-blocked.js";
 
-function PaymentField({ src }: { src: string }) {
+function PaymentField({ src }: { src: string | null }) {
   const status = useScript(src);
 
   return (
@@ -15,6 +15,8 @@ function PaymentField({ src }: { src: string }) {
       aria-busy={status === "loading"}
       className="min-h-24 rounded-xl bg-muted p-4 text-sm"
     >
+      {status === "idle" && "The payment field loads when you choose to pay by card."}
+      {status === "loading" && "Loading the payment field"}
       {status === "ready" && "The payment field is ready."}
       {status === "error" && (
         <>
@@ -29,14 +31,14 @@ function PaymentField({ src }: { src: string }) {
 }
 
 export default function UseScriptBlocked() {
-  // A failed script is tried again when its component mounts anew.
   const [tries, setTries] = useState(0);
 
   return (
     <div className="w-full max-w-sm space-y-3">
-      <PaymentField key={tries} src={blocked} />
+      {/* A failed script is tried again when its component mounts anew. */}
+      <PaymentField key={tries} src={tries === 0 ? null : blocked} />
       <Button variant="outline" size="sm" onClick={() => setTries((count) => count + 1)}>
-        Try again
+        {tries === 0 ? "Pay by card" : "Try again"}
       </Button>
     </div>
   );
