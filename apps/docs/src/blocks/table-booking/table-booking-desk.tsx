@@ -419,7 +419,7 @@ export function TableBookingDesk({
           <NativeSelect value={waitStart ?? ""} onValueChange={setWished}>
             <option value="">{labels.anyTime}</option>
             {onDay.full.map((each) => (
-              <option key={each} value={each}>
+              <option key={each} value={each} suppressHydrationWarning>
                 {sayTime(each)}
               </option>
             ))}
@@ -558,7 +558,7 @@ export function TableBookingDesk({
             labels={labels.days}
           />
           {special?.label && special.spans.length > 0 && (
-            <p className="m-0 text-pretty text-sm">
+            <p suppressHydrationWarning className="m-0 text-pretty text-sm">
               {labels.otherHours(
                 special.label,
                 list(special.spans.map(({ start, end }) => labels.span(time(start), time(end)))),
@@ -566,7 +566,7 @@ export function TableBookingDesk({
             </p>
           )}
           {closedDays.length > 0 && (
-            <p className="m-0 text-pretty text-muted-foreground text-xs/5">
+            <p suppressHydrationWarning className="m-0 text-pretty text-muted-foreground text-xs/5">
               {labels.closedDays(closedDays.join(", "))}
             </p>
           )}
@@ -579,7 +579,7 @@ export function TableBookingDesk({
                 <FieldLabel>{labels.wishedTime}</FieldLabel>
                 <NativeSelect value={groupStart ?? ""} onValueChange={setWished}>
                   {starts.map((each) => (
-                    <option key={each} value={each}>
+                    <option key={each} value={each} suppressHydrationWarning>
                       {sayTime(each)}
                     </option>
                   ))}
@@ -665,7 +665,9 @@ export function TableBookingDesk({
                         setOpen(true);
                       }}
                     >
-                      {sayDay(dayOf(each.start, zone))}, {sayTime(each.start)}
+                      <span suppressHydrationWarning>
+                        {sayDay(dayOf(each.start, zone))}, {sayTime(each.start)}
+                      </span>
                     </Button>
                   ))}
                 </div>
@@ -674,7 +676,10 @@ export function TableBookingDesk({
             {onDay && onDay.full.length > 0 && (
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                 {onDay.free.length > 0 && (
-                  <p className="m-0 min-w-0 text-pretty text-muted-foreground text-sm">
+                  <p
+                    suppressHydrationWarning
+                    className="m-0 min-w-0 text-pretty text-muted-foreground text-sm"
+                  >
                     {labels.full(list(onDay.full.map(sayTime)))}
                   </p>
                 )}
@@ -695,7 +700,11 @@ export function TableBookingDesk({
                 )}
               </div>
             )}
-            {isAbroad && <p className="m-0 text-muted-foreground text-xs/5">{labels.abroad}</p>}
+            {isAbroad && (
+              <p data-abroad className="m-0 text-muted-foreground text-xs/5">
+                {labels.abroad}
+              </p>
+            )}
             {chosen && !isAsking && goOn}
           </div>
         )}

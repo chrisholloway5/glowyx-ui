@@ -138,19 +138,27 @@ export function TableBookingKept({
         >
           {title}
         </Heading>
-        {text && <p className="m-0 text-pretty text-muted-foreground">{text}</p>}
+        {text && (
+          <p suppressHydrationWarning className="m-0 text-pretty text-muted-foreground">
+            {text}
+          </p>
+        )}
       </div>
       <dl className="m-0 grid grid-cols-[auto_minmax(0,1fr)] gap-x-6 gap-y-2 border-border border-y py-4">
         {facts.map(([term, fact]) => (
           <div key={term} className="col-span-full grid grid-cols-subgrid">
             <dt className="text-muted-foreground">{term}</dt>
-            <dd className="wrap-anywhere m-0">{fact}</dd>
+            <dd suppressHydrationWarning className="wrap-anywhere m-0">
+              {fact}
+            </dd>
           </div>
         ))}
       </dl>
       {!isGone && !isOver && deposit && (
         <div className="grid justify-items-start gap-3">
-          <p className="m-0 text-pretty text-sm">{deposit}</p>
+          <p suppressHydrationWarning className="m-0 text-pretty text-sm">
+            {deposit}
+          </p>
           {payHref && (
             <Button size="lg" nativeButton={false} render={<a href={payHref}>{labels.pay}</a>} />
           )}
