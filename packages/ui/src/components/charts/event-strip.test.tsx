@@ -315,6 +315,24 @@ describe("EventStrip", () => {
     expect(says()).toMatch(/between 12:00:00\.001 AM and 12:00:00\.00[2-5] AM$/);
   });
 
+  it("cuts a long lined up line at whole days from the shared event, not at months", () => {
+    const cut = (from: number, to: number, events: number[]) => {
+      const places = eventPlaces([{ id: "a", events }], { from, to, alignOn: { a: 0 } });
+      const { unit, rows } = places;
+      return { unit, borders: rows[0]?.stretches.flatMap((s) => [s.from / DAY, s.to / DAY]) };
+    };
+    const days = [-20, 1, 130].map((n) => n * DAY);
+    expect(cut(-20 * DAY, 140 * DAY, days)).toEqual({
+      unit: "day",
+      borders: [-20, -10, 0, 10, 130, 140],
+    });
+    // The first border is a round one: no stretch of no length before it.
+    expect(
+      eventPlaces([{ id: "a", events: [0] }], { from: 0, to: DAY }).rows[0]?.stretches,
+    ).toEqual([{ from: 0, to: 3_600_000, count: 1 }]);
+    expect(cut(-DAY / 24, DAY / 24, [0]).unit).toBe("minute");
+  });
+
   it("says the day once where a stretch lies in one, on a line of several", () => {
     render(one([at("10:00"), "2026-05-06T10:00Z"]));
     expect(first()).toBe("A, 1 event between May 4, 2026, 10:00 AM and 12:00 PM");
