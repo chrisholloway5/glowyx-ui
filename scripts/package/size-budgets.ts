@@ -36,7 +36,7 @@ export const together: Readonly<
     budget: 36_000,
     without: [
       "data-grid-editing",
-      "data-grid-editor",
+      "data-grid-editing-fields",
       "data-grid-clipboard",
       "selection-sums",
       "use-grid-history",
