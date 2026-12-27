@@ -48,7 +48,7 @@ import {
 
 /** What has no place in a text, with everything in it. */
 const unread = new Set(
-  "script style title meta link base head template noscript iframe object embed svg math button select textarea input audio video canvas xml".split(
+  "title meta link base head template noscript iframe object embed svg math button select textarea input audio video canvas xml".split(
     " ",
   ),
 );
@@ -388,10 +388,12 @@ function $fillList(
 /**
  * What a text holds, in a page of its own where nothing runs or loads. Nothing in it can stand in for
  * what is asked for here: to a script, `<img name="body">` is the body of its page, so this isn't one. And
- * a form answers to the names of its fields as if they were its own, so they lose them.
+ * a form answers to the names of its fields as if they were its own, so they lose them. Scripts and styles
+ * go first: a node of an app would take their letters for its own.
  */
 function contentOf(html: string): DocumentFragment {
   const { content } = Object.assign(document.createElement("template"), { innerHTML: html });
+  for (const each of content.querySelectorAll("script,style")) each.remove();
   const fields = "button,fieldset,img,input,object,output,select,textarea";
   for (const field of content.querySelector("form") ? content.querySelectorAll(fields) : []) {
     field.removeAttribute("name");

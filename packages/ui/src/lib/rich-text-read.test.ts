@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { quickest } from "../../test/quickest.js";
-import { through } from "../../test/rich-text.js";
+import { additions, through } from "../../test/rich-text.js";
 import { isInlineHtml } from "./rich-text-read.js";
 
 const item = (level: number, marker: string, words: string) =>
@@ -189,6 +189,11 @@ describe("a list", () => {
     expect(through('<ol start="99999999999999999999"><li>a</li></ol>')).toBe("<ol><li>a</li></ol>");
     expect(through('<ol start="-3"><li>a</li></ol>')).toBe('<ol start="-3"><li>a</li></ol>');
   });
+});
+
+it("shows a node of an app no script and no style, whose letters it would take for its own", () => {
+  const mention = '<span data-person="7">Ada<style>p{}</style><script>x()</script></span>';
+  expect(through(mention, { additions })).toBe('<p><span data-person="7">Ada</span></p>');
 });
 
 describe("names that a script would fall for", () => {
