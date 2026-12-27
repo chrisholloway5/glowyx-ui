@@ -127,7 +127,7 @@
     --chart-3: var(--glowyx-if-light, var(--glowyx-light-chart-3))
       var(--glowyx-if-dark, var(--glowyx-dark-chart-3));
     --glowyx-light-chart-4: oklch(0.619 0.07 265);
-    --glowyx-dark-chart-4: oklch(0.855 0.07 265);
+    --glowyx-dark-chart-4: oklch(0.86 0.07 265);
     --chart-4: var(--glowyx-if-light, var(--glowyx-light-chart-4))
       var(--glowyx-if-dark, var(--glowyx-dark-chart-4));
     --glowyx-light-chart-5: oklch(0.435 0.17 315);

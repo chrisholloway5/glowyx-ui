@@ -143,7 +143,7 @@
     --popup-shadow: var(--glowyx-if-light, var(--glowyx-light-popup-shadow))
       var(--glowyx-if-dark, var(--glowyx-dark-popup-shadow));
     --glowyx-light-chart-6: oklch(0.585 0.006 262);
-    --glowyx-dark-chart-6: oklch(0.65 0.006 264);
+    --glowyx-dark-chart-6: oklch(0.655 0.006 264);
     --chart-6: var(--glowyx-if-light, var(--glowyx-light-chart-6))
       var(--glowyx-if-dark, var(--glowyx-dark-chart-6));
     --glowyx-light-chart-7: oklch(0.435 0.006 262);
