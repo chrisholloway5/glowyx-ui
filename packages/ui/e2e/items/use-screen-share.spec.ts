@@ -3,9 +3,24 @@ import { itemPage } from "./page.js";
 
 const { open } = itemPage("use-screen-share");
 
-test.skip(({ browserName }) => browserName !== "chromium", "only Chromium says yes by itself");
-// It answers its own dialog, with a screen that it draws.
-test.use({ launchOptions: { args: ["--use-fake-ui-for-media-stream"] } });
+test.skip(({ browserName }) => browserName !== "chromium", "only Chromium lets a page go on");
+
+// A server has no screen, and a browser there refuses. So the page gets one that it draws itself.
+test.beforeEach(({ page }) =>
+  page.addInitScript(() => {
+    navigator.mediaDevices.getDisplayMedia = async () => {
+      const screen = Object.assign(document.createElement("canvas"), { width: 320, height: 180 });
+      const pen = screen.getContext("2d");
+      let drawn = 0;
+      setInterval(() => {
+        if (!pen) return;
+        pen.fillStyle = drawn++ % 2 ? "black" : "white";
+        pen.fillRect(0, 0, 320, 180);
+      }, 50);
+      return screen.captureStream();
+    };
+  }),
+);
 
 async function share(page: Page) {
   await open(page, "Call");
