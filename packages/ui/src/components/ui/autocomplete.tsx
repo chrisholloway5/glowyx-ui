@@ -436,6 +436,8 @@ export const AutocompleteInput = forwardRef<HTMLInputElement, AutocompleteInputP
             fieldClasses.padding[size],
             icon && "ps-2",
             fieldClasses.text[size],
+            // In a field for a search the browser draws a cross of its own beside it.
+            showClear && "[&::-webkit-search-cancel-button]:hidden",
           )}
           aria-busy={loading || undefined}
           // An empty popup isn't shown, and so isn't there for a screen reader either.

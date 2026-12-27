@@ -70,3 +70,19 @@ test("no empty box stays when nothing fits any more", async ({ page }) => {
   await page.keyboard.press("Backspace");
   await expect(popup).toBeVisible();
 });
+
+test("a field for a search has one cross that empties it, and not the browser's beside it", async ({
+  page,
+}) => {
+  await open(page);
+  const input = page.getByRole("combobox", { name: "Search" });
+  await input.fill("ber");
+  await expect(page.getByRole("button", { name: "Clear" })).toBeVisible();
+  // The browser's own stands at the end of the text field, and a click there would empty it.
+  const box = await input.boundingBox();
+  if (!box) throw new Error("not drawn");
+  for (const inward of [6, 12, 18, 24]) {
+    await page.mouse.click(box.x + box.width - inward, box.y + box.height / 2);
+  }
+  await expect(input).toHaveValue("ber");
+});
