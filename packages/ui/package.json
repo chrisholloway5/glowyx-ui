@@ -3360,6 +3360,10 @@
       "types": "./dist/hooks/use-copy.d.ts",
       "default": "./dist/hooks/use-copy.js"
     },
+    "./use-cross-filter": {
+      "types": "./dist/hooks/use-cross-filter.d.ts",
+      "default": "./dist/hooks/use-cross-filter.js"
+    },
     "./use-data-table": {
       "types": "./dist/hooks/use-data-table.d.ts",
       "default": "./dist/hooks/use-data-table.js"
@@ -3447,6 +3451,10 @@
     "./use-file-drop": {
       "types": "./dist/hooks/use-file-drop.d.ts",
       "default": "./dist/hooks/use-file-drop.js"
+    },
+    "./use-file-picker": {
+      "types": "./dist/hooks/use-file-picker.d.ts",
+      "default": "./dist/hooks/use-file-picker.js"
     },
     "./use-fit-scale": {
       "types": "./dist/hooks/use-fit-scale.d.ts",
@@ -3616,6 +3624,14 @@
       "types": "./dist/hooks/use-pointer-drag.d.ts",
       "default": "./dist/hooks/use-pointer-drag.js"
     },
+    "./use-position": {
+      "types": "./dist/hooks/use-position.d.ts",
+      "default": "./dist/hooks/use-position.js"
+    },
+    "./use-preload": {
+      "types": "./dist/hooks/use-preload.d.ts",
+      "default": "./dist/hooks/use-preload.js"
+    },
     "./use-previous": {
       "types": "./dist/hooks/use-previous.d.ts",
       "default": "./dist/hooks/use-previous.js"
@@ -3660,6 +3676,10 @@
       "types": "./dist/hooks/use-roving-focus.d.ts",
       "default": "./dist/hooks/use-roving-focus.js"
     },
+    "./use-script": {
+      "types": "./dist/hooks/use-script.d.ts",
+      "default": "./dist/hooks/use-script.js"
+    },
     "./use-scroll-lock": {
       "types": "./dist/hooks/use-scroll-lock.d.ts",
       "default": "./dist/hooks/use-scroll-lock.js"
@@ -3683,6 +3703,14 @@
     "./use-section-pointer": {
       "types": "./dist/hooks/use-section-pointer.d.ts",
       "default": "./dist/hooks/use-section-pointer.js"
+    },
+    "./use-selection": {
+      "types": "./dist/hooks/use-selection.d.ts",
+      "default": "./dist/hooks/use-selection.js"
+    },
+    "./use-shared-state": {
+      "types": "./dist/hooks/use-shared-state.d.ts",
+      "default": "./dist/hooks/use-shared-state.js"
     },
     "./use-smooth-text": {
       "types": "./dist/hooks/use-smooth-text.d.ts",
@@ -3727,6 +3755,10 @@
     "./use-text-format": {
       "types": "./dist/hooks/use-text-format.d.ts",
       "default": "./dist/hooks/use-text-format.js"
+    },
+    "./use-text-selection": {
+      "types": "./dist/hooks/use-text-selection.d.ts",
+      "default": "./dist/hooks/use-text-selection.js"
     },
     "./use-theme-reveal": {
       "types": "./dist/hooks/use-theme-reveal.d.ts",
@@ -4595,6 +4627,18 @@
     "./themes/preset-text.css": {
       "types": "./dist/themes/preset-text.css.d.ts",
       "default": "./dist/themes/preset-text.css"
+    },
+    "./themes/theme-forest.css": {
+      "types": "./dist/themes/theme-forest.css.d.ts",
+      "default": "./dist/themes/theme-forest.css"
+    },
+    "./themes/theme-ink.css": {
+      "types": "./dist/themes/theme-ink.css.d.ts",
+      "default": "./dist/themes/theme-ink.css"
+    },
+    "./themes/theme-teal.css": {
+      "types": "./dist/themes/theme-teal.css.d.ts",
+      "default": "./dist/themes/theme-teal.css"
     },
     "./colors.css": {
       "types": "./dist/colors.css.d.ts",

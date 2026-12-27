@@ -11,20 +11,20 @@ export const counts = {
   /** CSS variables that an app may set. */
   variables: 1269,
   /** Ready values for them: the colours of each theme, by day and by night, and each named shadow. */
-  styles: 1925,
+  styles: 2447,
   /** Fonts that go together. `kinds.font` counts them too. */
   pairings: 54,
   /** By sort. What people call a theme is `theme`: colours for everything. */
-  themes: { theme: 1, preset: 10, mode: 2, style: 4 },
+  themes: { theme: 4, preset: 10, mode: 2, style: 4 },
   kinds: {
     component: 505,
     chart: 71,
     effect: 60,
     icon: 38,
-    hook: 111,
+    hook: 119,
     block: 151,
     template: 8,
-    theme: 17,
+    theme: 20,
     font: 586,
     lib: 517,
   },
@@ -48,8 +48,8 @@ export const counts = {
     "website-templates": 86,
     "app-templates": 45,
     "shop-templates": 20,
-    themes: 17,
+    themes: 20,
     typography: 610,
-    hooks: 111,
+    hooks: 119,
   },
 } as const;

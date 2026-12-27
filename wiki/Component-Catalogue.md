@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->674 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->111 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->674 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->119 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->7,085 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -29,10 +29,10 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Website sections](#website-sections) (86) ·
 [App sections](#app-sections) (45) ·
 [Shop sections](#shop-sections) (20) ·
-[Themes and styles](#themes-and-styles) (17) ·
+[Themes and styles](#themes-and-styles) (20) ·
 [Typography](#typography) (24) ·
 [Fonts and pairings](#fonts-and-pairings) (586) ·
-[Hooks](#hooks) (111)
+[Hooks](#hooks) (119)
 
 <!-- /sync:contents -->
 
@@ -953,15 +953,18 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Depth presets](https://glowyx-ui.com/docs/themes/preset-shadow/) | Six kinds of depth: flat, line, quiet, soft, deep and hard. |
 | [Field presets](https://glowyx-ui.com/docs/themes/preset-field/) | Four looks for everything people type and pick in: outline, filled, underline, plain. |
 | [Focus presets](https://glowyx-ui.com/docs/themes/preset-focus/) | Five focus styles that are all strong enough to find at a glance. |
+| [Forest](https://glowyx-ui.com/docs/themes/theme-forest/) | Fir green, bark and a patch of low sun. |
 | [Frosted surfaces](https://glowyx-ui.com/docs/themes/effect-glass/) | Twelve see-through surfaces as classes, on which words stay readable whatever is behind. |
 | [Glowyx theme](https://glowyx-ui.com/docs/themes/theme/) | The default Glowyx UI colours and radius for light and dark mode, including the success, warning, info, glow and chart tokens. |
 | [Gradients](https://glowyx-ui.com/docs/themes/effect-gradients/) | Seventy-two gradients as classes, each with the text colour that reads on it. |
 | [Grey presets](https://glowyx-ui.com/docs/themes/preset-gray/) | Six casts for the greys of a page: neutral, cool, violet, green, sand or clay. |
+| [Ink](https://glowyx-ui.com/docs/themes/theme-ink/) | Black on white and nothing else; colour is left to the content. |
 | [Lines and edges](https://glowyx-ui.com/docs/themes/effect-lines/) | Fourteen edges for boxes and six dividers as classes. |
 | [More contrast mode](https://glowyx-ui.com/docs/themes/mode-contrast/) | Lifts any theme to 7:1 text and clear edges when somebody asks for it. |
 | [Motion presets](https://glowyx-ui.com/docs/themes/preset-motion/) | Five temperaments, from no movement at all to springy. |
 | [Night presets](https://glowyx-ui.com/docs/themes/preset-night/) | Two other darks for any theme: dimmed for long hours, true black for OLED screens. |
 | [Shadows](https://glowyx-ui.com/docs/themes/effect-shadows/) | Forty-eight shadows as classes, in eight characters and six heights. |
+| [Teal](https://glowyx-ui.com/docs/themes/theme-teal/) | Teal on frost: fresh, calm and a little technical. |
 | [Text size presets](https://glowyx-ui.com/docs/themes/preset-text/) | Four text sizes for a page or a part of it, on top of what the browser is set to. |
 
 ## Typography
@@ -1601,6 +1604,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [useConnection](https://glowyx-ui.com/docs/hooks/use-connection/) | Tells whether requests really get through, not only what the browser believes. |
 | [useControllableState](https://glowyx-ui.com/docs/hooks/use-controllable-state/) | State that a component keeps itself, or leaves to its owner, with one line. |
 | [useCopy](https://glowyx-ui.com/docs/hooks/use-copy/) | Copies text and tells for two seconds whether it worked. |
+| [useCrossFilter](https://glowyx-ui.com/docs/hooks/use-cross-filter/) | One set of rows, many charts: a pick in one filters all the others. |
 | [useDataTable](https://glowyx-ui.com/docs/hooks/use-data-table/) | Holds a table's sort, filters, page, selection and columns, and gives its rows. |
 | [useDateSegments](https://glowyx-ui.com/docs/hooks/use-date-segments/) | The engine behind date, time and duration fields: one small input for each part. |
 | [useDateSettings](https://glowyx-ui.com/docs/hooks/use-date-settings/) | One place to set language, time zone, first weekday and clock for all date pieces. |
@@ -1623,6 +1627,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [useFavicon](https://glowyx-ui.com/docs/hooks/use-favicon/) | Puts a dot, a number or progress on the icon in the browser's tab. |
 | [useFieldGroup](https://glowyx-ui.com/docs/hooks/use-field-group/) | Lets a control made of several inputs act as one inside Field and Form. |
 | [useFileDrop](https://glowyx-ui.com/docs/hooks/use-file-drop/) | Takes files that people drop on an element or paste, and nothing else. |
+| [useFilePicker](https://glowyx-ui.com/docs/hooks/use-file-picker/) | Opens the system's file dialog from a button, without an input of your own. |
 | [useFitScale](https://glowyx-ui.com/docs/hooks/use-fit-scale/) | Gives the factor that fits a screen of a fixed width into the room it has. |
 | [useFocusTrap](https://glowyx-ui.com/docs/hooks/use-focus-trap/) | Keeps focus in a part of the page and gives it back afterwards. |
 | [useFocusWithin](https://glowyx-ui.com/docs/hooks/use-focus-within/) | Tells whether focus is anywhere inside an element, and when it has truly left. |
@@ -1661,6 +1666,8 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [usePanZoom](https://glowyx-ui.com/docs/hooks/use-pan-zoom/) | Moves and enlarges what is in a frame by pointer, wheel, pinch and keys. |
 | [usePasskey](https://glowyx-ui.com/docs/hooks/use-passkey/) | Signs in with a passkey or makes one, and turns failures into plain reasons. |
 | [usePointerDrag](https://glowyx-ui.com/docs/hooks/use-pointer-drag/) | Follows a finger, pen or mouse over an area, as fractions of its size. |
+| [usePosition](https://glowyx-ui.com/docs/hooks/use-position/) | Says where the reader is, how sure that is, and why it isn't known, after a press. |
+| [usePreload](https://glowyx-ui.com/docs/hooks/use-preload/) | Loads pictures, sounds and fonts ahead, says how far it is, and when all are there. |
 | [usePrevious](https://glowyx-ui.com/docs/hooks/use-previous/) | The value a prop or state had before its last change. |
 | [usePrint](https://glowyx-ui.com/docs/hooks/use-print/) | Prints one part of the page as it looks, without the rest. |
 | [useRecords](https://glowyx-ui.com/docs/hooks/use-records/) | Changes a list at once, sends each change, and puts it back when that fails. |
@@ -1671,11 +1678,14 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [useResizeObserver](https://glowyx-ui.com/docs/hooks/use-resize-observer/) | Runs a function when an element changes its size, without rendering. |
 | [useRouterLinks](https://glowyx-ui.com/docs/hooks/use-router-links/) | Lets your router open the plain links of a page, whoever wrote them. |
 | [useRovingFocus](https://glowyx-ui.com/docs/hooks/use-roving-focus/) | One tab stop for a group of controls, and arrow keys to move inside it. |
+| [useScript](https://glowyx-ui.com/docs/hooks/use-script/) | Loads somebody else's script once, when it is allowed, and says when it is ready. |
 | [useScrollLock](https://glowyx-ui.com/docs/hooks/use-scroll-lock/) | Keeps the page behind from scrolling, without a jump, until the last one lets go. |
 | [useScrollProgress](https://glowyx-ui.com/docs/hooks/use-scroll-progress/) | Calls you with a number from 0 to 1 as an element travels through the view. |
 | [useScrollRestore](https://glowyx-ui.com/docs/hooks/use-scroll-restore/) | Brings a scrolling area back to where it was when people return to a page. |
 | [useScrollSpy](https://glowyx-ui.com/docs/hooks/use-scroll-spy/) | Tells which section of a page the reader is in. |
 | [useScrollState](https://glowyx-ui.com/docs/hooks/use-scroll-state/) | Tells whether the page or an area is at its start, at its end, and which way it moves. |
+| [useSelection](https://glowyx-ui.com/docs/hooks/use-selection/) | Which rows or cards are chosen: one, all, or a stretch with Shift. |
+| [useSharedState](https://glowyx-ui.com/docs/hooks/use-shared-state/) | State that several parts of an app share, without a provider or a package. |
 | [useSmoothText](https://glowyx-ui.com/docs/hooks/use-smooth-text/) | Lets text that arrives in lumps appear at an even pace, without falling behind. |
 | [useSound](https://glowyx-ui.com/docs/hooks/use-sound/) | Plays a short sound for an event, once people have allowed it with a press. |
 | [useStableCallback](https://glowyx-ui.com/docs/hooks/use-stable-callback/) | A function that keeps its identity and still sees the newest props and state. |
@@ -1687,6 +1697,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [useTargetRect](https://glowyx-ui.com/docs/hooks/use-target-rect/) | Follows where an element is on screen, also when it mounts late or moves. |
 | [useTextFit](https://glowyx-ui.com/docs/hooks/use-text-fit/) | Finds the largest font size at which a text still fits its box. |
 | [useTextFormat](https://glowyx-ui.com/docs/hooks/use-text-format/) | Formats a text while people type it, keeps the caret in its place, and gives you the plain value. |
+| [useTextSelection](https://glowyx-ui.com/docs/hooks/use-text-selection/) | The text somebody has selected inside an element, and where it stands. |
 | [useThemeReveal](https://glowyx-ui.com/docs/hooks/use-theme-reveal/) | Lets a new theme spread over the page from the button that chose it. |
 | [useThrottledCallback](https://glowyx-ui.com/docs/hooks/use-throttled-callback/) | Calls your function at most once in a while, or once a frame, however often it fires. |
 | [useTimeout](https://glowyx-ui.com/docs/hooks/use-timeout/) | Runs something once after a while, unless the component goes away first. |

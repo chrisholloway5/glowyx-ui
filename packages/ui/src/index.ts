@@ -8090,6 +8090,14 @@ export {
   useCopy,
 } from "./hooks/use-copy.js";
 export {
+  type CrossFilter,
+  type CrossFilterDimensions,
+  type CrossFilterModel,
+  type CrossFilters,
+  type UseCrossFilterOptions,
+  useCrossFilter,
+} from "./hooks/use-cross-filter.js";
+export {
   type DataTableModel,
   type UseDataTableOptions,
   useDataTable,
@@ -8216,6 +8224,11 @@ export {
   type UseFileDropReturn,
   useFileDrop,
 } from "./hooks/use-file-drop.js";
+export {
+  type UseFilePickerOptions,
+  type UseFilePickerReturn,
+  useFilePicker,
+} from "./hooks/use-file-picker.js";
 export { type UseFitScaleOptions, useFitScale } from "./hooks/use-fit-scale.js";
 export { type UseFocusTrapOptions, useFocusTrap } from "./hooks/use-focus-trap.js";
 export { type UseFocusWithinOptions, useFocusWithin } from "./hooks/use-focus-within.js";
@@ -8384,6 +8397,20 @@ export {
   type UsePointerDragReturn,
   usePointerDrag,
 } from "./hooks/use-pointer-drag.js";
+export {
+  type Position,
+  type PositionStatus,
+  type UsePositionOptions,
+  type UsePositionReturn,
+  usePosition,
+} from "./hooks/use-position.js";
+export {
+  type PreloadFile,
+  type PreloadStatus,
+  type UsePreloadOptions,
+  type UsePreloadReturn,
+  usePreload,
+} from "./hooks/use-preload.js";
 export { type UsePreviousOptions, usePrevious } from "./hooks/use-previous.js";
 export { type UsePrintOptions, type UsePrintReturn, usePrint } from "./hooks/use-print.js";
 export {
@@ -8432,6 +8459,7 @@ export {
   type UseRovingFocusReturn,
   useRovingFocus,
 } from "./hooks/use-roving-focus.js";
+export { type ScriptStatus, type UseScriptOptions, useScript } from "./hooks/use-script.js";
 export { type UseScrollLockOptions, useScrollLock } from "./hooks/use-scroll-lock.js";
 export { type ScrollProgressOptions, useScrollProgress } from "./hooks/use-scroll-progress.js";
 export { type UseScrollRestoreOptions, useScrollRestore } from "./hooks/use-scroll-restore.js";
@@ -8446,6 +8474,12 @@ export {
   useScrollState,
 } from "./hooks/use-scroll-state.js";
 export { type SectionPointerHandlers, useSectionPointer } from "./hooks/use-section-pointer.js";
+export {
+  type SelectionModel,
+  type UseSelectionOptions,
+  useSelection,
+} from "./hooks/use-selection.js";
+export { createSharedState, type SharedState, useSharedState } from "./hooks/use-shared-state.js";
 export {
   type UseSmoothTextOptions,
   type UseSmoothTextReturn,
@@ -8497,6 +8531,11 @@ export {
   type UseTextFormatReturn,
   useTextFormat,
 } from "./hooks/use-text-format.js";
+export {
+  type TextSelection,
+  type UseTextSelectionOptions,
+  useTextSelection,
+} from "./hooks/use-text-selection.js";
 export { type ThemeRevealOptions, useThemeReveal } from "./hooks/use-theme-reveal.js";
 export { useThemeScope } from "./hooks/use-theme-scope.js";
 export {

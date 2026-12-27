@@ -15,7 +15,7 @@ export default {
     "zustand alternative",
     "state outside React",
   ],
-  imports: ["createSharedState", "useSharedState"],
+  imports: ["Button", "createSharedState", "useSharedState"],
   usage: `// Outside of components, so a socket's handler may write to the same one.
 const cart = createSharedState<{ items: string[] }>({ items: [] });
 

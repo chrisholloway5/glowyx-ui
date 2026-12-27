@@ -20,9 +20,9 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | Version | Where it stands | Its pieces by name |
 |:---|:---|:---|
-| [0.3.1: two more whole templates](#031-two-more-whole-templates) | planned | 14 finished, 2 to come |
-| [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 1 being made, 1,063 to come |
-| [0.5.0: maps, networks and 4,000 React components](#050-maps-networks-and-4000-react-components) | planned | 777 to come |
+| [0.3.1: two more whole templates](#031-two-more-whole-templates) | planned | 25 finished, 2 to come |
+| [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 1 being made, 1,059 to come |
+| [0.5.0: maps, networks and 4,000 React components](#050-maps-networks-and-4000-react-components) | planned | 770 to come |
 | [0.6.0: 6,000 React components](#060-6000-react-components) | planned | 643 to come |
 | [0.3.0: from 416 components to 669](#030-from-416-components-to-669) | **out, the newest** |  |
 | [0.2.2: fixes](#022-fixes) | out |  |
@@ -44,8 +44,8 @@ A tick means finished and checked. There are no dates: a version comes out when 
 | **Fonts**, without the pairings | 532 | 0 | 0 | **532** | 1,500 or more | 0.6.0 | 35 % `■■■□□□□□□□` |
 | **CSS variables**: settings for colours, sizes and corners | 1,269 | 0 | 0 | **1,269** | 6,000 or more | 0.6.0 | 21 % `■■□□□□□□□□` |
 | **A Figma kit** for designers | 0 | 0 | +1 | **1** | 1 | 0.3.1 | 0 % `▨▨▨▨▨▨▨▨▨▨` |
-| **Themes**: ready-made looks | 1 | 0 | 0 | **1** | 180 or more | 0.6.0 | 0 % `□□□□□□□□□□` |
-| **Hooks**: small helpers for developers | 105 | +6 | 0 | **111** | 600 or more | 0.6.0 | 18 % `■□□□□□□□□□` |
+| **Themes**: ready-made looks | 1 | +3 | 0 | **4** | 180 or more | 0.6.0 | 2 % `□□□□□□□□□□` |
+| **Hooks**: small helpers for developers | 105 | +14 | 0 | **119** | 600 or more | 0.6.0 | 19 % `■□□□□□□□□□` |
 
 <!-- /sync:goals -->
 
@@ -243,7 +243,7 @@ Checked, and brought together on [a branch of its own](https://github.com/chrish
 
 <!-- sync:finished -->
 
-**14 pieces wait for 0.3.1.** [The page on 0.3.1](docs/roadmap/0.3.1.md) says of each what it is.
+**25 pieces wait for 0.3.1.** [The page on 0.3.1](docs/roadmap/0.3.1.md) says of each what it is.
 
 <details>
 <summary>Components: 5</summary>
@@ -263,9 +263,16 @@ Checked, and brought together on [a branch of its own](https://github.com/chrish
 </details>
 
 <details>
-<summary>For developers: 6</summary>
+<summary>For developers: 14</summary>
 
-- **Hooks:** useComposing, useDoublePress, useHover, useItemList, useListKeys, useSteadyValue
+- **Hooks:** useComposing, useCrossFilter, useDoublePress, useFilePicker, useHover, useItemList, useListKeys, usePosition, usePreload, useScript, useSelection, useSharedState, useSteadyValue, useTextSelection
+
+</details>
+
+<details>
+<summary>Themes and styles: 3</summary>
+
+- **Colour themes:** Forest, Ink, Teal
 
 </details>
 
@@ -460,14 +467,15 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 
 <!-- sync:plan-0.3.1 -->
 
-**By name:** 14 finished, 2 to come. [The page on 0.3.1](docs/roadmap/0.3.1.md) names all of them and says of each what it is. With all of these, there are 825 React components.
+**By name:** 25 finished, 2 to come. [The page on 0.3.1](docs/roadmap/0.3.1.md) names all of them and says of each what it is. With all of these, there are 825 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
 | Components | 5 | 0 | 0 |
 | Sections and pages for apps | 3 | 0 | 0 |
 | Whole templates | 0 | 0 | 2 |
-| For developers | 6 | 0 | 0 |
+| For developers | 14 | 0 | 0 |
+| Themes and styles | 3 | 0 | 0 |
 
 Still to come in 0.3.1:
 
@@ -493,14 +501,15 @@ Accounts and Billing, Online Shop
 
 <!-- sync:next -->
 
-**Ready so far, and not released yet: 8 more React components and 6 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.3.0.
+**Ready so far, and not released yet: 8 more React components, 14 more hooks and 3 more themes.** Until it is out, `npm install glowyx-ui` gives you 0.3.0.
 
 | In 0.3.1 | In all | New | What they are |
 |:---|---:|---:|:---|
 | [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 674 | 5 | Each with a live preview, its code, its props and accessibility notes |
 | The same in every variant, size and state | 30,007 | 34 | Every combination that you can ask for with props |
-| [Hooks](https://glowyx-ui.com/docs/hooks/) | 111 | 6 | Among the new ones: useListKeys, useHover, useItemList, useComposing |
+| [Hooks](https://glowyx-ui.com/docs/hooks/) | 119 | 14 | Among the new ones: useScript, useListKeys, useSelection, useFilePicker |
 | [Sections](https://glowyx-ui.com/docs/blocks/) | 151 | 3 | Parts of a page and whole pages, to copy |
+| [Themes](https://glowyx-ui.com/docs/themes/) | 4 | 3 | Colours, corners and shadows, for light and dark mode |
 
 <details>
 <summary>The groups with something new</summary>
@@ -534,7 +543,7 @@ Accounts and Billing, Online Shop
 
 <!-- sync:plan-0.4.0 -->
 
-**By name:** 1 being made, 1,063 to come. [The page on 0.4.0](docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,830 React components.
+**By name:** 1 being made, 1,059 to come. [The page on 0.4.0](docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,830 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
@@ -546,8 +555,8 @@ Accounts and Billing, Online Shop
 | Sections and pages for apps | 0 | 0 | 144 |
 | Sections and pages for shops and bookings | 0 | 0 | 64 |
 | Whole templates | 0 | 0 | 8 |
-| For developers | 0 | 0 | 38 |
-| Themes and styles | 0 | 0 | 13 |
+| For developers | 0 | 0 | 36 |
+| Themes and styles | 0 | 0 | 11 |
 
 Still to come in 0.4.0:
 
@@ -637,17 +646,17 @@ Course, Customer Management, Event, Help Desk, Identity and Access, Project Tool
 </details>
 
 <details>
-<summary>For developers: 38</summary>
+<summary>For developers: 36</summary>
 
-- **Hooks:** useCodeScanner, useDashboardState, useDeviceTilt, useDownload, useEffectBudget, useGamepad, useLoad, useLoadPages, useLocalDatabase, useLocalFile, useMediaDevices, useOutbox, usePosition, usePreload, usePushMessages, useRevealInvalid with tabs, useScreenShare, useSearchList, useSendOnLeave, useServerClock, useServerEvents, useSpeech, useTabLeader, useTabTalk, useTaskQueue, useTogether, useTurnGesture, useTween, useTwoFingers, useUpload, useVariant, useViewTime
+- **Hooks:** useCodeScanner, useDashboardState, useDeviceTilt, useDownload, useEffectBudget, useGamepad, useLoad, useLoadPages, useLocalDatabase, useLocalFile, useMediaDevices, useOutbox, usePushMessages, useRevealInvalid with tabs, useScreenShare, useSearchList, useSendOnLeave, useServerClock, useServerEvents, useSpeech, useTabLeader, useTabTalk, useTaskQueue, useTogether, useTurnGesture, useTween, useTwoFingers, useUpload, useVariant, useViewTime
 - **Helpers without a page of their own:** Pattern Tiles, Shader Parts, Tile Math, useCanvasLayer, useShaderLayer, useThemeInks
 
 </details>
 
 <details>
-<summary>Themes and styles: 13</summary>
+<summary>Themes and styles: 11</summary>
 
-- **Colour themes:** Blue, Emerald, Ink, Orange, Pocket, Red, Rose, Slate, Stone, Teal, Violet
+- **Colour themes:** Blue, Emerald, Orange, Pocket, Red, Rose, Slate, Stone, Violet
 - **Modes:** System mode
 - **Ready-made styles:** Glows
 
@@ -708,7 +717,7 @@ Course, Customer Management, Event, Help Desk, Identity and Access, Project Tool
 
 <!-- sync:plan-0.5.0 -->
 
-**By name:** 777 to come. [The page on 0.5.0](docs/roadmap/0.5.0.md) names all of them and says of each what it is. With all of these, there are 2,552 React components.
+**By name:** 770 to come. [The page on 0.5.0](docs/roadmap/0.5.0.md) names all of them and says of each what it is. With all of these, there are 2,552 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
@@ -720,8 +729,8 @@ Course, Customer Management, Event, Help Desk, Identity and Access, Project Tool
 | Sections and pages for apps | 0 | 0 | 77 |
 | Sections and pages for shops and bookings | 0 | 0 | 1 |
 | Whole templates | 0 | 0 | 7 |
-| For developers | 0 | 0 | 9 |
-| Themes and styles | 0 | 0 | 36 |
+| For developers | 0 | 0 | 3 |
+| Themes and styles | 0 | 0 | 35 |
 
 Still to come in 0.5.0:
 
@@ -808,17 +817,17 @@ Charity, Insurance Claims, Podcast, Public Services, Purchasing, Trip Companion,
 </details>
 
 <details>
-<summary>For developers: 9</summary>
+<summary>For developers: 3</summary>
 
-- **Hooks:** useCrossFilter, useFilePicker, useScript, useSelection, useSharedState, useTextSelection, useTextStream, useWebSocket
+- **Hooks:** useTextStream, useWebSocket
 - **Helpers without a page of their own:** runMany
 
 </details>
 
 <details>
-<summary>Themes and styles: 36</summary>
+<summary>Themes and styles: 35</summary>
 
-- **Colour themes:** Blossom, Blueprint, Candlelight, Candy, Citrus, Civic, Clay, Clinic, Concrete, Desert, Eclipse, Forest, Glacier, Glasshouse, Graphite, Lagoon, Manuscript, Matcha, Midnight, Neon, Newsprint, Polar Lights, Porcelain, Poster, Sketchbook, Sky, Terminal Green, Two Inks, Volcano, Volt
+- **Colour themes:** Blossom, Blueprint, Candlelight, Candy, Citrus, Civic, Clay, Clinic, Concrete, Desert, Eclipse, Glacier, Glasshouse, Graphite, Lagoon, Manuscript, Matcha, Midnight, Neon, Newsprint, Polar Lights, Porcelain, Poster, Sketchbook, Sky, Terminal Green, Two Inks, Volcano, Volt
 - **Modes:** Brand section, Print mode
 - **Ready-made styles:** Chart palettes, Entrances and exits, Moulded surfaces, Theme gradients
 

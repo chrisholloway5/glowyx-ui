@@ -11550,6 +11550,13 @@
       ]
     },
     {
+      "name": "theme-forest",
+      "type": "registry:theme",
+      "title": "Forest",
+      "description": "Fir green, bark and a patch of low sun.",
+      "files": []
+    },
+    {
       "name": "effect-glass",
       "type": "registry:item",
       "title": "Frosted surfaces",
@@ -11591,6 +11598,13 @@
           "type": "registry:file"
         }
       ]
+    },
+    {
+      "name": "theme-ink",
+      "type": "registry:theme",
+      "title": "Ink",
+      "description": "Black on white and nothing else; colour is left to the content.",
+      "files": []
     },
     {
       "name": "effect-lines",
@@ -11651,6 +11665,13 @@
           "type": "registry:file"
         }
       ]
+    },
+    {
+      "name": "theme-teal",
+      "type": "registry:theme",
+      "title": "Teal",
+      "description": "Teal on frost: fresh, calm and a little technical.",
+      "files": []
     },
     {
       "name": "preset-text",
@@ -21737,6 +21758,18 @@
       ]
     },
     {
+      "name": "use-cross-filter",
+      "type": "registry:hook",
+      "title": "useCrossFilter",
+      "description": "One set of rows, many charts: a pick in one filters all the others.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-cross-filter.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-data-table",
       "type": "registry:hook",
       "title": "useDataTable",
@@ -21996,6 +22029,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-file-drop.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-file-picker",
+      "type": "registry:hook",
+      "title": "useFilePicker",
+      "description": "Opens the system's file dialog from a button, without an input of your own.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-file-picker.ts",
           "type": "registry:hook"
         }
       ]
@@ -22457,6 +22502,30 @@
       ]
     },
     {
+      "name": "use-position",
+      "type": "registry:hook",
+      "title": "usePosition",
+      "description": "Says where the reader is, how sure that is, and why it isn't known, after a press.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-position.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-preload",
+      "type": "registry:hook",
+      "title": "usePreload",
+      "description": "Loads pictures, sounds and fonts ahead, says how far it is, and when all are there.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-preload.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-previous",
       "type": "registry:hook",
       "title": "usePrevious",
@@ -22577,6 +22646,18 @@
       ]
     },
     {
+      "name": "use-script",
+      "type": "registry:hook",
+      "title": "useScript",
+      "description": "Loads somebody else's script once, when it is allowed, and says when it is ready.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-script.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-scroll-lock",
       "type": "registry:hook",
       "title": "useScrollLock",
@@ -22632,6 +22713,30 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-scroll-state.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-selection",
+      "type": "registry:hook",
+      "title": "useSelection",
+      "description": "Which rows or cards are chosen: one, all, or a stretch with Shift.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-selection.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-shared-state",
+      "type": "registry:hook",
+      "title": "useSharedState",
+      "description": "State that several parts of an app share, without a provider or a package.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-shared-state.ts",
           "type": "registry:hook"
         }
       ]
@@ -22764,6 +22869,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-text-format.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-text-selection",
+      "type": "registry:hook",
+      "title": "useTextSelection",
+      "description": "The text somebody has selected inside an element, and where it stands.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-text-selection.ts",
           "type": "registry:hook"
         }
       ]

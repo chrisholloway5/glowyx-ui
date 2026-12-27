@@ -1782,12 +1782,15 @@ import textureTilesItem from "../content/items/texture-tiles.ts";
 import themeItem from "../content/items/theme.ts";
 import themeDeriveItem from "../content/items/theme-derive.ts";
 import themeExportItem from "../content/items/theme-export.ts";
+import themeForestItem from "../content/items/theme-forest.ts";
 import themeIconItem from "../content/items/theme-icon.ts";
+import themeInkItem from "../content/items/theme-ink.ts";
 import themeProviderItem from "../content/items/theme-provider.ts";
 import themeScopeItem from "../content/items/theme-scope.ts";
 import themeScopeContextItem from "../content/items/theme-scope-context.ts";
 import themeScriptItem from "../content/items/theme-script.ts";
 import themeSettingsItem from "../content/items/theme-settings.ts";
+import themeTealItem from "../content/items/theme-teal.ts";
 import themeToggleItem from "../content/items/theme-toggle.ts";
 import thinkingIndicatorItem from "../content/items/thinking-indicator.ts";
 import tidyTextItem from "../content/items/tidy-text.ts";
@@ -1881,6 +1884,7 @@ import useConfirmPressItem from "../content/items/use-confirm-press.ts";
 import useConnectionItem from "../content/items/use-connection.ts";
 import useControllableStateItem from "../content/items/use-controllable-state.ts";
 import useCopyItem from "../content/items/use-copy.ts";
+import useCrossFilterItem from "../content/items/use-cross-filter.ts";
 import useCurrentLinkItem from "../content/items/use-current-link.ts";
 import useDataTableItem from "../content/items/use-data-table.ts";
 import useDateSegmentsItem from "../content/items/use-date-segments.ts";
@@ -1909,6 +1913,7 @@ import useEventListenerItem from "../content/items/use-event-listener.ts";
 import useFaviconItem from "../content/items/use-favicon.ts";
 import useFieldGroupItem from "../content/items/use-field-group.ts";
 import useFileDropItem from "../content/items/use-file-drop.ts";
+import useFilePickerItem from "../content/items/use-file-picker.ts";
 import useFitScaleItem from "../content/items/use-fit-scale.ts";
 import useFocusHandoverItem from "../content/items/use-focus-handover.ts";
 import useFocusInSightItem from "../content/items/use-focus-in-sight.ts";
@@ -1964,6 +1969,8 @@ import usePasskeyItem from "../content/items/use-passkey.ts";
 import usePasswordStrengthInputItem from "../content/items/use-password-strength-input.ts";
 import usePointerDragItem from "../content/items/use-pointer-drag.ts";
 import usePointerFollowItem from "../content/items/use-pointer-follow.ts";
+import usePositionItem from "../content/items/use-position.ts";
+import usePreloadItem from "../content/items/use-preload.ts";
 import usePreviousItem from "../content/items/use-previous.ts";
 import usePrintItem from "../content/items/use-print.ts";
 import useRateLimitedItem from "../content/items/use-rate-limited.ts";
@@ -1980,6 +1987,7 @@ import useRevealInvalidItem from "../content/items/use-reveal-invalid.ts";
 import useRouterLinksItem from "../content/items/use-router-links.ts";
 import useRovingFocusItem from "../content/items/use-roving-focus.ts";
 import useRunningItem from "../content/items/use-running.ts";
+import useScriptItem from "../content/items/use-script.ts";
 import useScrollAnimationItem from "../content/items/use-scroll-animation.ts";
 import useScrollLockItem from "../content/items/use-scroll-lock.ts";
 import useScrollProgressItem from "../content/items/use-scroll-progress.ts";
@@ -1988,6 +1996,8 @@ import useScrollSpyItem from "../content/items/use-scroll-spy.ts";
 import useScrollStateItem from "../content/items/use-scroll-state.ts";
 import useSectionPointerItem from "../content/items/use-section-pointer.ts";
 import useSeekSliderItem from "../content/items/use-seek-slider.ts";
+import useSelectionItem from "../content/items/use-selection.ts";
+import useSharedStateItem from "../content/items/use-shared-state.ts";
 import useSmoothTextItem from "../content/items/use-smooth-text.ts";
 import useSortableTreeDragItem from "../content/items/use-sortable-tree-drag.ts";
 import useSoundItem from "../content/items/use-sound.ts";
@@ -2002,6 +2012,7 @@ import useTargetRectItem from "../content/items/use-target-rect.ts";
 import useTextFitItem from "../content/items/use-text-fit.ts";
 import useTextFormatItem from "../content/items/use-text-format.ts";
 import useTextOverlayItem from "../content/items/use-text-overlay.ts";
+import useTextSelectionItem from "../content/items/use-text-selection.ts";
 import useThemeRevealItem from "../content/items/use-theme-reveal.ts";
 import useThemeScopeItem from "../content/items/use-theme-scope.ts";
 import useThrottledCallbackItem from "../content/items/use-throttled-callback.ts";
@@ -2884,15 +2895,18 @@ export const items = listOf(
   presetShadowItem,
   presetFieldItem,
   presetFocusItem,
+  themeForestItem,
   effectGlassItem,
   themeItem,
   effectGradientsItem,
   presetGrayItem,
+  themeInkItem,
   effectLinesItem,
   modeContrastItem,
   presetMotionItem,
   presetNightItem,
   effectShadowsItem,
+  themeTealItem,
   presetTextItem,
   fontAbeezeeItem,
   fontAbhayaLibreItem,
@@ -3517,6 +3531,7 @@ export const items = listOf(
   useConnectionItem,
   useControllableStateItem,
   useCopyItem,
+  useCrossFilterItem,
   useDataTableItem,
   useDateSegmentsItem,
   useDateSettingsItem,
@@ -3539,6 +3554,7 @@ export const items = listOf(
   useFaviconItem,
   useFieldGroupItem,
   useFileDropItem,
+  useFilePickerItem,
   useFitScaleItem,
   useFocusTrapItem,
   useFocusWithinItem,
@@ -3577,6 +3593,8 @@ export const items = listOf(
   usePanZoomItem,
   usePasskeyItem,
   usePointerDragItem,
+  usePositionItem,
+  usePreloadItem,
   usePreviousItem,
   usePrintItem,
   useRecordsItem,
@@ -3587,11 +3605,14 @@ export const items = listOf(
   useResizeObserverItem,
   useRouterLinksItem,
   useRovingFocusItem,
+  useScriptItem,
   useScrollLockItem,
   useScrollProgressItem,
   useScrollRestoreItem,
   useScrollSpyItem,
   useScrollStateItem,
+  useSelectionItem,
+  useSharedStateItem,
   useSmoothTextItem,
   useSoundItem,
   useStableCallbackItem,
@@ -3603,6 +3624,7 @@ export const items = listOf(
   useTargetRectItem,
   useTextFitItem,
   useTextFormatItem,
+  useTextSelectionItem,
   useThemeRevealItem,
   useThrottledCallbackItem,
   useTimeoutItem,

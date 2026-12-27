@@ -27651,6 +27651,11 @@ export const files: Readonly<Record<string, readonly string[]>> = {
   "use-connection": ["hooks/use-connection", "hooks/use-page-visible", "lib/use-store"],
   "use-controllable-state": ["hooks/use-controllable-state", "hooks/use-stable-callback"],
   "use-copy": ["hooks/use-copy", "hooks/use-stable-callback", "lib/copy-text"],
+  "use-cross-filter": [
+    "hooks/use-cross-filter",
+    "hooks/use-controllable-state",
+    "hooks/use-stable-callback",
+  ],
   "use-data-table": [
     "hooks/use-data-table",
     "hooks/use-hydrated",
@@ -27768,6 +27773,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "hooks/use-stable-callback",
     "lib/file-rules",
   ],
+  "use-file-picker": ["hooks/use-file-picker", "hooks/use-stable-callback"],
   "use-fit-scale": ["hooks/use-fit-scale", "lib/observe-size"],
   "use-focus-trap": [
     "hooks/use-focus-trap",
@@ -27857,6 +27863,8 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/passkey-json",
   ],
   "use-pointer-drag": ["hooks/use-pointer-drag", "lib/hotkey"],
+  "use-position": ["hooks/use-position", "hooks/use-stable-callback"],
+  "use-preload": ["hooks/use-preload", "hooks/use-stable-callback"],
   "use-previous": ["hooks/use-previous"],
   "use-print": ["hooks/use-print", "hooks/use-stable-callback"],
   "use-records": ["hooks/use-records"],
@@ -27886,6 +27894,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "hooks/use-stable-callback",
     "lib/tabbable",
   ],
+  "use-script": ["hooks/use-script", "hooks/use-stable-callback", "lib/use-store"],
   "use-scroll-lock": [
     "hooks/use-scroll-lock",
     "hooks/use-attach",
@@ -27895,6 +27904,12 @@ export const files: Readonly<Record<string, readonly string[]>> = {
   "use-scroll-restore": ["hooks/use-scroll-restore"],
   "use-scroll-spy": ["hooks/use-scroll-spy", "hooks/use-reduced-motion", "lib/use-store"],
   "use-scroll-state": ["hooks/use-scroll-state"],
+  "use-selection": [
+    "hooks/use-selection",
+    "hooks/use-controllable-state",
+    "hooks/use-stable-callback",
+  ],
+  "use-shared-state": ["hooks/use-shared-state", "lib/use-store"],
   "use-smooth-text": [
     "hooks/use-smooth-text",
     "hooks/use-page-visible",
@@ -27925,6 +27940,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "hooks/use-form-reset",
     "hooks/use-isomorphic-layout-effect",
   ],
+  "use-text-selection": ["hooks/use-text-selection", "hooks/use-attach", "lib/marked-text"],
   "use-theme-reveal": [
     "hooks/use-theme-reveal",
     "hooks/use-reduced-motion",

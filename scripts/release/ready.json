@@ -6,8 +6,8 @@
     "icons": 7085,
     "fonts": 532,
     "variables": 1269,
-    "hooks": 111,
-    "themes": 1,
+    "hooks": 119,
+    "themes": 4,
     "kits": 0
   },
   "pieces": {
@@ -26,16 +26,29 @@
     },
     "hooks": {
       "use-composing": "useComposing | Tells while a Japanese, Chinese or Korean word is put together, so Enter waits.",
+      "use-cross-filter": "useCrossFilter | One set of rows, many charts: a pick in one filters all the others.",
       "use-double-press": "useDoublePress | Tells one press from two, by mouse and by finger, and waits only if you ask it to.",
+      "use-file-picker": "useFilePicker | Opens the system's file dialog from a button, without an input of your own.",
       "use-hover": "useHover | Tells whether a pointer rests on an element, with a short wait if you like.",
       "use-item-list": "useItemList | A list or a set in state with add, move, change and remove, and keys that stay.",
       "use-list-keys": "useListKeys | Keys like a mail program's for a list: move, open, choose, and one letter to act.",
-      "use-steady-value": "useSteadyValue | Hands out the same object while its content is the same, so nothing runs again."
+      "use-position": "usePosition | Says where the reader is, how sure that is, and why it isn't known, after a press.",
+      "use-preload": "usePreload | Loads pictures, sounds and fonts ahead, says how far it is, and when all are there.",
+      "use-script": "useScript | Loads somebody else's script once, when it is allowed, and says when it is ready.",
+      "use-selection": "useSelection | Which rows or cards are chosen: one, all, or a stretch with Shift.",
+      "use-shared-state": "useSharedState | State that several parts of an app share, without a provider or a package.",
+      "use-steady-value": "useSteadyValue | Hands out the same object while its content is the same, so nothing runs again.",
+      "use-text-selection": "useTextSelection | The text somebody has selected inside an element, and where it stands."
     },
     "sections-settings": {
       "settings-assistant": "Assistant Settings | How the app's assistant behaves: its manner, what it remembers, what it may touch.",
       "payment-failed": "Payment Failed | Why a bill wasn't paid, until when all goes on, and the shortest way to pay it.",
       "settings-usage": "Usage and Limits | What a workspace has used of its plan, by whom, and what it will cost at this pace."
+    },
+    "themes": {
+      "theme-forest": "Forest | Fir green, bark and a patch of low sun.",
+      "theme-ink": "Ink | Black on white and nothing else; colour is left to the content.",
+      "theme-teal": "Teal | Teal on frost: fresh, calm and a little technical."
     }
   }
 }
