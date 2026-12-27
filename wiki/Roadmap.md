@@ -402,6 +402,7 @@ In components that are out:
 - [ ] **useImageColors:** a `fallback` written straight into the call gives other `colors` in every render until the picture is read. Keep it outside the component.
 - [ ] **Select:** in Safari's engine it shut right after it had opened, about once in a hundred of our tests. We don't know yet why.
 - [ ] **On paper:** filled buttons and selected rows lose their look, and dark pages come out pale. No version yet.
+- [ ] **Filter Bar, Query Builder, Data Table Filters and the dashboard's filters:** in the sentence that says what is filtered, numbers and days are written the American way, whatever the reader's language.
 
 Reported, and not tried again yet:
 
