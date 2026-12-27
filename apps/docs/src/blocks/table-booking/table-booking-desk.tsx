@@ -73,6 +73,18 @@ export type BookingAnswer =
   | { state: "gone" }
   | ({ state: "asked" | "confirmed" } & Pick<Booking, "code" | "until" | "payHref">);
 
+/** The request as it is sent. */
+export interface BookingRequest extends BookingWish {
+  /**
+   * The same for each try of one request, as long as the page is open: answer the second one as you did the first.
+   * After a reload and in another tab it is a new one.
+   */
+  id: string;
+}
+
+/** `randomUUID` is missing on a page without https. */
+const newId = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
+
 export interface TableBookingDeskProps {
   /** The tables you know of. Your server can give them with the page. */
   times?: readonly BookingTime[] | undefined;
@@ -80,7 +92,7 @@ export interface TableBookingDeskProps {
   findTimes?: FindTimes | undefined;
   /** Sends the request, and with `before` the change of one. When it throws, the guest reads that nobody knows. */
   onBook?:
-    | ((wish: BookingWish, before: Booking | null) => BookingAnswer | Promise<BookingAnswer>)
+    | ((wish: BookingRequest, before: Booking | null) => BookingAnswer | Promise<BookingAnswer>)
     | undefined;
   /** Gives a table back. A sentence says why it doesn't work. Without it there is no button beside your own `onBook`. */
   onCancel?: ((booking: Booking) => string | undefined | Promise<string | undefined>) | undefined;
@@ -179,6 +191,8 @@ export function TableBookingDesk({
   const [message, setMessage] = useState<string>();
   const [quicker, setQuicker] = useState<string>();
   const [isSending, setSending] = useState(false);
+  /** Each request has an id, for all of its tries, until your server has said something to that request. */
+  const ids = useRef(new Map<string, string>());
 
   // The new view begins where its title is, also for somebody who doesn't see that it is new.
   const wantsFocus = useRef(false);
@@ -325,11 +339,15 @@ export function TableBookingDesk({
       phone: guest.phone.trim(),
       wishes: guest.wishes.trim(),
     };
+    const what = JSON.stringify([kind, people, day, start, before && signOf(before)]);
+    const request = { ...wish, id: ids.current.get(what) ?? newId() };
+    ids.current.set(what, request.id);
     setSending(true);
     setMessage(undefined);
     const slow = setTimeout(() => setMessage(labels.slow), 10_000);
     try {
-      const answer = await onBook?.(wish, before);
+      const answer = await onBook?.(request, before);
+      ids.current.delete(what);
       if (typeof answer === "string") setMessage(answer);
       else if (answer?.state === "gone") {
         if (start) setGone([...gone, start]);

@@ -5,6 +5,7 @@ import { afterEach, expect, it, vi } from "vitest";
 import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
 import { TableBooking } from "./table-booking";
 import * as data from "./table-booking-data";
+import type { BookingRequest } from "./table-booking-desk";
 import type { Booking } from "./table-booking-kept";
 import { firstDay, hoursOn, startsOn, timesNear, timesOn } from "./table-booking-times";
 
@@ -139,6 +140,7 @@ it("reaches the details in three presses, and tells the terms before anything is
   await send();
   expect(onBook).toHaveBeenCalledWith(
     {
+      id: expect.stringMatching(/^\w+-\w+$/),
       kind: "table",
       people: 6,
       day: "2026-10-09",
@@ -192,6 +194,37 @@ it("doesn't say that it failed when nobody knows, and says what your server says
   await send();
   expect(screen.queryByText(labels.unknown)).toBeNull();
   expect(screen.getByText("We are closed that evening.")).toBeTruthy();
+});
+
+it("sends a request without an answer as the same one, also after another was refused in between", async () => {
+  wide();
+  const sent: { start: string | null; name: string; id: string }[] = [];
+  const answers = [undefined, "We are closed that evening.", undefined, "Asked.", "Asked."];
+  const onBook = vi.fn(async ({ start, name, id }: BookingRequest) => {
+    sent.push({ start, name, id });
+    const answer = answers[sent.length - 1];
+    if (!answer) throw new Error("no answer");
+    return answer;
+  });
+  render(<TableBooking onBook={onBook} />);
+  press(/^21:15/);
+  fill();
+  await send();
+  press(/^18:00/);
+  await send();
+  press(/^21:15/);
+  // Who it is for makes no other table of it.
+  fill("Ines Prado");
+  await send();
+  await send();
+  const [first, other, again, answered] = sent;
+  expect(again).toEqual({ ...first, name: "Ines Prado" });
+  expect(answered?.id).toBe(first?.id);
+  expect(other?.id).not.toBe(first?.id);
+  // It has an answer by now, so the next one is another request.
+  await send();
+  expect(sent[4]?.start).toBe(first?.start);
+  expect(sent[4]?.id).not.toBe(first?.id);
 });
 
 it("says that an answer takes long, and that nobody should send twice", async () => {
