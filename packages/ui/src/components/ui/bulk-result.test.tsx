@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef } from "react";
 import { hydrateRoot } from "react-dom/client";
@@ -11,6 +11,7 @@ const failed = (cause: string, n: number): BulkOutcome[] =>
   Array.from({ length: n }, (_, i) => ({
     id: `${cause}-${i}`,
     title: `${cause} ${i}`,
+    href: `#${i}`,
     status: "failed",
     cause,
   }));
@@ -26,6 +27,8 @@ const view = (props: Partial<BulkResultOwnProps>) => (
 );
 const heads = () =>
   [...document.querySelectorAll("[data-slot=collapsible-trigger]")].map((head) => head.textContent);
+
+const announced = () => document.querySelector("[data-slot=announcer]")?.textContent;
 
 describe("BulkResult", () => {
   it("merges className last and forwards ref", () => {
@@ -83,6 +86,122 @@ describe("BulkResult", () => {
     await waitFor(() =>
       expect(screen.getByText("0 more done, 1 still failed")).toBeInTheDocument(),
     );
+  });
+
+  it("says nothing of a retry when nothing was tried again", async () => {
+    const done = (n: number): BulkOutcome[] =>
+      Array.from({ length: n }, (_, i) => ({ id: `${i}`, title: `${i}`, status: "done" }));
+    const { rerender } = render(view({ outcomes: done(1) }));
+    rerender(view({ outcomes: done(4) }));
+    rerender(view({ outcomes: [...done(4), ...failed("Locked", 1)], retrying: ["Locked-0"] }));
+    rerender(view({ outcomes: done(6) }));
+    await waitFor(() => expect(announced()).toBe("2 more done, 0 still failed"));
+  });
+
+  it("keeps the focus with the group it was in, also when somebody else tries again", () => {
+    const three = [...failed("A", 4), ...failed("B", 3), ...failed("C", 2)];
+    const { rerender } = render(view({ outcomes: three, onRetry: () => {} }));
+    const without = (...ids: string[]) =>
+      view({ outcomes: three.filter(({ id }) => !ids.includes(id)), onRetry: () => {} });
+    fireEvent.click(screen.getByRole("button", { name: "B, 3 records" }));
+    screen.getByRole("link", { name: "B 2" }).focus();
+    rerender(without("A-0", "A-1", "B-2"));
+    expect(screen.getByRole("button", { name: "B, 2 records" })).toHaveFocus();
+    screen.getByRole("button", { name: "C, 2 records" }).focus();
+    rerender(without("C-0", "C-1"));
+    expect(screen.getByRole("button", { name: "B, 3 records" })).toHaveFocus();
+  });
+
+  it("puts the focus on the heading when the buttons of the list go", () => {
+    const { rerender } = render(view({}));
+    screen.getByRole("button", { name: "Save as a file" }).focus();
+    rerender(view({ outcomes: outcomes.slice(0, 1) }));
+    expect(screen.getByRole("heading")).toHaveFocus();
+  });
+
+  it("says of each group why it couldn't be tried again", async () => {
+    let refused = true;
+    const onRetry = async (ids: string[]) => {
+      if (refused) throw new Error(`No room for ${ids.length}.`);
+      return new Promise(() => {});
+    };
+    const { rerender } = render(view({ onRetry }));
+    fireEvent.click(screen.getByRole("button", { name: "Try these 2 again" }));
+    fireEvent.click(screen.getByRole("button", { name: "Try this one again" }));
+    await waitFor(() => expect(screen.getAllByRole("alert")).toHaveLength(2));
+    expect(screen.getByText("No room for 2.")).toBeInTheDocument();
+    refused = false;
+    fireEvent.click(screen.getByRole("button", { name: "Try these 2 again" }));
+    expect(screen.queryByText("No room for 2.")).toBeNull();
+    // The cause goes, and comes back later for another record.
+    rerender(view({ outcomes: failed("Other", 1), onRetry }));
+    rerender(view({ onRetry }));
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("says why a record was left out, and what differs from the words of its group", async () => {
+    render(
+      view({
+        outcomes: [
+          { id: "1", title: "R1", status: "failed", causeId: "full", cause: "Hall A is full" },
+          { id: "2", title: "R2", status: "failed", causeId: "full", cause: "Hall B is full" },
+          { id: "3", title: "R3", status: "skipped", cause: "Already there", hint: "See R4" },
+        ],
+      }),
+    );
+    for (const head of ["Hall A is full, 2 records", "Left out, 1 record"]) {
+      fireEvent.click(screen.getByRole("button", { name: head }));
+    }
+    const rows = screen.getAllByRole("listitem").map((row) => row.textContent);
+    expect(rows).toEqual(["R1", "R2Hall B is full", "R3Already thereSee R4"]);
+  });
+
+  it("tells the buttons of two groups of one size apart", () => {
+    render(view({ outcomes: [...failed("A", 2), ...failed("B", 2)], onRetry: () => {} }));
+    const [a, b] = screen.getAllByRole("button", { name: "Try these 2 again" });
+    expect(a).toHaveAccessibleDescription("A, 2 records");
+    expect(b).toHaveAccessibleDescription("B, 2 records");
+  });
+
+  it("copies the list, and says so in the words it is given", async () => {
+    const user = userEvent.setup();
+    render(view({ labels: { copy: "Kopieren", copied: "Kopiert", notCopied: "Nicht kopiert" } }));
+    await user.click(screen.getByRole("button", { name: "Kopieren" }));
+    expect(await screen.findByRole("button", { name: "Kopiert" })).toBeInTheDocument();
+    expect((await navigator.clipboard.readText()).split("\r\n")).toEqual([
+      "Name\tResult\tReason",
+      "Locked 0\tFailed\tLocked",
+      "Address missing 0\tFailed\tAddress missing",
+      "Address missing 1\tFailed\tAddress missing",
+      "Row 4\tLeft out\t",
+      "",
+    ]);
+    vi.spyOn(navigator.clipboard, "writeText").mockRejectedValue(new Error("x"));
+    render(view({ labels: { copy: "Wieder", notCopied: "Nicht kopiert" } }));
+    await user.click(screen.getByRole("button", { name: "Wieder" }));
+    expect(await screen.findByRole("button", { name: "Nicht kopiert" })).toBeInTheDocument();
+  });
+
+  it("takes the focus only when asked, and closes", async () => {
+    const onClose = vi.fn();
+    const { unmount } = render(view({}));
+    expect(document.body).toHaveFocus();
+    unmount();
+    render(view({ autoFocus: true, headingLevel: 2, onClose, children: <a href="#x">Report</a> }));
+    expect(screen.getByRole("heading", { level: 2 })).toHaveFocus();
+    expect(screen.getByRole("link", { name: "Report" })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Close" }));
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it("goes by the counts where the list isn't whole", () => {
+    const { container } = render(
+      view({ outcomes: [], counts: { done: 0, skipped: 2, failed: 3 }, onClose: () => {} }),
+    );
+    expect(screen.getByRole("heading")).toHaveTextContent(
+      "0 changed, 2 left out, 3 couldn’t be changed",
+    );
+    expect(container.firstElementChild).toHaveAttribute("data-state", "none");
   });
 
   it("tries two groups side by side, and neither twice", async () => {

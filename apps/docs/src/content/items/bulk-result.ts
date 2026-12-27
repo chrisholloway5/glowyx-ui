@@ -36,6 +36,11 @@ const ownProps: PropDocs<BulkResultOwnProps> = {
     default: "false",
     description: "Takes the focus when it appears, as when it replaces a form.",
   },
+  headingLevel: {
+    type: "2 | 3 | 4 | 5 | 6",
+    default: "3",
+    description: "The level of the heading.",
+  },
   size: { type: '"sm" | "md" | "lg"', default: '"md"', description: "The space inside." },
   locale: {
     type: "Intl.LocalesArgument",
@@ -68,11 +73,13 @@ const labelRows: PropDocs<BulkResultLabels> = {
   },
   retrying: { type: "string", default: "Trying again", description: "Names the bar." },
   again: {
-    type: "(done: string, failed: string) => string",
+    type: "(done: string, failed: string, values) => string",
     default: "7 more done, 2 still failed",
-    description: "Read out after a retry.",
+    description: "Read out after a retry. values holds the two as numbers.",
   },
   copy: { type: "string", default: "Copy the list", description: "Copies the list." },
+  copied: { type: "string", default: "Copied", description: "Once it is copied." },
+  notCopied: { type: "string", default: "Not copied", description: "When it couldn’t be copied." },
   save: { type: "string", default: "Save as a file", description: "Saves the list." },
   close: { type: "string", default: "Close", description: "With onClose." },
   columns: {
@@ -112,7 +119,7 @@ export default {
     {
       id: "retry",
       title: "Trying again",
-      text: "`onRetry` gets the ids of one group. Your app tries them and passes the new `outcomes`: a record that fails for another reason moves to that group. There is no undo, and no bar for the job as a whole: use a Task Tray while it runs.",
+      text: "`onRetry` gets the ids of one group. Your app tries them and passes the new `outcomes`: a record that fails for another reason moves to that group. There is no undo, and no bar for the job as a whole: use a Task Tray while it runs. The result of another action is another Bulk Result: give each a `key`.",
     },
   ],
   props: [
@@ -125,5 +132,5 @@ export default {
     { keys: "Enter or Space", action: "Opens or closes a group, or presses a button." },
   ],
   accessibility:
-    "A section named by its heading, which says the result. Each cause is a disclosure with the number of its records in its name. After a retry it says how many more are done. When the group of the pressed button is gone, the focus goes to the next group's head.",
+    "A section named by its heading, which says the result. Each cause is a disclosure with the number of its records in its name. After a retry it says how many more are done. When what had the focus is gone, the focus goes to the head of its group, to the next one, or with none left to the heading.",
 } as const satisfies Item;
