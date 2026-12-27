@@ -573,7 +573,8 @@ export const SignupForm = forwardRef<HTMLFormElement, SignupFormProps>(function 
               data-slot="signup-form-message"
               // For the note above. With :empty in its class, Chrome would style the page anew at each letter.
               data-said={error && !errors.email ? "" : undefined}
-              className="wrap-break-word text-destructive text-sm group-has-data-[slot=field-error]/signup:invisible forced-colors:font-semibold"
+              // At the top, so that it is of no height while it is empty: it lies over the link in the note.
+              className="wrap-break-word self-start text-destructive text-sm group-has-data-[slot=field-error]/signup:invisible forced-colors:font-semibold"
             >
               {errors.email ? null : error}
             </p>

@@ -215,6 +215,18 @@ test.describe("right to left", () => {
   });
 });
 
+test(
+  "a link in the note takes a press, though the place for answers lies over it",
+  everywhere,
+  async ({ page }) => {
+    await open(page, "Links");
+    await page.getByRole("link", { name: "What we keep" }).click({ timeout: 5000 });
+    await expect(page).toHaveURL(/#kept$/);
+    await page.getByRole("link", { name: "what you may ask" }).click({ timeout: 5000 });
+    await expect(page).toHaveURL(/#asked$/);
+  },
+);
+
 test.describe("with forced colours", () => {
   test.use({ forcedColors: "active" });
 
