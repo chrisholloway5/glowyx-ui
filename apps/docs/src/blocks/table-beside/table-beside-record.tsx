@@ -28,7 +28,7 @@ export interface ToolRecordProps {
   labels: typeof ourLabels;
   states: typeof ourStates;
   withheld: readonly string[];
-  /** Stands at the end. */
+  /** Stands above the buttons. */
   note: string | undefined;
   /** Saves a change. Rejects with an error whose message says what is wrong. Left out, it can only be read. */
   onSave: ((tool: Tool, change: ToolChange) => Promise<void>) | undefined;
@@ -174,7 +174,6 @@ export function ToolRecord({
             </Part>
           </>
         )}
-        {note && <p className="text-muted-foreground text-sm print:hidden">{note}</p>}
       </RecordPanelBody>
       {onSave && (
         <RecordPanelFooter className="print:hidden">
@@ -183,6 +182,7 @@ export function ToolRecord({
               {problem}
             </InlineMessage>
           )}
+          {note && <p className="w-full text-muted-foreground text-sm">{note}</p>}
           {states[tool.state].actions.map(({ label, to }, at, all) => (
             <Button
               key={to}
