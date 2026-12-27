@@ -43,7 +43,7 @@ const rows1: PropDocs<EscalationPolicyLabels> = {
   },
   way: {
     type: "(way) => string",
-    default: "push, call, text, mail",
+    default: "call, text, mail, push to",
     description: "How somebody is told.",
   },
   rota: {

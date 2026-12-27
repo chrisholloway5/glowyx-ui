@@ -190,6 +190,18 @@ describe("EscalationPolicy", () => {
     vi.useRealTimers();
   });
 
+  it("reads as a sentence with every mixture of ways", async () => {
+    const user = userEvent.setup();
+    render(<Held />);
+    await user.click(screen.getByRole("button", { name: "Edit step 1" }));
+    await user.click(screen.getByRole("checkbox", { name: "call" }));
+    expect(screen.getAllByRole("listitem")[0]).toHaveTextContent("At once: call and push to Ana");
+    await user.click(screen.getByRole("checkbox", { name: "mail" }));
+    expect(screen.getAllByRole("listitem")[0]).toHaveTextContent(
+      "At once: call, mail, and push to Ana",
+    );
+  });
+
   it("names the ways, and says at its step what came of a test", async () => {
     let done = () => {};
     const onTest = vi

@@ -56,7 +56,7 @@ export interface EscalationPolicyLabels {
   list: string;
   /** Default "At once" and "After 10 min". */
   after: (minutes: number, text: string) => string;
-  /** How somebody is told. Default "push to", "call", "text" and "mail". */
+  /** How somebody is told. Default "call", "text", "mail" and "push to". */
   way: (way: EscalationWay) => string;
   /** A rota and who it is. Default "Night rota (now Ana)". */
   rota: (name: string, now: string) => string;
@@ -165,7 +165,8 @@ const defaults: EscalationPolicyLabels = {
 /** The first field of the step that is open. */
 const firstField = "[data-slot=escalation-policy-fields] input";
 const sizes = { sm: "gap-2 text-sm", md: "gap-3 text-sm", lg: "gap-4 text-base" };
-const allWays: readonly EscalationWay[] = ["push", "call", "text", "mail"];
+// As a sentence takes them: "call and push to Ana".
+const allWays: readonly EscalationWay[] = ["call", "text", "mail", "push"];
 
 /** Who is told first about a fault, and who next if nobody answers in time. It sends nothing. */
 export const EscalationPolicy = forwardRef<HTMLElement, EscalationPolicyProps>(
@@ -227,7 +228,9 @@ export const EscalationPolicy = forwardRef<HTMLElement, EscalationPolicyProps>(
       const who = step.targets.map((target) =>
         target.now ? say.rota(target.name, target.now) : target.name,
       );
-      const how = list.format(step.ways.map((way) => say.way(way)));
+      const how = list.format(
+        allWays.filter((way) => step.ways.includes(way)).map((way) => say.way(way)),
+      );
       return `${say.after(step.after, count.format(step.after))}: ${how} ${who.length ? list.format(who) : say.fault("nobody")}`;
     };
     const left = () => {
