@@ -9,6 +9,7 @@ export default function UseSpringPointer() {
   const dot = useRef<HTMLSpanElement>(null);
   const [place, setPlace] = useState(middle);
 
+  // Physical sides: left-1/2. The place of a pointer is counted from the left in every language.
   // Each number goes straight into the style: only a new place renders, not the way to it.
   const move = (name: "left" | "top") => (value: number) => {
     if (dot.current) dot.current.style[name] = `${value}%`;
