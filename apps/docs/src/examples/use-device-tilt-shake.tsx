@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, type DeviceTiltStatus, useDeviceTilt, useFocusHandover } from "glowyx-ui";
+import { Button, type DeviceTiltStatus, useDeviceTilt } from "glowyx-ui";
 import { XIcon } from "lucide-react";
 import { useRef, useState } from "react";
 
@@ -17,7 +17,6 @@ const words: Record<DeviceTiltStatus, string> = {
 export default function UseDeviceTiltShake() {
   const [gone, setGone] = useState<string[]>([]);
   const [said, setSaid] = useState("");
-  const list = useRef<HTMLUListElement>(null);
   const undoButton = useRef<HTMLButtonElement>(null);
 
   const undo = () => {
@@ -27,12 +26,10 @@ export default function UseDeviceTiltShake() {
     setSaid(`${last} is back.`);
   };
   const { status, start, stop } = useDeviceTilt({ onShake: undo });
-  // The button of a row goes with its row, and the focus would fall to the page.
-  useFocusHandover(list, gone.length, () => undoButton.current);
 
   return (
     <div className="flex w-full max-w-xs flex-col gap-3">
-      <ul ref={list} aria-label="Shopping" className="flex flex-col gap-2">
+      <ul aria-label="Shopping" className="flex flex-col gap-2">
         {all
           .filter((name) => !gone.includes(name))
           .map((name) => (
@@ -48,6 +45,8 @@ export default function UseDeviceTiltShake() {
                 onClick={() => {
                   setGone([...gone, name]);
                   setSaid(`${name} is off the list.`);
+                  // This button goes with its row, and the focus would fall to the page.
+                  undoButton.current?.focus();
                 }}
               >
                 <XIcon />
