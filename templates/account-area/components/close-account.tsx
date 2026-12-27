@@ -75,8 +75,12 @@ export function CloseAccount() {
         <>
           <Field name="sure" invalid={problem !== undefined && !isSure}>
             <FieldItem>
-              <Checkbox checked={isSure} onCheckedChange={setIsSure} />
-              <FieldLabel>I want to close the account of {me.email}</FieldLabel>
+              <FieldLabel>
+                <Checkbox checked={isSure} onCheckedChange={setIsSure} />
+                <span className="wrap-anywhere min-w-0">
+                  I want to close the account of {me.email}
+                </span>
+              </FieldLabel>
             </FieldItem>
           </Field>
           {problem && (

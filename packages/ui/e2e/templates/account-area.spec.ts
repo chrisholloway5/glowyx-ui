@@ -38,7 +38,7 @@ const isAt = (page: Page, path: string, rest = "") =>
   );
 const title = (page: Page) => page.locator("main h1");
 const button = (page: Page, name: string | RegExp) => page.getByRole("button", { name });
-const about = (page: Page) => page.locator("main").getByLabel(/about/i);
+const nickname = (page: Page) => page.locator("main").getByLabel("What should we call you?");
 
 async function signIn(page: Page, who: string, word = password) {
   await page.getByLabel("Email address").fill(`${who}@${at}`);
@@ -239,7 +239,7 @@ test.describe("getting in", () => {
 test.describe("while somebody is in", () => {
   test("a session that ends while somebody types keeps their words", async ({ page }) => {
     await open(page, "/settings/profile", "holder+short:4");
-    await about(page).fill("I bind books, and mend the ones that");
+    await nickname(page).fill("Nour, or No");
     const again = page.getByRole("alertdialog", { name: /sign|end|out/i });
     await expect(button(page, "Sign in again")).toBeVisible();
     await again.getByLabel("Password", { exact: true }).fill("wrong");
@@ -248,7 +248,7 @@ test.describe("while somebody is in", () => {
     await again.getByLabel("Password", { exact: true }).fill(password);
     await button(page, "Sign in again").click();
     await expect(again).toHaveCount(0);
-    await expect(about(page)).toHaveValue("I bind books, and mend the ones that");
+    await expect(nickname(page)).toHaveValue("Nour, or No");
     await isAt(page, "/settings/profile");
     expect(await kept(page)).not.toContain(password);
   });
@@ -257,7 +257,7 @@ test.describe("while somebody is in", () => {
     page,
   }) => {
     await open(page, "/settings/profile", "holder");
-    await about(page).fill("Not lost");
+    await nickname(page).fill("Not lost");
     // Its end comes without a word to this page, as when somebody signs out all others from another device.
     await page.evaluate(() => {
       const data = JSON.parse(localStorage.getItem("sample-database") ?? "");
@@ -270,7 +270,7 @@ test.describe("while somebody is in", () => {
     await button(page, "Sign in again").click();
     await expect(again).toHaveCount(0);
     await page.reload();
-    await expect(about(page)).toHaveValue("Not lost");
+    await expect(nickname(page)).toHaveValue("Not lost");
   });
 
   test("saves nothing for somebody who has signed in meanwhile in another tab", async ({
@@ -278,16 +278,16 @@ test.describe("while somebody is in", () => {
     context,
   }) => {
     await open(page, "/settings/profile", "holder");
-    await about(page).fill("Written by Nour");
+    await nickname(page).fill("Written by Nour");
     const other = await context.newPage();
     await open(other, "/keys", "+guest");
     await expect(button(other, /Tobiah/)).toBeVisible();
     await button(page, /^Save/).first().click();
     await expect(page.getByRole("alertdialog")).toContainText("Somebody else has signed in");
     await button(page, "Back to the page").click();
-    await expect(about(page)).toHaveValue("Written by Nour");
+    await expect(nickname(page)).toHaveValue("Written by Nour");
     await go(other, "/settings/profile");
-    await expect(about(other)).toHaveValue("");
+    await expect(nickname(other)).toHaveValue("Tobiah");
   });
 
   test("the search in the settings leads to things that are there", async ({ page }) => {
@@ -337,6 +337,26 @@ test.describe("while somebody is in", () => {
     await asked.getByLabel("Password", { exact: true }).fill(password);
     await asked.getByRole("button", { name: /go on|confirm|check/i }).click();
     await expect(title(page)).toHaveText("Your second step is off");
+  });
+
+  test("closes an account when it was ticked and proven, and then nobody is in any more", async ({
+    page,
+    context,
+  }) => {
+    await open(page, "/settings/profile/close", "holder");
+    const other = await context.newPage();
+    await open(other, "/keys", "+");
+    await expect(button(other, /Nour/)).toBeVisible();
+    await button(page, "Close it for good").click();
+    await expect(page.getByRole("alert").filter({ hasText: "Tick the box first" })).toBeVisible();
+    await page.getByRole("checkbox", { name: /I want to close the account of/ }).check();
+    await button(page, "Close it for good").click();
+    const asked = page.getByRole("dialog").or(page.getByRole("alertdialog"));
+    await asked.getByLabel("Password", { exact: true }).fill(password);
+    await asked.getByRole("button", { name: "Go on" }).click();
+    await expect(title(page)).toHaveText("Your account is closed");
+    await go(other, "/settings");
+    await isAt(other, "/sign-in", `?next=${encodeURIComponent(`${root}/settings/`)}`);
   });
 
   test("the only owner can neither leave nor close their account", async ({ page }) => {
