@@ -56,19 +56,25 @@ async function post(page: Page): Promise<FrameLocator> {
 }
 
 /** Everything that a browser keeps of a page after somebody has left it. */
-const kept = (page: Page) =>
-  page.evaluate(async () => {
-    const databases = (await indexedDB.databases?.()) ?? [];
-    return JSON.stringify([
-      { ...localStorage },
-      { ...sessionStorage },
-      document.cookie,
-      location.href,
-      history.state,
-      databases,
-      await caches.keys(),
-    ]);
-  });
+async function kept(page: Page): Promise<string> {
+  let all = "";
+  // Some pages go on by themselves, such as the one that waits for a mail, and then it has to be read once more.
+  await expect(async () => {
+    all = await page.evaluate(async () => {
+      const databases = (await indexedDB.databases?.()) ?? [];
+      return JSON.stringify([
+        { ...localStorage },
+        { ...sessionStorage },
+        document.cookie,
+        location.href,
+        history.state,
+        databases,
+        await caches.keys(),
+      ]);
+    });
+  }).toPass();
+  return all;
+}
 
 test.describe("server", serverTests);
 
@@ -362,6 +368,53 @@ test.describe("while somebody is in", () => {
     await expect(page.locator("main")).not.toContainText("seats are taken");
     await expect(page.locator("main")).not.toContainText("Bram Kettlestone");
     await expect(page.locator("#invite")).toHaveCount(0);
+  });
+});
+
+test.describe("each role", () => {
+  for (const who of ["admin", "bookkeeping", "holder", "guest"]) {
+    test(`finds no way to a page that is closed: ${who}`, async ({ page }) => {
+      await open(page, "/keys", who);
+      const found = new Map<string, string>();
+      for (const path of [
+        "/keys",
+        ...["", "/profile", "/security", "/members", "/billing"].map((each) => `/settings${each}`),
+      ]) {
+        await go(page, path);
+        await expect(page.locator(".animate-pulse")).toHaveCount(0);
+        // What the list of the settings shows with a lock says so, and whom to ask.
+        const links = page.locator(`a[href^="${root}"]`).filter({ hasNotText: "closed for you" });
+        for (const href of await links.evaluateAll((all) =>
+          all.map((each) => (each as HTMLAnchorElement).pathname),
+        )) {
+          found.set(href.replace(/\/$/, "").slice(root.length), path);
+        }
+      }
+      for (const [path, from] of found) {
+        if (!path.startsWith("/settings/")) continue;
+        await go(page, path);
+        await expect(title(page), `${from} leads to ${path}`).toHaveCount(1);
+        await expect(page.locator(".animate-pulse")).toHaveCount(0);
+        await expect(page.locator("main"), `${from} leads to ${path}`).not.toContainText(
+          / is closed for you|Only owners can/,
+        );
+      }
+    });
+  }
+
+  test("reads only what is true for them", async ({ page }) => {
+    await open(page, "/keys", "guest");
+    await expect(page.locator("main")).toContainText("that somebody has given you");
+    await open(page, "/settings/profile/close", "holder");
+    await expect(page.locator("main")).toContainText(
+      "stays with Quillet Yard, but without your name",
+    );
+    await open(page, "/settings/profile/close", "new");
+    await expect(page.locator("main")).toContainText("so it goes with you");
+    // There is no panel to invite anybody, so the search knows nothing of one.
+    await open(page, "/settings", "holder");
+    await page.getByRole("searchbox").fill("invite");
+    await expect(page.locator("[data-settings-hits]").getByText("Invite people")).toHaveCount(0);
   });
 });
 
