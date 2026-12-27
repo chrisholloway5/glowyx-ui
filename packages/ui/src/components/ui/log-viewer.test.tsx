@@ -76,6 +76,15 @@ describe("parseLogLine", () => {
     ["FATAL no memory", { level: "error", text: "no memory" }],
     ["Critical section entered", { text: "Critical section entered" }],
     ["notice the difference", { text: "notice the difference" }],
+    // A source is one behind a time or a level, and not any word in brackets.
+    [`${time} [api] ready`, { time, source: "api", text: "ready" }],
+    ["ERROR [api] refused", { level: "error", source: "api", text: "refused" }],
+    ["[draft] a line of somebody", { text: "[draft] a line of somebody" }],
+    // Values that only look like a level or a time.
+    ['{"level":"constructor","msg":"x"}', { level: undefined }],
+    ['{"time":true,"msg":"x"}', { time: undefined, text: "x time=true" }],
+    // Quotes with something in them that JSON doesn't know.
+    ['msg="a \\x b" user=7', { text: "a \\x b user=7" }],
     // Seconds since 1970, as many programs write them, and milliseconds.
     ['{"ts":1766800000.5,"msg":"x"}', { time: "2025-12-27T01:46:40.500Z", text: "x" }],
     ["ts=1766800000 msg=x", { time: "2025-12-27T01:46:40.000Z", text: "x" }],
@@ -187,6 +196,24 @@ describe("useLogBuffer", () => {
     );
     await passTime(200);
     expect(screen.getByText("1 there")).toBeInTheDocument();
+  });
+
+  it("takes lines that are read already, and forgets those that wait when it is cleared", async () => {
+    vi.useFakeTimers();
+    const { result } = renderHook(() => useLogBuffer());
+    act(() => result.current.push([three[0] as LogEntry, "ERROR broke"]));
+    await passTime(200);
+    expect(result.current.lines[0]).toBe(three[0]);
+    expect(result.current.lines[1]).toMatchObject({ level: "error", text: "broke" });
+    act(() => {
+      result.current.push("too late");
+      result.current.clear();
+    });
+    await passTime(200);
+    expect(result.current.lines).toEqual([]);
+    act(() => result.current.push("next"));
+    await passTime(200);
+    expect(result.current.lines.map(({ text }) => text)).toEqual(["next"]);
   });
 
   it("draws nothing more once it is gone", async () => {

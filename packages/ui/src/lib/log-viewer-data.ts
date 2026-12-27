@@ -105,14 +105,13 @@ function fieldsOf(line: string): Record<string, unknown> | undefined {
 
 /** A line of fields with a message. The fields without a place of their own stand behind it. */
 function readFields(line: string): LogEntry | undefined {
-  const found = fieldsOf(line);
-  if (!found) return undefined;
+  const found = fieldsOf(line) ?? {};
   /** The first of the keys that can be read, which is taken out. */
   function take<T>(keys: string[], read: (value: unknown) => T | undefined): T | undefined {
     for (const key of keys) {
-      const value = read(found?.[key]);
+      const value = read(found[key]);
       if (value === undefined) continue;
-      delete found?.[key];
+      delete found[key];
       return value;
     }
     return undefined;
