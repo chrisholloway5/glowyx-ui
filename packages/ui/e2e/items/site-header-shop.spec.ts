@@ -133,10 +133,11 @@ for (const width of [390, 1280]) {
     await openPiece(page, show);
     await scrollTo(page, 500);
     await expect(away(page)).toHaveCount(1);
-    const last = header(page).locator("a:visible, button:visible, input:visible").last();
+    // Safari leaves out links, unless somebody has set it otherwise.
+    const stops = `button:visible, input:visible${browserName === "webkit" ? "" : ", a:visible"}`;
+    const last = header(page).locator(stops).last();
     for (let press = 0; press < 16; press++) {
-      // Safari goes to links with Alt alone, unless somebody has set it otherwise.
-      await page.keyboard.press(browserName === "webkit" ? "Alt+Tab" : "Tab");
+      await page.keyboard.press("Tab");
       expect(await page.evaluate(() => window.scrollY), `press ${press + 1}`).toBe(500);
       if (await last.evaluate((element) => element === document.activeElement)) return;
     }
@@ -153,9 +154,13 @@ for (const width of [390, 1280]) {
     // Tab, and then the mouse at another place: what was noted for the key is over.
     await page.keyboard.press("Tab");
     await scrollTo(page, 540);
+    await expect(away(page)).toHaveCount(1);
     await scrollTo(page, 500);
     await expect(away(page)).toHaveCount(0);
-    await search(page).click();
+    // A click by its name would bring the field into view first, in WebKit by moving the page.
+    const field = await search(page).boundingBox();
+    await page.mouse.click((field?.x ?? 0) + 60, (field?.y ?? 0) + 20);
+    await expect(search(page)).toBeFocused();
     for (const letter of "lamp") {
       await page.keyboard.press(letter);
       expect(await page.evaluate(() => window.scrollY), letter).toBe(500);
