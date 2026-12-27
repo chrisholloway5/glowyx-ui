@@ -215,6 +215,8 @@ export const OrderCard = forwardRef<HTMLElement, OrderCardProps>(function OrderC
         data-size={size}
         data-cancelled={cancelled ? "" : undefined}
         aria-label={words.name(words.order(id), status.label)}
+        // The state may hold a day, and a server doesn't write each as the reader's browser does.
+        suppressHydrationWarning
         className={cn(
           // The container and the box of the link's surface are one element, or the first would hold the
           // second. So its width can't come from what is in it.
@@ -334,16 +336,19 @@ export const OrderCardStatus = forwardRef<HTMLElement, OrderCardStatusProps>(
                   render={linkRender}
                   aria-label={labels.action(text, number)}
                   className={headline}
+                  suppressHydrationWarning
                 >
-                  <bdi>{text}</bdi>
+                  <bdi suppressHydrationWarning>{text}</bdi>
                 </LinkOverlay>
               ) : (
-                <bdi className={`glowyx ${headline}`}>{text}</bdi>
+                <bdi className={`glowyx ${headline}`} suppressHydrationWarning>
+                  {text}
+                </bdi>
               )}
             </Heading>
             {more != null && (
               <div data-slot="order-card-detail" className="mt-0.5 text-sm leading-5">
-                {typeof more === "string" ? <bdi>{more}</bdi> : more}
+                {typeof more === "string" ? <bdi suppressHydrationWarning>{more}</bdi> : more}
               </div>
             )}
           </>
