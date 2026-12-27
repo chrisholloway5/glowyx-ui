@@ -6,6 +6,8 @@ import sharp from "sharp";
 import { repo } from "../../../../scripts/items/load.ts";
 import { filesIn, folderOf } from "../../../../scripts/templates/files.ts";
 import { name, phone, url } from "../../../../templates/agency-site/content/office.ts";
+import { faultOfLink } from "../../../../templates/agency-site/lib/addresses.ts";
+import { refusalOf, replyOf, timesIn } from "../../../../templates/agency-site/lib/answers.ts";
 import { ContentFile } from "../../../../templates/agency-site/lib/files.ts";
 import { sketchOf, strideOf } from "../../../../templates/agency-site/lib/stair.ts";
 import { openTemplate, pagesOfTemplate } from "./page.ts";
@@ -98,6 +100,12 @@ test.describe("a file of content", () => {
       "---",
       "## A **boat**",
       "> A **boat**\n> -- Robin",
+      "A ~~red~~ boat",
+      "A [boat][1]",
+      "A boat[^1]",
+      "- [ ] a boat",
+      "61&nbsp;boats",
+      "A boat,\\\nand another",
     ])
       expect(text(strange), strange).toContain("boat.md:");
     for (const fine of [
@@ -106,6 +114,8 @@ test.describe("a file of content", () => {
       "A snake_case_name, 5 - 3, and a [boat](https://example.com/a_b_c)",
       "**A [red *boat*](/work/boat)**, and more",
       "- one\n  goes on\n- two",
+      "Winder & Newel; [R&D; and more](https://example.com/?a=1&b=2)",
+      "About ~5 cm",
     ])
       expect(text(fine), fine).toBe("nothing");
     expect(said(() => read("---\nhome: true\n---\n").is("home"))).toContain(
@@ -113,10 +123,113 @@ test.describe("a file of content", () => {
     );
   });
 
+  test("has facts in plain words, and a sign that isn't meant as one has a \\ before it", () => {
+    const facts = (words: string) => read(`---\ntitle: ${words}\nrows:\n- one | ${words}\n---\n`);
+    for (const strange of ["A **red** boat", "A *red* boat", "A [boat](/work/boat)", "A<br>boat"]) {
+      expect(
+        said(() => facts(strange).text("title")),
+        strange,
+      ).toContain("boat.md:2: title:");
+      expect(
+        said(() => facts(strange).rows("rows", 2)),
+        strange,
+      ).toContain("boat.md:4: rows:");
+    }
+    const file = facts("3 \\* 4, a \\| b, 2 < 3 & snake_case_name");
+    expect(file.text("title")).toBe("3 * 4, a | b, 2 < 3 & snake_case_name");
+    expect(file.rows("rows", 2)).toEqual([["one", "3 * 4, a | b, 2 < 3 & snake_case_name"]]);
+    expect(read("---\npicture: boat.webp | A \\| B\n---\n").parts("picture")).toEqual([
+      "boat.webp",
+      "A | B",
+    ]);
+  });
+
+  test("asks for numbers that a stair can have", () => {
+    const number = (text: string) => read(`---\nsteps: ${text}\n---\n`);
+    expect(number("16.8").maybeNumber("steps", { min: 2, max: 60 })).toBe(16.8);
+    expect(number("21").maybeNumber("steps", { min: 1, isWhole: true })).toBe(21);
+    for (const [text, limits] of [
+      ["21.5", { isWhole: true }],
+      ["0", { min: 1 }],
+      ["168", { max: 60 }],
+      ["1e9", { max: 60 }],
+      ["-3", {}],
+      ["0x10", {}],
+      ["412,000", {}],
+    ] as const)
+      expect(
+        said(() => number(text).maybeNumber("steps", limits)),
+        text,
+      ).toContain("boat.md:2:");
+  });
+
+  test("leads nowhere that isn't there", () => {
+    const { blocks } = read("---\n---\n## A red boat\n");
+    const isThere = (path: string) => ["/", "/services/repairs", "/boat.pdf"].includes(path);
+    const faultOf = (href: string) => faultOfLink(href, isThere, blocks);
+    for (const fine of [
+      "/",
+      "/services/repairs",
+      "/services/repairs/?a=1#b",
+      "/boat.pdf",
+      "#a-red-boat",
+      "https://example.com/a",
+      "mailto:robin@example.com",
+      "tel:+353209130147",
+    ])
+      expect(faultOf(fine), fine).toBeUndefined();
+    for (const wrong of [
+      "/services/repair",
+      "services/repairs",
+      "./repairs",
+      "www.example.com",
+      "//example.com",
+      "https:/example.com",
+      "robin@example.com",
+      "javascript:alert(1)",
+      "#a-boat",
+    ])
+      expect(faultOf(wrong), wrong).toEqual(expect.any(String));
+  });
+
   test("may come from another machine", () => {
     const file = read("\uFEFF---\r\ntitle: 11:30, a boat\r\n---\r\nWords.\r\nMore.\r\n");
     expect(file.text("title")).toBe("11:30, a boat");
     expect(file.blocks).toHaveLength(1);
+  });
+});
+
+test.describe("what a server answers", () => {
+  const answer = (body: BodyInit | null, status = 200) => new Response(body, { status });
+
+  test("is read whatever it is, and only words are taken from it", async () => {
+    for (const nothing of [null, "", "null", "[]", "7", '"yes"', "<p>Thanks</p>", "{}"])
+      expect(await replyOf(answer(nothing)), `${nothing}`).toEqual({});
+    const whole = {
+      href: "https://example.com/1",
+      errors: { email: "Another one?" },
+      message: "No.",
+    };
+    expect(await replyOf(answer(JSON.stringify(whole)))).toEqual(whole);
+    const odd = '{"href": 7, "errors": {"email": null, "name": ""}, "message": {"text": "No."}}';
+    expect(await replyOf(answer(odd))).toEqual({});
+  });
+
+  test("is a no, also when it says no word about it", async () => {
+    for (const mute of ["", "null", "{}", '{"errors": {}}', '{"message": ""}'])
+      expect(refusalOf(await replyOf(answer(mute, 422)), "No, and no reason.")).toEqual({
+        message: "No, and no reason.",
+      });
+    expect(refusalOf({ errors: { email: "Another one?" } }, "No.")).toEqual({
+      errors: { email: "Another one?" },
+    });
+  });
+
+  test("is no list of free times, unless every one of them is a moment", () => {
+    expect(timesIn(["2027-01-12T14:00:00Z", "2027-01-12T14:30+01:00"])).toHaveLength(2);
+    expect(timesIn([])).toEqual([]);
+    for (const wrong of [null, {}, { times: [] }, "", [null], ["soon"], ["2027-01-12T14:00"]])
+      expect(() => timesIn(wrong), JSON.stringify(wrong)).toThrow();
   });
 });
 

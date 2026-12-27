@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { type Block, readBlocks } from "./text";
+import { type Block, plainWords, readBlocks } from "./text";
 
 /*
  * Reads the folders of content/ while the site is built: every file is one project, one service, one person or
@@ -14,7 +14,8 @@ import { type Block, readBlocks } from "./text";
  *   ---
  *   The first paragraph.
  *
- * The name of a file without its .md is its address. What is wrong is said with the file and the line, and a
+ * The facts are plain words: for a sign such as * or | itself, write \ before it. The name of a file without its .md is
+ * its address. What is wrong is said with the file and the line, and a
  * fact that nobody asks for is wrong too: it would be a slip of the finger.
  */
 
@@ -26,7 +27,14 @@ export class ContentError extends Error {
   }
 }
 
-type Fact = { line: number; text: string; rows: { line: number; cells: string[] }[] };
+type Fact = { line: number; text: string; rows: { line: number; text: string }[] };
+
+/** What a number may be. */
+interface Limits {
+  min?: number;
+  max?: number;
+  isWhole?: boolean;
+}
 
 const DAY = /^\d{4}-\d\d-\d\d$/;
 
@@ -54,8 +62,7 @@ export class ContentFile {
       if (!line.trim()) continue;
       const row = /^\s*-\s+(.*)$/.exec(line)?.[1];
       if (row !== undefined && last && !last.text) {
-        const cells = row.split(/(?<!\\)\|/).map((cell) => cell.replaceAll("\\|", "|").trim());
-        last.rows.push({ line: at + 2, cells });
+        last.rows.push({ line: at + 2, text: row });
         continue;
       }
       const [, key, text = ""] = /^([A-Za-z]\w*):\s*(.*?)\s*$/.exec(line) ?? [];
@@ -82,12 +89,34 @@ export class ContentFile {
     return this.error(this.#facts.get(key)?.line ?? 1, `${key}: ${what}`);
   }
 
-  /** A fact that may be left out. */
-  maybe(key: string): string | undefined {
+  #plain(key: string, line: number, text: string): string {
+    const words = plainWords(text);
+    if (words === undefined)
+      throw this.error(line, `${key}: plain words. For a sign such as * itself write \\ before it`);
+    return words;
+  }
+
+  #parts(key: string, line: number, text: string): string[] {
+    return text.split(/(?<!\\)\|/).map((part) => this.#plain(key, line, part.trim()));
+  }
+
+  #line(key: string): Fact | undefined {
     this.#asked.add(key);
     const fact = this.#facts.get(key);
     if (fact?.rows.length) throw this.wrong(key, "a line of words, and no list");
-    return fact?.text || undefined;
+    return fact?.text ? fact : undefined;
+  }
+
+  /** A fact that may be left out. */
+  maybe(key: string): string | undefined {
+    const fact = this.#line(key);
+    return fact && this.#plain(key, fact.line, fact.text);
+  }
+
+  /** One that has parts with | between them. Without it there are none. */
+  parts(key: string): string[] {
+    const fact = this.#line(key);
+    return fact ? this.#parts(key, fact.line, fact.text) : [];
   }
 
   /** Whether a fact says "yes". "true" or "Yes!" would look right and do nothing, so they are wrong. */
@@ -112,12 +141,14 @@ export class ContentFile {
     return text;
   }
 
-  maybeNumber(key: string): number | undefined {
+  maybeNumber(key: string, { min = 0, max = 1e9, isWhole = false }: Limits = {}) {
     const text = this.maybe(key);
     if (text === undefined) return undefined;
     const number = Number(text);
-    if (!Number.isFinite(number) || number < 0)
-      throw this.wrong(key, `a number such as 16.8, and not "${text}"`);
+    if (!/^\d+(?:\.\d+)?$/.test(text) || (isWhole && !Number.isInteger(number)))
+      throw this.wrong(key, `a number such as ${isWhole ? 21 : 16.8}, and not "${text}"`);
+    if (number < min || number > max)
+      throw this.wrong(key, `a number from ${min} to ${max}, and not ${text}`);
     return number;
   }
 
@@ -149,7 +180,8 @@ export class ContentFile {
     this.#asked.add(key);
     const fact = this.#facts.get(key);
     if (fact?.text) throw this.wrong(key, "a list, whose lines begin with -");
-    return (fact?.rows ?? []).map(({ line, cells }) => {
+    return (fact?.rows ?? []).map(({ line, text }) => {
+      const cells = this.#parts(key, line, text);
       if (cells.length < least || cells.length > most || !cells[0]) {
         const count = least === most ? `${least}` : `${least} to ${most}`;
         throw this.error(line, `${key}: ${count} parts with | between them`);

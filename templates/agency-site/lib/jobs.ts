@@ -44,7 +44,7 @@ function readJob(file: ContentFile): Job {
     throw first ? file.wrongIn(others[0] ?? first, what) : file.error(1, what);
   }
   const about = words.text;
-  const [low = "", ...rest] = (file.maybe("pay") ?? "").split("|").map((part) => part.trim());
+  const [low = "", ...rest] = file.parts("pay");
   const per = spans.find((span) => span === rest.at(-1));
   const [min, max] = [Number(low), rest.length > 1 ? Number(rest[0]) : undefined];
   if (low && !(min > 0 && per && (max === undefined || max >= min)))

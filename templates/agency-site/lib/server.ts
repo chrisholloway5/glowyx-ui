@@ -4,7 +4,8 @@ import type {
   BookingAnswer,
   ContactBookingFormProps,
 } from "@/components/contact-booking/contact-booking-form";
-import { server, timeZone } from "@/content/office";
+import { email, phone, server, timeZone } from "@/content/office";
+import { refusalOf, replyOf, timesIn } from "./answers";
 
 /*
  * All that this site asks a server. Name yours in content/office.ts, and it is asked in this way:
@@ -15,7 +16,8 @@ import { server, timeZone } from "@/content/office";
  *   POST <server>/bookings, with a Booking as JSON
  *        2xx  it is booked. {"href": "…"} may name the page where one can move or cancel it
  *        409  somebody else was faster
- *        422  something is wrong: {"errors": {"email": "…"}, "message": "…"}, with a sentence for whoever reads it
+ *        422  something is wrong: {"errors": {"email": "…"}, "message": "…"}, with a sentence for whoever reads it.
+ *             Without one the page says that it was refused, and how else to reach you
  *
  *   POST <server>/applications, a form with the fields, the files, and `job`, which is the name of the job's file
  *        2xx  it has arrived
@@ -27,7 +29,8 @@ import { server, timeZone } from "@/content/office";
  * first with OPTIONS.
  *
  * Any other answer, and none, counts as "nobody knows": the page then offers to send it again, with the same `id`. So
- * answer an id that you know as you did the first time. Check everything on your server once more: the times, the last
+ * answer an id that you know as you did the first time. That goes for a redirect too: a page that asks somebody to sign
+ * in would come with a 200, and nothing would be booked. Check everything on your server once more: the times, the last
  * day of a job, how large a file is and what it really is. Whoever sends something need not have used this page.
  */
 
@@ -35,6 +38,7 @@ import { server, timeZone } from "@/content/office";
 export const isPretend = server === null;
 
 const messages = {
+  refused: `Our server says no, and doesn't say why. Call ${phone}, or write to ${email}.`,
   gone: "This job was given away a moment ago. Write to us all the same: there will be another one.",
   tooLarge: "Your files are too large for our server. Send a link to them instead.",
 };
@@ -45,14 +49,6 @@ async function ask(path: string, init: RequestInit): Promise<Response> {
   throw new Error(`The server answers ${answer.status}`);
 }
 
-/** What stands in an answer, or nothing where it has no JSON. */
-const bodyOf = async (answer: Response) =>
-  (await answer.json().catch(() => ({}))) as {
-    href?: string;
-    errors?: Record<string, string>;
-    message?: string;
-  };
-
 /** The free times of a few weeks. */
 export const freeTimes: NonNullable<ContactBookingFormProps["getTimes"]> = async (
   { start, end },
@@ -60,7 +56,7 @@ export const freeTimes: NonNullable<ContactBookingFormProps["getTimes"]> = async
 ) => {
   if (isPretend) return standIn.times(start, end);
   const answer = await ask(`/times?${new URLSearchParams({ start, end })}`, { signal });
-  return (await answer.json()) as string[];
+  return timesIn(await answer.json());
 };
 
 /** Takes a time for somebody. */
@@ -73,21 +69,23 @@ export async function book(
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify(booking),
+    redirect: "error",
     signal,
   });
   if (answer.status === 409) return { taken: true };
-  const { href, errors, message } = await bodyOf(answer);
-  return answer.ok ? { href } : { errors, message: message ?? (errors ? undefined : "") };
+  const reply = await replyOf(answer);
+  return answer.ok ? { href: reply.href } : refusalOf(reply, messages.refused);
 }
 
 /** Hands in an application with its files. */
 export const sendApplication: MessageFormSend = async (values, { signal, formData }) => {
   if (isPretend) return standIn.apply(`${values.email}`);
-  const answer = await ask("/applications", { method: "POST", body: formData, signal });
+  const init: RequestInit = { method: "POST", body: formData, redirect: "error", signal };
+  const answer = await ask("/applications", init);
   if (answer.status === 410) return { ok: false, message: messages.gone };
   if (answer.status === 413) return { ok: false, message: messages.tooLarge };
-  const { errors, message } = await bodyOf(answer);
-  return answer.ok ? { ok: true } : { ok: false, errors, message };
+  if (answer.ok) return { ok: true };
+  return { ok: false, ...refusalOf(await replyOf(answer), messages.refused) };
 };
 
 /*

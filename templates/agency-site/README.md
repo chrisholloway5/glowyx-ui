@@ -31,7 +31,7 @@ The second one, with a [link](/services/repairs).
 ```
 
 - If a fact is missing, or has a slip in its name, the build stops and names the file and the line.
-- A text has paragraphs, headings with `##`, lists with `-`, **strong** and *slanted* words, and links. A quotation begins with `>`, and its last line says who said it: `> -- Name | What they do`. Anything else, such as a table, HTML or a link to a page that isn't there, stops the build too. For a sign itself, such as a star, write `\` before it.
+- A text has paragraphs, headings with `##`, lists with `-`, **strong** and *slanted* words, and links. A quotation begins with `>`, and its last line says who said it: `> -- Name | What they do`. Anything else, such as a table, HTML or a link to a page that isn't there, stops the build too. For a sign itself, such as a star, write `\` before it. The facts at the top are plain words, without any of this.
 - A file whose name begins with `_` is a draft, and nobody sees it.
 
 | Folder | What decides where it stands | What else it can do |

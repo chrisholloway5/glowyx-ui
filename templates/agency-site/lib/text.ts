@@ -8,7 +8,7 @@ import { headingId } from "glowyx-ui/heading-id";
  *   > words           a quotation, and in its last line, after --, who says it: > -- Name | What they do
  *   **strong**, *slanted* and [words](/services/repairs)
  *
- * A \ before a sign means the sign itself: 3 \* 4.
+ * A \ before a sign means the sign itself: 3 \* 4. The facts at the top of a file are plain words, and know the \ too.
  */
 
 export type Inline =
@@ -24,7 +24,7 @@ export type Block =
   | { kind: "quote"; line: number; text: string; by: string[] };
 
 const INLINE =
-  /\\([*[\]\\<`_|])|\*\*(?=\S)(.+?)\*\*|\*(?=\S)(.+?)\*|\[((?:\\.|[^\]\\])+)\]\(([^()\s]+)\)/g;
+  /\\([*[\]\\<`_|~&])|\*\*(?=\S)(.+?)\*\*|\*(?=\S)(.+?)\*|\[((?:\\.|[^\]\\])+)\]\(([^()\s]+)\)/g;
 
 export function readInline(text: string): Inline[] {
   const found: Inline[] = [];
@@ -50,7 +50,8 @@ export function readInline(text: string): Inline[] {
 /** What begins a line in other files of this kind, and means nothing here. */
 const STRANGE_LINE = /^\s*(?:<[a-z!/]|\||```|~~~|!\[|\d{1,2}[.)] |[*+-] |-{3,}\s*$|={3,}\s*$)/i;
 /** What is left of a text without its signs, and has some all the same: one without its end, or one unknown here. */
-const STRANGE = /\*|`|<\/?[a-z!][^>]*>|\]\(|!\[|(?<![\p{L}\p{N}])_\S(?:.*\S)?_(?![\p{L}\p{N}])/iu;
+const STRANGE =
+  /\*|`|~~|\\(?:\s|$)|<\/?[a-z!][^>]*>|&(?:[a-z]{2,8}|#\d+|#x[\da-f]+);|\]\(|\]\[|!\[|\[\^|^\[[ x]\] |(?<![\p{L}\p{N}])_\S(?:.*\S)?_(?![\p{L}\p{N}])/iu;
 
 /** Stands for what is read already. No keyboard writes it. */
 const HELD = "\uE000";
@@ -62,6 +63,14 @@ function hasStrange(text: string): boolean {
     return sign ? "" : HELD;
   });
   return isStrange || STRANGE.test(rest) || rest.includes(`!${HELD}`);
+}
+
+/** Words that have nothing strong or slanted and no link, without the \ before a sign. Nothing where they have. */
+export function plainWords(text: string): string | undefined {
+  if (hasStrange(text)) return undefined;
+  const parts = readInline(text);
+  if (parts.some(({ kind }) => kind !== "text")) return undefined;
+  return parts.map((each) => (each.kind === "text" ? each.text : "")).join("");
 }
 
 /** Every link in these, and the block in which it stands. */
@@ -99,11 +108,10 @@ export function readBlocks(
     return readInline(text);
   };
   const plain = (text: string, line: number) => {
-    if (hasStrange(text) || readInline(text).some(({ kind }) => kind !== "text"))
+    const words = plainWords(text);
+    if (words === undefined)
       throw wrong(line, "headings and quotations have plain words, and nothing strong or slanted");
-    return readInline(text)
-      .map((each) => (each.kind === "text" ? each.text : ""))
-      .join("");
+    return words;
   };
   let at = 0;
   while (at < lines.length) {

@@ -38,10 +38,10 @@ export interface Project {
 }
 
 function shown(file: ContentFile, key: string): Shown | undefined {
-  const text = file.maybe(key);
-  if (!text) return undefined;
-  const [name, alt] = text.split("|").map((part) => part.trim());
-  if (!name || !alt) throw file.wrong(key, "a file of public/pictures/, a | and what it shows");
+  const [name, alt, ...more] = file.parts(key);
+  if (name === undefined) return undefined;
+  if (!name || !alt || more.length > 0)
+    throw file.wrong(key, "a file of public/pictures/, a | and what it shows");
   return { file: name, alt };
 }
 
@@ -49,9 +49,9 @@ function readProject(file: ContentFile): Project {
   const finished = file.day("finished");
   const picture = shown(file, "picture");
   if (!picture) throw file.wrong("picture", "it is missing");
-  const need = (key: string) => {
-    const number = file.maybeNumber(key);
-    if (!number) throw file.wrong(key, "a number above 0");
+  const need = (key: string, min: number, max: number, isWhole = false) => {
+    const number = file.maybeNumber(key, { min, max, isWhole });
+    if (number === undefined) throw file.wrong(key, "it is missing");
     return number;
   };
   const project: Project = {
@@ -68,10 +68,11 @@ function readProject(file: ContentFile): Project {
     customer: file.maybe("customer"),
     about: file.text("about"),
     stair: {
-      steps: need("steps"),
-      rise: need("rise"),
-      going: need("going"),
-      landing: file.maybeNumber("landing"),
+      steps: need("steps", 1, 20_000, true),
+      // In centimetres, and nobody climbs higher ones. Whoever writes millimetres hears of it.
+      rise: need("rise", 2, 60),
+      going: need("going", 5, 500),
+      landing: file.maybeNumber("landing", { min: 1, isWhole: true }),
     },
     price: file.maybeNumber("price"),
     picture,
