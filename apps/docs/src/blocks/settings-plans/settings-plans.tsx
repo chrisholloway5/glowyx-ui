@@ -52,8 +52,9 @@ export interface PlanActions {
   quote: (choice: PlanChoice, options: Options) => Promise<PlanQuote>;
   /**
    * Pays and changes, for the sum that was shown. Check that it is still right, and say so if it isn't.
-   * `key` is the same when somebody tries the same change again, so that nobody pays twice. When the bank
-   * asks for a confirmation, do that in here too.
+   * `key` is the same for each try of one change, as long as the page is open. After a reload and in another
+   * tab it is a new one: take one change at a time for each workspace, and refuse the next while nobody knows
+   * how the last one ended. When the bank asks for a confirmation, do that in here too.
    */
   change: (
     order: PlanChoice & { dueNow: string; key: string },

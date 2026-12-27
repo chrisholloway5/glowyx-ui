@@ -3,7 +3,7 @@ import "../../../../../packages/ui/test/setup";
 import { act, cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { sumMoney } from "glowyx-ui";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
 import { type PlanActions, SettingsPlans } from "./settings-plans";
 import * as data from "./settings-plans-data";
@@ -196,6 +196,20 @@ describe("a payment", () => {
     expect(screen.getByRole("textbox", { name: labels.seats })).toHaveValue("10");
   });
 
+  it("can be sent from a page without https, which has no `randomUUID`", async () => {
+    vi.stubGlobal("crypto", { getRandomValues: crypto.getRandomValues.bind(crypto) });
+    onTestFinished(() => void vi.unstubAllGlobals());
+    const actions = actionsWith();
+    render(<SettingsPlans actions={actions} />);
+    await more();
+    await userEvent.click(await button("Pay $10.80 and change"));
+    expect(await screen.findByText(labels.done("Studio"))).toBeInTheDocument();
+    expect(actions.change).toHaveBeenCalledWith(
+      expect.objectContaining({ key: expect.stringMatching(/.{12,}/) }),
+      expect.anything(),
+    );
+  });
+
   it("without an answer claims nothing, and is tried again as the same one", async () => {
     const keys: string[] = [];
     const change = vi.fn(async ({ key }: { key: string }) => {
@@ -212,6 +226,70 @@ describe("a payment", () => {
     await waitFor(() => expect(keys).toHaveLength(2));
     expect(keys[0]).toBe(keys[1]);
     vi.restoreAllMocks();
+  });
+});
+
+describe("a change without an answer", () => {
+  it("is the same one also after another change was refused in between", async () => {
+    const sent: { seats: number; key: string }[] = [];
+    const change = vi.fn(async ({ seats, key }: { seats: number; key: string }) => {
+      sent.push({ seats, key });
+      if (seats === 11) return { ok: false as const, message: "Your bank said no." };
+      throw new Error("no answer");
+    });
+    const quiet = vi.spyOn(console, "error").mockImplementation(() => {});
+    onTestFinished(() => quiet.mockRestore());
+    render(<SettingsPlans actions={actionsWith({ change })} />);
+    const pay = async () => userEvent.click(await button("Pay $10.80 and change"));
+    await more();
+    await pay();
+    expect(await screen.findByText(labels.offline)).toBeInTheDocument();
+    await more();
+    expect(await screen.findByText(labels.unsure)).toBeInTheDocument();
+    await pay();
+    await screen.findByText("Your bank said no.");
+    // Nobody knows about the first one yet: it is still said, and sent as the same one.
+    await userEvent.click(screen.getByRole("button", { name: labels.fewerSeats }));
+    await pay();
+    await waitFor(() => expect(sent.map(({ seats }) => seats)).toEqual([10, 11, 10]));
+    expect(sent[2]?.key).toBe(sent[0]?.key);
+    expect(sent[1]?.key).not.toBe(sent[0]?.key);
+  });
+
+  it("is the same one also when somebody has joined in between", async () => {
+    const change = vi
+      .fn<PlanActions["change"]>()
+      .mockRejectedValueOnce(new Error("no answer"))
+      .mockResolvedValueOnce(undefined);
+    const quiet = vi.spyOn(console, "error").mockImplementation(() => {});
+    onTestFinished(() => quiet.mockRestore());
+    const actions = actionsWith({ change });
+    const { rerender } = render(<SettingsPlans actions={actions} people={8} />);
+    await more();
+    await userEvent.click(await button("Pay $10.80 and change"));
+    await screen.findByText(labels.offline);
+    rerender(<SettingsPlans actions={actions} people={9} />);
+    await userEvent.click(await button("Pay $10.80 and change"));
+    await waitFor(() => expect(change).toHaveBeenCalledTimes(2));
+    expect(change.mock.calls[1]?.[0].key).toBe(change.mock.calls[0]?.[0].key);
+  });
+
+  it("is still spoken of once another change was refused", async () => {
+    const change = vi
+      .fn<PlanActions["change"]>()
+      .mockRejectedValueOnce(new Error("no answer"))
+      .mockResolvedValueOnce({ ok: false, message: "Your bank said no." });
+    const quiet = vi.spyOn(console, "error").mockImplementation(() => {});
+    onTestFinished(() => quiet.mockRestore());
+    render(<SettingsPlans actions={actionsWith({ change })} />);
+    await more();
+    await userEvent.click(await button("Pay $10.80 and change"));
+    await screen.findByText(labels.offline);
+    await more();
+    await userEvent.click(await button("Pay $10.80 and change"));
+    await screen.findByText("Your bank said no.");
+    await more();
+    expect(await screen.findByText(labels.unsure)).toBeInTheDocument();
   });
 });
 

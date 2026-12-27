@@ -27,8 +27,8 @@ export default {
       code: 'const quote = async (choice, { signal }) => {\n  const answer = await fetch("/api/quote", {\n    method: "POST",\n    body: JSON.stringify(choice),\n    signal,\n  });\n  if (!answer.ok) throw new Error("No sum");\n  return answer.json();\n};',
     },
     {
-      text: "`change` gets the sum that was shown and a `key`. Hand the key on to your payment provider: when no answer came and somebody presses again, it is the same, and nobody pays twice. Take one change at a time for each workspace: somebody may choose something else after no answer.",
-      code: 'return { ok: false, message: "Your bank said no, so nothing was charged or changed." };',
+      text: "`change` gets the sum that was shown and a `key`. Hand the key on to your payment provider: when no answer came and somebody presses again, it is the same. After a reload and in another tab it is a new one, so the key alone doesn't keep anybody from paying twice. Begin one change at a time for each workspace, and work the sum out anew: once a change has gone through, the same choice costs something else.",
+      code: 'const { count } = await db.workspace.updateMany({\n  where: { id, isChanging: false },\n  data: { isChanging: true },\n});\nif (count === 0) return { ok: false, message: "A change is under way already." };\nif ((await quoteFor(id, order)).dueNow !== order.dueNow) {\n  return { ok: false, message: "The sum has changed. Please look at it again." };\n}',
     },
     {
       text: "A smaller plan starts when the time that is paid for is over: give that day as `startsAt`. What is over its limits goes into `over`, each with the page on which it is cleared. There is no button until that is done.",
