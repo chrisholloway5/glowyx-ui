@@ -116,6 +116,7 @@ export const drawings = {
   "choice-chips": () => import("../variants/choice-chips.tsx"),
   "circular-progress": () => import("../variants/circular-progress.tsx"),
   citation: () => import("../variants/citation.tsx"),
+  "clip-feed": () => import("../variants/clip-feed.tsx"),
   "cloud-state-icon": () => import("../variants/cloud-state-icon.tsx"),
   "code-block": () => import("../variants/code-block.tsx"),
   "code-field": () => import("../variants/code-field.tsx"),

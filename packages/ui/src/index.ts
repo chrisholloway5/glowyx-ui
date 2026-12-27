@@ -2369,6 +2369,19 @@ export {
   type CitationSource,
 } from "./components/ui/citation.js";
 export {
+  ClipFeed,
+  ClipFeedActions,
+  type ClipFeedActionsProps,
+  type ClipFeedContextValue,
+  ClipFeedItem,
+  type ClipFeedItemOwnProps,
+  type ClipFeedItemProps,
+  type ClipFeedLabels,
+  type ClipFeedOwnProps,
+  type ClipFeedProps,
+  useClipFeed,
+} from "./components/ui/clip-feed.js";
+export {
   CodeBlock,
   CodeBlockContent,
   type CodeBlockContentOwnProps,

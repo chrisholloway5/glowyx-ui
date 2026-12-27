@@ -116,6 +116,14 @@ export const blocks = {
     })),
   "docs-page": () =>
     import("../blocks/docs-page/docs-page.tsx").then((file) => ({ default: file.DocsPage })),
+  "email-confirm": () =>
+    import("../blocks/email-confirm/email-confirm.tsx").then((file) => ({
+      default: file.EmailConfirm,
+    })),
+  "email-digest": () =>
+    import("../blocks/email-digest/email-digest.tsx").then((file) => ({
+      default: file.EmailDigest,
+    })),
   "export-dialog": () =>
     import("../blocks/export-dialog/export-dialog.tsx").then((file) => ({
       default: file.ExportDialog,

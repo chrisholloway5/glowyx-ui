@@ -14,7 +14,7 @@
 
 <!-- sync:badges -->
 
-[![665 components](https://img.shields.io/badge/components-665-7c3aed)](https://glowyx-ui.com/docs/components/)
+[![666 components](https://img.shields.io/badge/components-666-7c3aed)](https://glowyx-ui.com/docs/components/)
 [![71 charts](https://img.shields.io/badge/charts-71-7c3aed)](https://glowyx-ui.com/docs/categories/charts/)
 [![60 effects](https://img.shields.io/badge/effects-60-7c3aed)](https://glowyx-ui.com/docs/components/)
 [![7,085 icons](https://img.shields.io/badge/icons-7%2C085-7c3aed)](https://glowyx-ui.com/docs/icons/)
@@ -24,7 +24,7 @@
 
 <!-- /sync:badges -->
 
-Glowyx UI gives React <!-- sync:components -->665 components<!-- /sync:components -->: buttons, form controls, date pickers, dialogs, menus, tables, charts, animated effects, and pieces for chats and shops. The package also has <!-- sync:icons -->7,085 icons<!-- /sync:icons --> and <!-- sync:hooks -->105 hooks<!-- /sync:hooks -->.
+Glowyx UI gives React <!-- sync:components -->666 components<!-- /sync:components -->: buttons, form controls, date pickers, dialogs, menus, tables, charts, animated effects, and pieces for chats and shops. The package also has <!-- sync:icons -->7,085 icons<!-- /sync:icons --> and <!-- sync:hooks -->105 hooks<!-- /sync:hooks -->.
 
 Everything has light and dark mode. We build to WCAG 2.2, level AA: the docs say [what we test and what we don't](https://glowyx-ui.com/docs/accessibility/). The parts with hard keyboard and focus rules, such as Dialog, Menu and Select, are built on [Base UI](https://base-ui.com). Glowyx UI is free under the MIT licence.
 
@@ -197,7 +197,7 @@ The files are then yours to edit, and they take the colours of the shadcn/ui the
 - [**Forms and inputs** (86)](https://glowyx-ui.com/docs/categories/forms/): Button, Input, Select, Combobox, Multi Select, Slider, File Upload, Color Picker
 - [**Dates and times** (45)](https://glowyx-ui.com/docs/categories/dates/): Calendar, Date Picker, Date Range Picker, Date Field, Time Picker, Year Calendar, Timer, Opening Hours
 - [**Data display** (62)](https://glowyx-ui.com/docs/categories/data-display/): Table, Virtual List, Sortable List, Card, Badge, Avatar, Timeline, Code Block
-- [**Media** (35)](https://glowyx-ui.com/docs/categories/media/): Image, Lightbox, Image Cropper, Image Compare, Video Player, Audio Player, Waveform, Document Viewer
+- [**Media** (36)](https://glowyx-ui.com/docs/categories/media/): Image, Lightbox, Image Cropper, Image Compare, Video Player, Audio Player, Waveform, Document Viewer
 - [**Navigation** (45)](https://glowyx-ui.com/docs/categories/navigation/): Tabs, Accordion, Navbar, Sidebar, Breadcrumbs, Pagination, Stepper, Command
 - [**Layout** (23)](https://glowyx-ui.com/docs/categories/layout/): Stack, Grid, Container, Resizable Panels, Scroll Area, List and Detail, Overflow List, Theme Provider
 - [**Overlays** (25)](https://glowyx-ui.com/docs/categories/overlays/): Dialog, Alert Dialog, Drawer, Popover, Tooltip, Menu, Context Menu, Hover Card
@@ -211,7 +211,7 @@ The files are then yours to edit, and they take the colours of the shadcn/ui the
 - [**Commerce** (62)](https://glowyx-ui.com/docs/categories/commerce/): Product Card, Price, Variant Picker, Cart Line, Order Summary, Delivery Tracker, Seat Picker, Review Card
 - [**Templates** (6)](https://glowyx-ui.com/docs/templates/): Admin Panel, AI Chat, Documentation, Portfolio, Restaurant, Software Product
 - [**Website sections** (77)](https://glowyx-ui.com/docs/blocks/): Hero with a Screen Below, Site Header with Menus, Features in Tabs, Pricing Cards, Testimonials in a Grid, Questions in One Column, Centred Call to Action, Site Footer with Columns
-- [**App sections** (30)](https://glowyx-ui.com/docs/blocks/): Analytics dashboard, Sign-in Card, Sign-up Card, Forgot Password, Verify Code, Two-step Setup, Sidebar Shell, Figures in a Row
+- [**App sections** (32)](https://glowyx-ui.com/docs/blocks/): Analytics dashboard, Sign-in Card, Sign-up Card, Forgot Password, Verify Code, Two-step Setup, Sidebar Shell, Figures in a Row
 - [**Shop sections** (14)](https://glowyx-ui.com/docs/blocks/): Product Page, Cart Page, Checkout in Steps, Product List, Cart Drawer, Product Reviews, Product Details, Category Tiles
 - [**Themes and styles** (17)](https://glowyx-ui.com/docs/themes/): Glowyx theme, Brand colour presets, Density presets, Corner presets, More contrast mode, Gradients, Shadows, Frosted surfaces
 - [**Typography** (24)](https://glowyx-ui.com/docs/categories/typography/): Link, List, Truncate, Fit Text, Drop Cap, Pull Quote, Sidenote, Search Highlight
@@ -220,7 +220,7 @@ The files are then yours to edit, and they take the colours of the shadcn/ui the
 
 <!-- /sync:groups -->
 
-Counted in every variant, size and state you can ask for with props, the library has <!-- sync:looks -->29,837 components and variants<!-- /sync:looks -->. The templates and the fonts aren't in this package: each has a page with the lines that add it.
+Counted in every variant, size and state you can ask for with props, the library has <!-- sync:looks -->29,842 components and variants<!-- /sync:looks -->. The templates and the fonts aren't in this package: each has a page with the lines that add it.
 
 To find a piece, press Ctrl+K in the [docs](https://glowyx-ui.com/), or ⌘K on a Mac. The search also knows what others call a thing: "modal" finds Dialog. Most components' pages open on a live preview with controls for the props, and all have the code and notes on accessibility.
 

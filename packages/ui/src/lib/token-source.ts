@@ -791,6 +791,8 @@ export const tokenNames = [
   "--glowyx-camera-capture-max-height",
   "--glowyx-carousel-inset",
   "--glowyx-carousel-thumbnail-radius",
+  "--glowyx-clip-feed-radius",
+  "--glowyx-clip-feed-line",
   "--glowyx-document-viewer-radius",
   "--glowyx-document-viewer-height",
   "--glowyx-file-preview-radius",

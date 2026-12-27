@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->665 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->105 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->666 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->105 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->7,085 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -13,7 +13,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Forms and inputs](#forms-and-inputs) (86) ·
 [Dates and times](#dates-and-times) (45) ·
 [Data display](#data-display) (62) ·
-[Media](#media) (35) ·
+[Media](#media) (36) ·
 [Navigation](#navigation) (45) ·
 [Layout](#layout) (23) ·
 [Overlays](#overlays) (25) ·
@@ -27,7 +27,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Commerce](#commerce) (62) ·
 [Templates](#templates) (6) ·
 [Website sections](#website-sections) (77) ·
-[App sections](#app-sections) (30) ·
+[App sections](#app-sections) (32) ·
 [Shop sections](#shop-sections) (14) ·
 [Themes and styles](#themes-and-styles) (17) ·
 [Typography](#typography) (24) ·
@@ -258,6 +258,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Call Grid](https://glowyx-ui.com/docs/components/call-grid/) | Tiles for the people in a video call: who speaks, who is muted, whose camera is off. |
 | [Camera Capture](https://glowyx-ui.com/docs/components/camera-capture/) | Takes a photo with the device's camera, with a guide and a second try. |
 | [Carousel](https://glowyx-ui.com/docs/components/carousel/) | A row of slides to swipe, press or key through, one or several at a time. |
+| [Clip Feed](https://glowyx-ui.com/docs/components/clip-feed/) | Short upright videos one under the other; the one in view plays. |
 | [Device Frame](https://glowyx-ui.com/docs/components/device-frame/) | Puts a screen of yours in a plain drawn phone, tablet, laptop, monitor or watch. |
 | [Document Viewer](https://glowyx-ui.com/docs/components/document-viewer/) | Pages of a document to read, enlarge, turn and leaf through. |
 | [Email Image](https://glowyx-ui.com/docs/components/email-image/) | A picture in a mail that still says something while pictures are blocked. |
@@ -860,8 +861,10 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Analytics dashboard](https://glowyx-ui.com/docs/blocks/analytics-dashboard/) | A sales dashboard you install and make your own: key numbers, charts, a target and recent orders, built from Glowyx's charts and components. |
 | [Bulk Change](https://glowyx-ui.com/docs/blocks/bulk-change/) | Changes some fields of many records at once, with a look at the result before. |
 | [Check Your Inbox](https://glowyx-ui.com/docs/blocks/check-inbox/) | Says which mail to look for, sends it again and lets people mend a wrong address. |
+| [Confirm Address Email](https://glowyx-ui.com/docs/blocks/email-confirm/) | Asks to confirm an address by button or code, and says what to do if it wasn't you. |
 | [Create Form](https://glowyx-ui.com/docs/blocks/form-create/) | A form page in sections, each with its explanation beside the fields, then Create. |
 | [Devices and Sessions](https://glowyx-ui.com/docs/blocks/settings-sessions/) | Every device and program that is signed in, and one press to end any of it. |
+| [Digest Email](https://glowyx-ui.com/docs/blocks/email-digest/) | What happened in a week, the most needed first, short enough to read in a minute. |
 | [Export Dialog](https://glowyx-ui.com/docs/blocks/export-dialog/) | Which rows, which columns and in what form: a file that arrives as expected. |
 | [Figures in a Row](https://glowyx-ui.com/docs/blocks/figures-row/) | Three to six key figures side by side, each with its change and a small line. |
 | [Forgot Password](https://glowyx-ui.com/docs/blocks/forgot-password/) | Asks for the address and sends a link, without telling who has an account. |

@@ -632,6 +632,10 @@
       "types": "./dist/components/effects/click-burst.d.ts",
       "default": "./dist/components/effects/click-burst.js"
     },
+    "./clip-feed": {
+      "types": "./dist/components/ui/clip-feed.d.ts",
+      "default": "./dist/components/ui/clip-feed.js"
+    },
     "./cloud-state-icon": {
       "types": "./dist/components/icons/cloud-state-icon.d.ts",
       "default": "./dist/components/icons/cloud-state-icon.js"

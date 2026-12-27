@@ -1,11 +1,11 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 786,
+    "components": 789,
     "templates": 6,
     "icons": 7085,
     "fonts": 532,
-    "variables": 1267,
+    "variables": 1269,
     "hooks": 105,
     "themes": 1,
     "kits": 0
@@ -93,6 +93,7 @@
     "media": {
       "audio-recorder": "Audio Recorder | Records a voice note, plays it back and hands over the file.",
       "carousel": "Carousel | A row of slides to swipe, press or key through, one or several at a time.",
+      "clip-feed": "Clip Feed | Short upright videos one under the other; the one in view plays.",
       "email-image": "Email Image | A picture in a mail that still says something while pictures are blocked.",
       "file-preview": "File Preview | Shows what is in a file: a picture, video, sound, PDF or text, or how to get it.",
       "image-cover": "Image Cover | Puts words on a picture so that they can be read whatever the picture shows.",
@@ -450,6 +451,10 @@
       "ai-chat": "AI: chat | A complete assistant: earlier chats, the conversation, sources and a box to ask in.",
       "ai-projects": "AI: project space | Chats, files and standing instructions for one piece of work, kept together.",
       "ai-start": "AI: start | The first screen of an assistant: a greeting, a box to ask in and ideas to begin."
+    },
+    "sections-social": {
+      "email-confirm": "Confirm Address Email | Asks to confirm an address by button or code, and says what to do if it wasn't you.",
+      "email-digest": "Digest Email | What happened in a week, the most needed first, short enough to read in a minute."
     },
     "templates": {
       "admin-panel": "Admin Panel | The inside of a shop or a product: lists to work through, records and figures.",

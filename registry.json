@@ -2420,6 +2420,18 @@
       ]
     },
     {
+      "name": "clip-feed",
+      "type": "registry:ui",
+      "title": "Clip Feed",
+      "description": "Short upright videos one under the other; the one in view plays.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/clip-feed.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "device-frame",
       "type": "registry:ui",
       "title": "Device Frame",
@@ -9518,6 +9530,22 @@
       ]
     },
     {
+      "name": "email-confirm",
+      "type": "registry:block",
+      "title": "Confirm Address Email",
+      "description": "Asks to confirm an address by button or code, and says what to do if it wasn't you.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/email-confirm/email-confirm.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/email-confirm/email-confirm-data.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "form-create",
       "type": "registry:block",
       "title": "Create Form",
@@ -9569,6 +9597,22 @@
         },
         {
           "path": "apps/docs/src/blocks/settings-sessions/settings-sessions-sample.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "email-digest",
+      "type": "registry:block",
+      "title": "Digest Email",
+      "description": "What happened in a week, the most needed first, short enough to read in a minute.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/email-digest/email-digest.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/email-digest/email-digest-data.ts",
           "type": "registry:component"
         }
       ]
@@ -22872,6 +22916,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/chord-layout.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "clip-feed-wheel",
+      "type": "registry:lib",
+      "title": "Clip feed wheel",
+      "description": "Turns a wheel and the fading roll of a trackpad into single steps.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/clip-feed-wheel.ts",
           "type": "registry:lib"
         }
       ]

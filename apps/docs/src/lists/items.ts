@@ -240,6 +240,8 @@ import chordLayoutItem from "../content/items/chord-layout.ts";
 import circularProgressItem from "../content/items/circular-progress.ts";
 import citationItem from "../content/items/citation.ts";
 import clickBurstItem from "../content/items/click-burst.ts";
+import clipFeedItem from "../content/items/clip-feed.ts";
+import clipFeedWheelItem from "../content/items/clip-feed-wheel.ts";
 import clipWhileMovingItem from "../content/items/clip-while-moving.ts";
 import cloudStateIconItem from "../content/items/cloud-state-icon.ts";
 import codeBlockItem from "../content/items/code-block.ts";
@@ -402,6 +404,8 @@ import effectShadowsItem from "../content/items/effect-shadows.ts";
 import emailButtonItem from "../content/items/email-button.ts";
 import emailCodeItem from "../content/items/email-code.ts";
 import emailColumnsItem from "../content/items/email-columns.ts";
+import emailConfirmItem from "../content/items/email-confirm.ts";
+import emailDigestItem from "../content/items/email-digest.ts";
 import emailFieldItem from "../content/items/email-field.ts";
 import emailFieldSuggestItem from "../content/items/email-field-suggest.ts";
 import emailFootItem from "../content/items/email-foot.ts";
@@ -2202,6 +2206,7 @@ export const items = listOf(
   callGridItem,
   cameraCaptureItem,
   carouselItem,
+  clipFeedItem,
   deviceFrameItem,
   documentViewerItem,
   emailImageItem,
@@ -2734,8 +2739,10 @@ export const items = listOf(
   analyticsDashboardItem,
   bulkChangeItem,
   checkInboxItem,
+  emailConfirmItem,
   formCreateItem,
   settingsSessionsItem,
+  emailDigestItem,
   exportDialogItem,
   figuresRowItem,
   forgotPasswordItem,
@@ -3591,6 +3598,7 @@ export const items = listOf(
   chipStylesItem,
   choiceStylesItem,
   chordLayoutItem,
+  clipFeedWheelItem,
   clipWhileMovingItem,
   codeBlockPartsItem,
   codeFrameItem,
