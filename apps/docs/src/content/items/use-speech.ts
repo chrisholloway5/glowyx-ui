@@ -42,12 +42,10 @@ export default {
   usage: `export function Listen({ text }: { text: string }) {
   const { status, speak, stop } = useSpeech({ lang: "en-GB" });
 
+  const isOn = status === "speaking";
+
   if (status === "unavailable") return null;
-  return status === "speaking" ? (
-    <Button onClick={stop}>Stop</Button>
-  ) : (
-    <Button onClick={() => speak(text)}>Listen</Button>
-  );
+  return <Button onClick={() => (isOn ? stop() : speak(text))}>{isOn ? "Stop" : "Listen"}</Button>;
 }`,
   clientUsage: true,
   examples: ["use-speech-basic", "use-speech-words"],
@@ -64,7 +62,12 @@ export default {
     {
       id: "one",
       title: "A page has one voice",
-      text: "`speak` ends what another component says, whose status then goes back to idle. All falls silent when the component goes or somebody leaves the page.",
+      text: "`speak` ends what another component says, whose status then goes back to idle. A sample of `VoicePicker` does the same. All falls silent when the component goes or somebody leaves the page.",
+    },
+    {
+      id: "failed",
+      title: "When nothing is heard",
+      text: "`failed` comes when the browser refuses or the voice breaks off, and when none has begun after ten seconds, as on a Linux computer without a voice. Whether the sound is turned off, a page can't know.",
     },
     {
       id: "word",
@@ -99,7 +102,7 @@ export default {
       },
       speak: {
         type: "(text: string) => void",
-        description: "Reads a text aloud, and ends what is spoken now.",
+        description: "Reads a text aloud, and ends what is spoken now. An empty text only ends it.",
       },
       pause: { type: "() => void", description: "Rests." },
       resume: {

@@ -17,6 +17,7 @@ export default function UseSpeechBasic() {
       <div className="flex gap-2">
         <Button
           variant="outline"
+          disabled={status === "unavailable"}
           onClick={() => {
             if (status === "speaking") pause();
             else if (status === "paused") resume();
@@ -26,12 +27,10 @@ export default function UseSpeechBasic() {
           {status === "speaking" ? <PauseIcon /> : <PlayIcon />}
           {status === "speaking" ? "Pause" : status === "paused" ? "Go on" : "Listen"}
         </Button>
-        {isOn && (
-          <Button variant="ghost" onClick={stop}>
-            <SquareIcon />
-            Stop
-          </Button>
-        )}
+        <Button variant="ghost" disabled={!isOn} focusableWhenDisabled onClick={stop}>
+          <SquareIcon />
+          Stop
+        </Button>
       </div>
       <Prose>
         <p>{story}</p>

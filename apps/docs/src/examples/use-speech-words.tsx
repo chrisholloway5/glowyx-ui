@@ -24,9 +24,13 @@ export default function UseSpeechWords() {
           text
         )}
       </p>
-      <Button onClick={() => (isOn ? stop() : speak(text))}>
+      <Button disabled={status === "unavailable"} onClick={() => (isOn ? stop() : speak(text))}>
         {isOn ? "Stop" : "Read it to me"}
       </Button>
+      <p role="status" className="text-muted-foreground text-sm">
+        {status === "unavailable" && "This browser can't read aloud."}
+        {status === "failed" && "That didn't work. Try once more."}
+      </p>
     </div>
   );
 }
