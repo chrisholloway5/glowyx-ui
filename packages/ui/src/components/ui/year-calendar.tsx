@@ -312,7 +312,7 @@ function DayCell({ day, interactive, selectable }: DayCellProps) {
       className={cn(
         "relative isolate h-(--glowyx-year-calendar-day) p-0 text-center tabular-nums",
         // A day that gets the focus must not lie under the heading, which stays at the top.
-        "scroll-mt-[calc(max(0px,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))-var(--glowyx-kept-top,0px))+3.5rem)]",
+        "scroll-mt-(--glowyx-year-calendar-clear)",
         interactive &&
           "cursor-(--glowyx-cursor-action,pointer) rounded-(--glowyx-year-calendar-corner) focus-visible:z-10 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
         interactive &&
@@ -847,7 +847,8 @@ export const YearCalendar = forwardRef<HTMLDivElement, YearCalendarProps>(functi
       data-disabled={disabled ? "" : undefined}
       className={cn(
         "@container relative min-w-0 text-foreground",
-        // Once here, as three years have 1,095 days, and each would carry all of it twice.
+        // Both once here, as three years have 1,095 days, and each would carry all of it.
+        "[--glowyx-year-calendar-clear:calc(max(0px,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))-var(--glowyx-kept-top,0px))+3.5rem)]",
         "[--glowyx-year-calendar-corner:var(--glowyx-year-calendar-radius,--theme(--radius-md))]",
         "data-disabled:opacity-50 forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:opacity-100",
         sizes[size].root,

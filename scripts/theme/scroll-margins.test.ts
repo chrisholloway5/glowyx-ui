@@ -5,8 +5,9 @@ import { describe, expect, it } from "vitest";
 const repo = join(import.meta.dirname, "..", "..");
 const folders = ["packages/ui/src", "apps/docs/src/blocks"];
 
-/** Each scroll margin at the top that a source names, as a class or as CSS. */
-const margins = /scroll-mt-(?:\[[^\]\s]*\]|\([^\s"'`]*\))|scroll-margin-top:[^;}`]*/g;
+/** Each scroll margin at the top that a source names, as a class, as CSS or as a variable for many elements. */
+const margins =
+  /scroll-mt-(?:\[[^\]\s]*\]|\([^\s"'`]*\))|scroll-margin-top:[^;}`]*|\[--glowyx-[a-z-]+-clear:[^\]\s]*\]/g;
 
 /** These read the margin with a script, as the room that a bar takes, and lead a link to its place themselves. */
 const measures = /effects\/(?:curtain-reveal|sideways-scroll|sticky-cards)\.tsx$/;
