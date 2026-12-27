@@ -343,6 +343,24 @@ test.describe("letters by mail", () => {
     expect(await kept(page)).toBeNull();
   });
 
+  test("lets somebody press again when no server answers, without a mouse too", async ({
+    page,
+  }) => {
+    await page.addInitScript(
+      ([key]) => {
+        const reader = { email: "offline@example.com", letters: ["sunday"], isCertain: false };
+        localStorage.setItem(key, JSON.stringify(reader));
+      },
+      [LETTERS] as const,
+    );
+    await open(page, "/letters/confirm/");
+    await button(page, "Yes, send them").press("Enter");
+    await expect(button(page, "Try again")).toBeFocused();
+    expect(await kept(page)).toMatchObject({ isCertain: false });
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("heading", { name: "Shall these letters" })).toBeFocused();
+  });
+
   test("a link that leads to nobody says so, and leads on", async ({ page }) => {
     await open(page, "/letters/confirm/#nobody%");
     await expect(page.getByRole("heading", { name: "leads to nothing any more" })).toBeVisible();

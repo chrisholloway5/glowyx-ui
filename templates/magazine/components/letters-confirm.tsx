@@ -25,7 +25,11 @@ export function LettersConfirm({
   const [state, setState] = useState<State>("looking");
   const [reader, setReader] = useState<Reader | null>(null);
   const [busy, setBusy] = useState<"yes" | "no" | null>(null);
-  const answer = useRef<HTMLHeadingElement>(null);
+  const answer = useRef<HTMLElement>(null);
+  const hold = (element: HTMLElement | null) => {
+    answer.current = element;
+  };
+  const hasPressed = useRef(false);
 
   const look = async () => {
     setState("looking");
@@ -42,9 +46,16 @@ export function LettersConfirm({
     void look();
   }, []);
 
+  // The button that was pressed has gone. What it did is read out from here, or there is one to press again.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: as soon as there is another answer
+  useEffect(() => {
+    if (hasPressed.current) answer.current?.focus();
+  }, [state]);
+
   const press = async (what: "yes" | "no") => {
     if (busy) return;
     setBusy(what);
+    hasPressed.current = true;
     try {
       await (what === "yes" ? confirm : forget)(location.hash.slice(1));
       setState(what === "yes" ? "done" : "forgotten");
@@ -52,13 +63,11 @@ export function LettersConfirm({
       setState("failed");
     }
     setBusy(null);
-    // The button that was pressed has gone, and what it did is read out from here.
-    requestAnimationFrame(() => answer.current?.focus());
   };
 
   const say = (title: ReactNode, text: ReactNode, link?: { href: string; label: string }) => (
     <>
-      <h2 ref={answer} tabIndex={-1} className="text-3xl/9 outline-hidden">
+      <h2 ref={hold} tabIndex={-1} className="text-3xl/9 outline-hidden">
         {title}
       </h2>
       <p className="mt-3 max-w-prose text-lg/7">{text}</p>
@@ -75,7 +84,9 @@ export function LettersConfirm({
     <div className="min-h-48">
       {state === "asking" && reader && (
         <>
-          <h2 className="text-3xl/9">{words.ask}</h2>
+          <h2 ref={hold} tabIndex={-1} className="text-3xl/9 outline-hidden">
+            {words.ask}
+          </h2>
           <ul className="mt-4 list-disc ps-5 text-lg/8">
             {/* In the order of the paper, and not in that of the presses. */}
             {Object.keys(names)
@@ -102,7 +113,15 @@ export function LettersConfirm({
       {state === "failed" && (
         <div role="alert">
           <p className="text-lg/7">{words.failed}</p>
-          <Button size="lg" className="mt-6" onClick={look}>
+          <Button
+            ref={hold}
+            size="lg"
+            className="mt-6"
+            onClick={() => {
+              hasPressed.current = true;
+              void look();
+            }}
+          >
             {words.retry}
           </Button>
         </div>
