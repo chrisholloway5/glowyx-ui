@@ -184,6 +184,7 @@ import candlestickChartItem from "../content/items/candlestick-chart.ts";
 import candlestickRowsItem from "../content/items/candlestick-rows.ts";
 import cardItem from "../content/items/card.ts";
 import cardClassesItem from "../content/items/card-classes.ts";
+import caretInFieldItem from "../content/items/caret-in-field.ts";
 import carouselItem from "../content/items/carousel.ts";
 import carouselStopsItem from "../content/items/carousel-stops.ts";
 import cartItem from "../content/items/cart.ts";
@@ -1337,6 +1338,7 @@ import mediaCaptionsItem from "../content/items/media-captions.ts";
 import mediaPickerItem from "../content/items/media-picker.ts";
 import mediaPlayerItem from "../content/items/media-player.ts";
 import mediaPlayerOptionsItem from "../content/items/media-player-options.ts";
+import mediaRecordingItem from "../content/items/media-recording.ts";
 import mediaStoreItem from "../content/items/media-store.ts";
 import mediaTextItem from "../content/items/media-text.ts";
 import mediaTimeItem from "../content/items/media-time.ts";
@@ -1976,6 +1978,7 @@ import useBackgroundItem from "../content/items/use-background.ts";
 import useBoxSelectItem from "../content/items/use-box-select.ts";
 import useBreakpointItem from "../content/items/use-breakpoint.ts";
 import useBrowserDictationItem from "../content/items/use-browser-dictation.ts";
+import useCaretPlaceItem from "../content/items/use-caret-place.ts";
 import useCarouselScrollItem from "../content/items/use-carousel-scroll.ts";
 import useChartCursorItem from "../content/items/use-chart-cursor.ts";
 import useChartMotionItem from "../content/items/use-chart-motion.ts";
@@ -2011,6 +2014,7 @@ import useEdgeInsetItem from "../content/items/use-edge-inset.ts";
 import useElapsedItem from "../content/items/use-elapsed.ts";
 import useElementSizeItem from "../content/items/use-element-size.ts";
 import useEnterExitItem from "../content/items/use-enter-exit.ts";
+import useEnterToNextItem from "../content/items/use-enter-to-next.ts";
 import useEventCalendarDragItem from "../content/items/use-event-calendar-drag.ts";
 import useEventCalendarOutletItem from "../content/items/use-event-calendar-outlet.ts";
 import useEventDragItem from "../content/items/use-event-drag.ts";
@@ -2025,6 +2029,7 @@ import useFocusHandoverItem from "../content/items/use-focus-handover.ts";
 import useFocusInSightItem from "../content/items/use-focus-in-sight.ts";
 import useFocusTrapItem from "../content/items/use-focus-trap.ts";
 import useFocusWithinItem from "../content/items/use-focus-within.ts";
+import useFormChangesItem from "../content/items/use-form-changes.ts";
 import useFormResetItem from "../content/items/use-form-reset.ts";
 import useFormSubmitItem from "../content/items/use-form-submit.ts";
 import useFormatLocaleItem from "../content/items/use-format-locale.ts";
@@ -2062,6 +2067,7 @@ import useLoaderItem from "../content/items/use-loader.ts";
 import useLongPressItem from "../content/items/use-long-press.ts";
 import useMapFrameItem from "../content/items/use-map-frame.ts";
 import useMediaQueryItem from "../content/items/use-media-query.ts";
+import useMediaRecorderItem from "../content/items/use-media-recorder.ts";
 import useMediaSessionItem from "../content/items/use-media-session.ts";
 import useMediaStateItem from "../content/items/use-media-state.ts";
 import useMergedRefsItem from "../content/items/use-merged-refs.ts";
@@ -2115,7 +2121,9 @@ import useSectionPointerItem from "../content/items/use-section-pointer.ts";
 import useSeekSliderItem from "../content/items/use-seek-slider.ts";
 import useSelectionItem from "../content/items/use-selection.ts";
 import useSharedStateItem from "../content/items/use-shared-state.ts";
+import useShrinkImagesItem from "../content/items/use-shrink-images.ts";
 import useSmoothTextItem from "../content/items/use-smooth-text.ts";
+import useSmsCodeItem from "../content/items/use-sms-code.ts";
 import useSortableTreeDragItem from "../content/items/use-sortable-tree-drag.ts";
 import useSoundItem from "../content/items/use-sound.ts";
 import useSpeechItem from "../content/items/use-speech.ts";
@@ -2132,6 +2140,7 @@ import useTextFitItem from "../content/items/use-text-fit.ts";
 import useTextFormatItem from "../content/items/use-text-format.ts";
 import useTextOverlayItem from "../content/items/use-text-overlay.ts";
 import useTextSelectionItem from "../content/items/use-text-selection.ts";
+import useTextStreamItem from "../content/items/use-text-stream.ts";
 import useThemeRevealItem from "../content/items/use-theme-reveal.ts";
 import useThemeScopeItem from "../content/items/use-theme-scope.ts";
 import useThrottledCallbackItem from "../content/items/use-throttled-callback.ts";
@@ -2144,6 +2153,7 @@ import useTweenItem from "../content/items/use-tween.ts";
 import useTwoFingersItem from "../content/items/use-two-fingers.ts";
 import useUndoItem from "../content/items/use-undo.ts";
 import useVariantItem from "../content/items/use-variant.ts";
+import useVideoStillsItem from "../content/items/use-video-stills.ts";
 import useViewTimeItem from "../content/items/use-view-time.ts";
 import useVirtualRowsItem from "../content/items/use-virtual-rows.ts";
 import useVoiceRecorderItem from "../content/items/use-voice-recorder.ts";
@@ -3694,6 +3704,7 @@ export const items = listOf(
   useAutoAdvanceItem,
   useBoxSelectItem,
   useBreakpointItem,
+  useCaretPlaceItem,
   useClickOutsideItem,
   useComposingItem,
   useConfirmPressItem,
@@ -3720,6 +3731,7 @@ export const items = listOf(
   useElapsedItem,
   useElementSizeItem,
   useEnterExitItem,
+  useEnterToNextItem,
   useEventDragItem,
   useEventListenerItem,
   useEyeDropperItem,
@@ -3730,6 +3742,7 @@ export const items = listOf(
   useFitScaleItem,
   useFocusTrapItem,
   useFocusWithinItem,
+  useFormChangesItem,
   useFormSubmitItem,
   useFrameMessagesItem,
   useFullscreenItem,
@@ -3756,6 +3769,7 @@ export const items = listOf(
   useListKeysItem,
   useLongPressItem,
   useMediaQueryItem,
+  useMediaRecorderItem,
   useMediaSessionItem,
   useMediaStateItem,
   useMergedRefsItem,
@@ -3795,7 +3809,9 @@ export const items = listOf(
   useSearchListItem,
   useSelectionItem,
   useSharedStateItem,
+  useShrinkImagesItem,
   useSmoothTextItem,
+  useSmsCodeItem,
   useSoundItem,
   useSpeechItem,
   useSpringItem,
@@ -3809,6 +3825,7 @@ export const items = listOf(
   useTextFitItem,
   useTextFormatItem,
   useTextSelectionItem,
+  useTextStreamItem,
   useThemeRevealItem,
   useThrottledCallbackItem,
   useTimeoutItem,
@@ -3819,6 +3836,7 @@ export const items = listOf(
   useTwoFingersItem,
   useUndoItem,
   useVariantItem,
+  useVideoStillsItem,
   useViewTimeItem,
   useVirtualRowsItem,
   useVoiceRecorderItem,
@@ -3886,6 +3904,7 @@ export const items = listOf(
   callGridSeatsItem,
   candlestickRowsItem,
   cardClassesItem,
+  caretInFieldItem,
   useCarouselScrollItem,
   carouselStopsItem,
   cartLinesItem,
@@ -4129,6 +4148,7 @@ export const items = listOf(
   matrixPlotItem,
   measureScaleItem,
   mediaCaptionsItem,
+  mediaRecordingItem,
   mediaStoreItem,
   mediaTimeItem,
   memberRulesItem,

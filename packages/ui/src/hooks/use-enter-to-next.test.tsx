@@ -147,6 +147,7 @@ function Loose() {
     <form ref={box}>
       <input aria-label="One" role="combobox" aria-controls="none" aria-expanded="true" />
       <div role="treegrid">
+        {/* biome-ignore lint/a11y/useSemanticElements: rows that open are made of any element. */}
         <div role="row" aria-expanded="true" tabIndex={-1}>
           <input aria-label="Two" />
         </div>

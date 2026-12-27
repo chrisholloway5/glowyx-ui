@@ -342,7 +342,8 @@ export async function exportImage(
     const longest = lengthOf(options.maxSide) ?? Number.POSITIVE_INFINITY;
     const smaller = Math.min(shrinkTo(width, height, maxPixels), longest / Math.max(width, height));
     // Down, or it would have too many pixels. The sum may end a hair under the number that was asked for.
-    const whole = (length: number) => (smaller < 1 ? Math.floor(length + 1e-6) : Math.round(length));
+    const whole = (length: number) =>
+      smaller < 1 ? Math.floor(length + 1e-6) : Math.round(length);
     width = Math.max(1, whole(width * smaller));
     height = Math.max(1, whole(height * smaller));
 

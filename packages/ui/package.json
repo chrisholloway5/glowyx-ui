@@ -3536,6 +3536,10 @@
       "types": "./dist/hooks/use-browser-dictation.d.ts",
       "default": "./dist/hooks/use-browser-dictation.js"
     },
+    "./use-caret-place": {
+      "types": "./dist/hooks/use-caret-place.d.ts",
+      "default": "./dist/hooks/use-caret-place.js"
+    },
     "./use-chart-size": {
       "types": "./dist/hooks/use-chart-size.d.ts",
       "default": "./dist/hooks/use-chart-size.js"
@@ -3644,6 +3648,10 @@
       "types": "./dist/hooks/use-enter-exit.d.ts",
       "default": "./dist/hooks/use-enter-exit.js"
     },
+    "./use-enter-to-next": {
+      "types": "./dist/hooks/use-enter-to-next.d.ts",
+      "default": "./dist/hooks/use-enter-to-next.js"
+    },
     "./use-event-drag": {
       "types": "./dist/hooks/use-event-drag.d.ts",
       "default": "./dist/hooks/use-event-drag.js"
@@ -3683,6 +3691,10 @@
     "./use-focus-within": {
       "types": "./dist/hooks/use-focus-within.d.ts",
       "default": "./dist/hooks/use-focus-within.js"
+    },
+    "./use-form-changes": {
+      "types": "./dist/hooks/use-form-changes.d.ts",
+      "default": "./dist/hooks/use-form-changes.js"
     },
     "./use-form-submit": {
       "types": "./dist/hooks/use-form-submit.d.ts",
@@ -3799,6 +3811,10 @@
     "./use-media-query": {
       "types": "./dist/hooks/use-media-query.d.ts",
       "default": "./dist/hooks/use-media-query.js"
+    },
+    "./use-media-recorder": {
+      "types": "./dist/hooks/use-media-recorder.d.ts",
+      "default": "./dist/hooks/use-media-recorder.js"
     },
     "./use-media-session": {
       "types": "./dist/hooks/use-media-session.d.ts",
@@ -3968,9 +3984,17 @@
       "types": "./dist/hooks/use-shared-state.d.ts",
       "default": "./dist/hooks/use-shared-state.js"
     },
+    "./use-shrink-images": {
+      "types": "./dist/hooks/use-shrink-images.d.ts",
+      "default": "./dist/hooks/use-shrink-images.js"
+    },
     "./use-smooth-text": {
       "types": "./dist/hooks/use-smooth-text.d.ts",
       "default": "./dist/hooks/use-smooth-text.js"
+    },
+    "./use-sms-code": {
+      "types": "./dist/hooks/use-sms-code.d.ts",
+      "default": "./dist/hooks/use-sms-code.js"
     },
     "./use-sound": {
       "types": "./dist/hooks/use-sound.d.ts",
@@ -4024,6 +4048,10 @@
       "types": "./dist/hooks/use-text-selection.d.ts",
       "default": "./dist/hooks/use-text-selection.js"
     },
+    "./use-text-stream": {
+      "types": "./dist/hooks/use-text-stream.d.ts",
+      "default": "./dist/hooks/use-text-stream.js"
+    },
     "./use-theme-reveal": {
       "types": "./dist/hooks/use-theme-reveal.d.ts",
       "default": "./dist/hooks/use-theme-reveal.js"
@@ -4067,6 +4095,10 @@
     "./use-variant": {
       "types": "./dist/hooks/use-variant.d.ts",
       "default": "./dist/hooks/use-variant.js"
+    },
+    "./use-video-stills": {
+      "types": "./dist/hooks/use-video-stills.d.ts",
+      "default": "./dist/hooks/use-video-stills.js"
     },
     "./use-view-time": {
       "types": "./dist/hooks/use-view-time.d.ts",

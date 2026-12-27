@@ -8370,6 +8370,11 @@ export {
   type UseBrowserDictationReturn,
   useBrowserDictation,
 } from "./hooks/use-browser-dictation.js";
+export {
+  type CaretAnchor,
+  type UseCaretPlaceReturn,
+  useCaretPlace,
+} from "./hooks/use-caret-place.js";
 export type { ChartAnimate } from "./hooks/use-chart-motion.js";
 export type { ChartRange } from "./hooks/use-chart-range.js";
 export { type ChartSize, useChartSize } from "./hooks/use-chart-size.js";
@@ -8511,6 +8516,7 @@ export {
   type UseEnterExitReturn,
   useEnterExit,
 } from "./hooks/use-enter-exit.js";
+export { type UseEnterToNextOptions, useEnterToNext } from "./hooks/use-enter-to-next.js";
 export {
   type EventChange,
   type EventCommitDetails,
@@ -8553,6 +8559,11 @@ export {
 export { type UseFitScaleOptions, useFitScale } from "./hooks/use-fit-scale.js";
 export { type UseFocusTrapOptions, useFocusTrap } from "./hooks/use-focus-trap.js";
 export { type UseFocusWithinOptions, useFocusWithin } from "./hooks/use-focus-within.js";
+export {
+  type UseFormChangesOptions,
+  type UseFormChangesReturn,
+  useFormChanges,
+} from "./hooks/use-form-changes.js";
 export {
   type FormResult,
   type SubmitAction,
@@ -8655,6 +8666,14 @@ export {
   useLongPress,
 } from "./hooks/use-long-press.js";
 export { type UseMediaQueryOptions, useMediaQuery } from "./hooks/use-media-query.js";
+export {
+  type MediaRecorderError,
+  type MediaRecorderState,
+  type MediaRecordingDetails,
+  type UseMediaRecorderOptions,
+  type UseMediaRecorderReturn,
+  useMediaRecorder,
+} from "./hooks/use-media-recorder.js";
 export {
   type MediaSessionTrack,
   type UseMediaSessionOptions,
@@ -8850,10 +8869,17 @@ export {
 } from "./hooks/use-selection.js";
 export { createSharedState, type SharedState, useSharedState } from "./hooks/use-shared-state.js";
 export {
+  type ShrunkImage,
+  type UseShrinkImagesOptions,
+  type UseShrinkImagesReturn,
+  useShrinkImages,
+} from "./hooks/use-shrink-images.js";
+export {
   type UseSmoothTextOptions,
   type UseSmoothTextReturn,
   useSmoothText,
 } from "./hooks/use-smooth-text.js";
+export { type UseSmsCodeOptions, type UseSmsCodeReturn, useSmsCode } from "./hooks/use-sms-code.js";
 export { type UseSoundOptions, type UseSoundReturn, useSound } from "./hooks/use-sound.js";
 export {
   type SpeechStatus,
@@ -8912,6 +8938,18 @@ export {
   type UseTextSelectionOptions,
   useTextSelection,
 } from "./hooks/use-text-selection.js";
+export {
+  type ReadTextStreamOptions,
+  readTextStream,
+  type TextStreamBody,
+  TextStreamError,
+  type TextStreamFormat,
+  type TextStreamResult,
+  type TextStreamSource,
+  type UseTextStreamOptions,
+  type UseTextStreamReturn,
+  useTextStream,
+} from "./hooks/use-text-stream.js";
 export { type ThemeRevealOptions, useThemeReveal } from "./hooks/use-theme-reveal.js";
 export { useThemeScope } from "./hooks/use-theme-scope.js";
 export {
@@ -8949,6 +8987,13 @@ export {
   useUndo,
 } from "./hooks/use-undo.js";
 export { type UseVariantOptions, useVariant } from "./hooks/use-variant.js";
+export {
+  type UseVideoStillsOptions,
+  type UseVideoStillsReturn,
+  useVideoStills,
+  type VideoStill,
+  type VideoStillsStatus,
+} from "./hooks/use-video-stills.js";
 export { type UseViewTimeOptions, useViewTime } from "./hooks/use-view-time.js";
 export {
   useVirtualRows,

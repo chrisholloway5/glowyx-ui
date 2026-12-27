@@ -22198,6 +22198,18 @@
       ]
     },
     {
+      "name": "use-caret-place",
+      "type": "registry:hook",
+      "title": "useCaretPlace",
+      "description": "Tells where the caret stands on the screen, to open a list right there.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-caret-place.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-click-outside",
       "type": "registry:hook",
       "title": "useClickOutside",
@@ -22510,6 +22522,18 @@
       ]
     },
     {
+      "name": "use-enter-to-next",
+      "type": "registry:hook",
+      "title": "useEnterToNext",
+      "description": "Lets Enter go to the next field, for people who enter numbers all day.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-enter-to-next.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-event-drag",
       "type": "registry:hook",
       "title": "useEventDrag",
@@ -22625,6 +22649,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-focus-within.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-form-changes",
+      "type": "registry:hook",
+      "title": "useFormChanges",
+      "description": "Tells which fields of a form differ from what is saved, without a form library.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-form-changes.ts",
           "type": "registry:hook"
         }
       ]
@@ -22937,6 +22973,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-media-query.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-media-recorder",
+      "type": "registry:hook",
+      "title": "useMediaRecorder",
+      "description": "Records a camera, a shared screen or a canvas of the page into a file.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-media-recorder.ts",
           "type": "registry:hook"
         }
       ]
@@ -23410,6 +23458,18 @@
       ]
     },
     {
+      "name": "use-shrink-images",
+      "type": "registry:hook",
+      "title": "useShrinkImages",
+      "description": "Makes photos smaller in the browser before they are uploaded, one after the other.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-shrink-images.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-smooth-text",
       "type": "registry:hook",
       "title": "useSmoothText",
@@ -23417,6 +23477,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-smooth-text.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-sms-code",
+      "type": "registry:hook",
+      "title": "useSmsCode",
+      "description": "Takes the one-time code out of a text message, in Chrome with an Android phone.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-sms-code.ts",
           "type": "registry:hook"
         }
       ]
@@ -23578,6 +23650,18 @@
       ]
     },
     {
+      "name": "use-text-stream",
+      "type": "registry:hook",
+      "title": "useTextStream",
+      "description": "Reads an answer as it arrives from your server, and lets people stop it.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-text-stream.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-theme-reveal",
       "type": "registry:hook",
       "title": "useThemeReveal",
@@ -23693,6 +23777,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-variant.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-video-stills",
+      "type": "registry:hook",
+      "title": "useVideoStills",
+      "description": "Takes pictures out of a film in the browser, to choose a cover from.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-video-stills.ts",
           "type": "registry:hook"
         }
       ]
@@ -24497,6 +24593,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/card-classes.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "caret-in-field",
+      "type": "registry:lib",
+      "title": "Caret In Field",
+      "description": "Measures where a letter of an input or a textarea stands on the screen.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/caret-in-field.ts",
           "type": "registry:lib"
         }
       ]
@@ -27401,6 +27509,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/media-captions.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "media-recording",
+      "type": "registry:lib",
+      "title": "Media Recording",
+      "description": "Records a stream of sound or picture, with pauses, a longest time and its end.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/media-recording.ts",
           "type": "registry:lib"
         }
       ]

@@ -2807,6 +2807,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/image-colors",
     "lib/link-click",
     "lib/media-captions",
+    "lib/media-recording",
     "lib/media-time",
     "lib/merge-class-name",
     "lib/observe-size",
@@ -29295,6 +29296,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/hotkey",
   ],
   "use-breakpoint": ["hooks/use-breakpoint", "lib/media-store", "lib/use-store"],
+  "use-caret-place": ["hooks/use-caret-place", "lib/caret-in-field"],
   "use-click-outside": ["hooks/use-click-outside", "hooks/use-attach", "hooks/use-stable-callback"],
   "use-composing": ["hooks/use-composing", "hooks/use-attach"],
   "use-confirm-press": ["hooks/use-confirm-press", "hooks/use-stable-callback"],
@@ -29406,6 +29408,12 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "hooks/use-stable-callback",
     "lib/use-store",
   ],
+  "use-enter-to-next": [
+    "hooks/use-enter-to-next",
+    "hooks/use-attach",
+    "hooks/use-stable-callback",
+    "lib/tabbable",
+  ],
   "use-event-drag": [
     "hooks/use-event-drag",
     "hooks/use-announce",
@@ -29449,6 +29457,12 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/tabbable",
   ],
   "use-focus-within": ["hooks/use-focus-within", "hooks/use-attach", "hooks/use-stable-callback"],
+  "use-form-changes": [
+    "hooks/use-form-changes",
+    "hooks/use-attach",
+    "hooks/use-stable-callback",
+    "lib/form-changes",
+  ],
   "use-form-submit": ["hooks/use-form-submit"],
   "use-frame-messages": [
     "hooks/use-frame-messages",
@@ -29513,6 +29527,11 @@ export const files: Readonly<Record<string, readonly string[]>> = {
   ],
   "use-long-press": ["hooks/use-long-press"],
   "use-media-query": ["hooks/use-media-query", "lib/media-store", "lib/use-store"],
+  "use-media-recorder": [
+    "hooks/use-media-recorder",
+    "hooks/use-stable-callback",
+    "lib/media-recording",
+  ],
   "use-media-session": ["hooks/use-media-session"],
   "use-media-state": ["hooks/use-media-state"],
   "use-merged-refs": ["hooks/use-merged-refs", "hooks/use-isomorphic-layout-effect"],
@@ -29610,10 +29629,22 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "hooks/use-stable-callback",
   ],
   "use-shared-state": ["hooks/use-shared-state", "lib/use-store"],
+  "use-shrink-images": [
+    "hooks/use-shrink-images",
+    "hooks/use-stable-callback",
+    "lib/box-geometry",
+    "lib/image-export",
+  ],
   "use-smooth-text": [
     "hooks/use-smooth-text",
     "hooks/use-page-visible",
     "hooks/use-reduced-motion",
+    "lib/use-store",
+  ],
+  "use-sms-code": [
+    "hooks/use-sms-code",
+    "hooks/use-hydrated",
+    "hooks/use-stable-callback",
     "lib/use-store",
   ],
   "use-sound": ["hooks/use-sound", "hooks/use-stable-callback"],
@@ -29650,6 +29681,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "hooks/use-isomorphic-layout-effect",
   ],
   "use-text-selection": ["hooks/use-text-selection", "hooks/use-attach", "lib/marked-text"],
+  "use-text-stream": ["hooks/use-text-stream", "hooks/use-stable-callback", "lib/run-status"],
   "use-theme-reveal": [
     "hooks/use-theme-reveal",
     "hooks/use-reduced-motion",
@@ -29688,6 +29720,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/remembered",
     "lib/use-store",
   ],
+  "use-video-stills": ["hooks/use-video-stills"],
   "use-view-time": [
     "hooks/use-view-time",
     "hooks/use-idle",
@@ -29696,7 +29729,11 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "hooks/use-stable-callback",
   ],
   "use-virtual-rows": ["hooks/use-virtual-rows"],
-  "use-voice-recorder": ["hooks/use-voice-recorder", "hooks/use-stable-callback"],
+  "use-voice-recorder": [
+    "hooks/use-voice-recorder",
+    "hooks/use-stable-callback",
+    "lib/media-recording",
+  ],
   "use-wake-lock": [
     "hooks/use-wake-lock",
     "hooks/use-hydrated",
@@ -30126,6 +30163,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/date-utils",
     "lib/effect-numbers",
     "lib/hotkey",
+    "lib/media-recording",
     "lib/media-time",
     "lib/merge-class-name",
     "lib/observe-size",
