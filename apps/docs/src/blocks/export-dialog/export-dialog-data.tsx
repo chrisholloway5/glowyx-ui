@@ -89,6 +89,7 @@ export const start: SavedForm = {
 
 export const labels = {
   open: "Export…",
+  lost: "The choices could not be loaded. Try again.",
   close: "Close",
   cancel: "Cancel",
   // The choices

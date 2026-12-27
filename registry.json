@@ -9856,6 +9856,10 @@
           "type": "registry:component"
         },
         {
+          "path": "apps/docs/src/blocks/export-dialog/export-dialog-panel.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "apps/docs/src/blocks/export-dialog/export-dialog-sample.ts",
           "type": "registry:component"
         }

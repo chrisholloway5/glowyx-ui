@@ -6,6 +6,8 @@ import { ExportDialog, type GetRowsOptions } from "./export-dialog";
 import { orderOf } from "./export-dialog-choices";
 import * as data from "./export-dialog-data";
 import { decimalOf, sizeOf, textOf } from "./export-dialog-file";
+// Fetched when somebody is about to open it. Here it is ready, or a busy computer would load it within a test's wait.
+import "./export-dialog-panel";
 
 afterEach(() => {
   cleanup();
@@ -130,13 +132,46 @@ describe("ExportDialog", () => {
   const rowsFor = (count: number) =>
     Array.from({ length: count }, (_, at) => ({ ...row, number: `L-${at + 1}` }));
   const getRows = vi.fn(async (_: string, { limit }: GetRowsOptions) => rowsFor(limit));
-  const press = (name: string | RegExp) =>
-    act(async () => void fireEvent.click(screen.getByRole("button", { name })));
+  const dialog = () => screen.findByRole("dialog", { name: data.text.title });
+  const press = async (name: string | RegExp) => {
+    await act(async () => void fireEvent.click(screen.getByRole("button", { name })));
+    // It is fetched with the first press.
+    if (name !== labels.open) return;
+    await dialog();
+    await act(async () => {});
+  };
   const choose = (name: string | RegExp) =>
     act(async () => void fireEvent.click(screen.getByRole("radio", { name })));
   const look = () => screen.getByRole("region", { name: labels.look });
   URL.createObjectURL ??= () => "";
   URL.revokeObjectURL ??= () => {};
+
+  it("says so when the dialog can't be fetched, and tries again with the next press", async () => {
+    vi.doMock("./export-dialog-panel", () => {
+      throw new Error("offline");
+    });
+    const onOpenChange = vi.fn();
+    render(<ExportDialog onOpenChange={onOpenChange} />);
+    const opener = screen.getByRole("button", { name: labels.open });
+    await act(async () => void fireEvent.click(opener));
+    expect(await screen.findByText(labels.lost)).toBeTruthy();
+    expect(onOpenChange.mock.calls).toEqual([[true], [false]]);
+    expect(screen.queryByRole("dialog")).toBeNull();
+    vi.doUnmock("./export-dialog-panel");
+    await press(labels.open);
+    expect(screen.queryByText(labels.lost)).toBeNull();
+    expect(onOpenChange.mock.calls).toEqual([[true], [false], [true]]);
+  });
+
+  it("fetches the dialog when somebody is about to press, and opens nothing by that", async () => {
+    render(<ExportDialog />);
+    const opener = screen.getByRole("button", { name: labels.open });
+    fireEvent.pointerEnter(opener);
+    act(() => opener.focus());
+    await act(async () => {});
+    expect(screen.queryByRole("dialog")).toBeNull();
+    await press(labels.open);
+  });
 
   it("shows the first lines as they will stand in the file, and makes the whole", async () => {
     const { blobs, click } = saved();
@@ -321,6 +356,7 @@ describe("ExportDialog", () => {
       <ExportDialog getRows={getRows} onAsk={onAsk} atOnce={10} open={open} />
     );
     const { rerender } = render(page(true));
+    await dialog();
     await press(labels.ask);
     rerender(page(false));
     await act(async () => fail(new TypeError("Failed to fetch")));
