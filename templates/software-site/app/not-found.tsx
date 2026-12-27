@@ -4,4 +4,7 @@ import { text } from "@/components/not-found-page/not-found-page-data";
 
 export const metadata: Metadata = { title: text.title };
 
-export default NotFound;
+/** A function of its own: Next.js hands `params` to a page, which have no place on an element. */
+export default function WrongAddress() {
+  return <NotFound />;
+}
