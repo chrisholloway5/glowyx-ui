@@ -115,7 +115,7 @@ for (const dir of ["ltr", "rtl"] as const) {
     const look = () =>
       box.evaluate((el) => {
         const inside = el.firstElementChild?.getBoundingClientRect();
-        return [el.offsetWidth, inside?.left, inside?.right];
+        return [el.getBoundingClientRect().width, inside?.left, inside?.right];
       });
     const before = await look();
     expect((before[2] ?? 0) - (before[1] ?? 0)).toBe(200 - 2 * 6 - 15);
