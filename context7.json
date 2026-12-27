@@ -19,7 +19,7 @@
     "To copy a component's source instead of installing the package, run npx shadcn@latest add https://glowyx-ui.com/r/<name>.json.",
     "Triggers take the element to render with the render prop, as in Base UI: <DialogTrigger render={<Button />}>Open</DialogTrigger>. There is no asChild.",
     "Colours and corners are CSS variables with shadcn/ui's names, such as --primary and --radius. Add the class dark to <html> for dark mode.",
-    "Glowyx UI is before 1.0: names and props can change in a minor version, so check the changelog when moving to a new minor version.",
+    "From 1.0.1 on, names and props keep working within one first number: what breaks something waits for 2.0.0. Check the changelog when coming from a 0.x version.",
     "Glowyx UI needs React 18.2 or later. Interactive components carry \"use client\", so Next.js server components can import them."
   ]
 }

@@ -214,6 +214,8 @@ export default function App() {
 
 Both stylesheets hold the classes of every component, those you never use too. With Tailwind CSS you can [leave them out](https://glowyx-ui.com/docs/getting-started/#only-what-you-use).
 
+One component isn't in `glowyx-ui`: import the Rich Text Editor from `glowyx-ui/rich-text-editor`. It needs Lexical, which you install yourself: [its page](https://glowyx-ui.com/docs/components/rich-text-editor/) has the command.
+
 With shadcn/ui, a Tailwind prefix, Tailwind CSS v3 or Next.js with webpack, some steps differ: see [Getting started](https://glowyx-ui.com/docs/getting-started/#install-the-package).
 
 ### Or copy the source
@@ -274,6 +276,8 @@ Every colour and corner is a CSS variable: change one, and every component follo
 
 To change one trait and leave the rest, import a [preset](https://glowyx-ui.com/docs/themes/#presets) and put its class on the page or on a part of it. There are presets for the main colour, greys, corners, density, depth, fields, focus, motion, text size and darker nights, and modes for more contrast and clearer status colours.
 
+There are whole [themes](https://glowyx-ui.com/docs/themes/) too, each for light and dark. Import one after `theme.css` or `styles.css`, such as `glowyx-ui/themes/theme-arcade.css`, and put its class, `theme-arcade`, on `<html>` or on a part of the page.
+
 The components use the font of your page. The docs have <!-- sync:fonts -->532 fonts<!-- /sync:fonts --> and <!-- sync:pairings -->54 pairings<!-- /sync:pairings --> to [choose from](https://glowyx-ui.com/docs/fonts/), each with the lines that load it. They aren't in the package.
 
 To settle what goes where before anyone talks about colours, add the class `wireframe` to `<html>`: it [turns every component grey](https://glowyx-ui.com/docs/theming/#wireframe-mode).
@@ -284,7 +288,7 @@ Add the class `dark` to `<html>`, and every component switches to its dark colou
 
 ## What comes next
 
-Whole templates, many more components, icons and fonts, and a Figma kit. The [Roadmap](ROADMAP.md) says what is planned for each version, how far it is, and what each release brought. If something is missing from it, [request a component](https://github.com/chrisholloway5/glowyx-ui/issues/new?template=component_request.yml).
+More components, icons and fonts, and more whole templates, which come with Pro. The [Roadmap](ROADMAP.md) says what is planned for each version, how far it is, and what each release brought. If something is missing from it, [request a component](https://github.com/chrisholloway5/glowyx-ui/issues/new?template=component_request.yml).
 
 ## Versions
 
