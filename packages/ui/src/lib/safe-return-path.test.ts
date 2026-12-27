@@ -113,6 +113,12 @@ describe("withReturnPath", () => {
     expect(withReturnPath("/sign-up", "/sign-in?next=//evil.example")).toBe("/sign-up");
   });
 
+  it("adds nothing to a link that leads to that page itself, as a server gives it at the end", () => {
+    const from = "/orders?page=2#row-7";
+    expect(withReturnPath(from, from)).toBe(from);
+    expect(withReturnPath(from, `/sign-in?next=${encodeURIComponent(from)}`)).toBe(from);
+  });
+
   it("leaves the link alone without a page worth going back to", () => {
     for (const from of ["/", "", null, undefined, "/sign-in", "//evil.example"]) {
       expect(withReturnPath("/sign-in?plan=team", from)).toBe("/sign-in?plan=team");
