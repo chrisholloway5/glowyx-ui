@@ -190,6 +190,32 @@ describe("QueueStatus", () => {
     expect(names()).toEqual(["Queue c", "Queue b", "Queue a", "Queue d"]);
   });
 
+  it("says how long the first has waited only when somebody waits and it is known", () => {
+    render(
+      view([
+        queue("a", { waiting: 0, longest: late.longest }),
+        queue("b", { waiting: 3, longest: null }),
+        queue("c", { waiting: 1, longest: "2026-05-04T09:58:30Z" }),
+        queue("d", { waiting: 2, longest: "2026-05-04T10:00:30Z", target: 1 }),
+      ]),
+    );
+    const said = (name: string) => {
+      const item = screen.getByText(name).closest("li") as HTMLElement;
+      return item.querySelector("[data-slot=queue-status-facts]")?.textContent;
+    };
+    expect(said("Queue a")).toBe(", Nobody waits, 2 free");
+    expect(said("Queue b")).toBe(", 3 waiting, 2 free");
+    expect(said("Queue c")).toBe(", 1 waiting, the first for 1 minute, 2 free");
+    // The server's clock may be a little ahead.
+    expect(said("Queue d")).toBe(", 2 waiting, the first for 0 minutes, target 1, 2 free");
+  });
+
+  it("sorts at once when one queue takes the place of another", () => {
+    const { rerender } = render(view([queue("a", late), queue("b")]));
+    rerender(view([queue("b"), queue("c", late)]));
+    expect(names()).toEqual(["Queue c", "Queue b"]);
+  });
+
   it("keeps the order of the data when asked to, and links each queue", () => {
     const getHref = (id: string) => `#${id}`;
     const { container, rerender } = render(
