@@ -43,12 +43,12 @@ export default {
     {
       id: "what",
       title: "What is looked into",
-      text: "Plain objects, lists, dates, maps and sets, as deep as `depth`. A class instance, a function and the members of a set have to be the very same. `NaN` is `NaN`, and `-0` isn't `0`. `sameContent` does the same on its own.",
+      text: "Plain objects, lists, dates, maps and sets, as deep as `depth`. A class instance, a function, an element and the members of a set have to be the very same. `NaN` is `NaN`, and `-0` isn't `0`. `sameContent` does the same on its own.",
     },
     {
       id: "functions",
-      title: "Functions inside",
-      text: "A function that is made at each draw never equals the one before, so the object is new every time. In development the hook warns once. Keep such a function with `useStableCallback`.",
+      title: "Functions and elements inside",
+      text: "A function or an element that is made at each draw never equals the one before, so the object is new every time. In development the hook warns once. Keep such a function with `useStableCallback`, and an element with `useMemo`.",
     },
     {
       id: "change",
@@ -58,7 +58,7 @@ export default {
     {
       id: "cost",
       title: "What it costs",
-      text: "Every draw compares. For large data, pass your own `equal`, such as one that looks at a version. In development a comparison of more than 1 ms is warned of once.",
+      text: "Every draw compares. For large data, pass your own `equal`, such as one that looks at a version. In development it warns once when comparisons take more than 1 ms time after time.",
     },
   ],
   signature: "useSteadyValue<T>(value: T, options?: UseSteadyValueOptions<T>): T",

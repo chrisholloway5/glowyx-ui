@@ -1,5 +1,5 @@
-import { render, renderHook } from "@testing-library/react";
-import { StrictMode, useEffect } from "react";
+import { act as drawn, render, renderHook } from "@testing-library/react";
+import { StrictMode, Suspense, startTransition, useEffect, useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { sameContent, useSteadyValue } from "./use-steady-value.js";
 
@@ -13,6 +13,8 @@ class Money {
 }
 const money = new Money(1);
 const act = () => {};
+const icon = <b>1</b>;
+const pair: [string, number][] = [["a", 1]];
 const circle = () => {
   const value: { name: string; self?: unknown } = { name: "a" };
   value.self = value;
@@ -30,17 +32,24 @@ describe("sameContent", () => {
     ["an object and a list", {}, [], false],
     ["keys in another order", { a: 1, b: 2 }, { b: 2, a: 1 }, true],
     ["a key more", { a: 1 }, { a: 1, b: undefined }, false],
+    ["undefined under another key", { a: undefined }, { b: undefined }, false],
     ["lists", [1, [2, 3]], [1, [2, 3]], true],
     ["lists in another order", [1, 2], [2, 1], false],
+    ["a list that goes on", [1], [1, 2], false],
+    ["a list with nothing in it yet", new Array(2), [1, 2], false],
     ["dates", new Date(5), new Date(5), true],
     ["two bad dates", new Date("x"), new Date("y"), true],
     ["maps", new Map([["a", [1]]]), new Map([["a", [1]]]), true],
     ["maps with other values", new Map([["a", 1]]), new Map([["a", 2]]), false],
+    ["a map that goes on", new Map([["a", 1]]), new Map([...pair, ["b", 1]]), false],
     ["sets", new Set([1, 2]), new Set([2, 1]), true],
+    ["a set that goes on", new Set([1]), new Set([1, 2]), false],
     ["sets of new objects", new Set([{}]), new Set([{}]), false],
     ["two of a class", new Money(1), new Money(1), false],
     ["one of a class", { money }, { money }, true],
     ["the same function", { act }, { act }, true],
+    ["the same element", { icon }, { icon }, true],
+    ["new elements", { icon: <b>1</b> }, { icon: <b>1</b> }, false],
     ["new functions", { act: () => {} }, { act: () => {} }, false],
     ["circles", circle(), circle(), true],
   ])("%s", (_, a, b, same) => {
@@ -60,6 +69,28 @@ function Page({ page }: { page: number }) {
   return null;
 }
 
+const never = new Promise(() => {});
+function Slow({ page }: { page: number }) {
+  if (page === 2) throw never;
+  return null;
+}
+let turn: () => void;
+let drawAgain: () => void;
+/** The second page never comes, so a change to it waits. */
+function Pages() {
+  const [page, setPage] = useState(1);
+  const [, setCount] = useState(0);
+  turn = () => startTransition(() => setPage(2));
+  drawAgain = () => setCount((count) => count + 1);
+  const query = useSteadyValue({ page });
+  useEffect(() => run(query), [query]);
+  return (
+    <Suspense>
+      <Slow page={page} />
+    </Suspense>
+  );
+}
+
 describe("useSteadyValue", () => {
   it("runs an effect once for ten equal objects, and again for another", () => {
     const view = render(<Page page={1} />, { wrapper: StrictMode });
@@ -69,6 +100,15 @@ describe("useSteadyValue", () => {
     view.rerender(<Page page={2} />);
     expect(run.mock.calls.length).toBe(before + 1);
     expect(run.mock.lastCall?.[0]).toEqual({ page: 2, sort: ["name"] });
+  });
+
+  it("stays the same while a change to another value waits to be shown", () => {
+    run.mockReset();
+    render(<Pages />);
+    drawn(() => turn());
+    drawn(() => drawAgain());
+    drawn(() => drawAgain());
+    expect(run.mock.calls).toEqual([[{ page: 1 }]]);
   });
 
   it("takes your own equal", () => {
@@ -92,17 +132,38 @@ describe("useSteadyValue", () => {
     expect(warn.mock.calls[0]?.[0]).toContain("function");
   });
 
-  it("warns when comparing is slow", () => {
+  it("warns when comparing is slow time after time, and not for one pause of the computer", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    let now = 0;
+    let step = 2;
+    vi.spyOn(performance, "now").mockImplementation(() => {
+      now += step;
+      return now;
+    });
+    const { rerender } = renderHook(() => useSteadyValue({ a: 1 }));
+    rerender();
+    step = 0;
+    rerender();
+    step = 2;
+    rerender();
+    rerender();
+    expect(warn).not.toHaveBeenCalled();
+    rerender();
+    rerender();
+    expect(warn).toHaveBeenCalledTimes(1);
+    expect(warn.mock.calls[0]?.[0]).toContain("1 ms");
+  });
+
+  it("names a function or an element inside also where comparing is slow", () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     let now = 0;
     vi.spyOn(performance, "now").mockImplementation(() => {
       now += 2;
       return now;
     });
-    const { rerender } = renderHook(() => useSteadyValue({ a: 1 }));
+    const { rerender } = renderHook(() => useSteadyValue({ icon: <b>1</b> }));
     rerender();
-    expect(warn).toHaveBeenCalledTimes(1);
-    expect(warn.mock.calls[0]?.[0]).toContain("1 ms");
+    expect(warn.mock.calls[0]?.[0]).toContain("element");
   });
 
   it("says nothing in production", () => {

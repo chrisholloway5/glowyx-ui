@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useIsomorphicLayoutEffect } from "./use-isomorphic-layout-effect.js";
 
 export interface UseSteadyValueOptions<T> {
   /** Says whether two values have the same content. Default `sameContent` down to `depth`. */
@@ -20,10 +21,12 @@ function inDevelopment(): boolean {
   }
 }
 
-/** Where the two differ in a function, which no look into it can settle. */
+/** Whether the two differ in a function or an element, which are new at each draw. */
 interface Found {
-  functions?: boolean | undefined;
+  isNew?: boolean | undefined;
 }
+
+const isElement = (value: object) => "$$typeof" in value;
 
 function compare(
   a: unknown,
@@ -33,8 +36,13 @@ function compare(
   found: Found,
 ): boolean {
   if (Object.is(a, b)) return true;
-  if (typeof a === "function" && typeof b === "function") found.functions = true;
+  if (typeof a === "function" && typeof b === "function") found.isNew = true;
   if (typeof a !== "object" || typeof b !== "object" || a === null || b === null) return false;
+  // Never looked into: in development they hold more than in production.
+  if (isElement(a) && isElement(b)) {
+    found.isNew = true;
+    return false;
+  }
   const kind = Object.getPrototypeOf(a);
   if (kind !== Object.getPrototypeOf(b) || depth <= 0) return false;
   // Met before on the way here: a circle, which is the same if the rest is.
@@ -46,7 +54,8 @@ function compare(
 
   if (Array.isArray(a)) {
     const other = b as unknown[];
-    return a.length === other.length && a.every((value, i) => same(value, other[i]));
+    // In a copy, as `every` passes over places with nothing in them.
+    return a.length === other.length && [...a].every((value, i) => same(value, other[i]));
   }
   if (kind === Date.prototype) return Object.is((a as Date).getTime(), (b as Date).getTime());
   if (kind === Map.prototype) {
@@ -79,34 +88,53 @@ function compare(
 
 /**
  * Whether two values have the same content: plain objects, lists, dates, maps and sets are looked into,
- * `depth` levels down. Everything else, class instances too, has to be the very same. `NaN` is `NaN`,
- * and `-0` isn't `0`.
+ * `depth` levels down. Everything else, class instances and elements too, has to be the very same. `NaN`
+ * is `NaN`, and `-0` isn't `0`.
  */
 export function sameContent(a: unknown, b: unknown, depth = 5): boolean {
   return compare(a, b, depth, new Map(), {});
 }
 
-/** The last value that was handed out. It is a cache, so a draw that is thrown away does no harm. */
+/** So many slow comparisons in a row are no accident, such as a computer that is busy elsewhere. */
+const SLOW = 3;
+
+/** The values that were handed out. */
 function box<T>(first: T) {
-  let kept = first;
+  /** What is on the page. */
+  let shown = first;
+  /** What the last draw got. It may wait, or be thrown away, and must not take the place of `shown`. */
+  let drawn = first;
+  let slow = 0;
   let warned = false;
   const warn = (why: string) => {
     if (warned || !inDevelopment()) return;
     warned = true;
     console.warn(`Glowyx UI: useSteadyValue ${why}`);
   };
-  return (value: T, equal: ((a: T, b: T) => boolean) | undefined, depth: number): T => {
-    if (Object.is(kept, value)) return kept;
-    const found: Found = {};
-    const before = performance.now();
-    const same = equal ? equal(kept, value) : compare(kept, value, depth, new Map(), found);
-    if (performance.now() - before > 1) {
-      warn("took more than 1 ms to compare. Give it less, a smaller depth or your own equal.");
-    } else if (!same && found.functions) {
-      warn("found a new function inside, so it is never the same. Keep it with useStableCallback.");
-    }
-    if (!same) kept = value;
-    return kept;
+  return {
+    take(value: T, equal: ((a: T, b: T) => boolean) | undefined, depth: number): T {
+      const isSame = (kept: T) => {
+        if (Object.is(kept, value)) return true;
+        const found: Found = {};
+        const before = performance.now();
+        const same = equal ? equal(kept, value) : compare(kept, value, depth, new Map(), found);
+        slow = performance.now() - before > 1 ? slow + 1 : 0;
+        if (!same && found.isNew) {
+          warn(
+            "found a new function or element inside, so it is never the same. Keep a function with useStableCallback, an element with useMemo.",
+          );
+        } else if (slow === SLOW) {
+          warn("takes more than 1 ms to compare. Give it less, a smaller depth or your own equal.");
+        }
+        return same;
+      };
+      if (isSame(shown)) return shown;
+      if (drawn === shown || !isSame(drawn)) drawn = value;
+      return drawn;
+    },
+    show(value: T) {
+      shown = value;
+    },
   };
 }
 
@@ -119,6 +147,8 @@ export function useSteadyValue<T>(
   { equal, depth = 5 }: UseSteadyValueOptions<T> = {},
 ): T {
   // Not in state that is set while drawing: a value that is never the same would draw for ever.
-  const [take] = useState(() => box(value));
-  return take(value, equal, depth);
+  const [kept] = useState(() => box(value));
+  const steady = kept.take(value, equal, depth);
+  useIsomorphicLayoutEffect(() => kept.show(steady), [kept, steady]);
+  return steady;
 }
