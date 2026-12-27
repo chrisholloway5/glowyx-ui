@@ -1,15 +1,15 @@
-/** What is known of somebody. */
+/** What is known of somebody. There is no field for what is left out: ask only for what your app does something with. */
 export interface Profile {
   /** The address of the picture. `null` shows the initials. */
   picture: string | null;
   name: string;
   /** What the app and its mails call them. */
-  nickname: string;
+  nickname?: string;
   /** The last part of the address of their page. */
-  handle: string;
-  job: string;
-  about: string;
-  links: readonly string[];
+  handle?: string;
+  job?: string;
+  about?: string;
+  links?: readonly string[];
 }
 
 export const text = {
@@ -17,7 +17,7 @@ export const text = {
   description: "Everybody in Harbour Studio sees this, and so do guests on the plans you share.",
 };
 
-export const profile: Profile = {
+export const profile: Required<Profile> = {
   picture: null,
   name: "Ada Berg",
   nickname: "Ada",
