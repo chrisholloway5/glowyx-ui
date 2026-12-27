@@ -400,6 +400,25 @@ describe("DataGrid's edits", () => {
     expect(cell(3, 1)).toHaveFocus();
   });
 
+  it("keeps Escape from a dialog around it, and writes nothing when the field loses the focus behind it", async () => {
+    const user = userEvent.setup();
+    const heard = vi.fn();
+    document.body.addEventListener("keydown", heard);
+    render(<Sheet />);
+    goTo(0, 3);
+    await user.keyboard("{F2}Pale");
+    heard.mockClear();
+    const box = field();
+    act(() => {
+      fireEvent.keyDown(box, { key: "Escape" });
+      box.blur();
+    });
+    document.body.removeEventListener("keydown", heard);
+    expect(field()).toBeNull();
+    expect(heard).not.toHaveBeenCalled();
+    expect(asked).not.toHaveBeenCalled();
+  });
+
   it("puts a space between the lines of a pasted text in its one line, and leaves them where nobody writes", async () => {
     const user = userEvent.setup();
     render(<Sheet start={[{ ...(products[0] as Product), note: "Oak\r\nand elm" }]} />);
@@ -439,6 +458,30 @@ describe("DataGrid's edits", () => {
     expect(text(0, 3)).toBe("\u6728");
   });
 
+  it("leaves Enter with Ctrl, Alt or the Mac's key to the field and the app", async () => {
+    const user = userEvent.setup();
+    render(<Sheet />);
+    goTo(0, 3);
+    await user.keyboard("Pale");
+    for (const held of [{ ctrlKey: true }, { altKey: true }, { metaKey: true }]) {
+      // `true`: nobody has taken the key for themselves.
+      expect(fireEvent.keyDown(field(), { key: "Enter", ...held })).toBe(true);
+      expect(field()).toHaveValue("Pale");
+    }
+  });
+
+  it("ends with an arrow up or down after typing over a cell, and not after F2", async () => {
+    const user = userEvent.setup();
+    render(<Sheet />);
+    goTo(1, 3);
+    await user.keyboard("Pale{ArrowUp}");
+    expect([text(1, 3), document.activeElement]).toEqual(["Pale", cell(0, 3)]);
+    await user.keyboard("Dark{ArrowDown}");
+    expect([text(0, 3), document.activeElement]).toEqual(["Dark", cell(1, 3)]);
+    await user.keyboard("{F2}{ArrowUp}{ArrowDown}");
+    expect(field()).toHaveFocus();
+  });
+
   it("reads numbers as the reader's language writes them, and keeps and marks what is none", async () => {
     const user = userEvent.setup();
     render(<Sheet locale="de-DE" />);
@@ -474,6 +517,21 @@ describe("DataGrid's edits", () => {
     await user.keyboard("0{Enter}");
     expect(cell(0, 2)).toHaveAttribute("aria-invalid", "true");
     expect(asked).toHaveBeenCalledTimes(1);
+  });
+
+  it("opens a field that is marked as wrong for a wrong value alone, and empty for a value that is missing", async () => {
+    const user = userEvent.setup();
+    const bare = products.map((each, at) => ({ ...each, price: at ? "" : "many", note: null }));
+    render(<Sheet start={bare as unknown as Product[]} />);
+    expect(cell(1, 1)).not.toHaveAttribute("aria-invalid");
+    goTo(0, 1);
+    await user.keyboard("{F2}");
+    expect(field()).toHaveValue("many");
+    expect(field()).toBeInvalid();
+    expect(field()).toHaveAccessibleDescription("This is not a number");
+    await user.keyboard("{Escape}{ArrowRight}{ArrowRight}{F2}");
+    expect(field()).toBeValid();
+    expect(field()).toHaveValue("");
   });
 
   it("asks `validate` only of what could be read", () => {
