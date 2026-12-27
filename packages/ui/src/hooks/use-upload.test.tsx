@@ -306,6 +306,48 @@ describe("useUpload, the fine print", () => {
     expect(first.begin).not.toHaveBeenCalled();
   });
 
+  it("sends each piece with the functions of today, such as with a new token", async () => {
+    const first = server();
+    const second = server();
+    const options = { pieceSize: 5, atOnce: 1 };
+    const hook = renderHook((given: UseUploadOptions) => useUpload(given), {
+      initialProps: { ...first, ...options } as UseUploadOptions,
+    });
+    act(() => hook.result.current.upload(file()));
+    await waitFor(() => expect(first.pieces).toHaveLength(1));
+    hook.rerender({ ...second, ...options });
+    await first.piece(0).give();
+    await waitFor(() => expect(second.pieces).toHaveLength(1));
+    expect(first.pieces).toHaveLength(1);
+    await second.piece(0).give();
+    await waitFor(() => expect(second.finish).toHaveBeenCalledTimes(1));
+    expect(first.finish).not.toHaveBeenCalled();
+  });
+
+  it("doesn't ask again a server that has refused for good", async () => {
+    vi.useFakeTimers();
+    const refusal = new Error("too large");
+    const { begin, send, finish, piece } = server();
+    const shouldRetry = vi.fn((error: unknown) => error !== refusal);
+    const hook = uploads({ begin, send, finish, shouldRetry });
+    begin.mockRejectedValueOnce(refusal);
+    act(() => hook.result.current.upload(file()));
+    await passTime(200);
+    expect(hook.result.current.files[0]).toMatchObject({ status: "error", error: refusal });
+    expect(begin).toHaveBeenCalledTimes(1);
+
+    act(() => hook.result.current.resume());
+    await passTime(0);
+    await piece(0).fail();
+    await passTime(1000);
+    expect(shouldRetry).toHaveBeenLastCalledWith(expect.objectContaining({ message: "cut" }), 1);
+    finish.mockRejectedValueOnce(refusal);
+    await piece(1).give();
+    await passTime(200);
+    expect(hook.result.current.files[0]).toMatchObject({ status: "error", error: refusal });
+    expect(finish).toHaveBeenCalledTimes(1);
+  });
+
   it("forgets only what was cancelled, also while it was being opened", async () => {
     let open!: (answer: { id: string }) => void;
     const { send, finish, piece, pieces } = server();
@@ -424,6 +466,29 @@ describe("attempt", () => {
     expect(task).toHaveBeenCalledTimes(3);
   });
 
+  it("waits as long as the server asks, and doesn't repeat what was aborted elsewhere", async () => {
+    vi.useFakeTimers();
+    const task = vi.fn(async () => {
+      if (task.mock.calls.length === 1) throw new Error("busy");
+      throw new DOMException("elsewhere", "AbortError");
+    });
+    const { signal } = new AbortController();
+    const done = expect(
+      attempt(task, 5, signal, (error) => ((error as Error).message === "busy" ? 9000 : true)),
+    ).rejects.toThrow("elsewhere");
+    await passTime(8900);
+    expect(task).toHaveBeenCalledTimes(1);
+    await passTime(200);
+    expect(task).toHaveBeenCalledTimes(2);
+    const plain = vi.fn(async () => {
+      throw new DOMException("elsewhere", "AbortError");
+    });
+    await expect(attempt(plain, 5, signal)).rejects.toThrow("elsewhere");
+    expect(plain).toHaveBeenCalledTimes(1);
+    await passTime(60_000);
+    await done;
+  });
+
   it("neither starts nor repeats once it is stopped, also while there is no network", async () => {
     const controller = new AbortController();
     const task = vi.fn(async () => {
@@ -516,6 +581,11 @@ describe("sendWithProgress", () => {
     expect(Request.last.method).toBe("POST");
     Request.last.onerror?.();
     await expect(lost).rejects.toThrow("Failed to send");
+
+    // As when the browser leaves the page.
+    const left = sendWithProgress("/a", "body");
+    Request.last.abort();
+    await expect(left).rejects.toBeInstanceOf(TypeError);
 
     const controller = new AbortController();
     const stopped = sendWithProgress("/a", "body", { signal: controller.signal });

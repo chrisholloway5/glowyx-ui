@@ -2,7 +2,7 @@
  * What sends large things: a request that tells how far its body has gone, and tries that wait out a
  * lost network.
  */
-import { backoffDelay, wait } from "./retry.js";
+import { backoffDelay, type RetryOptions, wait } from "./retry.js";
 
 export interface SendWithProgressOptions {
   /** Ends the request, which then rejects with the signal's reason. */
@@ -43,13 +43,10 @@ export function sendWithProgress(
       end();
       resolve({ status: request.status, text: request.responseText });
     };
-    request.onerror = () => {
+    // The browser itself aborts it when the page is left.
+    request.onerror = request.onabort = () => {
       end();
-      reject(new TypeError("Failed to send"));
-    };
-    request.onabort = () => {
-      end();
-      reject(signal?.reason);
+      reject(signal?.aborted ? signal.reason : new TypeError("Failed to send"));
     };
     signal?.addEventListener("abort", stop, { once: true });
     request.send(body);
@@ -73,11 +70,13 @@ function back(signal: AbortSignal) {
   });
 }
 
-/** Tries with growing pauses. Time without a network uses up no try. */
+/** Tries with growing pauses, as `retry` does. Time without a network uses up no try. */
 export async function attempt<T>(
   task: () => Promise<T>,
   tries: number,
   signal: AbortSignal,
+  shouldRetry: RetryOptions["shouldRetry"] = (error) =>
+    (error as Error | undefined)?.name !== "AbortError",
 ): Promise<T> {
   for (let tried = 1; ; ) {
     signal.throwIfAborted();
@@ -88,7 +87,9 @@ export async function attempt<T>(
       signal.throwIfAborted();
       if (offline()) continue;
       if (tried > tries) throw error;
-      await wait(backoffDelay(tried), { signal });
+      const again = shouldRetry(error, tried);
+      if (again === false) throw error;
+      await wait(typeof again === "number" ? again : backoffDelay(tried), { signal });
       tried += 1;
     }
   }

@@ -29,7 +29,13 @@ const options: PropDocs<UseUploadOptions> = {
   tries: {
     type: "number",
     default: "4",
-    description: "How many more times to try a piece.",
+    description: "How many more times to try a piece, or begin and finish.",
+  },
+  shouldRetry: {
+    type: "(error, tried) => boolean | number",
+    default: "every error but an AbortError",
+    description:
+      "Whether to try again after this error. Say false for what can't get better, such as a file that is too large, and a number for the milliseconds that the server asks you to wait.",
   },
   rememberKey: {
     type: "string",
@@ -54,7 +60,7 @@ const rows: PropDocs<UseUploadReturn> = {
   resume: {
     type: "(id?, file?) => void",
     description:
-      "Goes on with one, or all that were paused or failed. file reads the same file anew.",
+      "Goes on with one, or all that were paused or failed. file reads the same file anew; hand another one to upload.",
   },
   cancel: {
     type: "(id?) => void",
@@ -86,12 +92,12 @@ export default {
     {
       id: "server",
       title: "What your server does",
-      text: "begin opens an upload and gives its id, or finds the one that id names and lists its pieces in have. send stores one piece, and must do no harm when the same piece comes twice. finish puts them together, and may be called again after a failure.",
+      text: "begin opens an upload and gives its id, or finds the one that id names and lists its pieces in have. When it no longer knows that id it opens a new one: an error would come back at each try. send stores one piece, and must do no harm when the same piece comes twice. finish puts them together, and may be called again after a failure.",
     },
     {
       id: "reload",
       title: "After a new load",
-      text: "A page can't keep a file. With rememberKey the id is stored, and when the person chooses the same file again (same name, size and date) begin gets that id and the upload goes on. A file that was changed since begins anew.",
+      text: "A page can't keep a file. With rememberKey the id is stored, and when the person chooses the same file again (same name, size and date) begin gets that id and the upload goes on. A file that was changed since begins anew. Until an upload has ended or was cancelled, its id, its tags and the file's name stay in this browser: put the account into the key where several people share one, and no signed address into the id.",
     },
     {
       id: "offline",
@@ -112,6 +118,7 @@ export default {
     "options.pieceSize": options.pieceSize,
     "options.atOnce": options.atOnce,
     "options.tries": options.tries,
+    "options.shouldRetry": options.shouldRetry,
     "options.rememberKey": options.rememberKey,
   },
   returns: {

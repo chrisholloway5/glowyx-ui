@@ -36,6 +36,11 @@ export interface UseUploadOptions {
   atOnce?: number | undefined;
   /** How many more times to try a piece that failed, with growing pauses. Default `4`. */
   tries?: number | undefined;
+  /**
+   * Whether to try again after this error, such as not when the file is too large for the server. A
+   * number is the pause in milliseconds. Default: after every error but an `AbortError`.
+   */
+  shouldRetry?: ((error: unknown, tried: number) => boolean | number) | undefined;
   /** Where the ids of unfinished uploads are stored, to go on after a new load. Default: nowhere. */
   rememberKey?: string | undefined;
 }
@@ -104,10 +109,13 @@ export function useUpload(options: UseUploadOptions): UseUploadReturn {
   };
 
   const run = async (job: Job, { signal, onProgress }: TaskRunContext) => {
-    const { begin, send, finish, atOnce = 3, tries = 4 } = latest.current.options;
+    const { atOnce = 3, tries = 4, shouldRetry } = latest.current.options;
+    // The functions are asked for anew each time: a token may run out while a large file is sent.
+    const attempting = <T>(task: (now: UseUploadOptions) => Promise<T>, ending: AbortSignal) =>
+      attempt(() => task(latest.current.options), tries, ending, shouldRetry);
     const { file, id } = job;
     const before = latest.current.stored.value[id];
-    const begun = await attempt(() => begin(file, { signal, id: before?.id }), tries, signal);
+    const begun = await attempting(({ begin }) => begin(file, { signal, id: before?.id }), signal);
     signal.throwIfAborted();
     const same = before?.id === begun.id ? before : undefined;
     const sent: Sent = {
@@ -155,24 +163,20 @@ export function useUpload(options: UseUploadOptions): UseUploadReturn {
     const work = async () => {
       for (let index = todo.shift(); index !== undefined; index = todo.shift()) {
         const at = index;
-        const answer = await attempt(
-          () => {
-            flying.set(at, 0);
-            return send({
-              id: sent.id,
-              piece: file.slice(at * size, at * size + bytes(at)),
-              index: at,
-              signal: stop.signal,
-              onProgress: (percent) => {
-                if (stop.signal.aborted || !flying.has(at)) return;
-                flying.set(at, (bytes(at) * Math.min(100, Math.max(0, percent))) / 100);
-                tell();
-              },
-            });
-          },
-          tries,
-          stop.signal,
-        );
+        const answer = await attempting(({ send }) => {
+          flying.set(at, 0);
+          return send({
+            id: sent.id,
+            piece: file.slice(at * size, at * size + bytes(at)),
+            index: at,
+            signal: stop.signal,
+            onProgress: (percent) => {
+              if (stop.signal.aborted || !flying.has(at)) return;
+              flying.set(at, (bytes(at) * Math.min(100, Math.max(0, percent))) / 100);
+              tell();
+            },
+          });
+        }, stop.signal);
         stop.signal.throwIfAborted();
         flying.delete(at);
         there += bytes(at);
@@ -190,7 +194,7 @@ export function useUpload(options: UseUploadOptions): UseUploadReturn {
       signal.removeEventListener("abort", pass);
     }
     const tags = Array.from({ length: count }, (_, i) => sent.tags[i] ?? undefined);
-    const result = await attempt(() => finish({ id: sent.id, tags, signal }), tries, signal);
+    const result = await attempting(({ finish }) => finish({ id: sent.id, tags, signal }), signal);
     forget(id);
     return result;
   };
