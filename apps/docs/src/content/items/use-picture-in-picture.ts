@@ -64,6 +64,11 @@ export default {
       text: "Browsers open the small window only while they handle a press or a key, and only once the video has something to show. Called while the page scrolls or from a timer, `enter()` gives `false`.",
     },
     {
+      id: "browsers",
+      title: "Browsers without it",
+      text: '`supported` stays `false` where a page has no say in it. A page in a frame of another site has it only when the frame allows it: `allow="picture-in-picture"`.',
+    },
+    {
       id: "one",
       title: "One at a time",
       text: "A browser has one such window. When another video takes it, or somebody closes it, `active` becomes `false` by itself. When the component goes or shows another video, this one is taken out of the window.",
