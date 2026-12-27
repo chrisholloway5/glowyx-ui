@@ -64,7 +64,7 @@ function read(bytes: Uint8Array): Node[] {
     let length = next();
     if (length > 127) {
       const count = length & 127;
-      if (count === 0 || count > 4) throw new Error("length");
+      if (count === 0) throw new Error("length");
       length = 0;
       for (let i = 0; i < count; i++) length = length * 256 + next();
     }

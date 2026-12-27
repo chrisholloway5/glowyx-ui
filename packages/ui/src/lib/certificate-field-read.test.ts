@@ -105,6 +105,7 @@ describe("readCertificate, with what no authority would give out", () => {
     ["a 61st second", der(0x17, "261231235960Z")],
     ["another time zone", der(0x17, "260101000000+0100")],
     ["a text", der(0x0c, "260101000000Z")],
+    ["a text with the whole year", der(0x0c, "20260101000000Z")],
   ])("takes %s for broken", (_, to) => {
     expect(readCertificate(odd({ to }))).toEqual({ error: "broken" });
   });
@@ -141,6 +142,25 @@ describe("readCertificate, with what no authority would give out", () => {
     expect(info(odd({ subject: der(0x0c, "می\u200Cخواهم") })).subject).toBe("می\u200Cخواهم");
   });
 
+  it("reads the five kinds of text that names come in, and takes another for no name", () => {
+    const named = (tag: number, text: string | number[]) =>
+      info(odd({ subject: der(tag, text) })).subject;
+    for (const tag of [0x0c, 0x13, 0x14, 0x16]) expect(named(tag, "Quiet Mill")).toBe("Quiet Mill");
+    expect(named(0x1e, [0, 0xd6, 0x20, 0xac])).toBe("Ö€");
+    expect(named(0x1c, "Quiet Mill")).toBe("");
+    expect(info(odd({ subject: [] })).subject).toBe("");
+  });
+
+  it("takes something of another kind in the place of a part for broken", () => {
+    const whole = [...bytesOf(odd())];
+    expect(readCertificate(pem([0x31, ...whole.slice(1)]))).toEqual({ error: "broken" });
+    const serial = [...bytesOf(odd({ serial: [0x55, 0x66] }))];
+    const at = serial.findIndex((byte, i) => byte === 0x55 && serial[i + 1] === 0x66);
+    expect(serial[at - 2]).toBe(2);
+    serial[at - 2] = 4;
+    expect(readCertificate(pem(serial))).toEqual({ error: "broken" });
+  });
+
   it("reads addresses of four and sixteen bytes, and leaves others out", () => {
     const six = [0x20, 1, 0x0d, 0xb8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1];
     const names = [
@@ -148,6 +168,9 @@ describe("readCertificate, with what no authority would give out", () => {
       der(0x87, six),
       der(0x87, [1, 2, 3, 4, 5]),
       der(0x87),
+      // An e-mail address and a page aren't names of a server.
+      der(0x81, "ana@example.com"),
+      der(0x86, "https://example.com"),
     ];
     expect(info(odd({ names })).names).toEqual(["192.0.2.1", "2001:db8:0:0:0:0:0:1"]);
   });
@@ -211,6 +234,10 @@ describe("matchKey", () => {
     const words = "Proc-Type: 4,ENCRYPTED\nDEK-Info: AES-256-CBC,00\n\n";
     const old = rsaKeyOne.replace("-----\n", `-----\n${words}`);
     expect(matchKey(rsaCertificate, old)).toBe("unknown");
+    // DSA, whose numbers stand where those of RSA do.
+    const numbers = Array.from({ length: 6 }, () => der(2, [9, 9, 9]));
+    const dsa = pem(der(0x30, ...numbers), ["DSA", "PRIVATE", "KEY"].join(" "));
+    expect(matchKey(rsaCertificate, dsa)).toBe("unknown");
   });
 
   it("never finds that nothing fits nothing", () => {
