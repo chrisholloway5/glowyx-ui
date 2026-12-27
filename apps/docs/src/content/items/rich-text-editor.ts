@@ -175,7 +175,7 @@ export default {
     {
       id: "as-you-type",
       title: "Formats as you type",
-      text: 'At the start of a line, "- " and "1. " begin a list, "## " and "### " a heading, "> " a quote, three backticks code and "--- " a divider. Stars around a word make it `**bold**` or `*italic*`. Undo gives the letters back.',
+      text: 'At the start of a line, "- " and "1. " begin a list, "## " and "### " a heading, "> " a quote, three backticks code and "--- " a divider. Two stars on each side of a word make it bold, and one makes it italic. Undo gives the letters back.',
     },
     {
       id: "pictures",
@@ -251,6 +251,8 @@ export default {
       },
     },
   ],
+  // The example keeps its text itself, as HTML.
+  panel: { controls: { RichTextEditor: { format: false, defaultValue: false } } },
   size: {
     limit: 9_000,
     why: "The whole binding to Lexical is ours, with pasting, pictures, keys, commands and what is spoken. Lexical itself comes on top, for the pages that have an editor.",
