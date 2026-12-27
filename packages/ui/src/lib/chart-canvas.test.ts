@@ -107,7 +107,36 @@ describe("drawPoints", () => {
       "fill red 1",
     ]);
     expect(drawImage).toHaveBeenCalledTimes(1000);
-    expect(drawImage.mock.calls[333]?.slice(1)).toEqual([133 - 12, 100 - 12]);
+    expect(drawImage.mock.calls[333]?.slice(5)).toEqual([133 - 12, 100 - 12, 24, 24]);
+  });
+
+  it("lays many looks beside each other, on sheets that a phone can still show", () => {
+    const { context } = recorder();
+    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(recorder().context);
+    const drawImage = vi.fn();
+    Object.assign(context, { canvas: document.createElement("canvas"), drawImage });
+    const points = Array.from({ length: 600 }, (_, i) => ({
+      x: 50,
+      y: 50,
+      series: 0,
+      size: i / 2,
+    }));
+    drawPoints(context, points, { size, styles: [blue], pixelRatio: 2 });
+    const taken = new Map<HTMLCanvasElement, number[][]>();
+    for (const [sheet, left, top, across, down] of drawImage.mock.calls) {
+      const others = taken.get(sheet) ?? [];
+      expect(left + across).toBeLessThanOrEqual(sheet.width);
+      expect(top + down).toBeLessThanOrEqual(sheet.height);
+      const isFree = ([x = 0, y = 0, w = 0, h = 0]) =>
+        x + w <= left || left + across <= x || y + h <= top || top + down <= y;
+      expect(others.every(isFree)).toBe(true);
+      taken.set(sheet, [...others, [left, top, across, down]]);
+    }
+    // The point without a size isn't drawn.
+    expect([...taken.values()].flat()).toHaveLength(599);
+    for (const { width, height } of taken.keys()) {
+      expect(Math.max(width, height)).toBeLessThanOrEqual(2048);
+    }
   });
 });
 

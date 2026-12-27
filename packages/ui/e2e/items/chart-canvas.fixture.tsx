@@ -58,8 +58,8 @@ function App() {
 
   return (
     <main>
-      <div id="theme" style={{ transition: "color 5s" }}>
-        <canvas ref={ref} style={{ display: "block", width: 400, height: 100 }} />
+      <div id="theme" style={{ transition: "color 5s", width: 400, height: 100 }}>
+        <canvas ref={ref} style={{ display: "block", width: "100%", height: "100%" }} />
       </div>
       <button type="button" onClick={measure}>
         Measure

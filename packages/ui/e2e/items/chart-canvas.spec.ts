@@ -59,8 +59,8 @@ test("follows its box to another size", async ({ page }) => {
   await open(page);
   const canvas = page.locator("canvas");
   await expect(canvas).toHaveAttribute("data-draws", /\d/);
-  await canvas.evaluate((el) => {
-    el.style.width = "200px";
+  await page.locator("#theme").evaluate((box) => {
+    box.style.width = "200px";
   });
   await expect
     .poll(() => canvas.evaluate((el: HTMLCanvasElement) => el.width / devicePixelRatio))

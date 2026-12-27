@@ -99,10 +99,53 @@ function paint(
   }
 }
 
-/** A picture of one point, and how many dots its middle is from its corner. */
-interface Stamp {
-  picture: HTMLCanvasElement;
+/** What several points have in common, drawn once: where it lies on its sheet, and how many dots its middle is from there. */
+interface Look {
+  style: CanvasPointStyle;
+  diameter: number;
   middle: number;
+  left: number;
+  top: number;
+  sheet: Sheet;
+}
+
+interface Sheet {
+  width: number;
+  height: number;
+  looks: Look[];
+  picture?: HTMLCanvasElement;
+}
+
+/** In dots, each way. A phone shows nothing of a canvas that is much larger. */
+const SHEET = 2048;
+
+/**
+ * Finds a place for each look beside the others, in rows on as few sheets as hold them. On a canvas of their own
+ * WebKit took ten times as long: it makes a new start for each picture that isn't the one before.
+ */
+function createSheets() {
+  const sheets: Sheet[] = [];
+  let [left, top, row] = [0, 0, 0];
+  return {
+    sheets,
+    add(style: CanvasPointStyle, diameter: number, middle: number): Look {
+      const side = 2 * middle;
+      let sheet = sheets.at(-1);
+      if (left > 0 && left + side > SHEET) [left, top, row] = [0, top + row, 0];
+      if (!sheet || (top > 0 && top + side > SHEET)) {
+        sheet = { width: 0, height: 0, looks: [] };
+        sheets.push(sheet);
+        [left, top, row] = [0, 0, 0];
+      }
+      const look = { style, diameter, middle, left, top, sheet };
+      sheet.looks.push(look);
+      left += side;
+      row = Math.max(row, side);
+      sheet.width = Math.max(sheet.width, left);
+      sheet.height = Math.max(sheet.height, top + row);
+      return look;
+    },
+  };
 }
 
 /**
@@ -118,27 +161,22 @@ export function drawPoints(
   context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
   context.clearRect(0, 0, width, height);
 
-  const stamps = points.length < MANY ? null : new Map<string, Stamp | null>();
-  const stampOf = (style: CanvasPointStyle, series: number, diameter: number): Stamp | null => {
+  const { sheets, add } = createSheets();
+  const looks = new Map<string, Look>();
+  const lookOf = (style: CanvasPointStyle, series: number, diameter: number): Look => {
     // To half a pixel, or a thousand bubbles would have a thousand looks.
     const rounded = Math.max(0.5, Math.round(diameter * 2) / 2);
     const key = `${series} ${rounded}`;
-    const known = stamps?.get(key);
-    if (known !== undefined) return known;
-    const picture = context.canvas.ownerDocument.createElement("canvas");
-    // Room for the edge and for corners that reach out of the box.
-    const middle = Math.ceil((rounded / 2 + 2) * pixelRatio);
-    picture.width = 2 * middle;
-    picture.height = 2 * middle;
-    const own = picture.getContext("2d");
-    const at = middle / pixelRatio;
-    if (own) paint(own, style, [at, at, rounded], pixelRatio, surface);
-    const stamp = own ? { picture, middle } : null;
-    stamps?.set(key, stamp);
-    return stamp;
+    let look = looks.get(key);
+    if (!look) {
+      // Room for the edge and for corners that reach out of the box.
+      look = add(style, rounded, Math.ceil((rounded / 2 + 2) * pixelRatio));
+      looks.set(key, look);
+    }
+    return look;
   };
 
-  if (stamps) context.setTransform(1, 0, 0, 1, 0, 0);
+  const seen: { at: readonly [x: number, y: number, diameter: number]; look: Look }[] = [];
   for (const point of points) {
     const style = styles[point.series];
     if (!style) continue;
@@ -150,18 +188,34 @@ export function drawPoints(
     if (!(x > -reach && x < width + reach && y > -reach && y < height + reach && diameter > 0)) {
       continue;
     }
-    const stamp = stamps && stampOf(style, point.series, diameter);
-    if (stamp) {
-      // On whole dots, or it would be blurred.
-      const { picture, middle } = stamp;
-      context.drawImage(
-        picture,
-        Math.round(x * pixelRatio) - middle,
-        Math.round(y * pixelRatio) - middle,
-      );
-    } else if (!stamps) paint(context, style, [x, y, diameter], pixelRatio, surface);
+    const at = [x, y, diameter] as const;
+    if (points.length < MANY) paint(context, style, at, pixelRatio, surface);
+    else seen.push({ at, look: lookOf(style, point.series, diameter) });
+  }
+
+  for (const sheet of sheets) {
+    const picture = context.canvas.ownerDocument.createElement("canvas");
+    picture.width = sheet.width;
+    picture.height = sheet.height;
+    const own = picture.getContext("2d");
+    if (!own) continue;
+    for (const { style, diameter, middle, left, top } of sheet.looks) {
+      const at = [(left + middle) / pixelRatio, (top + middle) / pixelRatio, diameter] as const;
+      paint(own, style, at, pixelRatio, surface);
+    }
+    sheet.picture = picture;
   }
   context.globalAlpha = 1;
+  context.setTransform(1, 0, 0, 1, 0, 0);
+  for (const { at, look } of seen) {
+    const { sheet, left, top, middle } = look;
+    if (!sheet.picture) continue;
+    const side = 2 * middle;
+    // On whole dots, or it would be blurred.
+    const x = Math.round(at[0] * pixelRatio) - middle;
+    const y = Math.round(at[1] * pixelRatio) - middle;
+    context.drawImage(sheet.picture, left, top, side, side, x, y, side, side);
+  }
 }
 
 interface Cells {
