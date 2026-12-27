@@ -395,7 +395,14 @@ export function SettingsBilling({
                   </span>
                 </p>
               ) : (
-                <Meter key={id} value={share} max={1} size="sm" getAriaValueText={() => text}>
+                <Meter
+                  key={id}
+                  value={share}
+                  max={1}
+                  size="sm"
+                  getAriaValueText={() => text}
+                  className="*:data-[slot=meter-header]:flex-wrap"
+                >
                   <MeterLabel>{label}</MeterLabel>
                   <MeterValue className="wrap-anywhere">{() => text}</MeterValue>
                 </Meter>
@@ -441,7 +448,7 @@ export function SettingsBilling({
                       suppressHydrationWarning
                       className={linkButton}
                     >
-                      <DownloadIcon aria-hidden="true" />
+                      <DownloadIcon aria-hidden="true" className="@max-[10rem]/rows:hidden" />
                       {labels.download}
                     </a>
                   </li>
@@ -493,11 +500,11 @@ function Method({ payment, next, labels, locale }: MethodProps) {
   }).format(new Date(`${expires}-01`));
   return (
     <>
-      <div className="flex min-w-0 items-center gap-3">
+      <div className="flex min-w-0 flex-wrap items-center gap-3">
         <span aria-hidden="true" className="shrink-0">
           <PaymentMark kind="card" size="lg" />
         </span>
-        <div className="min-w-0">
+        <div className="min-w-0 max-w-full flex-[1_1_9rem]">
           <p className="font-medium tabular-nums">{labels.card(brands[brand] ?? brand, last4)}</p>
           <p className="text-muted-foreground" suppressHydrationWarning>
             {labels.expires(month)}

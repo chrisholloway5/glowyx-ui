@@ -29,7 +29,7 @@ import {
   useMediaQuery,
 } from "glowyx-ui";
 import { CheckIcon, EllipsisIcon } from "lucide-react";
-import { createContext, type ReactNode, useContext, useState } from "react";
+import { createContext, Fragment, type ReactNode, useContext, useState } from "react";
 import type { Member, MemberRole, labels as ourLabels } from "./settings-members-data";
 import { type Reason, rolesFor, whyNoRemoval, whyNoRole } from "./settings-members-rules";
 
@@ -107,25 +107,24 @@ function Marks({ person }: { person: Member }) {
   );
 }
 
-/** Breaks before the "@" first, where there is little room. */
+/** Breaks before the "@" or a dot, where there is little room, and not before the last letter. */
 export function Email({ children }: { children: string }) {
-  const at = children.lastIndexOf("@");
-  return (
-    <>
-      {children.slice(0, at)}
-      <wbr />
-      {children.slice(at)}
-    </>
-  );
+  return children.split(/(?=[@.])/).map((part, index) => (
+    // biome-ignore lint/suspicious/noArrayIndexKey: the parts of an address never change places
+    <Fragment key={index}>
+      {index > 0 && <wbr />}
+      {part}
+    </Fragment>
+  ));
 }
 
 /** The first cell. On a phone the role stands here too. */
 export function PersonCell({ person }: { person: Member }) {
   const { roles, problems } = usePeople();
   return (
-    <span className="wrap-anywhere flex min-w-0 items-center gap-3 py-1 font-normal">
+    <span className="wrap-anywhere flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2 py-1 font-normal">
       <Picture {...person} />
-      <span className="flex min-w-0 flex-col items-start">
+      <span className="flex min-w-0 max-w-full flex-[1_1_8rem] flex-col items-start">
         <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 font-medium">
           {person.name} <Marks person={person} />
         </span>
@@ -344,7 +343,9 @@ export function PersonSheet(props: PersonSheetProps) {
             <Picture {...person} />
             <div className="flex min-w-0 flex-col items-start gap-0.5">
               <DrawerTitle>{person.name}</DrawerTitle>
-              <DrawerDescription>{person.email}</DrawerDescription>
+              <DrawerDescription>
+                <Email>{person.email}</Email>
+              </DrawerDescription>
               <Marks person={person} />
             </div>
           </div>

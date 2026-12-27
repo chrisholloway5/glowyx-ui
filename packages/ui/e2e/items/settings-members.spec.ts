@@ -72,9 +72,9 @@ test("breaks an address at its signs on a phone, and not before its last letter"
   const row = page.locator("[data-member=ada]");
   await expect(row).toContainText(email);
   const lines = await row.evaluate((element, address) => {
-    const place = [...element.querySelectorAll("span")].findLast(
-      ({ textContent }) => textContent === address,
-    );
+    const place = [...element.querySelectorAll("span")]
+      .reverse()
+      .find(({ textContent }) => textContent === address);
     const lines: string[] = [];
     let last = Number.NaN;
     const texts = document.createTreeWalker(place as Node, NodeFilter.SHOW_TEXT);

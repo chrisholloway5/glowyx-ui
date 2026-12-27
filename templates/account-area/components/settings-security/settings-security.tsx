@@ -279,7 +279,8 @@ export function SettingsSecurity({
                 key={row}
                 // Settings Shell leads to the second step by it. The others have panels of their own.
                 id={row === "secondStep" ? "second-step" : undefined}
-                className="flex min-w-0 items-start gap-4 py-4 first:pt-0 last:pb-0 @md/rows:items-center"
+                // With large text on a phone the words go below the icon.
+                className="flex min-w-0 flex-wrap items-start gap-x-4 gap-y-3 py-4 first:pt-0 last:pb-0 @md/rows:items-center"
               >
                 <span
                   aria-hidden="true"
@@ -287,7 +288,7 @@ export function SettingsSecurity({
                 >
                   {icons[row]}
                 </span>
-                <div className="flex min-w-0 flex-1 flex-col items-start gap-3 @md/rows:flex-row @md/rows:items-center">
+                <div className="flex min-w-0 max-w-full flex-[1_1_9rem] flex-col items-start gap-3 @md/rows:flex-row @md/rows:items-center">
                   <div className="min-w-0 max-w-full text-sm @md/rows:flex-1">
                     <p className="font-medium">{labels[row]}</p>
                     <p className="text-muted-foreground">{says}</p>
