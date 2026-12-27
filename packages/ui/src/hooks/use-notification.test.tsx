@@ -51,7 +51,7 @@ class FakeNotification {
 
 interface Registration {
   showNotification: (title: string, options?: NotificationOptions) => Promise<void>;
-  getNotifications: () => Promise<FakeNotification[]>;
+  getNotifications: (filter?: { tag?: string }) => Promise<FakeNotification[]>;
 }
 
 /** A worker that shows what the page could not, and knows its own messages. */
@@ -76,6 +76,12 @@ function setWorker(worker: { getRegistration: () => Promise<Registration | undef
     writable: true,
     value: worker,
   });
+}
+
+/** Leaves the window for another program, or comes back. The tab stays in sight. */
+function setFocus(next: boolean) {
+  vi.spyOn(document, "hasFocus").mockReturnValue(next);
+  act(() => void window.dispatchEvent(new Event(next ? "focus" : "blur")));
 }
 
 function setState(next: DocumentVisibilityState) {
@@ -108,6 +114,7 @@ describe("useNotification", () => {
     ask.mockClear();
     setWorker({ getRegistration: vi.fn(async () => undefined) });
     vi.stubGlobal("Notification", FakeNotification);
+    setFocus(true);
   });
   afterEach(() => {
     vi.unstubAllGlobals();
@@ -120,15 +127,15 @@ describe("useNotification", () => {
     expect(shown).toHaveLength(0);
   });
 
-  it("shows while the page is seen when onlyHidden is false", async () => {
-    const { result } = start({ onlyHidden: false });
+  it("shows while the page is seen when onlyAway is false", async () => {
+    const { result } = start({ onlyAway: false });
     await act(async () => expect(await result.current.notify("Export done")).toBe(true));
     expect(shown.map((item) => item.title)).toEqual(["Export done"]);
   });
 
   it("gives false without permission and does not ask for it", async () => {
     permission = "denied";
-    const { result } = start({ onlyHidden: false });
+    const { result } = start({ onlyAway: false });
     await act(async () => expect(await result.current.notify("Export done")).toBe(false));
     expect(shown).toHaveLength(0);
     expect(ask).not.toHaveBeenCalled();
@@ -136,7 +143,7 @@ describe("useNotification", () => {
 
   it("gives false where there is no Notification at all", async () => {
     vi.stubGlobal("Notification", undefined);
-    const { result } = start({ onlyHidden: false });
+    const { result } = start({ onlyAway: false });
     await act(async () => expect(await result.current.notify("Export done")).toBe(false));
   });
 
@@ -154,7 +161,6 @@ describe("useNotification", () => {
     expect(worker.registration.showNotification).toHaveBeenCalledWith("Export done", {
       body: "Ready",
       tag: "export",
-      silent: false,
     });
   });
 
@@ -341,7 +347,7 @@ describe("useNotification", () => {
       answer = result.current.notify("Done");
     });
     setState("visible");
-    rerender({ onlyHidden: false });
+    rerender({ onlyAway: false });
     await act(async () => {
       release(registration);
       expect(await answer).toBe(false);
@@ -352,18 +358,97 @@ describe("useNotification", () => {
     expect(registration.showNotification).toHaveBeenCalledOnce();
   });
 
-  it("leaves what is shown when the component is gone", async () => {
+  it("leaves what is shown when the component is gone, until the page is seen again", async () => {
     setState("hidden");
     const { result, unmount } = start();
     await act(async () => expect(await result.current.notify("Done", { tag: "job" })).toBe(true));
     unmount();
     expect(shown[0]?.closed).toBe(false);
+    setState("visible");
+    expect(shown[0]?.closed).toBe(true);
+  });
+
+  it("tells somebody in another program, and takes it back when they return to the window", async () => {
+    const { result } = start();
+    setFocus(false);
+    await act(async () => expect(await result.current.notify("Done")).toBe(true));
+    expect(shown[0]?.closed).toBe(false);
+    // The tab comes into sight, as when a window is moved. Nobody is in it yet.
+    setState("visible");
+    expect(shown[0]?.closed).toBe(false);
+    setFocus(true);
+    expect(shown[0]?.closed).toBe(true);
+    await act(async () => expect(await result.current.notify("Done again")).toBe(false));
+  });
+
+  it("listens to the page only while something is shown", async () => {
+    setState("hidden");
+    const { result } = start();
+    const add = vi.spyOn(window, "addEventListener");
+    const remove = vi.spyOn(window, "removeEventListener");
+    await act(async () => void (await result.current.notify("One")));
+    await act(async () => void (await result.current.notify("Two")));
+    expect(add.mock.calls.filter(([type]) => type === "focus")).toHaveLength(1);
+    act(() => shown[0]?.close());
+    expect(remove).not.toHaveBeenCalled();
+    act(() => result.current.clear());
+    expect(remove.mock.calls.filter(([type]) => type === "focus")).toHaveLength(1);
+  });
+
+  it("takes back what the worker is still about to show, and leaves the others", async () => {
+    broken = true;
+    const worker = makeWorker();
+    worker.registration.getNotifications = async (filter?: { tag?: string }) =>
+      shown.filter(({ tag }) => tag === filter?.tag);
+    setWorker(worker);
+    setState("hidden");
+    const { result } = start();
+    await act(async () => {
+      const both = [
+        result.current.notify("One", { tag: "job" }),
+        result.current.notify("Two", { tag: "other" }),
+      ];
+      // Read on another device in the meantime.
+      result.current.clear("job");
+      expect(await Promise.all(both)).toEqual([false, true]);
+    });
+    const left = new Set(shown.filter(({ closed }) => !closed));
+    expect([...left].map(({ title }) => title)).toEqual(["Two"]);
+  });
+
+  it("takes back by its tag, or all, what the worker has shown or is about to", async () => {
+    broken = true;
+    const worker = makeWorker();
+    setWorker(worker);
+    setState("hidden");
+    const { result } = start();
+    await act(async () => void (await result.current.notify("One", { tag: "job" })));
+    act(() => result.current.clear("other"));
+    expect(shown.at(-1)?.closed).toBe(false);
+    act(() => result.current.clear("job"));
+    expect(shown.at(-1)?.closed).toBe(true);
+    await act(async () => {
+      const two = result.current.notify("Two");
+      result.current.clear();
+      expect(await two).toBe(false);
+    });
+  });
+
+  it("hands on the picture, and asks for silence only when it is told to", async () => {
+    setState("hidden");
+    const { result } = start();
+    await act(async () => void (await result.current.notify("One")));
+    await act(async () => void (await result.current.notify("Two", { silent: true, icon: "/a" })));
+    expect(shown.map(({ options: { silent, icon } }) => [silent, icon])).toEqual([
+      [undefined, undefined],
+      [true, "/a"],
+    ]);
   });
 
   it("keeps notify and clear through a change of the options", () => {
     const { result, rerender } = start();
     const { notify, clear } = result.current;
-    rerender({ onlyHidden: false });
+    rerender({ onlyAway: false });
     expect(result.current.notify).toBe(notify);
     expect(result.current.clear).toBe(clear);
   });
