@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { fixture } from "../support.js";
+import { needs } from "./engines.js";
 
 const open = fixture("../items/audio-player.fixture");
 
@@ -10,7 +11,9 @@ const heightOf = async (page: Page, name: string) =>
 
 test("a recording that doesn't know its length shows the true one, from the start", async ({
   page,
+  browserName,
 }) => {
+  needs("a recorder", browserName);
   await open(page);
   // What the files say of themselves, each under its address.
   await page.evaluate(() => {
@@ -30,14 +33,15 @@ test("a recording that doesn't know its length shows the true one, from the star
   // A second and a half, or a little more on a full machine.
   await expect(recorded).toContainText(/0:00 \/ 0:0[1-4]/);
   await expect(recorded.getByRole("slider")).toBeEnabled();
-  // Or there would have been nothing to look for.
+  // Or there would have been nothing to look for. Firefox reads a recording to its end and finds the length itself.
   const lengths = await recorded
     .locator("audio")
     .evaluate(
       (audio: HTMLAudioElement) =>
         (window as unknown as { lengths: Record<string, number[]> }).lengths[audio.currentSrc],
     );
-  expect(lengths?.[0]).toBe(Number.POSITIVE_INFINITY);
+  if (browserName === "firefox") expect(lengths?.[0]).toBeGreaterThan(1);
+  else expect(lengths?.[0]).toBe(Number.POSITIVE_INFINITY);
   await recorded.getByRole("button", { name: "Play, Recorded" }).click();
   await expect(recorded.getByRole("button", { name: "Play again, Recorded" })).toBeVisible();
 });

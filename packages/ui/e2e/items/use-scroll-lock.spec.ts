@@ -1,9 +1,9 @@
 import { expect, type Page, test } from "@playwright/test";
 import { fixture } from "../support.js";
-import { needs, wideScrollbars } from "./engines.js";
+import { needs } from "./engines.js";
 import { fingersOn } from "./fingers.js";
 
-const open = fixture("../items/use-scroll-lock.fixture", `body{margin:0}${wideScrollbars}`);
+const open = fixture("../items/use-scroll-lock.fixture", "body{margin:0}");
 
 // Scrollbars that take up room, which the tests' browser hides by itself.
 test.use({ launchOptions: { ignoreDefaultArgs: ["--hide-scrollbars"] }, hasTouch: true });
@@ -26,7 +26,7 @@ async function moves(page: Page): Promise<boolean> {
 }
 
 test("holds the page where it is, without a step to the side", async ({ page, browserName }) => {
-  needs("scrollbars that take room", browserName);
+  needs("a place kept for a scrollbar", browserName);
   await open(page);
   await page.evaluate(() => scrollTo(0, 500));
   const before = await end(page);

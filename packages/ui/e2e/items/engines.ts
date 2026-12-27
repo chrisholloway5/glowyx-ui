@@ -20,6 +20,10 @@ const only = {
     ["chromium", "webkit"],
     "Playwright's Firefox hides all scrollbars when it has no window",
   ],
+  "a place kept for a scrollbar": [
+    ["chromium"],
+    "Firefox hides them all here, and WebKit on Linux keeps no place, also not for one that the page styles",
+  ],
   "a dropped folder": [["chromium"], "Only Chromium lets a test drop a folder"],
   "a passkey": [["chromium"], "Only Chromium has a key for tests, which no hand has to touch"],
   "a permission taken back": [
@@ -44,6 +48,7 @@ const only = {
   ],
   "a microphone": [["chromium", "firefox"], "Playwright's WebKit lets no page have a microphone"],
   "a camera": [["chromium", "firefox"], "Playwright's WebKit lets no page have a camera"],
+  "a recorder": [["chromium", "firefox"], "Playwright's WebKit has no MediaRecorder"],
   "two cameras": [["chromium"], "Only Chromium pretends to have two cameras"],
   "words read out": [["chromium"], "Only Chromium tells what it reads out"],
   "counts of layouts": [["chromium"], "Only Chromium counts its layouts for a test"],
