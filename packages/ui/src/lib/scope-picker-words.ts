@@ -7,6 +7,7 @@ const named = ({ name, below }: { name: string; below: boolean }) =>
 export const scopePickerWords: ScopePickerLabels = {
   sentence: (include, except, count) =>
     `${include.map(named).join(", ")}${except.length ? `, except ${except.map(({ name }) => name).join(", ")}` : ""}${count ? `: ${count}` : ""}`,
+  below: (name) => `all below ${name}`,
   none: "No unit chosen",
   unknown: "Unknown unit",
   expand: (name) => `Show the units below ${name}`,
@@ -15,5 +16,5 @@ export const scopePickerWords: ScopePickerLabels = {
   all: "This and all below",
   takeOut: "Take out",
   loading: "Loading",
-  retry: "Load again",
+  retry: "Couldn’t load the units. Try again",
 };

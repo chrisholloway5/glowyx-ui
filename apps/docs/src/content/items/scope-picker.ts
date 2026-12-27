@@ -40,7 +40,11 @@ const rows0: PropDocs<ScopePickerOwnProps<unknown>> = {
     default: '"field"',
     description: "A button that opens the units, or the units in the page.",
   },
-  name: { type: "string", description: "Posts the scope as JSON with a form." },
+  name: {
+    type: "string",
+    description: "Posts the scope as JSON with a form, and nothing without a unit.",
+  },
+  form: { type: "string", description: "The id of a form that isn't around it." },
   size: { type: '"sm" | "md" | "lg"', default: '"md"', description: "The space and the letters." },
   required: { type: "boolean", description: "The form needs a choice." },
   disabled: { type: "boolean", description: "Nothing can be changed or posted." },
@@ -62,6 +66,11 @@ const rows1: PropDocs<ScopePickerLabels> = {
     default: "Sales and all below, except Porto: 12 people",
     description: "What is chosen.",
   },
+  below: {
+    type: "(name) => string",
+    default: "all below Sales",
+    description: "A unit that is in without what is below it, in a larger one that is in.",
+  },
   none: { type: "string", default: "No unit chosen", description: "When nothing is chosen." },
   unknown: {
     type: "string",
@@ -80,8 +89,8 @@ const rows1: PropDocs<ScopePickerLabels> = {
   loading: { type: "string", default: "Loading", description: "While units are fetched." },
   retry: {
     type: "string",
-    default: "Load again",
-    description: "After that failed.",
+    default: "Couldn’t load the units. Try again",
+    description: "The button after that failed. It is read out too.",
   },
 };
 

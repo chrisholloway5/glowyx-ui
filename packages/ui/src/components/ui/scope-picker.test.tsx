@@ -4,13 +4,9 @@ import { createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
-import {
-  inScope,
-  type Scope,
-  ScopePicker,
-  type ScopePickerOwnProps,
-  tidyScope,
-} from "./scope-picker.js";
+import { inScope, type Scope, tidyScope } from "../../lib/scope-picker-rules.js";
+import { Field, FieldLabel } from "./field.js";
+import { ScopePicker, type ScopePickerOwnProps } from "./scope-picker.js";
 
 interface Unit {
   id: string;
@@ -59,37 +55,6 @@ describe("ScopePicker", () => {
     render(view({ defaultValue: all }));
     await userEvent.click(screen.getByRole("button", { name: "Show the units below Sales" }));
     await expectNoA11yViolations(document.body);
-  });
-
-  const except: Scope = {
-    include: [
-      { id: "a", below: true },
-      { id: "c", below: false },
-    ],
-    except: [{ id: "b", below: true }],
-  };
-  it.each([
-    [["a"], true],
-    [["a", "x"], true],
-    [["a", "b"], false],
-    [["a", "b", "y"], false],
-    [["a", "b", "c"], true],
-    [["a", "b", "c", "d"], false],
-    [["z"], false],
-  ])("inScope %j is %s", (path, is) => {
-    expect(inScope(except, path)).toBe(is);
-  });
-
-  it("takes out what another entry covers", () => {
-    const paths: Record<string, string[]> = { a: ["a"], x: ["a", "x"] };
-    const scope = {
-      include: [
-        { id: "a", below: true },
-        { id: "x", below: true },
-      ],
-      except: [],
-    };
-    expect(tidyScope(scope, (id) => paths[id]).include).toEqual([{ id: "a", below: true }]);
   });
 
   it("takes a unit out of all below, with a mixed box above, and says it", async () => {
@@ -159,7 +124,7 @@ describe("ScopePicker", () => {
     );
     const expand = screen.getByRole("button", { name: "Show the units below Sales" });
     await userEvent.click(expand);
-    await userEvent.click(await screen.findByRole("button", { name: "Load again" }));
+    await userEvent.click(await screen.findByRole("button", { name: /^Couldn’t load/ }));
     expect(expand).toHaveFocus();
   });
 
@@ -204,5 +169,124 @@ describe("ScopePicker", () => {
     await userEvent.click(screen.getByRole("button", { name: "Show the units below Sales" }));
     expect(loadChildren).not.toHaveBeenCalled();
     expect(screen.queryByText("Loading")).toBeNull();
+  });
+
+  const lazy = { nodes: [{ id: "s", name: "Sales" }], getChildren: () => undefined };
+  const whole: Scope = { include: [{ id: "co", below: true }], except: [] };
+
+  it("takes one unit alone out of a larger one, also before its units are loaded", async () => {
+    const onValueChange = vi.fn();
+    const user = userEvent.setup();
+    const loadChildren = () => new Promise<Unit[]>(() => {});
+    const units = [{ id: "co", name: "Company", units: [{ id: "sales", name: "Sales" }] }];
+    render(view({ nodes: units, loadChildren, defaultValue: whole, onValueChange }));
+    await user.click(screen.getByRole("button", { name: "Show the units below Company" }));
+    await pick(user, "Sales", "Only this one");
+    const last = onValueChange.mock.lastCall?.[0] as Scope;
+    expect(inScope(last, ["co", "sales"])).toBe(true);
+    expect(inScope(last, ["co", "sales", "one that comes later"])).toBe(false);
+    expect(inScope(last, ["co", "support"])).toBe(true);
+    expect(sentence()).toBe("Company and all below, except all below Sales");
+    expect(screen.getByRole("checkbox", { name: "Sales" })).toHaveAttribute(
+      "aria-checked",
+      "mixed",
+    );
+  });
+
+  it("asks once for units that are on their way", async () => {
+    const loadChildren = vi.fn(() => new Promise<Unit[]>(() => {}));
+    render(view({ ...lazy, loadChildren }));
+    const expand = screen.getByRole("button", { name: "Show the units below Sales" });
+    for (let i = 0; i < 3; i += 1) await userEvent.click(expand);
+    expect(loadChildren).toHaveBeenCalledTimes(1);
+  });
+
+  it("says aloud that units could not be loaded", async () => {
+    render(view({ ...lazy, loadChildren: () => Promise.reject(new Error()) }));
+    await userEvent.click(screen.getByRole("button", { name: "Show the units below Sales" }));
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent(/^Couldn’t load/));
+  });
+
+  it("says a count aloud after a change, and not when the page opens", async () => {
+    const count = vi.fn(() => 1);
+    render(view({ defaultValue: all, count }));
+    await waitFor(() => expect(sentence()).toBe("Sales and all below: 1 person"));
+    await act(() => new Promise((done) => setTimeout(done, 700)));
+    expect(screen.getByRole("status")).toBeEmptyDOMElement();
+    await userEvent.click(screen.getByRole("checkbox", { name: "Support" }));
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("1 person"));
+  });
+
+  it("has the name of its field, posts nothing without a unit, and takes the focus then", async () => {
+    render(
+      <form data-testid="form">
+        <Field name="scope">
+          <FieldLabel>Who sees it</FieldLabel>
+          {view({ variant: "field", required: true })}
+        </Field>
+        <button type="submit">Save</button>
+      </form>,
+    );
+    expect(screen.getByRole("group", { name: "Who sees it" })).toBeInTheDocument();
+    const form = screen.getByTestId<HTMLFormElement>("form");
+    expect([...new FormData(form).keys()]).toEqual([]);
+    act(() => document.querySelector<HTMLInputElement>("input[required]")?.focus());
+    expect(screen.getByRole("button", { name: "No unit chosen" })).toHaveFocus();
+  });
+
+  it("keeps the names of its boxes in a Field, which has one label for all", async () => {
+    render(
+      <Field name="scope">
+        <FieldLabel>Who sees it</FieldLabel>
+        {view({ required: true })}
+      </Field>,
+    );
+    const boxes = screen.getAllByRole("checkbox");
+    expect(boxes.map((box) => box.getAttribute("aria-labelledby"))).not.toContain(
+      screen.getByText("Who sees it").id,
+    );
+    expect(new Set(boxes.map(({ id }) => id)).size).toBe(boxes.length);
+    await userEvent.click(screen.getByRole("checkbox", { name: "Support" }));
+    expect(sentence()).toBe("Support and all below");
+  });
+
+  it("goes back to where it began when its form is reset", async () => {
+    render(
+      <form data-testid="form">
+        {view({ name: "scope", defaultValue: all })}
+        <button type="reset">Reset</button>
+      </form>,
+    );
+    await userEvent.click(screen.getByRole("checkbox", { name: "Sales" }));
+    expect(sentence()).toBe("No unit chosen");
+    await userEvent.click(screen.getByRole("button", { name: "Reset" }));
+    await waitFor(() => expect(sentence()).toBe("Sales and all below"));
+  });
+
+  it("can be read with the keyboard when it is read only, and not changed", async () => {
+    const onValueChange = vi.fn();
+    render(view({ readOnly: true, defaultValue: all, onValueChange }));
+    const box = screen.getByRole("checkbox", { name: "Sales" });
+    act(() => box.focus());
+    expect(box).toHaveFocus();
+    await userEvent.keyboard(" {Shift>}{F10}{/Shift}");
+    expect(onValueChange).not.toHaveBeenCalled();
+    expect(screen.queryByRole("menu")).toBeNull();
+  });
+
+  it("draws the ticked unit and what is above it, of five thousand", async () => {
+    const more = vi.fn((name: string) => `More for ${name}`);
+    const labels = { more };
+    const below = (id: string) =>
+      Array.from({ length: 70 }, (_, i) => ({ id: `${id}.${i}`, name: `Unit ${id}.${i}` }));
+    const big = below("x").map((unit) => ({ ...unit, units: below(unit.id) }));
+    render(view({ nodes: [{ id: "all", name: "All", units: big }], labels }));
+    await userEvent.click(screen.getByRole("button", { name: "Show the units below All" }));
+    await userEvent.click(screen.getByRole("button", { name: "Show the units below Unit x.3" }));
+    more.mockClear();
+    await userEvent.click(screen.getByRole("checkbox", { name: "Unit x.3.5" }));
+    expect(new Set(more.mock.calls.map(([name]) => name))).toEqual(
+      new Set(["All", "Unit x.3", "Unit x.3.5"]),
+    );
   });
 });

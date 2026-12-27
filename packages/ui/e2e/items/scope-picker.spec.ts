@@ -24,3 +24,20 @@ test("is chosen with the keyboard in its popover, which fits a phone", {
   await page.keyboard.press("Escape");
   await expect(page.locator("[data-slot=popover-trigger]")).toBeFocused();
 });
+
+test("says at its field that a unit is missing", { tag: "@engines" }, async ({ page }) => {
+  await open(page, "InForm");
+  await page.getByText("Who sees it").click();
+  const trigger = page.getByRole("group", { name: "Who sees it" }).getByRole("button");
+  await expect(trigger).toBeFocused();
+  await page.getByRole("button", { name: "Save" }).press("Enter");
+  await expect(trigger).toBeFocused();
+  await expect(page.getByText("Choose a unit")).toBeVisible();
+  await trigger.press("Enter");
+  await page.getByRole("checkbox", { name: "Sales" }).press("Space");
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "Save" }).press("Enter");
+  await expect(page.getByTestId("sent")).toHaveText(
+    '{"include":[{"id":"sales","below":true}],"except":[]}',
+  );
+});

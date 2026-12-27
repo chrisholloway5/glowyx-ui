@@ -1,73 +1,42 @@
 "use client";
 
+import { Field as BaseField } from "@base-ui/react/field";
 import { cn } from "cn";
 import { ChevronRightIcon, EllipsisIcon } from "lucide-react";
 import {
   type ForwardedRef,
   forwardRef,
+  type KeyboardEvent,
+  memo,
   type ReactElement,
+  type ReactNode,
   type RefAttributes,
   useEffect,
   useId,
+  useMemo,
   useRef,
   useState,
 } from "react";
 import { useAnnounce } from "../../hooks/use-announce.js";
-import { useControllableState } from "../../hooks/use-controllable-state.js";
+import { useFormReset, useResetValue } from "../../hooks/use-form-reset.js";
 import { useFormatLocale } from "../../hooks/use-format-locale.js";
+import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
+import {
+  changeScope,
+  differsBelow,
+  inScope,
+  nameScope,
+  type Scope,
+  tidyScope,
+} from "../../lib/scope-picker-rules.js";
 import { scopePickerWords } from "../../lib/scope-picker-words.js";
 import { Button } from "./button.js";
 import { Checkbox } from "./checkbox.js";
+import { FormValue } from "./form-value.js";
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "./menu.js";
 import { Popover, PopoverContent, PopoverTrigger } from "./popover.js";
-
-export interface ScopeEntry {
-  id: string;
-  /** With all below it, also later ones. */
-  below: boolean;
-}
-
-export interface Scope {
-  include: readonly ScopeEntry[];
-  except: readonly ScopeEntry[];
-}
-
-/**
- * Whether the unit at the end of `path`, the ids from the top down to it, is in the scope. The
- * nearest entry that speaks of it decides.
- */
-export function inScope(scope: Scope, path: readonly string[]): boolean {
-  for (let index = path.length - 1; index >= 0; index -= 1) {
-    const speaks = ({ id, below }: ScopeEntry) =>
-      id === path[index] && (below || index === path.length - 1);
-    if (scope.except.some(speaks)) return false;
-    if (scope.include.some(speaks)) return true;
-  }
-  return false;
-}
-
-/** Takes out what another entry covers already. `pathOf` gives the ids from the top, if it is known. */
-export function tidyScope(
-  scope: Scope,
-  pathOf: (id: string) => readonly string[] | undefined,
-): Scope {
-  let tidy = scope;
-  for (const list of ["except", "include"] as const) {
-    for (const entry of scope[list]) {
-      const path = pathOf(entry.id);
-      if (!path) continue;
-      const without = { ...tidy, [list]: tidy[list].filter((one) => one !== entry) };
-      // The unit itself and whatever comes below it later: neither may change.
-      const changes = [path, [...path, ""]].some(
-        (at) => inScope(without, at) !== inScope(tidy, at),
-      );
-      if (!changes) tidy = without;
-    }
-  }
-  return tidy;
-}
 
 export interface ScopePickerLabels {
   /** Default "Sales and all below, except Porto: 214 people". */
@@ -76,6 +45,8 @@ export interface ScopePickerLabels {
     except: readonly { name: string; below: boolean }[],
     count: string | null,
   ) => string;
+  /** A unit of which only what is below it is left out. Default "all below Sales". */
+  below: (name: string) => string;
   /** With no unit chosen. Default "No unit chosen". */
   none: string;
   /** Default "Unknown unit". */
@@ -92,7 +63,7 @@ export interface ScopePickerLabels {
   takeOut: string;
   /** Default "Loading". */
   loading: string;
-  /** Default "Couldn't load the units. Try again". */
+  /** Default "Couldn’t load the units. Try again". */
   retry: string;
 }
 
@@ -110,14 +81,16 @@ export interface ScopePickerOwnProps<Node> {
   onValueChange?: ((value: Scope) => void) | undefined;
   /** How many people or things the scope holds. */
   count?: ((scope: Scope, signal: AbortSignal) => Promise<number> | number) | undefined;
-  /** Default the number with "people". */
+  /** Default "214 people". */
   countLabel?: ((count: number) => string) | undefined;
   /** Stands for all units. Default `"The whole company"`. */
   everyoneLabel?: string | undefined;
   /** A field that opens the units, or the units in the page. Default `"field"`. */
   variant?: "field" | "inline" | undefined;
-  /** The name in a form, which gets the scope as JSON. */
+  /** The name in a form, which gets the scope as JSON, and nothing without a unit. */
   name?: string | undefined;
+  /** The id of a form that isn't around it. */
+  form?: string | undefined;
   /** Default `"md"`. */
   size?: "sm" | "md" | "lg" | undefined;
   /** Holds the form back without a unit. Default `false`. */
@@ -134,9 +107,9 @@ export interface ScopePickerOwnProps<Node> {
 export type ScopePickerProps<Node = unknown> = ScopePickerOwnProps<Node> &
   Omit<PartProps<"div">, keyof ScopePickerOwnProps<Node> | "children">;
 
+const contentsOnly = (props: { children?: ReactNode }) => <>{props.children}</>;
 const empty: Scope = { include: [], except: [] };
-const without = (list: readonly ScopeEntry[], ids: ReadonlySet<string>) =>
-  list.filter(({ id }) => !ids.has(id));
+const sameScope = (a: Scope, b: Scope) => JSON.stringify(a) === JSON.stringify(b);
 
 interface Tree {
   id: (node: unknown) => string;
@@ -145,27 +118,119 @@ interface Tree {
   load: ((node: unknown) => Promise<readonly unknown[]>) | undefined;
   loaded: ReadonlyMap<string, readonly unknown[]>;
   setLoaded: (id: string, nodes: readonly unknown[]) => void;
+  announce: (text: string) => void;
   scope: Scope;
   change: (scope: Scope) => void;
-  fixed: boolean;
+  disabled: boolean;
+  readOnly: boolean;
   say: ScopePickerLabels;
 }
 
-/** The ids of a unit and of all that are known below it. */
-function idsOf(tree: Tree, node: unknown): string[] {
-  const id = tree.id(node);
-  const below = tree.children(node) ?? tree.loaded.get(id) ?? [];
-  return [id, ...below.flatMap((child) => idsOf(tree, child))];
-}
+/** The units right below one, as far as they are known. */
+const unitsBelow = (tree: Tree, node: unknown) =>
+  tree.children(node) ?? tree.loaded.get(tree.id(node));
 
-/** Whether something known below differs from the unit itself. */
-function mixed(tree: Tree, node: unknown, path: readonly string[], on: boolean): boolean {
-  const below = tree.children(node) ?? tree.loaded.get(tree.id(node)) ?? [];
-  return below.some((child) => {
-    const at = [...path, tree.id(child)];
-    return inScope(tree.scope, at) !== on || mixed(tree, child, at, on);
-  });
-}
+/** The ids of a unit and of all that are known below it. */
+const idsOf = (tree: Tree, node: unknown): string[] => [
+  tree.id(node),
+  ...(unitsBelow(tree, node) ?? []).flatMap((child) => idsOf(tree, child)),
+];
+
+/**
+ * The row of a unit. It is the costly part, and is drawn again only when something in it changes:
+ * what it is given is text and yes or no, and functions that stay the same.
+ */
+const Row = memo(function Row({
+  name,
+  checked,
+  open,
+  disabled,
+  readOnly,
+  say,
+  toggle,
+  set,
+}: {
+  name: string;
+  checked: boolean | "mixed";
+  /** `null` where nothing is below. */
+  open: boolean | null;
+  disabled: boolean;
+  readOnly: boolean;
+  say: ScopePickerLabels;
+  toggle: () => void;
+  set: (wanted: "all" | "only" | "out") => void;
+}) {
+  const [menu, setMenu] = useState(false);
+  const fixed = disabled || readOnly;
+  return (
+    <div data-slot="scope-picker-row" className="flex min-w-0 items-center gap-1">
+      {open !== null ? (
+        <Button
+          variant="ghost"
+          size="sm"
+          className="size-6 shrink-0 px-0"
+          aria-expanded={open}
+          aria-label={say.expand(name)}
+          onClick={toggle}
+        >
+          <ChevronRightIcon
+            data-slot="scope-picker-icon"
+            aria-hidden="true"
+            className={cn("size-4", open ? "rotate-90" : "rtl:-scale-x-100")}
+          />
+        </Button>
+      ) : (
+        <span data-slot="scope-picker-gap" className="size-6" />
+      )}
+      <label
+        data-slot="scope-picker-choice"
+        className="flex min-h-6 min-w-0 flex-1 items-center gap-2"
+      >
+        {/* In a Field, Base UI gives every checkbox the Field's own label. This keeps them to the group. */}
+        <BaseField.Root render={contentsOnly}>
+          <Checkbox
+            checked={checked === true}
+            indeterminate={checked === "mixed"}
+            disabled={disabled}
+            readOnly={readOnly}
+            onCheckedChange={() => set(checked === true ? "out" : "all")}
+            onKeyDown={(event: KeyboardEvent) => {
+              const asksMenu =
+                event.key === "ContextMenu" || (event.shiftKey && event.key === "F10");
+              if (fixed || !asksMenu) return;
+              event.preventDefault();
+              setMenu(true);
+            }}
+          />
+        </BaseField.Root>
+        <span data-slot="scope-picker-name" className="wrap-anywhere min-w-0">
+          <bdi>{name}</bdi>
+        </span>
+      </label>
+      {!fixed && (
+        <Menu open={menu} onOpenChange={setMenu}>
+          <MenuTrigger
+            render={
+              <Button
+                variant="ghost"
+                size="sm"
+                className="size-6 shrink-0 px-0"
+                aria-label={say.more(name)}
+              />
+            }
+          >
+            <EllipsisIcon data-slot="scope-picker-icon" aria-hidden="true" className="size-4" />
+          </MenuTrigger>
+          <MenuContent>
+            <MenuItem onClick={() => set("only")}>{say.only}</MenuItem>
+            <MenuItem onClick={() => set("all")}>{say.all}</MenuItem>
+            <MenuItem onClick={() => set("out")}>{say.takeOut}</MenuItem>
+          </MenuContent>
+        </Menu>
+      )}
+    </div>
+  );
+});
 
 function Unit({ tree, node, above }: { tree: Tree; node: unknown; above: readonly string[] }) {
   const id = tree.id(node);
@@ -173,46 +238,37 @@ function Unit({ tree, node, above }: { tree: Tree; node: unknown; above: readonl
   const path = [...above, id];
   const [open, setOpen] = useState(false);
   const [state, setState] = useState<"loading" | "failed" | null>(null);
-  const [menu, setMenu] = useState(false);
-  const known = tree.children(node) ?? tree.loaded.get(id);
+  const known = unitsBelow(tree, node);
   const expands = known ? known.length > 0 : tree.load !== undefined;
   const on = inScope(tree.scope, path);
-  const some = mixed(tree, node, path, on);
+  const some =
+    (expands && inScope(tree.scope, [...path, ""]) !== on) ||
+    differsBelow(tree.scope, path, on, node, tree.id, (one) => unitsBelow(tree, one));
   const { say, scope } = tree;
 
   function load() {
-    if (known || !tree.load) return;
+    if (known || !tree.load || state === "loading") return;
     setState("loading");
+    tree.announce(say.loading);
     tree.load(node).then(
       (nodes) => {
         tree.setLoaded(id, nodes);
         setState(null);
       },
-      () => setState("failed"),
+      () => {
+        setState("failed");
+        tree.announce(say.retry);
+      },
     );
   }
+  const toggle = useStableCallback(() => {
+    setOpen(!open);
+    if (!open) load();
+  });
 
-  /** The entries without this unit and what is below it, then with what is asked. */
-  function set(wanted: "all" | "only" | "out") {
-    const ids = new Set(idsOf(tree, node));
-    let next: Scope = { include: without(scope.include, ids), except: without(scope.except, ids) };
-    if (wanted === "out") {
-      if (inScope(next, path)) next = { ...next, except: [...next.except, { id, below: true }] };
-    } else if (wanted === "all") {
-      if (!inScope(next, path) || !inScope(next, [...path, ""])) {
-        next = { ...next, include: [...next.include, { id, below: true }] };
-      }
-    } else {
-      if (!inScope(next, path))
-        next = { ...next, include: [...next.include, { id, below: false }] };
-      // Covered from above: what is below goes out.
-      if (inScope(next, [...path, ""])) {
-        const out = (known ?? []).map((child) => ({ id: tree.id(child), below: true }));
-        next = { ...next, except: [...next.except, ...out] };
-      }
-    }
-    tree.change(next);
-  }
+  const set = useStableCallback((wanted: "all" | "only" | "out") => {
+    tree.change(changeScope(scope, path, idsOf(tree, node), wanted));
+  });
 
   return (
     <li
@@ -220,69 +276,16 @@ function Unit({ tree, node, above }: { tree: Tree; node: unknown; above: readonl
       data-state={some ? "mixed" : on ? "on" : "off"}
       className="flex min-w-0 flex-col"
     >
-      <div data-slot="scope-picker-row" className="flex min-w-0 items-center gap-1">
-        {expands ? (
-          <Button
-            variant="ghost"
-            size="sm"
-            className="size-6 shrink-0 px-0"
-            aria-expanded={open}
-            aria-label={say.expand(name)}
-            onClick={() => {
-              setOpen(!open);
-              if (!open) load();
-            }}
-          >
-            <ChevronRightIcon
-              data-slot="scope-picker-icon"
-              aria-hidden="true"
-              className={cn("size-4", open ? "rotate-90" : "rtl:-scale-x-100")}
-            />
-          </Button>
-        ) : (
-          <span data-slot="scope-picker-gap" className="size-6" />
-        )}
-        <label
-          data-slot="scope-picker-choice"
-          className="flex min-h-6 min-w-0 flex-1 items-center gap-2"
-        >
-          <Checkbox
-            checked={on && !some}
-            indeterminate={some}
-            disabled={tree.fixed}
-            onCheckedChange={() => set(on && !some ? "out" : "all")}
-            onKeyDown={(event) => {
-              if (event.key !== "ContextMenu" && !(event.shiftKey && event.key === "F10")) return;
-              event.preventDefault();
-              setMenu(true);
-            }}
-          />
-          <span data-slot="scope-picker-name" className="wrap-anywhere min-w-0">
-            <bdi>{name}</bdi>
-          </span>
-        </label>
-        {!tree.fixed && (
-          <Menu open={menu} onOpenChange={setMenu}>
-            <MenuTrigger
-              render={
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="size-6 shrink-0 px-0"
-                  aria-label={say.more(name)}
-                />
-              }
-            >
-              <EllipsisIcon data-slot="scope-picker-icon" aria-hidden="true" className="size-4" />
-            </MenuTrigger>
-            <MenuContent>
-              <MenuItem onClick={() => set("only")}>{say.only}</MenuItem>
-              <MenuItem onClick={() => set("all")}>{say.all}</MenuItem>
-              <MenuItem onClick={() => set("out")}>{say.takeOut}</MenuItem>
-            </MenuContent>
-          </Menu>
-        )}
-      </div>
+      <Row
+        name={name}
+        checked={some ? "mixed" : on}
+        open={expands ? open : null}
+        disabled={tree.disabled}
+        readOnly={tree.readOnly}
+        say={say}
+        toggle={toggle}
+        set={set}
+      />
       {open && state === "loading" && (
         <span data-slot="scope-picker-loading" className="ps-8 text-muted-foreground">
           {say.loading}
@@ -329,6 +332,7 @@ const Picker = forwardRef<HTMLElement, ScopePickerProps>(function ScopePicker(
     everyoneLabel = "The whole company",
     variant = "field",
     name,
+    form,
     size = "md",
     required = false,
     disabled = false,
@@ -336,18 +340,23 @@ const Picker = forwardRef<HTMLElement, ScopePickerProps>(function ScopePicker(
     locale: given,
     labels,
     className,
+    "aria-label": title,
+    "aria-labelledby": titledBy,
+    "aria-describedby": describedBy,
     ...props
   },
-  ref,
+  forwardedRef,
 ) {
-  const say = { ...scopePickerWords, ...labels };
+  const say = useMemo(() => ({ ...scopePickerWords, ...labels }), [labels]);
   const id = useId();
-  const [scope, setScope] = useControllableState<Scope, never[]>({
-    value,
-    defaultValue,
-    onValueChange: onValueChange as ((value: Scope) => void) | undefined,
-    name: "value",
-  });
+  const root = useRef<HTMLElement>(null);
+  const { key: resets, ref: resetRef } = useFormReset(root);
+  const ref = useMergedRefs(resetRef, forwardedRef);
+  const [scope, setOwn] = useResetValue(resets, value, defaultValue, sameScope);
+  const setScope = (next: Scope) => {
+    setOwn(next);
+    onValueChange?.(next);
+  };
   const [loaded, setLoaded] = useState<ReadonlyMap<string, readonly unknown[]>>(new Map());
 
   // Every unit that is known, with the ids from the top down to it.
@@ -362,7 +371,8 @@ const Picker = forwardRef<HTMLElement, ScopePickerProps>(function ScopePicker(
   };
   walk(nodes, []);
 
-  const tree: Tree = {
+  const { announce, region } = useAnnounce({ delay: 600 });
+  const treeOf = (isDisabled: boolean): Tree => ({
     id: getId,
     label: getLabel,
     children: getChildren,
@@ -371,22 +381,27 @@ const Picker = forwardRef<HTMLElement, ScopePickerProps>(function ScopePicker(
     setLoaded: (unit, list) => setLoaded((last) => new Map(last).set(unit, list)),
     scope,
     change: (next) => setScope(tidyScope(next, (unit) => known.get(unit)?.path)),
-    fixed: disabled || readOnly,
+    disabled: isDisabled,
+    readOnly,
+    announce,
     say,
-  };
+  });
 
   // The number of the scope that is shown now, and of no earlier one.
   const posted = JSON.stringify(scope);
   const [counted, setCounted] = useState<{ of: string; count: number } | null>(null);
-  const { announce, region } = useAnnounce({ delay: 600 });
   const locale = useFormatLocale(given);
   const label = (n: number) =>
-    countLabel?.(n) ?? `${new Intl.NumberFormat(locale).format(n)} people`;
+    countLabel?.(n) ??
+    `${new Intl.NumberFormat(locale).format(n)} ${n === 1 ? "person" : "people"}`;
+  const told = useRef<string | null>(posted);
   const ask = useStableCallback(async (signal: AbortSignal) => {
     const found = await count?.(scope, signal);
     if (found === undefined || signal.aborted) return;
     setCounted({ of: posted, count: found });
-    announce(label(found));
+    // What stands there from the start is nobody's doing, and is read with the page.
+    if (told.current !== posted) announce(label(found));
+    told.current = null;
   });
   const counts = count !== undefined;
   // biome-ignore lint/correctness/useExhaustiveDependencies: each scope is counted anew
@@ -397,8 +412,6 @@ const Picker = forwardRef<HTMLElement, ScopePickerProps>(function ScopePicker(
     return () => controller.abort();
   }, [posted, counts, ask]);
 
-  const names = (list: readonly ScopeEntry[]) =>
-    list.map(({ id: unit, below }) => ({ name: known.get(unit)?.name ?? say.unknown, below }));
   const whole =
     nodes.length > 0 &&
     scope.except.length === 0 &&
@@ -409,69 +422,93 @@ const Picker = forwardRef<HTMLElement, ScopePickerProps>(function ScopePicker(
       ? say.none
       : whole
         ? `${everyoneLabel}${amount ? `: ${amount}` : ""}`
-        : say.sentence(names(scope.include), names(scope.except), amount);
+        : say.sentence(
+            ...nameScope(scope, (unit) => known.get(unit)?.name ?? say.unknown, say.below),
+            amount,
+          );
 
-  const units = (
-    <ul data-slot="scope-picker-units" className="m-0 flex list-none flex-col gap-1 p-0">
-      {nodes.map((node) => (
-        <Unit key={getId(node)} tree={tree} node={node} above={[]} />
-      ))}
-    </ul>
-  );
-  const field = useRef<HTMLInputElement>(null);
+  // What takes the focus when nothing is chosen, or when the label is pressed.
+  const [focusRef] = useState(() => ({
+    get current() {
+      return (
+        root.current?.querySelector<HTMLElement>("[data-slot=popover-trigger], [role=checkbox]") ??
+        null
+      );
+    },
+  }));
+  const units = (isDisabled: boolean) => {
+    const tree = treeOf(isDisabled);
+    return (
+      <ul data-slot="scope-picker-units" className="m-0 flex list-none flex-col gap-1 p-0">
+        {nodes.map((node) => (
+          <Unit key={getId(node)} tree={tree} node={node} above={[]} />
+        ))}
+      </ul>
+    );
+  };
 
   return usePart(
     "div",
     "scope-picker",
-    cn("relative flex w-full min-w-0 flex-col text-foreground", sizes[size], className),
+    cn("relative w-full min-w-0 text-foreground", className),
     {
       ...props,
       children: (
         <>
           {region}
-          {variant === "field" ? (
-            <Popover>
-              <PopoverTrigger
-                render={
-                  <Button
-                    variant="outline"
-                    className="wrap-anywhere h-auto min-h-10 w-full justify-start whitespace-normal py-2 text-start"
-                  />
-                }
-                disabled={disabled}
-                aria-describedby={`${id}-sentence`}
-              >
-                {sentence}
-              </PopoverTrigger>
-              <PopoverContent className="max-h-80 overflow-y-auto">{units}</PopoverContent>
-            </Popover>
-          ) : (
-            units
-          )}
-          <p
-            id={`${id}-sentence`}
-            data-slot="scope-picker-sentence"
-            className={cn(
-              "wrap-anywhere m-0 text-muted-foreground",
-              variant === "field" && "sr-only",
-            )}
+          <FormValue
+            value={scope.include.length > 0 ? posted : null}
+            {...{ name, form, required, disabled, readOnly, focusRef }}
           >
-            {sentence}
-          </p>
-          {(name !== undefined || required) && (
-            <input
-              ref={field}
-              data-slot="scope-picker-input"
-              className="sr-only bottom-0"
-              tabIndex={-1}
-              aria-hidden="true"
-              name={name}
-              required={required}
-              disabled={disabled}
-              value={required && scope.include.length === 0 ? "" : posted}
-              onChange={() => {}}
-            />
-          )}
+            {(field) => (
+              // biome-ignore lint/a11y/useSemanticElements: a fieldset takes its name from a legend only
+              <div
+                role="group"
+                data-slot="scope-picker-body"
+                aria-label={title}
+                aria-labelledby={titledBy ?? (title ? undefined : field["aria-labelledby"])}
+                aria-describedby={
+                  [variant === "inline" && `${id}-sentence`, describedBy, field["aria-describedby"]]
+                    .filter(Boolean)
+                    .join(" ") || undefined
+                }
+                className={cn("flex min-w-0 flex-col", sizes[size])}
+                onFocus={field.onFocus}
+                onBlur={field.onBlur}
+              >
+                {variant === "field" ? (
+                  <Popover>
+                    <PopoverTrigger
+                      render={
+                        <Button
+                          variant="outline"
+                          className="wrap-anywhere h-auto min-h-10 w-full justify-start whitespace-normal py-2 text-start data-invalid:border-destructive"
+                        />
+                      }
+                      disabled={field.disabled}
+                      data-invalid={field.invalid ? "" : undefined}
+                    >
+                      <span data-slot="scope-picker-sentence">{sentence}</span>
+                    </PopoverTrigger>
+                    <PopoverContent className="max-h-80 overflow-y-auto">
+                      {units(field.disabled)}
+                    </PopoverContent>
+                  </Popover>
+                ) : (
+                  <>
+                    {units(field.disabled)}
+                    <p
+                      id={`${id}-sentence`}
+                      data-slot="scope-picker-sentence"
+                      className="wrap-anywhere m-0 text-muted-foreground"
+                    >
+                      {sentence}
+                    </p>
+                  </>
+                )}
+              </div>
+            )}
+          </FormValue>
         </>
       ),
     },
