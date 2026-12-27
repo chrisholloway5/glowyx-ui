@@ -384,14 +384,15 @@ describe("RightsTable", () => {
     rerender(
       chain({ groups: [{ ...plans, rights: plans.rights.filter((r) => r.id !== "delete") }] }),
     );
-    expect(at()).toMatch(/^Editor, /);
+    // The one that has come to its place, not the first of all.
+    expect(at()).toMatch(/^Editor, Copy plans/);
     rerender(
       chain({
         roles: roles.filter((r) => r.id !== "editor"),
         groups: [{ ...plans, rights: plans.rights.filter((r) => r.id !== "delete") }],
       }),
     );
-    expect(document.body).not.toHaveFocus();
+    expect(at()).toMatch(/^Owner, Copy plans/);
   });
 
   it("keeps the focus when the last right goes", () => {
@@ -486,6 +487,16 @@ describe("RightsTable", () => {
     expect(screen.queryByRole("menuitemradio", { name: "Allowed" })).toBeNull();
   });
 
+  it("doesn't open the menu again when the right that had gone comes back", async () => {
+    const { rerender } = render(chain());
+    fireEvent.contextMenu(cell(/^Editor, Delete plans/));
+    await screen.findByRole("menu");
+    rerender(chain({ groups: [] }));
+    await vi.waitFor(() => expect(screen.queryByRole("menu")).not.toBeInTheDocument());
+    rerender(chain());
+    expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+  });
+
   it("a press after a filter doesn't change another", async () => {
     const onValueChange = vi.fn();
     render(chain({ onValueChange }));
@@ -535,6 +546,17 @@ describe("RightsTable", () => {
     render(chain());
     fireEvent.keyDown(cell(/^Member, See plans/), { key: "ContextMenu" });
     expect(fireEvent.contextMenu(await screen.findByRole("menu"))).toBe(false);
+  });
+
+  it("says a choice once an app that answers late has taken it", async () => {
+    const { container, rerender } = render(chain({ value: given }));
+    fireEvent.click(cell(/^Member, See plans/));
+    rerender(chain({ value: given, className: "waiting" }));
+    rerender(chain({ value: { member: { see: "deny" } } }));
+    await act(() => new Promise((done) => setTimeout(done, 700)));
+    expect(container.querySelector("[data-slot=announcer]")).toHaveTextContent(
+      /^Member, See plans: denied/,
+    );
   });
 
   it("says a choice only once, and not one that others have made since", async () => {

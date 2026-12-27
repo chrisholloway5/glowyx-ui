@@ -170,6 +170,7 @@ export const RightsTable = forwardRef<HTMLDivElement, RightsTableProps>(function
   const rowNow =
     shown[at.row]?.id === at.right ? at.row : shown.findIndex((right) => right.id === at.right);
   const columnNow = columns.findIndex((role) => role.id === at.role);
+  // It moves the focus, and the cell that gets it says where somebody stands.
   const grid = useGridCells({
     rowCount: shown.length,
     columnCount: columns.length,
@@ -177,7 +178,6 @@ export const RightsTable = forwardRef<HTMLDivElement, RightsTableProps>(function
       row: rowNow < 0 ? at.row : rowNow,
       column: columnNow < 0 ? at.column : columnNow,
     },
-    onActiveChange: ({ row, column }) => stand(row, column),
   });
 
   const choose = (role: RightsRole, right: string, state: RightState) => {
@@ -217,7 +217,7 @@ export const RightsTable = forwardRef<HTMLDivElement, RightsTableProps>(function
     role: open(menu.role),
     right: shown.find((right) => right.id === menu.right),
   };
-  if (menu?.open && !(asked?.role && asked.right)) setMenu({ ...menu, open: false });
+  if (menu?.open && !(asked?.role && asked.right)) setMenu(null);
 
   // The last cell, the choice of a role and the filter can go while the focus is in them.
   useFocusHandover(

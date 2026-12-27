@@ -88,9 +88,15 @@ test("opens one menu for the menu key, also when the key lets go", async ({ page
       if (!event.defaultPrevented) document.title = "a second menu";
     });
   });
-  await page.getByRole("button", { name: /^Role 1, See plans/ }).focus();
+  const cell = page.getByRole("button", { name: /^Role 2, Book room 3:/ });
+  await cell.focus();
   await page.keyboard.press("ContextMenu", { delay: 200 });
-  await expect(page.getByRole("menu")).toHaveCount(1);
+  const menu = page.getByRole("menu");
+  await expect(menu).toHaveCount(1);
+  // At the cell it is about.
+  const [from, to] = [await cell.boundingBox(), await menu.boundingBox()];
+  expect(Math.abs((to?.x ?? 0) - (from?.x ?? 999))).toBeLessThan(12);
+  expect((to?.y ?? 0) - (from?.y ?? 999)).toBeGreaterThan(0);
   expect(await page.title()).not.toBe("a second menu");
 });
 
