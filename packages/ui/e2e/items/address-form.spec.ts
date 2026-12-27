@@ -104,6 +104,23 @@ test("on a phone they stand below each other, and nothing scrolls sideways", asy
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
 
+test("at 200 % text on a phone the words for a second line break, and the form keeps its width", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await openPage(page);
+  await page.addStyleTag({ content: "html { font-size: 200%; }" });
+  const more = page.locator("[data-slot=address-form-add-line]");
+  await expect(more).toBeVisible();
+  const { left, right } = await more.evaluate((element) =>
+    element.getBoundingClientRect().toJSON(),
+  );
+  expect(left).toBeGreaterThanOrEqual(0);
+  expect(right).toBeLessThanOrEqual(320);
+  const form = page.locator("form").first();
+  expect(await form.evaluate((it) => it.scrollWidth - it.clientWidth)).toBe(0);
+});
+
 test("the press that leaves a strange postcode still meets its button", {
   tag: "@engines",
 }, async ({ page }) => {

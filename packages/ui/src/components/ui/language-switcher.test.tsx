@@ -404,6 +404,20 @@ describe("the offer", () => {
     expect(await screen.findByRole("button", { name: "English" })).toBeInTheDocument();
   });
 
+  it("follows them there and back, also when they change while the offer is switched on", async () => {
+    prefer("da");
+    const { rerender } = render(<Switcher languages={languages} value="de" />);
+    prefer("en");
+    rerender(<Switcher languages={languages} value="de" suggest />);
+    expect(await screen.findByRole("button", { name: "English" })).toBeInTheDocument();
+    prefer("da");
+    act(() => {
+      window.dispatchEvent(new Event("languagechange"));
+    });
+    expect(await screen.findByRole("button", { name: "Dansk" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "English" })).toBeNull();
+  });
+
   for (const saveAs of [undefined, "shop-language"]) {
     it(`takes a no, ${saveAs ? "for good" : "until the tab is closed"}`, async () => {
       prefer("de");

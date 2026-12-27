@@ -39,6 +39,9 @@ createRoot(document.getElementById("root") as HTMLElement).render(
   >
     <City label="Plain" />
     <City label="Completes" mode="both" />
+    <Autocomplete items={cities}>
+      <AutocompleteInput aria-label="Search" type="search" showClear />
+    </Autocomplete>
     <div style={{ marginTop: "auto" }}>
       <City label="Bottom" />
     </div>

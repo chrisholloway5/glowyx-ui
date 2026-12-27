@@ -248,7 +248,8 @@ export function SettingsBilling({
                 ? labels.replacedSoon
                 : labels.replaced
         }
-        isMain={from === "notice"}
+        // Paying it now is the shorter way out, where there is a page for it.
+        isMain={from === "notice" && !hrefs.pay}
         {...{ isSample, labels }}
       >
         {words}
@@ -274,7 +275,14 @@ export function SettingsBilling({
           <CalloutContent suppressHydrationWarning>
             {labels.failedText(failed.reason, until && day(until))}
           </CalloutContent>
-          <CalloutActions>{replace(labels.replace, "notice")}</CalloutActions>
+          <CalloutActions>
+            {hrefs.pay && (
+              <a href={hrefs.pay} className={cn(buttonVariants({ size: "sm" }), breaks)}>
+                {labels.pay(money(failed.amount))}
+              </a>
+            )}
+            {replace(labels.replace, "notice")}
+          </CalloutActions>
         </Callout>
       )}
       {status === "ending" && until && (
@@ -330,14 +338,20 @@ export function SettingsBilling({
             {isKept && (isSample ? labels.sample : labels.isKept)}
           </InlineMessage>
         </SettingsPanelBody>
-        <SettingsPanelFooter>
-          <a href={hrefs.seats} className={linkButton}>
-            {labels.changeSeats}
-          </a>
-          <a href={hrefs.plan} className={linkButton}>
-            {labels.changePlan}
-          </a>
-        </SettingsPanelFooter>
+        {(hrefs.seats || hrefs.plan) && (
+          <SettingsPanelFooter>
+            {hrefs.seats && (
+              <a href={hrefs.seats} className={linkButton}>
+                {labels.changeSeats}
+              </a>
+            )}
+            {hrefs.plan && (
+              <a href={hrefs.plan} className={linkButton}>
+                {labels.changePlan}
+              </a>
+            )}
+          </SettingsPanelFooter>
+        )}
       </SettingsPanel>
 
       <div className="@container min-w-0">
@@ -381,7 +395,14 @@ export function SettingsBilling({
                   </span>
                 </p>
               ) : (
-                <Meter key={id} value={share} max={1} size="sm" getAriaValueText={() => text}>
+                <Meter
+                  key={id}
+                  value={share}
+                  max={1}
+                  size="sm"
+                  getAriaValueText={() => text}
+                  className="*:data-[slot=meter-header]:flex-wrap"
+                >
                   <MeterLabel>{label}</MeterLabel>
                   <MeterValue className="wrap-anywhere">{() => text}</MeterValue>
                 </Meter>
@@ -427,7 +448,7 @@ export function SettingsBilling({
                       suppressHydrationWarning
                       className={linkButton}
                     >
-                      <DownloadIcon aria-hidden="true" />
+                      <DownloadIcon aria-hidden="true" className="@max-[10rem]/rows:hidden" />
                       {labels.download}
                     </a>
                   </li>
@@ -441,7 +462,7 @@ export function SettingsBilling({
         </SettingsPanelBody>
       </SettingsPanel>
 
-      {(status === "active" || status === "trial" || status === "failed") && (
+      {hrefs.cancel && (status === "active" || status === "trial" || status === "failed") && (
         <p className="px-1 text-pretty text-sm leading-6" suppressHydrationWarning>
           {/* Neither a trial nor a payment that is missing is paid until any day. */}
           {labels.cancelText(next && status === "active" ? day(next.date) : undefined)}{" "}
@@ -479,11 +500,11 @@ function Method({ payment, next, labels, locale }: MethodProps) {
   }).format(new Date(`${expires}-01`));
   return (
     <>
-      <div className="flex min-w-0 items-center gap-3">
+      <div className="flex min-w-0 flex-wrap items-center gap-3">
         <span aria-hidden="true" className="shrink-0">
           <PaymentMark kind="card" size="lg" />
         </span>
-        <div className="min-w-0">
+        <div className="min-w-0 max-w-full flex-[1_1_9rem]">
           <p className="font-medium tabular-nums">{labels.card(brands[brand] ?? brand, last4)}</p>
           <p className="text-muted-foreground" suppressHydrationWarning>
             {labels.expires(month)}

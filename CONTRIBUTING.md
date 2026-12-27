@@ -1,6 +1,6 @@
 # Contributing to Glowyx UI
 
-Thanks for wanting to help! Glowyx UI is a free, open-source React component library. Every component ships two ways: as an npm package and as copy-paste source through the shadcn CLI.
+Thanks for wanting to help! Glowyx UI is a React component library. Its source is open to read, and free for non-commercial use. Every component ships two ways: as an npm package and as copy-paste source through the shadcn CLI.
 
 **Code contributions are welcome.** Please [open or find an issue first](#making-a-change) so we can agree on the approach, and follow the steps under "Making a change". Ideas, component requests and feedback on the design help just as much. The [roadmap](ROADMAP.md) shows what is planned.
 
@@ -98,6 +98,7 @@ A class such as `[&>svg]:size-4` styles what somebody puts into a component. Wri
 | `[:where(&>*)]:block` | `[:where(&)>*]:block` | The component in brackets of its own, or a browser tries the class on every element |
 | `[&>*+*]:mt-2` | `[&>:where(:not(:first-child))]:mt-2` | Nothing after a `+` or `~` that could be anything. After them, name a class or a tag that is rare on a page. A `div` isn't, and neither is a `data-slot` |
 | `[&>tr:last-child>*]:border-0` | `[&>tr:last-child>:where(td,th)]:border-0` | The same goes for what stands behind a place |
+| `divide-y`, `space-y-2` | `[&>:where(:not(:last-child))]:border-b`, `gap-2` | Tailwind writes these two so that a browser styles a page again as soon as a menu is put behind it |
 | `[&[style*=color]>p]:mt-0` | a class or a data attribute | An inline style can change in every frame |
 | `[:where(&)>*]:mt-2`, `space-y-2` | `[:where(&)>:not(br)]:mt-2`, `gap-2` | A margin, a padding or a line needs the weight of one element, which `:not(br)` gives. The reset wins over less, and any class of the app's still wins over this |
 
@@ -108,7 +109,7 @@ A class such as `[&>svg]:size-4` styles what somebody puts into a component. Wri
 1. **Open or find an issue first** for anything bigger than a typo, so we can agree on the approach before you put in the work.
 2. Fork the repo and create a branch: `git checkout -b feat/tooltip-delay`.
 3. Make your change with tests. For a new component, chart, effect, animated icon, hook, section, theme or font, follow [Adding a piece](docs/adding-a-piece.md): `npm run new` writes its files, `npm run item` checks it alone, and no list is edited by hand. For a new drawing in the icon set, follow [Drawing icons](docs/icons.md), and for a whole site to start from, [Adding a whole template](docs/adding-a-template.md).
-4. Add a changeset: run `npx changeset` and describe the change for the people who use the library. Choose `patch` for a fix and `minor` for anything new. **Before 1.0, a breaking change is `minor` too, never `major`**; start its text with "Breaking:". Skip this if the change is only to the docs, the tests or CI.
+4. Add a changeset: run `npx changeset` and describe the change for the people who use the library. Choose `patch` for a fix and `minor` for anything new. A breaking change is `major`, and waits for the next first number: ask in the issue first, and start its text with "Breaking:". Skip this if the change is only to the docs, the tests or CI.
 5. Open a pull request and fill in the template. CI must be green. It checks the pieces that your change touches, and every piece when shared code changed. The page of the run says which, and [Architecture](https://github.com/chrisholloway5/glowyx-ui/wiki/Architecture#what-ci-checks) says how it chooses. To run the same on your machine:
 
    ```bash
@@ -140,4 +141,6 @@ Please **don't** open a public issue. See [SECURITY.md](SECURITY.md).
 
 ## Licence
 
-By contributing, you agree that your contributions will be licensed under the [MIT License](LICENSE).
+Glowyx UI is under the [PolyForm Noncommercial License](LICENSE), and [commercial licences](https://glowyx-ui.com/docs/pricing/) are sold beside it.
+
+By contributing, you confirm that the work is your own, and you give Progressive Robot Ltd, which owns the project, the lasting right to use it, to change it and to publish it under this licence and any other, commercial ones included, without payment. You keep the copyright in your work.

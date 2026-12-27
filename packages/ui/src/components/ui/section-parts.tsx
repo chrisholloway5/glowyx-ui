@@ -40,7 +40,7 @@ const onPrimary = [
   "[--glowyx-section-brand:var(--primary)] [--glowyx-section-ink:var(--primary-foreground)]",
   "*:[--background:var(--glowyx-section-brand)] *:[--foreground:var(--glowyx-section-ink)]",
   "*:[--card:var(--glowyx-section-brand)] *:[--card-foreground:var(--glowyx-section-ink)]",
-  "*:[--primary:var(--glowyx-section-ink)] *:[--primary-foreground:var(--glowyx-section-brand)] *:[--primary-hover:initial]",
+  "*:[--primary:var(--glowyx-section-ink)] *:[--primary-foreground:var(--glowyx-section-brand)] *:[--primary-hover:initial] *:[--primary-active:initial]",
   "*:[--secondary:color-mix(in_oklab,var(--glowyx-section-ink)_10%,var(--glowyx-section-brand))] *:[--secondary-foreground:var(--glowyx-section-ink)]",
   "*:[--muted:color-mix(in_oklab,var(--glowyx-section-ink)_10%,var(--glowyx-section-brand))] *:[--muted-foreground:var(--glowyx-section-ink)]",
   "*:[--accent:color-mix(in_oklab,var(--glowyx-section-ink)_10%,var(--glowyx-section-brand))] *:[--accent-foreground:var(--glowyx-section-ink)]",

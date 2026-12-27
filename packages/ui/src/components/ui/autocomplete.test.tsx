@@ -1,8 +1,9 @@
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef, useState } from "react";
+import { createRef, type ReactElement, StrictMode, useState } from "react";
+import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import {
   Autocomplete,
@@ -44,6 +45,17 @@ function City({ input, children, highlightMatch, ...props }: Props) {
         </AutocompleteList>
       </AutocompleteContent>
     </Autocomplete>
+  );
+}
+
+/** Its owner keeps the text, and shows it. */
+function Kept() {
+  const [city, setCity] = useState("");
+  return (
+    <>
+      <City value={city} onValueChange={setCity} />
+      <output>{city}</output>
+    </>
   );
 }
 
@@ -457,5 +469,61 @@ describe("Autocomplete that completes", () => {
     expect(field().value.toLowerCase()).toBe("lis");
     await userEvent.keyboard("{Escape}");
     expect(field()).toHaveValue("");
+  });
+});
+
+describe("Autocomplete in a page that a server sent", () => {
+  /** As people see it before the page's script has come, and what it does when that is there. */
+  function sent(page: ReactElement) {
+    const root = document.createElement("div");
+    root.innerHTML = renderToString(page);
+    document.body.append(root);
+    onTestFinished(() => root.remove());
+    return () => act(async () => void hydrateRoot(root, page));
+  }
+
+  it("keeps what was typed before React woke the page, and tells the app once", async () => {
+    const onValueChange = vi.fn();
+    const wake = sent(
+      <StrictMode>
+        <City onValueChange={onValueChange}>
+          <AutocompleteEmpty>Nothing</AutocompleteEmpty>
+        </City>
+      </StrictMode>,
+    );
+    field().value = "lis";
+    await wake();
+    expect(field()).toHaveValue("lis");
+    expect(onValueChange).toHaveBeenCalledTimes(1);
+    expect(onValueChange.mock.calls[0]?.[0]).toBe("lis");
+    expect(onValueChange.mock.calls[0]?.[1]).toMatchObject({ reason: "input-change" });
+    field().focus();
+    await userEvent.keyboard("{ArrowDown}");
+    expect(await screen.findAllByRole("option")).toHaveLength(1);
+  });
+
+  it("hands it to an app that keeps the text itself", async () => {
+    const wake = sent(<Kept />);
+    field().value = "lis";
+    await wake();
+    expect(field()).toHaveValue("lis");
+    expect(screen.getByText("lis", { selector: "output" })).toBeVisible();
+  });
+
+  it("completes only what is typed from then on", async () => {
+    const wake = sent(<City mode="both" />);
+    field().value = "li";
+    await wake();
+    expect(field()).toHaveValue("li");
+    await userEvent.type(field(), "s");
+    expect(field()).toHaveValue("Lisbon");
+  });
+
+  it("says nothing when nobody has typed", async () => {
+    const onValueChange = vi.fn();
+    const wake = sent(<City defaultValue="Bern" onValueChange={onValueChange} />);
+    await wake();
+    expect(field()).toHaveValue("Bern");
+    expect(onValueChange).not.toHaveBeenCalled();
   });
 });

@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { sourceUrl } from "../content/site.ts";
-import { type CodeForm, codeFile } from "./code/code-file";
+import { type CodeForm, codeFile, copiedFile } from "./code/code-file";
 import { CodeFiles } from "./code/code-files";
 
 export interface BlockFile {
@@ -52,7 +52,7 @@ export function BlockFiles({
         const path = `apps/docs/src/blocks/${id}/${name}`;
         const title = form === "copied" ? `components/${id}/${name}` : name;
         return {
-          file: codeFile(form === "copied" ? title : path, form),
+          file: form === "copied" ? copiedFile(id, title) : codeFile(id, path),
           title,
           source: sourceUrl(path),
           lines: linesOf(code),

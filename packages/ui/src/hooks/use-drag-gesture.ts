@@ -24,6 +24,11 @@ export interface DragGestureFrame {
 export interface UseDragGestureOptions {
   /** The way it goes. A finger that goes across it scrolls the page. Default `"x"`. */
   axis?: "x" | "y" | "both" | undefined;
+  /**
+   * What a finger or a pen does: `"drag"` as a mouse does, or `"scroll"` as if this weren't here, for an
+   * element that scrolls: a mouse keeps its scrollbar then, too. Default `"drag"`.
+   */
+  touch?: "drag" | "scroll" | undefined;
   /** How far a press has to move to become a drag, in px. Less is a click. Default `6`. */
   threshold?: number | undefined;
   /** Leaves the element to clicks and to scrolling. A drag that is going on is broken off. Default `false`. */
@@ -51,6 +56,13 @@ const fields = "input,textarea,select,[contenteditable]:not([contenteditable=fal
 /** What a finger may still do. Two fingers always make the page larger. */
 const scrolling = { x: "pan-y ", y: "pan-x ", both: "" };
 
+/** Whether a press is on the scrollbar of a box, which the browser drags, or on its border. */
+const isOnScrollbar = (element: HTMLElement, { target, offsetX, offsetY }: PointerEvent) =>
+  target === element &&
+  // What stands in a line of text has no size of this kind, and no scrollbar.
+  element.clientWidth > 0 &&
+  (offsetX < 0 || offsetX >= element.clientWidth || offsetY >= element.clientHeight);
+
 /**
  * Follows a drag by mouse, pen or finger: a swipe, a throw, a pull. It tells a drag from a click and
  * from scrolling, and knows how fast it was let go. It never renders, and the element has
@@ -63,7 +75,7 @@ export function useDragGesture(
   ref: RefObject<HTMLElement | null>,
   options: UseDragGestureOptions,
 ): void {
-  const { axis = "x", disabled = false } = options;
+  const { axis = "x", touch = "drag", disabled = false } = options;
   const latest = useRef(options);
   /** Whether the component has gone, and nobody wants to hear of the drag any more. */
   const gone = useRef(false);
@@ -260,6 +272,8 @@ export function useDragGesture(
         // A new press has a click of its own.
         forget();
         if (event.button !== 0 || !event.isPrimary) return;
+        if (touch === "scroll" && (event.pointerType !== "mouse" || isOnScrollbar(element, event)))
+          return;
         // This opens the menu of the right button there.
         if (event.ctrlKey && isApple()) return;
         const field = (event.composedPath()[0] as Element).closest?.(fields);
@@ -270,7 +284,7 @@ export function useDragGesture(
       };
 
       const before = style.touchAction;
-      style.touchAction = `${scrolling[axis]}pinch-zoom`;
+      if (touch === "drag") style.touchAction = `${scrolling[axis]}pinch-zoom`;
       element.addEventListener("pointerdown", press);
       return () => {
         element.removeEventListener("pointerdown", press);
@@ -279,7 +293,7 @@ export function useDragGesture(
         if (gone.current) forget();
       };
     },
-    [axis, disabled],
+    [axis, touch, disabled],
   );
   useAttach(ref, attach);
 }

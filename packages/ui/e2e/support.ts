@@ -1,6 +1,8 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { type Locator, type Page, test } from "@playwright/test";
+import { compile } from "@tailwindcss/node";
+import { Scanner } from "@tailwindcss/oxide";
 import { build, type Rolldown } from "vite";
 import { checkReact, reactAlias } from "./react.ts";
 
@@ -69,6 +71,22 @@ export function computedColor(page: Page, color: string): Promise<string> {
   }, color);
 }
 
+/** What an app with Tailwind of its own gets from glowyx-ui/theme.css, and for the classes it writes. */
+export async function withTailwind(classes: string[] = []): Promise<string> {
+  const input = '@import "tailwindcss" source(none);@import "glowyx-ui/theme.css";';
+  const compiler = await compile(input, { base: join(here, ".."), onDependency: () => {} });
+  return compiler.build([...new Scanner({ sources: compiler.sources }).scan(), ...classes]);
+}
+
+/** Takes styles.css from the page of a fixture, and the app's own styles, for those of an app with Tailwind. */
+export const wear = (page: Page, tailwind: string) =>
+  page.evaluate((css) => {
+    const [ours, apps] = document.querySelectorAll("style");
+    if (!ours || !apps) throw new Error("not the page of support.ts");
+    ours.textContent = css;
+    apps.textContent = "";
+  }, tailwind);
+
 export interface PageOptions {
   /** Puts the `dark` class on the html element. */
   dark?: boolean;
@@ -76,6 +94,8 @@ export interface PageOptions {
   dir?: "ltr" | "rtl";
   /** The page's own CSS, loaded after the library's. */
   host?: string;
+  /** The library's CSS, in place of styles.css: what `withTailwind` gives. */
+  library?: string;
 }
 
 /**
@@ -92,10 +112,13 @@ export function fixture(name: string, app = "") {
     styles = readFileSync(join(here, "..", "dist", "styles.css"), "utf8");
     script = await bundle(name);
   });
-  return async (page: Page, { dark = false, dir = "ltr", host = "" }: PageOptions = {}) => {
+  return async (
+    page: Page,
+    { dark = false, dir = "ltr", host = "", library = styles }: PageOptions = {},
+  ) => {
     await page.setContent(
       `<!doctype html><html dir="${dir}" class="${dark ? "dark" : ""}"><head>` +
-        `<style>${styles}</style><style>${app}${host}</style></head>` +
+        `<style>${library}</style><style>${app}${host}</style></head>` +
         `<body style="font-family: Georgia, 'Liberation Serif', serif"><div id="root"></div></body></html>`,
     );
     await page.addScriptTag({ content: script });

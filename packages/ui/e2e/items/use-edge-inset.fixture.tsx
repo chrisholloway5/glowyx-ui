@@ -473,3 +473,81 @@ export const SearchInBar = () => (
     {lines}
   </>
 );
+
+const pressable = (
+  <>
+    <button type="button">First</button>
+    {field}
+    <button type="button">Last</button>
+  </>
+);
+/** Bars that have left when somebody has scrolled down. */
+export const LeavesNavbar = () => (
+  <>
+    <Navbar hideOnScroll>{pressable}</Navbar>
+    {lines}
+  </>
+);
+export const LeavesFloating = () => (
+  <>
+    <Navbar variant="floating" hideOnScroll>
+      {pressable}
+    </Navbar>
+    {lines}
+  </>
+);
+export const LeavesShell = () => (
+  <AppShell>
+    <AppShellHeader hideOnScroll>{pressable}</AppShellHeader>
+    <AppShellBody>
+      <AppShellMain>{lines}</AppShellMain>
+    </AppShellBody>
+  </AppShell>
+);
+export const LeavesTop = () => (
+  <>
+    <StickyBar hideOnScroll>{pressable}</StickyBar>
+    {lines}
+  </>
+);
+export const LeavesBottom = () => (
+  <>
+    {lines}
+    <StickyBar edge="bottom" hideOnScroll>
+      {pressable}
+    </StickyBar>
+  </>
+);
+export const LeavesNav = () => (
+  <>
+    {lines}
+    <BottomNav aria-label="Main" hideFrom={null} hideOnScroll>
+      {["First", "Last"].map((name) => (
+        <BottomNavItem
+          key={name}
+          value={name}
+          label={name}
+          icon={<svg aria-hidden="true" viewBox="0 0 24 24" />}
+        />
+      ))}
+    </BottomNav>
+  </>
+);
+/** Bars that stick only once somebody has come to their section. */
+export const Further = () => (
+  <>
+    <section style={{ paddingTop: 300 }}>
+      <StickyBar edge="bottom">
+        <input aria-label="Above" />
+      </StickyBar>
+    </section>
+    <div style={{ height: 1500 }} />
+    <button type="button">Between</button>
+    <div style={{ height: 1500 }} />
+    <section style={{ paddingBottom: 1500 }}>
+      <StickyBar>
+        <input aria-label="Below" />
+      </StickyBar>
+    </section>
+  </>
+);

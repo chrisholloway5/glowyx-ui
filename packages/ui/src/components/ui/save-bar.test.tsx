@@ -169,6 +169,10 @@ describe("SaveBar", () => {
     const press = () => fireEvent.keyDown(document.body, { key: "s", code: "KeyS", ctrlKey: true });
     // `false`: somebody has prevented what the browser does.
     expect(press()).toBe(false);
+    // The S of a Russian keyboard.
+    const russian = { key: "ы", code: "KeyS" };
+    expect(fireEvent.keyDown(document.body, { ...russian, ctrlKey: true })).toBe(false);
+    expect(fireEvent.keyDown(document.body, russian)).toBe(true);
     await wait();
     expect(onSave).not.toHaveBeenCalled();
     await type("Name", "x");

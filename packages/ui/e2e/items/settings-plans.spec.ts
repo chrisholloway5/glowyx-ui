@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { openPiece } from "./page.js";
+import { brokenWords, openPiece } from "./page.js";
 
 const show = { id: "settings-plans", show: "block" };
 
@@ -41,4 +41,35 @@ test("a refused card keeps the choice and says why", { tag: "@engines" }, async 
   await page.getByRole("button", { name: "Pay $43.20 and change" }).click();
   await expect(page.getByText("Your bank said no").first()).toBeVisible();
   await expect(seats).toHaveValue("13");
+});
+
+test("fits a phone with large text, and the number of people beside its buttons", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  await openPiece(page, show);
+  // A page round it keeps some room at its sides.
+  await page.addStyleTag({ content: "html{font-size:200%}body{padding-inline:20px}" });
+  const number = await page.getByRole("textbox", { name: "People" }).boundingBox();
+  const more = await page.getByRole("button", { name: "One more person" }).boundingBox();
+  if (!number || !more) throw new Error("Both should be there");
+  expect(number.x + number.width).toBeLessThanOrEqual(more.x + 0.5);
+  expect(more.width).toBeGreaterThanOrEqual(60);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
+
+test("cuts no word of what a plan has on a phone with large text", { tag: "@engines" }, async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  await openPiece(page, show);
+  // A page round it keeps some room at its sides. The font is one with the same widths everywhere.
+  await page.addStyleTag({
+    content: "html{font-size:200%}body{padding-inline:20px}body *{font-family:Arial,sans-serif}",
+  });
+  const words = page
+    .locator("[data-slot=choice-card]", { hasText: "Studio" })
+    .locator("[data-slot=plan-picker-names], li");
+  await expect(words.first()).toBeVisible();
+  expect(await brokenWords(words)).toEqual([]);
 });

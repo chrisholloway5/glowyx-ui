@@ -44,8 +44,8 @@ export interface AccountActions {
   makeMain: (address: string, options: Options) => Answer;
   /** Sends the link once more, to an address that isn't confirmed yet. */
   sendAgain: (address: string, options: Options) => Answer;
-  /** `null` takes the number away. */
-  savePhone: (phone: string | null, options: Options) => Answer;
+  /** `null` takes the number away. Without it there is no panel for a number, nor without `phone` in the account. */
+  savePhone?: (phone: string | null, options: Options) => Answer;
 }
 
 /** What each panel of the section gets. */
@@ -114,6 +114,7 @@ export function SettingsAccount({
     labels,
     Heading,
   };
+  const { savePhone } = panel.actions;
   return (
     <div
       {...props}
@@ -124,7 +125,15 @@ export function SettingsAccount({
     >
       <EmailPanel {...panel} locked={locked} />
       <OthersPanel {...panel} locked={locked} />
-      <PhonePanel {...panel} isNeeded={isPhoneNeeded} country={country} locale={locale} />
+      {account.phone !== undefined && savePhone && (
+        <PhonePanel
+          {...panel}
+          save={savePhone}
+          isNeeded={isPhoneNeeded}
+          country={country}
+          locale={locale}
+        />
+      )}
       <SettingsPanel id="close" tone="danger">
         <SettingsPanelHeader>
           <SettingsPanelTitle render={<Heading />}>{labels.close}</SettingsPanelTitle>

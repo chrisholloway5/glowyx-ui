@@ -786,13 +786,15 @@ function NoneRow({ disabled }: { disabled: boolean }) {
         layout === "cards" && ["flex-row gap-2", cardText[size]],
       )}
     >
-      <RadioGroupItem
-        value=""
-        disabled={disabled}
-        aria-labelledby={id}
-        aria-describedby={errorId}
-        className={layout === "chips" ? undefined : "mt-0.5"}
-      />
+      <BaseField.Item render={contentsOnly}>
+        <RadioGroupItem
+          value=""
+          disabled={disabled}
+          aria-labelledby={id}
+          aria-describedby={errorId}
+          className={layout === "chips" ? undefined : "mt-0.5"}
+        />
+      </BaseField.Item>
       <span id={id} data-slot="add-on-label" className="min-w-0 wrap-anywhere">
         {words.none}
       </span>
@@ -1015,30 +1017,33 @@ export const AddOnOption = forwardRef<HTMLElement, AddOnOptionProps>(function Ad
         }
       }}
     >
-      <QuantityStepper
-        size="sm"
-        variant={amount > 0 ? "outline" : "soft"}
-        collapsed="zero"
-        editable={false}
-        itemName={label}
-        value={amount}
-        max={
-          max === undefined && rule.max === undefined
-            ? undefined
-            : Math.max(
-                amount,
-                Math.min(
-                  max ?? Number.POSITIVE_INFINITY,
-                  amount + Math.max((rule.max ?? Number.POSITIVE_INFINITY) - count, 0),
-                ),
-              )
-        }
-        labels={{ ...picker.quantityLabels, max: () => fullText }}
-        disabled={disabled}
-        aria-describedby={describedBy}
-        onValueChange={(next, { event }) => change(name, value, next, event)}
-        className="[&_[data-slot=quantity-stepper-notice]]:hidden"
-      />
+      {/* All of a group stand in one Field, and each control would take its id. */}
+      <BaseField.Item render={contentsOnly}>
+        <QuantityStepper
+          size="sm"
+          variant={amount > 0 ? "outline" : "soft"}
+          collapsed="zero"
+          editable={false}
+          itemName={label}
+          value={amount}
+          max={
+            max === undefined && rule.max === undefined
+              ? undefined
+              : Math.max(
+                  amount,
+                  Math.min(
+                    max ?? Number.POSITIVE_INFINITY,
+                    amount + Math.max((rule.max ?? Number.POSITIVE_INFINITY) - count, 0),
+                  ),
+                )
+          }
+          labels={{ ...picker.quantityLabels, max: () => fullText }}
+          disabled={disabled}
+          aria-describedby={describedBy}
+          onValueChange={(next, { event }) => change(name, value, next, event)}
+          className="[&_[data-slot=quantity-stepper-notice]]:hidden"
+        />
+      </BaseField.Item>
     </span>
   );
 
@@ -1081,7 +1086,6 @@ export const AddOnOption = forwardRef<HTMLElement, AddOnOptionProps>(function Ad
         )}
         {...props}
       >
-        {/* All of a group stand in one Field, and each control would take its id. */}
         {choice && <BaseField.Item render={contentsOnly}>{choice}</BaseField.Item>}
         {layout === "cards" && image != null && image !== false && (
           <CardPicture image={image} faded={disabled} />

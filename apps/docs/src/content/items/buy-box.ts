@@ -87,7 +87,7 @@ const action: PropDocs<BuyBoxActionOwnProps> = {
     type: "boolean",
     default: "false",
     description:
-      "Only the button, for a Sticky Buy Bar. The reason of an error and the notice for what is sold out stand at the other BuyBoxAction, where this one leads to.",
+      "Only the button, for a Sticky Buy Bar. The reason for an error and the notice for what is sold out stand at the other BuyBoxAction, where this one leads to.",
   },
   children: {
     type: "ReactNode",

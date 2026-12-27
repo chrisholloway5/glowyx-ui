@@ -36,9 +36,9 @@ export function TemplatesPage() {
   return (
     <div data-full-width="" className="flex flex-col gap-8">
       <PageHeader title="Templates">
-        Whole sites to begin with, each a Next.js project with its pages, its words and a look of
-        its own. For one part of a page, to copy into an app that you have, take one of the{" "}
-        <TextLink href="/docs/blocks/">sections</TextLink> that they are made of.
+        {templates.length} whole sites to begin with, each a Next.js project with its pages, its
+        words and a look of its own. For one part of a page, to copy into an app that you have, take
+        one of the <TextLink href="/docs/blocks/">sections</TextLink> that they are made of.
       </PageHeader>
       <div className="@container">
         <ul className="grid gap-x-6 gap-y-10 @2xl:grid-cols-2">

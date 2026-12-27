@@ -373,9 +373,11 @@ export function versionPage(
     if (state === "planned") return "";
     return state === "built" || state === "begun" ? "made" : "there";
   };
-  const templates = Object.entries(plan.templates)
-    .filter(([planned]) => planned === version)
-    .flatMap(([, all]) => Object.entries(all));
+  // By the version that the piece comes in, which is an earlier one when it is made early.
+  const here = new Set(own.map(({ id }) => id));
+  const templates = Object.values(plan.templates)
+    .flatMap((all) => Object.entries(all))
+    .filter(([id]) => here.has(id));
   const variables = Object.entries(plan.variables)
     .filter(([planned]) => planned === version)
     .map(([, wanted]) => variablesText(library, wanted));

@@ -213,6 +213,10 @@ const isTooSmall = (plan: Plan, quantity: number) =>
 const perMonth = (plan: Plan, period: PlanPeriod, quantity: number) =>
   priceFor(plan, period, { quantity })?.perMonth ?? null;
 
+/** Beside the radio button, and below it where a card has no room for both, such as with large text on a phone. */
+const columnClasses = "col-start-3 col-end-6 @max-[12rem]/plan-picker:col-start-1";
+/** Its words take a second line where a card is narrow, or with large text. */
+const badgeClasses = "h-auto max-w-full whitespace-normal wrap-break-word";
 const contentsOnly = (props: { children?: ReactNode }) => <>{props.children}</>;
 
 /** How the cards stand once there is room for them. Below that they are rows in one frame. */
@@ -521,7 +525,8 @@ export const PlanPickerPlan = forwardRef<HTMLElement, PlanPickerPlanProps>(funct
       data-slot="plan-picker-plan"
       data-plan={plan.id}
       className={cn(
-        "col-start-3 col-end-6 flex min-w-0 flex-wrap items-start justify-between gap-x-6 gap-y-2",
+        columnClasses,
+        "flex min-w-0 flex-wrap items-start justify-between gap-x-6 gap-y-2",
         !isRow && "@min-[40rem]/plan-picker:flex-col @min-[40rem]/plan-picker:flex-nowrap",
       )}
     >
@@ -545,12 +550,21 @@ export const PlanPickerPlan = forwardRef<HTMLElement, PlanPickerPlanProps>(funct
             {plan.name}
           </span>
           {isCurrent && (
-            <Badge id={`${id}current`} variant="outline" data-slot="plan-picker-current">
+            <Badge
+              id={`${id}current`}
+              variant="outline"
+              data-slot="plan-picker-current"
+              className={badgeClasses}
+            >
               {words.current(isOther ? (current.period ?? null) : null)}
             </Badge>
           )}
           {isRecommended && (
-            <Badge id={`${id}recommended`} data-slot="plan-picker-recommended">
+            <Badge
+              id={`${id}recommended`}
+              data-slot="plan-picker-recommended"
+              className={badgeClasses}
+            >
               {words.recommended}
             </Badge>
           )}
@@ -620,7 +634,7 @@ export const PlanPickerPlan = forwardRef<HTMLElement, PlanPickerPlanProps>(funct
     </>
   );
   const more = isThere(children) && (
-    <div data-slot="plan-picker-more" className="col-start-3 col-end-6 mt-3 min-w-0">
+    <div data-slot="plan-picker-more" className={`${columnClasses} mt-3 min-w-0`}>
       {children}
     </div>
   );
@@ -636,7 +650,8 @@ export const PlanPickerPlan = forwardRef<HTMLElement, PlanPickerPlanProps>(funct
           choiceClasses.size[size],
           "grid cursor-auto grid-cols-[auto_auto_minmax(0,1fr)_auto_auto] content-start items-start gap-0",
           // Where the others have their radio button.
-          !isOnly && (size === "sm" ? "ps-10" : "ps-11"),
+          !isOnly &&
+            (size === "sm" ? "@min-[12rem]/plan-picker:ps-10" : "@min-[12rem]/plan-picker:ps-11"),
           !isOnly && joined[layout],
           className,
         )}
@@ -646,7 +661,7 @@ export const PlanPickerPlan = forwardRef<HTMLElement, PlanPickerPlanProps>(funct
         {isTold && (
           <div
             data-slot="plan-picker-told"
-            className="col-start-3 col-end-6 mt-2 text-muted-foreground"
+            className={`${columnClasses} mt-2 text-muted-foreground`}
           >
             {told}
           </div>
@@ -656,7 +671,7 @@ export const PlanPickerPlan = forwardRef<HTMLElement, PlanPickerPlanProps>(funct
           // biome-ignore lint/a11y/noStaticElementInteractions: it only keeps the arrow keys on the link from choosing another plan
           <div
             data-slot="plan-picker-action"
-            className="col-start-3 col-end-6 mt-3"
+            className={`${columnClasses} mt-3`}
             onKeyDown={(event: KeyboardEvent) => {
               if (event.key.startsWith("Arrow")) event.stopPropagation();
             }}
@@ -698,7 +713,10 @@ export const PlanPickerPlan = forwardRef<HTMLElement, PlanPickerPlanProps>(funct
     >
       {body}
       {isTold && (
-        <ChoiceCardDescription render={<div />} className="col-end-6 mt-2">
+        <ChoiceCardDescription
+          render={<div />}
+          className="col-end-6 mt-2 @max-[12rem]/plan-picker:col-start-1"
+        >
           {told}
         </ChoiceCardDescription>
       )}

@@ -65,7 +65,11 @@ export function serveDir(
     try {
       if (!(await handle.stat()).isFile()) return await notFound();
       const body = await handle.readFile();
-      res.writeHead(200, { "content-type": TYPES[extname(file)] ?? "application/octet-stream" });
+      res.writeHead(200, {
+        "content-type": TYPES[extname(file)] ?? "application/octet-stream",
+        // GitHub Pages lets every page read what it serves.
+        "access-control-allow-origin": "*",
+      });
       res.end(body);
     } catch {
       await notFound();

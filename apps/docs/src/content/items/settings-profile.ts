@@ -44,7 +44,8 @@ export default {
       text: "Settings Shell looks for the ids `picture` and `handle`, which stand on those two fields: its search leads straight to them.",
     },
     {
-      text: "There is no field for age or gender. Ask only for what your app does something with.",
+      text: "There is no field for age or gender. Ask only for what your app does something with: a field that you leave out of `profile`, such as `handle` or `links`, isn't there either, and neither is it on the card.",
+      code: '<SettingsProfile profile={{ picture: null, name: "Ada Berg", nickname: "Ada" }} />',
     },
   ],
   keyboard: [

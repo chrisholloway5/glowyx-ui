@@ -96,6 +96,24 @@ export interface SettingsNotificationsProps
   timeZone?: string;
 }
 
+/** After this long nobody waits for an answer any more, in milliseconds. */
+const LONGEST = 20_000;
+
+/** The answer, or `null` when none has come. Until then a tick can't be changed, so it can't be for ever. */
+async function inTime(answer: Answer) {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const late = new Promise<null>((resolve) => {
+    timer = setTimeout(() => resolve(null), LONGEST);
+  });
+  try {
+    return await Promise.race([answer, late]);
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 /** What somebody is told about, by which way, and when it is quiet. */
 export function SettingsNotifications({
   notifications: given,
@@ -142,9 +160,9 @@ export function SettingsNotifications({
       ),
     );
     setSaid(undefined);
-    const answer = await saveTicks(ticks).catch(() => ({ ok: false as const }));
+    const answer = await inTime(saveTicks(ticks));
     setPending((before) => before.filter((cell) => !mine.has(cell)));
-    if (!answer || answer.ok) {
+    if (answer === undefined || answer?.ok) {
       if (isSample) setSaid({ text: labels.sample, isWrong: false });
       else {
         setRest({ changedAt: new Date().toISOString() });
@@ -154,9 +172,11 @@ export function SettingsNotifications({
     }
     takeBack(ticks);
     if (row !== null) {
-      setErrors((before) => ({ ...before, [row]: whyNot(answer, labels, labels.notSaved) }));
+      const why = answer ? whyNot(answer, labels, labels.notSaved) : labels.offline;
+      setErrors((before) => ({ ...before, [row]: why }));
     } else {
-      const text = [whyNot(answer, labels, ""), labels.manyNotSaved(ticks.length)].join(" ").trim();
+      const why = answer ? whyNot(answer, labels, "") : "";
+      const text = [why, labels.manyNotSaved(ticks.length)].join(" ").trim();
       setSaid({ text, isWrong: true });
     }
   };

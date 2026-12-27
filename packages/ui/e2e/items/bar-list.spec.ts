@@ -20,6 +20,36 @@ for (const dir of ["ltr", "rtl"] as const) {
   });
 }
 
+test("in large text on a phone a name isn't cut inside a word, and the numbers stay in line", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  await open(page);
+  await page.addStyleTag({ content: "html{font-size:200%}" });
+  const name = page.getByText("Priyanka Venkataraghavan");
+  const lines = await name.evaluate((element) => {
+    const text = element.firstChild as Text;
+    return text.data.split(" ").map((word) => {
+      const range = document.createRange();
+      range.setStart(text, text.data.indexOf(word));
+      range.setEnd(text, text.data.indexOf(word) + word.length);
+      return new Set(Array.from(range.getClientRects()).map(({ top }) => Math.round(top))).size;
+    });
+  });
+  expect(lines).toEqual([1, 1]);
+  const ends = await page
+    .locator("[data-slot=bar-list-value] > bdi")
+    .evaluateAll((all) => all.map((one) => Math.round(one.getBoundingClientRect().right)));
+  expect(new Set(ends).size).toBe(1);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+  // In a very narrow place no number takes a second line either: they have the room to themselves.
+  await page.setViewportSize({ width: 280, height: 900 });
+  const pieces = await page
+    .locator("[data-slot=bar-list-value] > bdi, [data-slot=bar-list-share] > bdi")
+    .evaluateAll((all) => all.map((one) => one.getClientRects().length));
+  expect(new Set(pieces)).toEqual(new Set([1]));
+});
+
 test("the button keeps the focus and its place in sight", async ({ page }) => {
   await open(page);
   const rows = page.getByRole("listitem");

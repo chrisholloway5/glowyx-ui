@@ -85,7 +85,11 @@ export default {
     description: "The ref for the bar. It is the same function in every render.",
   },
   accessibility:
-    "A control that is reached with Tab scrolls clear of the bars instead of hiding behind one (WCAG 2.4.11).",
+    "A control that is reached with Tab scrolls clear of the bars instead of hiding behind one (WCAG 2.4.11). When Tab leads into a bar that has left, and you set `active` again for the focus, the page stays where it is.",
   motion:
-    "The hook moves nothing. To let bars glide, add `transition-[bottom] duration-150 motion-reduce:transition-none` to them.",
+    "The hook moves nothing. To let bars glide, add `transition-[bottom] duration-150 motion-reduce:transition-none` to them. One that comes back for Tab is there at once.",
+  size: {
+    limit: 1600,
+    why: "Browsers scroll a page for each letter and for Tab in a bar that sticks, each in its own way, and the hook keeps it still.",
+  },
 } as const satisfies Item;

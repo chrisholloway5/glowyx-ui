@@ -1,0 +1,513 @@
+"use client";
+
+import { cn } from "cn";
+import { ChevronDownIcon } from "lucide-react";
+import {
+  type FocusEvent,
+  type ForwardedRef,
+  forwardRef,
+  type KeyboardEvent,
+  type RefObject,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+import { useAnnounce } from "../../hooks/use-announce.js";
+import { useDateSettings } from "../../hooks/use-date-settings.js";
+import { useDeadline } from "../../hooks/use-deadline.js";
+import { useMergedRefs } from "../../hooks/use-merged-refs.js";
+import { type PartProps, usePart } from "../../hooks/use-part.js";
+import { useStableCallback } from "../../hooks/use-stable-callback.js";
+import {
+  type DraftNoticeLabels,
+  draftNoticeWords,
+  draftTime,
+  fieldToGoOnIn,
+  follow,
+  headingOf,
+  keyOf,
+  listOf,
+  messageOf,
+} from "../../lib/draft-notice-words.js";
+import type { InstantLike, TimeZoneId } from "../../lib/time-zone.js";
+import { toneSurfaces } from "../../lib/tone-styles.js";
+import { Button } from "./button.js";
+import { Menu, MenuContent, MenuRadioGroup, MenuRadioItem, MenuTrigger } from "./menu.js";
+
+export interface DraftNoticeDraft {
+  savedAt: string | number | Date;
+  /** Whose it is, when it isn't the reader's. */
+  by?: string | undefined;
+  /** The record has changed since the draft was begun. */
+  outdated?: boolean | undefined;
+  /** How many changes it holds. */
+  changes?: number | undefined;
+}
+
+export interface DraftNoticeListDraft extends DraftNoticeDraft {
+  id: string;
+  title?: string | undefined;
+}
+
+// biome-ignore lint/suspicious/noConfusingVoidType: a function that returns nothing must fit too.
+type Answer = void | Promise<unknown>;
+type Handler = (id?: string) => Answer;
+
+export interface DraftNoticeOwnProps {
+  /** The draft, or `null` for none. */
+  draft: DraftNoticeDraft | null;
+  /** Several drafts, chosen from a menu. Default: none. */
+  drafts?: readonly DraftNoticeListDraft[] | undefined;
+  /** Goes on with a draft. With a promise it is busy until that settles. */
+  onContinue: Handler;
+  /** Shows what differs. Without it there is no button. Default: none. */
+  onCompare?: ((id?: string) => void) | undefined;
+  /** Throws a draft away, once, after the time to undo. */
+  onDiscard: Handler;
+  /** Milliseconds to undo. Default `8000`. */
+  undoMs?: number | undefined;
+  /** `"bar"` goes across the width. Default `"inline"`. */
+  variant?: "inline" | "bar" | undefined;
+  /** Default `"md"`. */
+  size?: "sm" | "md" | undefined;
+  /** Where the focus goes when the notice is gone. Default: the first empty field beside it. */
+  finalFocus?: RefObject<HTMLElement | null> | undefined;
+  /** Default: that of DateSettingsProvider, else the reader's. */
+  locale?: Intl.LocalesArgument | undefined;
+  /** Default: that of DateSettingsProvider, else the reader's. */
+  timeZone?: TimeZoneId | undefined;
+  /** The time now, for a page from a server and for tests. Default: the clock. */
+  now?: InstantLike | undefined;
+  /** Its words, for another language. Default: English. */
+  labels?: Partial<DraftNoticeLabels> | undefined;
+}
+
+export type DraftNoticeProps = DraftNoticeOwnProps &
+  Omit<PartProps<"section">, keyof DraftNoticeOwnProps | "children">;
+
+/** One that was pressed: the handler and what it acts on are those of that moment. */
+interface Thrown {
+  id: string | undefined;
+  key: string;
+  when: string;
+  until: number;
+  run: Handler;
+}
+
+const apart = { position: "fixed" } as const;
+
+/**
+ * Says that a record has an unfinished draft, and goes on with it, shows what differs or throws it
+ * away, which can be undone for a while. It saves no drafts: that is `useDraft`.
+ */
+export const DraftNotice = forwardRef<HTMLElement, DraftNoticeProps>(function DraftNotice(
+  {
+    draft,
+    drafts,
+    onContinue,
+    onCompare,
+    onDiscard,
+    undoMs = 8_000,
+    variant = "inline",
+    size = "md",
+    finalFocus,
+    locale: ownLocale,
+    timeZone: ownZone,
+    now,
+    labels,
+    ...props
+  },
+  forwardedRef,
+) {
+  const words = { ...draftNoticeWords, ...labels };
+  const { locale, timeZone } = useDateSettings({ locale: ownLocale, timeZone: ownZone });
+  const { announce, region } = useAnnounce({ delay: 100 });
+
+  const all = listOf<DraftNoticeDraft & Partial<DraftNoticeListDraft>>(draft, drafts);
+  const [chosen, setChosen] = useState<string | undefined>(undefined);
+  /** Thrown away and done: not shown again while the app still lists it. */
+  const [gone, setGone] = useState<readonly string[]>([]);
+  const offered = all.filter((one) => !gone.includes(keyOf(one)));
+  const shown = offered.find(({ id }) => id !== undefined && id === chosen) ?? offered[0];
+  const key = shown ? keyOf(shown) : null;
+
+  const when = (savedAt: InstantLike) => draftTime(savedAt, { locale, timeZone, now });
+
+  const [thrown, setThrown] = useState<Thrown | null>(null);
+  /** Its time is over and the app is at it: nothing more to undo, nothing else to show. */
+  const [sending, setSending] = useState<Thrown | null>(null);
+  /** What goes on, and what failed, each by the draft it is about. */
+  const [busy, setBusy] = useState<string | null>(null);
+  const [failure, setFailure] = useState<{ key: string; message: string } | null>(null);
+  const turn = useRef(0);
+  const running = useRef<string | null>(null);
+  const pending = useRef<Thrown | null>(null);
+
+  const fail = (about: string, error: unknown) => {
+    const message = messageOf(error, words.failed);
+    setFailure({ key: about, message });
+    announce(message);
+  };
+
+  /** Throws it away for good, once. */
+  const commit = useStableCallback(() => {
+    const what = pending.current;
+    if (!what) return;
+    pending.current = null;
+    setThrown(null);
+    setSending(what);
+    follow(
+      () => what.run(what.id),
+      (error) => {
+        if (error === undefined) setGone((last) => [...last, what.key]);
+        else fail(what.key, error);
+        setSending(null);
+      },
+    );
+  });
+
+  const { pause, resume } = useDeadline(thrown ? thrown.until : null, { onExpire: commit });
+
+  // What was thrown away is no longer there: finish it. A newer save of it is work to keep.
+  const stale = thrown !== null && !offered.some((one) => keyOf(one) === thrown.key);
+  const savedAnew =
+    stale &&
+    offered.some((one) => (one.id ?? "") === (thrown?.id ?? "") || thrown?.id === undefined);
+  useEffect(() => {
+    if (!stale) return;
+    if (savedAnew) {
+      pending.current = null;
+      setThrown(null);
+    } else commit();
+  }, [stale, savedAnew, commit]);
+
+  useEffect(() => {
+    window.addEventListener("pagehide", commit);
+    return () => {
+      window.removeEventListener("pagehide", commit);
+      commit();
+    };
+  }, [commit]);
+
+  const root = useRef<HTMLElement>(null);
+  const ref = useMergedRefs(root, forwardedRef);
+  const hover = useRef(false);
+  const focus = useRef(false);
+  /** A press brought the focus: some browsers show it all the same on a button that comes after. */
+  const pressed = useRef(false);
+  const still = () => (hover.current || focus.current ? pause() : resume());
+
+  // A button that goes from under the pointer takes the leaving with it in some browsers.
+  useEffect(() => {
+    if (!thrown) return;
+    const over = (event: Event) => {
+      hover.current = event.composedPath().includes(root.current as EventTarget);
+      still();
+    };
+    document.addEventListener("pointerover", over);
+    return () => document.removeEventListener("pointerover", over);
+  });
+
+  /** The place that stands when the notice is gone, and whether the focus is in it. */
+  const place = useRef<Element | null>(null);
+  const undid = useRef(false);
+  const holds = useRef<Element | null>(null);
+  const leave = useStableCallback(() => {
+    const target = finalFocus?.current ?? (place.current && fieldToGoOnIn(place.current));
+    target?.focus();
+  });
+
+  const away = sending ?? (stale ? null : thrown);
+  const view = away ? "thrown" : shown ? "draft" : null;
+  const before = useRef(view);
+  useEffect(() => {
+    const was = before.current;
+    if (was === view) return;
+    before.current = view;
+    const element = root.current;
+    if (!holds.current) return;
+    const { activeElement, body } = document;
+    if (element?.contains(activeElement) || (activeElement && activeElement !== body)) return;
+    if (view === null) {
+      holds.current = null;
+      leave();
+      return;
+    }
+    // After Undo, back to the button it came from. Otherwise to the words, never to a button that runs
+    // something: a held Enter would do it unread.
+    const undone = was === "thrown" && undid.current;
+    undid.current = false;
+    const to = view === "thrown" ? "[data-first]" : undone ? "[data-back]" : "[data-words]";
+    element?.querySelector<HTMLElement>(to)?.focus();
+  });
+  // Undo takes the focus over from the button that began it.
+  useEffect(() => {
+    if (thrown && holds.current) root.current?.querySelector<HTMLElement>("[data-first]")?.focus();
+  }, [thrown]);
+  useEffect(() => {
+    place.current = root.current?.closest("form") ?? root.current?.parentElement ?? place.current;
+  });
+
+  // Another draft stands under the button that has the focus: to its words, so that it is read first.
+  // So too when the menu has gone from under the focus, with the last but one.
+  const last = useRef(key);
+  useEffect(() => {
+    const was = last.current;
+    last.current = key;
+    if (view !== "draft") return;
+    const { activeElement, body } = document;
+    const isOther = was !== null && was !== key && activeElement?.closest("[data-acts]");
+    if (isOther ? root.current?.contains(activeElement) : holds.current && activeElement === body) {
+      root.current?.querySelector<HTMLElement>("[data-words]")?.focus();
+    }
+  });
+
+  // After the next drawing: what the draft has filled in is not empty any more.
+  const [left, setLeft] = useState(0);
+  useEffect(() => {
+    if (left > 0) leave();
+  }, [left, leave]);
+
+  const later = () => {
+    if (!shown || key === null || running.current === key) return;
+    const id = shown.id;
+    running.current = key;
+    turn.current += 1;
+    const mine = turn.current;
+    setFailure(null);
+    const done = (error?: unknown) => {
+      if (running.current === key) running.current = null;
+      setBusy((now) => (now === key ? null : now));
+      // Of an older draft, or of one that has gone: nothing to say.
+      if (mine !== turn.current || root.current === null) return;
+      if (error !== undefined) fail(key, error);
+      else if (root.current.contains(document.activeElement)) setLeft(mine);
+    };
+    if (follow(() => onContinue(id), done)) setBusy(key);
+  };
+  // Another draft: what runs is not about it.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: each other draft
+  useEffect(() => {
+    turn.current += 1;
+  }, [key]);
+
+  const description = shown ? when(shown.savedAt) : "";
+  const about = words.draftFrom(description);
+  const action = (label: string) => ({
+    size: "sm" as const,
+    "aria-label": `${label}, ${about}`,
+    // The server may write the time in another way.
+    suppressHydrationWarning: true,
+    className: "h-auto min-h-8 whitespace-normal py-1",
+  });
+  const tone = shown?.outdated && view === "draft" ? "warning" : "info";
+
+  const children = view && (
+    <>
+      <span data-slot="draft-notice-status" style={apart}>
+        {region}
+      </span>
+      {away ? (
+        <>
+          <p data-slot="draft-notice-thrown" className="wrap-anywhere m-0 min-w-0 flex-1">
+            {words.thrown(away.when)}
+          </p>
+          <Button
+            {...action(words.undo)}
+            aria-label={`${words.undo}, ${words.draftFrom(away.when)}`}
+            variant="outline"
+            data-first=""
+            disabled={!thrown}
+            focusableWhenDisabled
+            onClick={(event) => {
+              if (event.detail > 1) return;
+              undid.current = true;
+              pending.current = null;
+              setThrown(null);
+            }}
+          >
+            {words.undo}
+          </Button>
+        </>
+      ) : (
+        shown && (
+          <>
+            <div data-slot="draft-notice-text" className="flex min-w-0 flex-1 basis-48 flex-col">
+              {offered.length > 1 && (
+                <span data-slot="draft-notice-count" className="font-medium">
+                  {words.several(offered.length)}
+                </span>
+              )}
+              <span
+                data-slot="draft-notice-sentence"
+                data-words=""
+                suppressHydrationWarning
+                tabIndex={-1}
+                className="wrap-anywhere rounded-sm focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
+              >
+                {shown.title && (
+                  <>
+                    <bdi>{shown.title}</bdi>:{" "}
+                  </>
+                )}
+                {headingOf(words, shown.by, description, offered.length > 1)}
+                {shown.changes !== undefined && ` · ${words.changes(shown.changes)}`}
+              </span>
+              {shown.outdated && (
+                <span data-slot="draft-notice-outdated" className="font-medium">
+                  {words.outdated}
+                </span>
+              )}
+              {failure?.key === key && (
+                <span data-slot="draft-notice-error" className="text-destructive">
+                  {failure?.message}
+                </span>
+              )}
+            </div>
+            <div data-slot="draft-notice-actions" className="flex flex-wrap items-center gap-1.5">
+              {offered.length > 1 && (
+                <Menu>
+                  <MenuTrigger
+                    render={<Button size="sm" variant="ghost" aria-label={words.choose} />}
+                  >
+                    <ChevronDownIcon
+                      data-slot="draft-notice-chevron"
+                      aria-hidden="true"
+                      className="size-4"
+                    />
+                  </MenuTrigger>
+                  <MenuContent>
+                    <MenuRadioGroup
+                      value={shown.id}
+                      onValueChange={(id) => setChosen(id as string)}
+                    >
+                      {offered.map((one) => (
+                        <MenuRadioItem key={one.id} value={one.id}>
+                          {[one.title, when(one.savedAt)].filter(Boolean).join(", ")}
+                        </MenuRadioItem>
+                      ))}
+                    </MenuRadioGroup>
+                  </MenuContent>
+                </Menu>
+              )}
+              <Button
+                {...action(words.continue)}
+                data-first=""
+                data-acts=""
+                loading={busy === key}
+                focusableWhenDisabled
+                onClick={(event) => {
+                  // The second half of a double press may stand on the next draft.
+                  if (event.detail < 2) later();
+                }}
+              >
+                {words.continue}
+              </Button>
+              {onCompare && (
+                <Button
+                  {...action(words.compare)}
+                  data-acts=""
+                  variant="outline"
+                  onClick={() => onCompare(shown.id)}
+                >
+                  {words.compare}
+                </Button>
+              )}
+              {onDiscard && (
+                <Button
+                  {...action(words.discard)}
+                  variant="ghost"
+                  data-back=""
+                  data-acts=""
+                  disabled={busy === key}
+                  onClick={(event) => {
+                    if (event.detail > 1) return;
+                    const what: Thrown = {
+                      id: shown.id,
+                      key: key as string,
+                      when: description,
+                      until: Date.now() + undoMs,
+                      run: onDiscard,
+                    };
+                    pending.current = what;
+                    setFailure(null);
+                    setThrown(what);
+                    announce(words.thrown(description));
+                  }}
+                >
+                  {words.discard}
+                </Button>
+              )}
+            </div>
+          </>
+        )
+      )}
+    </>
+  );
+
+  const element = usePart(
+    "section",
+    "draft-notice",
+    cn(
+      toneSurfaces.soft[tone],
+      "relative flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2 print:hidden",
+      size === "sm" ? "px-3 py-2 text-xs" : "px-4 py-3 text-sm",
+      variant === "inline" ? "rounded-lg" : "w-full border-x-0",
+    ),
+    {
+      ...props,
+      children,
+    },
+    ref as ForwardedRef<HTMLElement>,
+    {
+      // A held Enter would go on to whatever comes under the focus next.
+      onPointerDown: () => {
+        pressed.current = true;
+      },
+      onKeyUp: (event: KeyboardEvent<HTMLElement>) => {
+        // Tabbed back in: the key came down outside.
+        if (event.key !== "Tab") return;
+        pressed.current = false;
+        focus.current = true;
+        still();
+      },
+      onKeyDown: (event: KeyboardEvent<HTMLElement>) => {
+        pressed.current = false;
+        if (event.repeat && (event.key === "Enter" || event.key === " ")) event.preventDefault();
+      },
+      onPointerEnter: () => {
+        hover.current = true;
+        still();
+      },
+      onPointerLeave: () => {
+        hover.current = false;
+        still();
+      },
+      onFocus: (event: FocusEvent<HTMLElement>) => {
+        holds.current = event.target;
+        // A press leaves a focus that doesn't show, and nobody reads there: the time goes on.
+        const from = event.relatedTarget;
+        if (from && !event.currentTarget.contains(from)) pressed.current = false;
+        focus.current = !pressed.current && event.target.matches(":focus-visible");
+        still();
+      },
+      onBlur: (event: FocusEvent<HTMLElement>) => {
+        if (event.currentTarget.contains(event.relatedTarget)) return;
+        // Where the focus went elsewhere, it stays there, also on nothing. A button that goes keeps
+        // the claim, and so does a window that is left.
+        const { target } = event;
+        queueMicrotask(() => {
+          const isSame = target === holds.current && target.isConnected;
+          if (isSame && document.activeElement !== target) holds.current = null;
+        });
+        focus.current = false;
+        still();
+      },
+      "aria-label": words.region,
+      "data-tone": tone,
+      "data-variant": variant,
+      "data-size": size,
+    },
+  );
+  return view ? element : null;
+});

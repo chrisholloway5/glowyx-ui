@@ -300,6 +300,19 @@ describe("Listbox with several choices", () => {
     await userEvent.keyboard("{Control>}a{/Control}");
     expect(onValueChange).toHaveBeenLastCalledWith(["Prague", "Berlin", "Bern"], expect.anything());
   });
+
+  it("takes all with Ctrl and the A of a Russian keyboard, whose letter alone still finds a name", () => {
+    const onValueChange = vi.fn();
+    render(<Cities multiple names={["Берлин", "Флоренция"]} onValueChange={onValueChange} />);
+    const list = screen.getByRole("listbox");
+    act(() => list.focus());
+    const key = { key: "ф", code: "KeyA" };
+    fireEvent.keyDown(list, key);
+    expect(list).toHaveAttribute("aria-activedescendant", option("Флоренция").id);
+    expect(onValueChange).not.toHaveBeenCalled();
+    expect(fireEvent.keyDown(list, { ...key, ctrlKey: true })).toBe(false);
+    expect(onValueChange).toHaveBeenCalledWith(["Берлин", "Флоренция"], expect.anything());
+  });
 });
 
 describe("Listbox with a range after the choice was changed from outside", () => {

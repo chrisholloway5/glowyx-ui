@@ -22,14 +22,15 @@ import {
   Skeleton,
   useHotkey,
 } from "glowyx-ui";
-import { Suspense, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { customerHref, orderHref, pages, site } from "@/content/site";
 import { act } from "@/lib/act";
 import { findCustomers, getCustomer, saveCustomerNote } from "@/lib/server";
 import type { CustomerRow } from "@/lib/types";
 import { prepare, useAnswer } from "@/lib/use-answer";
+import { useLateSearch } from "@/lib/use-late-search";
 import { useMe } from "@/lib/use-me";
-import { useSearchText } from "@/lib/use-search-text";
+import type { SetSearch } from "@/lib/use-search-text";
 import { useSettings } from "@/lib/use-settings";
 import { writeOrders } from "@/lib/walk";
 import { Failure } from "./failure";
@@ -55,25 +56,16 @@ const sorts: Readonly<Record<By, (a: CustomerRow, b: CustomerRow) => number>> = 
 };
 
 export function Customers() {
+  const [search, setSearch, reader] = useLateSearch();
   return (
-    <Suspense fallback={<CustomersAt search={null} setSearch={() => {}} />}>
-      <CustomersHere />
-    </Suspense>
+    <>
+      {reader}
+      <CustomersAt search={search} setSearch={setSearch} />
+    </>
   );
 }
 
-function CustomersHere() {
-  const [search, setSearch] = useSearchText();
-  return <CustomersAt search={search} setSearch={setSearch} />;
-}
-
-function CustomersAt({
-  search,
-  setSearch,
-}: {
-  search: string | null;
-  setSearch: ReturnType<typeof useSearchText>[1];
-}) {
+function CustomersAt({ search, setSearch }: { search: string | null; setSearch: SetSearch }) {
   const { letters } = useSettings();
   const params = new URLSearchParams(search ?? "");
   const id = params.get("id");

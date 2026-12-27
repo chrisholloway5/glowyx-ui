@@ -422,6 +422,16 @@ describe("PickupPickerMap", () => {
     expect(onValueChange).not.toHaveBeenCalled();
   });
 
+  it("gives each place an id of its own in a Field", () => {
+    const { container } = render(
+      <Field name="place">
+        <Picker />
+      </Field>,
+    );
+    const ids = [...container.querySelectorAll("[id]")].map(({ id }) => id);
+    expect(ids.filter((id, i) => ids.indexOf(id) !== i)).toEqual([]);
+  });
+
   it("gives the Field around it the place, and not whether the list or the map shows", async () => {
     const onFormSubmit = vi.fn();
     render(
@@ -439,6 +449,9 @@ describe("PickupPickerMap", () => {
     await userEvent.click(screen.getByRole("button", { name: "Send" }));
     expect(await screen.findByText("Choose a place.")).toBeVisible();
     expect(onFormSubmit).not.toHaveBeenCalled();
+    for (const place of [mill, harbour]) {
+      expect(row(place.id)?.querySelector("[role=radio]")).toHaveAttribute("aria-invalid", "true");
+    }
     await userEvent.click(screen.getByRole("button", { name: "Pin harbour" }));
     await userEvent.click(screen.getByRole("radio", { name: "Map" }));
     await userEvent.click(screen.getByRole("button", { name: "Send" }));

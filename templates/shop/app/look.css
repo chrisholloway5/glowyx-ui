@@ -1,0 +1,42 @@
+/* Every value of the settings in content/look.ts. */
+@import "glowyx-ui/themes/preset-brand.css";
+@import "glowyx-ui/themes/preset-gray.css";
+@import "glowyx-ui/themes/preset-radius.css";
+@import "glowyx-ui/themes/preset-shadow.css";
+
+/* The fonts, Public Pairing. Others: https://glowyx-ui.com/docs/fonts/ */
+@import "./font-fallbacks.css";
+@import "@fontsource/zilla-slab/400.css";
+@import "@fontsource/zilla-slab/500.css";
+@import "@fontsource/zilla-slab/600.css";
+@import "@fontsource/zilla-slab/700.css";
+@import "@fontsource-variable/public-sans";
+@import "@fontsource-variable/source-code-pro";
+
+:root {
+  --font-heading: "Zilla Slab", "Zilla Slab Fallback", ui-serif, Georgia, serif;
+  --font-sans: "Public Sans Variable", "Public Sans Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-mono:
+    "Source Code Pro Variable", "Source Code Pro Fallback", ui-monospace, SFMono-Regular, Menlo,
+    Consolas, monospace;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+code,
+kbd,
+pre,
+samp {
+  font-family: var(--font-mono);
+}

@@ -199,7 +199,7 @@ describe.each(looks)("$name", ({ light, dark }) => {
   });
 
   // Button's fills at rest, under a pointer, and under a press, which lays the text colour over
-  // either: a finger presses a button that was at rest.
+  // either: a finger presses a button that was at rest. A theme may say the fills of the last two itself.
   it.each([
     ["default", "primary", "primary-foreground"],
     ["destructive", "destructive", "destructive-foreground"],
@@ -218,7 +218,10 @@ describe.each(looks)("$name", ({ light, dark }) => {
       /:hover:bg-\[color-mix\(in_oklab,--theme\(--color-([\w-]+)\)_(\d+)%,--theme\(--color-foreground\)\)\]/.exec(
         classes,
       );
-    // A name, or the one that a variable falls back to, for none of these themes sets the variable:
+    // The variables that a theme may set: bg-(--…,var(--primary-hover,…)), [--button-pressed:var(--primary-active)].
+    const ownHover = /:hover:bg-\([^ ]*?--(\w+-hover),/.exec(classes)?.[1] ?? "";
+    const ownPress = /:active:\[--button-pressed:var\(--(\w+-active)\)\]/.exec(classes)?.[1] ?? "";
+    // Otherwise a name, or the one that a variable falls back to:
     // bg-(--primary-hover,color-mix(…--theme(--color-primary)_90%,transparent)), bg-(--…-fill,…)/90.
     const plain =
       /:hover:bg-(?:\([^ ]*?--theme\(--color-)?([a-z]+)(?:\)(?:_(\d+)%,transparent\))?\)+)?(?:\/(\d+))?(?: |$)/.exec(
@@ -230,20 +233,23 @@ describe.each(looks)("$name", ({ light, dark }) => {
       const token = (name: string) => tokens[name] ?? "";
       for (const surface of ["background", "card", "popover"] as const) {
         const rest = blend(token(fill ?? surface), 1, token(surface));
-        const hover = mix
-          ? interpolate(
-              [token(mix[1] ?? ""), token("foreground")],
-              "oklab",
-            )(1 - Number(mix[2]) / 100)
-          : plain
-            ? blend(
-                token(plain[1] ?? ""),
-                Number(plain[2] ?? plain[3] ?? 100) / 100,
-                token(surface),
-              )
-            : rest;
+        const hover = tokens[ownHover]
+          ? blend(token(ownHover), 1, token(surface))
+          : mix
+            ? interpolate(
+                [token(mix[1] ?? ""), token("foreground")],
+                "oklab",
+              )(1 - Number(mix[2]) / 100)
+            : plain
+              ? blend(
+                  token(plain[1] ?? ""),
+                  Number(plain[2] ?? plain[3] ?? 100) / 100,
+                  token(surface),
+                )
+              : rest;
         for (const [state, under] of Object.entries({ rest, hover })) {
-          const pressed = blend(token("foreground"), Number(press[1]) / 100, formatCss(under));
+          const held = tokens[ownPress] ?? formatCss(under);
+          const pressed = blend(token("foreground"), Number(press[1]) / 100, held);
           const where = `from ${state} on ${surface} in ${mode} mode`;
           expect(wcagContrast(token(label), under), `${label} ${where}`).toBeGreaterThanOrEqual(
             4.5,

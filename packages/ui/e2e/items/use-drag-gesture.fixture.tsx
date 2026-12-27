@@ -45,6 +45,22 @@ function Level() {
   );
 }
 
+/** The knob of a slider: more border than anything else. */
+function Knob() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [drags, setDrags] = useState(0);
+  useDragGesture(ref, { onMove: () => {}, onEnd: () => setDrags((last) => last + 1) });
+  return (
+    <div
+      ref={ref}
+      data-testid="knob"
+      style={{ boxSizing: "border-box", width: 24, height: 24, border: "8px solid" }}
+    >
+      {drags}
+    </div>
+  );
+}
+
 function Page() {
   const [clicks, setClicks] = useState(0);
   const [opened, setOpened] = useState(0);
@@ -73,6 +89,7 @@ function Page() {
         <input defaultValue="Text in a field" style={{ width: 200, height: 20 }} />
       </Area>
       <Area axis="both" />
+      <Knob />
     </main>
   );
 }

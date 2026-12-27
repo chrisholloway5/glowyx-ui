@@ -244,7 +244,8 @@ export const BarList = forwardRef<HTMLElement, BarListProps>(function BarList(
   );
 
   const columns = 1 + (share ? 1 : 0) + (compare ? 1 : 0);
-  const cell = "max-w-[40cqi] wrap-anywhere text-end tabular-nums last:pe-2.5";
+  const cell =
+    "max-w-[40cqi] wrap-anywhere text-end tabular-nums last:pe-2.5 @max-[14rem]:max-w-none";
   const comma = (
     <span data-slot={`${slot}-comma`} className="sr-only">
       {", "}
@@ -315,7 +316,8 @@ export const BarList = forwardRef<HTMLElement, BarListProps>(function BarList(
                 <span
                   data-slot={`${slot}-name`}
                   className={cn(
-                    "relative flex min-w-0 items-center self-stretch",
+                    // In large text on a phone the numbers go below it, or it would be cut inside its words.
+                    "relative flex min-w-0 items-center self-stretch @max-[14rem]:col-span-full",
                     nameClasses[size],
                   )}
                 >
@@ -361,7 +363,13 @@ export const BarList = forwardRef<HTMLElement, BarListProps>(function BarList(
                     ) : null}
                   </span>
                 </span>
-                <span data-slot={`${slot}-value`} className={cn(cell, "relative font-medium")}>
+                <span
+                  data-slot={`${slot}-value`}
+                  className={cn(
+                    cell,
+                    "relative font-medium @max-[14rem]:col-span-2 @max-[14rem]:col-start-1",
+                  )}
+                >
                   {comma}
                   <bdi suppressHydrationWarning>
                     {own === null ? noValueLabel : number.format(own)}

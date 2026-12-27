@@ -60,6 +60,10 @@ export interface PayButtonLabels {
   notCharged: string;
   /** When the sum changes, and for a press that came too soon after it. Default "The total is now €70.00." */
   changed: (total: string) => string;
+  /** What a screen reader reads before the line of an unclear payment. Default "Warning:". */
+  warning: string;
+  /** The same before the reason of a refusal. Default "Error:". */
+  error: string;
 }
 
 const defaultLabels: PayButtonLabels = {
@@ -77,6 +81,8 @@ const defaultLabels: PayButtonLabels = {
   failed: "The payment did not go through.",
   notCharged: "You have not been charged.",
   changed: (total) => `The total is now ${total}.`,
+  warning: "Warning:",
+  error: "Error:",
 };
 
 export interface PayButtonOwnProps extends Pick<MoneySettings, "currency" | "locale"> {
@@ -408,13 +414,18 @@ export const PayButton = forwardRef<HTMLElement, PayButtonProps>(function PayBut
               "starting:scale-50 starting:opacity-0 transition-[scale,opacity] duration-150 motion-reduce:transition-none",
           )}
         />
-        <span data-slot="pay-button-label" className="min-w-0" suppressHydrationWarning>
+        <span
+          data-slot="pay-button-label"
+          className="wrap-anywhere min-w-0"
+          suppressHydrationWarning
+        >
           {label}
         </span>
       </Button>
       <InlineMessage
         live="assertive"
         tone={status === "error" ? "error" : "warning"}
+        toneLabel={status === "error" ? words.error : words.warning}
         data-slot="pay-button-alert"
         className={cn(alert && "mt-2")}
       >

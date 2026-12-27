@@ -17,7 +17,7 @@ export default {
       code: '<NewsletterPreview title="The first one comes in October" description={null} latest={null} earlier={[]} first="2026-10-04" />',
     },
     {
-      text: "`earlier` takes the ones before it, the newest first. Four are enough: the others belong into an archive.",
+      text: "`earlier` takes the ones before it, the newest first. Four are enough: the others belong in an archive.",
     },
     {
       text: "The form is a sample and sends nothing. Put your own request into `subscribe` in `newsletter-preview-sample.ts`, then take `sample` out of the labels.",

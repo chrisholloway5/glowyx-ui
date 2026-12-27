@@ -141,6 +141,26 @@ describe("useAsyncAction", () => {
     expect(result.current.error).toBeInstanceOf(Error);
   });
 
+  it("says in the app's words that an action failed which gave no reason", async () => {
+    let failedMessage: string | undefined;
+    const { result, rerender } = renderHook(() =>
+      useAsyncAction((_, reason: unknown) => Promise.reject(reason), { failedMessage }),
+    );
+    const tryWith = (reason: unknown) =>
+      act(async () => {
+        await result.current.run(reason);
+      });
+    await tryWith(undefined);
+    expect(result.current.error).toEqual(new Error("The action failed."));
+    failedMessage = "Das hat nicht geklappt.";
+    rerender();
+    await tryWith(null);
+    expect(result.current.error).toEqual(new Error("Das hat nicht geklappt."));
+    const own = new Error("Offline");
+    await tryWith(own);
+    expect(result.current.error).toBe(own);
+  });
+
   it("counts an action that throws at once as failed", async () => {
     const failure = new Error("offline");
     const { result } = renderHook(() =>

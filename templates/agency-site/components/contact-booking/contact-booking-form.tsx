@@ -55,13 +55,14 @@ import {
   ways as ourWays,
   type TalkWay,
 } from "./contact-booking-data";
+import { openBookings } from "./contact-booking-open";
 
 type Times = readonly (string | TimeSlotOption)[];
 
 export interface Booking extends Appointment {
   /**
-   * The same whenever one visitor sends one time again, because no answer came: answer then as you did the first
-   * time. After a reload and in another tab it is a new one.
+   * The same whenever one visitor sends one time again, because no answer came, also after a reload: answer then
+   * as you did the first time. In another tab it is a new one.
    */
   id: string;
   /** The visitor's own, for what you write to them. */
@@ -163,6 +164,11 @@ export interface ContactBookingFormProps {
         context: { signal: AbortSignal },
       ) => Promise<BookingAnswer> | BookingAnswer)
     | undefined;
+  /**
+   * The start of the name under which the `id` of a booking without an answer is kept until the tab is closed.
+   * Nothing of who comes is kept. `null` keeps nothing: after a reload the same time has a new `id` then.
+   */
+  keepAs?: string | null | undefined;
   /** With whom, for the entry in the visitor's calendar. */
   host?: string | undefined;
   duration?: number | undefined;
@@ -180,6 +186,7 @@ export function ContactBookingForm({
   now,
   getTimes = sampleTimes,
   book = sampleBook,
+  keepAs = "contact-booking",
   host = "",
   duration = ourDuration,
   home = ourHome,
@@ -202,6 +209,8 @@ export function ContactBookingForm({
   const [near, setNear] = useState<readonly Appointment[]>([]);
   /** One time has one id here, however often it is sent, and whatever was tried in between. */
   const [visit] = useState(newId);
+  // The same time with somebody else is another talk.
+  const open = openBookings(keepAs && [keepAs, host].filter(Boolean).join("-"));
   /** The bookings that were sent and got no answer: each may stand, and nobody here knows. */
   const [unsure, setUnsure] = useState<readonly string[]>([]);
   const isUnsure = time !== null && unsure.includes(time.id);
@@ -293,6 +302,7 @@ export function ContactBookingForm({
       const isOver = at <= Date.now();
       let answer: BookingAnswer = { taken: true };
       if (!isOver) {
+        open.begin(at, time.id);
         try {
           answer = await inTime(PATIENCE.book, signal, (own) => book(booking, { signal: own }));
         } catch (error) {
@@ -300,6 +310,7 @@ export function ContactBookingForm({
           throw error;
         }
       }
+      open.end(at);
       setUnsure((last) => last.filter((id) => id !== time.id));
       if (answer?.taken) {
         setGone((last) => [...last, at]);
@@ -340,7 +351,11 @@ export function ContactBookingForm({
     form.reset();
     setNear([]);
     setMarked(chosen);
-    setTime({ ...chosen, id: `${visit}${epochOf(chosen.start)}` });
+    const at = epochOf(chosen.start);
+    const sent = open.find(at);
+    // Sent before the page was loaded again, and nobody knows how it ended.
+    if (sent) setUnsure((last) => [...last, sent]);
+    setTime({ ...chosen, id: sent ?? `${visit}${at}` });
     setStep("form");
     next.current = "form";
   };

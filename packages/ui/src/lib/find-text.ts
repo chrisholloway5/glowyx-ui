@@ -133,11 +133,17 @@ function fold(text: string, rules: Rules): Folded {
   return { text: folded, places: { starts, ends } };
 }
 
+/** Kept, as making one takes longer than reading a paragraph with it, and a page has thousands of those. */
+const segmenters = new Map<string, Intl.Segmenter>();
+
 /** Firefox before 125 has none. There the places are right but for signs of several parts, which may be cut. */
-const segmentsOf = (text: string, locale: string | undefined, granularity: "grapheme" | "word") =>
-  typeof Intl.Segmenter === "function"
-    ? new Intl.Segmenter(locale, { granularity }).segment(text)
-    : undefined;
+function segmentsOf(text: string, locale: string | undefined, granularity: "grapheme" | "word") {
+  if (typeof Intl.Segmenter !== "function") return undefined;
+  const key = `${granularity} ${locale}`;
+  const segmenter = segmenters.get(key) ?? new Intl.Segmenter(locale, { granularity });
+  segmenters.set(key, segmenter);
+  return segmenter.segment(text);
+}
 
 /**
  * Says where the sign or word around a place begins and ends. It keeps the last one, for the browser hands
@@ -159,10 +165,14 @@ function segmentAt(segments: Intl.Segments) {
 /** Moves a place outwards until it cuts nothing that people see as one sign: é, a flag, a family. */
 function toWholeSigns(text: string, locale: string | undefined) {
   // In plain letters every one stands alone, and there is nothing to ask.
-  const signs = plain.test(text) ? undefined : segmentsOf(text, locale, "grapheme");
-  if (!signs) return (start: number, end: number) => [start, end] as const;
-  const signAt = segmentAt(signs);
-  return (start: number, end: number) => [signAt(start).start, signAt(end - 1).end] as const;
+  const isPlain = plain.test(text);
+  let signAt: ReturnType<typeof segmentAt> | undefined;
+  return (start: number, end: number) => {
+    // Asked for with the first place: most paragraphs of a long page have none.
+    const signs = isPlain || signAt ? undefined : segmentsOf(text, locale, "grapheme");
+    if (signs) signAt = segmentAt(signs);
+    return signAt ? ([signAt(start).start, signAt(end - 1).end] as const) : ([start, end] as const);
+  };
 }
 
 /** Says whether a place begins and ends where a word does. `\b` knows Latin letters only. */

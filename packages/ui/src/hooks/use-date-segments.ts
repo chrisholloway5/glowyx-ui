@@ -47,6 +47,7 @@ import {
 } from "../lib/date-segments.js";
 import { localTimeZone, type TimeZoneId, toWallTime } from "../lib/time-zone.js";
 import { useFormatLocale } from "./use-format-locale.js";
+import { useHydrated } from "./use-hydrated.js";
 import { useIsomorphicLayoutEffect } from "./use-isomorphic-layout-effect.js";
 
 export interface UseDateSegmentsOptions<Reason extends string = never> {
@@ -268,6 +269,8 @@ export function useDateSegments<Reason extends string = never>(
   const typed = useRef("");
   /** What an input method has written so far. It says all of it again with each letter. */
   const composed = useRef("");
+  /** Whether what was typed before the page woke up is being read. The focus stays where it is then. */
+  const isReading = useRef(false);
 
   const isBad = held.known !== null && rules.read(held.known) === null ? held.known : null;
   useEffect(() => {
@@ -318,6 +321,12 @@ export function useDateSegments<Reason extends string = never>(
 
   /** The parts around this one, those of another field in the same frame as well. */
   const move = (from: HTMLInputElement, by: 1 | -1) => {
+    if (isReading.current) {
+      const next = shown[shown.findIndex((part) => inputs.current.get(part) === from) + by];
+      if (next) active.current = next;
+      typed.current = "";
+      return;
+    }
     const all = Array.from(
       from
         .closest("[data-date-segments]")
@@ -426,6 +435,43 @@ export function useDateSegments<Reason extends string = never>(
       }
     }
   };
+
+  // What somebody typed into a server's page before it woke up. React doesn't know of it, and nobody could go
+  // on to the next part by typing: a whole date may stand in the first one.
+  const hydrated = useHydrated();
+  const isTaken = useRef(false);
+  useIsomorphicLayoutEffect(() => {
+    // React's strict mode runs this twice.
+    if (hydrated || readOnly || isTaken.current) return;
+    isTaken.current = true;
+    const isFocused = (input?: HTMLInputElement) =>
+      input !== undefined && (input.getRootNode() as Document | ShadowRoot).activeElement === input;
+    const focused = shown.find((part) => isFocused(inputs.current.get(part))) ?? null;
+    let last: DateFieldPart | undefined;
+    isReading.current = true;
+    for (const part of shown) {
+      const { value = "", defaultValue = "" } = inputs.current.get(part) ?? {};
+      // A server may call the same half of the day by another name.
+      if (value === defaultValue || (part === "dayPeriod" && defaultValue)) continue;
+      last = part;
+      active.current = part;
+      typed.current = "";
+      typeText(value);
+      if (part !== focused) settleText(active.current);
+    }
+    isReading.current = false;
+    if (last && last === focused) {
+      const rest = typed.current;
+      if (active.current !== focused) inputs.current.get(active.current as DateFieldPart)?.focus();
+      // Its focus forgets it, and the next digit belongs to it.
+      typed.current = rest;
+      return;
+    }
+    // Nobody heard that this one got the focus.
+    active.current = focused;
+    typed.current = "";
+    if (last && !focused) leave();
+  }, []);
 
   const paste = (text: string): boolean => {
     const parts = rules.parse(text, live.current.parts, wallTime());

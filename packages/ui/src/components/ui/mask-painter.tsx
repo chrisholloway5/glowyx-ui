@@ -39,6 +39,7 @@ import { useReducedMotion } from "../../hooks/use-reduced-motion.js";
 import { useRunning } from "../../hooks/use-running.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { useTimeout } from "../../hooks/use-timeout.js";
+import { letterOf } from "../../lib/key-letter.js";
 import {
   createMask,
   type MaskBox,
@@ -470,7 +471,7 @@ export const MaskPainter = forwardRef<HTMLElement, MaskPainterProps>(function Ma
       "data-disabled": disabled ? "" : undefined,
       onKeyDown: (event: KeyboardEvent) => {
         if (disabled || event.altKey || !(event.ctrlKey || event.metaKey)) return;
-        const key = event.key.toLowerCase();
+        const key = letterOf(event);
         // Not from a field that somebody put beside the picture, which has an undo of its own.
         if (key !== "z" && key !== "y") return;
         if ((event.target as Element).matches("textarea,input:not([type=range]),[contenteditable]"))

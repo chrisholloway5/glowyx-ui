@@ -63,7 +63,7 @@ export default {
     {
       id: "gutter",
       title: "The place of the scrollbar",
-      text: "Where the page has a scrollbar that takes up room, its place is kept, so nothing moves sideways. It then shows the background of the page, also beside something with `fixed inset-0`. Pass `keepGutter: false` if what opens hides everything and should fill that strip too. Safari before 18.2 can't keep the place, and WebKit keeps none for a scrollbar that the page draws itself with `::-webkit-scrollbar`. There the page grows by the bar's width.",
+      text: "Where the page has a scrollbar that takes up room, its place is kept, so nothing moves sideways. It then shows the background of the page, also beside something with `fixed inset-0`. Pass `keepGutter: false` if what opens hides everything and should fill that strip too. Safari before 18.2 can't keep the place, and WebKit keeps none for a scrollbar that the page draws itself with `::-webkit-scrollbar`. There a padding on the right holds it. Only what is `fixed` to the right edge still moves by the bar's width.",
     },
     {
       id: "phones",
@@ -73,7 +73,7 @@ export default {
     {
       id: "styles",
       title: "What it changes",
-      text: "It sets an attribute on `html`, on `body` too if that scrolls by itself, or on the box, and adds one small style sheet by script, which a strict security policy allows. It writes no inline styles, so there is no old value that could be put back wrongly. The page stays where it was scrolled to. `focus()`, a link to a place on the page and the browser's search can still move it.",
+      text: "It sets an attribute on `html`, on `body` too if that scrolls by itself, or on the box, and adds one small style sheet by script, which a strict security policy allows. It writes over no inline style, so there is no old value that could be put back wrongly. Where a padding holds the scrollbar's place, its width stands in a variable on the element. The page stays where it was scrolled to. `focus()`, a link to a place on the page and the browser's search can still move it.",
     },
   ],
   signature: "useScrollLock(active?: boolean, options?: UseScrollLockOptions): void",
@@ -99,4 +99,8 @@ export default {
   },
   accessibility:
     "Lock the page only while something covers it and the rest can't be reached, as with the browser's own `showModal()`. Otherwise people who zoom or use the keyboard are stuck in front of a page that doesn't move.",
+  size: {
+    limit: 1750,
+    why: "Safari lets drags through and keeps no room for some scrollbars, and the hook makes up for both.",
+  },
 } as const satisfies Item;

@@ -1,22 +1,22 @@
 {
   "goals": {
-    "components": [6000, "0.6.0"],
-    "templates": [30, "0.6.0"],
-    "icons": [30000, "0.6.0"],
-    "fonts": [1500, "0.6.0"],
-    "variables": [6000, "0.6.0"],
-    "themes": [180, "0.6.0"],
-    "hooks": [600, "0.6.0"],
-    "kits": [1, "0.3.1"]
+    "components": [6000, "1.3.0"],
+    "templates": [30, "1.3.0"],
+    "icons": [30000, "1.3.0"],
+    "fonts": [1500, "1.3.0"],
+    "variables": [6000, "1.3.0"],
+    "themes": [180, "1.3.0"],
+    "hooks": [600, "1.3.0"],
+    "kits": [1, "1.1.0"]
   },
   "steps": {
-    "components": { "0.3.0": 800, "0.4.0": 2000, "0.5.0": 4000, "0.6.0": 6000 },
-    "templates": { "0.3.0": 7, "0.4.0": 18, "0.5.0": 24, "0.6.0": 30 },
-    "icons": { "0.3.0": 7000, "0.4.0": 14000, "0.5.0": 22000, "0.6.0": 30000 },
-    "fonts": { "0.3.0": 500, "0.4.0": 800, "0.5.0": 1150, "0.6.0": 1500 },
-    "variables": { "0.3.0": 1250, "0.4.0": 2500, "0.5.0": 4200, "0.6.0": 6000 },
-    "themes": { "0.3.0": 1, "0.4.0": 40, "0.5.0": 110, "0.6.0": 180 },
-    "hooks": { "0.3.0": 105, "0.4.0": 250, "0.5.0": 430, "0.6.0": 600 }
+    "components": { "0.3.0": 800, "1.1.0": 2000, "1.2.0": 4000, "1.3.0": 6000 },
+    "templates": { "0.3.0": 7, "1.1.0": 18, "1.2.0": 24, "1.3.0": 30 },
+    "icons": { "0.3.0": 7000, "1.1.0": 14000, "1.2.0": 22000, "1.3.0": 30000 },
+    "fonts": { "0.3.0": 500, "1.1.0": 800, "1.2.0": 1150, "1.3.0": 1500 },
+    "variables": { "0.3.0": 1250, "1.1.0": 2500, "1.2.0": 4200, "1.3.0": 6000 },
+    "themes": { "0.3.0": 1, "1.1.0": 40, "1.2.0": 110, "1.3.0": 180 },
+    "hooks": { "0.3.0": 105, "1.1.0": 250, "1.2.0": 430, "1.3.0": 600 }
   },
   "groups": {
     "forms": 560,
@@ -41,14 +41,14 @@
     "Sections and pages for shops and bookings": 260
   },
   "pieces": {
-    "0.3.1": {
+    "1.0.1": {
       "sections-settings": {
         "settings-assistant": "Assistant Settings | How the app's assistant behaves: its manner, what it remembers, what it may touch.",
         "payment-failed": "Payment Failed | What failed, until when all goes on, and the shortest way to pay: a page and a bar.",
         "settings-usage": "Usage and Limits | What has been used this month, against what is included, and what it will cost."
       }
     },
-    "0.4.0": {
+    "1.1.0": {
       "forms": {
         "account-number-field": "Account Number Field | A bank account number: grouped while typed, checked, with the bank's name found.",
         "alt-text-field": "Alt Text Field | Asks for the words that stand for a picture, with help, a check and \"only decoration\".",
@@ -1050,7 +1050,6 @@
         "file-browser": "File Browser | Folders and files as rows or tiles: open, upload, rename, move, share, bring back.",
         "shell-focus": "Focus Shell | A frame without navigation, for one task from start to end, with a safe way out.",
         "import-wizard": "Import Wizard | Brings in a spreadsheet: choose a file, match its columns, mend mistakes, import.",
-        "list-and-detail": "List and Detail Screen | A narrow list at the start, the chosen entry beside it: for reading one after another.",
         "project-list": "Project List | All projects with state, progress, deadline and team, as a table or as cards.",
         "project-overview": "Project Overview | The home of one project: state, next dates, progress, money, people and news.",
         "project-plan": "Project Plan | Tasks as bars over weeks with links and milestones, and what a delay would move.",
@@ -1139,7 +1138,6 @@
         "use-reveal-invalid-additions": "useRevealInvalid with tabs | Also opens the tab that hides a wrong field, and any part told how to open.",
         "use-position": "usePosition | Where the reader is on earth, how sure that is, and why it isn't known, asked only after a press.",
         "use-device-tilt": "useDeviceTilt | How a phone is held and moved: tilted, turned or shaken, with the permission some phones want first.",
-        "use-camera": "useCamera | A live picture from the camera: which one, front or back, light on, and off again when nobody looks.",
         "use-screen-share": "useScreenShare | Shares a screen, a window or a tab, and tells when somebody ends it in the browser's own bar.",
         "use-media-devices": "useMediaDevices | The cameras, microphones and speakers there are, kept right while people plug things in and out.",
         "use-load": "useLoad | Loads something for a page: the state, the old value while the new one comes, a stop and another try.",
@@ -1174,13 +1172,8 @@
         "use-item-list": "useItemList | A list or a set in state with add, move, change and remove, each entry with a key that stays."
       },
       "helpers": {
-        "component-variables": "Component variables | Names for the sizes, corners and lines of each component, to change one kind at once.",
-        "layer-tokens": "Layer tokens | One ladder for everything that lies over something else.",
-        "layout-tokens": "Layout tokens | Space, control sizes, radius and lines as variables that a density or theme can move.",
-        "motion-tokens": "Motion tokens | Times, easings and distances that make movement one family, and can calm it.",
         "pattern-tiles": "Pattern Tiles | The seamless tiles that still and moving patterns are drawn with.",
         "shader-parts": "Shader Parts | The noise, colour and dither functions our shaders are put together from.",
-        "theme-file": "Theme file | The form of a theme: what it states, where it lies and what it has to pass.",
         "tile-math": "Tile Math | Turns places into tiles and pixels, and measures distance, bearing and area on the globe.",
         "use-canvas-layer": "useCanvasLayer | A 2D canvas that fills its box: sharp, themed, paused and still when asked.",
         "use-shader-layer": "useShaderLayer | Draws one shader over a CSS still, and leaves the still when it can't.",
@@ -1189,7 +1182,6 @@
       "themes": {
         "theme-blue": "Blue | A clear, friendly blue on white that suits nearly any product.",
         "theme-emerald": "Emerald | A deep, trustworthy green with a clean white page.",
-        "theme-contrast": "High Contrast | Every text at 7:1 or more, every edge drawn: for low vision and bright sun.",
         "theme-ink": "Ink | Black on white and nothing else; colour is left to the content.",
         "theme-orange": "Orange | Warm orange with near-black text: lively, never shouting.",
         "theme-red": "Red | A confident red with neutral greys, and danger told apart by shape.",
@@ -1201,14 +1193,13 @@
         "theme-pocket": "Pocket | Large titles, rounded groups and see-through bars: at home on a phone, light and dark."
       },
       "modes": {
-        "mode-system": "System mode | Follows the light or dark setting of the device without a class or a script.",
-        "mode-wireframe": "Wireframe mode | Turns every component inside into calm greys and plain shapes, by day and night."
+        "mode-system": "System mode | Follows the light or dark setting of the device without a class or a script."
       },
       "styles": {
         "effect-glows": "Glows | Sixty-four glows: eight forms of light in eight tones, for what matters most."
       }
     },
-    "0.5.0": {
+    "1.2.0": {
       "forms": {
         "allocation-editor": "Allocation Editor | Splits a whole into shares that always make 100: money, time or traffic.",
         "amount-per-period": "Amount per Period | A sum of money with how often it comes, turned into one common period.",
@@ -1929,7 +1920,6 @@
         "theme-citrus": "Citrus | Lemon page, lime button, grapefruit on the side.",
         "theme-civic": "Civic | For public services: square, plain, big targets and a loud focus.",
         "theme-clay": "Clay | Puffed, matt shapes you would like to press with a thumb.",
-        "theme-clear-signals": "Clear Signals | Status in blue and orange, so red and green never have to be told apart.",
         "theme-clinic": "Clinic | White, aqua and wide spacing: clean, legible and unalarming.",
         "theme-concrete": "Concrete | Raw grey, stencilled lettering, a strip of safety yellow.",
         "theme-desert": "Desert | Sand underfoot, terracotta walls and one cool shadow.",
@@ -2057,7 +2047,7 @@
         "personal-year": "Your Year with Us | What somebody did in a year, told in a few full screens with one figure each, and a picture of it to pass on."
       }
     },
-    "0.6.0": {
+    "1.3.0": {
       "forms": {
         "address-history": "Address History | Collects where somebody lived for the last years, without gaps between.",
         "alarm-panel": "Alarm Panel | Arms and disarms an alarm with a delay to leave, a code, and doors still open.",
@@ -2781,7 +2771,7 @@
     "use-reveal-invalid-additions": ["use-reveal-invalid", "glowyx-reveal"]
   },
   "variables": {
-    "0.4.0": {
+    "1.1.0": {
       "forms": {
         "autocomplete": "radius pad max-height",
         "button-group": "pad",
@@ -3108,7 +3098,7 @@
     }
   },
   "templates": {
-    "0.3.1": {
+    "1.0.1": {
       "account-area": {
         "title": "Accounts and Billing",
         "for": "Whoever starts a web product and needs everything round the account: getting in, settings, a team, a plan.",
@@ -3141,7 +3131,7 @@
         "parts": "site-header-shop announcement-line shop-campaign category-tiles product-shelf features-strip site-footer-shop product-list product-page product-reviews cart-page cart-drawer site-header-focus checkout-steps site-footer-simple order-confirmation order-tracking order-list return-request navigation-menu section-parts image-cover site-footer-columns product-grid product-filters buy-box delivery-estimate image-gallery carousel size-guide product-details review-form cart checkout-parts address-form shipping-options payment-method-picker store-credit add-to-calendar ics locator-map pan-zoom action-sheet wizard"
       }
     },
-    "0.4.0": {
+    "1.1.0": {
       "event-site": {
         "title": "Event",
         "for": "Conferences, festivals, fairs, from the first page to the scan at the door.",
@@ -3265,7 +3255,7 @@
         "parts": "shell-rail dashboard-services panel-alert-rule alert-inbox alarm-strip mute-window on-call-rota on-duty incident-room service-map error-budget maintenance-window status-page log-search log-viewer trace-chart uptime-bar escalation-policy live-chart line-chart chart-annotations chart-group chart-zoom gauge heatmap work-instruction dashboard-filter-bar use-dashboard-state flow-diagram timeline user-menu command-palette refresh-control data-table stat chart-brush"
       }
     },
-    "0.5.0": {
+    "1.2.0": {
       "purchasing": {
         "title": "Purchasing",
         "for": "Firms that buy a lot: from the wish of one person to the bill that is paid.",
@@ -3387,7 +3377,7 @@
         "parts": "bottom-nav nav-rail safe-area page-stack large-title-bar pull-down-search pull-to-refresh bottom-sheet action-sheet swipe-actions edit-list-mode hold-to-preview status-pill glance-tile passcode-screen permission-prompt keyboard-bar fold-layout keep-offline offline-changes connection-notice undo-toast skeleton empty-state phone-first-start phone-home phone-calendar phone-detail phone-journey phone-passes phone-photos phone-messenger phone-notifications phone-settings date-strip reminder-editor weather-forecast street-map map-layers route-steps place-card nearby-list trip-itinerary journey-card transit-line departure-board ticket-pass time-zone-switch local-time bill-split exchange-quote packing-list face-to-face-talk photo-grid lightbox camera-capture mentions-input reactions invite-team access-list notification-list settings-list switch segmented-control theme-toggle use-wake-lock use-keyboard-inset add-to-calendar share-actions"
       }
     },
-    "0.6.0": {
+    "1.3.0": {
       "clinic": {
         "title": "Health Care",
         "for": "Practices and small hospitals: the patient's side and the day of doctors and nurses.",

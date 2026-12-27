@@ -29,7 +29,7 @@ function App() {
           Accessible React components, charts and animated effects. Install the package or copy the
           source.
         </p>
-        <p className="meta">Free and open source, MIT licensed</p>
+        <p className="meta">Free for non-commercial use</p>
       </div>
       <Card className="sample">
         <CardContent className="parts">

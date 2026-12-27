@@ -232,7 +232,7 @@ export default {
     },
   },
   size: {
-    limit: 7000,
+    limit: 7100,
     why: "The list with its rows, the questions that open in them, the pictures, the outcomes and the summary.",
   },
   keyboard: [

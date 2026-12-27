@@ -164,9 +164,11 @@ function Licence({ item }: { item: TemplateItem }) {
   return (
     <>
       <P>
-        The template is under the <TextLink href={sourceUrl("LICENSE")}>MIT licence</TextLink>, like
-        all of Glowyx UI: use it for your own sites and for those of your customers, and change what
-        you like. Its LICENSE file stays with the code. Your site needs no word about us.
+        Like all of Glowyx UI, the template is free for{" "}
+        <TextLink href={sourceUrl("LICENSE")}>non-commercial use</TextLink>: change what you like.
+        For a business, or for a customer, you need{" "}
+        <TextLink href="/docs/pricing/">a licence for commercial use</TextLink>. The LICENSE file
+        stays with the code. Your site needs no word about us.
       </P>
       {[...byLicence].map(([name, ids]) => (
         <P key={name}>

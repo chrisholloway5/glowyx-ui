@@ -45,6 +45,17 @@ describe("copied", () => {
     );
   });
 
+  it("finds a piece that isn't in the main entry by its own path", () => {
+    const from = "@/components/ui/rich-text-editor";
+    expect(copied('import { RichTextEditor } from "glowyx-ui/rich-text-editor";')).toBe(
+      `import { RichTextEditor } from "${from}";`,
+    );
+    expect(copiedFrom('import { useRichText } from "glowyx-ui/rich-text-editor";')).toEqual([from]);
+    expect(() => copied('import { Rich } from "glowyx-ui/rich-text-editor";')).toThrow(
+      '"Rich" is not an export',
+    );
+  });
+
   it("leaves the rest of the code letter for letter", () => {
     const code =
       '"use client";\n\nimport { Button } from "glowyx-ui";\nimport { useState } from "react";\n\n// glowyx-ui\n';

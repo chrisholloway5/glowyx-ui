@@ -19,6 +19,7 @@ function App() {
           locale="en-IE"
           labels={{ pay: (total) => `Order now and pay ${total} by bank transfer` }}
         />
+        <PayButton amount="1234567890.00" currency="IDR" locale="en-US" />
       </div>
       <PayButton
         amount="251.50"

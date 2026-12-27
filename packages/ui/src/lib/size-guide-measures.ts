@@ -96,8 +96,10 @@ export function inchesOf(
 
 /** Reads what somebody typed: "95", "37,5", "37½" and "37 1/2". `null` when it is no length. */
 export function readLength(text: string, locale?: Intl.LocalesArgument): number | null {
-  const [, before = "", sign = "", over = "", under = ""] =
-    /^\s*(.*?)\s*(?:([⅛¼⅜½⅝¾⅞])|(?:^|[\s-])(\d{1,2})\s*[/⁄]\s*(\d{1,2}))\s*$/u.exec(text) ?? [];
+  const typed = text.trim();
+  const found = /(?:([⅛¼⅜½⅝¾⅞])|(?:^|[\s-])(\d{1,2})\s*[/⁄]\s*(\d{1,2}))$/u.exec(typed);
+  const [, sign = "", over = "", under = ""] = found ?? [];
+  const before = typed.slice(0, found?.index).trimEnd();
   const part = sign ? eighths.indexOf(sign) / 8 : Number(over) / Number(under);
   const isPart = sign !== "" || (over !== "" && part < 1);
   const whole = isPart && before === "" ? "0" : parseDecimal(isPart ? before : text, locale);

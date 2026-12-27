@@ -1,5 +1,6 @@
 "use client";
 
+import { Field as BaseField } from "@base-ui/react/field";
 import { cn } from "cn";
 import { ChevronDownIcon, LocateIcon } from "lucide-react";
 import {
@@ -595,6 +596,8 @@ function Stock({ place, id }: { place: PickupPlace; id?: string }) {
   ) : null;
 }
 
+const contentsOnly = (props: { children?: ReactNode }) => <>{props.children}</>;
+
 function PlaceAddress({ place, id }: { place: PickupPlace; id?: string }) {
   const { locale, size } = usePickupPicker("PickupPickerItem");
   const { address } = place;
@@ -693,13 +696,19 @@ export const PickupPickerItem = forwardRef<HTMLDivElement, PickupPickerItemProps
         ...props,
         children: (
           <>
-            <RadioGroupItem
-              value={place.id}
-              disabled={!isFree || undefined}
-              aria-labelledby={`${id}-name ${id}-distance ${id}-hours ${id}-stock`}
-              aria-describedby={`${id}-address ${id}-note`}
-              className={cn("after:absolute after:inset-0 after:z-1", isSmall ? "mt-0.5" : "mt-1")}
-            />
+            {/* In a Field, each place would take its id. */}
+            <BaseField.Root render={contentsOnly}>
+              <RadioGroupItem
+                value={place.id}
+                disabled={!isFree || undefined}
+                aria-labelledby={`${id}-name ${id}-distance ${id}-hours ${id}-stock`}
+                aria-describedby={`${id}-address ${id}-note`}
+                className={cn(
+                  "after:absolute after:inset-0 after:z-1",
+                  isSmall ? "mt-0.5" : "mt-1",
+                )}
+              />
+            </BaseField.Root>
             <OpeningHoursScope hours={hours} words={words} {...{ locale, hourCycle, now, size }}>
               {isKept && (
                 <span data-slot="pickup-picker-kept" className="font-medium text-primary text-xs/4">

@@ -875,7 +875,15 @@ export const TimePickerColumns = forwardRef<HTMLDivElement, TimePickerColumnsPro
             list?.querySelector<HTMLElement>("[role=option]")
           )?.focus();
         }}
-        className={cn("flex divide-x divide-border forced-colors:divide-[CanvasText]", className)}
+        className={cn(
+          "flex",
+          // By hand: with Tailwind's own class for lines between things, a browser styles much of the page
+          // again whenever a menu or a dialog opens. In a layer, so that an app's class for them still wins.
+          "[@layer_glowyx-lines]:[&>:where(:not(:last-child))]:border-e",
+          "[@layer_glowyx-lines]:[&>:where(:not(:last-child))]:border-border",
+          "forced-colors:[@layer_glowyx-lines]:[&>:where(:not(:last-child))]:border-[CanvasText]",
+          className,
+        )}
         suppressHydrationWarning
         {...props}
       >

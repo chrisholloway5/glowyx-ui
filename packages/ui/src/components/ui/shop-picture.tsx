@@ -4,6 +4,7 @@ import {
   type ForwardedRef,
   forwardRef,
   lazy,
+  memo,
   Suspense,
 } from "react";
 import type { GoodPicture } from "./sample-goods.js";
@@ -64,6 +65,53 @@ const Scene = /* @__PURE__ */ lazy(() =>
   ),
 );
 
+type DrawingProps = Omit<ComponentPropsWithoutRef<"svg">, "color"> &
+  Pick<ShopPictureOwnProps, "fit"> & {
+    alt: string;
+    scene: Extract<ShopPictureProps["picture"], { good?: undefined }>["scene"];
+    good: GoodPicture["good"] | undefined;
+    view: GoodPicture["view"];
+    color: GoodPicture["color"];
+    svg: ForwardedRef<SVGSVGElement>;
+  };
+
+/**
+ * A drawing in its box. In a memo, and with the picture in single words: where the part around it is drawn again
+ * before the drawings are fetched, React 18 would throw away the server's drawing for props that say the same.
+ */
+const Drawing = /* @__PURE__ */ memo(function Drawing({
+  alt,
+  scene,
+  good,
+  view,
+  color,
+  fit,
+  svg,
+  className,
+  ...props
+}: DrawingProps) {
+  const own = { ref: svg, "data-slot": "shop-picture", ...props };
+  const drawn = { ...own, label: alt, className: cn("aspect-4/5", className) };
+  return (
+    <Suspense
+      fallback={
+        <svg
+          {...own}
+          {...(alt ? { role: "img", "aria-label": alt } : { "aria-hidden": true })}
+          // The box is replaced when the drawing comes. Firefox forgets a press that began on what is gone by then.
+          className={cn("pointer-events-none block aspect-4/5 h-full w-full", className)}
+        />
+      }
+    >
+      {scene !== undefined ? (
+        <Scene {...drawn} scene={scene} />
+      ) : good !== undefined ? (
+        <Good {...drawn} good={good} view={view} color={color} fit={fit} />
+      ) : null}
+    </Suspense>
+  );
+});
+
 /**
  * Draws whichever picture the data has, in the same box: 4 by 5 where nothing gives it a height, and
  * all of a box that has one, so in a card with text it wants a box of its own. When your photographs
@@ -97,29 +145,18 @@ export const ShopPicture = /* @__PURE__ */ forwardRef<
   }
   const shared: Record<string, unknown> = { ...props };
   for (const name of ofImages) delete shared[name];
-  const own = {
-    ref: ref as ForwardedRef<SVGSVGElement>,
-    "data-slot": "shop-picture",
-    // The handlers and attributes that are left are those of any element.
-    ...(shared as Omit<ComponentPropsWithoutRef<"svg">, "color">),
-  };
-  const drawn = { ...own, label: alt, className: cn("aspect-4/5", className) };
   return (
-    <Suspense
-      fallback={
-        <svg
-          {...own}
-          {...(alt ? { role: "img", "aria-label": alt } : { "aria-hidden": true })}
-          // The box is replaced when the drawing comes. Firefox forgets a press that began on what is gone by then.
-          className={cn("pointer-events-none block aspect-4/5 h-full w-full", className)}
-        />
-      }
-    >
-      {picture.scene !== undefined ? (
-        <Scene {...drawn} scene={picture.scene} />
-      ) : (
-        <Good {...drawn} good={picture.good} view={picture.view} color={picture.color} fit={fit} />
-      )}
-    </Suspense>
+    <Drawing
+      // The handlers and attributes that are left are those of any element.
+      {...(shared as Omit<ComponentPropsWithoutRef<"svg">, "color">)}
+      svg={ref as ForwardedRef<SVGSVGElement>}
+      className={className}
+      alt={alt}
+      scene={picture.scene}
+      good={picture.good}
+      view={picture.good && picture.view}
+      color={picture.good && picture.color}
+      fit={fit}
+    />
   );
 });

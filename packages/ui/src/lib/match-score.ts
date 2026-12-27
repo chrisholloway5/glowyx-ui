@@ -38,8 +38,12 @@ function fold(original: string): Folded {
   let at = 0;
   for (const letter of original) {
     const end = at + letter.length;
-    const lower = letter.normalize("NFD").toLowerCase().replace(marks, "").normalize("NFC");
-    const plain = plainLetters[lower] ?? lower;
+    // The letters of English have nothing to take off, and a long list has many thousands of them.
+    const isPlain = letter < "\u0080";
+    const lower = isPlain
+      ? letter.toLowerCase()
+      : letter.normalize("NFD").toLowerCase().replace(marks, "").normalize("NFC");
+    const plain = isPlain ? lower : (plainLetters[lower] ?? lower);
     // An accent that is written after its letter belongs to it.
     if (!plain && folded.to.length > 0) folded.to[folded.to.length - 1] = end;
     for (let i = 0; i < plain.length; i += 1) {

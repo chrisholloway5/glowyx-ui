@@ -172,7 +172,7 @@ export const ContactDetail = forwardRef<HTMLElement, ContactDetailProps>(functio
   let copied = text;
   let below: ReactNode = null;
   if (kind === "address") {
-    const lines = text?.split(/\s*\n\s*/);
+    const lines = text?.split(/(?<!\s)\s*\n\s*/);
     copied = lines?.join("\n");
     content = (
       <address data-slot="contact-detail-address" className="min-w-0 not-italic">

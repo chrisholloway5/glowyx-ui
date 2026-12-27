@@ -381,6 +381,22 @@ describe("JsonViewer's copying", () => {
     );
   });
 
+  it("copies with Ctrl and the C of a Russian keyboard too, and not with the letter alone", async () => {
+    const actions = user();
+    draw();
+    await actions.tab();
+    const line = document.activeElement as Element;
+    const key = { key: "с", code: "KeyC" };
+    fireEvent.keyDown(line, key);
+    expect(line).toHaveFocus();
+    expect(fireEvent.keyDown(line, { ...key, ctrlKey: true })).toBe(false);
+    await waitFor(() =>
+      expect(
+        document.querySelector("[data-slot=json-viewer] > [data-slot=announcer]"),
+      ).toHaveTextContent("Copied"),
+    );
+  });
+
   it("copies the path of a key with a dot in quotes", async () => {
     const actions = user();
     draw({ copy: "path", rootName: "order", defaultOpenDepth: 2 });

@@ -35,7 +35,7 @@ export default {
       text: "`save` also gets the `version` that somebody has seen. When another person has changed one of the same facts since, save nothing and answer `{ record, isSaved: false }`: the form stays open, and says what stands there by now. The page can't see who was faster, so compare and save in one step on your server. `move` and `remove` get no version: refuse what no longer fits. The message of `{ ok: false, message }` or of an `Error` is shown word for word.",
     },
     {
-      text: "What is written stays in its form when saving fails. After 30 seconds without an answer the page says that it isn't clear whether it was saved: your server may still do it. While something isn't saved, a link and closing the tab ask first. Back inside your app doesn't, unless your router can hold it: then give it to `useLeaveGuard` in `record-page.tsx`.",
+      text: "What is written stays in its form when saving fails. After 30 seconds without an answer the page says that it isn't clear whether it was saved: your server may still do it. When the record is deleted meanwhile, or closed to that person, what they were writing stands below the message, to copy. While something isn't saved, a link and closing the tab ask first. Back inside your app doesn't, unless your router can hold it: then give it to `useLeaveGuard` in `record-page.tsx`.",
     },
     {
       text: "The open tab stands in the address, so a link and Back lead to it. Pass the query your server has as `address`, and the record as `first`, then the page is complete before its script runs.",

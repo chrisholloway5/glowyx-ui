@@ -50,6 +50,12 @@ const board: PropDocs<KanbanOwnProps> = {
     description:
       "Whether a card may go to another column or lane. Default: everywhere. One that doesn't take it is dimmed during the drag, and isn't in the menu.",
   },
+  sorted: {
+    type: "boolean",
+    default: "false",
+    description:
+      "For cards that stand in an order of their own, such as by day. They only go to another column or lane, and none up or down.",
+  },
   onColumnMove: {
     type: "(move: { column, from, to }) => void",
     description:

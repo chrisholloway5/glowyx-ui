@@ -252,6 +252,12 @@ describe("VoicePicker", () => {
     expect(screen.getByRole("combobox")).toHaveTextContent("Old Tom, not on this device");
   });
 
+  it("gives each voice an id of its own", () => {
+    const { container } = render(<VoicePicker layout="grid" voices={voices} locale="en" />);
+    const ids = [...container.querySelectorAll("[id]")].map(({ id }) => id);
+    expect(ids.filter((id, i) => ids.indexOf(id) !== i)).toEqual([]);
+  });
+
   it("belongs to its Field and its form in both layouts", async () => {
     for (const layout of ["popup", "grid"] as const) {
       const { unmount } = render(

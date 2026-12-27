@@ -181,6 +181,11 @@ it("puts a mark in the middle with Enter, and chooses tools by letter in the dra
   expect(markup.tool).toBe("pen");
   fireEvent.keyDown(canvas(), { key: "z", ctrlKey: true });
   expect(markup.marks).toEqual([]);
+  // The Y and the Z of a Russian keyboard.
+  fireEvent.keyDown(canvas(), { key: "н", code: "KeyY", ctrlKey: true });
+  expect(markup.marks).toHaveLength(1);
+  fireEvent.keyDown(canvas(), { key: "я", code: "KeyZ", ctrlKey: true });
+  expect(markup.marks).toEqual([]);
 });
 
 it("takes a text in a field, whose letters are no commands", () => {

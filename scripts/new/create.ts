@@ -4,6 +4,8 @@ import { runInNewContext, Script } from "node:vm";
 import type { Kind } from "../../apps/docs/src/content/item.ts";
 import { kinds } from "../../apps/docs/src/content/kinds.ts";
 import { type Library, sourcesOf } from "../items/library.ts";
+import { lastRelease } from "../release/contents.ts";
+import { versionAfter } from "../roadmap/plan.ts";
 import { camel, pascal } from "../sync/docs-lists.ts";
 import { formatted } from "../sync/files.ts";
 import { aKind, idProblem, Problems } from "../sync/problems.ts";
@@ -84,9 +86,12 @@ export function newPiece(
   const title = given.title ?? titleOf(kind, id);
   if (/["\\`\n]/.test(title)) throw new Problems("a title has no quotes and no backslash");
   const piece = { id, title, category: given.category };
-  const files = skeletons[kind](
-    kind === "theme" ? { ...piece, values: startOfTheme(loadGroups(library.root)) } : piece,
-  );
+  const own = () => {
+    if (kind === "theme") return { ...piece, values: startOfTheme(loadGroups(library.root)) };
+    if (kind !== "template") return piece;
+    return { ...piece, since: versionAfter(library, lastRelease(library).version) };
+  };
+  const files = skeletons[kind](own());
   const there = Object.keys(files).filter((path) => existsSync(join(library.root, path)));
   if (there.length > 0)
     throw new Problems(there.map((path) => `${path}: is there already`).join("\n"));

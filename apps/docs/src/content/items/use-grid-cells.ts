@@ -183,7 +183,7 @@ export function Numbers() {
     rows: returned,
   },
   accessibility:
-    "The keys of the ARIA grid pattern: the arrows, mirrored from right to left; Home and End in the row, with Ctrl or Cmd in the whole grid; PageUp and PageDown. In a range Shift with any of them marks more, Ctrl+A marks all, Ctrl+Space the column, Shift+Space the row, and Escape nothing. The grid is one Tab stop, and nothing wraps at its edges. After sorting the focus stays at its place, and when its row goes it moves to the last one. Say in a live region what is marked, such as the sum: the focus alone doesn't tell how large the range is.",
+    "The keys of the ARIA grid pattern: the arrows, mirrored from right to left; Home and End in the row, with Ctrl or Cmd in the whole grid; PageUp and PageDown. With Ctrl or Cmd an arrow goes to the first or last cell that way. In a range Shift with any of them marks more, Ctrl+A marks all, Ctrl+Space the column, Shift+Space the row, and Escape nothing. The grid is one Tab stop, and nothing wraps at its edges. After sorting the focus stays at its place, and when its row goes it moves to the last one. Say in a live region what is marked, such as the sum: the focus alone doesn't tell how large the range is.",
   size: {
     limit: 4300,
     why: "It has all the keys of the pattern, keeps what stands in the cells to one Tab stop, and marks by mouse and touch while the grid scrolls.",

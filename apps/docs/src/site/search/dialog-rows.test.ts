@@ -88,17 +88,17 @@ describe("the notes", () => {
   });
 
   it("speak of what we lack until a piece goes by that name", () => {
-    const words = "text editor";
-    expect(missing(rank({ rows: {} }, words), "Text editor")?.title).toBe("Textarea");
+    const words = "markdown editor";
+    expect(missing(rank({ rows: {} }, words), "Markdown editor")?.title).toBe("Rich Text Editor");
     expect(missing(rank({ rows: {} }, "button"), "button")).toBeUndefined();
     const row = ["editor", "Editor", words, "", ""] as const;
     expect(missing(rank({ rows: { components: [row] } }, words), words)).toBeUndefined();
     // A heading on another piece's page is no such piece.
     const heading = ["message-editor", "Message Editor", "", "", ""] as const;
-    const parts = { "message-editor": ["", "", "", [["text", "Text editor"]]] } as const;
+    const parts = { "message-editor": ["", "", "", [["markdown", "Markdown editor"]]] } as const;
     const hits = rank({ rows: { components: [heading] }, parts }, words);
-    expect(hits[0]?.hits[0]?.section).toBe("Text editor");
-    expect(missing(hits, words)?.title).toBe("Textarea");
+    expect(hits[0]?.hits[0]?.section).toBe("Markdown editor");
+    expect(missing(hits, words)?.title).toBe("Rich Text Editor");
   });
 
   it("never say that we lack what is there", () => {

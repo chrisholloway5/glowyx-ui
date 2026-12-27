@@ -23,11 +23,18 @@ function exampleTitle(key: string, { id, exampleTitles }: WithExamples): string 
   return words.charAt(0).toUpperCase() + words.slice(1);
 }
 
-function Example({ name, label, examples }: { name: string; label: string; examples: Examples }) {
+interface ExampleProps {
+  item: WithExamples;
+  name: string;
+  label: string;
+  examples: Examples;
+}
+
+function Example({ item, name, label, examples }: ExampleProps) {
   const Shown = examples[name];
   if (!Shown) throw new Error(`The route doesn't import the example "${name}"`);
   return (
-    <Preview exampleKey={name} label={label}>
+    <Preview piece={item.id} exampleKey={name} label={label}>
       <Shown />
     </Preview>
   );
@@ -35,7 +42,14 @@ function Example({ name, label, examples }: { name: string; label: string; examp
 
 /** The example that opens the page of a piece without a live panel. */
 export function FirstExample({ item, examples }: { item: WithExamples; examples: Examples }) {
-  return <Example name={item.examples[0]} label={`${item.title} example`} examples={examples} />;
+  return (
+    <Example
+      item={item}
+      name={item.examples[0]}
+      label={`${item.title} example`}
+      examples={examples}
+    />
+  );
 }
 
 /** All examples but the one that opens the page, for a piece that has more. `null`: something else opens it. */
@@ -51,7 +65,7 @@ export function moreExamples(
     return (
       <div key={key} className="flex min-w-0 flex-col gap-3">
         <SubHeading>{title}</SubHeading>
-        <Example name={key} label={`${title} example`} examples={examples} />
+        <Example item={item} name={key} label={`${title} example`} examples={examples} />
       </div>
     );
   });

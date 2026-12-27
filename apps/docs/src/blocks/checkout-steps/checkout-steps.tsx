@@ -358,6 +358,7 @@ export function CheckoutSteps({
   );
   const place = async (fresh: string) => {
     setRefused(undefined);
+    setEnded(undefined);
     if (!onPlaceOrder) return conclude(await moment(), shown);
     const answer = await onPlaceOrder({
       id: order.begin(fresh),
@@ -376,11 +377,18 @@ export function CheckoutSteps({
 
   // The page was loaded again, or somebody comes back from the bank's: the server may know by now.
   const [isAsking, setAsking] = useState(false);
+  /** What the server said when that order wasn't placed. */
+  const [ended, setEnded] = useState<string>();
   const ask = useStableCallback(async () => {
     if (!onCheckOrder || !order.found) return;
     setAsking(true);
     try {
-      await check(order.found);
+      const answer = conclude(await onCheckOrder(order.found));
+      if (answer && "error" in answer) {
+        setEnded(answer.error);
+        // Nothing on this page is at fault: it is a new one.
+        setRefused(undefined);
+      }
     } catch (error) {
       console.error(error);
     }
@@ -442,12 +450,12 @@ export function CheckoutSteps({
           </div>
         )}
         <CheckoutMain restoredLabel={labels.restored} clearLabel={labels.clear}>
-          {order.found && !placed && (
+          {(order.found || ended) && !placed && (
             <div className="mb-6 flex flex-col items-start gap-2 rounded-lg bg-muted px-4 py-2.5">
               <InlineMessage tone="warning" live="assertive" className="text-foreground">
-                {isAsking ? labels.asking : labels.open}
+                {order.found ? (isAsking ? labels.asking : labels.open) : ended}
               </InlineMessage>
-              {onCheckOrder && !isAsking && (
+              {order.found && onCheckOrder && !isAsking && (
                 <Button variant="outline" size="sm" className={mayWrap} onClick={() => ask()}>
                   {labels.place.check}
                 </Button>

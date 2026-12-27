@@ -12,6 +12,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { letterOf } from "../lib/key-letter.js";
 import { flattenTree, type TreeNode, type TreeRow } from "../lib/tree-data.js";
 import { useControllableState } from "./use-controllable-state.js";
 import { useIsomorphicLayoutEffect } from "./use-isomorphic-layout-effect.js";
@@ -534,7 +535,7 @@ export function useTree<Node>({
     const { key, shiftKey } = event;
     if (event.altKey) return;
     if (event.ctrlKey || event.metaKey) {
-      if (key.toLowerCase() !== "a" || shiftKey || (mode !== "multiple" && !ticks)) return;
+      if (letterOf(event) !== "a" || shiftKey || (mode !== "multiple" && !ticks)) return;
       event.preventDefault();
       chooseAll();
       return;

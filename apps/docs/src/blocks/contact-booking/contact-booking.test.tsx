@@ -33,6 +33,7 @@ beforeEach(() => {
 });
 afterEach(() => {
   cleanup();
+  sessionStorage.clear();
   vi.useRealTimers();
   vi.restoreAllMocks();
   if (zone === undefined) delete process.env.TZ;
@@ -250,6 +251,43 @@ it("sends a time without an answer as the same booking, also after another one w
   const [first, other, again] = book.mock.calls.map(([booking]) => booking.id);
   expect(again).toBe(first);
   expect(other).not.toBe(first);
+});
+
+it("sends it as the same booking also after a reload, and keeps nothing of who comes", async () => {
+  vi.spyOn(console, "error").mockImplementation(() => {});
+  const ids: string[] = [];
+  const visit = async (
+    time: string,
+    lost: boolean,
+    props: Partial<ContactBookingFormProps> = {},
+  ) => {
+    cleanup();
+    const { book, user } = show(props);
+    if (lost) book.mockRejectedValueOnce(new TypeError("Failed to fetch"));
+    await choose(user, time);
+    // Whether a time that was sent before is booked, nobody knows.
+    const isKnown = screen.queryByText(labels.notYet) !== null;
+    await fill(user);
+    await press(user, labels.book);
+    await screen.findByText(lost ? labels.failed : labels.booked);
+    ids.push(book.mock.calls[0]?.[0].id ?? "");
+    return isKnown;
+  };
+  expect(await visit("10:00 AM", true)).toBe(true);
+  expect(JSON.stringify({ ...sessionStorage })).toContain(ids[0]);
+  expect(JSON.stringify({ ...sessionStorage })).not.toMatch(/@/);
+  expect(await visit("10:30 AM", false)).toBe(true);
+  expect(ids[1]).not.toBe(ids[0]);
+  expect(await visit("10:00 AM", false)).toBe(false);
+  expect(ids[2]).toBe(ids[0]);
+  // It has an answer by now.
+  expect(sessionStorage).toHaveLength(0);
+  expect(await visit("10:00 AM", false)).toBe(true);
+  expect(ids[3]).not.toBe(ids[0]);
+  await visit("10:00 AM", true, { keepAs: null });
+  await visit("10:00 AM", true, { keepAs: null });
+  expect(ids[5]).not.toBe(ids[4]);
+  expect(sessionStorage).toHaveLength(0);
 });
 
 it("knows that a time may be taken by the visitor's own first try", async () => {

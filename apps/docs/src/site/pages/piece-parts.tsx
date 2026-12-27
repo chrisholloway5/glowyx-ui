@@ -96,6 +96,8 @@ export function PieceFacts({ item }: { item: DrawnItem | HookItem }) {
 
 /** So many links are in view. The others are one press away. */
 const SHOWN = 8;
+/** And so many are there at all: a third of the library is made with useStableCallback, and nobody reads all of that. */
+const MOST = 100;
 
 function Links({ pieces }: { pieces: readonly PageItem[] }) {
   return pieces.map((piece) => (
@@ -123,7 +125,8 @@ function Related({
   if (pieces.length === 0 && !after) return null;
   // One or two more aren't worth a press.
   const shown = pieces.length > SHOWN + 2 ? SHOWN : pieces.length;
-  const rest = pieces.slice(shown);
+  const rest = pieces.slice(shown, MOST);
+  const more = pieces.length - shown - rest.length;
   return (
     <section
       aria-labelledby={id}
@@ -140,10 +143,11 @@ function Related({
         {rest.length > 0 ? (
           <details className="pt-1">
             <summary className="w-fit cursor-pointer rounded-sm py-1 text-muted-foreground focus-visible:outline-hidden hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring">
-              All {pieces.length}
+              {more > 0 ? `${MOST} of ${pieces.length}` : `All ${pieces.length}`}
             </summary>
             <ul className={linkList}>
               <Links pieces={rest} />
+              {more > 0 ? <li className="py-1 text-muted-foreground">and {more} more</li> : null}
             </ul>
           </details>
         ) : null}

@@ -219,6 +219,21 @@ it("keeps a new email in its field when it can't be changed, and sends it once f
   expect(field.value).toBe("ravi@example.org");
 });
 
+it("shows the email without a button once it can't be changed any more", async () => {
+  const user = userEvent.setup();
+  const props = { order, now: data.now };
+  const { rerender } = render(<OrderConfirmation {...props} onChangeEmail={null} />);
+  const change = () => screen.queryByRole("button", { name: labels.email.change });
+  expect(screen.getByText(order.customer?.email ?? "-")).toBeTruthy();
+  expect(change()).toBeNull();
+  // Somebody is typing as the parcel is packed: nothing that leads nowhere stays.
+  rerender(<OrderConfirmation {...props} onChangeEmail={async () => undefined} />);
+  await user.click(change() as HTMLElement);
+  rerender(<OrderConfirmation {...props} onChangeEmail={null} />);
+  expect(screen.queryByRole("textbox", { name: "Your email" })).toBeNull();
+  expect(change()).toBeNull();
+});
+
 it("doesn't claim that anything was changed before a shop is connected", async () => {
   const user = userEvent.setup();
   show();

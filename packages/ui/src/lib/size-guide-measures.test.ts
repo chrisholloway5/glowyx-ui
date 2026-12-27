@@ -107,6 +107,13 @@ describe("readLength", () => {
     expect(readLength(text, "en")).toBe(length);
   });
 
+  it("reads a long row of spaces at once", () => {
+    const began = performance.now();
+    expect(readLength(" ".repeat(100_000), "en")).toBeNull();
+    expect(readLength(`37${" ".repeat(100_000)}½`, "en")).toBe(37.5);
+    expect(performance.now() - began).toBeLessThan(1000);
+  });
+
   it("reads a comma where the language writes one", () => {
     expect(readLength("37,5", "de")).toBe(37.5);
   });

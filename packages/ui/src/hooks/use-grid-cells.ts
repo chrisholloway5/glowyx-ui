@@ -11,7 +11,9 @@ import {
   useRef,
   useState,
 } from "react";
+import { rangeBetween } from "../lib/cell-range.js";
 import { isApple } from "../lib/hotkey.js";
+import { letterOf } from "../lib/key-letter.js";
 import { tabbableIn } from "../lib/tabbable.js";
 import { useControllableState } from "./use-controllable-state.js";
 import { useIsomorphicLayoutEffect } from "./use-isomorphic-layout-effect.js";
@@ -142,11 +144,6 @@ const nameOf = ({ row, column }: CellPosition) => `${row}:${column}`;
 const between = (value: number, low: number, high: number) =>
   Math.max(low, Math.min(Math.trunc(value) || 0, high));
 
-/** The rectangle between any two corners. */
-const box = (a: CellPosition, b: CellPosition): CellRange => ({
-  start: { row: Math.min(a.row, b.row), column: Math.min(a.column, b.column) },
-  end: { row: Math.max(a.row, b.row), column: Math.max(a.column, b.column) },
-});
 const holds = ({ start, end }: CellRange, { row, column }: CellPosition) =>
   row >= start.row && row <= end.row && column >= start.column && column <= end.column;
 
@@ -401,7 +398,7 @@ export function useGridCells(options: UseGridCellsOptions): UseGridCellsReturn {
     if (grows) {
       const from = anchorOf(range, clamp(active, 0));
       const now = range ?? { start: next, end: next };
-      const whole = box(from, next);
+      const whole = rangeBetween(from, next);
       // What was marked across stays, such as a whole row that grows downwards.
       const axis = (name: "row" | "column") => (next[name] === active[name] && range ? now : whole);
       setRange({
@@ -452,13 +449,18 @@ export function useGridCells(options: UseGridCellsOptions): UseGridCellsReturn {
 
     const isRtl = getComputedStyle(cell).direction === "rtl";
     const last = { row: rowCount - 1, column: columnCount - 1 };
+    // With Ctrl as far as there are cells: a number past the end is the end.
+    const far = control ? rowCount + columnCount : 1;
+    const arrows = {
+      ArrowUp: { row: control ? Math.min(row, 0) : row - 1, column },
+      ArrowDown: { row: row + far, column },
+      ArrowLeft: { row, column: column + (isRtl ? far : -far) },
+      ArrowRight: { row, column: column + (isRtl ? -far : far) },
+    };
     const moves: Record<string, CellPosition | undefined> = control
-      ? { Home: { row: 0, column: 0 }, End: last }
+      ? { ...arrows, Home: { row: 0, column: 0 }, End: last }
       : {
-          ArrowUp: { row: row - 1, column },
-          ArrowDown: { row: row + 1, column },
-          ArrowLeft: { row, column: column + (isRtl ? 1 : -1) },
-          ArrowRight: { row, column: column + (isRtl ? -1 : 1) },
+          ...arrows,
           Home: { row, column: 0 },
           End: { row, column: last.column },
           // They go through the rows. Only Up reaches the header.
@@ -473,7 +475,7 @@ export function useGridCells(options: UseGridCellsOptions): UseGridCellsReturn {
     }
 
     if (selection === "range" && rowCount > 0) {
-      const isAll = control && !shiftKey && key.toLowerCase() === "a";
+      const isAll = control && !shiftKey && letterOf(event) === "a";
       const isColumn = key === " " && event.ctrlKey && !shiftKey;
       const isRow = key === " " && shiftKey && !control && row >= 0;
       if (isAll || isColumn || isRow) {
@@ -575,7 +577,7 @@ export function useGridCells(options: UseGridCellsOptions): UseGridCellsReturn {
   const cellUnder = useStableCallback(cellAt);
   const markTo = useStableCallback((anchor: CellPosition, place: CellPosition) => {
     setActive(place);
-    setRange(box(anchor, place));
+    setRange(rangeBetween(anchor, place));
   });
   const land = useStableCallback(() => {
     if (active) find(active)?.focus({ preventScroll: true });
@@ -658,7 +660,7 @@ export function useGridCells(options: UseGridCellsOptions): UseGridCellsReturn {
     event.preventDefault();
     const anchor = event.shiftKey ? anchorOf(range, clamp(active, 0)) : place;
     setActive(place);
-    setRange(box(anchor, place));
+    setRange(rangeBetween(anchor, place));
     cell.focus({ preventScroll: true });
     drag("mouse", anchor, event.clientX, event.clientY);
   }

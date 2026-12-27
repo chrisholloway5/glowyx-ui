@@ -8,7 +8,10 @@
     "allowJs": true,
     "types": ["node"],
     // The package's source, so the picture's page type-checks without a build.
-    "paths": { "glowyx-ui": ["../packages/ui/src/index.ts"] }
+    "paths": {
+      "glowyx-ui": ["../packages/ui/src/index.ts"],
+      "glowyx-ui/*": ["../packages/ui/src/components/ui/*.tsx"]
+    }
   },
   "include": ["**/*.ts", "media/**/*.tsx", "../packages/ui/e2e/pieces", "../packages/ui/e2e/items"],
   // The files that all templates have in common are part of an app each time.

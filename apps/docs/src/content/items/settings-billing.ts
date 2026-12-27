@@ -27,7 +27,7 @@ export default {
       code: 'next: { amount: "128.52", date: "2026-07-15" },\ntax: "incl. 19% VAT",',
     },
     {
-      text: "`status` is `trial`, `active`, `failed`, `ending` or `free`. For a payment that didn't go through, say why and until when all goes on.",
+      text: "`status` is `trial`, `active`, `failed`, `ending` or `free`. For a payment that didn't go through, say why and until when all goes on. `hrefs.pay` leads to the page where it is paid, such as Payment Failed.",
       code: 'status: "failed",\nuntil: "2026-06-29",\nfailed: { amount: "108.00", date: "2026-06-15", reason: "The card has run out." },',
     },
     {
@@ -35,6 +35,10 @@ export default {
     },
     {
       text: 'For a company that pays by bank transfer, pass `payment={{ kind: "bill", days: 30 }}`. There is then no card to replace.',
+    },
+    {
+      text: "Somebody may see the bills and not change the plan. Put `null` into `hrefs` for the pages that are closed to them, and nothing leads there.",
+      code: "<SettingsBilling hrefs={{ ...hrefs, plan: null, seats: null, cancel: null }} />",
     },
     {
       text: "Somebody who may not see how it is paid gets `locked`, with the person to ask. Leave the rest out on your server too: what the page doesn't show, it still holds.",

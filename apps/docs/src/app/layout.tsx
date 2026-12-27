@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: "Glowyx UI", template: "%s | Glowyx UI" },
   description:
-    "Free, accessible React components, charts and animated effects. Install the package or copy the source.",
+    "Accessible React components, charts and animated effects. Install the package or copy the source.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

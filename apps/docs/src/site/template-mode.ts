@@ -5,9 +5,9 @@ import { useSyncExternalStore } from "react";
 export type Mode = "light" | "dark";
 
 /**
- * Where a live template keeps its mode: the key of ThemeProvider for whoever gives it none. All of them stand
- * at this site's address, so this page reads and sets it too, and a template in a frame follows at once. The
- * site keeps its own mode elsewhere (site/theme-toggle.tsx).
+ * Where a live template keeps its mode: the key of ThemeProvider for whoever gives it none. One that stands
+ * at this site's address reads what this page sets, and a template in a frame follows at once. One at an address
+ * of its own is told (live-talk.ts). The site keeps its own mode elsewhere (site/theme-toggle.tsx).
  */
 const KEY = "theme";
 
@@ -16,7 +16,7 @@ const tell = () => {
   for (const listener of listeners) listener();
 };
 
-function read(): Mode {
+export function templateMode(): Mode {
   let kept: string | null = null;
   try {
     kept = localStorage.getItem(KEY);
@@ -45,4 +45,4 @@ export function setTemplateMode(mode: Mode): void {
 
 /** The mode of the live templates. `undefined` on a server and while the page wakes up. */
 export const useTemplateMode = (): Mode | undefined =>
-  useSyncExternalStore<Mode | undefined>(subscribe, read, () => undefined);
+  useSyncExternalStore<Mode | undefined>(subscribe, templateMode, () => undefined);

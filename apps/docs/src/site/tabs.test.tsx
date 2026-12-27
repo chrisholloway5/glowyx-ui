@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { codeFile } from "./code/code-file";
+import { copiedFile } from "./code/code-file";
 import { CodeFiles } from "./code/code-files";
 import { CopyButton } from "./copy-button";
 import { InstallCommand } from "./install-command";
@@ -23,7 +23,7 @@ afterEach(() => {
 });
 
 const files = ["dialog.tsx", "button.tsx"].map((name) => ({
-  file: codeFile(`components/ui/${name}`, "copied"),
+  file: copiedFile("dialog", `components/ui/${name}`),
   title: `components/ui/${name}`,
   source: `https://github.com/x/${name}`,
   lines: 12,

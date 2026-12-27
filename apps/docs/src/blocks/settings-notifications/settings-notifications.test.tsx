@@ -2,7 +2,7 @@
 import "../../../../../packages/ui/test/setup";
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
 import { type NotificationActions, SettingsNotifications } from "./settings-notifications";
 import * as data from "./settings-notifications-data";
@@ -100,6 +100,23 @@ describe("a tick", () => {
     expect(tick("Phone: A task of mine is due")).toHaveAccessibleDescription("Ask Priyanka.");
     expect(tick("Phone: Somebody gives me a task")).not.toBeChecked();
     expect(screen.getByText(/^Last changed .* by you$/)).toBeInTheDocument();
+  });
+
+  it("without an answer can be changed again after a while, and says that none came", async () => {
+    vi.useFakeTimers();
+    onTestFinished(() => void vi.useRealTimers());
+    const saveTicks = vi.fn<NotificationActions["saveTicks"]>(() => new Promise(() => {}));
+    render(<SettingsNotifications actions={actionsWith({ saveTicks })} />);
+    const name = "Phone: A task of mine is due";
+    fireEvent.click(tick(name));
+    fireEvent.click(tick(name));
+    expect(tick(name)).toBeChecked();
+    expect(saveTicks).toHaveBeenCalledTimes(1);
+    await act(() => vi.advanceTimersByTimeAsync(20_000));
+    expect(tick(name)).not.toBeChecked();
+    expect(tick(name)).toHaveAccessibleDescription(labels.offline);
+    fireEvent.click(tick(name));
+    expect(saveTicks).toHaveBeenCalledTimes(2);
   });
 
   it("over a way sends all that it changes together, and brings all of them back", async () => {

@@ -946,7 +946,7 @@ export const AddressFormField = forwardRef<HTMLDivElement, AddressFormFieldProps
             variant="ghost"
             size="sm"
             data-slot="address-form-add-line"
-            className="-ms-2.5 self-start text-muted-foreground"
+            className="-ms-2.5 h-auto min-h-8 max-w-full self-start whitespace-normal text-start text-muted-foreground"
             disabled={disabled}
             onClick={() => {
               // At once: the button goes, and the focus would go with it.

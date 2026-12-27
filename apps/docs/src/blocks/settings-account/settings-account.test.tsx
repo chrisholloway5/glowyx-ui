@@ -67,6 +67,16 @@ async function change(address: string) {
   return user;
 }
 
+it("asks for no telephone number where the app does nothing with it", () => {
+  const { phone: _, ...rest } = account;
+  render(<SettingsAccount account={rest} />);
+  expect(screen.queryByRole("region", { name: labels.phone })).toBeNull();
+  expect(screen.getByRole("region", { name: labels.email })).toBeInTheDocument();
+  cleanup();
+  render(<SettingsAccount account={{ ...rest, phone: null }} />);
+  expect(screen.getByRole("region", { name: labels.phone })).toHaveTextContent(labels.noPhone);
+});
+
 /** Asks who is there. */
 const Ask = ({ open, action, verify }: ConfirmIdentityProps) =>
   open && (

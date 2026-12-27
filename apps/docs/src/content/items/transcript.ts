@@ -15,7 +15,7 @@ const transcript: PropDocs<TranscriptOwnProps> = {
   store: {
     type: "MediaStore",
     description:
-      "The store from createMediaStore that you gave to a MediaPlayer. Without it, and without onSeek, it is a plain text.",
+      "The store from createMediaStore that you gave to a MediaPlayer. Without it, and without onSeek, it is plain text.",
   },
   value: {
     type: "number",

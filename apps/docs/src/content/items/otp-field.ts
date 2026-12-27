@@ -169,6 +169,10 @@ export default {
   accessibility:
     'The first box has the name of the field, from FieldLabel, `aria-label` or `aria-labelledby`, and the others say their place. The description and the error belong to the group, so they aren\'t read again at each box. Codes run from left to right on a right-to-left page too, as people write them there; only with `validationType="none"` do the boxes follow the page.',
   motion: "Borders change colour over 150 ms; at once with reduced motion. Nothing moves.",
+  size: {
+    limit: 3_100,
+    why: "It finds the code in a whole message that was pasted, takes another try over a full field, and follows the keyboards of phones and the input methods.",
+  },
   variables: [
     {
       name: "--glowyx-otp-field-size",

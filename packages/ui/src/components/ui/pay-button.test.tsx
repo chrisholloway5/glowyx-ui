@@ -77,6 +77,19 @@ describe("the words", () => {
     expect(named({ labels: { pay: (total) => `${total} zahlen` } })).toBe("€64.90 zahlen");
   });
 
+  it("before a message are said in another language too", () => {
+    const labels = {
+      warning: "Achtung:",
+      error: "Fehler:",
+      unclear: "Offen.",
+      failed: "Abgelehnt.",
+    };
+    const { container, rerender } = draw({ status: "unclear", labels });
+    expect(container).toHaveTextContent("Achtung: Offen.");
+    rerender(element({ status: "error", labels }));
+    expect(container).toHaveTextContent("Fehler: Abgelehnt.");
+  });
+
   it("don't ask to pay nothing", () => {
     draw({ amount: "0.00" });
     expect(button()).toHaveTextContent(/^Place order$/);

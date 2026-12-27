@@ -18,6 +18,11 @@ export interface Where {
    * have been changed in another tab, or on another device, since this page was opened.
    */
   change: Part;
+  /**
+   * Settled once the choice before has its answer, or after 20 seconds without one. Show the new look at once,
+   * and wait for this before you save: of two on the way at the same time the older one could arrive last.
+   */
+  earlier: Promise<unknown>;
 }
 
 interface Options {
@@ -26,6 +31,20 @@ interface Options {
   onChange: ((next: Appearance, where: Where) => Answer) | undefined;
   labels: typeof ourLabels;
 }
+
+/** After this long nobody waits for an answer any more, in milliseconds. */
+const LONGEST = 20_000;
+
+/** Settled with the answer, or once it takes too long. */
+const inTime = (answer: Promise<unknown>) =>
+  new Promise<void>((resolve) => {
+    const timer = setTimeout(resolve, LONGEST);
+    const end = () => {
+      clearTimeout(timer);
+      resolve();
+    };
+    answer.then(end, end);
+  });
 
 const keysOf = (part: Part) => Object.keys(part) as (keyof Appearance)[];
 
@@ -70,6 +89,8 @@ export function useChoices({ appearance, isEverywhere, onChange, labels }: Optio
   /** Counts what was saved with "Save again", whose button goes then. */
   const [saved, setSaved] = useState(0);
   const turn = useRef(0);
+  /** What was chosen before has its answer. */
+  const line = useRef<Promise<unknown>>(Promise.resolve());
 
   const save = async (part: Part, where: boolean | null, words = "", again = false) => {
     const change = { ...here.unsaved, ...part };
@@ -88,9 +109,14 @@ export function useChoices({ appearance, isEverywhere, onChange, labels }: Optio
     setIsAgain(again);
     turn.current += 1;
     const mine = turn.current;
+    const earlier = line.current;
+    // It runs at once, as the look changes with it.
+    const asked = (async () =>
+      onChange({ ...known, ...part }, { isEverywhere: where === true, change, earlier }))();
+    line.current = earlier.then(() => inTime(asked));
     let answer: Awaited<Answer>;
     try {
-      answer = await onChange({ ...known, ...part }, { isEverywhere: where === true, change });
+      answer = await asked;
     } catch {
       answer = { ok: false };
     }

@@ -13,6 +13,7 @@ import {
   useState,
 } from "react";
 import { useAnnounce } from "../../hooks/use-announce.js";
+import { useEarlyText } from "../../hooks/use-early-text.js";
 import { useFormReset, useResetValue } from "../../hooks/use-form-reset.js";
 import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
@@ -329,19 +330,19 @@ export const QuantityStepper = forwardRef<HTMLDivElement, QuantityStepperProps>(
     };
 
     /** What is typed, as a number, or null when nothing is or it can't be read. */
-    const readTyped = () => {
-      if (typed === null) return null;
+    const readTyped = (text = typed) => {
+      if (text === null) return null;
       // The unit may be typed too: "1,5 kg". It is tried from its first letter only, not from each.
-      const number = unit ? typed.replace(/(?<![\p{L}\s])[\p{L}\s]+$/u, "") : typed;
+      const number = unit ? text.replace(/(?<![\p{L}\s])[\p{L}\s]+$/u, "") : text;
       const read = parseDecimal(number, locale);
       return read === null ? null : Number(read);
     };
 
     /** Takes a number that is finished. It says whether it is the one that was typed. */
-    const finish = (event: Event): boolean => {
-      const wanted = readTyped();
+    const finish = (event: Event, text = typed): boolean => {
+      const wanted = readTyped(text);
       setTyped(null);
-      if (wanted === null) return typed === null;
+      if (wanted === null) return text === null;
       if (wanted <= 0 && low > 0 && removable) {
         remove(event);
         return false;
@@ -352,6 +353,15 @@ export const QuantityStepper = forwardRef<HTMLDivElement, QuantityStepperProps>(
       else if (wanted < low) sayMin(next);
       return next === wanted;
     };
+
+    useEarlyText(input, (field) => {
+      if (field.matches(":focus")) {
+        setFocused(true);
+        setTyped(field.value);
+      } else {
+        finish(new Event("focusout"), field.value);
+      }
+    });
 
     /** One or more steps up or down, or a word on why not. It says whether there was room for it. */
     const move = (steps: number, event: Event): boolean => {
@@ -586,7 +596,8 @@ export const QuantityStepper = forwardRef<HTMLDivElement, QuantityStepperProps>(
                   <span
                     data-slot="quantity-stepper-rest"
                     className={cn(
-                      vertical ? "contents" : "grid h-full grid-cols-[1fr]",
+                      // In a narrow box it would shrink below its number, which then lies over the plus.
+                      vertical ? "contents" : "grid h-full shrink-0 grid-cols-[1fr]",
                       !vertical &&
                         opens &&
                         "starting:grid-cols-[0fr] transition-[grid-template-columns] duration-150 ease-out motion-reduce:transition-none",

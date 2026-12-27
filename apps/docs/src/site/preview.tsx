@@ -14,10 +14,13 @@ export const readExample = (key: string): string => withoutNotes(readRepo(pathOf
 
 /** An example running live, with a Code tab that fetches its file. */
 export function Preview({
+  piece,
   exampleKey,
   label,
   children,
 }: {
+  /** The piece whose page it is on. */
+  piece: string;
   exampleKey: string;
   label: string;
   /** The example itself. */
@@ -45,7 +48,7 @@ export function Preview({
           title: "Code",
           content: (
             <LateCode
-              file={codeFile(path, "ours")}
+              file={codeFile(piece, path)}
               title={`${exampleKey}.tsx`}
               source={sourceUrl(path)}
               lines={code.trimEnd().split("\n").length}

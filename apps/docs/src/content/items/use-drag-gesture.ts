@@ -21,6 +21,12 @@ const options: PropDocs<UseDragGestureOptions> = {
     default: '"x"',
     description: "The way it goes. A finger that goes across it scrolls the page.",
   },
+  touch: {
+    type: '"drag" | "scroll"',
+    default: '"drag"',
+    description:
+      'What a finger or a pen does: `"drag"` as a mouse does, or `"scroll"` as if this weren\'t here, for an element that scrolls: a mouse keeps its scrollbar then, too.',
+  },
   threshold: {
     type: "number",
     default: "6",
@@ -115,13 +121,14 @@ export default {
     "options.onEnd": options.onEnd,
     "options.onStart": options.onStart,
     "options.axis": options.axis,
+    "options.touch": options.touch,
     "options.threshold": options.threshold,
     "options.disabled": options.disabled,
   },
   returns: { type: "void", description: "Nothing. It never renders the component." },
   size: {
-    limit: 1650,
-    why: "One hook tells a drag from a click, from scrolling and from what is dragged inside it, measures the speed on a busy page too, and ends in every way a pointer can be lost. Each of these is a few lines that every swipe needs.",
+    limit: 1700,
+    why: "One hook tells a drag from a click, from scrolling, from the scrollbar and from what is dragged inside it, measures the speed on a busy page too, and ends in every way a pointer can be lost. Each of these is a few lines that every swipe needs.",
   },
   accessibility:
     "This is only a pointer's way of doing something. Always give a button or a key that does the same, as the examples do. Two fingers still enlarge the page on the element, and Escape breaks a drag off without closing the dialog around it.",

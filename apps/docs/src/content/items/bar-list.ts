@@ -167,7 +167,7 @@ export default {
       text: "Shares and bars are worked out from all rows you pass, also from those that are folded away. If you only pass the first ten of a thousand, the shares are those of the ten: work out your own and write them into `description`, or leave `share` out.",
     },
     layoutNote(
-      "A Bar List is as high as its rows. Names are never cut: a long one wraps.",
+      "A Bar List is as high as its rows. Names are never cut: a long one wraps, and in large text on a phone the numbers go below it.",
       "In a right-to-left page the names stand on the right and the bars grow from there.",
     ),
     chartColoursNote,

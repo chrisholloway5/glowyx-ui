@@ -98,18 +98,16 @@ const outside =
 export function Footer() {
   return (
     <footer className="home-footer">
-      <p>Glowyx UI is free and MIT licensed.</p>
+      <p>Glowyx UI is free for non-commercial use.</p>
       <nav aria-label="Footer">
         <To href="/docs/getting-started/">Guides</To>
         <To href="/docs/components/">All components</To>
         <MakerLink>Theme maker</MakerLink>
         <To href="/docs/accessibility/">Accessibility</To>
         <To href={CHANGELOG}>Changelog</To>
+        <To href="/docs/pricing/">Licence and prices</To>
         <a href={GITHUB_URL} className={outside}>
           GitHub
-        </a>
-        <a href={`${GITHUB_URL}/blob/main/LICENSE`} className={outside}>
-          Licence
         </a>
       </nav>
     </footer>

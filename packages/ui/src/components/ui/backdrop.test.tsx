@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
@@ -40,6 +40,76 @@ describe("Backdrop", () => {
     fireEvent.click(screen.getByRole("button", { name: "Pause motion" }));
     expect(screen.getByTestId("probe")).toHaveTextContent("true");
     expect(onPausedChange).toHaveBeenCalledWith(true);
+  });
+
+  it("remembers a pause under this name in the browser", () => {
+    vi.useFakeTimers();
+    const first = render(
+      <Backdrop storageKey="backdrop-paused">
+        <BackdropLayer>
+          <Probe />
+        </BackdropLayer>
+        <BackdropPause />
+      </Backdrop>,
+    );
+    expect(screen.getByTestId("probe")).toHaveTextContent("false");
+    fireEvent.click(screen.getByRole("button", { name: "Pause motion" }));
+    expect(screen.getByTestId("probe")).toHaveTextContent("true");
+    // The browser is written to a little later, so that many presses are one write.
+    act(() => {
+      vi.advanceTimersByTime(200);
+    });
+    first.unmount();
+
+    // The next visit starts where the last one left, without a press.
+    render(
+      <Backdrop storageKey="backdrop-paused">
+        <BackdropLayer>
+          <Probe />
+        </BackdropLayer>
+      </Backdrop>,
+    );
+    expect(screen.getByTestId("probe")).toHaveTextContent("true");
+    vi.useRealTimers();
+  });
+
+  it("holds the effects still while paused is given, and lets them go on when it changes", () => {
+    const onPausedChange = vi.fn();
+    const { rerender } = render(
+      <Backdrop paused onPausedChange={onPausedChange}>
+        <BackdropLayer>
+          <Probe />
+        </BackdropLayer>
+        <BackdropPause />
+      </Backdrop>,
+    );
+    expect(screen.getByTestId("probe")).toHaveTextContent("true");
+    fireEvent.click(screen.getByRole("button", { name: "Resume motion" }));
+    expect(onPausedChange).toHaveBeenCalledWith(false);
+    // Nothing of its own: only a new `paused` moves the effects.
+    expect(screen.getByTestId("probe")).toHaveTextContent("true");
+    rerender(
+      <Backdrop paused={false} onPausedChange={onPausedChange}>
+        <BackdropLayer>
+          <Probe />
+        </BackdropLayer>
+        <BackdropPause />
+      </Backdrop>,
+    );
+    expect(screen.getByTestId("probe")).toHaveTextContent("false");
+  });
+
+  it("stands still at first when defaultPaused is given", () => {
+    render(
+      <Backdrop defaultPaused>
+        <BackdropLayer>
+          <Probe />
+        </BackdropLayer>
+        <BackdropPause />
+      </Backdrop>,
+    );
+    expect(screen.getByTestId("probe")).toHaveTextContent("true");
+    expect(screen.getByRole("button", { name: "Resume motion" })).toBeDefined();
   });
 
   it("leaves another element's work to it: a Section keeps its name and its width", () => {

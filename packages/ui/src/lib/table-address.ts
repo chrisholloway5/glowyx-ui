@@ -1,10 +1,5 @@
-import {
-  conditionsToSearch,
-  isConditionComplete,
-  type QueryCondition,
-  type QueryField,
-  searchToConditions,
-} from "./query-conditions.js";
+import { readConditionText, writeConditionText } from "./address-conditions.js";
+import type { QueryCondition } from "./query-conditions.js";
 import {
   columnField,
   type DataColumn,
@@ -85,59 +80,6 @@ const writeId = (id: string) => id.replace(/[\\,]|^-/g, "\\$&");
 const listTexts = (text: string) => text.match(/(?:\\[\s\S]|[^\\,])+/g) ?? [];
 const readId = (text: string) => text.replace(/\\([\s\S])/g, "$1");
 
-// ---- Filters. The words of query-conditions, with a name of the address in the place of the field's.
-
-/** A field with a name that has no sign in it. */
-const plainly = <Row>(field: QueryField<Row>): QueryField<Row> => ({ ...field, id: "x" });
-
-/** The one condition that a text says, or `undefined` for none or more. */
-function readCondition<Row>(isNot: boolean, text: string, field: QueryField<Row>) {
-  const { conditions, rest } = searchToConditions(`${isNot ? "-" : ""}x:${text}`, [plainly(field)]);
-  return rest || conditions.length !== 1 ? undefined : conditions[0];
-}
-
-function readFilter<Row>(isNot: boolean, text: string, field: QueryField<Row>) {
-  const whole = readCondition(isNot, text, field);
-  if (whole) return whole;
-  // An option that is gone takes only itself away.
-  const parts = [""];
-  let isQuoted = false;
-  for (const [sign] of text.matchAll(/\\[\s\S]|[\s\S]/g)) {
-    if (sign === '"') isQuoted = !isQuoted;
-    if (sign === "," && !isQuoted) parts.push("");
-    else parts[parts.length - 1] += sign;
-  }
-  const good = parts.filter((part) => readCondition(isNot, part, field));
-  return parts.length > 1 && good.length > 0
-    ? readCondition(isNot, good.join(","), field)
-    : undefined;
-}
-
-/** The day a `Date` is here, as everywhere else in a table. JSON would write the day it is in London. */
-const plainDay = (value: unknown) =>
-  value instanceof Date ? value.toLocaleDateString("sv") : value;
-
-/** A condition as the text of a parameter, or `undefined` while it isn't whole. */
-function writeFilter<Row>(
-  { operator, value }: QueryCondition,
-  field: QueryField<Row>,
-): { isNot: boolean; text: string } | undefined {
-  const condition: QueryCondition = {
-    id: "x",
-    field: "x",
-    operator,
-    value: Array.isArray(value) ? value.map(plainDay) : plainDay(value),
-  };
-  if (!isConditionComplete(condition, [plainly(field)])) return undefined;
-  const said = conditionsToSearch([condition]);
-  const isNot = said.startsWith("-");
-  const text = said.slice(isNot ? 3 : 2);
-  if (readCondition(isNot, text, field)?.operator === operator) return { isNot, text };
-  // An operator that is new to this kind of field, whose short form would say something else.
-  const json = JSON.stringify(condition.value) ?? "";
-  return { isNot: false, text: `(${operator})"${json.replace(/["\\]/g, "\\$&")}"` };
-}
-
 // ---- The state.
 
 function rulesOf<Row>({
@@ -175,7 +117,7 @@ function write<Row>(state: Partial<DataTableState>, rules: Rules<Row>) {
   const said = (filters ?? start.filters).flatMap((condition): Pair[] => {
     const name = prefix + filterName(condition.field);
     const field = fields.get(name);
-    const filter = field && writeFilter(condition, field);
+    const filter = field && writeConditionText(condition, field);
     // The minus of "is not" stands before the name, or it would be one of the number's.
     return filter ? [[prefix + (filter.isNot ? "-" : "") + filterName(field.id), filter.text]] : [];
   });
@@ -286,7 +228,7 @@ export function tableFromSearch<Row>(
       const positive = fields.get(name);
       const plain = name.startsWith(`${prefix}-`) && prefix + name.slice(prefix.length + 1);
       const field = positive ?? (plain ? fields.get(plain) : undefined);
-      const read = field && readFilter(!positive, text, field);
+      const read = field && readConditionText(!positive, text, field).condition;
       if (!read) continue;
       const count = (counts.get(field.id) ?? 0) + 1;
       counts.set(field.id, count);

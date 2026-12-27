@@ -318,6 +318,19 @@ describe("useDragGesture", () => {
     expect(onEnd).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ dx: 44 }));
   });
 
+  it("leaves fingers and pens to the browser when they are to scroll", () => {
+    render(<Card touch="scroll" />);
+    expect(card().style.touchAction).toBe("auto");
+    for (const pointerType of ["touch", "pen"]) {
+      pointer("down", [100, 100], { pointerType });
+      pointer("move", [140, 100], { pointerType });
+      pointer("up", [140, 100], { pointerType });
+    }
+    expect(onStart).not.toHaveBeenCalled();
+    drag([140, 100]);
+    expect(onStart).toHaveBeenCalledTimes(1);
+  });
+
   it("starts nothing in a field or in text that is written in", () => {
     render(
       <Card>

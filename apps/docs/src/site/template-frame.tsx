@@ -2,14 +2,23 @@
 
 import { buttonVariants, Toggle, ToggleGroup } from "glowyx-ui";
 import { Maximize2, Moon, Sun } from "lucide-react";
-import { type ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import {
+  type ReactNode,
+  type RefObject,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import { addressIn } from "../content/live-address.ts";
 import { withBasePath } from "./base-path";
 import { CopyInstall } from "./block-tools";
 import { chipClass } from "./chosen";
 import { useListQuery } from "./list-query";
+import { originOf, useLiveTalk } from "./live-talk";
 import { SizedFrame } from "./sized-frame";
-import { setTemplateMode, useTemplateMode } from "./template-mode";
+import { type Mode, setTemplateMode, useTemplateMode } from "./template-mode";
 import { useDark } from "./theme-toggle";
 
 const NAMES = ["size"] as const;
@@ -24,14 +33,27 @@ export function pathInside(address: string, live: string): string | undefined {
   return `/${address.slice(live.length).replace(/\/$/, "")}`;
 }
 
-/** Which page of the template the frame shows, also after somebody has followed a link in it. */
-function useShownPage(live: string) {
+/**
+ * Which page of the template the frame shows, also after somebody has followed a link in it. One at an address
+ * of its own says so itself (live-talk.ts).
+ */
+function useShownPage(
+  frame: RefObject<HTMLIFrameElement | null>,
+  live: string,
+  mode: Mode | undefined,
+) {
   const [path, setPath] = useState<string | undefined>("/");
+  const onPage = useCallback(
+    (page: string | undefined) => setPath(page && pathInside(page, new URL(live).pathname)),
+    [live],
+  );
+  const loaded = useLiveTalk(frame, live, mode, onPage);
   const stop = useRef<() => void>(undefined);
   useEffect(() => () => stop.current?.(), []);
   const watch = useCallback(
     (frame: HTMLIFrameElement) => {
       stop.current?.();
+      if (originOf(live)) return loaded();
       const inside = frame.contentWindow as (Window & { navigation?: EventTarget }) | null;
       if (!inside) return;
       const look = () => {
@@ -54,7 +76,7 @@ function useShownPage(live: string) {
         navigation?.removeEventListener("currententrychange", look);
       };
     },
-    [live],
+    [live, loaded],
   );
   return [path, watch] as const;
 }
@@ -82,8 +104,8 @@ export function TemplateFrame({
   const live = withBasePath(href);
   const frame = useRef<HTMLIFrameElement>(null);
   const [{ values }, change] = useListQuery(NAMES);
-  const [path, watch] = useShownPage(live);
   const mode = useTemplateMode();
+  const [path, watch] = useShownPage(frame, live, mode);
   const dark = useDark();
   const addressOf = (path: string) =>
     addressIn(live, { path, query: pages.find((page) => page.path === path)?.query });
@@ -153,7 +175,12 @@ export function TemplateFrame({
           }
         >
           {pages.map(({ path, title }) => (
-            <Toggle key={path} value={path} className={`px-2.5 ${chipClass}`}>
+            <Toggle
+              key={path}
+              value={path}
+              // The title of a page may be wider than a phone.
+              className={`h-auto min-h-8 max-w-full shrink whitespace-normal px-2.5 py-1 ${chipClass}`}
+            >
               {title}
             </Toggle>
           ))}

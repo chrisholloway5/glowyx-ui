@@ -97,7 +97,7 @@ const labels: PropDocs<DataTableViewsLabels> = {
   view: {
     type: "string",
     default: '"View:"',
-    description: "Read before the name on the button of display menu.",
+    description: "Read before the name on the button of the display menu.",
   },
   more: {
     type: "(count: number) => string",

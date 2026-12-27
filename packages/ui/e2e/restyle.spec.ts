@@ -1,5 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
-import { fixture } from "./support.js";
+import { fixture, withTailwind } from "./support.js";
 
 /** Lets the page draw what it has been told so far. */
 const draw = (page: Page) =>
@@ -64,59 +64,67 @@ test.describe("on a page of parts", () => {
 // 1,100 elements in all that holds a whole page: an AppShell, a Container, Tabs and a Table. One rule in
 // the stylesheet can have Chrome look at every one of them for each of these.
 // scripts/package/restyle.ts has the shapes of such rules.
-test.describe("on a page of an app with a long table", () => {
-  test.use({ viewport: { width: 1280, height: 900 } });
+const openApp = fixture("app-page");
 
-  const open = fixture("app-page");
+for (const route of ["styles.css", "Tailwind"])
+  test.describe(`on a page of an app with a long table and ${route}`, () => {
+    test.use({ viewport: { width: 1280, height: 900 } });
 
-  test("a letter that is typed leaves the table as it is", async ({ page }) => {
-    await open(page);
-    await page.getByRole("textbox", { name: "Name" }).fill("Ada");
-    expect(await lookedAt(page, () => page.keyboard.type("m"))).toBeLessThan(60);
-  });
-
-  test("a menu that opens leaves the page as it is", async ({ page }) => {
-    await open(page);
-    const options = page.getByRole("button", { name: "Options" });
-    await options.hover();
-    const looked = await lookedAt(page, async () => {
-      await options.click();
-      await page.getByRole("menuitem", { name: "Archive" }).waitFor();
+    // An app with Tailwind compiles our classes itself, as Tailwind writes them.
+    let library: string | undefined;
+    test.beforeAll(async () => {
+      if (route === "Tailwind") library = await withTailwind();
     });
-    expect(looked).toBeLessThan(60);
-  });
+    const open = (page: Page) => openApp(page, { library });
 
-  // The page's own menu stands in a bar of its own. This one puts something beside what holds the table.
-  test("a menu right before the table leaves the buttons in its rows as they are", async ({
-    page,
-  }) => {
-    await open(page);
-    const columns = page.getByRole("button", { name: "Columns" });
-    await columns.hover();
-    const looked = await lookedAt(page, async () => {
-      await columns.click();
-      await page.getByRole("menuitem", { name: "Status" }).waitFor();
+    test("a letter that is typed leaves the table as it is", async ({ page }) => {
+      await open(page);
+      await page.getByRole("textbox", { name: "Name" }).fill("Ada");
+      expect(await lookedAt(page, () => page.keyboard.type("m"))).toBeLessThan(60);
     });
-    expect(looked).toBeLessThan(60);
-  });
 
-  // As a dialog does, which holds the page still while it is open.
-  test("a style of the whole page leaves what is in it as it is", async ({ page }) => {
-    await open(page);
-    const looked = await lookedAt(page, () =>
-      page.evaluate(() => {
-        document.body.style.overscrollBehavior = "none";
-      }),
-    );
-    expect(looked).toBeLessThan(20);
-  });
+    test("a menu that opens leaves the page as it is", async ({ page }) => {
+      await open(page);
+      const options = page.getByRole("button", { name: "Options" });
+      await options.hover();
+      const looked = await lookedAt(page, async () => {
+        await options.click();
+        await page.getByRole("menuitem", { name: "Archive" }).waitFor();
+      });
+      expect(looked).toBeLessThan(60);
+    });
 
-  // The other rows take another stripe, and what is in them stays as it is.
-  test("a row at the top of a table leaves what is in the others as it is", async ({ page }) => {
-    await open(page);
-    const add = page.getByRole("button", { name: "Add an order" });
-    await add.hover();
-    expect(await lookedAt(page, () => add.click())).toBeLessThan(250);
-    await expect(page.getByRole("cell", { name: "1001", exact: true })).toBeVisible();
+    // The page's own menu stands in a bar of its own. This one puts something beside what holds the table.
+    test("a menu right before the table leaves the buttons in its rows as they are", async ({
+      page,
+    }) => {
+      await open(page);
+      const columns = page.getByRole("button", { name: "Columns" });
+      await columns.hover();
+      const looked = await lookedAt(page, async () => {
+        await columns.click();
+        await page.getByRole("menuitem", { name: "Status" }).waitFor();
+      });
+      expect(looked).toBeLessThan(60);
+    });
+
+    // As a dialog does, which holds the page still while it is open.
+    test("a style of the whole page leaves what is in it as it is", async ({ page }) => {
+      await open(page);
+      const looked = await lookedAt(page, () =>
+        page.evaluate(() => {
+          document.body.style.overscrollBehavior = "none";
+        }),
+      );
+      expect(looked).toBeLessThan(20);
+    });
+
+    // The other rows take another stripe, and what is in them stays as it is.
+    test("a row at the top of a table leaves what is in the others as it is", async ({ page }) => {
+      await open(page);
+      const add = page.getByRole("button", { name: "Add an order" });
+      await add.hover();
+      expect(await lookedAt(page, () => add.click())).toBeLessThan(250);
+      await expect(page.getByRole("cell", { name: "1001", exact: true })).toBeVisible();
+    });
   });
-});

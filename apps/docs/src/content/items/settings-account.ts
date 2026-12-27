@@ -37,6 +37,10 @@ export default {
       code: '<SettingsAccount locked={{ reason: "Harbour Studio sets your address. Ada Berg can change it." }} />',
     },
     {
+      text: "Leave `phone` out of the account if your app sends no codes there, and the panel is gone. It promises a way back in.",
+      code: "<SettingsAccount account={{ email, waiting: null, others: [] }} actions={actions} />",
+    },
+    {
       text: "`isPhoneNeeded` takes the button away that removes the number, and says why, while the second step sends its codes there.",
     },
     {

@@ -181,6 +181,44 @@ function Resettable({ onFormSubmit }: { onFormSubmit: (values: object) => void }
   );
 }
 
+let answer: (errors: Record<string, string>) => void = () => {};
+let drawAnew = () => {};
+
+/** A server that answers when it is told to, and an app that hears of each letter. */
+function Late({ onSend, ownCheck }: { onSend: (values: object) => void; ownCheck?: boolean }) {
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [name, setName] = useState("a");
+  const [, setTimes] = useState(0);
+  useEffect(() => {
+    answer = setErrors;
+    drawAnew = () => setTimes((times) => times + 1);
+  }, []);
+  // An app that checks by itself writes its errors straight into the call.
+  const own = { name: name.length > 3 ? "Too long." : "" };
+  return (
+    <Form errors={ownCheck ? own : errors} onFormSubmit={onSend}>
+      <Field name="name">
+        <FieldLabel>Name</FieldLabel>
+        <Input value={name} onValueChange={setName} />
+        <FieldError />
+      </Field>
+      <Field name="email">
+        <FieldLabel>Email</FieldLabel>
+        <Input defaultValue="ada" />
+        <FieldError />
+      </Field>
+      <Button type="submit">Sign up</Button>
+    </Form>
+  );
+}
+
+/** What comes from outside comes in a task of its own, never in that of a key. */
+const later = (what: () => void) =>
+  act(async () => {
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    what();
+  });
+
 const field = (name: string) => screen.getByRole("textbox", { name });
 const submit = () => userEvent.click(screen.getByRole("button", { name: "Sign up" }));
 
@@ -367,6 +405,50 @@ describe("Form", () => {
     expect(screen.getByRole("textbox", { name: "Cy" })).toBeValid();
     await user.click(screen.getByRole("button", { name: "Send" }));
     expect(sent).toHaveBeenCalledTimes(2);
+  });
+
+  it("sends again after a late answer about a value that was mended meanwhile", async () => {
+    const onSend = vi.fn();
+    render(<Late onSend={onSend} />);
+    await submit();
+    await userEvent.type(field("Name"), "bc");
+    // Pressed once more meanwhile, which an app lets pass while it waits.
+    await submit();
+    await later(() => answer({ name: "Too short." }));
+    expect(field("Name")).toHaveAccessibleDescription("Too short.");
+    await submit();
+    expect(onSend).toHaveBeenCalledTimes(3);
+    expect(onSend.mock.lastCall?.[0]).toEqual({ name: "abc", email: "ada" });
+    expect(field("Name")).toBeValid();
+  });
+
+  it("goes on holding back what is as it was sent, also beside a late answer", async () => {
+    const onSend = vi.fn();
+    render(<Late onSend={onSend} />);
+    await submit();
+    await userEvent.type(field("Name"), "bc");
+    await later(() => answer({ name: "Too short.", email: "Taken." }));
+    await submit();
+    expect(onSend).toHaveBeenCalledTimes(1);
+    expect(field("Name")).toBeValid();
+    expect(field("Email")).toBeInvalid();
+    expect(field("Email")).toHaveFocus();
+    await userEvent.type(field("Email"), "x");
+    await submit();
+    expect(onSend).toHaveBeenCalledTimes(2);
+  });
+
+  it("sends nothing while the app itself finds a value wrong as it is typed", async () => {
+    const onSend = vi.fn();
+    render(<Late onSend={onSend} ownCheck />);
+    await submit();
+    await userEvent.type(field("Name"), "bcd");
+    expect(field("Name")).toBeInvalid();
+    // The app is drawn anew for another reason, with an object that says the same.
+    await later(() => drawAnew());
+    await submit();
+    expect(onSend).toHaveBeenCalledTimes(1);
+    expect(field("Name")).toBeInvalid();
   });
 
   it("starts clean after a reset that gives it a new key and no errors", async () => {

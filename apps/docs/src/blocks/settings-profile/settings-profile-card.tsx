@@ -25,7 +25,7 @@ const short = (address: string) =>
 
 /** The card that others see, as the fields are now. Its links lead nowhere: it is only a look at them. */
 export function ProfileCard({ profile, picture, title, noName }: ProfileCardProps) {
-  const { name, handle, job, about, links } = profile;
+  const { name, handle, job = "", about = "", links = [] } = profile;
   const src = useObjectUrl(picture);
   const shown = links.map(short).filter(Boolean);
   return (

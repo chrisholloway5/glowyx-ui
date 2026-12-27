@@ -130,6 +130,24 @@ describe("TagsInput", () => {
     await waitFor(() => expect(tags()).toEqual(["rye"]));
   });
 
+  it.each(["drop", "dragEnd"] as const)(
+    "takes it after a %s, which no click follows, and the next text at once",
+    async (end) => {
+      render(<Article />);
+      const send = screen.getByRole("button", { name: "Send" });
+      await userEvent.type(box(), "rye");
+      fireEvent.mouseDown(send);
+      act(() => send.focus());
+      expect(tags()).toEqual([]);
+      fireEvent[end](send);
+      await waitFor(() => expect(tags()).toEqual(["rye"]));
+      act(() => box().focus());
+      fireEvent.change(box(), { target: { value: "spelt" } });
+      act(() => send.focus());
+      expect(tags()).toEqual(["rye", "spelt"]);
+    },
+  );
+
   it("keeps the text on blur without addOnBlur", async () => {
     render(<Article addOnBlur={false} />);
     await userEvent.type(box(), "rye");

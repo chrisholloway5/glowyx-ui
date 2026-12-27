@@ -59,9 +59,16 @@ export default defineConfig({
       {
         // The docs import the package by name; tests use its source, so no build is needed first.
         resolve: {
-          alias: {
-            "glowyx-ui": fileURLToPath(new URL("./packages/ui/src/index.ts", import.meta.url)),
-          },
+          alias: [
+            {
+              find: /^glowyx-ui$/,
+              replacement: fileURLToPath(new URL("./packages/ui/src/index.ts", import.meta.url)),
+            },
+            {
+              find: /^glowyx-ui\/([\w-]+)$/,
+              replacement: `${fileURLToPath(new URL("./packages/ui/src/components/ui/", import.meta.url))}$1.tsx`,
+            },
+          ],
         },
         test: {
           ...patience,
@@ -69,8 +76,11 @@ export default defineConfig({
           root: "apps/docs",
           environment: "node",
           include: ["src/**/*.test.{ts,tsx}"],
-          // It does nothing in a test without a page.
-          setupFiles: ["../../packages/ui/test/jsdom-frames.ts"],
+          // They do nothing in a test without a page.
+          setupFiles: [
+            "../../packages/ui/test/jsdom-frames.ts",
+            "../../packages/ui/test/wait-longer.ts",
+          ],
           // Some of the site's files read lists that this writes.
           globalSetup: "../../scripts/docs/write-pages.ts",
         },

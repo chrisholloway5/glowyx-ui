@@ -1,0 +1,67 @@
+@import "tailwindcss";
+@import "glowyx-ui/theme-only.css";
+@import "./glowyx-ui.css";
+@import "./look.css";
+
+/* `dark:` follows the class that ThemeScript sets, and not the device. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* The street that everybody comes from: by day here, and at night, with the lamps on, below. */
+:root {
+  --brick: oklch(0.6 0.095 38);
+  --brick-dark: oklch(0.565 0.095 36);
+  --brick-light: oklch(0.63 0.09 42);
+  --mortar: oklch(0.68 0.06 50);
+  --stone: oklch(0.955 0.012 85);
+  --stone-edge: oklch(0.84 0.022 80);
+  --step: oklch(0.86 0.014 80);
+  --glass: oklch(0.8 0.05 235);
+  --brass: oklch(0.79 0.12 84);
+  --lamp: oklch(0.93 0.02 90);
+  --wood: oklch(0.74 0.062 68);
+  --wood-edge: oklch(0.56 0.07 58);
+  --paper: oklch(0.975 0.012 88);
+}
+
+.dark {
+  --brick: oklch(0.29 0.045 34);
+  --brick-dark: oklch(0.265 0.042 34);
+  --brick-light: oklch(0.31 0.047 36);
+  --mortar: oklch(0.23 0.03 34);
+  --stone: oklch(0.36 0.014 75);
+  --stone-edge: oklch(0.27 0.012 75);
+  --step: oklch(0.31 0.012 75);
+  --glass: oklch(0.88 0.13 88);
+  --brass: oklch(0.74 0.11 84);
+  --lamp: oklch(0.93 0.13 90);
+  --wood: oklch(0.37 0.04 58);
+  --wood-edge: oklch(0.27 0.035 52);
+  --paper: oklch(0.88 0.03 86);
+}
+
+@theme inline {
+  --color-brick: var(--brick);
+  --color-brick-light: var(--brick-light);
+  --color-stone: var(--stone);
+  --color-stone-edge: var(--stone-edge);
+  --color-step: var(--step);
+  --color-brass: var(--brass);
+  --color-wood: var(--wood);
+  --color-wood-edge: var(--wood-edge);
+  /* A tag is paper by day and at night, and what stands on it is ink. */
+  --color-paper: var(--paper);
+  --color-ink: oklch(0.24 0.02 60);
+  --color-ink-soft: oklch(0.4 0.03 60);
+}
+
+@media print {
+  /* A panel goes to the next sheet in one piece. */
+  [data-slot="settings-panel"] {
+    break-inside: avoid;
+  }
+
+  /* A page with a sheet on it, such as a bill, prints the sheet alone. */
+  body:has([data-sheet]) :not(:has([data-sheet]), [data-sheet], [data-sheet] *) {
+    display: none;
+  }
+}

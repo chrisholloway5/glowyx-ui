@@ -58,7 +58,7 @@ export default {
     {
       id: "server-errors",
       title: "Errors from a server",
-      text: "When the reply comes, set `errors` to a new object with a message under the `name` of each wrong Field. The first of them gets the focus, so a screen reader reads its message. Don't clear `errors` when you submit: the focus moves only at the first change after a submit. A message goes away by itself once its Field changes, and until then the form isn't sent again. Don't set `invalid` on the Field for this: the error would show, but nothing would announce it, and the form can't be sent until you take `invalid` off. A message that belongs to no Field isn't shown: put that one in an Alert.",
+      text: "When the reply comes, set `errors` to a new object with a message under the `name` of each wrong Field. The first of them gets the focus, so a screen reader reads its message. Don't clear `errors` when you submit: the focus moves only at the first change after a submit. A message goes away by itself once its Field changes, and until then the form isn't sent again. One about a value that was changed while the server still answered shows too, but doesn't hold the form back. Don't set `invalid` on the Field for this: the error would show, but nothing would announce it, and the form can't be sent until you take `invalid` off. A message that belongs to no Field isn't shown: put that one in an Alert.",
     },
     {
       id: "own-messages",

@@ -429,6 +429,17 @@ describe("files", () => {
     expect(fireEvent.keyDown(box(), undo)).toBe(true);
   });
 
+  it("makes text of such a file with Ctrl and the Z of a Russian keyboard too", () => {
+    const onPasteUndo = vi.fn();
+    render(<Prompt {...{ onFiles: () => {}, onPasteUndo }} pasteAsFileFrom={10} />);
+    paste({ text: "ten letters" });
+    const key = { key: "я", code: "KeyZ" };
+    expect(fireEvent.keyDown(box(), key)).toBe(true);
+    expect(fireEvent.keyDown(box(), { ...key, ctrlKey: true })).toBe(false);
+    expect(onPasteUndo).toHaveBeenCalledTimes(1);
+    expect(box()).toHaveValue("ten letters");
+  });
+
   it("leaves Undo to the browser once another text was put in after such a paste", () => {
     const onPasteUndo = vi.fn();
     const props = { onFiles: () => {}, onPasteUndo, pasteAsFileFrom: 3, extra: <Spy /> };

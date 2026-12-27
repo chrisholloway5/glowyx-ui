@@ -687,13 +687,16 @@ function Outcomes({
                 "[@media(hover:hover)]:[&:where(:hover:not([data-disabled],[data-selected]))]:[--choice-edge:color-mix(in_oklab,var(--input)_60%,var(--foreground))]",
               )}
             >
-              <RadioGroupItem
-                value={own}
-                disabled={disabled}
-                aria-labelledby={`${id}-${i}`}
-                aria-describedby={detail ? `${id}-${i}-detail` : undefined}
-                className="mt-0.5"
-              />
+              {/* Both stand in one Field, and each would take its id. */}
+              <BaseField.Item render={contentsOnly}>
+                <RadioGroupItem
+                  value={own}
+                  disabled={disabled}
+                  aria-labelledby={`${id}-${i}`}
+                  aria-describedby={detail ? `${id}-${i}-detail` : undefined}
+                  className="mt-0.5"
+                />
+              </BaseField.Item>
               <span data-slot="returns-picker-outcome-text" className="flex min-w-0 flex-col">
                 <span
                   id={`${id}-${i}`}

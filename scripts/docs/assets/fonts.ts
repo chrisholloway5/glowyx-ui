@@ -8,6 +8,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
+import { elsewhere } from "../../../apps/docs/src/content/addresses.ts";
 import type { FontItem, Item } from "../../../apps/docs/src/content/item.ts";
 import { axesFamilyOf, familyOf, stackOf } from "../../../apps/docs/src/site/fonts/family.ts";
 import { italicFile } from "../../../apps/docs/src/site/fonts/install.ts";
@@ -283,7 +284,8 @@ function keep(rows: Readonly<Record<string, FontFiles>>) {
 }
 
 export const fontFiles: AssetWriter = async (all, only) => {
-  const base = process.env.DOCS_BASE_PATH ?? "";
+  // A sheet is also put into a page as text, and from there only a whole address leads to another host.
+  const base = elsewhere("/fonts/") || (process.env.DOCS_BASE_PATH ?? "");
   const { files, rows } = await makeFonts(all, readFontFiles(), { ...(only && { only }), base });
   keep(rows);
   return files;
