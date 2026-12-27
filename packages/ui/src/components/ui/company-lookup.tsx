@@ -234,8 +234,13 @@ export const CompanyLookup = forwardRef(function CompanyLookup(
 
   const fact = (id: string, text: string | undefined, bold: ReadonlySet<string>) =>
     text && (
-      <span className={cn(bold.has(id) && "font-semibold text-foreground")}>
-        <span className="sr-only">, </span>
+      <span
+        data-slot="company-lookup-fact"
+        className={cn(bold.has(id) && "font-semibold text-foreground")}
+      >
+        <span data-slot="company-lookup-comma" className="sr-only">
+          ,{" "}
+        </span>
         <bdi>{text}</bdi>
       </span>
     );
@@ -249,17 +254,24 @@ export const CompanyLookup = forwardRef(function CompanyLookup(
     return (
       <span data-slot="company-lookup-option" className="flex min-w-0 flex-col wrap-anywhere">
         <bdi>{company.name}</bdi>
-        <span className="flex flex-wrap gap-x-2 text-muted-foreground text-xs">
+        <span
+          data-slot="company-lookup-facts"
+          className="flex flex-wrap gap-x-2 text-muted-foreground text-xs"
+        >
           {fact("form", company.form, bold)}
           {fact("town", town(company), bold)}
           {fact("number", numberOf(company), bold)}
           {state && (
             <span data-slot="company-lookup-state">
-              <span className="sr-only">, </span>
+              <span data-slot="company-lookup-comma" className="sr-only">
+                ,{" "}
+              </span>
               <Badge variant="warning">{state}</Badge>
               {!allowClosed && company.state === "closed" && (
                 <>
-                  <span className="sr-only">, </span>
+                  <span data-slot="company-lookup-comma" className="sr-only">
+                    ,{" "}
+                  </span>
                   {words.refused}
                 </>
               )}
@@ -279,6 +291,7 @@ export const CompanyLookup = forwardRef(function CompanyLookup(
           data-slot="company-lookup-search"
           variant="link"
           size="sm"
+          className="self-start"
           onClick={() => {
             next.current = "field";
             setByHand(false);
@@ -304,7 +317,10 @@ export const CompanyLookup = forwardRef(function CompanyLookup(
         data-state={value.state}
         className="flex flex-wrap items-start gap-3 rounded-lg border-border border bg-card p-3 text-card-foreground text-sm"
       >
-        <div className="flex min-w-0 flex-1 basis-40 flex-col wrap-anywhere">
+        <div
+          data-slot="company-lookup-details"
+          className="flex min-w-0 flex-1 basis-40 flex-col wrap-anywhere"
+        >
           <span id={titleId} data-slot="company-lookup-name" className="font-medium">
             <bdi>{value.name}</bdi>
           </span>
@@ -315,7 +331,11 @@ export const CompanyLookup = forwardRef(function CompanyLookup(
           ))}
           {state && (
             <span data-slot="company-lookup-warning" className="mt-1 flex items-center gap-1.5">
-              <TriangleAlertIcon aria-hidden="true" className="size-4 shrink-0 text-warning" />
+              <TriangleAlertIcon
+                data-slot="company-lookup-warning-icon"
+                aria-hidden="true"
+                className="size-4 shrink-0 text-warning"
+              />
               {state}
             </span>
           )}
@@ -397,6 +417,7 @@ export const CompanyLookup = forwardRef(function CompanyLookup(
             data-slot="company-lookup-by-hand"
             variant="link"
             size="sm"
+            className="self-start"
             onClick={() => {
               typed.current = input.current?.value || typed.current;
               if (!choose(null, "by-hand")) return;
@@ -412,10 +433,7 @@ export const CompanyLookup = forwardRef(function CompanyLookup(
   }
 
   return (
-    <div
-      data-slot="company-lookup"
-      className={cn("flex min-w-0 flex-col items-stretch gap-1", className)}
-    >
+    <div data-slot="company-lookup" className={cn("flex min-w-0 flex-col gap-1", className)}>
       {body}
       <input
         ref={anchor}

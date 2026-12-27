@@ -381,10 +381,9 @@ function PickerListInner(
         })}
         // Base UI says it of its own for one that is out of use.
         {...(reason !== undefined && { "aria-disabled": true })}
-        data-level={row.level || undefined}
         className={cn(row.level && "ps-7", reason !== undefined && "text-muted-foreground")}
       >
-        <span className="min-w-0 flex-1">
+        <span data-slot="picker-row" className="min-w-0 flex-1">
           {renderRow(row)}
           {reason !== undefined && (
             <span data-slot="picker-reason" className="block text-xs wrap-anywhere">

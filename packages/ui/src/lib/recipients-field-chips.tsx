@@ -100,7 +100,13 @@ export const RecipientsChips = memo(function RecipientsChips({
               "forced-colors:has-[button:focus]:outline-2 forced-colors:has-[button:focus]:outline-[Highlight]",
             )}
           >
-            {Icon && <Icon aria-hidden="true" className="size-3.5 shrink-0" />}
+            {Icon && (
+              <Icon
+                data-slot="recipients-field-chip-icon"
+                aria-hidden="true"
+                className="size-3.5 shrink-0"
+              />
+            )}
             <button
               type="button"
               data-slot="recipients-field-name"

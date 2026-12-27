@@ -96,14 +96,22 @@ export function PickerStatus({
         message && (isBare ? "px-2 py-1.5" : "-mx-1 mt-1 border-border border-t px-3 py-1.5"),
       )}
     >
-      <div className="flex min-w-0 flex-1 basis-28 items-center gap-2">
+      <div data-slot="picker-state" className="flex min-w-0 flex-1 basis-28 items-center gap-2">
         {hasFailed && (
-          <CircleAlertIcon aria-hidden="true" className="size-4 shrink-0 text-destructive" />
+          <CircleAlertIcon
+            data-slot="picker-error-icon"
+            aria-hidden="true"
+            className="size-4 shrink-0 text-destructive"
+          />
         )}
         {(status === "loading-more" || (isLoading && isBare)) && <Spinner decorative size="xs" />}
         <BaseCombobox.Status data-slot="picker-status" className="min-w-0 flex-1">
           <span aria-hidden={said === message ? undefined : "true"}>{message}</span>
-          {said !== message && <span className="sr-only">{said}</span>}
+          {said !== message && (
+            <span data-slot="picker-said" className="sr-only">
+              {said}
+            </span>
+          )}
         </BaseCombobox.Status>
       </div>
       {hasFailed && (
@@ -142,12 +150,18 @@ export function PickerAddText({
   error?: string | undefined;
 }): ReactElement {
   return (
-    <span className="flex min-w-0 flex-1 flex-col wrap-anywhere">
-      <span className="flex items-center gap-2">
+    <span data-slot="picker-add-text" className="flex min-w-0 flex-1 flex-col wrap-anywhere">
+      <span data-slot="picker-add-line" className="flex items-center gap-2">
         {busy && <Spinner decorative size="xs" />}
-        <span className="min-w-0">{label}</span>
+        <span data-slot="picker-add-label" className="min-w-0">
+          {label}
+        </span>
       </span>
-      {error && <span className="text-destructive text-xs">{error}</span>}
+      {error && (
+        <span data-slot="picker-add-error" className="text-destructive text-xs">
+          {error}
+        </span>
+      )}
     </span>
   );
 }

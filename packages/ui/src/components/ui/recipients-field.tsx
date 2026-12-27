@@ -351,7 +351,7 @@ export const RecipientsField = forwardRef<HTMLDivElement, RecipientsFieldProps>(
           )}
         {outsiders > 0 && (
           <p data-slot="recipients-field-outsiders" className="text-muted-foreground text-sm">
-            {words.outsiders(outsiders, domains?.join(", "))}
+            <bdi>{words.outsiders(outsiders, domains?.join(", "))}</bdi>
           </p>
         )}
         <input ref={anchor as Ref<HTMLInputElement>} type="hidden" form={form} />

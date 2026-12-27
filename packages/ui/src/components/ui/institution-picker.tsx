@@ -188,19 +188,21 @@ export const InstitutionPicker = forwardRef(function InstitutionPicker(
         {institution.src !== undefined && <AvatarImage src={institution.src} alt="" />}
         <AvatarFallback>{initialsOf(institution.name)}</AvatarFallback>
       </Avatar>
-      <span className="flex min-w-0 flex-col wrap-anywhere">
+      <span data-slot="institution-picker-text" className="flex min-w-0 flex-col wrap-anywhere">
         <bdi>
           <MatchText
             text={institution.name}
             ranges={matchScore(institution.name, query.current)?.ranges}
           />
         </bdi>
-        <span className="text-muted-foreground text-xs">
+        <span data-slot="institution-picker-facts" className="text-muted-foreground text-xs">
           {[institution.short, institution.town].map(
             (note) =>
               note !== undefined && (
-                <span key={note} className="me-2">
-                  <span className="sr-only">, </span>
+                <span data-slot="institution-picker-fact" key={note} className="me-2">
+                  <span data-slot="institution-picker-comma" className="sr-only">
+                    ,{" "}
+                  </span>
                   <bdi>{note}</bdi>
                 </span>
               ),
@@ -252,7 +254,9 @@ export const InstitutionPicker = forwardRef(function InstitutionPicker(
           className="flex items-center gap-2 text-muted-foreground text-sm"
         >
           <Spinner decorative size="xs" />
-          <span className="min-w-0 wrap-anywhere">{words.going(going.name)}</span>
+          <span data-slot="institution-picker-going-text" className="min-w-0 wrap-anywhere">
+            {words.going(going.name)}
+          </span>
         </p>
       )}
       {isEmpty && notListed !== undefined && (
@@ -263,15 +267,26 @@ export const InstitutionPicker = forwardRef(function InstitutionPicker(
       {kept.length > 0 && (
         // Below the field: they are known only once the page has woken, and must not push it down.
         <div data-slot="institution-picker-used" className="flex flex-col gap-1">
-          <p className="text-muted-foreground text-sm">{words.used}</p>
-          <ul ref={list} aria-label={words.used} className="flex flex-col gap-1">
+          <p data-slot="institution-picker-used-title" className="text-muted-foreground text-sm">
+            {words.used}
+          </p>
+          <ul
+            data-slot="institution-picker-list"
+            ref={list}
+            aria-label={words.used}
+            className="flex flex-col gap-1"
+          >
             {kept.map((one, index) => {
               const institution = byId(one);
               const href = hrefOf(institution);
               const look =
                 "min-h-10 min-w-0 flex-1 content-center rounded-md border border-border bg-card px-3 py-1.5 text-start text-card-foreground text-sm wrap-anywhere hover:bg-muted focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring";
               return (
-                <li key={one.id} className="flex items-center gap-1">
+                <li
+                  data-slot="institution-picker-row"
+                  key={one.id}
+                  className="flex items-center gap-1"
+                >
                   {href === undefined || disabled ? (
                     <button
                       type="button"

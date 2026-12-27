@@ -175,6 +175,7 @@ export const RecipientsLineField = forwardRef<RecipientsLineHandle, RecipientsLi
           aria-labelledby={labelId}
           data-slot="recipients-field-frame"
           data-disabled={disabled || undefined}
+          aria-disabled={disabled || undefined}
           className={cn(
             fieldClasses.box,
             fieldClasses.frameStates,
@@ -287,7 +288,11 @@ export const RecipientsLineField = forwardRef<RecipientsLineHandle, RecipientsLi
               }}
             />
             <BaseAutocomplete.Portal>
-              <BaseAutocomplete.Positioner className={popupClasses.positioner} sideOffset={6}>
+              <BaseAutocomplete.Positioner
+                data-slot="recipients-field-positioner"
+                className={popupClasses.positioner}
+                sideOffset={6}
+              >
                 <BaseAutocomplete.Popup
                   data-slot="recipients-field-suggestions"
                   className={cn(
@@ -302,10 +307,18 @@ export const RecipientsLineField = forwardRef<RecipientsLineHandle, RecipientsLi
                         value={one}
                         className={popupClasses.item}
                       >
-                        <span className="flex min-w-0 flex-col wrap-anywhere">
+                        <span
+                          data-slot="recipients-field-suggestion"
+                          className="flex min-w-0 flex-col wrap-anywhere"
+                        >
                           <bdi>{one.name || one.address}</bdi>
                           {one.name && (
-                            <bdi className="text-muted-foreground text-xs">{one.address}</bdi>
+                            <bdi
+                              data-slot="recipients-field-suggestion-address"
+                              className="text-muted-foreground text-xs"
+                            >
+                              {one.address}
+                            </bdi>
                           )}
                         </span>
                       </BaseAutocomplete.Item>

@@ -331,15 +331,23 @@ const Root = forwardRef(function PeoplePicker(
     return (
       <span data-slot="people-picker-option" className="flex min-w-0 items-center gap-2">
         <Face person={person} size="sm" />
-        <span className="flex min-w-0 flex-1 flex-col wrap-anywhere">
+        <span data-slot="people-picker-text" className="flex min-w-0 flex-1 flex-col wrap-anywhere">
           <span data-slot="people-picker-name">
-            {showsMe(row) && <span className="me-1 font-medium">{words.me}</span>}
+            {showsMe(row) && (
+              <span data-slot="people-picker-me" className="me-1 font-medium">
+                {words.me}
+              </span>
+            )}
             <bdi>{person.name}</bdi>
           </span>
           {notes.length > 0 && (
             <span data-slot="people-picker-note" className="text-muted-foreground text-xs">
               {notes.map((note, at) => (
-                <bdi key={note} className={cn(at > 0 && "before:content-['_·_']")}>
+                <bdi
+                  data-slot="people-picker-fact"
+                  key={note}
+                  className={cn(at > 0 && "before:content-['_·_']")}
+                >
                   {note}
                 </bdi>
               ))}

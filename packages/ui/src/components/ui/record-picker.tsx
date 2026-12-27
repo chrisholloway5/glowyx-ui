@@ -258,17 +258,22 @@ const Root = forwardRef(function RecordPicker(
 
   const renderRow = ({ item }: { item: unknown }) => (
     <span data-slot="record-picker-option" className="@container block">
-      <span className="flex min-w-0 @sm:flex-row flex-col @sm:items-baseline @sm:gap-3 wrap-anywhere">
+      <span
+        data-slot="record-picker-row"
+        className="flex min-w-0 @sm:flex-row flex-col @sm:items-baseline @sm:gap-3 wrap-anywhere"
+      >
         <span
           data-slot="record-picker-title"
           className="flex min-w-0 @sm:flex-1 items-center gap-2 [&_svg]:size-4 [&_svg]:shrink-0"
         >
           {getIcon && (
-            <span aria-hidden="true" className="shrink-0">
+            <span data-slot="record-picker-icon" aria-hidden="true" className="shrink-0">
               {getIcon(item)}
             </span>
           )}
-          <bdi className="min-w-0">{getTitle(item)}</bdi>
+          <bdi data-slot="record-picker-name" className="min-w-0">
+            {getTitle(item)}
+          </bdi>
         </span>
         {fields.map((field) => (
           <span
@@ -279,7 +284,10 @@ const Root = forwardRef(function RecordPicker(
               field.align === "end" && "@sm:text-end",
             )}
           >
-            <span className="@sm:sr-only">{`, ${field.label}: `}</span>
+            <span
+              data-slot="record-picker-label"
+              className="@sm:sr-only"
+            >{`, ${field.label}: `}</span>
             <bdi>{field.value(item)}</bdi>
           </span>
         ))}
@@ -333,6 +341,12 @@ const Root = forwardRef(function RecordPicker(
           ) : undefined,
         };
       }}
+      // The ring of the frame stands there for a chip's link too: the box shows its own.
+      className={cn(
+        getHref &&
+          "[&_[data-slot=multi-select-input]:focus-visible]:underline [&_[data-slot=multi-select-input]:focus-visible]:outline-2 [&_[data-slot=multi-select-input]:focus-visible]:outline-ring",
+        props.className,
+      )}
       multiple={multiple}
       value={value}
       max={max}
