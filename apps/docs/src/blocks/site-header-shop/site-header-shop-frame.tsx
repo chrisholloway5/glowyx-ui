@@ -17,6 +17,8 @@ export interface HeaderFrameProps extends Omit<ComponentPropsWithoutRef<"header"
   first: ReactNode;
   /** Leaves while people scroll down, and is back when they turn round. */
   second: ReactNode;
+  /** The second row has nothing for a window with room for both, so it is only there on a phone. */
+  phoneOnly?: boolean | undefined;
 }
 
 /** `useLayoutEffect`, but not on a server, where React 18 warns about it. */
@@ -49,11 +51,53 @@ function useInUse(row: RefObject<HTMLElement | null>): boolean {
   return inUse;
 }
 
+/** Whether somebody is in one of its fields. */
+function useTyping(header: RefObject<HTMLElement | null>): boolean {
+  const [typing, setTyping] = useState(false);
+  useEffect(() => {
+    const element = header.current;
+    if (!element) return;
+    // Where the page stands while somebody presses Tab: the focus moves before the next frame.
+    let place: number | undefined;
+    const press = ({ key }: KeyboardEvent) => {
+      if (key !== "Tab") return;
+      place = window.scrollY;
+      requestAnimationFrame(() => {
+        place = undefined;
+      });
+    };
+    const enter = ({ target }: FocusEvent) => {
+      const isField = target instanceof Element && target.matches("input, textarea");
+      setTyping(isField);
+      // The browser has brought the cursor into view already, before anybody could know. It was in view.
+      if (isField && place !== undefined && place !== window.scrollY) {
+        window.scrollTo({ top: place, behavior: "instant" });
+      }
+    };
+    const leave = () => setTyping(false);
+    document.addEventListener("keydown", press, true);
+    element.addEventListener("focusin", enter);
+    element.addEventListener("focusout", leave);
+    return () => {
+      document.removeEventListener("keydown", press, true);
+      element.removeEventListener("focusin", enter);
+      element.removeEventListener("focusout", leave);
+    };
+  }, [header]);
+  return typing;
+}
+
 /**
  * Two rows at the top of the window. The second one slides behind the first, so the header keeps its
  * height in the page and nothing below it moves.
  */
-export function HeaderFrame({ first, second, className, ...props }: HeaderFrameProps) {
+export function HeaderFrame({
+  first,
+  second,
+  phoneOnly = false,
+  className,
+  ...props
+}: HeaderFrameProps) {
   const header = useRef<HTMLElement>(null);
   const row = useRef<HTMLDivElement>(null);
   const { direction, subscribe } = useScrollState();
@@ -64,22 +108,29 @@ export function HeaderFrame({ first, second, className, ...props }: HeaderFrameP
     [subscribe],
   );
   const inUse = useInUse(row);
+  const typing = useTyping(header);
   const away = past && direction === "forward" && !inUse;
 
   // What sticks below the header, and what a link jumps to, keep clear of the rows that are there.
   const whole = useEdgeInset("top", { active: !away });
   const part = useEdgeInset("top", { active: away });
   useBeforePaint(() => {
-    if (!away || !row.current) return;
-    // A jump back up brings the second row, so its place stays free above whatever is jumped to.
+    const element = header.current;
+    if (!row.current || !element || !(away || typing)) return;
     const { style } = document.documentElement;
     const before = style.scrollPaddingTop;
-    style.scrollPaddingTop = `calc(${before || "0px"} + ${row.current.offsetHeight}px)`;
+    const height = away ? `${row.current.offsetHeight}px` : "0px";
+    element.style.setProperty("--second-row", height);
+    // A jump back up brings the second row, so its place stays free above whatever is jumped to. With each
+    // letter the browser brings the cursor into view, and a cursor in the header would count as covered by
+    // it: the page would jump up while somebody types.
+    style.scrollPaddingTop = typing ? "0px" : `calc(${before || "0px"} + ${height})`;
     const kept = style.scrollPaddingTop;
     return () => {
       if (style.scrollPaddingTop === kept) style.scrollPaddingTop = before;
+      element.style.removeProperty("--second-row");
     };
-  }, [away]);
+  }, [away, typing]);
 
   return (
     <header
@@ -89,6 +140,9 @@ export function HeaderFrame({ first, second, className, ...props }: HeaderFrameP
       className={cn(
         // It lets presses through where the second row has gone.
         "group/header pointer-events-none sticky top-(--glowyx-inset-before,0px) z-40 text-foreground print:hidden",
+        // The room that the page keeps for the header doesn't count within it. Else the page would jump up
+        // each time somebody comes in with the keys.
+        "**:scroll-mt-[calc(-1rem-var(--glowyx-inset-top,0px)-var(--second-row,0px))]",
         // Without scripts the departments take several rows, which would cover a phone.
         "noscript:relative",
         className,
@@ -102,7 +156,10 @@ export function HeaderFrame({ first, second, className, ...props }: HeaderFrameP
       </div>
       <div
         ref={row}
-        className="pointer-events-auto border-border border-b bg-background transition-[translate] duration-200 ease-out group-data-away/header:-translate-y-full motion-reduce:transition-none"
+        className={cn(
+          "pointer-events-auto border-border border-b bg-background transition-[translate] duration-200 ease-out group-data-away/header:-translate-y-full motion-reduce:transition-none",
+          phoneOnly && "md:hidden",
+        )}
       >
         {second}
       </div>

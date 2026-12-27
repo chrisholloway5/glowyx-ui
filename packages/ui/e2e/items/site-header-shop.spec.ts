@@ -124,6 +124,96 @@ test("keeps the second row while somebody is in it", async ({ page, browserName 
   await expect(lamps).toBeInViewport({ ratio: 1 });
 });
 
+for (const width of [390, 1280]) {
+  test(`leaves the page where it is when the keys go into the header at ${width} px`, async ({
+    page,
+    browserName,
+  }) => {
+    await page.setViewportSize({ width, height: 700 });
+    await openPiece(page, show);
+    await scrollTo(page, 500);
+    await expect(away(page)).toHaveCount(1);
+    const last = header(page).locator("a:visible, button:visible, input:visible").last();
+    for (let press = 0; press < 16; press++) {
+      // Safari goes to links with Alt alone, unless somebody has set it otherwise.
+      await page.keyboard.press(browserName === "webkit" ? "Alt+Tab" : "Tab");
+      expect(await page.evaluate(() => window.scrollY), `press ${press + 1}`).toBe(500);
+      if (await last.evaluate((element) => element === document.activeElement)) return;
+    }
+    throw new Error("The keys never came to the end of the header");
+  });
+}
+
+for (const width of [390, 1280]) {
+  test(`leaves the page where it is while somebody types in the search at ${width} px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 700 });
+    await openPiece(page, show);
+    // Tab, and then the mouse at another place: what was noted for the key is over.
+    await page.keyboard.press("Tab");
+    await scrollTo(page, 540);
+    await scrollTo(page, 500);
+    await expect(away(page)).toHaveCount(0);
+    await search(page).click();
+    for (const letter of "lamp") {
+      await page.keyboard.press(letter);
+      expect(await page.evaluate(() => window.scrollY), letter).toBe(500);
+    }
+    await expect(page.getByRole("option").first()).toBeVisible();
+    expect(await page.evaluate(() => window.scrollY)).toBe(500);
+  });
+}
+
+test("takes its suggestions away with the field when a phone is turned to its side", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openPiece(page, show);
+  await search(page).click();
+  await search(page).pressSequentially("bowl");
+  await expect(page.getByRole("option").first()).toBeVisible();
+  await page.setViewportSize({ width: 844, height: 390 });
+  await expect(page.getByRole("option")).toHaveCount(0);
+  await scrollTo(page, 600);
+  await expect(away(page)).toHaveCount(1);
+});
+
+test("keeps room to type at the narrowest width with one row, with text twice as large", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 768, height: 900 });
+  await openPiece(page, show);
+  await page.addStyleTag({ content: "html { font-size: 200% }" });
+  // Enough for a word of six letters.
+  await expect
+    .poll(() =>
+      search(page).evaluate((input) => {
+        const { paddingLeft, paddingRight } = getComputedStyle(input);
+        return input.clientWidth - Number.parseFloat(paddingLeft) - Number.parseFloat(paddingRight);
+      }),
+    )
+    .toBeGreaterThan(90);
+});
+
+test("has one line below it when there are no departments", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 700 });
+  await openPiece(page, show, { props: { departments: [], sale: null } });
+  const first = await header(page).locator("> div").first().boundingBox();
+  expect((await header(page).boundingBox())?.height).toBe(first?.height);
+  // Alone in the row, the sale stands level with the logo.
+  await openPiece(page, show, { props: { departments: [] } });
+  const left = (name: string) =>
+    header(page)
+      .locator("a:visible", { hasText: name })
+      .evaluate((link) => {
+        const words = document.createRange();
+        words.selectNodeContents(link);
+        return Math.round(words.getBoundingClientRect().left);
+      });
+  expect(Math.abs((await left("Sale")) - (await left("Pellwick")))).toBeLessThanOrEqual(2);
+});
+
 test("lets what is jumped to clear both rows, whichever are there", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 500 });
   await openPiece(page, show);
