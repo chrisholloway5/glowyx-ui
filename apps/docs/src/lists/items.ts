@@ -198,6 +198,7 @@ import cartPageItem from "../content/items/cart-page.ts";
 import caseStudyItem from "../content/items/case-study.ts";
 import categoryTilesItem from "../content/items/category-tiles.ts";
 import causeDiagramItem from "../content/items/cause-diagram.ts";
+import cellRangeItem from "../content/items/cell-range.ts";
 import certificateFieldItem from "../content/items/certificate-field.ts";
 import certificateFieldPartsItem from "../content/items/certificate-field-parts.ts";
 import certificateFieldReadItem from "../content/items/certificate-field-read.ts";
@@ -352,6 +353,31 @@ import dashboardPartsItem from "../content/items/dashboard-parts.ts";
 import dashboardStartItem from "../content/items/dashboard-start.ts";
 import dashboardStateItem from "../content/items/dashboard-state.ts";
 import dashboardWordsItem from "../content/items/dashboard-words.ts";
+import dataGridItem from "../content/items/data-grid.ts";
+import dataGridBoxItem from "../content/items/data-grid-box.ts";
+import dataGridCellItem from "../content/items/data-grid-cell.ts";
+import dataGridChangesItem from "../content/items/data-grid-changes.ts";
+import dataGridClipboardItem from "../content/items/data-grid-clipboard.ts";
+import dataGridColumnsItem from "../content/items/data-grid-columns.ts";
+import dataGridContentItem from "../content/items/data-grid-content.ts";
+import dataGridContextItem from "../content/items/data-grid-context.ts";
+import dataGridEditItem from "../content/items/data-grid-edit.ts";
+import dataGridEditingItem from "../content/items/data-grid-editing.ts";
+import dataGridEditingFieldsItem from "../content/items/data-grid-editing-fields.ts";
+import dataGridEditorItem from "../content/items/data-grid-editor.ts";
+import dataGridHandleItem from "../content/items/data-grid-handle.ts";
+import dataGridHeadItem from "../content/items/data-grid-head.ts";
+import dataGridLabelsItem from "../content/items/data-grid-labels.ts";
+import dataGridLookItem from "../content/items/data-grid-look.ts";
+import dataGridNewsItem from "../content/items/data-grid-news.ts";
+import dataGridParentItem from "../content/items/data-grid-parent.ts";
+import dataGridPastePreviewItem from "../content/items/data-grid-paste-preview.ts";
+import dataGridPressesItem from "../content/items/data-grid-presses.ts";
+import dataGridRightsItem from "../content/items/data-grid-rights.ts";
+import dataGridRowsItem from "../content/items/data-grid-rows.ts";
+import dataGridSheetItem from "../content/items/data-grid-sheet.ts";
+import dataGridStatusItem from "../content/items/data-grid-status.ts";
+import dataGridStoreItem from "../content/items/data-grid-store.ts";
 import dataTableItem from "../content/items/data-table.ts";
 import dataTableBulkBarItem from "../content/items/data-table-bulk-bar.ts";
 import dataTableCardsItem from "../content/items/data-table-cards.ts";
@@ -1174,6 +1200,7 @@ import gradientCssItem from "../content/items/gradient-css.ts";
 import gradientTextItem from "../content/items/gradient-text.ts";
 import graphDataItem from "../content/items/graph-data.ts";
 import gridItem from "../content/items/grid.ts";
+import gridBlockItem from "../content/items/grid-block.ts";
 import gridLoaderItem from "../content/items/grid-loader.ts";
 import gridPatternItem from "../content/items/grid-pattern.ts";
 import haltScrollItem from "../content/items/halt-scroll.ts";
@@ -1256,6 +1283,7 @@ import kanbanItem from "../content/items/kanban.ts";
 import kanbanMovesItem from "../content/items/kanban-moves.ts";
 import kbdItem from "../content/items/kbd.ts";
 import keepOpenOnToastPressItem from "../content/items/keep-open-on-toast-press.ts";
+import keyLetterItem from "../content/items/key-letter.ts";
 import keyValueEditorItem from "../content/items/key-value-editor.ts";
 import keyValueEditorPairsItem from "../content/items/key-value-editor-pairs.ts";
 import labelItem from "../content/items/label.ts";
@@ -1709,6 +1737,8 @@ import seededRandomItem from "../content/items/seeded-random.ts";
 import segmentedControlItem from "../content/items/segmented-control.ts";
 import selectItem from "../content/items/select.ts";
 import selectionBarItem from "../content/items/selection-bar.ts";
+import selectionSumsItem from "../content/items/selection-sums.ts";
+import selectionSumsWorkItem from "../content/items/selection-sums-work.ts";
 import sendStopIconItem from "../content/items/send-stop-icon.ts";
 import separatorItem from "../content/items/separator.ts";
 import sequenceDiagramItem from "../content/items/sequence-diagram.ts";
@@ -2053,6 +2083,9 @@ import useFrameMessagesItem from "../content/items/use-frame-messages.ts";
 import useFullscreenItem from "../content/items/use-fullscreen.ts";
 import useGamepadItem from "../content/items/use-gamepad.ts";
 import useGridCellsItem from "../content/items/use-grid-cells.ts";
+import useGridFillItem from "../content/items/use-grid-fill.ts";
+import useGridHistoryItem from "../content/items/use-grid-history.ts";
+import useGridRowsItem from "../content/items/use-grid-rows.ts";
 import useHashItem from "../content/items/use-hash.ts";
 import useHeatmapPlaceItem from "../content/items/use-heatmap-place.ts";
 import useHeldKeyItem from "../content/items/use-held-key.ts";
@@ -2396,6 +2429,9 @@ export const items = listOf(
   configMatrixItem,
   contactDetailsItem,
   objectDiffItem,
+  dataGridItem,
+  dataGridClipboardItem,
+  dataGridEditingItem,
   dataTableItem,
   dataTableBulkBarItem,
   dataTableCardsItem,
@@ -2442,6 +2478,7 @@ export const items = listOf(
   recordPanelItem,
   recordViewersItem,
   refreshControlItem,
+  selectionSumsItem,
   showMoreItem,
   sortableListItem,
   sortableTreeItem,
@@ -3933,6 +3970,7 @@ export const items = listOf(
   useCarouselScrollItem,
   carouselStopsItem,
   cartLinesItem,
+  cellRangeItem,
   certificateFieldPartsItem,
   certificateFieldWordsItem,
   certificateFieldReadItem,
@@ -4006,6 +4044,28 @@ export const items = listOf(
   dashboardStateItem,
   dashboardWordsItem,
   objectDiffMathItem,
+  dataGridBoxItem,
+  dataGridCellItem,
+  dataGridChangesItem,
+  dataGridColumnsItem,
+  dataGridContentItem,
+  dataGridContextItem,
+  dataGridEditItem,
+  dataGridEditingFieldsItem,
+  dataGridEditorItem,
+  dataGridHandleItem,
+  dataGridHeadItem,
+  dataGridLabelsItem,
+  dataGridLookItem,
+  dataGridNewsItem,
+  dataGridParentItem,
+  dataGridPastePreviewItem,
+  dataGridPressesItem,
+  dataGridRightsItem,
+  dataGridRowsItem,
+  dataGridSheetItem,
+  dataGridStatusItem,
+  dataGridStoreItem,
   dataTableExportRowsItem,
   dataTableFilterValuesItem,
   dataTablePartsItem,
@@ -4103,6 +4163,7 @@ export const items = listOf(
   goesBackItem,
   gradientCssItem,
   graphDataItem,
+  gridBlockItem,
   haltScrollItem,
   handFocusOnItem,
   headingIdItem,
@@ -4131,6 +4192,7 @@ export const items = listOf(
   jsonNodesItem,
   kanbanMovesItem,
   keepOpenOnToastPressItem,
+  keyLetterItem,
   keyValueEditorPairsItem,
   labelClassesItem,
   landDotsItem,
@@ -4307,6 +4369,7 @@ export const items = listOf(
   seatPlanItem,
   seededRandomItem,
   useSeekSliderItem,
+  selectionSumsWorkItem,
   sequenceDiagramLinesItem,
   sequenceDiagramRowsItem,
   settingsFormsItem,
@@ -4397,6 +4460,9 @@ export const items = listOf(
   unitDataItem,
   unwrapElementItem,
   useActivePlaceItem,
+  useGridFillItem,
+  useGridHistoryItem,
+  useGridRowsItem,
   useHeatmapPlaceItem,
   useLeftTextItem,
   useSortableTreeDragItem,

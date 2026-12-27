@@ -772,6 +772,19 @@ export const examples = {
   "curtain-reveal-depth": () => import("../examples/curtain-reveal-depth.tsx"),
   "curtain-reveal-footer": () => import("../examples/curtain-reveal-footer.tsx"),
   "curtain-reveal-title": () => import("../examples/curtain-reveal-title.tsx"),
+  "data-grid-basic": () => import("../examples/data-grid-basic.tsx"),
+  "data-grid-clipboard-fill": () => import("../examples/data-grid-clipboard-fill.tsx"),
+  "data-grid-clipboard-large-paste": () =>
+    import("../examples/data-grid-clipboard-large-paste.tsx"),
+  "data-grid-clipboard-spreadsheet": () =>
+    import("../examples/data-grid-clipboard-spreadsheet.tsx"),
+  "data-grid-editing-checks": () => import("../examples/data-grid-editing-checks.tsx"),
+  "data-grid-editing-every-editor": () => import("../examples/data-grid-editing-every-editor.tsx"),
+  "data-grid-editing-new-rows": () => import("../examples/data-grid-editing-new-rows.tsx"),
+  "data-grid-editing-undo": () => import("../examples/data-grid-editing-undo.tsx"),
+  "data-grid-read-only": () => import("../examples/data-grid-read-only.tsx"),
+  "data-grid-wide": () => import("../examples/data-grid-wide.tsx"),
+  "data-grid-with-status": () => import("../examples/data-grid-with-status.tsx"),
   "data-table-basic": () => import("../examples/data-table-basic.tsx"),
   "data-table-bulk-bar-all-matching": () =>
     import("../examples/data-table-bulk-bar-all-matching.tsx"),
@@ -2467,6 +2480,8 @@ export const examples = {
   "selection-bar-overflow": () => import("../examples/selection-bar-overflow.tsx"),
   "selection-bar-replace": () => import("../examples/selection-bar-replace.tsx"),
   "selection-bar-select-all": () => import("../examples/selection-bar-select-all.tsx"),
+  "selection-sums-basic": () => import("../examples/selection-sums-basic.tsx"),
+  "selection-sums-plain-table": () => import("../examples/selection-sums-plain-table.tsx"),
   "send-stop-icon-basic": () => import("../examples/send-stop-icon-basic.tsx"),
   "send-stop-icon-in-a-prompt": () => import("../examples/send-stop-icon-in-a-prompt.tsx"),
   "send-stop-icon-with-a-word": () => import("../examples/send-stop-icon-with-a-word.tsx"),

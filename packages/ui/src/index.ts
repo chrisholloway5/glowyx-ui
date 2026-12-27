@@ -2954,6 +2954,52 @@ export {
   useDashboard,
   useDashboardNow,
 } from "./components/ui/dashboard-parts.js";
+export { DataGrid, type DataGridOwnProps, type DataGridProps } from "./components/ui/data-grid.js";
+export {
+  type GridClipboard,
+  type GridClipboardLabels,
+  type UseGridClipboardOptions,
+  useGridClipboard,
+} from "./components/ui/data-grid-clipboard.js";
+export {
+  DataGridNextError,
+  type DataGridNextErrorLabels,
+  type DataGridNextErrorOwnProps,
+  type DataGridNextErrorProps,
+  DataGridRowButtons,
+  type DataGridRowButtonsLabels,
+  type DataGridRowButtonsOwnProps,
+  type DataGridRowButtonsProps,
+  gridEditors,
+} from "./components/ui/data-grid-editing.js";
+export {
+  GridCheckboxEditor,
+  GridDateEditor,
+  GridLinkEditor,
+  GridLongTextEditor,
+  GridSelectEditor,
+  GridTagsEditor,
+} from "./components/ui/data-grid-editing-fields.js";
+export {
+  type GridEditorKeys,
+  GridFieldEditor,
+  type GridFieldEditorProps,
+  GridNumberEditor,
+  GridTextEditor,
+  type UseGridEditorOptions,
+  useGridEditor,
+} from "./components/ui/data-grid-editor.js";
+export {
+  PastePreview,
+  type PastePreviewLabels,
+  type PastePreviewProps,
+} from "./components/ui/data-grid-paste-preview.js";
+export {
+  DataGridStatus,
+  type DataGridStatusLabels,
+  type DataGridStatusOwnProps,
+  type DataGridStatusProps,
+} from "./components/ui/data-grid-status.js";
 export {
   DataTable,
   DataTableBody,
@@ -6876,6 +6922,12 @@ export {
   type SelectionBarProps,
 } from "./components/ui/selection-bar.js";
 export {
+  SelectionSums,
+  type SelectionSumsLabels,
+  type SelectionSumsOwnProps,
+  type SelectionSumsProps,
+} from "./components/ui/selection-sums.js";
+export {
   Separator,
   type SeparatorOwnProps,
   type SeparatorProps,
@@ -8336,12 +8388,14 @@ export type {
   ChartSwatchKind,
   ChartTick,
 } from "./hooks/chart-context.js";
+export { useDataGrid, useDataGridState } from "./hooks/data-grid-context.js";
 export {
   FieldVariantContext,
   FieldVariantProvider,
   type FieldVariantProviderProps,
 } from "./hooks/field-variant-provider.js";
 export { createPartContext } from "./hooks/part-context.js";
+export type { SelectionSum } from "./hooks/selection-sums-work.js";
 export {
   type AddressField,
   type AddressFields,
@@ -8634,6 +8688,19 @@ export {
   type UseGridCellsReturn,
   useGridCells,
 } from "./hooks/use-grid-cells.js";
+export {
+  type GridHistory,
+  type GridHistoryLabels,
+  type UseGridHistoryOptions,
+  useGridHistory,
+} from "./hooks/use-grid-history.js";
+export {
+  type GridRows,
+  type GridRowsDeed,
+  type GridRowsLabels,
+  type UseGridRowsOptions,
+  useGridRows,
+} from "./hooks/use-grid-rows.js";
 export { type UseHashOptions, useHash } from "./hooks/use-hash.js";
 export { type UseHeldKeyOptions, useHeldKey } from "./hooks/use-held-key.js";
 export { type UseHotkeyOptions, useHotkey } from "./hooks/use-hotkey.js";
@@ -9334,6 +9401,20 @@ export {
   type DescribeDashboardOptions,
   describeDashboardState,
 } from "./lib/dashboard-words.js";
+export type { DataGridLabels } from "./lib/data-grid-labels.js";
+export {
+  applyGridChanges,
+  type DataGridHandle,
+  type DataGridState,
+  type GridChange,
+  type GridEditor,
+  type GridEditorProps,
+  type GridFeature,
+  type GridMark,
+  type GridMove,
+  type GridPlace,
+  type GridRange,
+} from "./lib/data-grid-store.js";
 export {
   type ExportTableOptions,
   exportTable,

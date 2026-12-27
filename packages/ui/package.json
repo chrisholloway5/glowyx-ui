@@ -932,6 +932,42 @@
       "types": "./dist/lib/dashboard-words.d.ts",
       "default": "./dist/lib/dashboard-words.js"
     },
+    "./data-grid": {
+      "types": "./dist/components/ui/data-grid.d.ts",
+      "default": "./dist/components/ui/data-grid.js"
+    },
+    "./data-grid-clipboard": {
+      "types": "./dist/components/ui/data-grid-clipboard.d.ts",
+      "default": "./dist/components/ui/data-grid-clipboard.js"
+    },
+    "./data-grid-context": {
+      "types": "./dist/hooks/data-grid-context.d.ts",
+      "default": "./dist/hooks/data-grid-context.js"
+    },
+    "./data-grid-editing": {
+      "types": "./dist/components/ui/data-grid-editing.d.ts",
+      "default": "./dist/components/ui/data-grid-editing.js"
+    },
+    "./data-grid-editing-fields": {
+      "types": "./dist/components/ui/data-grid-editing-fields.d.ts",
+      "default": "./dist/components/ui/data-grid-editing-fields.js"
+    },
+    "./data-grid-editor": {
+      "types": "./dist/components/ui/data-grid-editor.d.ts",
+      "default": "./dist/components/ui/data-grid-editor.js"
+    },
+    "./data-grid-paste-preview": {
+      "types": "./dist/components/ui/data-grid-paste-preview.d.ts",
+      "default": "./dist/components/ui/data-grid-paste-preview.js"
+    },
+    "./data-grid-status": {
+      "types": "./dist/components/ui/data-grid-status.d.ts",
+      "default": "./dist/components/ui/data-grid-status.js"
+    },
+    "./data-grid-store": {
+      "types": "./dist/lib/data-grid-store.d.ts",
+      "default": "./dist/lib/data-grid-store.js"
+    },
     "./data-table": {
       "types": "./dist/components/ui/data-table.d.ts",
       "default": "./dist/components/ui/data-table.js"
@@ -2892,6 +2928,10 @@
       "types": "./dist/components/ui/selection-bar.d.ts",
       "default": "./dist/components/ui/selection-bar.js"
     },
+    "./selection-sums": {
+      "types": "./dist/components/ui/selection-sums.d.ts",
+      "default": "./dist/components/ui/selection-sums.js"
+    },
     "./send-stop-icon": {
       "types": "./dist/components/icons/send-stop-icon.d.ts",
       "default": "./dist/components/icons/send-stop-icon.js"
@@ -3739,6 +3779,14 @@
     "./use-grid-cells": {
       "types": "./dist/hooks/use-grid-cells.d.ts",
       "default": "./dist/hooks/use-grid-cells.js"
+    },
+    "./use-grid-history": {
+      "types": "./dist/hooks/use-grid-history.d.ts",
+      "default": "./dist/hooks/use-grid-history.js"
+    },
+    "./use-grid-rows": {
+      "types": "./dist/hooks/use-grid-rows.d.ts",
+      "default": "./dist/hooks/use-grid-rows.js"
     },
     "./use-hash": {
       "types": "./dist/hooks/use-hash.d.ts",

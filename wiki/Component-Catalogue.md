@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->718 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->151 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->722 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->151 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->7,085 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -12,7 +12,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 [Forms and inputs](#forms-and-inputs) (100) ·
 [Dates and times](#dates-and-times) (46) ·
-[Data display](#data-display) (81) ·
+[Data display](#data-display) (85) ·
 [Media](#media) (36) ·
 [Navigation](#navigation) (45) ·
 [Layout](#layout) (23) ·
@@ -218,6 +218,9 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Configuration Matrix](https://glowyx-ui.com/docs/components/config-matrix/) | The same settings in several places side by side, with what differs and what is missing. |
 | [Contact Details](https://glowyx-ui.com/docs/components/contact-details/) | Phone, email, address and hours as facts people can press, copy and read. |
 | [Data Diff](https://glowyx-ui.com/docs/components/object-diff/) | What changed between two records or settings, path by path, with old and new value. |
+| [Data Grid](https://glowyx-ui.com/docs/components/data-grid/) | A sheet of cells to move through and fill in with the keyboard, as a spreadsheet. |
+| [Data Grid Clipboard](https://glowyx-ui.com/docs/components/data-grid-clipboard/) | Copy, cut, paste and fill for a data grid, to and from spreadsheets. |
+| [Data Grid Editing](https://glowyx-ui.com/docs/components/data-grid-editing/) | Editors for a data grid, a way back, and rows to add, copy and delete. |
 | [Data Table](https://glowyx-ui.com/docs/components/data-table/) | A table that sorts, selects, pins and pages your rows, from a list of columns. |
 | [Data Table Bulk Bar](https://glowyx-ui.com/docs/components/data-table-bulk-bar/) | Appears when table rows are ticked, says how many, and offers what to do with them. |
 | [Data Table Cards](https://glowyx-ui.com/docs/components/data-table-cards/) | Draws the rows of a data table as cards, for phones or as a second view. |
@@ -264,6 +267,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Record Panel](https://glowyx-ui.com/docs/components/record-panel/) | Opens one row of a table beside the list, with the next and the previous one a press away. |
 | [Record Viewers](https://glowyx-ui.com/docs/components/record-viewers/) | Who has this record open now, in which part they are, and who is changing it. |
 | [Refresh Control](https://glowyx-ui.com/docs/components/refresh-control/) | Says how old the figures are, fetches new ones and sets how often that happens. |
+| [Selection Sums](https://glowyx-ui.com/docs/components/selection-sums/) | Sum, average, count and more of the marked cells of a sheet, each to copy. |
 | [Show More](https://glowyx-ui.com/docs/components/show-more/) | Folds a long text or block after some lines and opens it with a button. |
 | [Sortable List](https://glowyx-ui.com/docs/components/sortable-list/) | A list people put in order by dragging, by a menu or with the keyboard. |
 | [Sortable Tree](https://glowyx-ui.com/docs/components/sortable-tree/) | A nested list people arrange by dragging, from a menu or with the keyboard. |

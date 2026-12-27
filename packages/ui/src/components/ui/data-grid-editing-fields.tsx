@@ -212,13 +212,14 @@ export function GridSelectEditor({
   const [began] = useState(() => asText(value));
   const [chosen, setChosen] = useState(() => begins(firstKey) ?? began);
   /** The word that somebody began with. The browser hasn't seen its first letter. */
-  const word = useRef({ text: firstKey ?? "", at: performance.now() });
+  const word = useRef({ text: firstKey ?? "", at: 0 });
   const { onKeyDown, onBlur } = useGridEditor({
     ...props,
     read: () => (chosen === began ? value : chosen),
   });
   const toFocus = useCallback((field: HTMLSelectElement | null) => {
     if (!field) return;
+    word.current.at = performance.now();
     keepInside(field);
     field.focus();
   }, []);

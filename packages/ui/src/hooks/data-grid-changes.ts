@@ -49,16 +49,16 @@ export function useGridChanges<Row>(options: GridChangesOptions<Row>) {
   const [newest] = useState(() => new Map<string, number>());
   const keyOf = ({ id, column }: GridPlace) => `${column}\n${id}`;
 
-  const forget = useStableCallback((cells: readonly GridPlace[]) => {
-    const had = refused.size;
-    for (const cell of cells) refused.delete(keyOf(cell));
-    if (refused.size !== had) showRefused();
-  });
   const showRefused = () =>
     options.mark(
       "refused",
       [...refused.values()].map(({ mark }) => mark),
     );
+  const forget = useStableCallback((cells: readonly GridPlace[]) => {
+    const had = refused.size;
+    for (const cell of cells) refused.delete(keyOf(cell));
+    if (refused.size !== had) showRefused();
+  });
 
   /** Finds rows by their ids. The one somebody is on comes first: one value needs no list of all of them. */
   const find = useStableCallback((ids: ReadonlySet<string>): Map<string, Row> => {

@@ -1999,6 +1999,44 @@
       ]
     },
     {
+      "name": "data-grid",
+      "type": "registry:ui",
+      "title": "Data Grid",
+      "description": "A sheet of cells to move through and fill in with the keyboard, as a spreadsheet.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/data-grid.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-clipboard",
+      "type": "registry:ui",
+      "title": "Data Grid Clipboard",
+      "description": "Copy, cut, paste and fill for a data grid, to and from spreadsheets.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/data-grid-clipboard.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": ["data-grid"]
+    },
+    {
+      "name": "data-grid-editing",
+      "type": "registry:ui",
+      "title": "Data Grid Editing",
+      "description": "Editors for a data grid, a way back, and rows to add, copy and delete.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/data-grid-editing.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": ["data-grid", "use-grid-history", "use-grid-rows"]
+    },
+    {
       "name": "data-table",
       "type": "registry:ui",
       "title": "Data Table",
@@ -2547,6 +2585,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/refresh-control.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "selection-sums",
+      "type": "registry:ui",
+      "title": "Selection Sums",
+      "description": "Sum, average, count and more of the marked cells of a sheet, each to copy.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/selection-sums.tsx",
           "type": "registry:ui"
         }
       ]
@@ -24810,6 +24860,18 @@
       ]
     },
     {
+      "name": "cell-range",
+      "type": "registry:lib",
+      "title": "Cell Range",
+      "description": "The rectangle between any two cells of a grid.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/cell-range.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "certificate-field-parts",
       "type": "registry:lib",
       "title": "Certificate Field Parts",
@@ -25681,6 +25743,270 @@
       "files": [
         {
           "path": "packages/ui/src/lib/object-diff-math.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-box",
+      "type": "registry:hook",
+      "title": "Data Grid Box",
+      "description": "Measures the box that the rows of a Data Grid scroll in.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/data-grid-box.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-cell",
+      "type": "registry:component",
+      "title": "Data Grid Cell",
+      "description": "One cell of a Data Grid, which draws only when something of its own changes.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/data-grid-cell.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-changes",
+      "type": "registry:hook",
+      "title": "Data Grid Changes",
+      "description": "Asks for new values, and shows which are being saved or were refused.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/data-grid-changes.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-columns",
+      "type": "registry:lib",
+      "title": "Data Grid Columns",
+      "description": "Where the columns of a Data Grid stand, and which of them are in view.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/data-grid-columns.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-content",
+      "type": "registry:component",
+      "title": "Data Grid Content",
+      "description": "What stands in a cell of a Data Grid, apart from how the cell is marked.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/data-grid-content.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-context",
+      "type": "registry:hook",
+      "title": "Data Grid Context",
+      "description": "Lets a part inside a Data Grid read what is marked, and change cells.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/data-grid-context.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-edit",
+      "type": "registry:hook",
+      "title": "Data Grid Edit",
+      "description": "Writing in a cell of a Data Grid, from the first letter to the next cell.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/data-grid-edit.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-editing-fields",
+      "type": "registry:component",
+      "title": "Data Grid Editing Fields",
+      "description": "The editors of a Data Grid for choices, ticks, days, long texts, tags and links.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/data-grid-editing-fields.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-editor",
+      "type": "registry:component",
+      "title": "Data Grid Editor",
+      "description": "The fields for text and numbers in a Data Grid, and the keys of any other editor.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/data-grid-editor.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-handle",
+      "type": "registry:hook",
+      "title": "Data Grid Handle",
+      "description": "What can be done with a Data Grid from outside, as one object that never changes.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/data-grid-handle.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-head",
+      "type": "registry:component",
+      "title": "Data Grid Head",
+      "description": "A header of a Data Grid: a press marks the column, and a small button sorts.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/data-grid-head.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-labels",
+      "type": "registry:lib",
+      "title": "Data Grid Labels",
+      "description": "The words of a Data Grid, in English.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/data-grid-labels.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-look",
+      "type": "registry:lib",
+      "title": "Data Grid Look",
+      "description": "What the cells and the header of a Data Grid have in common.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/data-grid-look.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-news",
+      "type": "registry:hook",
+      "title": "Data Grid News",
+      "description": "Tells where somebody is in a Data Grid, and says how much is marked.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/data-grid-news.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-parent",
+      "type": "registry:lib",
+      "title": "Data Grid Parent",
+      "description": "Gives the parts inside a Data Grid the grid that is around them.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/data-grid-parent.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-paste-preview",
+      "type": "registry:component",
+      "title": "Data Grid Paste Preview",
+      "description": "Asks before a large block is pasted into a Data Grid, and says what won't work.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/data-grid-paste-preview.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-presses",
+      "type": "registry:hook",
+      "title": "Data Grid Presses",
+      "description": "What keys and presses do on a cell of a Data Grid beside moving and marking.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/data-grid-presses.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-rights",
+      "type": "registry:hook",
+      "title": "Data Grid Rights",
+      "description": "Which editor a column has, whether a cell can be changed and what is wrong with it.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/data-grid-rights.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-rows",
+      "type": "registry:hook",
+      "title": "Data Grid Rows",
+      "description": "Keeps the rows, the focus and the marks of a Data Grid still while its rows change.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/data-grid-rows.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-sheet",
+      "type": "registry:component",
+      "title": "Data Grid Sheet",
+      "description": "The header and the rows of a Data Grid, those that are in view.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/data-grid-sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-status",
+      "type": "registry:component",
+      "title": "Data Grid Status",
+      "description": "The line below a Data Grid: how many rows there are and how many cells are marked.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/data-grid-status.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-store",
+      "type": "registry:lib",
+      "title": "Data Grid Store",
+      "description": "What a Data Grid remembers beside its rows, and the types of its parts and features.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/data-grid-store.ts",
           "type": "registry:lib"
         }
       ]
@@ -26838,6 +27164,18 @@
       ]
     },
     {
+      "name": "grid-block",
+      "type": "registry:lib",
+      "title": "Grid Block",
+      "description": "Blocks of a Data Grid's cells as text for the clipboard, back from it, and run on.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/grid-block.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "halt-scroll",
       "type": "registry:lib",
       "title": "Halt Scroll",
@@ -27169,6 +27507,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/keep-open-on-toast-press.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "key-letter",
+      "type": "registry:lib",
+      "title": "Key Letter",
+      "description": "The letter of a key for a shortcut, by its place on a keyboard with other letters.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/key-letter.ts",
           "type": "registry:lib"
         }
       ]
@@ -29286,6 +29636,18 @@
       ]
     },
     {
+      "name": "selection-sums-work",
+      "type": "registry:hook",
+      "title": "Selection Sums Work",
+      "description": "Works out the figures of Selection Sums, for many values piece by piece.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/selection-sums-work.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "sequence-diagram-lines",
       "type": "registry:component",
       "title": "Sequence Diagram Lines",
@@ -30361,6 +30723,42 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-active-place.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-grid-fill",
+      "type": "registry:hook",
+      "title": "Use Grid Fill",
+      "description": "Fills cells of a Data Grid from those beside them, with keys or by dragging.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-grid-fill.tsx",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-grid-history",
+      "type": "registry:hook",
+      "title": "Use Grid History",
+      "description": "Undo and redo for a Data Grid, one step for each deed.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-grid-history.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-grid-rows",
+      "type": "registry:hook",
+      "title": "Use Grid Rows",
+      "description": "Rows to add, copy and delete in a Data Grid.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-grid-rows.ts",
           "type": "registry:hook"
         }
       ]
