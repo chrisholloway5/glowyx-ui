@@ -103,8 +103,6 @@ export interface AuditEntryLabels {
   copy: string;
   /** Default "Copied". */
   copied: string;
-  /** While the tree comes. Default "Loading". */
-  loading: string;
   /** Default "Link to this entry". */
   link: string;
   /** Default "Previous entry". */
@@ -134,7 +132,6 @@ const words: AuditEntryLabels = {
   raw: "Raw record",
   copy: "Copy the record",
   copied: "Copied",
-  loading: "Loading",
   link: "Link to this entry",
   previous: "Previous entry",
   next: "Next entry",
@@ -501,9 +498,7 @@ export const AuditEntry = forwardRef<HTMLElement, AuditEntryProps>(function Audi
                   {labels.raw}
                 </CollapsibleTrigger>
                 <CollapsibleContent>
-                  <Suspense
-                    fallback={<p className="m-0 text-muted-foreground">{labels.loading}</p>}
-                  >
+                  <Suspense>
                     <Tree value={raw} label={labels.raw} size="sm" surface="muted" />
                   </Suspense>
                 </CollapsibleContent>
