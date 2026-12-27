@@ -384,15 +384,15 @@ function Run({
     timeout,
     padding: shown?.step.padding ?? 6,
   });
-  // It went away while the light was on it. Right after a step "missing" may still be said of the target before
-  // this one, so only one that has been lit is lost, or one that is nowhere.
-  const wasLit = useRef<typeof shown>(null);
+  // It went away while the light was on it, or on its way there. Right after a step "missing" may still be said of
+  // the target before this one, so only one that was looked for since is lost, or one that is nowhere.
+  const lookedFor = useRef<typeof shown>(null);
   const lose = useStableCallback(() => {
-    if (wasLit.current === shown || !follow()) miss();
+    if (lookedFor.current === shown || !follow()) miss();
   });
   const isLost = open && !isPending && lit.status === "missing";
   useEffect(() => {
-    if (lit.status === "found") wasLit.current = shown;
+    if (lit.status !== "missing") lookedFor.current = shown;
     else if (isLost) lose();
   }, [lit.status, shown, isLost, lose]);
 

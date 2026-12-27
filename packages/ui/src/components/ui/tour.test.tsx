@@ -223,6 +223,17 @@ describe("Tour", () => {
     expect(onStepMissing.mock.calls).toEqual([["search"]]);
   });
 
+  it("goes on when the target goes away just before the light is on it", async () => {
+    const onStepMissing = vi.fn();
+    render(<Page steps={steps.slice(0, 2)} timeout={100} onStepMissing={onStepMissing} />);
+    // The last thing that is done with it before the card comes.
+    const search = document.getElementById("search") as HTMLElement;
+    search.scrollIntoView = () => void search.toggleAttribute("hidden", true);
+    await begin();
+    await card(/^Add your own/);
+    expect(onStepMissing.mock.calls).toEqual([["search"]]);
+  });
+
   it("ends without a word when no target is there, and wasn't seen", async () => {
     const onFinish = vi.fn();
     const onOpenChange = vi.fn();
