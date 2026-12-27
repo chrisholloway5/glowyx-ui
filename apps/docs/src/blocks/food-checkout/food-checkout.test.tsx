@@ -151,6 +151,24 @@ describe("FoodCheckout", () => {
     expect(second?.id).not.toBe(first?.id);
   });
 
+  it("adds a dish that comes in the place of another to the same one that is ordered already", async () => {
+    const soup = { id: "lentil-soup", name: "Lentil soup", price: "6.50" };
+    const onOrder = taking({ ok: false, gone: [{ line: "oranges", instead: soup }] }, done);
+    start({ onOrder });
+    await user.click(button());
+    await user.click(await screen.findByRole("button", { name: "Take Lentil soup, €6.50" }));
+    expect(button()).toHaveAccessibleName("Order, €39.50");
+    await later();
+    await user.click(button());
+    const order = onOrder.mock.calls[1]?.[0];
+    expect(order?.lines.map(({ id, quantity }) => [id, quantity])).toEqual([
+      ["lentil-soup", 3],
+      ["flat-bread", 1],
+      ["lemonade", 1],
+    ]);
+    expect(order?.total).toBe("39.50");
+  });
+
   it("leaves a dish out that has run out, and says so when nothing is left", async () => {
     const onOrder = taking({ ok: false, gone: [{ line: "flat-bread" }] });
     start({ onOrder, lines: data.lines.slice(1, 2), usual: { ...data.usual, way: "collection" } });
@@ -196,6 +214,59 @@ describe("FoodCheckout", () => {
     await screen.findByRole("heading", { name: "The kitchen has your order" });
     expect(onOrder.mock.calls[1]?.[0]).toBe(onOrder.mock.calls[0]?.[0]);
     vi.mocked(console.error).mockRestore();
+  });
+
+  it("asks before the page is left while nobody knows whether the kitchen has the order", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const isHeld = () => {
+      const leaving = new Event("beforeunload", { cancelable: true });
+      window.dispatchEvent(leaving);
+      return leaving.defaultPrevented;
+    };
+    start({ onOrder: taking(new Error("The line was cut."), done) });
+    expect(isHeld()).toBe(false);
+    await user.click(button());
+    await screen.findByRole("alert");
+    expect(isHeld()).toBe(true);
+    await user.click(screen.getByRole("button", { name: "Ask once more" }));
+    await screen.findByRole("heading", { name: "The kitchen has your order" });
+    expect(isHeld()).toBe(false);
+    vi.mocked(console.error).mockRestore();
+  });
+
+  it("asks once more with the same order after an answer that says nothing", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const onOrder = vi.fn(async (_: FoodOrder): Promise<FoodAnswer> => done);
+    onOrder.mockResolvedValueOnce(undefined as unknown as FoodAnswer);
+    start({ onOrder });
+    await user.click(button());
+    await user.click(await screen.findByRole("button", { name: "Ask once more" }));
+    await screen.findByRole("heading", { name: "The kitchen has your order" });
+    expect(onOrder.mock.calls[1]?.[0]).toBe(onOrder.mock.calls[0]?.[0]);
+    vi.mocked(console.error).mockRestore();
+  });
+
+  it("says the time of the order also when the kitchen closed for good before the answer came", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const onOrder = taking(new Error("The line was cut."), { ok: true });
+    const view = render(<FoodCheckout onOrder={onOrder} />);
+    await user.click(button());
+    await screen.findByRole("alert");
+    view.rerender(<FoodCheckout onOrder={onOrder} hours={{ ...data.hours, week: {} }} />);
+    await user.click(screen.getByRole("button", { name: "Ask once more" }));
+    expect(await screen.findByText(/It is with you at about 19:25/)).toBeVisible();
+    vi.mocked(console.error).mockRestore();
+  });
+
+  it("leaves the focus where it is once the order is placed, also as the clock goes on", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true, now: Date.parse("2026-10-09T18:45:00+01:00") });
+    start({ at: null });
+    await userEvent.setup({ advanceTimers: vi.advanceTimersByTime }).click(button());
+    const follow = await screen.findByRole("link", { name: "See where it is" });
+    act(() => follow.focus());
+    await act(() => vi.advanceTimersByTimeAsync(121_000));
+    expect(follow).toHaveFocus();
+    vi.useRealTimers();
   });
 
   it("doesn't wait for ever, and ends a request that hangs", async () => {

@@ -17,6 +17,7 @@ import {
   SegmentedControlItem,
   toWallTime,
   useAnnounce,
+  useLeaveGuard,
   useNow,
   type WeeklyHours,
 } from "glowyx-ui";
@@ -84,7 +85,7 @@ export interface FoodOrder {
   total: string;
 }
 
-/** A dish that takes the place of one that has run out. */
+/** A dish that takes the place of one that has run out. With the `id` of one that is ordered already it is added to that. */
 export type FoodInstead = Pick<FoodLine, "id" | "name" | "changes" | "price">;
 
 export type FoodAnswer =
@@ -305,20 +306,21 @@ export function FoodCheckoutDesk({
     else part?.querySelector<HTMLElement>("[role=radio][tabindex='0'], [role=radio]")?.focus();
   };
 
-  /** Asked again after a lost answer, with the same `id` and whatever stands on the page by then. */
-  const attempt = useRef<FoodOrder | null>(null);
-  const ask = async (order: FoodOrder) => {
+  /** Asked again after a lost answer, with the same `id`, and with the time that the page said as it was sent. */
+  const attempt = useRef<{ order: FoodOrder; there: string } | null>(null);
+  const ask = async ({ order, there }: { order: FoodOrder; there: string }) => {
     const answer = await inTime((signal) => (onOrder ?? pretendToOrder)(order, { signal }));
-    attempt.current = null;
     if (answer.ok) {
       const { number, href } = answer;
       setPlaced({
         ...(number !== undefined && { number }),
         ...(href !== undefined && { href }),
-        time: timeText(answer.at ?? order.time ?? first ?? ""),
+        time: answer.at === undefined ? there : timeText(answer.at),
       });
       return "paid" as const;
     }
+    // From here on the kitchen has said no. One that says neither is asked again.
+    attempt.current = null;
     const lost = (answer.gone ?? []).filter(({ line }) =>
       order.lines.some(({ id }) => id === line),
     );
@@ -368,19 +370,27 @@ export function FoodCheckoutDesk({
       ...(isCash && change !== null && { changeFor: change }),
       total: sums.total,
     };
-    attempt.current = order;
+    attempt.current = { order, there: time === null ? soonText : timeText(time) };
     setProblem(undefined);
     setDeclined(null);
     setSwapped("");
-    return (await ask(order)) === "paid" ? undefined : { error: labels.send.failed };
+    return (await ask(attempt.current)) === "paid" ? undefined : { error: labels.send.failed };
   };
+
+  // Whoever leaves now would order a second time, with another `id`.
+  const isLocked = status === "pending" || status === "unclear";
+  useLeaveGuard(isLocked, { links: false });
 
   const decide = (line: string, instead?: FoodInstead) => {
     const name = nameOf(line);
+    const more = items.find((one) => one.id === line)?.quantity ?? 0;
+    const isThere = items.some(({ id }) => id !== line && id === instead?.id);
     setItems(
       items.flatMap((one) => {
-        if (one.id !== line) return [one];
-        return instead ? [{ ...instead, quantity: one.quantity }] : [];
+        if (one.id === line) return instead && !isThere ? [{ ...instead, quantity: more }] : [];
+        return one.id === instead?.id
+          ? [{ ...one, ...instead, quantity: one.quantity + more }]
+          : [one];
       }),
     );
     setGone(gone.filter((one) => one.line !== line));
@@ -399,6 +409,11 @@ export function FoodCheckoutDesk({
     wasGone.current = gone.length > 0;
   }, [gone]);
 
+  const thanks = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (placed) thanks.current?.focus();
+  }, [placed]);
+
   const ring = phone && (
     <Link href={phone.href} className="whitespace-nowrap">
       <bdi dir="ltr">{phone.label}</bdi>
@@ -411,7 +426,7 @@ export function FoodCheckoutDesk({
     return (
       <div data-placed="" className="grid min-w-0 max-w-2xl grid-cols-1 justify-items-start gap-4">
         <Heading
-          ref={(title) => title?.focus()}
+          ref={thanks}
           tabIndex={-1}
           className="m-0 font-semibold text-2xl/8 tracking-tight outline-none wrap-anywhere"
         >
@@ -431,7 +446,6 @@ export function FoodCheckoutDesk({
     );
   }
 
-  const isLocked = status === "pending" || status === "unclear";
   const row = {
     where:
       whereMissing ??
