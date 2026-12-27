@@ -317,6 +317,8 @@ describe("useDeviceTilt", () => {
     held(0, 0, 9.81);
     held(0, 9.81, 0);
     held(1, -14, 5);
+    // 20 with its weight, 10 without it.
+    for (const side of [20, -20, 20]) held(side, 0, 0);
     expect(onShake).not.toHaveBeenCalled();
     held(20, 20, 9);
     held(-20, -20, 9);
@@ -396,6 +398,19 @@ describe("useDeviceTilt", () => {
     orientation(0, 1.04, 2.02);
     flushFrames();
     expect(now().tilt).toBe(before);
+  });
+
+  it("draws for a side or a turn alone, and stays on when an event has no values", () => {
+    const { now } = listening();
+    orientation(0, 0, 5);
+    flushFrames();
+    expect(now().tilt).toEqual({ front: 0, side: 5, turn: 0 });
+    orientation(90, 0, 5);
+    flushFrames();
+    expect(now().tilt).toEqual({ front: 0, side: 5, turn: 90 });
+    orientation(null, null, null);
+    flushFrames();
+    expect(now()).toMatchObject({ status: "on", tilt: { front: 0, side: 5, turn: 90 } });
   });
 
   it("hears a shake only while it is asked for", () => {

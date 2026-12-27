@@ -67,7 +67,7 @@ const round = (degrees: number) => Math.round(degrees * 10) / 10 + 0;
 function tiltOf({ alpha, beta, gamma }: DeviceOrientationEvent): DeviceTilt | undefined {
   // Without a sensor some browsers send one event with nothing in it.
   if (typeof beta !== "number" || typeof gamma !== "number") return undefined;
-  const angle = window.screen.orientation?.angle ?? 0;
+  const angle = window.screen.orientation?.angle;
   const [front, side] =
     angle === 90
       ? [-gamma, beta]

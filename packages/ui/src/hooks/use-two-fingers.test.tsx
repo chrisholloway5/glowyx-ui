@@ -170,6 +170,8 @@ describe("useTwoFingers", () => {
     pointer("down", 3, [200, 300]);
     expect(onStart).toHaveBeenCalledOnce();
     pointer("move", 3, [200, 400]);
+    frame();
+    expect(onMove).not.toHaveBeenCalled();
     pointer("move", 1, [150, 150]);
     pointer("move", 2, [250, 150]);
     frame();
@@ -293,6 +295,39 @@ describe("useTwoFingers", () => {
     );
   });
 
+  it("begins at 0 again after a turn", () => {
+    render(<Pad />);
+    two();
+    pointer("move", 2, [150, 250]);
+    frame();
+    expect(onMove).toHaveBeenLastCalledWith(expect.objectContaining({ turned: 90 }));
+    pointer("up", 2, [150, 250]);
+    pointer("down", 3, [150, 250]);
+    pointer("move", 3, [150, 300]);
+    frame();
+    expect(onMove).toHaveBeenLastCalledWith(expect.objectContaining({ turned: 0 }));
+  });
+
+  it("takes a mouse that passes over for no finger", () => {
+    render(<Pad />);
+    pointer("move", 9, [250, 150], { pointerType: "mouse" });
+    pointer("down", 2, [150, 150]);
+    expect(onStart).not.toHaveBeenCalled();
+  });
+
+  it("doesn't count a third finger that has gone", () => {
+    render(<Pad />);
+    two();
+    pointer("down", 3, [200, 300]);
+    pointer("up", 3, [200, 300]);
+    pointer("up", 1, [150, 150]);
+    pointer("down", 4, [350, 150]);
+    // Between 2 and 4, not between 3 and 4.
+    pointer("move", 4, [450, 150]);
+    frame();
+    expect(onMove).toHaveBeenLastCalledWith(expect.objectContaining({ scale: 2, turned: 0 }));
+  });
+
   it("forgets a finger whose end was never told, when the next first one comes", () => {
     render(<Pad />);
     // The element it touched has gone, and with it the end of the finger.
@@ -383,6 +418,8 @@ describe("useTwoFingers", () => {
     pointer("move", 2, [350, 150]);
     frame();
     expect(onMove).toHaveBeenCalledOnce();
+    // This one still waits for its frame.
+    pointer("move", 2, [360, 150]);
     unmount();
     expect(vi.getTimerCount()).toBe(0);
     fireEvent(element, new PointerEvent("pointermove", { pointerId: 2, pointerType: "touch" }));
@@ -404,6 +441,9 @@ describe("useTwoFingers", () => {
     expect(state()).toBe("two");
     rerender(shown("hidden"));
     rerender(shown("visible"));
+    expect(state()).toBe("none");
+    // Nor are the fingers of before still there.
+    pointer("down", 3, [200, 150]);
     expect(state()).toBe("none");
   });
 
