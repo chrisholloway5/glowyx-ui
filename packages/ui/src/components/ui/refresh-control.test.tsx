@@ -224,6 +224,68 @@ describe("RefreshControl", () => {
     expect(button()).not.toHaveAccessibleName(/ in /);
   });
 
+  it("never loads by itself while it is off or out of use", async () => {
+    const onRefresh = vi.fn();
+    const { rerender } = render(<RefreshControl onRefresh={onRefresh} updatedAt={start} />);
+    await passTime(minutes(5), 10_000);
+    rerender(<RefreshControl onRefresh={onRefresh} updatedAt={start} every={60} disabled />);
+    await passTime(minutes(5), 10_000);
+    expect(onRefresh).not.toHaveBeenCalled();
+  });
+
+  it.each(["focus", "pageshow"])("loads at once after a sleep, on %s", async (event) => {
+    const onRefresh = vi.fn();
+    render(<RefreshControl onRefresh={onRefresh} defaultEvery={300} />);
+    await passTime(1000);
+    // The clock goes on while the timers sleep.
+    vi.setSystemTime(start + minutes(60));
+    act(() => void window.dispatchEvent(new Event(event)));
+    await passTime(0);
+    expect(onRefresh).toHaveBeenCalledTimes(1);
+  });
+
+  it("rests from the start in a page that opens hidden, and hears nothing once it is gone", async () => {
+    const onRefresh = vi.fn();
+    hide(true);
+    const taken = [
+      vi.spyOn(window, "removeEventListener"),
+      vi.spyOn(document, "removeEventListener"),
+    ];
+    onTestFinished(() => {
+      for (const spy of taken) spy.mockRestore();
+    });
+    const { unmount } = render(<RefreshControl onRefresh={onRefresh} defaultEvery={60} />);
+    await passTime(minutes(5), 10_000);
+    expect(onRefresh).not.toHaveBeenCalled();
+    unmount();
+    const events = taken.flatMap((spy) => spy.mock.calls.map(([name]) => name));
+    expect(events).toEqual(expect.arrayContaining(["focus", "pageshow", "visibilitychange"]));
+  });
+
+  it("promises no next try when it won't come, and calls nothing old without a limit", async () => {
+    const onRefresh = async () => {
+      throw new Error("no");
+    };
+    const view = (every: number) => (
+      <RefreshControl onRefresh={onRefresh} updatedAt={start} every={every} locale="en-US" />
+    );
+    const { rerender } = render(view(0));
+    fireEvent.click(button());
+    await passTime(500);
+    const failure = () => document.querySelector("[data-slot=refresh-control-failure]");
+    expect(failure()).toHaveTextContent("Couldn’t update");
+    rerender(view(3600));
+    expect(failure()).toHaveTextContent(/^Tries again in/);
+    await passTime(minutes(60) - 5000, 60_000);
+    expect(age()?.textContent).not.toContain("Old");
+  });
+
+  it("speaks of no try before one has failed", async () => {
+    render(<RefreshControl onRefresh={() => {}} updatedAt={start} every={60} locale="en-US" />);
+    await passTime(minutes(3), 1000);
+    expect(document.querySelector("[data-slot=refresh-control-failure]")).toBeNull();
+  });
+
   it("counts from new figures that came another way", async () => {
     const onRefresh = vi.fn();
     const view = (updatedAt: number) => (

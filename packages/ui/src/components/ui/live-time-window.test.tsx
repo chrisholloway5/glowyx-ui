@@ -106,17 +106,21 @@ describe("LiveTimeWindow", () => {
     expect(onValueChange).toHaveBeenLastCalledWith(expected, { reason: "type" });
   });
 
-  it.each(["last", "hour", "last 0 min", "14:00 to 15:00 to 16:00", "soon to 14:00"])(
-    "can't read: %s",
-    async (text) => {
-      const onValueChange = vi.fn();
-      render(<Sample onValueChange={onValueChange} />);
-      await openIt();
-      fireEvent.change(screen.getByRole("textbox"), { target: { value: text } });
-      await press("Show");
-      expect(onValueChange).not.toHaveBeenCalled();
-    },
-  );
+  it.each([
+    "last",
+    "hour",
+    "last 0 min",
+    "14:00 to 15:00 to 16:00",
+    "soon to 14:00",
+    "14:00 to soon",
+  ])("can't read: %s", async (text) => {
+    const onValueChange = vi.fn();
+    render(<Sample onValueChange={onValueChange} />);
+    await openIt();
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: text } });
+    await press("Show");
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
 
   it("does nothing on a key that isn't an arrow, and at either end", async () => {
     const onValueChange = vi.fn();
@@ -368,6 +372,9 @@ describe("the clock", () => {
     expect(trigger()).toHaveTextContent("2024");
     rerender(<Sample value={held("2026-12-24T10:00:05Z", "2026-12-24T10:00:50Z")} />);
     expect(trigger()).not.toHaveTextContent("2026");
+    rerender(<Sample value={held("2026-12-24T10:00:05Z", "2026-12-24T11:00:50Z")} />);
+    expect(trigger().textContent).not.toMatch(/:05|:50|UTC/);
+    rerender(<Sample value={held("2026-12-24T10:00:05Z", "2026-12-24T10:00:50Z")} />);
     expect(trigger().textContent).toMatch(/10:00:05.*10:00:50/);
   });
 
