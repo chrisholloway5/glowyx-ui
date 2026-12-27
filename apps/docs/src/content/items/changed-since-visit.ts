@@ -79,7 +79,7 @@ export default {
     {
       id: "what-counts-as-a-visit",
       title: "What counts as a visit",
-      text: 'Opening the page does, and so does loading it again: the marks are gone then. Where people must not miss a change, take `seenAfter="press"`, which waits for Mark all as seen. On a computer that several people use, put the account into `rememberKey`, as in `order-4211-ana`. When only `lastVisit` tells one record from the next, give the record\'s id as `key`.',
+      text: 'Opening the page does, and so does loading it again: the marks are gone then. Where people must not miss a change, take `seenAfter="press"`, which waits for Mark all as seen. Only the first visit counts at once, as nothing is marked then. On a computer that several people use, put the account into `rememberKey`, as in `order-4211-ana`. When only `lastVisit` tells one record from the next, give the record\'s id as `key`.',
     },
     {
       id: "two-clocks",

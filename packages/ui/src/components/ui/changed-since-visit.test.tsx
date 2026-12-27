@@ -129,6 +129,22 @@ describe("ChangedSinceVisit", () => {
     await waitFor(() => expect(localStorage.getItem("glowyx-visit:p")).not.toBeNull());
   });
 
+  it("with seenAfter press the first visit counts, as there is nothing to press", async () => {
+    const onSeen = vi.fn();
+    const first = render(
+      <App rememberKey="first" seenAfter="press" onSeen={onSeen} list={parts.slice(0, 1)} />,
+    );
+    await passTimeReal(300);
+    expect(bar()).toBeNull();
+    expect(onSeen).toHaveBeenCalledTimes(1);
+    first.unmount();
+    render(<App rememberKey="first" seenAfter="press" onSeen={onSeen} />);
+    await waitFor(() => expect(marked()).toEqual(["address", "prices"]));
+    await passTimeReal(300);
+    // Now there is something to press, and it waits for that.
+    expect(onSeen).toHaveBeenCalledTimes(1);
+  });
+
   it("Mark all as seen fades the marks, keeps the words and keeps the focus", async () => {
     const user = userEvent.setup();
     render(<App lastVisit={VISIT} />);

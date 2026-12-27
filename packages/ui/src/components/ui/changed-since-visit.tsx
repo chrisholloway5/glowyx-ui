@@ -105,7 +105,7 @@ export interface ChangedSinceVisitOwnProps {
   rememberKey?: string | undefined;
   /** Called with the time when everything has counted as seen. Default: none. */
   onSeen?: ((at: number) => void) | undefined;
-  /** `"press"` counts it as seen only after "Mark all as seen". Default `"visit"`. */
+  /** `"press"` counts it as seen only after "Mark all as seen", but for the first visit. Default `"visit"`. */
   seenAfter?: "visit" | "press" | undefined;
   /** Default: that of DateSettingsProvider, else the reader's. */
   locale?: Intl.LocalesArgument | undefined;
@@ -190,12 +190,13 @@ export const ChangedSinceVisit = forwardRef<HTMLDivElement, ChangedSinceVisitPro
       if (rememberKey) stored.setValue([at, upTo]);
       if (isFirst) onSeen?.(Math.max(at, upTo));
     });
-    const isReady = visit !== undefined;
+    // The first visit counts in any case: with nothing marked there is nothing to press.
+    const counts = visit === null || (visit !== undefined && seenAfter === "visit");
     // Again for each part that comes: it may only have been loaded a moment later.
     // biome-ignore lint/correctness/useExhaustiveDependencies: the same visit, with more on the page
     useEffect(() => {
-      if (isReady && seenAfter === "visit") see(false);
-    }, [isReady, seenAfter, rememberKey, version, see]);
+      if (counts) see(false);
+    }, [counts, rememberKey, version, see]);
 
     const root = useRef<HTMLElement>(null);
     const ref = useMergedRefs(root, forwardedRef);
