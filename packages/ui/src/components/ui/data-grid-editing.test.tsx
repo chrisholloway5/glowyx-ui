@@ -464,6 +464,8 @@ describe("useGridRows", () => {
     goTo(0, "name");
     const button = screen.getByRole("button", { name: "New row" });
     await user.dblClick(button);
+    // Nor by a key or a button of the app's own.
+    act(() => made.insert());
     expect(onInsert).toHaveBeenCalledTimes(1);
     expect(button).toHaveAttribute("aria-busy", "true");
     await act(async () => end());

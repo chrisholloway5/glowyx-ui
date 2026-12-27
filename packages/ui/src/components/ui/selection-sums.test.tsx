@@ -221,15 +221,33 @@ describe("SelectionSums", () => {
     expect(root()).toHaveTextContent("50,000 without a number");
   });
 
-  it("begins with the last block when another one is marked before it is done", async () => {
+  it("begins with the last block when another one is marked, and reads the old one no further", async () => {
     vi.useFakeTimers();
-    const rows = Array.from({ length: 9000 }, (_, at) => ({ id: String(at), name: "", price: 1 }));
+    let reads = 0;
+    const rows = Array.from({ length: 9000 }, (_, at) => ({
+      id: String(at),
+      name: "",
+      get price() {
+        reads += 1;
+        return 1;
+      },
+    }));
     render(<Sheet rows={rows} />);
     mark("0", "8999", ["price", "price"]);
     await passTime(50);
     mark("0", "1", ["price", "price"]);
     expect(figures()[0]).toBe("Sum 2");
+    reads = 0;
     await passTime(2000);
     expect(figures()[0]).toBe("Sum 2");
+    expect(reads).toBeLessThan(100);
+    // A figure of the block before never stands at the next one.
+    mark("0", "8999", ["price", "price"]);
+    await passTime(1000);
+    expect(figures()[0]).toBe("Sum 9,000");
+    mark("0", "7999", ["price", "price"]);
+    expect(figures()[0]).toBe("Sum …");
+    await passTime(1000);
+    expect(figures()[0]).toBe("Sum 8,000");
   });
 });
