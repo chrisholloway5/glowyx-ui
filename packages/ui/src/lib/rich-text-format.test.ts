@@ -84,7 +84,17 @@ it("leaves out of code what doesn't show either", () => {
   expect(through("<pre>a<script>x</script><br>b</pre>")).toBe("<pre><code>a\nb</code></pre>");
 });
 
+it("writes no mark around nothing", () => {
+  expect(through("<p>a<b> </b></p>")).toBe("<p>a</p>");
+  expect(through("<p>a <i> <br></i></p>")).toBe("<p>a</p>");
+});
+
 describe("a list", () => {
+  it("keeps an empty item before a list in a list", () => {
+    const list = "<ul><li></li><li><br><ol><li>a</li></ol></li></ul>";
+    expect(through(list)).toBe(list);
+  });
+
   it("keeps what stands in it without an item", () => {
     expect(
       through("<ul> <li>a</li> b <b>c</b><ul><li>d</li></ul> <!-- x --> <li></li> </ul>"),

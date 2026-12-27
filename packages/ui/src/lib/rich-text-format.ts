@@ -349,14 +349,14 @@ function $blocksIn(
 
   const close = () => {
     if (!open) return;
+    // A browser shows neither the last line break nor the spaces before it.
+    const end = open.getLastDescendant();
+    if ($isLineBreakNode(end)) end.remove();
     const last = open.getLastDescendant();
     if ($isTextNode(last) && last.getTextContent().endsWith(" ")) {
       const text = last.getTextContent().replace(/(?<! ) +$/, "");
       if (text) last.setTextContent(text);
       else last.remove();
-    } else if ($isLineBreakNode(last)) {
-      // A browser doesn't show a last line break either.
-      last.remove();
     }
     out.push(open);
     open = null;
@@ -685,7 +685,11 @@ function $inline(parent: ElementNode, additions: Additions): string {
   visit(parent.getChildren(), []);
   stand([]);
   if (tail === "\n" || html === "") return `${html}<br>`;
-  return html.replace(/ +(?=(?:<\/\w+>)*$)/, "");
+  // Nothing shows of a space at the end, nor of a mark that is only around that.
+  const bare = /<(strong|em|u|s|code)><\/\1>(?=(?:<\/[\w-]+>)*$)/;
+  html = html.replace(/ +(?=(?:<\/[\w-]+>)*$)/, "");
+  while (bare.test(html)) html = html.replace(bare, "");
+  return html;
 }
 
 const marksOf = (node: TextNode) =>
@@ -699,8 +703,11 @@ function $list(list: ListNode, additions: Additions): string {
     if (!$isElementNode(item)) continue;
     const inner = item.getFirstChild();
     if (!$isListNode(inner)) items.push($isBare(item) ? "" : $inline(item, additions));
-    // It belongs to the item before it.
-    else items.push(`${items.pop() ?? ""}${$list(inner, additions)}`);
+    else {
+      // It belongs to the item before it, also to an empty one.
+      const before = items.pop();
+      items.push(`${before === "" ? "<br>" : (before ?? "")}${$list(inner, additions)}`);
+    }
   }
   return `<${tag}${start}>${items.map((item) => `<li>${item}</li>`).join("")}</${tag}>`;
 }
