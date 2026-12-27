@@ -434,8 +434,10 @@ function onPage(out: Palette, mode: Mode, { page, accent }: Wish): void {
   const grounds = ["background", "card", "popover"];
   for (const name of ["foreground", "card-foreground", "popover-foreground", "muted-foreground"])
     deepen(name, TEXT, [...grounds, "muted"]);
-  // Small print also stands in a selected row. As dark as this, no main colour can swallow it.
+  // Small print also stands in a selected row and over a glow. As dark as this, no main colour can swallow
+  // it, and the glows needn't turn grey to leave it readable.
   deepen("muted-foreground", TEXT, grounds, shares.selectedRow);
+  deepen("muted-foreground", TEXT, ["background"], 0.23);
   deepen("secondary-foreground", TEXT, ["secondary"]);
   deepen("accent-foreground", TEXT, ["accent"]);
   deepen("destructive", TEXT, [...grounds, "muted"]);

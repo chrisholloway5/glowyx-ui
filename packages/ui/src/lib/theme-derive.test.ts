@@ -12,7 +12,7 @@ const toOklch = converter("oklch");
 const apart = differenceEuclidean("oklab");
 const distance = (a = "", b = "") => apart(parse(a) as Color, parse(b) as Color);
 const lightness = (value: string | undefined) => Number(/\((-?[\d.]+) /.exec(value ?? "")?.[1]);
-const formatOklch = (hex: string) => `(${toOklch(hex)?.l} `;
+const formatOklch = (hex: string) => `(${toOklch(hex)?.l} ${toOklch(hex)?.c} `;
 const chroma = (value: string | undefined) => Number(/ ([\d.]+) /.exec(value ?? "")?.[1]);
 const hue = (value: string | undefined) => Number(/ ([\d.]+)\)$/.exec(value ?? "")?.[1]);
 
@@ -80,6 +80,7 @@ describe("deriveTheme", () => {
   it("passes every check in both modes, whatever is asked for", () => {
     const { next, hex } = draws(20_261_226);
     const maybe = <Value>(value: () => Value) => (next() < 0.5 ? value() : undefined);
+    const grey: string[] = [];
     for (let round = 0; round < 250; round++) {
       const seed: ThemeSeed = {
         primary: hex(),
@@ -89,12 +90,17 @@ describe("deriveTheme", () => {
       };
       const theme = deriveTheme(seed);
       expect(failed(theme), JSON.stringify(seed)).toEqual([]);
+      if (chroma(formatOklch(seed.primary)) > 0.08)
+        for (const mode of modes)
+          if (chroma(theme[mode]["glow-1"]) < 0.04) grey.push(JSON.stringify(seed));
       // A search without an end would come out at black or at white.
       const [day, night] = modes.map((mode) => lightness(theme[mode].primary)) as [number, number];
       const own = lightness(formatOklch(seed.primary));
       expect(day, JSON.stringify(seed)).toBeGreaterThan(Math.min(own - 0.001, 0.25));
       expect(night, JSON.stringify(seed)).toBeLessThan(Math.max(own + 0.001, 0.94));
     }
+    // A colour's glow is a colour.
+    expect(grey).toEqual([]);
   }, 60_000);
 
   it("keeps the brand where its words can be read, and says how far it moved where they can't", () => {
