@@ -53,6 +53,8 @@ import {
   $isParagraphNode,
   $isRangeSelection,
   $isTextNode,
+  $nodesOfType,
+  $onUpdate,
   $setSelection,
   BLUR_COMMAND,
   CAN_REDO_COMMAND,
@@ -163,7 +165,7 @@ export interface RichTextLabels {
   /** Spoken while a picture is on its way, and when it is there. */
   pictureAdding: string;
   pictureAdded: string;
-  /** Shown below the text, until something else is done in it. */
+  /** Shown below the text, until something else is done in it, as the two about Tab are. */
   pictureFailed: string;
   pictureRefused: string;
   fileRefused: string;
@@ -297,6 +299,12 @@ function createStore() {
 }
 type Store = ReturnType<typeof createStore>;
 
+/** What stands below the text: what couldn't be done, or how a key works. */
+interface Notice {
+  text: string;
+  hint: boolean;
+}
+
 interface EditorContext {
   editor: LexicalEditor;
   store: Store;
@@ -313,7 +321,7 @@ interface EditorContext {
   placeholder: string | undefined;
   hint: string | null;
   hintId: string;
-  notice: string | null;
+  notice: Notice | null;
   size: FieldSize;
   box: CSSProperties;
   setElement: (element: HTMLElement | null) => void;
@@ -950,8 +958,8 @@ function useLexical(options: Options) {
     let address: string | null = null;
     if (command === "link") {
       if (value === undefined) {
-        options.onKeyLink();
-        return true;
+        options.askLink?.();
+        return options.askLink !== undefined;
       }
       address = value ? typedAddress(value) : null;
       if (value && !address) return false;
@@ -1018,18 +1026,25 @@ function listenForKeys(
   editor: LexicalEditor,
   { free, latest }: { free: { current: boolean }; latest: () => Options },
 ) {
+  /** Tab does again what it did, and nothing is said about it any longer. */
+  const letGo = () => {
+    free.current = false;
+    latest().onNotice(null, true);
+  };
   return [
     editor.registerCommand(INSERT_PARAGRAPH_COMMAND, $enterInCode, COMMAND_PRIORITY_LOW),
     editor.registerCommand(
       KEY_DOWN_COMMAND,
       (event) => {
-        if (!/^(Tab|Escape|Shift)$/.test(event.key)) free.current = false;
+        if (!/^(Tab|Escape|Shift)$/.test(event.key)) letGo();
         const mod = isApple() ? event.metaKey && !event.ctrlKey : event.ctrlKey && !event.metaKey;
         if (!mod || event.altKey || event.shiftKey || event.key.toLowerCase() !== "k") return false;
-        const { allowed, onKeyLink } = latest();
-        if (!allowed.has("link")) return false;
-        onKeyLink();
-        return false;
+        const { allowed, askLink } = latest();
+        if (!askLink || !allowed.has("link")) return false;
+        // Browsers have something of their own on it.
+        event.preventDefault();
+        askLink();
+        return true;
       },
       COMMAND_PRIORITY_LOW,
     ),
@@ -1038,7 +1053,9 @@ function listenForKeys(
       (event) => {
         if ($isTabTaken() && !free.current) {
           free.current = true;
-          latest().say(latest().labels.tabFree);
+          const { labels, onNotice, say } = latest();
+          say(labels.tabFree);
+          onNotice(labels.tabFree, true);
           // It is used up: a dialog around the text stays open.
           event.preventDefault();
           event.stopPropagation();
@@ -1053,6 +1070,8 @@ function listenForKeys(
       (event) => {
         // It leaves, and Lexical doesn't hear of it.
         if (free.current || !$isTabTaken()) return true;
+        // Whoever sees the text has to know the way out as well. After the change, which clears it.
+        $onUpdate(() => latest().onNotice(latest().labels.tabHint, true));
         const selection = $getSelection();
         if ($isRangeSelection(selection) && $isInCode(selection)) return false;
         event.preventDefault();
@@ -1064,7 +1083,7 @@ function listenForKeys(
     editor.registerCommand(
       BLUR_COMMAND,
       () => {
-        free.current = false;
+        letGo();
         return false;
       },
       COMMAND_PRIORITY_LOW,
@@ -1072,7 +1091,7 @@ function listenForKeys(
     editor.registerCommand(
       CLICK_COMMAND,
       (event) => {
-        free.current = false;
+        letGo();
         const target = event.target as Element;
         const link = target.closest?.("a");
         if (link && (event.metaKey || event.ctrlKey)) {
@@ -1153,7 +1172,7 @@ export const RichTextEditor = forwardRef<HTMLElement, RichTextEditorProps>(funct
   );
   const [store] = useState(createStore);
   const { announce, region } = useAnnounce({ delay: 150 });
-  const [notice, setNotice] = useState<string | null>(null);
+  const [notice, setNotice] = useState<Notice | null>(null);
 
   const { key, ref } = useFormReset<HTMLElement>(forwardedRef);
   const [current, setCurrent] = useResetValue(key, value, defaultValue);
@@ -1172,9 +1191,10 @@ export const RichTextEditor = forwardRef<HTMLElement, RichTextEditorProps>(funct
   const [ready, setReady] = useState(false);
   const content = useRef<HTMLElement | null>(null);
 
-  const notify = (message: string | null) => {
-    setNotice(message);
-    if (message) announce(message);
+  const notify = (text: string | null, hint = false) => {
+    if (text) setNotice({ text, hint });
+    else setNotice((now) => (hint && !now?.hint ? now : null));
+    if (text && !hint) announce(text);
   };
 
   const askLink = async (ask: NonNullable<typeof onLinkRequest>) => {
@@ -1447,9 +1467,12 @@ export const RichTextContent = forwardRef<HTMLElement, RichTextContentProps>(
         {notice && (
           <p
             data-slot="rich-text-notice"
-            className="m-0 border-border border-t px-3 py-1.5 text-destructive text-sm wrap-break-word"
+            className={cn(
+              "m-0 border-border border-t px-3 py-1.5 text-sm wrap-break-word",
+              notice.hint ? "text-muted-foreground" : "text-destructive",
+            )}
           >
-            {notice}
+            {notice.text}
           </p>
         )}
       </div>
