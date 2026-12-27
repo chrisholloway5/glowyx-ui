@@ -263,6 +263,13 @@ describe("MuteWindow", () => {
     expect(screen.queryByRole("dialog")).toBeNull();
   });
 
+  it("stays when the page forbids it to close", async () => {
+    render(view({ onOpenChange: (_, details) => details.cancel() }));
+    fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
+    await passTime(1000);
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+  });
+
   it("sends its form to itself only, and not to one around it", async () => {
     const onSubmit = vi.fn((event: FormEvent) => event.preventDefault());
     const onMute = vi.fn();
@@ -372,6 +379,7 @@ describe("MuteWindow", () => {
     const value = { from: null, to: start + 90 * 60_000, reason: "x", exceptCritical: false };
     render(view({ value }));
     expect(screen.getAllByRole("radio")).toHaveLength(5);
+    expect(screen.getByRole("radiogroup", { name: "For how long" })).toBeInTheDocument();
     expect(screen.getByRole("radio", { name: "1 h 30 min" })).toBeChecked();
     expect(screen.getByRole("textbox", { name: "Why" })).toHaveValue("x");
     expect(screen.getByRole("switch", { name: "Critical ones still ring" })).not.toBeChecked();
@@ -412,6 +420,25 @@ describe("MuteWindow", () => {
     expect(root()).toHaveClass("border-warning");
     await passTime(200);
     expect(screen.getByRole("status")).toHaveTextContent("Ends in 10 min");
+  });
+
+  it("speaks of no end before it has begun", async () => {
+    const { container } = render(strip(start + 300_000, { from: start + 120_000 }));
+    await passTime(1000);
+    expect(time()).toBe("Quiet from 10:02");
+    expect(container).not.toHaveTextContent("Ends in");
+    await passTime(120_000, 1000);
+    expect(container).toHaveTextContent("Ends in 3 min");
+  });
+
+  it("keeps the focus when its end comes while another window is in front", async () => {
+    render(strip(start + 5000, { onEnd: () => {} }));
+    const end = screen.getByRole("button", { name: "End" });
+    act(() => end.focus());
+    // The browser says that the focus has gone, and yet the button is still what has it.
+    await act(async () => fireEvent.blur(end));
+    await passTime(6000, 1000);
+    expect(document.activeElement).toHaveAttribute("data-slot", "mute-strip-after");
   });
 
   it("says that the end is near again when it was made longer", async () => {
