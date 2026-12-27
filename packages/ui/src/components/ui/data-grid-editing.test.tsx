@@ -429,7 +429,20 @@ describe("useGridHistory", () => {
     await user.keyboard("{Control>}y{/Control}");
     expect(text(2, "name")).toBe("Zinc roof");
     await waitFor(() => expect(said()).toMatch(/Redone, 1 cell$/));
-    await user.keyboard("{Meta>}z{/Meta}{Meta>}{Shift>}z{/Shift}{/Meta}");
+    expect([history.canUndo, history.canRedo]).toEqual([true, false]);
+    await user.keyboard("{Meta>}z{/Meta}");
+    expect(text(2, "name")).toBe("Paint the door");
+    await user.keyboard("{Meta>}{Shift>}z{/Shift}{/Meta}");
+    expect(text(2, "name")).toBe("Zinc roof");
+    await user.keyboard("{Control>}y{/Control}");
+    await waitFor(() => expect(said()).toMatch(/Nothing to redo$/));
+    // On a keyboard with other letters the place of the key counts.
+    const press = { key: "я", code: "KeyZ", ctrlKey: true };
+    expect(fireEvent.keyDown(cell(2, "name"), { ...press, altKey: true })).toBe(true);
+    expect(text(2, "name")).toBe("Zinc roof");
+    expect(fireEvent.keyDown(cell(2, "name"), press)).toBe(false);
+    expect(text(2, "name")).toBe("Paint the door");
+    act(() => history.redo());
     expect(text(2, "name")).toBe("Zinc roof");
     await user.keyboard("{Control>}zz{/Control}");
     await waitFor(() => expect(said()).toMatch(/Nothing to undo$/));
@@ -506,6 +519,30 @@ describe("useGridHistory", () => {
     rerender(<Sheet />);
     await user.keyboard("{Control>}z{/Control}");
     expect(names()[1]).toBe("Call the plumber");
+  });
+
+  it("goes back and forward also where the app has made something else of the old value", async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(<Sheet start={[task("a", "Old ")]} />);
+    /** Takes off the ends, as many a server does. */
+    const trim = (changes: GridChange[]) => {
+      const clean = changes.map((each) => ({ ...each, value: String(each.value).trim() }));
+      put((rows) => applyGridChanges(rows, clean, getRowId));
+    };
+    const rest = () => act(() => new Promise((done) => setTimeout(done, 5)));
+    rerender(<Sheet onCellsChange={trim} />);
+    goTo(0, "name");
+    await user.keyboard("New {Enter}");
+    for (const [key, name] of [
+      ["z", "Old"],
+      ["y", "New"],
+      ["z", "Old"],
+      ["y", "New"],
+    ]) {
+      await rest();
+      await user.keyboard(`{Control>}${key}{/Control}`);
+      expect(names()).toEqual([name]);
+    }
   });
 
   it("leaves a value of a later step to that one", async () => {

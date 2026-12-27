@@ -56,6 +56,7 @@ const defaultLabels: GridHistoryLabels = {
 
 type Step = GridChange[];
 type Way = "undo" | "redo";
+const other = (way: Way): Way => (way === "undo" ? "redo" : "undo");
 /** A step that is being taken, and what it is on the other side when it is there. */
 interface Taken {
   way: Way;
@@ -85,17 +86,20 @@ export function useGridHistory<Row>({
   };
 
   /**
-   * Takes over what the app has made of new values, such as a price that a server has rounded. Else the way back would
-   * take that for somebody else's change. What a later step has changed again is that one's.
+   * Takes over what the app has made of new values, such as a price that a server has rounded. Else the way from there
+   * would take that for somebody else's change. What a later step has changed again is that one's.
    */
-  const settle = (step: Step | undefined) => {
-    const { undo } = steps.current;
-    const at = step ? undo.indexOf(step) : -1;
+  const settle = (way: Way, step: Step | undefined) => {
+    const list = steps.current[way];
+    const at = step ? list.indexOf(step) : -1;
     if (!grid.current || !step || at < 0) return;
+    // What the cells hold now, and what they held until then.
+    const [here, there] =
+      way === "undo" ? (["value", "before"] as const) : (["before", "value"] as const);
     const { getState, getRowId, value } = grid.current;
     const { rows, columns } = getState();
     const nameOf = ({ id, column }: GridPlace) => `${column}\n${id}`;
-    const later = new Set(undo.slice(at + 1).flatMap((each) => each.map(nameOf)));
+    const later = new Set(list.slice(at + 1).flatMap((each) => each.map(nameOf)));
     const ids = new Set(step.map(({ id }) => id));
     const rowOf = new Map(
       rows.filter((row) => ids.has(getRowId(row))).map((row) => [getRowId(row), row]),
@@ -107,7 +111,7 @@ export function useGridHistory<Row>({
       if (row === undefined || !column || later.has(nameOf(cell))) return;
       const now = value(row, column);
       // Still the old one where the app hasn't got to it.
-      if (!isSameValue(now, cell.before)) step[place] = { ...cell, value: now };
+      if (!isSameValue(now, cell[there])) step[place] = { ...cell, [here]: now };
     });
   };
 
@@ -123,7 +127,8 @@ export function useGridHistory<Row>({
         show();
       }
       // Once the grid has drawn the app's answer.
-      const later = () => setTimeout(() => settle(own ? own.back : made));
+      const later = () =>
+        setTimeout(() => (own ? settle(other(own.way), own.back) : settle("undo", made)));
       if (!saved) later();
       saved?.then(later, () => {
         // Refused, so the old values are back: there is nothing to undo, or it can be tried again.
@@ -142,7 +147,7 @@ export function useGridHistory<Row>({
     const { current } = grid;
     if (!current) return;
     const from = steps.current[way];
-    const to = steps.current[way === "undo" ? "redo" : "undo"];
+    const to = steps.current[other(way)];
     const { format } = new Intl.NumberFormat(locale);
     let step = from.pop();
     // A step whose cells have all gone or been changed since would do nothing: the one before it is meant.
