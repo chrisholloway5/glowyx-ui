@@ -83,6 +83,14 @@ describe("matchKey", () => {
     expect(matchKey(ecCertificate, rsaKeyOne)).toBe("differs");
   });
 
+  it("sees a key of the same kind and length that isn't the one", () => {
+    const lines = ecKeyOne.split("\n");
+    const at = lines.findIndex((line) => line.startsWith("-----END")) - 1;
+    const last = lines[at] as string;
+    lines[at] = `${last.startsWith("A") ? "B" : "A"}${last.slice(1)}`;
+    expect(matchKey(ecCertificate, lines.join("\n"))).toBe("differs");
+  });
+
   it("says that it doesn't know where a file says too little", () => {
     expect(matchKey("nothing", rsaKey)).toBe("unknown");
     expect(matchKey(rsaCertificate, "nothing")).toBe("unknown");

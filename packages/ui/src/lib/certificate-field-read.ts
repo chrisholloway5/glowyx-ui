@@ -189,18 +189,6 @@ export function countCertificates(pem: string): number {
   return blocks(pem).filter(({ label }) => label === "CERTIFICATE").length;
 }
 
-export type KeyKind = "key" | "locked" | "certificate-instead" | "not-pem";
-
-/** What stands in the text where a private key was asked for. The key itself is not looked into. */
-export function readKeyKind(pem: string): KeyKind {
-  const found = blocks(pem);
-  const key = found.find(({ label }) => label.endsWith("PRIVATE KEY"));
-  if (!key)
-    return found.some(({ label }) => label === "CERTIFICATE") ? "certificate-instead" : "not-pem";
-  const locked = key.label.startsWith("ENCRYPTED") || /Proc-Type:.*ENCRYPTED/.test(key.text);
-  return locked ? "locked" : "key";
-}
-
 /** The public half as the certificate has it: an RSA modulus, or the point of an elliptic curve. */
 function publicOfCertificate(spki: Node | undefined): Uint8Array {
   const [algorithm, bits] = inside(spki);
