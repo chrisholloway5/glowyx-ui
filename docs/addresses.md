@@ -17,7 +17,7 @@ The table for the code is in `apps/docs/src/content/addresses.ts`. It follows th
 
 ## How it gets online
 
-`npm run docs:build` builds the site as one, and then `scripts/docs/other-addresses.ts` moves the files of the second address to `apps/docs/out-live`. Each live page leaves one in its old place that leads on. The check for dead links follows the links from one address to the other, and `scripts/docs/limits.ts` holds each address against 850 MB.
+`npm run docs:build` builds the site as one, and then `scripts/docs/other-addresses.ts` moves the files of the second address to `apps/docs/out-live`. Each live page leaves one in its old place that leads on. The check for dead links follows the links from one address to the other, and `scripts/docs/limits.ts` holds each address against 900 MB.
 
 [docs.yml](../.github/workflows/docs.yml) puts the second address online first, waits until it has the new files, and only then puts the docs online. When the second one fails, the docs stay as they are too, so no page leads to something that isn't there yet. The other repository has one commit, which each deploy replaces. Don't change anything there by hand.
 
@@ -29,7 +29,7 @@ The table for the code is in `apps/docs/src/content/addresses.ts`. It follows th
 
 The other repository serves its branch `main` from the root (**Settings → Pages → Deploy from a branch**), and has the subdomain as its custom domain.
 
-**To go back to one address,** delete the variable `LIVE_URL` and run **Actions → Docs site** on `main`. That works as long as all of it together is within 850 MB: `limits.ts` stops the build otherwise. Leave the other repository as it is, because people have links to it.
+**To go back to one address,** delete the variable `LIVE_URL` and run **Actions → Docs site** on `main`. That works as long as all of it together is within 900 MB: `limits.ts` stops the build otherwise. Leave the other repository as it is, because people have links to it.
 
 ## Look at both on your machine
 
