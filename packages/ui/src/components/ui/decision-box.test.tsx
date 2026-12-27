@@ -1,6 +1,6 @@
 import { act, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef } from "react";
+import { createRef, useState } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -14,14 +14,26 @@ const refuse = () => button(`Refuse ${subject}`);
 const field = () => screen.getByRole("textbox", { name: "Reason" });
 const reasons = [{ id: "dates", label: "The dates clash" }];
 
-/** A control such as a picker, which says who was chosen. */
-function People({ onValueChange }: { onValueChange?: (value: unknown) => void }) {
+/** A control such as a picker, which keeps for itself who was chosen. */
+function People({ choose }: { choose: (id: string | null) => void }) {
+  const [name, setName] = useState("Nobody");
   return (
-    <button type="button" onClick={() => onValueChange?.({ id: "ben", label: "Ben" })}>
-      Ben
+    <button
+      type="button"
+      onClick={() => {
+        setName("Ben");
+        choose("ben");
+      }}
+    >
+      {name}
     </button>
   );
 }
+const people = (choose: (id: string | null) => void) => (
+  <div>
+    <People choose={choose} />
+  </div>
+);
 
 function later() {
   let resolve!: () => void;
@@ -109,10 +121,18 @@ describe("DecisionBox", () => {
     expect(onDecide).toHaveBeenCalledWith("no", { reason: "dates", note: "" });
   });
 
-  it("closes the reason with Escape and gives the focus back", async () => {
-    render(<DecisionBox subject={subject} />);
+  it("closes the reason with Escape, not what is around it, and gives the focus back", async () => {
+    const around = vi.fn();
+    render(
+      // biome-ignore lint/a11y/noStaticElementInteractions: stands for a dialog
+      <div onKeyDown={around}>
+        <DecisionBox subject={subject} />
+      </div>,
+    );
     await userEvent.click(refuse());
+    around.mockClear();
     await userEvent.keyboard("{Escape}");
+    expect(around).not.toHaveBeenCalled();
     expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
     expect(refuse()).toHaveFocus();
   });
@@ -137,10 +157,70 @@ describe("DecisionBox", () => {
     expect(onDecide).toHaveBeenCalledWith("yes", { note: "Enjoy" });
   });
 
-  it("opens a note field on request", async () => {
+  it("opens a note field on request, with the focus in it", async () => {
     render(<DecisionBox subject={subject} />);
     await userEvent.click(button("Add a note"));
-    expect(screen.getByRole("textbox", { name: "Note" })).toBeInTheDocument();
+    expect(screen.getByRole("textbox", { name: "Note" })).toHaveFocus();
+  });
+
+  it("sends nothing with a yes that was written for a no", async () => {
+    const onDecide = vi.fn();
+    render(<DecisionBox subject={subject} onDecide={onDecide} />);
+    await userEvent.click(refuse());
+    await userEvent.type(field(), "No cover");
+    await userEvent.keyboard("{Escape}");
+    await userEvent.click(refuse());
+    expect(field()).toHaveValue("No cover");
+    await userEvent.click(approve());
+    expect(onDecide).toHaveBeenCalledExactlyOnceWith("yes", { note: "" });
+  });
+
+  it("takes a note that was written before as the start of a reason", async () => {
+    const onDecide = vi.fn();
+    render(<DecisionBox subject={subject} onDecide={onDecide} />);
+    await userEvent.click(button("Add a note"));
+    await userEvent.keyboard("No cover");
+    await userEvent.click(refuse());
+    await userEvent.click(button(`Refuse ${subject}: Send`));
+    expect(onDecide).toHaveBeenCalledWith("no", { note: "No cover" });
+  });
+
+  it("does not send a ready reason that is offered no more", async () => {
+    const onDecide = vi.fn();
+    const props = { subject, onDecide };
+    const { rerender } = render(<DecisionBox {...props} reasons={reasons} />);
+    await userEvent.click(refuse());
+    await userEvent.click(screen.getByRole("radio", { name: "The dates clash" }));
+    rerender(<DecisionBox {...props} reasons={[{ id: "cover", label: "No cover" }]} />);
+    await userEvent.click(button(`Refuse ${subject}: Send`));
+    expect(onDecide).not.toHaveBeenCalled();
+    expect(field()).toHaveAttribute("aria-invalid", "true");
+  });
+
+  it("keeps the fields as they are while it sends", async () => {
+    const wait = later();
+    render(<DecisionBox subject={subject} reasons={reasons} onDecide={() => wait.promise} />);
+    await userEvent.click(refuse());
+    await userEvent.type(field(), "No cover");
+    await userEvent.click(button(`Refuse ${subject}: Send`));
+    await userEvent.type(field(), " at all");
+    await userEvent.click(screen.getByRole("radio", { name: "The dates clash" }));
+    expect(field()).toHaveValue("No cover");
+    expect(screen.getByRole("radio", { name: "The dates clash" })).not.toBeChecked();
+    await userEvent.keyboard("{Escape}");
+    expect(field()).toBeVisible();
+    await act(async () => wait.resolve());
+  });
+
+  it("forgets the server's words when the reason is closed", async () => {
+    const onDecide = () => Promise.reject(new Error("The list is closed."));
+    render(<DecisionBox subject={subject} onDecide={onDecide} />);
+    await userEvent.click(refuse());
+    await userEvent.type(field(), "No cover");
+    await userEvent.click(button(`Refuse ${subject}: Send`));
+    expect(screen.getByRole("alert")).toBeVisible();
+    await userEvent.click(button("Cancel"));
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 
   it("has only the buttons that are asked for, and asks a reason only where it is wanted", async () => {
@@ -174,15 +254,47 @@ describe("DecisionBox", () => {
 
   it("hands over to the person that was chosen", async () => {
     const onHandOver = vi.fn(() => Promise.resolve());
-    render(<DecisionBox subject={subject} onHandOver={onHandOver} people={<People />} />);
+    render(<DecisionBox subject={subject} onHandOver={onHandOver} people={people} />);
     await userEvent.click(button(`Hand over ${subject}`));
+    expect(button("Nobody")).toHaveFocus();
     await userEvent.click(button(`Hand over ${subject}: Send`));
     expect(onHandOver).not.toHaveBeenCalled();
     expect(screen.getByText("Choose a person.")).toBeVisible();
-    await userEvent.click(button("Ben"));
+    expect(button("Nobody")).toHaveFocus();
+    await userEvent.click(button("Nobody"));
     await userEvent.click(button(`Hand over ${subject}: Send`));
     expect(onHandOver).toHaveBeenCalledWith("ben", "");
     expect(screen.getByText(`You handed over ${subject}`)).toBeVisible();
+  });
+
+  it("forgets the person when it is closed, as the control does", async () => {
+    const onHandOver = vi.fn();
+    render(<DecisionBox subject={subject} onHandOver={onHandOver} people={people} />);
+    await userEvent.click(button(`Hand over ${subject}`));
+    await userEvent.click(button("Nobody"));
+    await userEvent.click(button("Cancel"));
+    await userEvent.click(button(`Hand over ${subject}`));
+    expect(button("Nobody")).toBeVisible();
+    await userEvent.click(button(`Hand over ${subject}: Send`));
+    expect(onHandOver).not.toHaveBeenCalled();
+  });
+
+  it("rests while it is disabled", async () => {
+    const onDecide = vi.fn();
+    render(<DecisionBox subject={subject} disabled onDecide={onDecide} />);
+    await userEvent.click(approve());
+    expect(approve()).toHaveAttribute("aria-disabled", "true");
+    expect(onDecide).not.toHaveBeenCalled();
+  });
+
+  it("keeps the focus when it is blocked while somebody writes a reason", async () => {
+    const { rerender } = render(<DecisionBox subject={subject} />);
+    await userEvent.click(refuse());
+    rerender(<DecisionBox subject={subject} disabledReason="Cleo has decided." />);
+    expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
+    expect(refuse()).toHaveAttribute("aria-expanded", "false");
+    expect(approve()).toHaveFocus();
+    expect(approve()).toHaveAccessibleDescription("Cleo has decided.");
   });
 
   it("says in words why somebody may not decide, and decides nothing", async () => {
@@ -209,6 +321,20 @@ describe("DecisionBox", () => {
     await act(async () => wait.resolve());
     expect(button("Approve the holiday of Ben")).not.toHaveAttribute("aria-disabled", "true");
     expect(screen.queryByText(/^You approved/)).not.toBeInTheDocument();
+  });
+
+  it("takes the focus along to another matter, but on none of its buttons", async () => {
+    const { rerender } = render(<DecisionBox subject={subject} />);
+    await userEvent.click(approve());
+    rerender(<DecisionBox subject="the holiday of Ben" />);
+    // A second Enter must not decide about Ben.
+    expect(screen.getByRole("group", { name: "Decision on the holiday of Ben" })).toHaveFocus();
+  });
+
+  it("leaves the focus elsewhere when another matter comes", () => {
+    const { rerender } = render(<DecisionBox subject={subject} />);
+    rerender(<DecisionBox subject="the holiday of Ben" />);
+    expect(document.body).toHaveFocus();
   });
 
   it("speaks the language of its labels", () => {

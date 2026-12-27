@@ -2,12 +2,10 @@
 
 import { cn } from "cn";
 import {
-  cloneElement,
   type ForwardedRef,
   forwardRef,
-  isValidElement,
   type KeyboardEvent,
-  type ReactElement,
+  type MutableRefObject,
   type ReactNode,
   useEffect,
   useId,
@@ -16,6 +14,8 @@ import {
 } from "react";
 import { useAnnounce } from "../../hooks/use-announce.js";
 import { useAsyncAction } from "../../hooks/use-async-action.js";
+import { useFocusHandover } from "../../hooks/use-focus-handover.js";
+import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { Button } from "./button.js";
@@ -111,11 +111,8 @@ export interface DecisionBoxOwnProps {
   reasons?: readonly { id: string; label: string }[] | undefined;
   /** Gives the matter to somebody else. It shows "Hand over" when `people` is given too. Default none. */
   onHandOver?: ((personId: string, note: string) => unknown) | undefined;
-  /**
-   * A control to choose a person, such as a Select: its `onValueChange` gives the person's id, or an
-   * item with an `id` or a `value`. Default none.
-   */
-  people?: ReactNode | undefined;
+  /** Draws a control to choose a person, such as a Select, which calls `choose` with the id. Default none. */
+  people?: ((choose: (personId: string | null) => void) => ReactNode) | undefined;
   /** Why this person can't decide, written beside the buttons, which rest then. Default none. */
   disabledReason?: ReactNode | undefined;
   /** The note at the start, whose field then stands open. Default `""`. */
@@ -133,14 +130,16 @@ export interface DecisionBoxOwnProps {
 export type DecisionBoxProps = Omit<PartProps<"div">, keyof DecisionBoxOwnProps | "children"> &
   DecisionBoxOwnProps;
 
-/** The id of what a picker gave: the text itself, or the item's. */
-function idOf(value: unknown): string | null {
-  if (typeof value === "string" && value !== "") return value;
-  if (typeof value === "number") return String(value);
-  if (typeof value !== "object" || value === null) return null;
-  const { id, value: inner } = value as { id?: unknown; value?: unknown };
-  return idOf(id ?? inner);
-}
+const hasFocus = (box: HTMLElement | null) =>
+  box?.contains(box.ownerDocument.activeElement) ?? false;
+
+/** The first field of a step, whatever control the app has put there. */
+const focusFirst = (panel: HTMLElement | null) =>
+  panel
+    ?.querySelector<HTMLElement>(
+      "[data-slot=decision-box-first] :is([role=radio], [role=combobox], select, textarea, input:not([type=hidden], [aria-hidden]), button)",
+    )
+    ?.focus();
 
 const messageOf = (error: unknown, fallback: string) =>
   (error instanceof Error ? error.message : typeof error === "string" ? error : "") || fallback;
@@ -151,13 +150,20 @@ const messageOf = (error: unknown, fallback: string) =>
  */
 export const DecisionBox = forwardRef<HTMLDivElement, DecisionBoxProps>(
   function DecisionBox(props, ref) {
+    const held = useRef(false);
     // Another matter begins anew, and a late answer about the last one is of no use.
-    return <Box key={props.subject} ref={ref} {...props} />;
+    return <Box key={props.subject} ref={ref} held={held} {...props} />;
   },
 );
 
-const Box = forwardRef<HTMLDivElement, DecisionBoxProps>(function Box(
+type BoxProps = DecisionBoxProps & {
+  /** Whether the box of the last matter had the focus as it went. */
+  held: MutableRefObject<boolean>;
+};
+
+const Box = forwardRef<HTMLDivElement, BoxProps>(function Box(
   {
+    held,
     subject,
     onDecide,
     decisions = ["yes", "no", "back"],
@@ -183,9 +189,11 @@ const Box = forwardRef<HTMLDivElement, DecisionBoxProps>(function Box(
   const receipt = useRef<HTMLParagraphElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const opener = useRef<HTMLElement | null>(null);
-  const takeFocus = useRef(false);
 
+  /** What goes with a yes, and the start of a reason. */
   const [note, setNote] = useState(defaultNote);
+  /** What was written for a no, a send back or a hand-over: it never goes with a yes. */
+  const [draft, setDraft] = useState<string | null>(null);
   const [reason, setReason] = useState<string | null>(null);
   const [person, setPerson] = useState<string | null>(null);
   const [asking, setAsking] = useState<Decision | "hand" | null>(null);
@@ -204,31 +212,40 @@ const Box = forwardRef<HTMLDivElement, DecisionBoxProps>(function Box(
   const busy = action.pending;
   const blocked = disabled || (disabledReason !== undefined && disabledReason !== null);
   const rests = busy || blocked;
-  const canHandOver = onHandOver !== undefined && isValidElement(people);
+  const canHandOver = onHandOver !== undefined && people !== undefined;
+  const text = asking === null ? note : (draft ?? note);
+  // One that isn't offered any more can't be seen.
+  const chosen = reasons?.find((each) => each.id === reason)?.id;
 
   const send = async (decision: Decision | "hand", answer: DecisionAnswer, to = "") => {
     setSent(decision);
     const result = await action.run(decision, answer, to);
     if (!result.ok) return;
-    const box = root.current;
-    const hadFocus = box?.contains(box.ownerDocument.activeElement) ?? false;
-    takeFocus.current = hadFocus;
     setDone(decision);
-    if (!hadFocus) announce(words.decided(decision, subject));
+    // The receipt takes the focus from the buttons. Somebody who has gone on hears it.
+    if (!hasFocus(root.current)) announce(words.decided(decision, subject));
   };
 
-  useEffect(() => {
-    if (done !== null && takeFocus.current) receipt.current?.focus();
-  }, [done]);
+  // What had the focus goes with the buttons, with "Add a note" and when it is blocked meanwhile.
+  useFocusHandover(
+    root,
+    `${done} ${blocked} ${noteOpen}`,
+    () =>
+      receipt.current ??
+      panel.current?.querySelector("textarea") ??
+      root.current?.querySelector("button"),
+  );
+  useIsomorphicLayoutEffect(() => {
+    const box = root.current;
+    if (held.current) box?.focus();
+    return () => {
+      held.current = hasFocus(box);
+    };
+  }, [held]);
 
   // Into the first field of what has just opened.
   useEffect(() => {
-    if (asking === null) return;
-    panel.current
-      ?.querySelector<HTMLElement>(
-        "[data-slot=decision-box-first] :is([role=radio], [role=combobox], textarea, input:not([type=hidden], [aria-hidden]), button)",
-      )
-      ?.focus();
+    if (asking !== null) focusFirst(panel.current);
   }, [asking]);
 
   const open = (next: Decision | "hand", from: HTMLElement) => {
@@ -239,10 +256,13 @@ const Box = forwardRef<HTMLDivElement, DecisionBoxProps>(function Box(
       panel.current?.querySelector<HTMLElement>("textarea")?.focus();
       return;
     }
+    // The control for a person begins empty each time.
+    setPerson(null);
     setAsking(next);
   };
 
   const close = () => {
+    action.reset();
     setAsking(null);
     setMissing(false);
     opener.current?.focus();
@@ -261,24 +281,23 @@ const Box = forwardRef<HTMLDivElement, DecisionBoxProps>(function Box(
 
   const submit = () => {
     if (rests || asking === null) return;
-    const text = note.trim();
+    const written = text.trim();
     if (asking === "hand") {
-      if (person === null) {
+      // An empty text too: a native select has no other way to say nobody.
+      if (!person) {
         setMissing(true);
-        panel.current
-          ?.querySelector<HTMLElement>("[data-slot=decision-box-first] :is(input, button)")
-          ?.focus();
+        focusFirst(panel.current);
         return;
       }
-      void send("hand", { note: text }, person);
+      void send("hand", { note: written }, person);
       return;
     }
-    if (reason === null && text === "") {
+    if (chosen === undefined && written === "") {
       setMissing(true);
       panel.current?.querySelector<HTMLElement>("textarea")?.focus();
       return;
     }
-    void send(asking, { ...(reason === null ? {} : { reason }), note: text });
+    void send(asking, { ...(chosen === undefined ? {} : { reason: chosen }), note: written });
   };
 
   const onEscape = (event: KeyboardEvent) => {
@@ -293,21 +312,26 @@ const Box = forwardRef<HTMLDivElement, DecisionBoxProps>(function Box(
     size,
     disabled: rests,
     focusableWhenDisabled: true,
-    className: cn("max-w-full whitespace-normal", layout === "stack" && "w-full"),
+    className: cn(
+      "max-w-full whitespace-normal",
+      // Which of them the open reason is for.
+      "aria-expanded:border-foreground aria-expanded:bg-muted forced-colors:aria-expanded:underline",
+      layout === "stack" && "w-full",
+    ),
   };
   const whyId = `${id}why`;
   const described = blocked && disabledReason ? whyId : undefined;
   const errorId = `${id}error`;
   const noteId = `${id}note`;
   const asksReason = asking !== null && asking !== "hand";
-  const showPanel = asking !== null;
+  const showPanel = asking !== null && !blocked;
   const showNote = noteOpen || showPanel;
   const state = done !== null ? "decided" : busy ? "sending" : blocked ? "blocked" : "open";
 
   return usePart(
     "div",
     "decision-box",
-    "flex w-full min-w-0 flex-col gap-3 wrap-anywhere",
+    "flex w-full min-w-0 flex-col gap-3 rounded-sm wrap-anywhere focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
     {
       className,
       ...props,
@@ -342,9 +366,9 @@ const Box = forwardRef<HTMLDivElement, DecisionBoxProps>(function Box(
                     aria-label={words.action(words[decision], subject)}
                     aria-describedby={described}
                     aria-expanded={
-                      reasonNeeded.includes(decision) ? asking === decision : undefined
+                      reasonNeeded.includes(decision) ? showPanel && asking === decision : undefined
                     }
-                    aria-controls={asking === decision ? `${id}panel` : undefined}
+                    aria-controls={showPanel && asking === decision ? `${id}panel` : undefined}
                     onClick={(event) => press(decision, event.currentTarget)}
                   >
                     {words[decision]}
@@ -357,8 +381,8 @@ const Box = forwardRef<HTMLDivElement, DecisionBoxProps>(function Box(
                     variant="ghost"
                     aria-label={words.action(words.handOver, subject)}
                     aria-describedby={described}
-                    aria-expanded={asking === "hand"}
-                    aria-controls={asking === "hand" ? `${id}panel` : undefined}
+                    aria-expanded={showPanel && asking === "hand"}
+                    aria-controls={showPanel && asking === "hand" ? `${id}panel` : undefined}
                     onClick={(event) => {
                       if (!rests) open("hand", event.currentTarget);
                     }}
@@ -397,7 +421,7 @@ const Box = forwardRef<HTMLDivElement, DecisionBoxProps>(function Box(
                   className="flex min-w-0 flex-col gap-2"
                   onKeyDown={showPanel ? onEscape : undefined}
                 >
-                  {asking === "hand" && isValidElement(people) && (
+                  {asking === "hand" && people && (
                     <div data-slot="decision-box-first" className="flex min-w-0 flex-col gap-1.5">
                       <span id={`${id}person`} data-slot="decision-box-label" className="text-sm">
                         {words.person}
@@ -405,19 +429,14 @@ const Box = forwardRef<HTMLDivElement, DecisionBoxProps>(function Box(
                       {/* biome-ignore lint/a11y/useSemanticElements: the control is the app's */}
                       <div
                         role="group"
+                        data-slot="decision-box-person"
                         aria-labelledby={`${id}person`}
                         aria-describedby={missing ? errorId : undefined}
                         className="min-w-0"
                       >
-                        {cloneElement(people as ReactElement<Record<string, unknown>>, {
-                          onValueChange: (value: unknown, ...rest: unknown[]) => {
-                            (
-                              (people as ReactElement<Record<string, unknown>>).props
-                                .onValueChange as ((...args: unknown[]) => void) | undefined
-                            )?.(value, ...rest);
-                            setPerson(idOf(value));
-                            setMissing(false);
-                          },
+                        {people((next) => {
+                          setPerson(next);
+                          setMissing(false);
                         })}
                       </div>
                     </div>
@@ -428,7 +447,7 @@ const Box = forwardRef<HTMLDivElement, DecisionBoxProps>(function Box(
                         aria-label={words.readyReasons}
                         aria-describedby={missing ? errorId : undefined}
                         size="sm"
-                        value={reason}
+                        value={chosen ?? null}
                         readOnly={busy}
                         onValueChange={(next) => {
                           setReason(next);
@@ -457,12 +476,13 @@ const Box = forwardRef<HTMLDivElement, DecisionBoxProps>(function Box(
                       autoGrow
                       rows={2}
                       className="min-h-16"
-                      value={note}
+                      value={text}
                       readOnly={busy}
                       aria-invalid={(missing && asksReason) || undefined}
                       aria-describedby={missing && asksReason ? errorId : undefined}
                       onValueChange={(next) => {
-                        setNote(next);
+                        if (asking === null) setNote(next);
+                        else setDraft(next);
                         setMissing(false);
                       }}
                     />
@@ -511,6 +531,7 @@ const Box = forwardRef<HTMLDivElement, DecisionBoxProps>(function Box(
     ref as ForwardedRef<HTMLElement>,
     {
       role: "group",
+      tabIndex: -1,
       "aria-label": words.group(subject),
       "data-state": state,
       "data-asking": asking ?? undefined,

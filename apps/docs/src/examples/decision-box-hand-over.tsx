@@ -21,8 +21,8 @@ export default function DecisionBoxHandOver() {
       subject="the order for new chairs"
       decisions={["yes", "no"]}
       onHandOver={() => Promise.resolve()}
-      people={
-        <Select items={people}>
+      people={(choose) => (
+        <Select items={people} onValueChange={choose}>
           <SelectTrigger aria-label="Colleague">
             <SelectValue placeholder="Pick a colleague" />
           </SelectTrigger>
@@ -34,7 +34,7 @@ export default function DecisionBoxHandOver() {
             ))}
           </SelectContent>
         </Select>
-      }
+      )}
     />
   );
 }

@@ -19,3 +19,22 @@ test("keeps the buttons where they are when the reason opens, and fits a narrow 
   await page.keyboard.press("Escape");
   await expect(refuse).toBeFocused();
 });
+
+test("shows which button the reason is for", async ({ page }) => {
+  await open(page);
+  const look = (name: RegExp) =>
+    page.getByRole("button", { name }).evaluate((button) => {
+      const { backgroundColor, borderTopColor } = getComputedStyle(button);
+      return [backgroundColor, borderTopColor];
+    });
+  const refuse = /^Refuse [^:]*$/;
+  expect(await look(refuse)).toEqual(await look(/^Send back/));
+  await page.getByRole("button", { name: refuse }).press("Enter");
+  await page.mouse.move(0, 0);
+  await expect
+    .poll(async () => {
+      const [pressed, other] = [await look(refuse), await look(/^Send back/)];
+      return pressed.filter((color, i) => color !== other[i]).length;
+    })
+    .toBe(2);
+});

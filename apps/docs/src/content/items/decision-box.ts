@@ -32,9 +32,9 @@ const ownProps: PropDocs<DecisionBoxOwnProps> = {
     description: 'Gives the matter to somebody else. Shows "Hand over" when people is given too.',
   },
   people: {
-    type: "ReactNode",
+    type: "(choose: (personId: string | null) => void) => ReactNode",
     description:
-      "A control to choose a person, such as a Select: its onValueChange gives the id, or an item with one.",
+      "Draws a control to choose a person, such as a Select. It calls choose with the id, or null for nobody.",
   },
   disabledReason: {
     type: "ReactNode",
@@ -91,7 +91,7 @@ export default {
     {
       id: "after",
       title: "After the decision",
-      text: "The box says what was done until you take it away, or give it another subject. It does not undo.",
+      text: "The box says what was done until you take it away, or give it another subject. It then begins anew, and keeps the focus if it had it. It does not undo.",
     },
   ],
   props: [{ component: "DecisionBox", rows: ownProps, inherits: renderNote("div") }],
@@ -100,8 +100,8 @@ export default {
     { keys: "Tab", action: "Goes through the buttons, then the fields that are open." },
     { keys: "Enter, Space", action: "Presses the button with the focus." },
     { keys: "Arrow keys", action: "Choose among the ready reasons." },
-    { keys: "Escape", action: "In the reason or note that is open: closes it without sending." },
+    { keys: "Escape", action: "In the reason that is open: closes it without sending." },
   ],
   accessibility:
-    "A group named by the matter. Each button says in its name what it decides on. A wanted reason moves the focus into it, and a missing one is an error of the field, not a button that does nothing. A decision moves the focus to the sentence that says what was done, and a refusal from the server is read at once.",
+    "A group named by the matter. Each button says in its name what it decides on. A wanted reason moves the focus into it, and what was written for it never goes with a yes. A missing one is an error of the field, not a button that does nothing. A decision moves the focus to the sentence that says what was done, and a refusal from the server is read at once.",
 } as const satisfies Item;
