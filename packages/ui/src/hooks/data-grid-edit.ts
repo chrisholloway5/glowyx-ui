@@ -47,10 +47,6 @@ export interface GridEditOptions<Row> {
 /** How long the hands rest before a letter is a new word, in milliseconds. */
 const REST = 1000;
 
-/** What an emptied cell holds. */
-const emptyOf = (value: unknown) =>
-  typeof value === "string" ? "" : typeof value === "boolean" ? false : null;
-
 /** Writing in a cell of a data grid, from the first letter to the cell where it goes on, and emptying many. */
 export function useGridEdit<Row>(options: GridEditOptions<Row>) {
   const { store, rows, columns, getRowId, placeOf, canEdit, focus, say, words } = options;
@@ -184,13 +180,11 @@ export function useGridEdit<Row>(options: GridEditOptions<Row>) {
     /** Empties the cells of a rectangle in one go. */
     empty({ start: { row: top, column: left }, end }: CellRange) {
       if (top < 0) return;
-      const wanted = rows.slice(top, end.row + 1).flatMap((row) =>
-        columns.slice(left, end.column + 1).map((column) => {
-          const id = getRowId(row);
-          const now = heldValue(column, row, store.markOf(id, column.id));
-          return { id, column: column.id, value: emptyOf(now) };
-        }),
-      );
+      const wanted = rows
+        .slice(top, end.row + 1)
+        .flatMap((row) =>
+          columns.slice(left, end.column + 1).map(({ id }) => ({ id: getRowId(row), column: id })),
+        );
       const { changes, skipped } = options.change(wanted, "delete");
       const { length } = changes;
       if (length > 0)

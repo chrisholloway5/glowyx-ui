@@ -188,7 +188,7 @@ function DataGridRender<Row>(props: DataGridProps<Row>, ref: ForwardedRef<HTMLEl
   // ---- What can be changed.
 
   const isFixed = readOnly || editable === false || !onCellsChange;
-  const { editorOf, canEdit, problemOf, textOf, parse } = useGridRights<Row>({
+  const { editorOf, canEdit, problemOf, textOf, parse, emptyOf } = useGridRights<Row>({
     editors: { ...ownEditors, ...editors },
     isFixed,
     editable,
@@ -268,6 +268,7 @@ function DataGridRender<Row>(props: DataGridProps<Row>, ref: ForwardedRef<HTMLEl
     mark: store.mark,
     markOf: store.markOf,
     canEdit,
+    emptyOf,
     features,
     onCellsChange,
     saving: words.saving,

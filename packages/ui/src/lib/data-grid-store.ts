@@ -137,10 +137,10 @@ export interface DataGridHandle<Row> {
   edit: (place: GridPlace, firstKey?: string) => boolean;
   /**
    * Asks the app for new values, all in one go. Cells that can't be changed are left out and counted, and so is one
-   * that no longer holds its `before`. `by` says who asks, for features that listen.
+   * that no longer holds its `before`. One without a `value` is emptied. `by` says who asks, for features that listen.
    */
   change: (
-    changes: readonly (GridPlace & { value: unknown; before?: unknown })[],
+    changes: readonly (GridPlace & { value?: unknown | undefined; before?: unknown | undefined })[],
     by?: string,
   ) => { changes: readonly GridChange[]; skipped: number };
   /** Whether somebody may change a cell. */
@@ -307,9 +307,12 @@ export function createGridStore<Row>() {
   };
 }
 
-/** Whether two values are the same to a person: a list that came back from a server is another object. */
+/**
+ * Whether two values are the same to a person: a list that came back from a server is another object, and what a row
+ * doesn't have is as empty as `null`.
+ */
 export const isSameValue = (a: unknown, b: unknown): boolean =>
-  Object.is(a, b) ||
+  Object.is(a ?? null, b ?? null) ||
   (typeof a === "object" && typeof b === "object" && JSON.stringify(a) === JSON.stringify(b));
 
 /** What a cell holds: what is being saved, or what its row has. */

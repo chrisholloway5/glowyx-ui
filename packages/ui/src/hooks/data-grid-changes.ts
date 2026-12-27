@@ -23,6 +23,7 @@ export interface GridChangesOptions<Row> {
   mark: DataGridHandle<Row>["mark"];
   markOf: (id: string, column: string) => Omit<GridMark, "id" | "column"> | undefined;
   canEdit: (row: Row, column: DataColumn<Row>) => boolean;
+  emptyOf: (column: DataColumn<Row>, value: unknown) => unknown;
   features: readonly GridFeature<Row>[];
   onCellsChange: ((changes: GridChange[]) => unknown) | undefined;
   /** What stands at a cell while it is being saved. */
@@ -90,7 +91,7 @@ export function useGridChanges<Row>(options: GridChangesOptions<Row>) {
     const same: GridPlace[] = [];
     let skipped = 0;
     for (const each of wanted) {
-      const { id, column: name, value } = each;
+      const { id, column: name } = each;
       const row = rows.get(id);
       const column = columns.get(name);
       if (!onCellsChange || row === undefined || !column || !canEdit(row, column)) {
@@ -102,6 +103,7 @@ export function useGridChanges<Row>(options: GridChangesOptions<Row>) {
         skipped += 1;
         continue;
       }
+      const value = "value" in each ? each.value : options.emptyOf(column, before);
       if (isSameValue(before, value)) same.push(each);
       else changes.push({ id, column: name, value, before });
     }

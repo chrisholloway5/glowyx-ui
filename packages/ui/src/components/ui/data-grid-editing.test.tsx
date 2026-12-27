@@ -245,6 +245,36 @@ describe("gridEditors", () => {
     },
   );
 
+  it("empties each kind of cell to what its editor calls nothing, and an empty one to nothing else", async () => {
+    const user = userEvent.setup();
+    render(<Sheet start={[{ ...(tasks[0] as Task), done: true }]} />);
+    goTo(0, "name");
+    await user.keyboard("{Shift>}{End}{/Shift}{Delete}");
+    expect(asked.mock.lastCall?.[0].map(({ column, value }) => [column, value])).toEqual([
+      ["name", ""],
+      ["state", null],
+      ["done", false],
+      ["due", null],
+      ["note", ""],
+      ["tags", []],
+      ["site", ""],
+    ]);
+    asked.mockClear();
+    await user.keyboard("{Delete}");
+    expect(asked).not.toHaveBeenCalled();
+  });
+
+  it("asks for nothing when somebody looks at a value that the row doesn't have", async () => {
+    const user = userEvent.setup();
+    render(<Sheet start={[{ id: "a" } as Task]} />);
+    for (const { id } of columns.filter(({ edit }) => edit !== "checkbox")) {
+      goTo(0, id as keyof Task);
+      await user.keyboard("{F2}{Enter}{Delete}");
+    }
+    expect(field()).toBeNull();
+    expect(asked).not.toHaveBeenCalled();
+  });
+
   it("ticks with Space in one press, and draws that cell alone", async () => {
     const user = userEvent.setup();
     render(<Sheet />);

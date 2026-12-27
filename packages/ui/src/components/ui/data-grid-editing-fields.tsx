@@ -172,7 +172,10 @@ const optionsOf = (column: DataColumn<unknown>) => columnField(column)?.options 
 const labelOf = (value: unknown, column: DataColumn<unknown>) =>
   optionsOf(column).find((option) => option.value === value)?.label ?? asText(value);
 
-/** One of the choices that the column's `filter` has as its `options`. Letters go to the choice that begins with them. */
+/**
+ * One of the choices that the column's `filter` has as its `options`. Letters go to the choice that begins with them.
+ * Emptied, the cell holds `null`.
+ */
 export function GridSelectEditor({
   value,
   firstKey,
@@ -235,7 +238,7 @@ GridSelectEditor.parse = (text: string, column: DataColumn<unknown>): unknown =>
   const named = optionsOf(column).find(({ label, value }) =>
     [label, value].some((name) => name.toLocaleLowerCase() === word),
   );
-  return named ? named.value : text;
+  return named ? named.value : text || null;
 };
 GridSelectEditor.draw = (value: unknown, column: DataColumn<unknown>): ReactNode => (
   <bdi>{labelOf(value, column)}</bdi>

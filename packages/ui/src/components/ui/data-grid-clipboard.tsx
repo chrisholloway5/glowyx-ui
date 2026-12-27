@@ -228,13 +228,13 @@ export function useGridClipboard<Row>(
     if (event.type === "copy") return tell(words.copied(...size));
     const { rows, columns } = grid.getState();
     grid.change(
-      rows.slice(area.top, area.top + area.high).flatMap((row) =>
-        columns.slice(area.left, area.left + area.wide).map((column) => ({
-          id: grid.getRowId(row),
-          column: column.id,
-          value: grid.parse("", column),
-        })),
-      ),
+      rows
+        .slice(area.top, area.top + area.high)
+        .flatMap((row) =>
+          columns
+            .slice(area.left, area.left + area.wide)
+            .map(({ id }) => ({ id: grid.getRowId(row), column: id })),
+        ),
       "cut",
     );
     tell(words.cut(...size));

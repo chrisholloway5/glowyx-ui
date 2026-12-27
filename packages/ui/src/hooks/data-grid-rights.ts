@@ -101,6 +101,13 @@ export function useGridRights<Row>({
         ? formatDecimal(String(value), { locale, useGrouping: false }) || String(value)
         : (show(value as DataValue) ?? "");
     },
+    /** What a cell holds once it is emptied: what its editor makes of no text, so an empty list for a list. */
+    emptyOf(column: DataColumn<Row>, value: unknown): unknown {
+      if (value === null || value === undefined || value === "") return value;
+      const { parse } = editorOf(column) ?? {};
+      if (parse) return parse("", column, locale);
+      return typeof value === "string" ? "" : typeof value === "boolean" ? false : null;
+    },
     parse: (text: string, column: DataColumn<Row>): unknown => {
       const { parse } = editorOf(column) ?? {};
       return parse ? parse(text, column, locale) : text;
