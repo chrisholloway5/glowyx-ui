@@ -61,6 +61,9 @@ describe("MuteWindow", () => {
     await press("Mute");
     expect(screen.getByRole("alert")).toHaveTextContent("At most 1 hour");
     expect(screen.getByRole("textbox", { name: "Why" })).not.toHaveFocus();
+    // It is still too long, whatever the reason.
+    why("another");
+    expect(screen.getByRole("alert")).toHaveTextContent("At most 1 hour");
     expect(onMute).not.toHaveBeenCalled();
   });
 
@@ -275,7 +278,13 @@ describe("MuteWindow", () => {
     const onMute = vi.fn();
     render(<form onSubmit={onSubmit}>{view({ onMute })}</form>);
     why("x");
-    await press("Mute");
+    const own = document.querySelector("[data-slot=mute-window-form]") as Element;
+    // Prevented, so that the browser doesn't leave the page for it.
+    let isPrevented = false;
+    await act(async () => {
+      isPrevented = !fireEvent.submit(own);
+    });
+    expect(isPrevented).toBe(true);
     expect(onMute).toHaveBeenCalledTimes(1);
     expect(onSubmit).not.toHaveBeenCalled();
   });
@@ -331,6 +340,28 @@ describe("MuteWindow", () => {
     await passTime(1000);
     expect(onOpenChange).not.toHaveBeenCalled();
     fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
+    expect(onOpenChange.mock.lastCall?.[0]).toBe(false);
+  });
+
+  it("stays for its own send although an older one is answered meanwhile", async () => {
+    const answers: (() => void)[] = [];
+    const onMute = vi.fn(() => new Promise<void>((done) => answers.push(done)));
+    const onOpenChange = vi.fn();
+    const props = { onMute, onOpenChange };
+    const { rerender } = render(view({ ...props, open: true }));
+    why("x");
+    await press("Mute");
+    rerender(view({ ...props, open: false }));
+    await passTime(1000);
+    rerender(view({ ...props, open: true }));
+    why("y");
+    await press("Mute");
+    expect(onMute).toHaveBeenCalledTimes(2);
+    expect(screen.getByRole("button", { name: "Cancel" })).toHaveAttribute("aria-disabled", "true");
+    await act(async () => answers[0]?.());
+    fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
+    expect(onOpenChange).not.toHaveBeenCalled();
+    await act(async () => answers[1]?.());
     expect(onOpenChange.mock.lastCall?.[0]).toBe(false);
   });
 
