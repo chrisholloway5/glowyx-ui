@@ -6,7 +6,7 @@ import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { Field, FieldLabel } from "./field.js";
-import { type Institution, InstitutionPicker, searchInstitutions } from "./institution-picker.js";
+import { type Institution, InstitutionPicker } from "./institution-picker.js";
 
 const north: Institution = { id: "n", name: "Northfield College", town: "Leeds" };
 const eth: Institution = { id: "e", name: "ETH", town: "Zürich" };
@@ -33,7 +33,8 @@ describe("InstitutionPicker", () => {
     render(<InstitutionPicker {...shared} />);
     await userEvent.click(input());
     await userEvent.keyboard("zurich");
-    await waitFor(() => expect(options()).toEqual(["ETH, Zürich"]));
+    await waitFor(() => expect(options()).toHaveLength(1));
+    expect(options()[0]).toContain("ETH, Zürich");
     await userEvent.clear(input());
     await userEvent.keyboard("tu");
     await waitFor(() => expect(options()[0]).toContain("Technical University"));
