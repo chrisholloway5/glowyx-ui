@@ -56,7 +56,7 @@ export default {
         onChange={(event) => setColour(event.target.value)}
       />
       {supported && (
-        <Button disabled={picking} onClick={choose}>
+        <Button disabled={picking} focusableWhenDisabled onClick={choose}>
           Pick
         </Button>
       )}
