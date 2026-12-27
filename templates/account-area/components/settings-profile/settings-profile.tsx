@@ -157,8 +157,9 @@ export function SettingsProfile({
   });
   const rests = handleRestsUntil !== null && !expired;
   // The field keeps what was typed until somebody leaves it: put right at once, it would lose its place.
-  const handle = draft.handle.toLowerCase();
-  const handleState = useHandleCheck(handle, known.is.handle, onCheckHandle);
+  const handle = draft.handle?.toLowerCase();
+  const own = known.is.handle ?? "";
+  const handleState = useHandleCheck(handle ?? "", own, onCheckHandle);
   const isTaken = handleState === "taken";
   const isManaged = (field: keyof Profile) => managed?.fields.includes(field) ?? false;
   const isLocked = (field: keyof Profile) =>
@@ -178,8 +179,14 @@ export function SettingsProfile({
   if (rests) {
     const day = new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone });
     handleHint = labels.handleRests(day.format(new Date(handleRestsUntil)));
-  } else if (handleState === "free") handleHint = labels.free(handle, known.is.handle);
+  } else if (handleState === "free") handleHint = labels.free(handle ?? "", own);
   else if (handleState === "unknown") handleHint = labels.unchecked;
+
+  const lines = (["name", "nickname", "handle", "job", "about"] as const).flatMap((field) =>
+    profile[field] === undefined ? [] : [[field, profile[field]] as const],
+  );
+  /** In small letters, where there is one. */
+  const small = handle !== undefined && { handle };
 
   return (
     <SettingsForm
@@ -187,18 +194,15 @@ export function SettingsProfile({
       className={cn("wrap-break-word mx-auto max-w-3xl", className)}
       labels={{ ...labels, saved: onSave ? labels.saved : labels.sample }}
       values={{
-        name: profile.name,
-        nickname: profile.nickname,
-        handle: profile.handle,
-        job: profile.job,
-        about: profile.about,
+        ...Object.fromEntries(lines),
         // One that is no longer there sends nothing.
-        ...Object.fromEntries(
-          Array.from({ length: Math.max(maxLinks, links.length) }, (_, at) => [
-            `links[${at}]`,
-            links[at] ?? [],
-          ]),
-        ),
+        ...(links &&
+          Object.fromEntries(
+            Array.from({ length: Math.max(maxLinks, links.length) }, (_, at) => [
+              `links[${at}]`,
+              links[at] ?? [],
+            ]),
+          )),
       }}
       onReset={(event) => {
         onReset?.(event);
@@ -208,7 +212,7 @@ export function SettingsProfile({
         setPicture(undefined);
       }}
       action={async (_, options) => {
-        const is = { ...draft, handle };
+        const is = { ...draft, ...small };
         const values: ProfileValues = { ...is, picture: picture ?? null };
         // It stays as it is, and `null` would take it away.
         if (picture === undefined) delete values.picture;
@@ -225,7 +229,7 @@ export function SettingsProfile({
           // Or the same file would go out again with every later save.
           setPicture((now) => (now === picture ? undefined : now));
         });
-        return { ...answer, ok: true, data: { handle, ...answer?.data, picture: [] } };
+        return { ...answer, ok: true, data: { ...small, ...answer?.data, picture: [] } };
       }}
     >
       <SettingsPanelHeader>
@@ -271,160 +275,170 @@ export function SettingsProfile({
               <FieldError />
               {managedHint("name")}
             </Field>
-            <Field name="nickname">
-              <FieldLabel>{labels.nickname}</FieldLabel>
-              <Input
-                autoComplete="nickname"
-                readOnly={isLocked("nickname")}
-                value={draft.nickname}
-                onValueChange={(nickname) => write({ nickname })}
-              />
-              <FieldError />
-              {managedHint("nickname") || (
-                <FieldDescription>{labels.nicknameHint}</FieldDescription>
-              )}
-            </Field>
-            <Field
-              name="handle"
-              id="handle"
-              invalid={isTaken || undefined}
-              validate={(value) =>
-                isHandle(String(value).toLowerCase()) ? null : labels.handleShape
-              }
-            >
-              <FieldLabel>{labels.handle}</FieldLabel>
-              {/* An address reads from left to right in every language. */}
-              <InputGroup dir="ltr">
-                <InputGroupAddon>{site}</InputGroupAddon>
-                <InputGroupInput
-                  autoComplete="off"
-                  autoCapitalize="none"
-                  spellCheck={false}
-                  readOnly={isLocked("handle")}
-                  value={draft.handle}
-                  onValueChange={(typed) => write({ handle: typed })}
-                  onBlur={() => write({ handle })}
+            {draft.nickname !== undefined && (
+              <Field name="nickname">
+                <FieldLabel>{labels.nickname}</FieldLabel>
+                <Input
+                  autoComplete="nickname"
+                  readOnly={isLocked("nickname")}
+                  value={draft.nickname}
+                  onValueChange={(nickname) => write({ nickname })}
                 />
-                <InputGroupAddon align="end">
-                  {handleState === "checking" && <Spinner label={labels.checking} />}
-                  {handleState === "free" && (
-                    <CheckIcon aria-hidden="true" className="text-success" />
-                  )}
-                </InputGroupAddon>
-              </InputGroup>
-              {isTaken ? <FieldError>{labels.taken(handle)}</FieldError> : <FieldError />}
-              {managedHint("handle") || (
-                <FieldDescription aria-live="polite">{!isTaken && handleHint}</FieldDescription>
-              )}
-            </Field>
-            <Field name="job">
-              <FieldLabel>{labels.job}</FieldLabel>
-              <Input
-                autoComplete="organization-title"
-                readOnly={isLocked("job")}
-                value={draft.job}
-                onValueChange={(job) => write({ job })}
-              />
-              <FieldError />
-              {managedHint("job")}
-            </Field>
-            <Field
-              name="about"
-              validate={(value) => {
-                const over = countText(String(value)) - maxAbout;
-                return over > 0 ? labels.tooLong(over) : null;
-              }}
-            >
-              <FieldLabel>{labels.about}</FieldLabel>
-              <Textarea
-                rows={4}
-                readOnly={isLocked("about")}
-                value={draft.about}
-                onValueChange={(about) => write({ about })}
-              />
-              <CharacterCount
-                max={maxAbout}
-                // The last 20 are the ones to know about.
-                threshold={1 - 20 / maxAbout}
-                format={({ left }) => labels.aboutLeft(left)}
-                limitLabel={labels.aboutLimit(maxAbout)}
-                locale={locale}
-                className="self-end"
-              />
-              <FieldError />
-              {managedHint("about")}
-            </Field>
-            <fieldset ref={linkFields} className="flex min-w-0 flex-col gap-2">
-              <legend className="wrap-anywhere mb-2 font-medium text-sm">{labels.links}</legend>
-              <Repeater
-                key={starts}
-                name="links"
-                layout="row"
-                columns={[1]}
-                itemLabel={labels.link}
-                footer={
-                  <RepeaterAdd className="wrap-anywhere h-auto min-h-10 whitespace-normal">
-                    {labels.addLink}
-                  </RepeaterAdd>
-                }
-                empty={labels.noLinks}
-                createItem={() => ""}
-                value={draft.links}
-                max={maxLinks}
-                disabled={isLocked("links")}
-                onValueChange={(next) => write({ links: next })}
-                labels={labels.repeater}
-              >
-                {(link, { name, update, index }) => (
-                  <RepeaterItem>
-                    <Field
-                      name={name()}
-                      validate={(value) =>
-                        /^(https?:\/\/)?[^\s/.]+\.[^\s]+$/i.test(String(value).trim())
-                          ? null
-                          : labels.linkShape
-                      }
-                    >
-                      <FieldLabel className="sr-only">{`${labels.link} ${index + 1}`}</FieldLabel>
-                      <Input
-                        autoComplete="url"
-                        inputMode="url"
-                        autoCapitalize="none"
-                        spellCheck={false}
-                        aria-required
-                        value={link}
-                        onValueChange={(next) => update(next)}
-                      />
-                      <FieldError />
-                    </Field>
-                  </RepeaterItem>
+                <FieldError />
+                {managedHint("nickname") || (
+                  <FieldDescription>{labels.nicknameHint}</FieldDescription>
                 )}
-              </Repeater>
-              <InlineMessage tone="info" live="polite">
-                {isOffered && labels.changedElsewhere}
-              </InlineMessage>
-              {isOffered && (
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="h-auto min-h-8 max-w-full self-start whitespace-normal"
-                  onClick={() => {
-                    setLinks(known.is.links);
-                    write({ links: known.is.links });
-                    wasTaken.current = true;
-                    setStarts((count) => count + 1);
-                  }}
+              </Field>
+            )}
+            {draft.handle !== undefined && (
+              <Field
+                name="handle"
+                id="handle"
+                invalid={isTaken || undefined}
+                validate={(value) =>
+                  isHandle(String(value).toLowerCase()) ? null : labels.handleShape
+                }
+              >
+                <FieldLabel>{labels.handle}</FieldLabel>
+                {/* An address reads from left to right in every language. */}
+                <InputGroup dir="ltr">
+                  <InputGroupAddon>{site}</InputGroupAddon>
+                  <InputGroupInput
+                    autoComplete="off"
+                    autoCapitalize="none"
+                    spellCheck={false}
+                    readOnly={isLocked("handle")}
+                    value={draft.handle}
+                    onValueChange={(typed) => write({ handle: typed })}
+                    onBlur={() => write({ handle })}
+                  />
+                  <InputGroupAddon align="end">
+                    {handleState === "checking" && <Spinner label={labels.checking} />}
+                    {handleState === "free" && (
+                      <CheckIcon aria-hidden="true" className="text-success" />
+                    )}
+                  </InputGroupAddon>
+                </InputGroup>
+                {isTaken ? <FieldError>{labels.taken(handle ?? "")}</FieldError> : <FieldError />}
+                {managedHint("handle") || (
+                  <FieldDescription aria-live="polite">{!isTaken && handleHint}</FieldDescription>
+                )}
+              </Field>
+            )}
+            {draft.job !== undefined && (
+              <Field name="job">
+                <FieldLabel>{labels.job}</FieldLabel>
+                <Input
+                  autoComplete="organization-title"
+                  readOnly={isLocked("job")}
+                  value={draft.job}
+                  onValueChange={(job) => write({ job })}
+                />
+                <FieldError />
+                {managedHint("job")}
+              </Field>
+            )}
+            {draft.about !== undefined && (
+              <Field
+                name="about"
+                validate={(value) => {
+                  const over = countText(String(value)) - maxAbout;
+                  return over > 0 ? labels.tooLong(over) : null;
+                }}
+              >
+                <FieldLabel>{labels.about}</FieldLabel>
+                <Textarea
+                  rows={4}
+                  readOnly={isLocked("about")}
+                  value={draft.about}
+                  onValueChange={(about) => write({ about })}
+                />
+                <CharacterCount
+                  max={maxAbout}
+                  // The last 20 are the ones to know about.
+                  threshold={1 - 20 / maxAbout}
+                  format={({ left }) => labels.aboutLeft(left)}
+                  limitLabel={labels.aboutLimit(maxAbout)}
+                  locale={locale}
+                  className="self-end"
+                />
+                <FieldError />
+                {managedHint("about")}
+              </Field>
+            )}
+            {draft.links !== undefined && (
+              <fieldset ref={linkFields} className="flex min-w-0 flex-col gap-2">
+                <legend className="wrap-anywhere mb-2 font-medium text-sm">{labels.links}</legend>
+                <Repeater
+                  key={starts}
+                  name="links"
+                  layout="row"
+                  columns={[1]}
+                  itemLabel={labels.link}
+                  footer={
+                    <RepeaterAdd className="wrap-anywhere h-auto min-h-10 whitespace-normal">
+                      {labels.addLink}
+                    </RepeaterAdd>
+                  }
+                  empty={labels.noLinks}
+                  createItem={() => ""}
+                  value={draft.links}
+                  max={maxLinks}
+                  disabled={isLocked("links")}
+                  onValueChange={(next) => write({ links: next })}
+                  labels={labels.repeater}
                 >
-                  {labels.takeOver}
-                </Button>
-              )}
-              {managedHint("links")}
-            </fieldset>
+                  {(link, { name, update, index }) => (
+                    <RepeaterItem>
+                      <Field
+                        name={name()}
+                        validate={(value) =>
+                          /^(https?:\/\/)?[^\s/.]+\.[^\s]+$/i.test(String(value).trim())
+                            ? null
+                            : labels.linkShape
+                        }
+                      >
+                        <FieldLabel className="sr-only">{`${labels.link} ${index + 1}`}</FieldLabel>
+                        <Input
+                          autoComplete="url"
+                          inputMode="url"
+                          autoCapitalize="none"
+                          spellCheck={false}
+                          aria-required
+                          value={link}
+                          onValueChange={(next) => update(next)}
+                        />
+                        <FieldError />
+                      </Field>
+                    </RepeaterItem>
+                  )}
+                </Repeater>
+                <InlineMessage tone="info" live="polite">
+                  {isOffered && labels.changedElsewhere}
+                </InlineMessage>
+                {isOffered && (
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="h-auto min-h-8 max-w-full self-start whitespace-normal"
+                    onClick={() => {
+                      setLinks(known.is.links);
+                      write({ links: known.is.links });
+                      wasTaken.current = true;
+                      setStarts((count) => count + 1);
+                    }}
+                  >
+                    {labels.takeOver}
+                  </Button>
+                )}
+                {managedHint("links")}
+              </fieldset>
+            )}
           </div>
           <div className="min-w-0">
             <div className="sticky top-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+1.5rem)]">
               <ProfileCard
-                profile={{ ...draft, handle }}
+                profile={{ ...draft, ...small }}
                 picture={picture === undefined ? (known.picture ?? savedPicture ?? null) : picture}
                 title={labels.preview}
                 noName={labels.previewNoName}

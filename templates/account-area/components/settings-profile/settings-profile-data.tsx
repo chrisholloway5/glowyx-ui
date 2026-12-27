@@ -1,22 +1,23 @@
 import { site as ours } from "@/content/site";
 
-/** What is known of somebody. */
+/** What is known of somebody. There is no field for what is left out: ask only for what your app does something with. */
 export interface Profile {
   /** The address of the picture. `null` shows the initials. */
   picture: string | null;
   name: string;
   /** What the app and its mails call them. */
-  nickname: string;
+  nickname?: string;
   /** The last part of the address of their page. */
-  handle: string;
-  job: string;
-  about: string;
-  links: readonly string[];
+  handle?: string;
+  job?: string;
+  about?: string;
+  links?: readonly string[];
 }
 
 export const text = {
   title: "What others see of you",
-  description: "Everybody in your place sees this, beside each key that you take.",
+  description:
+    "Everybody in your place sees your name beside each key that you take, and your picture among the members.",
 };
 
 /** The page passes what the server knows. */
@@ -24,10 +25,6 @@ export const profile: Profile = {
   picture: null,
   name: "",
   nickname: "",
-  handle: "",
-  job: "",
-  about: "",
-  links: [],
 };
 
 /** When it was last changed, and by whom if that was somebody else, such as an admin. */
@@ -50,7 +47,7 @@ export const labels = {
   name: "Full name",
   noName: "Enter your name.",
   nickname: "What should we call you?",
-  nicknameHint: "We greet you with it, here and in our mails.",
+  nicknameHint: "Our mails greet you with it. Nobody else sees it.",
   handle: "Short name",
   handleHint: "People find you by it, and it is the address of your page.",
   /** While somebody waits for the answer, for a screen reader. */

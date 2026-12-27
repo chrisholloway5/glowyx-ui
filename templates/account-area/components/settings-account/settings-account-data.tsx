@@ -16,11 +16,11 @@ export interface Account {
   waiting: string | null;
   others: readonly OtherAddress[];
   /** With a plus and the code of the country: "+441134960123". */
-  phone: string | null;
+  phone?: string | null;
 }
 
 /** The page passes what the server knows. */
-export const account: Account = { email: "", waiting: null, others: [], phone: null };
+export const account: Account = { email: "", waiting: null, others: [] };
 
 /** The country whose numbers can be written without a code. */
 export const country = site.country;
@@ -127,7 +127,7 @@ export const labels = {
 
   close: "Close your account",
   closeText:
-    "You are signed out everywhere at once. Who had which key stays with your place, under your name.",
+    "You are signed out everywhere at once, and what we have about you is deleted. Who had which key stays with your place, without your name.",
   closeAction: "Close my account",
 
   /** What a screen reader hears before an error, since it can't see the sign. */

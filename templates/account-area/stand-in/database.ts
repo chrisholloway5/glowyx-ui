@@ -17,7 +17,6 @@ export interface Person {
   email: string;
   waiting: string | null;
   others: OtherAddress[];
-  phone: string | null;
   /** What secrets.ts keeps of the password. */
   mark: string;
   passwordChangedAt: number | null;
@@ -57,6 +56,8 @@ export interface Errand {
   tries: number;
   isUsed?: boolean;
   isReplaced?: boolean;
+  /** Of a new password: the address it was asked for with, if that is another one of theirs. */
+  to?: string;
   /** Of a sign-in. */
   by?: "app" | "mail";
   remember?: boolean;

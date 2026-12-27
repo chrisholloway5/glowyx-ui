@@ -48,11 +48,10 @@ function dropLinks(data: Database, person: Person, address: string): void {
 export const accountService = served<AccountService>({
   profile: async (data, _, caller) => {
     const { person, place } = await present(data, caller);
-    const { profile, email, waiting, others, phone } = person;
+    const { profile, email, waiting, others } = person;
     return {
       profile,
-      account: { email, isConfirmed: true, waiting, others, phone },
-      isPhoneNeeded: false,
+      account: { email, isConfirmed: true, waiting, others },
       closeBlocked:
         isLastOwner(data, person.id) && place.members.length > 1
           ? `You are the only owner of ${place.name}. Make somebody else an owner first, or nobody could look after it.`
@@ -65,13 +64,6 @@ export const accountService = served<AccountService>({
     const { profile } = person;
     const name = input.name === undefined ? profile.name : wordsIn(input.name, 80);
     if (!name) throw new Refused({ errors: { name: "Enter your name." } });
-    const handle = input.handle === undefined ? profile.handle : wordsIn(input.handle, 40);
-    if (!/^[a-z\d][a-z\d-]{1,38}$/.test(handle)) {
-      throw new Refused({ errors: { handle: "Use small letters, digits and hyphens." } });
-    }
-    if (data.people.some((other) => other !== person && other.profile.handle === handle)) {
-      throw new Refused({ errors: { handle: "Somebody else has this one." } });
-    }
     const { picture } = input;
     if (
       picture &&
@@ -79,26 +71,12 @@ export const accountService = served<AccountService>({
     ) {
       throw new Refused({ errors: { picture: "This picture can’t be used." } });
     }
-    const links = Array.isArray(input.links) ? input.links : profile.links;
     person.profile = {
       picture: picture === undefined ? profile.picture : picture,
       name,
       nickname: input.nickname === undefined ? profile.nickname : wordsIn(input.nickname, 40),
-      handle,
-      job: input.job === undefined ? profile.job : wordsIn(input.job, 80),
-      about: input.about === undefined ? profile.about : wordsIn(input.about, 600),
-      links: links
-        .slice(0, 5)
-        .map((each) => wordsIn(each, 300))
-        .filter((each) => /^https?:\/\//.test(each)),
     };
     return person.profile;
-  },
-
-  isHandleFree: async (data, input, caller) => {
-    const { person } = await present(data, caller);
-    const handle = wordsIn(input.handle, 40);
-    return !data.people.some((other) => other !== person && other.profile.handle === handle);
   },
 
   changeEmail: async (data, input, caller) => {
@@ -178,17 +156,6 @@ export const accountService = served<AccountService>({
     if (!isTheirs) throw new Refused({ message: "Nothing waits for this address." });
     await sparing(data, `address ${person.id}`);
     askToConfirm(data, person, address);
-    return undefined;
-  },
-
-  savePhone: async (data, input, caller) => {
-    const now = await present(data, caller);
-    const phone = input.phone === null ? null : wordsIn(input.phone, 20);
-    if (phone !== null && !/^\+\d{7,15}$/.test(phone)) {
-      throw new Refused({ errors: { phone: "This isn’t a whole number." } });
-    }
-    proven(now);
-    now.person.phone = phone;
     return undefined;
   },
 

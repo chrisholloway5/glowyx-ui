@@ -18,10 +18,12 @@ import {
   SettingsPanelTitle,
 } from "glowyx-ui";
 import { useRef, useState } from "react";
-import type { PanelProps } from "./settings-account";
+import type { AccountActions, PanelProps } from "./settings-account";
 import { breaks, InPlace, Line, useAct, useFocusOn, whyNot } from "./settings-account-parts";
 
 interface PhonePanelProps extends PanelProps {
+  /** Saves the number, or takes it away with `null`. */
+  save: NonNullable<AccountActions["savePhone"]>;
   isNeeded: boolean;
   country: string;
   locale: string;
@@ -31,7 +33,7 @@ interface PhonePanelProps extends PanelProps {
 export function PhonePanel({
   account,
   update,
-  actions,
+  save,
   isSample,
   isNeeded,
   country,
@@ -84,7 +86,7 @@ export function PhonePanel({
               {phone && !isNeeded && (
                 <ConfirmPopover
                   onConfirm={async () => {
-                    const answer = await actions.savePhone(null, {
+                    const answer = await save(null, {
                       signal: new AbortController().signal,
                     });
                     if (answer && !answer.ok) {
@@ -127,7 +129,7 @@ export function PhonePanel({
             title={title}
             submitLabel={labels.savePhone}
             labels={labels}
-            onSend={(number, options) => actions.savePhone(number, options)}
+            onSend={(number, options) => save(number, options)}
             onDone={(number) => {
               setIsOpen(false);
               update(() => ({ phone: number }));

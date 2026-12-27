@@ -19,6 +19,8 @@ export interface SettingsPlace {
   id: string;
   /** What else people call it, with spaces between the words. Nobody sees them. */
   words?: string;
+  /** Who finds it: a name out of `rights`. Without one everybody does. */
+  right?: Right;
 }
 
 export interface SettingsPage {
@@ -70,9 +72,7 @@ export const groups: readonly SettingsPageGroup[] = [
         icon: <CircleUserRoundIcon />,
         places: [
           { label: "Picture", id: "picture", words: "photo avatar image" },
-          { label: "Short name", id: "handle", words: "username handle" },
           { label: "Email address", id: "email", words: "mail login account" },
-          { label: "Phone number", id: "phone", words: "mobile" },
           { label: "Close your account", id: "close", words: "delete remove cancel leave" },
         ],
       },
@@ -114,7 +114,7 @@ export const groups: readonly SettingsPageGroup[] = [
         ...page(inside.members),
         icon: <UsersRoundIcon />,
         places: [
-          { label: "Invite people", id: "invite", words: "add user team mail" },
+          { label: "Invite people", id: "invite", words: "add user team mail", right: "manage" },
           { label: "Leave the place", id: "members", words: "quit exit" },
         ],
       },

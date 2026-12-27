@@ -294,7 +294,7 @@ test.describe("while somebody is in", () => {
       for (const hit of await hits.all()) found.add((await hit.getAttribute("href")) ?? "");
     }
     const places = [...found].filter((href) => href.includes("#")).sort();
-    expect(places.length).toBeGreaterThan(20);
+    expect(places).toHaveLength(19);
     for (const href of places) {
       const [path = "", place] = href.split("#");
       const wanted = `${path.replace(/\/?$/, "/")}`;

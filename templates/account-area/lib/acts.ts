@@ -137,7 +137,6 @@ export type Link = PasswordLink | ConfirmLink | InviteLink;
 export interface Me {
   id: string;
   name: string;
-  nickname: string;
   email: string;
   picture: string | null;
   role: string;
@@ -212,20 +211,17 @@ export interface AccountService {
   profile(input: null): Answer<{
     profile: Profile;
     account: Account;
-    isPhoneNeeded: boolean;
     /** Why the account can't be closed now. */
     closeBlocked: string | null;
   }>;
   /** `picture` is a small one, as a `data:` address. `undefined` leaves it as it is. */
   saveProfile(input: Partial<Profile>): Answer<Partial<Profile>>;
-  isHandleFree(input: { handle: string }): Answer<boolean>;
   changeEmail(input: { address: string }): Answer;
   cancelEmailChange(input: null): Answer;
   addEmail(input: { address: string }): Answer;
   removeEmail(input: { address: string }): Answer;
   makeMainEmail(input: { address: string }): Answer;
   sendEmailLink(input: { address: string }): Answer;
-  savePhone(input: { phone: string | null }): Answer;
   closeAccount(input: null): Answer;
 
   security(input: null): Answer<{

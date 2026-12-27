@@ -330,14 +330,20 @@ export function SettingsBilling({
             {isKept && (isSample ? labels.sample : labels.isKept)}
           </InlineMessage>
         </SettingsPanelBody>
-        <SettingsPanelFooter>
-          <a href={hrefs.seats} className={linkButton}>
-            {labels.changeSeats}
-          </a>
-          <a href={hrefs.plan} className={linkButton}>
-            {labels.changePlan}
-          </a>
-        </SettingsPanelFooter>
+        {(hrefs.seats || hrefs.plan) && (
+          <SettingsPanelFooter>
+            {hrefs.seats && (
+              <a href={hrefs.seats} className={linkButton}>
+                {labels.changeSeats}
+              </a>
+            )}
+            {hrefs.plan && (
+              <a href={hrefs.plan} className={linkButton}>
+                {labels.changePlan}
+              </a>
+            )}
+          </SettingsPanelFooter>
+        )}
       </SettingsPanel>
 
       <div className="@container min-w-0">
@@ -441,7 +447,7 @@ export function SettingsBilling({
         </SettingsPanelBody>
       </SettingsPanel>
 
-      {(status === "active" || status === "trial" || status === "failed") && (
+      {hrefs.cancel && (status === "active" || status === "trial" || status === "failed") && (
         <p className="px-1 text-pretty text-sm leading-6" suppressHydrationWarning>
           {/* Neither a trial nor a payment that is missing is paid until any day. */}
           {labels.cancelText(next && status === "active" ? day(next.date) : undefined)}{" "}

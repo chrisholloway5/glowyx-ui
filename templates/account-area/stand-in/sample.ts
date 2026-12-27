@@ -13,17 +13,17 @@ export const DAY = 24 * HOUR;
 
 const at = new URL(site.url).hostname;
 
-type Row = [id: string, name: string, role: string, job: string, lastActive: number | null];
+type Row = [id: string, name: string, role: string, lastActive: number | null];
 const rows: readonly Row[] = [
-  ["odile", "Odile Varnham", "owner", "Runs the yard", 0],
-  ["bram", "Bram Kettlestone", "admin", "Potter", 40 * MINUTE],
-  ["imke", "Imke Brandsholt", "bookkeeping", "Does the books", 3 * DAY],
-  ["tobiah", "Tobiah Kestrelman", "guest", "Repairs clocks", 6 * HOUR],
-  ["nour", "Nour Abensaleh", "holder", "Bookbinder", 2 * HOUR],
-  ["friederike", "Friederike Schweinsteiger-Oberländerhausen", "holder", "Builds harps", DAY],
-  ["kwesi", "Kwesi Ampadu-Larne", "holder", "Joiner", 5 * HOUR],
-  ["maren", "Maren Tollefsby", "holder", "Weaver", 9 * DAY],
-  ["li", "Li Fenwright", "holder", "Prints with lead", null],
+  ["odile", "Odile Varnham", "owner", 0],
+  ["bram", "Bram Kettlestone", "admin", 40 * MINUTE],
+  ["imke", "Imke Brandsholt", "bookkeeping", 3 * DAY],
+  ["tobiah", "Tobiah Kestrelman", "guest", 6 * HOUR],
+  ["nour", "Nour Abensaleh", "holder", 2 * HOUR],
+  ["friederike", "Friederike Schweinsteiger-Oberländerhausen", "holder", DAY],
+  ["kwesi", "Kwesi Ampadu-Larne", "holder", 5 * HOUR],
+  ["maren", "Maren Tollefsby", "holder", 9 * DAY],
+  ["li", "Li Fenwright", "holder", null],
 ];
 
 const sampleBills = (now: number): KeptBill[] => {
@@ -36,21 +36,16 @@ const sampleBills = (now: number): KeptBill[] => {
   }));
 };
 
-const personOf = (mark: string, now: number, [id, name, , job]: Row): Person => ({
+const personOf = (mark: string, now: number, [id, name]: Row): Person => ({
   id,
   profile: {
     picture: null,
     name,
     nickname: name.split(" ")[0] ?? name,
-    handle: id,
-    job,
-    about: "",
-    links: [],
   },
   email: `${id}@${at}`,
   waiting: null,
   others: [],
-  phone: null,
   mark,
   passwordChangedAt: now - 200 * DAY,
   app: id === "odile" ? 1 : null,
@@ -83,8 +78,6 @@ export async function sampleDatabase(): Promise<Database> {
   const [odile] = people;
   if (odile) {
     odile.events = eventsOf(now);
-    odile.phone = "+441174960123";
-    odile.profile.about = "Ask me about the gate, the kiln and the rota.";
     odile.others = [{ address: `yard@${at}`, isConfirmed: true }];
   }
   const visit = {
@@ -138,7 +131,7 @@ export async function sampleDatabase(): Promise<Database> {
       {
         id: "yard",
         name: "Quillet Yard",
-        members: rows.map(([person, , role, , last]) => ({
+        members: rows.map(([person, , role, last]) => ({
           person,
           role,
           status: "active",

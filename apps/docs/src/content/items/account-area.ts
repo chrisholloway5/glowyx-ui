@@ -104,7 +104,7 @@ export default {
     {
       path: "/settings/profile",
       title: "Profile and account",
-      does: "Name, picture and address, a second address, a telephone number, and the way out.",
+      does: "Name, picture and address, a second address, and the way out.",
       sections: ["settings-profile", "settings-account"],
     },
     {

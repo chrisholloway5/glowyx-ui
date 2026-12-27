@@ -328,7 +328,6 @@ export function serverTests(): void {
       odile.ask("addEmail", { address: "new@people.example" }),
       odile.ask("makeMainEmail", { address: `yard@${at}` }),
       odile.ask("removeEmail", { address: `yard@${at}` }),
-      odile.ask("savePhone", { phone: null }),
       odile.ask("thatWasMe", { id: "e4" }),
       odile.ask("endSecondStep"),
       odile.ask("makeRecoveryCodes"),

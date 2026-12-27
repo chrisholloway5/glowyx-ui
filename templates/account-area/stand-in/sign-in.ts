@@ -498,13 +498,12 @@ export const signInService = served<SignInService>({
 
   me: async (data, _, caller): Promise<Me> => {
     const { person, place, belonging, visit } = await present(data, { ...caller, as: null });
-    const { name, nickname, picture } = person.profile;
+    const { name, picture } = person.profile;
     const first = place.members.find(({ role, status }) => role === "owner" && status === "active");
     const owner = personIn(data, first?.person ?? null) ?? person;
     return {
       id: person.id,
       name,
-      nickname,
       email: person.email,
       picture,
       role: belonging.role,
@@ -592,15 +591,10 @@ export function newPerson(data: Database, name: string, email: string, mark: str
       picture: null,
       name,
       nickname: name.split(" ")[0] || name,
-      handle: id,
-      job: "",
-      about: "",
-      links: [],
     },
     email,
     waiting: null,
     others: [],
-    phone: null,
     mark,
     passwordChangedAt: null,
     app: null,
