@@ -376,6 +376,7 @@ export const ApprovalChain = forwardRef<HTMLDivElement, ApprovalChainProps>(func
                       <span
                         data-slot="approval-chain-text"
                         className="text-muted-foreground"
+                        suppressHydrationWarning
                       >{`, ${facts}`}</span>
                       {overdue && (
                         <span

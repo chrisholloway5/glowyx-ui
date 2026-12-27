@@ -289,7 +289,7 @@ function ReasonForm({
   const errorId = `${id}error`;
   return (
     <form
-      ref={form}
+      ref={form as RefObject<HTMLFormElement>}
       noValidate
       data-slot="change-reason-form"
       className="contents"
