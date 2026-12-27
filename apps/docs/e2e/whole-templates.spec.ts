@@ -161,7 +161,7 @@ test("Tab goes from the tools through the preview and out of it again", async ({
     "Light",
     ...(isOut(first) ? ["Copy command"] : []),
     "Open the site",
-    "Home",
+    first.pages[0].title,
     "the preview",
     "the preview",
   ];
