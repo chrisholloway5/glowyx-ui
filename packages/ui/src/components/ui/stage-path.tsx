@@ -1,14 +1,7 @@
 "use client";
 
 import { cn } from "cn";
-import {
-  CheckIcon,
-  ChevronRightIcon,
-  CircleIcon,
-  TriangleAlertIcon,
-  TrophyIcon,
-  XIcon,
-} from "lucide-react";
+import { CheckIcon, ChevronRightIcon, CircleIcon } from "lucide-react";
 import {
   type ForwardedRef,
   forwardRef,
@@ -27,10 +20,11 @@ import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { useNow } from "../../hooks/use-now.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
+import { StagePathMenu } from "../../lib/stage-path-menu.js";
 import { StagePathEndQuestion, StagePathNeeds } from "../../lib/stage-path-question.js";
-import { epochOf, type InstantLike } from "../../lib/time-zone.js";
+import { StagePathAge, StagePathOutcome, timeOf } from "../../lib/stage-path-status.js";
+import type { InstantLike } from "../../lib/time-zone.js";
 import { Button } from "./button.js";
-import { Menu, MenuContent, MenuItem, MenuTrigger } from "./menu.js";
 
 export interface StagePathNeed {
   id: string;
@@ -181,15 +175,6 @@ const DAY = 86_400_000;
 const ring =
   "rounded-md focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring";
 
-const timeOf = (at: InstantLike | undefined) => {
-  if (at === undefined) return undefined;
-  try {
-    return epochOf(at);
-  } catch {
-    return undefined;
-  }
-};
-
 /** The stages of a sale or a case in one row, and what is needed before the next. */
 export const StagePath = forwardRef<HTMLElement, StagePathProps>(function StagePath(
   {
@@ -313,12 +298,12 @@ export const StagePath = forwardRef<HTMLElement, StagePathProps>(function StageP
   const press = (to: number, event: { detail: number; currentTarget: EventTarget }) => {
     // The second half of a double press lands on what has moved under the pointer.
     if (event.detail > 1 || move.pending) return;
-    const stage = stages[to];
-    if (!stage) return;
+    // A press comes from one of the stages.
+    const stage = stages[to] as StagePathStage;
     opener.current = event.currentTarget as HTMLElement;
     if (to > index + 1 && !allowSkip) {
       setAsking(null);
-      say(labels.skip(stages[index + 1]?.label ?? stage.label));
+      say(labels.skip((stages[index + 1] as StagePathStage).label));
       return;
     }
     if (to > index && needsUpTo(to).some((need) => !need.done)) {
@@ -355,9 +340,6 @@ export const StagePath = forwardRef<HTMLElement, StagePathProps>(function StageP
       ? undefined
       : Math.max(0, Math.floor((clock - start) / DAY));
   const numbers = new Intl.NumberFormat(locale);
-  const usual = stages[index]?.usualDays;
-  const long = days !== undefined && usual !== undefined && days > usual;
-  const endedAt = timeOf(ended?.at);
   const end = ends.find((one) => one.id === ended?.id);
 
   const askingEnd = asking ? ends.find((one) => one.id === asking.to) : undefined;
@@ -460,98 +442,36 @@ export const StagePath = forwardRef<HTMLElement, StagePathProps>(function StageP
           </ol>
 
           {many && (
-            <div data-slot="stage-path-all" className="@xl:hidden">
-              <Menu>
-                <MenuTrigger
-                  render={
-                    <Button variant="outline" size="sm">
-                      {labels.all(stages.length, numbers.format(stages.length))}
-                    </Button>
-                  }
-                />
-                <MenuContent>
-                  {stages.map((stage, at) => (
-                    <MenuItem
-                      key={stage.id}
-                      disabled={!acts || stage.id === shown || !reachable(at) || move.pending}
-                      onClick={(event) =>
-                        press(at, { detail: event.detail, currentTarget: here.current as Element })
-                      }
-                    >
-                      {stage.id === shown && <CheckIcon aria-hidden="true" />}
-                      <bdi>{stage.label}</bdi>
-                    </MenuItem>
-                  ))}
-                </MenuContent>
-              </Menu>
-            </div>
+            <StagePathMenu
+              title={labels.all(stages.length, numbers.format(stages.length))}
+              stages={stages}
+              shown={shown}
+              blocked={(at) => !acts || stages[at]?.id === shown || !reachable(at) || move.pending}
+              onPick={(at, detail) =>
+                press(at, { detail, currentTarget: here.current as HTMLElement })
+              }
+            />
           )}
 
           {ended && (
-            <p
+            <StagePathOutcome
               ref={here as RefObject<HTMLParagraphElement>}
-              tabIndex={-1}
-              data-slot="stage-path-ended"
-              data-kind={end?.kind}
-              className={cn(
-                "flex min-w-0 flex-wrap items-center gap-2 border-2 px-3 py-2 font-medium wrap-anywhere",
-                ring,
-                end?.kind === "lost" ? "border-destructive" : "border-success",
-              )}
-            >
-              {end?.kind === "lost" ? (
-                <XIcon data-slot="stage-path-icon" aria-hidden="true" className="size-4 shrink-0" />
-              ) : (
-                <TrophyIcon
-                  data-slot="stage-path-icon"
-                  aria-hidden="true"
-                  className="size-4 shrink-0"
-                />
-              )}
-              <span>{labels.ended(end?.label ?? ended.id)}</span>
-              {endedAt !== undefined && (
-                <time
-                  data-slot="stage-path-time"
-                  dateTime={new Date(endedAt).toISOString()}
-                  className="font-normal text-muted-foreground"
-                  suppressHydrationWarning
-                >
-                  {new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone }).format(
-                    endedAt,
-                  )}
-                </time>
-              )}
-              {ended.reason && (
-                <span data-slot="stage-path-text" className="font-normal">
-                  <bdi>{ended.reason}</bdi>
-                </span>
-              )}
-            </p>
+              kind={end?.kind}
+              title={labels.ended(end?.label ?? ended.id)}
+              at={timeOf(ended.at)}
+              reason={ended.reason}
+              locale={locale}
+              timeZone={timeZone}
+            />
           )}
 
           {days !== undefined && (
-            <p
-              data-slot="stage-path-since"
-              data-long={long || undefined}
-              className={cn(
-                "flex items-center gap-1.5",
-                long ? "font-medium" : "text-muted-foreground",
-              )}
-              suppressHydrationWarning
-            >
-              {long && (
-                <TriangleAlertIcon
-                  data-slot="stage-path-icon"
-                  aria-hidden="true"
-                  className="size-4 shrink-0"
-                />
-              )}
-              <bdi suppressHydrationWarning>
-                {long
-                  ? labels.tooLong(days, numbers.format(days), numbers.format(usual))
-                  : labels.inStage(days, numbers.format(days))}
-              </bdi>
-            </p>
+            <StagePathAge
+              days={days}
+              usual={stages[index]?.usualDays}
+              locale={locale}
+              labels={labels}
+            />
           )}
 
           {told && (

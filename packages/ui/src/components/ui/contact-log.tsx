@@ -20,6 +20,7 @@ import { useDateSettings } from "../../hooks/use-date-settings.js";
 import { useDraft } from "../../hooks/use-draft.js";
 import { useFocusHandover } from "../../hooks/use-focus-handover.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
+import { ContactLogKinds } from "../../lib/contact-log-kinds.js";
 import { ContactLogNext, type ContactNextStep } from "../../lib/contact-log-next.js";
 import { type TimeZoneId, toInstant, toWallTime } from "../../lib/time-zone.js";
 import { Button } from "./button.js";
@@ -146,9 +147,6 @@ const clock = () => Date.now();
 const nobody: readonly PickerPerson[] = [];
 
 const blank = (kind: string): ContactLogValue => ({ kind, people: [], note: "" });
-
-const ring =
-  "rounded-md focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring";
 
 /** Writes down a call, a visit or a mail: with whom, what came of it and what is next. */
 export const ContactLog = forwardRef<HTMLFormElement, ContactLogProps>(function ContactLog(
@@ -344,40 +342,14 @@ export const ContactLog = forwardRef<HTMLFormElement, ContactLogProps>(function 
         disabled={disabled}
         className="flex min-w-0 flex-col gap-3"
       >
-        <fieldset data-slot="contact-log-kinds" className="flex min-w-0 flex-wrap gap-2">
-          <legend data-slot="contact-log-legend" className="mb-1 font-medium">
-            {labels.kind}
-          </legend>
-          {kinds.map((one) => (
-            <label
-              data-slot="contact-log-choice"
-              key={one.id}
-              className={cn(
-                "flex min-h-8 items-center gap-1.5 rounded-md border px-2.5 py-1",
-                one.id === kind?.id ? "border-2 border-primary bg-primary/10" : "border-border",
-              )}
-            >
-              <input
-                data-slot="contact-log-radio"
-                ref={one.id === kind?.id ? firstKind : undefined}
-                type="radio"
-                name={`${id}-kind`}
-                value={one.id}
-                checked={one.id === kind?.id}
-                onChange={() => change({ kind: one.id, outcome: undefined })}
-                className={ring}
-              />
-              {one.icon && (
-                <span data-slot="contact-log-text" aria-hidden="true" className="[&>svg]:size-4">
-                  {one.icon}
-                </span>
-              )}
-              <span data-slot="contact-log-text" className="min-w-0 wrap-anywhere">
-                {one.label}
-              </span>
-            </label>
-          ))}
-        </fieldset>
+        <ContactLogKinds
+          title={labels.kind}
+          kinds={kinds}
+          value={kind?.id}
+          name={`${id}-kind`}
+          chosenRef={firstKind}
+          onChange={(chosen) => change({ kind: chosen, outcome: undefined })}
+        />
 
         <Field>
           <FieldLabel>{labels.people}</FieldLabel>
