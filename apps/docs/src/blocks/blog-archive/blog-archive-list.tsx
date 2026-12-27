@@ -17,6 +17,7 @@ import {
   sortArticles,
   type Topic,
   useAddressState,
+  useIsomorphicLayoutEffect,
   useScrollSpy,
 } from "glowyx-ui";
 import {
@@ -251,6 +252,11 @@ export function BlogArchiveList({
   const [{ find, topic }, setAddress] = useAddressState(fields);
   const list = useRef<HTMLDivElement>(null);
   const field = useRef<HTMLInputElement>(null);
+  // What somebody typed before React was there stands in the field, and React doesn't know of it.
+  useIsomorphicLayoutEffect(() => {
+    const typed = field.current?.value;
+    if (typed && typed !== find) setAddress({ find: typed });
+  }, []);
   const chosen = topics.find(({ id }) => id === topic)?.id;
   // Typing doesn't wait for a long list.
   const query = useDeferredValue(find.trim());
