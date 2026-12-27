@@ -889,7 +889,8 @@ export const DeliveryTrackerEvent = forwardRef<HTMLLIElement, DeliveryTrackerEve
       <li
         ref={ref}
         data-slot="delivery-tracker-event"
-        className={cn("flex min-w-0 gap-3", className)}
+        // At large text on a small phone the words go below the time, before one of them is cut in two.
+        className={cn("flex min-w-0 flex-wrap gap-x-3", className)}
         {...props}
       >
         <span
@@ -898,7 +899,7 @@ export const DeliveryTrackerEvent = forwardRef<HTMLLIElement, DeliveryTrackerEve
         >
           {moment && <Time moment={moment} day={!grouped} />}
         </span>
-        <span data-slot="delivery-tracker-what" className="min-w-0 flex-1">
+        <span data-slot="delivery-tracker-what" className="min-w-0 flex-1 basis-24">
           <span data-slot="delivery-tracker-event-label" className="block">
             {label}
           </span>

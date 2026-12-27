@@ -28,7 +28,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Templates](#templates) (6) ·
 [Website sections](#website-sections) (86) ·
 [App sections](#app-sections) (38) ·
-[Shop sections](#shop-sections) (16) ·
+[Shop sections](#shop-sections) (20) ·
 [Themes and styles](#themes-and-styles) (17) ·
 [Typography](#typography) (24) ·
 [Fonts and pairings](#fonts-and-pairings) (586) ·
@@ -914,13 +914,17 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Delivery and Returns](https://glowyx-ui.com/docs/blocks/delivery-returns/) | What sending costs and how long it takes, by country, and how to send something back. |
 | [Dish Options](https://glowyx-ui.com/docs/blocks/food-item/) | One dish with its sizes, extras and wishes, priced as you choose. |
 | [Food Checkout](https://glowyx-ui.com/docs/blocks/food-checkout/) | Where, when, a tip and how to pay, with a reason for every fee before ordering. |
+| [Order Confirmation](https://glowyx-ui.com/docs/blocks/order-confirmation/) | Thank you, what happens next, when it comes, and everything that was ordered. |
+| [Order List](https://glowyx-ui.com/docs/blocks/order-list/) | A customer's past orders with their state, what was in them and what can be done. |
 | [Order on Its Way](https://glowyx-ui.com/docs/blocks/food-order-tracking/) | A meal being cooked and brought: when it comes, how far it is, and whom to ask. |
+| [Parcel Tracking](https://glowyx-ui.com/docs/blocks/order-tracking/) | Where a parcel is, looked up without an account, and what to do when it is late. |
 | [Product Details](https://glowyx-ui.com/docs/blocks/product-details/) | The story, facts, care and papers of a product, open enough to be found. |
 | [Product List](https://glowyx-ui.com/docs/blocks/product-list/) | A department of a shop: filters with the number behind each, an order, and more. |
 | [Product Page](https://glowyx-ui.com/docs/blocks/product-page/) | One product with its pictures, choices, delivery day and the way into the cart. |
 | [Product Reviews](https://glowyx-ui.com/docs/blocks/product-reviews/) | What buyers say: the spread of stars, their pictures, filters and the reviews. |
 | [Product Shelf](https://glowyx-ui.com/docs/blocks/product-shelf/) | A handful of products and why they stand there: seen last, new, goes well with. |
 | [Restaurant Menu to Order](https://glowyx-ui.com/docs/blocks/food-menu/) | A kitchen's menu with sections that follow the scroll and the order beside it. |
+| [Send Something Back](https://glowyx-ui.com/docs/blocks/return-request/) | Pick goods, give a reason, choose money or exchange and get the label. |
 | [Shop Campaign](https://glowyx-ui.com/docs/blocks/shop-campaign/) | A season or a sale: a picture, a sentence, its terms, and goods that it is about. |
 | [Table Booking](https://glowyx-ui.com/docs/blocks/table-booking/) | A table for some people, on a day, at a time: booked in three presses. |
 

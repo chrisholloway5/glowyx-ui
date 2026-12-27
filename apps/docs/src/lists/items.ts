@@ -1335,8 +1335,11 @@ import opinionScaleItem from "../content/items/opinion-scale.ts";
 import optionTreeItem from "../content/items/option-tree.ts";
 import orbitItem from "../content/items/orbit.ts";
 import orderCardItem from "../content/items/order-card.ts";
+import orderConfirmationItem from "../content/items/order-confirmation.ts";
+import orderListItem from "../content/items/order-list.ts";
 import orderStatesItem from "../content/items/order-states.ts";
 import orderSummaryItem from "../content/items/order-summary.ts";
+import orderTrackingItem from "../content/items/order-tracking.ts";
 import orgChartItem from "../content/items/org-chart.ts";
 import orgChartLinesItem from "../content/items/org-chart-lines.ts";
 import orgChartPeopleItem from "../content/items/org-chart-people.ts";
@@ -1522,6 +1525,7 @@ import restaurantItem from "../content/items/restaurant.ts";
 import resultItem from "../content/items/result.ts";
 import resultMarkItem from "../content/items/result-mark.ts";
 import retryItem from "../content/items/retry.ts";
+import returnRequestItem from "../content/items/return-request.ts";
 import returnsPickerItem from "../content/items/returns-picker.ts";
 import reviewCardItem from "../content/items/review-card.ts";
 import reviewFormItem from "../content/items/review-form.ts";
@@ -2819,13 +2823,17 @@ export const items = listOf(
   deliveryReturnsItem,
   foodItemItem,
   foodCheckoutItem,
+  orderConfirmationItem,
+  orderListItem,
   foodOrderTrackingItem,
+  orderTrackingItem,
   productDetailsItem,
   productListItem,
   productPageItem,
   productReviewsItem,
   productShelfItem,
   foodMenuItem,
+  returnRequestItem,
   shopCampaignItem,
   tableBookingItem,
   presetBrandItem,

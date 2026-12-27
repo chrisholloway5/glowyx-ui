@@ -418,6 +418,8 @@ export const OrderCardHeader = forwardRef<HTMLElement, OrderCardHeaderProps>(
                     <time
                       data-slot="order-card-date"
                       dateTime={time.machine}
+                      // On a page of the other direction its day would change places with its year.
+                      dir="auto"
                       className="inline-block max-w-full"
                       suppressHydrationWarning
                     >

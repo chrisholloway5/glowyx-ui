@@ -1,7 +1,7 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 809,
+    "components": 813,
     "templates": 6,
     "icons": 7085,
     "fonts": 532,
@@ -415,13 +415,17 @@
       "delivery-returns": "Delivery and Returns | What sending costs and how long it takes, by country, and how to send something back.",
       "food-item": "Dish Options | One dish with its sizes, extras and wishes, priced as you choose.",
       "food-checkout": "Food Checkout | Where, when, a tip and how to pay, with a reason for every fee before ordering.",
+      "order-confirmation": "Order Confirmation | Thank you, what happens next, when it comes, and everything that was ordered.",
+      "order-list": "Order List | A customer's past orders with their state, what was in them and what can be done.",
       "food-order-tracking": "Order on Its Way | A meal being cooked and brought: when it comes, how far it is, and whom to ask.",
+      "order-tracking": "Parcel Tracking | Where a parcel is, looked up without an account, and what to do when it is late.",
       "product-details": "Product Details | The story, facts, care and papers of a product, open enough to be found.",
       "product-list": "Product List | A department of a shop: filters with the number behind each, an order, and more.",
       "product-page": "Product Page | One product with its pictures, choices, delivery day and the way into the cart.",
       "product-reviews": "Product Reviews | What buyers say: the spread of stars, their pictures, filters and the reviews.",
       "product-shelf": "Product Shelf | A handful of products and why they stand there: seen last, new, goes well with.",
       "food-menu": "Restaurant Menu to Order | A kitchen's menu with sections that follow the scroll and the order beside it.",
+      "return-request": "Send Something Back | Pick goods, give a reason, choose money or exchange and get the label.",
       "shop-campaign": "Shop Campaign | A season or a sale: a picture, a sentence, its terms, and goods that it is about."
     },
     "sections-bookings": {
