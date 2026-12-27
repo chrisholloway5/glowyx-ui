@@ -223,6 +223,23 @@ export const Fixed = () => (
     </Bar>
   </>
 );
+/** An app as high as the window, whose bar is in the box that scrolls. */
+export const SticksInABox = () => (
+  <>
+    <AppScreen height="screen">
+      <AppScreenBody aria-label="Chat">
+        <button type="button" onClick={() => toast("Message sent", { timeout: 60_000 })}>
+          Toast
+        </button>
+        {lines}
+        <AppScreenFooter>
+          <button type="button">Write</button>
+        </AppScreenFooter>
+      </AppScreenBody>
+    </AppScreen>
+    <Toaster />
+  </>
+);
 /** A part that scrolls by itself, with bars of its own. */
 export const Screen = () => (
   <AppScreen height={400}>

@@ -301,6 +301,7 @@ import countrySelectItem from "../content/items/country-select.ts";
 import couponFieldItem from "../content/items/coupon-field.ts";
 import courseOutlineItem from "../content/items/course-outline.ts";
 import courseOutlineSumsItem from "../content/items/course-outline-sums.ts";
+import coverEdgeItem from "../content/items/cover-edge.ts";
 import createIconItem from "../content/items/create-icon.ts";
 import cronItem from "../content/items/cron.ts";
 import cropGeometryItem from "../content/items/crop-geometry.ts";
@@ -3627,6 +3628,7 @@ export const items = listOf(
   correlationsItem,
   countTextItem,
   courseOutlineSumsItem,
+  coverEdgeItem,
   createIconItem,
   partContextItem,
   cronItem,

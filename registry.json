@@ -23277,6 +23277,18 @@
       ]
     },
     {
+      "name": "cover-edge",
+      "type": "registry:lib",
+      "title": "Cover edge",
+      "description": "Tells toasts how much of the window's lower end a sticky bar covers right now.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/cover-edge.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "create-icon",
       "type": "registry:lib",
       "title": "Create icon",

@@ -95,6 +95,15 @@ test("a toast comes down when a bar that sticks leaves", async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.getAttribute("style") ?? "")).toBe("");
 });
 
+test("a toast stays above a bar in a box that scrolls by itself", async ({ page }) => {
+  await open(page, "SticksInABox");
+  await page.getByRole("button", { name: "Toast" }).click();
+  const [note, bar] = ["toast", "app-screen-footer"].map((slot) =>
+    page.locator(`[data-slot=${slot}]`),
+  ) as [Locator, Locator];
+  await expect.poll(async () => (await box(bar)).y - (await box(note)).bottom).toBeGreaterThan(8);
+});
+
 test("a floating button stays above a bar that sticks", async ({ page }) => {
   await open(page, "SticksUnderADial");
   await page.getByRole("textbox").fill("Ada");

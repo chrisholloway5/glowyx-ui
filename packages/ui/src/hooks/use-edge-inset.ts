@@ -1,6 +1,7 @@
 "use client";
 
 import { type RefCallback, type RefObject, useEffect, useLayoutEffect, useState } from "react";
+import { coverEdge } from "../lib/cover-edge.js";
 import type { Edge } from "../lib/edge-inset.js";
 
 export interface UseEdgeInsetOptions {
@@ -118,7 +119,15 @@ export function useEdgeInset(
   // Before the first paint, or the bars would be seen to jump.
   useBrowserLayoutEffect(() => {
     if (!element || !active) return;
-    return addBar(container?.current ?? document.documentElement, edge, element, order);
+    const page = document.documentElement;
+    const root = container?.current ?? page;
+    const remove = addBar(root, edge, element, order);
+    // Toasts are beside such a box, so they hear of its bars from the page.
+    const uncover = edge === "bottom" && root !== page ? coverEdge(element) : undefined;
+    return () => {
+      uncover?.();
+      remove();
+    };
   }, [element, active, edge, order, container]);
 
   return setElement;
