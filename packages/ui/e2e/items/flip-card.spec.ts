@@ -56,8 +56,9 @@ test("really turns, and each side is seen from the front only", { tag: "@engines
   page,
 }) => {
   await open(page, "Plain");
-  await show(page).click();
-  const seen = await page.evaluate(async () => {
+  // Pressed in here: on a busy computer half of the turn is over before a second call arrives.
+  const seen = await show(page).evaluate(async (button: HTMLElement) => {
+    button.click();
     const names: string[] = [];
     const side = document.querySelector("[data-slot=flip-card-front]") as HTMLElement;
     const widths: number[] = [];
