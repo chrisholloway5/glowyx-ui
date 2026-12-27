@@ -217,7 +217,11 @@ describe("useStateMachine", () => {
     const { result } = renderHook(() =>
       useStateMachine({
         initial: "open",
-        states: { open: { after: { 2592000000: "late", [Infinity]: "never" } }, late: {}, never: {} },
+        states: {
+          open: { after: { 2592000000: "late", [Infinity]: "never" } },
+          late: {},
+          never: {},
+        },
       }),
     );
     expect(vi.getTimerCount()).toBe(0);

@@ -37,6 +37,19 @@ function Page2() {
   return <p>list</p>;
 }
 
+/** Moves the page when something outside of it has changed, as an address does. */
+function Follower({ at, onChange }: { at: string; onChange: (at: string) => void }) {
+  const { transition } = useViewTransition();
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a run for each address
+  useEffect(() => {
+    transition(() => {
+      show(at);
+      onChange(at);
+    });
+  }, [at]);
+  return null;
+}
+
 /** One run of a made-up browser, which follows the rules of the real ones. */
 interface Run {
   types: readonly string[] | undefined;
@@ -345,21 +358,11 @@ describe("useViewTransition", () => {
   it("takes two calls out of effects, where React can't draw at once", async () => {
     const said = vi.spyOn(console, "error").mockImplementation(() => {});
     const steps: string[] = [];
-    function Follower({ at }: { at: string }) {
-      const { transition } = useViewTransition();
-      useEffect(() => {
-        transition(() => {
-          show(at);
-          steps.push(at);
-        });
-      }, [at, transition]);
-      return null;
-    }
     const { rerender } = render(<Page />);
     const both = (at: string) => (
       <>
         <Page />
-        <Follower at={at} />
+        <Follower at={at} onChange={(now) => steps.push(now)} />
       </>
     );
     rerender(both("one"));

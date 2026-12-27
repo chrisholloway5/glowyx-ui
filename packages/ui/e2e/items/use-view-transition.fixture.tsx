@@ -5,7 +5,9 @@ import { useViewTransition } from "../../src/hooks/use-view-transition.js";
 
 const later = () => new Promise((resolve) => setTimeout(resolve, 60));
 
-/** A page of many parts, which React draws a few at a time when nothing presses. */
+const parts = Array.from({ length: 15 }, (_, part) => part);
+
+/** One of many parts of a page, which React draws a few at a time when nothing presses. */
 function Slow() {
   const until = performance.now() + 4;
   while (performance.now() < until);
@@ -68,7 +70,7 @@ function Page() {
         data-testid="picture"
         style={{ width: size, height: size, background: "teal" }}
       />
-      {isLarge && Array.from({ length: 15 }, (_, part) => <Slow key={part} />)}
+      {isLarge && parts.map((part) => <Slow key={part} />)}
       <output>{`${ends.join(" ")} ${running} ${presses}`.trim()}</output>
     </div>
   );
