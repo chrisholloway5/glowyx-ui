@@ -13,7 +13,7 @@ function Plans() {
       {licencePlans.map(({ id, title, price, who, action, buy }) => (
         <li
           key={id}
-          className="flex flex-col gap-4 rounded-xl border bg-card p-6 text-card-foreground"
+          className="flex flex-col gap-4 rounded-xl border border-border bg-card p-6 text-card-foreground"
         >
           <div className="flex flex-col gap-1">
             <h3 className="font-semibold text-lg">{title}</h3>
@@ -50,7 +50,7 @@ export const guide: Guide = {
               write there, so leave out what is private.
             </P>
           )}
-          <P>Each licence has:</P>
+          <P>With each licence you get:</P>
           <List>
             <li>All components, charts, effects, hooks, icons, sections and templates.</li>
             <li>As many projects as you like, your own and those of your clients.</li>
