@@ -20,7 +20,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | Version | Where it stands | Its pieces by name |
 |:---|:---|:---|
-| [0.3.1: two more whole templates](#031-two-more-whole-templates) | planned | 76 finished, 1 to come |
+| [0.3.1: two more whole templates](#031-two-more-whole-templates) | planned | 77 finished |
 | [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 1,023 to come |
 | [0.5.0: maps, networks and 4,000 React components](#050-maps-networks-and-4000-react-components) | planned | 769 to come |
 | [0.6.0: 6,000 React components](#060-6000-react-components) | planned | 641 to come |
@@ -39,7 +39,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 | | Released | Finished for 0.3.1 | Being made | Together | Goal | Version | Finished in all |
 |:---|---:|---:|---:|---:|---:|:---|:---|
 | **React components**, with sections and pages to copy | 817 | +35 | 0 | **852** | 6,000 or more | 0.6.0 | 14 % `■□□□□□□□□□` |
-| **Whole templates**: a finished website or app to start from | 8 | +1 | 0 | **9** | 30 or more | 0.6.0 | 30 % `■■■□□□□□□□` |
+| **Whole templates**: a finished website or app to start from | 8 | +2 | 0 | **10** | 30 or more | 0.6.0 | 33 % `■■■□□□□□□□` |
 | **Icons**, each counted once, though every one comes in five styles | 7,085 | 0 | 0 | **7,085** | 30,000 or more | 0.6.0 | 23 % `■■□□□□□□□□` |
 | **Fonts**, without the pairings | 532 | 0 | 0 | **532** | 1,500 or more | 0.6.0 | 35 % `■■■□□□□□□□` |
 | **CSS variables**: settings for colours, sizes and corners | 1,269 | 0 | 0 | **1,269** | 6,000 or more | 0.6.0 | 21 % `■■□□□□□□□□` |
@@ -243,7 +243,7 @@ Checked, and brought together on [a branch of its own](https://github.com/chrish
 
 <!-- sync:finished -->
 
-**76 pieces wait for 0.3.1.** [The page on 0.3.1](docs/roadmap/0.3.1.md) says of each what it is.
+**77 pieces wait for 0.3.1.** [The page on 0.3.1](docs/roadmap/0.3.1.md) says of each what it is.
 
 <details>
 <summary>Components: 27</summary>
@@ -271,9 +271,9 @@ Bullet Chart, Error Budget, Event Strip, Gauge, Uptime Bar
 </details>
 
 <details>
-<summary>Whole templates: 1</summary>
+<summary>Whole templates: 2</summary>
 
-Accounts and Billing
+Accounts and Billing, Online Shop
 
 </details>
 
@@ -482,25 +482,16 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 
 <!-- sync:plan-0.3.1 -->
 
-**By name:** 76 finished, 1 to come. [The page on 0.3.1](docs/roadmap/0.3.1.md) names all of them and says of each what it is. With all of these, there are 852 React components.
+**By name:** 77 finished. [The page on 0.3.1](docs/roadmap/0.3.1.md) names all of them and says of each what it is. With all of these, there are 852 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
 | Components | 27 | 0 | 0 |
 | Charts | 5 | 0 | 0 |
 | Sections and pages for apps | 3 | 0 | 0 |
-| Whole templates | 1 | 0 | 1 |
+| Whole templates | 2 | 0 | 0 |
 | For developers | 37 | 0 | 0 |
 | Themes and styles | 3 | 0 | 0 |
-
-Still to come in 0.3.1:
-
-<details>
-<summary>Whole templates: 1</summary>
-
-Online Shop
-
-</details>
 
 <!-- /sync:plan-0.3.1 -->
 
@@ -517,13 +508,13 @@ Online Shop
 
 <!-- sync:next -->
 
-**Ready so far, and not released yet: 35 more React components, 1 more whole template, 37 more hooks and 3 more themes.** Until it is out, `npm install glowyx-ui` gives you 0.3.0.
+**Ready so far, and not released yet: 35 more React components, 2 more whole templates, 37 more hooks and 3 more themes.** Until it is out, `npm install glowyx-ui` gives you 0.3.0.
 
 | In 0.3.1 | In all | New | What they are |
 |:---|---:|---:|:---|
 | [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 701 | 32 | Each with a live preview, its code, its props and accessibility notes |
 | The same in every variant, size and state | 30,281 | 308 | Every combination that you can ask for with props |
-| [Whole templates](https://glowyx-ui.com/docs/templates/) | 9 | 1 | A finished website or app to start from |
+| [Whole templates](https://glowyx-ui.com/docs/templates/) | 10 | 2 | A finished website or app to start from |
 | [Hooks](https://glowyx-ui.com/docs/hooks/) | 142 | 37 | Among the new ones: useScript, useListKeys, useSelection, useFilePicker |
 | [Sections](https://glowyx-ui.com/docs/blocks/) | 151 | 3 | Parts of a page and whole pages, to copy |
 | [Themes](https://glowyx-ui.com/docs/themes/) | 4 | 3 | Colours, corners and shadows, for light and dark mode |

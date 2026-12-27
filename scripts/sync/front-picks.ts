@@ -223,4 +223,14 @@ export const picks: Readonly<Record<string, readonly string[]>> = {
     "use-data-table",
     "use-virtual-rows",
   ],
+  templates: [
+    "software-site",
+    "admin-panel",
+    "shop",
+    "portfolio",
+    "ai-chat-app",
+    "docs-site",
+    "magazine",
+    "restaurant",
+  ],
 };

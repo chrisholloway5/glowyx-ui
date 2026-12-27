@@ -1695,6 +1695,7 @@ import shellSidebarItem from "../content/items/shell-sidebar.ts";
 import shimmerTextItem from "../content/items/shimmer-text.ts";
 import shineSweepItem from "../content/items/shine-sweep.ts";
 import shippingOptionsItem from "../content/items/shipping-options.ts";
+import shopItem from "../content/items/shop.ts";
 import shopCampaignItem from "../content/items/shop-campaign.ts";
 import shopDataItem from "../content/items/shop-data.ts";
 import shopPictureItem from "../content/items/shop-picture.ts";
@@ -2854,6 +2855,7 @@ export const items = listOf(
   aiChatAppItem,
   docsSiteItem,
   magazineItem,
+  shopItem,
   portfolioItem,
   restaurantItem,
   softwareSiteItem,

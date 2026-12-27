@@ -2,7 +2,7 @@
   "version": "0.3.1",
   "counts": {
     "components": 852,
-    "templates": 9,
+    "templates": 10,
     "icons": 7085,
     "fonts": 532,
     "variables": 1269,
@@ -100,7 +100,8 @@
       "settings-usage": "Usage and Limits | What a workspace has used of its plan, by whom, and what it will cost at this pace."
     },
     "templates": {
-      "account-area": "Accounts and Billing | Everything round an account: getting in, settings, a team, a plan and its bills."
+      "account-area": "Accounts and Billing | Everything round an account: getting in, settings, a team, a plan and its bills.",
+      "shop": "Online Shop | A shop for up to a few thousand articles, from the shelf to the thank-you page."
     },
     "themes": {
       "theme-forest": "Forest | Fir green, bark and a patch of low sun.",
