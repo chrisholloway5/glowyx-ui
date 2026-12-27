@@ -1,10 +1,9 @@
 "use client";
 
-import { cn } from "cn";
 import { Slider, Toggle, ToggleGroup } from "glowyx-ui";
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from "react";
-import { chipClass } from "../chosen";
 import { CopyCommand } from "../command";
+import { wear } from "../looks";
 import { lettersIn } from "./fit";
 import { loadFace } from "./load-face";
 import { missingSigns, readSigns } from "./signs";
@@ -258,7 +257,7 @@ export function FontTester({
               onValueChange={([next]) => next && setBold(Number(next))}
             >
               {weights.map((each) => (
-                <Toggle key={each} value={String(each)} className={chipClass}>
+                <Toggle key={each} {...wear("look-weight")} value={String(each)}>
                   {weightName(each)}
                 </Toggle>
               ))}
@@ -267,16 +266,14 @@ export function FontTester({
           {italicKb ? (
             <>
               <Toggle
-                size="sm"
-                variant="outline"
+                {...wear("look-weight")}
                 pressed={italic}
                 onPressedChange={(on) => {
                   setItalic(on);
                   if (on) askForItalic();
                 }}
-                className={cn("italic", chipClass)}
               >
-                Italic
+                <span className="italic">Italic</span>
               </Toggle>
               <p role="status" className="text-muted-foreground text-sm">
                 {italic && italicState === "loading"

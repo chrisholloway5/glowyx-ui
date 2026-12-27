@@ -3,6 +3,7 @@
 import { Input, Label } from "glowyx-ui";
 import { useEffect, useId, useSyncExternalStore } from "react";
 import { useListQuery } from "../list-query";
+import { wear } from "../looks";
 import { LONGEST } from "./specimens";
 
 /** What is typed on the page of a font or pairing, for the parts of the page that the field isn't in. */
@@ -63,8 +64,8 @@ export function WordsField({
     <>
       <Label htmlFor={id}>Your words</Label>
       <Input
+        {...wear("look-words")}
         id={id}
-        size="lg"
         value={typed}
         onValueChange={onType}
         maxLength={LONGEST}
@@ -72,7 +73,6 @@ export function WordsField({
         autoComplete="off"
         spellCheck={false}
         dir="auto"
-        className="text-lg"
       />
     </>
   );

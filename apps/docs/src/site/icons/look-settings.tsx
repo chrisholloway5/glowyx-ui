@@ -12,8 +12,9 @@ import {
   Toggle,
   ToggleGroup,
 } from "glowyx-ui";
-import { chipClass, swatchClass, swatchRingClass, swatchToggleClass } from "../chosen";
+import { swatchClass, swatchRingClass, swatchToggleClass } from "../chosen";
 import { ColorField } from "../color-field";
+import { wear } from "../looks";
 import {
   type Art,
   cssColor,
@@ -56,11 +57,7 @@ export function StyleSwitch({
       className={`grid w-full grid-cols-[repeat(auto-fit,minmax(3.15rem,1fr))] gap-1 ${className ?? ""}`}
     >
       {iconStyles.map((style) => (
-        <Toggle
-          key={style}
-          value={style}
-          className={`${chipClass} h-14 min-w-0 flex-col gap-1 rounded-md px-0 text-[0.6875rem] sm:text-xs`}
-        >
+        <Toggle key={style} {...wear("look-icon-style")} value={style}>
           {arts ? (
             <svg
               viewBox="0 0 24 24"

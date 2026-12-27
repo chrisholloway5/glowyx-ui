@@ -122,6 +122,21 @@ export const looks = {
     variant: "outline",
     className: "h-auto min-h-10 max-w-full self-start whitespace-normal py-2",
   },
+  /** On the page of a font: the field for the visitor's own words, and one of its weights, or its italics. */
+  "look-words": { part: "Input", size: "lg", className: "text-lg" },
+  "look-weight": { part: "Toggle", variant: "outline", size: "sm", className: chipClass },
+  /** Sets the site in a font. */
+  "look-use-fonts": {
+    part: "Button",
+    variant: "outline",
+    size: "sm",
+    className: "shrink-0 gap-1.5",
+  },
+  /** One of the styles of an icon, under its drawing. */
+  "look-icon-style": {
+    part: "Toggle",
+    className: `${chipClass} h-14 min-w-0 flex-col gap-1 rounded-md px-0 text-[0.6875rem] sm:text-xs`,
+  },
   /** Puts a theme on the site: one on the card of each theme, in that theme's colours. */
   "look-use-theme": { part: "Button", className: "gap-1.5" },
 } as const satisfies Readonly<Record<string, Look>>;
