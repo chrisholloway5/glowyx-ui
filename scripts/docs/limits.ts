@@ -132,7 +132,6 @@ export const exceptions: Readonly<
     why: "A whole menu of twenty dishes, all there without scripts, each with a button of its own. Gzipped it is as light as others.",
   },
   "/blocks/food-checkout/": {
-    script: 368 * kB,
     html: 175 * kB,
     why: "A whole order: where, when, a tip and how to pay, each with its fields, and what it comes to beside them. The sheet of a phone comes with the first press on a row, and the field for a tip of one's own with its chip.",
   },
@@ -418,6 +417,10 @@ export const exceptions: Readonly<
   "/docs/components/event-form/": {
     script: 440 * kB,
     why: "Two date pickers, the times of a day, all time zones, the editor of a repeat and a dialog.",
+  },
+  "/docs/components/rich-text-editor/": {
+    script: 470 * kB,
+    why: "The editor and the engine that it is built on: 118 kB in one file, which all its examples share and no other page has.",
   },
   "/docs/components/locator-map/": {
     gz: 104 * kB,
