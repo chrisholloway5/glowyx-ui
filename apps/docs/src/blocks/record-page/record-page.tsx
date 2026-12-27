@@ -64,10 +64,10 @@ import {
   type State,
 } from "./record-page-data";
 import { FactGroup } from "./record-page-facts";
-import { inTime, ownWords, useLoaded, useReturn } from "./record-page-load";
+import { heard, inTime, ownWords, useLoaded, useReturn } from "./record-page-load";
 import { Missing, missingTitle } from "./record-page-missing";
 import { History, Overview, Papers, Services } from "./record-page-parts";
-import { sampleFound, sampleId, sampleServer } from "./record-page-sample";
+import { sampleFound, sampleId, sampleNote, sampleServer } from "./record-page-sample";
 
 const tabs = ["overview", "services", "papers", "history"] as const;
 const fields = { tab: addressField.choice(tabs, "overview") };
@@ -196,8 +196,11 @@ function OneRecord({
     const { save } = server;
     if (!save) return false;
     try {
-      const answer = await inTurn(() =>
-        inTime(save(recordId, change, Math.max(before.version, latest.current))),
+      const answer = heard(
+        await inTurn(() =>
+          inTime(save(recordId, change, Math.max(before.version, latest.current))),
+        ),
+        labels.refused,
       );
       keep(answer.record);
       return answer.isSaved;
@@ -211,7 +214,7 @@ function OneRecord({
     setIsBusy(to);
     try {
       const { move: ask } = server;
-      keep(await inTurn(() => inTime(ask(recordId, to))));
+      keep(heard(await inTurn(() => inTime(ask(recordId, to))), labels.refused));
     } catch (error) {
       setNotice(ownWords(error) ?? labels.notMoved);
     }
@@ -234,6 +237,9 @@ function OneRecord({
     ),
   };
   const Heading = `h${headingLevel}` as "h1";
+  const note = changed && !ownServer && (
+    <p className="text-muted-foreground text-sm print:hidden">{sampleNote}</p>
+  );
 
   if (found && "missing" in found) {
     return (
@@ -256,6 +262,7 @@ function OneRecord({
             </Link>
           )}
         </Missing>
+        {note}
       </section>
     );
   }
@@ -404,6 +411,7 @@ function OneRecord({
         {copyStatus === "copied" && <InlineMessage tone="success">{labels.copied}</InlineMessage>}
         {copyStatus === "failed" && <InlineMessage tone="error">{labels.notCopied}</InlineMessage>}
       </div>
+      {note}
       {notice && (
         <Alert variant="error" size="sm">
           <AlertDescription>{notice}</AlertDescription>
@@ -426,7 +434,7 @@ function OneRecord({
       )}
       {state !== "running" && (
         <Alert variant={state === "out" ? "warning" : "info"} size="sm">
-          <AlertDescription>
+          <AlertDescription suppressHydrationWarning>
             {state === "out"
               ? labels.isOut(day(since?.day ?? ""))
               : labels.isArchived(day(since?.day ?? ""))}
@@ -500,7 +508,9 @@ function OneRecord({
         labels={{ failed: labels.notRemoved }}
         onConfirm={async () => {
           try {
-            await inTurn(() => inTime(server.remove?.(recordId) ?? Promise.reject()));
+            const { remove } = server;
+            if (!remove) return;
+            heard(await inTurn(() => inTime(remove(recordId))), labels.refused);
           } catch (error) {
             throw new Error(ownWords(error) ?? labels.notRemoved, { cause: error });
           }

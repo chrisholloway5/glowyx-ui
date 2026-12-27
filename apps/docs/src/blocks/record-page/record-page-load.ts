@@ -1,5 +1,6 @@
 import { useStableCallback } from "glowyx-ui";
 import { useEffect, useState } from "react";
+import type { Refused } from "./record-page-data";
 
 /** After so long, in milliseconds, it stops waiting. */
 const PATIENCE = 30_000;
@@ -11,6 +12,13 @@ export function inTime<T>(answer: Promise<T>): Promise<T> {
     timer = setTimeout(() => reject(new TypeError("No answer")), PATIENCE);
   });
   return Promise.race([answer, late]).finally(() => clearTimeout(timer));
+}
+
+/** A no that a server returns is as good as one that it throws: to take it for a yes would be a lie. */
+export function heard<Answer>(answer: Answer | Refused, otherwise: string): Answer {
+  if (typeof answer !== "object" || answer === null || !("ok" in answer)) return answer as Answer;
+  if (answer.ok === false) throw new Error((answer as Refused).message || otherwise);
+  return answer as Answer;
 }
 
 /** The message of an error that your server gave a reason for, and not of one that the network has. */

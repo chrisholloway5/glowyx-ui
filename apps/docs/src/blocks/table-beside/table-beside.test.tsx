@@ -6,7 +6,7 @@ import { testSectionContract } from "../../../../../packages/ui/test/section-con
 import { TableBeside, type TableBesideProps } from "./table-beside";
 import * as data from "./table-beside-data";
 import { readRate } from "./table-beside-record";
-import { sampleFirst, sampleServer } from "./table-beside-sample";
+import { sampleFirst, sampleNote, sampleServer } from "./table-beside-sample";
 
 const usual: data.ListQuery = {
   search: "",
@@ -317,6 +317,19 @@ describe("changing a record", () => {
     expect(await screen.findByText("This tool is locked for the stocktaking.")).toBeTruthy();
   });
 
+  it("takes a no that is returned for a no", async () => {
+    const own = server();
+    draw({ server: own });
+    await choose(103);
+    await panelOf(103);
+    own.save.mockResolvedValueOnce({ ok: false, message: "It is on a lorry just now." });
+    await press(data.states.free.actions[0]?.label ?? "");
+    expect(await screen.findByText("It is on a lorry just now.")).toBeTruthy();
+    own.save.mockResolvedValueOnce({ ok: false });
+    await press(data.states.free.actions[0]?.label ?? "");
+    expect(await screen.findByText(data.labels.refused)).toBeTruthy();
+  });
+
   it("says over the list what was not saved once another record is open", async () => {
     const own = server();
     const slow = later<{ record: data.Tool; isSaved: boolean }>();
@@ -380,10 +393,31 @@ describe("who may see and change what", () => {
   });
 });
 
+it("says of the sample that it keeps nothing", async () => {
+  draw({});
+  await userEvent.click((await screen.findAllByRole("link"))[0] as HTMLElement);
+  const [action] = await screen.findAllByRole(
+    "button",
+    {
+      name: new RegExp(
+        Object.values(data.states)
+          .flatMap(({ actions }) => actions.map(({ label }) => `^${label}$`))
+          .join("|"),
+      ),
+    },
+    { timeout: 5_000 },
+  );
+  expect(screen.queryByText(sampleNote)).toBeNull();
+  await userEvent.click(action as HTMLElement);
+  expect(await screen.findByText(sampleNote, {}, { timeout: 5_000 })).toBeTruthy();
+});
+
 it("changes only the copy in the page while it is a sample", async () => {
-  const { record } = (await sampleServer.save?.("T-101", { note: "Mind the plug" }, 1)) ?? {};
-  expect(record?.more?.note).toBe("Mind the plug");
+  const first = await sampleServer.save?.("T-101", { note: "Mind the plug" }, 1);
+  expect(first).toMatchObject({ record: { more: { note: "Mind the plug" } } });
   // The same field from an older version is refused, and another one isn’t.
-  expect((await sampleServer.save?.("T-101", { note: "Other" }, 1))?.isSaved).toBe(false);
-  expect((await sampleServer.save?.("T-101", { rate: 30 }, 1))?.isSaved).toBe(true);
+  expect(await sampleServer.save?.("T-101", { note: "Other" }, 1)).toMatchObject({
+    isSaved: false,
+  });
+  expect(await sampleServer.save?.("T-101", { rate: 30 }, 1)).toMatchObject({ isSaved: true });
 });

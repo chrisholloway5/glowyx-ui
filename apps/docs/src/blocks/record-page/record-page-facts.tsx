@@ -119,9 +119,16 @@ export function FactGroup({
     if (changes.length === 0) return close();
     setProblem(undefined);
     setIsSaving(true);
+    const sent = Object.fromEntries(changes);
     try {
-      if (await onSave(Object.fromEntries(changes))) {
-        close();
+      if (await onSave(sent)) {
+        // What somebody has written on the way isn't saved: it stays open with that.
+        setForm((last) =>
+          last && group.facts.some(({ id }) => last.texts[id] !== form?.texts[id])
+            ? { ...last, before: { ...last.before, ...sent } }
+            : undefined,
+        );
+        setIsTaken(false);
         setIsSaved(true);
       } else setIsTaken(true);
     } catch (error) {
@@ -212,7 +219,7 @@ export function FactGroup({
                 }
               />
               {isTaken && theirs !== form.before[fact.id] && (
-                <FieldDescription>
+                <FieldDescription suppressHydrationWarning>
                   {labels.takenNow(readable(fact, theirs, { locale, currency }) ?? labels.nothing)}
                 </FieldDescription>
               )}
@@ -264,9 +271,9 @@ function Value({
   if (fact.unit)
     return (
       // They stay in this order on a page that is read from the right.
-      <bdi>
+      <bdi suppressHydrationWarning>
         {children} {fact.unit}
       </bdi>
     );
-  return children;
+  return <span suppressHydrationWarning>{children}</span>;
 }

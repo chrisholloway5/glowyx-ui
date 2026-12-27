@@ -88,7 +88,7 @@ import {
   text,
 } from "./table-screen-data";
 import { useList } from "./table-screen-load";
-import { sampleFirst, sampleServer } from "./table-screen-sample";
+import { sampleFirst, sampleNote, sampleServer } from "./table-screen-sample";
 
 const sizes = ["sm", "md", "lg"] as const;
 type Size = (typeof sizes)[number];
@@ -270,6 +270,7 @@ export function TableScreen({
     onSettled,
     notCounted: labels.notCounted,
     noneLeft: labels.ask.none,
+    refused: labels.refused,
   });
 
   const targetOf = (ids: readonly string[]): Target => ({
@@ -356,7 +357,7 @@ export function TableScreen({
       <PageHeader>
         <PageHeaderTitle render={<Heading />}>{title}</PageHeaderTitle>
         {/* As high while nobody knows the number. */}
-        <PageHeaderDescription className="tabular-nums">
+        <PageHeaderDescription className="tabular-nums" suppressHydrationWarning>
           {answer ? labels.count(write(answer.count), answer.count === 1) : "\u00a0"}
         </PageHeaderDescription>
         {newHref !== null && (
@@ -475,7 +476,14 @@ export function TableScreen({
           }
         />
         <div className="pointer-events-none sticky bottom-[calc(var(--glowyx-inset-bottom,0px)+env(safe-area-inset-bottom)+1rem)] z-20 flex flex-col items-center gap-2 empty:hidden print:hidden">
-          <ChangeStrip change={change} labels={labels} states={states} write={write} list={frame} />
+          <ChangeStrip
+            change={change}
+            labels={labels}
+            states={states}
+            write={write}
+            list={frame}
+            note={ownServer ? undefined : sampleNote}
+          />
           {mayChange && (
             <DataTableBulkBar
               table={table}

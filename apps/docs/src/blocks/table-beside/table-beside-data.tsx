@@ -50,6 +50,13 @@ export interface ListAnswer {
   counts?: Readonly<Record<string, Readonly<Record<string, number>>>>;
 }
 
+/** What a server may answer with in place of doing it, as to the forms of this library. */
+export interface Refused {
+  ok: false;
+  /** Why. Without it the section says it in words of its own. */
+  message?: string | undefined;
+}
+
 export interface ToolServer {
   /** One page of what matches. */
   find: (query: ListQuery, options: { signal: AbortSignal }) => Promise<ListAnswer>;
@@ -64,7 +71,7 @@ export interface ToolServer {
     id: string,
     change: ToolChange,
     version: number,
-  ) => Promise<{ record: Tool; isSaved: boolean }>;
+  ) => Promise<{ record: Tool; isSaved: boolean } | Refused>;
 }
 
 /** The language of the page, for its numbers and days. */
@@ -153,6 +160,7 @@ export const labels = {
   takenState: (now: string) => `Somebody else was faster. It is now: ${now}`,
   notSaved: "No answer came back, so it isn’t clear whether this was saved. Try again.",
   /** When the panel shows another record by then. */
+  refused: "This was refused. Nothing was changed.",
   notSavedElsewhere: (name: string) => `A change to ${name} was not saved.`,
   show: "Show it",
   dismiss: "Close this message",

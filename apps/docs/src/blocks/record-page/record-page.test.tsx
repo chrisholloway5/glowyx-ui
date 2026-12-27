@@ -6,7 +6,7 @@ import { testSectionContract } from "../../../../../packages/ui/test/section-con
 import { RecordPage, type RecordPageProps } from "./record-page";
 import * as data from "./record-page-data";
 import { readable, written } from "./record-page-facts";
-import { sampleFound, sampleServer } from "./record-page-sample";
+import { sampleFound, sampleNote, sampleServer } from "./record-page-sample";
 
 const { labels } = data;
 const sample = (sampleFound() as { record: data.Machine }).record;
@@ -327,6 +327,42 @@ describe("changing its facts", () => {
     );
   });
 
+  it("keeps what is written while it saves, and sends that with the next press", async () => {
+    const own = server();
+    let answer = () => {};
+    const usual = own.save.getMockImplementation();
+    own.save.mockImplementationOnce(async (...asked) => {
+      await new Promise<void>((done) => {
+        answer = done;
+      });
+      return (await usual?.(...asked)) as { record: data.Machine; isSaved: boolean };
+    });
+    await draw({ server: own });
+    await press(labels.changeGroup("Service contract"));
+    await change("Contract", "NC-2292");
+    await press(labels.save);
+    await userEvent.type(within(contract()).getByLabelText("Contract"), "-b");
+    await act(async () => answer());
+    const box = within(contract()).getByLabelText("Contract") as HTMLInputElement;
+    expect(box.value).toBe("NC-2292-b");
+    await press(labels.save);
+    expect(own.save).toHaveBeenLastCalledWith(
+      "C-14",
+      { contract: "NC-2292-b" },
+      sample.version + 1,
+    );
+    await waitFor(() => expect(within(contract()).queryByLabelText("Contract")).toBeNull());
+    expect(within(contract()).getByText("NC-2292-b")).toBeTruthy();
+    expect(screen.queryByText(sampleNote)).toBeNull();
+  });
+
+  it("says of the sample that it keeps nothing", async () => {
+    await draw({});
+    expect(screen.queryByText(sampleNote)).toBeNull();
+    await doIt(labels.takeOut);
+    expect(await screen.findByText(sampleNote, {}, { timeout: 5_000 })).toBeTruthy();
+  });
+
   it("keeps a form that is open on another tab, and asks before a link leads away", async () => {
     await draw({ server: server() });
     await press(labels.changeGroup("Service contract"));
@@ -382,6 +418,27 @@ describe("what can be done with it", () => {
     expect(await screen.findByText(labels.notMoved)).toBeTruthy();
     await press(labels.dismiss);
     expect(screen.queryByText(labels.notMoved)).toBeNull();
+  });
+
+  it("takes a no that is returned for a no", async () => {
+    const own = server();
+    await draw({ server: own });
+    own.move.mockResolvedValueOnce({ ok: false, message: "The night shift needs it." });
+    await doIt(labels.takeOut);
+    expect(await screen.findByText("The night shift needs it.")).toBeTruthy();
+    await press(labels.dismiss);
+    own.remove.mockResolvedValueOnce({ ok: false });
+    await doIt(labels.remove);
+    const asked = await screen.findByRole("alertdialog");
+    await userEvent.click(within(asked).getByRole("button", { name: labels.removeAction }));
+    expect(await within(asked).findByText(labels.refused)).toBeTruthy();
+    expect(screen.queryByText(labels.deleted("C-14"))).toBeNull();
+    await userEvent.click(within(asked).getByRole("button", { name: labels.cancel }));
+    await press(labels.changeGroup("Service contract"));
+    await change("Contract", "NC-2292");
+    own.save.mockResolvedValueOnce({ ok: false, message: "There is no such contract." });
+    await press(labels.save);
+    expect(await screen.findByText("There is no such contract.")).toBeTruthy();
   });
 
   it("names what is deleted with it, and moves the focus to what then stands there", async () => {

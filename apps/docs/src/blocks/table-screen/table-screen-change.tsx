@@ -9,6 +9,7 @@ import type {
   Outcome,
   labels as ourLabels,
   states as ourStates,
+  Refused,
   Target,
 } from "./table-screen-data";
 
@@ -31,6 +32,13 @@ interface Question {
   change: ListChange;
 }
 
+/** A no that a server returns is as good as one that it throws: to take it for a yes would be a lie. */
+function heard<Answer>(answer: Answer | Refused, otherwise: string): Answer {
+  if (typeof answer !== "object" || answer === null || !("ok" in answer)) return answer as Answer;
+  if (answer.ok === false) throw new Error((answer as Refused).message || otherwise);
+  return answer as Answer;
+}
+
 /** What an error of yours says. One of the browser's says only that no answer came. */
 const sayOf = (error: unknown) =>
   error instanceof Error && error.name === "Error" && error.message ? error.message : undefined;
@@ -42,6 +50,7 @@ export function useChange({
   onSettled,
   notCounted,
   noneLeft,
+  refused,
 }: {
   server: ListServer;
   /** Whether the list still shows this query. */
@@ -50,6 +59,8 @@ export function useChange({
   onSettled: (target?: Target, outcome?: Outcome) => void;
   notCounted: string;
   noneLeft: string;
+  /** For a no without a reason. */
+  refused: string;
 }) {
   const [phase, setPhase] = useState<Phase>();
   const [question, setQuestion] = useState<Question>();
@@ -65,7 +76,7 @@ export function useChange({
     if (!server.change) return;
     setPhase({ at: "working", count });
     try {
-      const outcome = await server.change(target, change);
+      const outcome = heard(await server.change(target, change), refused);
       setPhase({ at: "done", change, outcome });
       onSettled(target, outcome);
     } catch (error) {
@@ -102,10 +113,12 @@ export function useChange({
 
   async function undo() {
     if (phase?.at !== "done" || !phase.outcome.undo) return;
-    const { change, outcome } = phase;
+    const { change } = phase;
+    const { undo } = phase.outcome;
     setPhase({ at: "undoing" });
     try {
-      setPhase({ at: "undone", change, outcome: (await outcome.undo?.()) ?? { done: 0 } });
+      const undone = heard(await undo(), refused);
+      setPhase({ at: "undone", change, outcome: undone });
       onSettled();
     } catch (error) {
       fail(error);
@@ -182,7 +195,12 @@ export function ChangeStrip({
   states,
   write,
   list,
-}: ChangeProps & { list: RefObject<HTMLElement | null> }) {
+  note,
+}: ChangeProps & {
+  list: RefObject<HTMLElement | null>;
+  /** Stands below what became of it. */
+  note?: string | undefined;
+}) {
   const { phase, isBusy } = model;
   const box = useRef<HTMLDivElement>(null);
   const { announce, region } = useAnnounce();
@@ -225,6 +243,9 @@ export function ChangeStrip({
           </span>
           <div className="min-w-0 flex-1 py-1.5">
             <p className="wrap-anywhere leading-5">{text}</p>
+            {note && phase.at === "done" && (
+              <p className="mt-1 text-muted-foreground leading-5">{note}</p>
+            )}
             {failed.length > 0 && (
               <ul className="mt-1 text-muted-foreground leading-5">
                 {failed.slice(0, REASONS).map(({ id, reason }) => (

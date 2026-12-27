@@ -157,7 +157,7 @@ export function Paper({
             key={`${day}${what}`}
             className="grid gap-x-6 border-border border-b py-3 @xl/report:grid-cols-[9rem_minmax(0,1fr)_auto] print:break-inside-avoid print:grid-cols-[9rem_minmax(0,1fr)_auto]"
           >
-            <time dateTime={day} className="text-muted-foreground">
+            <time dateTime={day} className="text-muted-foreground" suppressHydrationWarning>
               {write.day(day)}
             </time>
             <span className="wrap-anywhere min-w-0">{what}</span>
@@ -178,12 +178,14 @@ export function Paper({
         >
           {title}
         </Title>
-        <p className="mt-3 text-pretty text-muted-foreground">
+        <p className="mt-3 text-pretty text-muted-foreground" suppressHydrationWarning>
           {labels.span(write.day(report.from), write.day(report.to))}
         </p>
         <p className="mt-1 flex flex-wrap items-center gap-x-3 text-muted-foreground text-sm/6">
           {report.isDraft && <Status tone="warning">{labels.draft}</Status>}
-          {labels.version(report.version, write.day(report.made), report.by)}
+          <span suppressHydrationWarning>
+            {labels.version(report.version, write.day(report.made), report.by)}
+          </span>
         </p>
         {report.change && (
           <p className="text-pretty text-muted-foreground text-sm/6">
@@ -213,7 +215,11 @@ export function Paper({
           {[said[id], ...(words[id] ?? [])].map(
             (text) =>
               text && (
-                <p key={text} className="mt-3 text-pretty print:orphans-3 print:widows-3">
+                <p
+                  key={text}
+                  className="mt-3 text-pretty print:orphans-3 print:widows-3"
+                  suppressHydrationWarning
+                >
                   {text}
                 </p>
               ),

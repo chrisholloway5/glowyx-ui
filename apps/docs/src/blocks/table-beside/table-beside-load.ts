@@ -1,6 +1,6 @@
 import { useStableCallback } from "glowyx-ui";
 import { useEffect, useState } from "react";
-import type { ListAnswer, ListQuery, ToolServer } from "./table-beside-data";
+import type { ListAnswer, ListQuery, Refused, ToolServer } from "./table-beside-data";
 
 /** After so long, in milliseconds, the list says that it takes longer than usual. */
 const SLOW = 6_000;
@@ -8,6 +8,13 @@ const SLOW = 6_000;
 const PATIENCE = 30_000;
 /** Whoever comes back to the window after so long gets the list anew: others have gone on working. */
 const FRESH = 30_000;
+
+/** A no that a server returns is as good as one that it throws: to take it for a yes would be a lie. */
+export function heard<Answer>(answer: Answer | Refused, otherwise: string): Answer {
+  if (typeof answer !== "object" || answer === null || !("ok" in answer)) return answer as Answer;
+  if (answer.ok === false) throw new Error((answer as Refused).message || otherwise);
+  return answer as Answer;
+}
 
 interface Settled {
   answer: ListAnswer | undefined;

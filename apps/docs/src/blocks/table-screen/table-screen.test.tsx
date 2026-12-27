@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
 import { type Changing, TableScreen, type TableScreenProps } from "./table-screen";
 import * as data from "./table-screen-data";
-import { sampleFirst, sampleServer } from "./table-screen-sample";
+import { sampleFirst, sampleNote, sampleServer } from "./table-screen-sample";
 
 const usual: data.ListQuery = {
   search: "",
@@ -329,6 +329,25 @@ describe("a change", () => {
     await waitFor(() => expect(mine.find.mock.calls.length).toBeGreaterThan(asked));
   });
 
+  it("takes a no that is returned for a no, of the change and of its undoing", async () => {
+    const change = vi
+      .fn<NonNullable<data.ListServer["change"]>>()
+      .mockResolvedValueOnce({ ok: false, message: "The yard is closed." })
+      .mockResolvedValueOnce({ ok: false })
+      .mockResolvedValueOnce({ done: 1, undo: async () => ({ ok: false, message: "Too late." }) });
+    draw({ server: { ...server(rows(5)), change } });
+    await waitFor(() => expect(ids()).toHaveLength(5));
+    await tick("D-1");
+    await press("Delete");
+    expect(await screen.findByText("The yard is closed.")).toBeTruthy();
+    expect(isTicked("D-1")).toBe(true);
+    await press("Delete");
+    expect(await screen.findByText(data.labels.refused)).toBeTruthy();
+    await press("Delete");
+    await press("Undo");
+    expect(await screen.findByText("Too late.")).toBeTruthy();
+  });
+
   it("offers nothing to somebody who may only read", async () => {
     const { find } = server(rows(3));
     draw({ server: { find }, newHref: null });
@@ -393,17 +412,27 @@ describe("the sample", () => {
     const versions = { [one.id]: one.version, [other.id]: other.version };
     const target = { ids: [one.id, other.id], versions };
     const first = await change(target, { kind: "state", state: "loading" });
-    expect(first.done).toBe(2);
+    expect(first).toMatchObject({ done: 2 });
     // With the versions from before, as somebody at another desk still has them.
     const second = await change(target, { kind: "state", state: "failed" });
     expect(second).toMatchObject({ done: 0, failed: [{ id: one.id }, { id: other.id }] });
     const now = { ids: [one.id], versions: { [one.id]: one.version + 1 } };
     await change(now, { kind: "state", state: "delivered" });
-    expect(await first.undo?.()).toMatchObject({ done: 1, failed: [{ id: one.id }] });
+    const undone = "undo" in first ? await first.undo?.() : undefined;
+    expect(undone).toMatchObject({ done: 1, failed: [{ id: one.id }] });
   });
 
   it("refuses more than were agreed to", async () => {
     const query = { search: "", filters: [] };
     await expect(change({ query, count: 10 }, { kind: "delete" })).rejects.toThrow("More of them");
+  });
+
+  it("says that it keeps nothing", async () => {
+    draw({});
+    await userEvent.click(
+      (await screen.findAllByRole("button", { name: /^Actions for/ }))[0] as HTMLElement,
+    );
+    await userEvent.click(await screen.findByRole("menuitem", { name: "Delete" }));
+    expect(await screen.findByText(sampleNote, {}, { timeout: 5_000 })).toBeTruthy();
   });
 });

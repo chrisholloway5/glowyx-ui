@@ -274,7 +274,7 @@ export function ReportPage({
               <MissingIcon missing={missing.missing} />
             </EmptyStateMedia>
             <EmptyStateTitle render={<Heading />}>{missingTitle}</EmptyStateTitle>
-            <EmptyStateDescription>
+            <EmptyStateDescription suppressHydrationWarning>
               {missing.missing === "later" && missing.day
                 ? labels.laterDay(write.day(missing.day))
                 : labels[`${missing.missing}Text`]}

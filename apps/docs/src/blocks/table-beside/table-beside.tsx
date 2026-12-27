@@ -57,9 +57,9 @@ import {
   type ToolServer,
   text,
 } from "./table-beside-data";
-import { useList } from "./table-beside-load";
+import { heard, useList } from "./table-beside-load";
 import { ToolRecord } from "./table-beside-record";
-import { sampleFirst, sampleServer } from "./table-beside-sample";
+import { sampleFirst, sampleNote, sampleServer } from "./table-beside-sample";
 
 const none: readonly Tool[] = [];
 const noIds: readonly string[] = [];
@@ -244,8 +244,9 @@ export function TableBeside({
     const own = (async () => {
       await before.catch(() => {});
       const version = Math.max(tool.version, versions.current.get(tool.id) ?? 0);
-      const { record, isSaved } = await inTime(
-        server.save?.(tool.id, change, version) ?? Promise.reject(),
+      const { record, isSaved } = heard(
+        await inTime(server.save?.(tool.id, change, version) ?? Promise.reject()),
+        labels.refused,
       );
       versions.current.set(record.id, record.version);
       setSaved((last) => ({ ...last, [record.id]: record }));
@@ -284,7 +285,7 @@ export function TableBeside({
     >
       <PageHeader>
         <PageHeaderTitle render={<Heading />}>{title}</PageHeaderTitle>
-        <PageHeaderDescription className="tabular-nums">
+        <PageHeaderDescription className="tabular-nums" suppressHydrationWarning>
           {answer ? labels.count(numbers.format(answer.count), answer.count === 1) : "\u00a0"}
         </PageHeaderDescription>
       </PageHeader>
@@ -407,6 +408,7 @@ export function TableBeside({
               labels={labels}
               states={states}
               withheld={withheld}
+              note={ownServer || !saved[tool.id] ? undefined : sampleNote}
               onSave={server.save && save}
               onWriting={(field, isWriting) =>
                 setWriting((last) => [

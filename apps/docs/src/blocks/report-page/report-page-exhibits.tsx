@@ -47,7 +47,7 @@ function Exhibit({ number, title, file, labels, className, children }: ExhibitPr
   return (
     <div className={cn("mt-6 flex min-w-0 flex-col gap-3 print:mt-4 print:block", className)}>
       <div className="flex min-h-8 items-center justify-between gap-x-4 print:break-after-avoid">
-        <p id={id} className="wrap-anywhere min-w-0 font-medium text-sm">
+        <p id={id} className="wrap-anywhere min-w-0 font-medium text-sm" suppressHydrationWarning>
           {number} {title}
         </p>
         {file && (
@@ -196,9 +196,15 @@ export function MoneyTable({
     );
   const cells = ({ now, before }: Pick<Amount, "now" | "before">) => (
     <>
-      <TableCell numeric>{write.money(now)}</TableCell>
-      <TableCell numeric>{write.money(before)}</TableCell>
-      <TableCell numeric>{write.difference(now - before)}</TableCell>
+      <TableCell numeric suppressHydrationWarning>
+        {write.money(now)}
+      </TableCell>
+      <TableCell numeric suppressHydrationWarning>
+        {write.money(before)}
+      </TableCell>
+      <TableCell numeric suppressHydrationWarning>
+        {write.difference(now - before)}
+      </TableCell>
     </>
   );
   return (
@@ -300,7 +306,9 @@ export function RepairsTable({
             {repairs.map(({ id: repair, day, what, place, by, cost }) => (
               <TableRow key={repair} className="align-top print:break-inside-avoid">
                 <TableCell className="whitespace-nowrap align-top">
-                  <time dateTime={day}>{write.shortDay(day)}</time>
+                  <time dateTime={day} suppressHydrationWarning>
+                    {write.shortDay(day)}
+                  </time>
                 </TableCell>
                 <TableCell className="wrap-anywhere min-w-32 align-top">
                   {what}
@@ -312,7 +320,7 @@ export function RepairsTable({
                 <TableCell className={cn("align-top", wide)}>{place}</TableCell>
                 <TableCell className={cn("align-top", wide)}>{by}</TableCell>
                 {total !== undefined && (
-                  <TableCell numeric className="align-top">
+                  <TableCell numeric className="align-top" suppressHydrationWarning>
                     {cost === undefined ? null : write.money(cost)}
                   </TableCell>
                 )}
@@ -328,7 +336,9 @@ export function RepairsTable({
                 </TableHead>
                 <TableCell className={wide} />
                 <TableCell className={wide} />
-                <TableCell numeric>{write.money(total)}</TableCell>
+                <TableCell numeric suppressHydrationWarning>
+                  {write.money(total)}
+                </TableCell>
               </TableRow>
             </TableFooter>
           )}

@@ -91,6 +91,13 @@ interface Asked {
   /** Ends a request whose answer nobody needs any more. */
   signal: AbortSignal;
 }
+/** What a server may answer with in place of doing it, as to the forms of this library. */
+export interface Refused {
+  ok: false;
+  /** Why. Without it the section says it in words of its own. */
+  message?: string | undefined;
+}
+
 export interface RecordServer {
   open: (id: string, asked: Asked) => Promise<Found>;
   /** The hours of each month, the oldest first. */
@@ -111,11 +118,11 @@ export interface RecordServer {
     id: string,
     change: Partial<Facts>,
     version: number,
-  ) => Promise<{ record: Machine; isSaved: boolean }>;
+  ) => Promise<{ record: Machine; isSaved: boolean } | Refused>;
   /** Takes it out of service, puts it back, or into the archive. Without it there is no such button. */
-  move?: (id: string, to: State) => Promise<Machine>;
-  /** Without it there is no button to delete. */
-  remove?: (id: string) => Promise<void>;
+  move?: (id: string, to: State) => Promise<Machine | Refused>;
+  /** Without it there is no button to delete. It rejects, or answers with a `Refused`, when that may not be. */
+  remove?: (id: string) => Promise<unknown>;
 }
 
 /** The language of the page, for its numbers and days. */
@@ -206,6 +213,7 @@ export const labels = {
   papers: (count: string, one: boolean) => (one ? "1 paper" : `${count} papers`),
   removeAction: "Delete",
   cancel: "Cancel",
+  refused: "This was refused. Nothing was changed.",
   notRemoved: "No answer came back, so it isn’t clear whether it was deleted. Try again.",
   notMoved: "No answer came back, so it isn’t clear whether this was done. Load the page again.",
   dismiss: "Close this message",

@@ -61,7 +61,7 @@ export function Missing({
       >
         {missingTitle(missing, recordId, labels)}
       </EmptyStateTitle>
-      <EmptyStateDescription>{texts[missing]}</EmptyStateDescription>
+      <EmptyStateDescription suppressHydrationWarning>{texts[missing]}</EmptyStateDescription>
       <EmptyStateActions>{children}</EmptyStateActions>
     </EmptyState>
   );

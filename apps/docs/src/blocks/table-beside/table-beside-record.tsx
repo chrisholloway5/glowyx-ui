@@ -28,6 +28,8 @@ export interface ToolRecordProps {
   labels: typeof ourLabels;
   states: typeof ourStates;
   withheld: readonly string[];
+  /** Stands at the end. */
+  note: string | undefined;
   /** Saves a change. Rejects with an error whose message says what is wrong. Left out, it can only be read. */
   onSave: ((tool: Tool, change: ToolChange) => Promise<void>) | undefined;
   /** Whether a field is open with something in it that isn't saved. */
@@ -51,6 +53,7 @@ export function ToolRecord({
   labels,
   states,
   withheld,
+  note,
   onSave,
   onWriting,
   headingLevel,
@@ -104,7 +107,9 @@ export function ToolRecord({
         validate={(text) => (readRate(text) === undefined ? labels.needRate : undefined)}
       >
         {/* A price to read, and a plain number to write. */}
-        <InlineEditPreview>{(text) => price(readRate(text) ?? tool.rate)}</InlineEditPreview>
+        <InlineEditPreview suppressHydrationWarning>
+          {(text) => price(readRate(text) ?? tool.rate)}
+        </InlineEditPreview>
         <InlineEditInput inputMode="decimal" />
       </InlineEdit>,
     ],
@@ -122,7 +127,7 @@ export function ToolRecord({
             value && !withheld.includes(id) ? (
               <DescriptionItem key={id}>
                 <DescriptionTerm>{term}</DescriptionTerm>
-                <DescriptionValue>{value}</DescriptionValue>
+                <DescriptionValue suppressHydrationWarning>{value}</DescriptionValue>
               </DescriptionItem>
             ) : (
               []
@@ -146,7 +151,7 @@ export function ToolRecord({
                   {more.hires.map(({ id, who, from, to }) => (
                     <li key={id} className="flex flex-wrap justify-between gap-x-4 py-1.5">
                       <span className="wrap-anywhere min-w-0">{who}</span>
-                      <span className="text-muted-foreground tabular-nums">
+                      <span className="text-muted-foreground tabular-nums" suppressHydrationWarning>
                         {labels.hire(date(from), date(to))}
                       </span>
                     </li>
@@ -169,6 +174,7 @@ export function ToolRecord({
             </Part>
           </>
         )}
+        {note && <p className="text-muted-foreground text-sm print:hidden">{note}</p>}
       </RecordPanelBody>
       {onSave && (
         <RecordPanelFooter className="print:hidden">

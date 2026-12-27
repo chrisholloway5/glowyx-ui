@@ -50,20 +50,27 @@ export type Target =
 
 export type ListChange = { kind: "state"; state: State } | { kind: "delete" };
 
+/** What a server may answer with in place of doing it, as to the forms of this library. */
+export interface Refused {
+  ok: false;
+  /** Why. Without it the section says it in words of its own. */
+  message?: string | undefined;
+}
+
 export interface Outcome {
   /** How many were changed. */
   done: number;
   /** Those that weren't, and why. */
   failed?: readonly { id: string; reason: string }[];
   /** Puts the others back as they were. Left out, there is no Undo. */
-  undo?: () => Promise<Outcome>;
+  undo?: () => Promise<Outcome | Refused>;
 }
 
 export interface ListServer {
   /** One page of what matches. */
   find: (query: ListQuery, options: { signal: AbortSignal }) => Promise<ListAnswer>;
   /** Changes or deletes. Left out for people who may only read: nothing can be ticked then. */
-  change?: (target: Target, change: ListChange) => Promise<Outcome>;
+  change?: (target: Target, change: ListChange) => Promise<Outcome | Refused>;
   /** The rows for a file, without pages: all that match, or those with these ids. Left out, there is no Export. */
   all?: (
     query: Omit<ListQuery, "page" | "pageSize">,
@@ -208,6 +215,7 @@ export const labels = {
   undoing: "Putting them back",
   undone: (count: string, one: boolean) =>
     one ? "1 delivery is as before" : `${count} deliveries are as before`,
+  refused: "This was refused. Nothing was changed.",
   silent:
     "No answer came back, so it isn’t clear what was changed. The list is being loaded again.",
   dismiss: "Close this message",

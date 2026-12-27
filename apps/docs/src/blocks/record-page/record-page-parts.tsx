@@ -91,9 +91,11 @@ export function Overview({
                   <span className="font-medium">{what}</span>
                   <span className="flex flex-wrap items-center gap-x-3 text-muted-foreground">
                     {!solved && <Status tone="error">{labels.isOpen}</Status>}
-                    {solved
-                      ? labels.faultSolved(day(since), day(solved))
-                      : labels.faultSince(day(since))}
+                    <span suppressHydrationWarning>
+                      {solved
+                        ? labels.faultSolved(day(since), day(solved))
+                        : labels.faultSince(day(since))}
+                    </span>
                   </span>
                 </li>
               ))}
@@ -105,12 +107,13 @@ export function Overview({
             value={service.hours - service.last}
             max={service.next - service.last}
             tone={left <= 0 ? "error" : "auto"}
+            suppressHydrationWarning
             getAriaValueText={() =>
               left > 0 ? labels.nextIn(write(left)) : labels.isDue(write(-left))
             }
           >
-            <MeterLabel>{labels.nextOn(day(service.day))}</MeterLabel>
-            <MeterValue>
+            <MeterLabel suppressHydrationWarning>{labels.nextOn(day(service.day))}</MeterLabel>
+            <MeterValue suppressHydrationWarning>
               {() => (left > 0 ? labels.nextIn(write(left)) : labels.isDue(write(-left)))}
             </MeterValue>
           </Meter>
@@ -256,11 +259,13 @@ export function Papers({
                   until === null ? (
                     labels.always
                   ) : until < today ? (
-                    <span className="font-medium text-foreground">
+                    <span className="font-medium text-foreground" suppressHydrationWarning>
                       {labels.expired(formatDate(until, { locale }))}
                     </span>
                   ) : (
-                    labels.valid(formatDate(until, { locale }))
+                    <span suppressHydrationWarning>
+                      {labels.valid(formatDate(until, { locale }))}
+                    </span>
                   )
                 }
               />
