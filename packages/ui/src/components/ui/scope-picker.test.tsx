@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef } from "react";
 import { renderToString } from "react-dom/server";
@@ -27,7 +27,6 @@ const nodes: Unit[] = [
 const all: Scope = { include: [{ id: "sales", below: true }], except: [] };
 const view = (props: Partial<ScopePickerOwnProps<Unit>>) => (
   <ScopePicker<Unit>
-    {...({} as Record<never, never>)}
     nodes={nodes}
     getId={(unit) => unit.id}
     getLabel={(unit) => unit.name}
@@ -148,11 +147,30 @@ describe("ScopePicker", () => {
     expect(inScope(last, ["sales", "porto"])).toBe(false);
   });
 
+  it("takes a unit out from the menu key, instead of the browser's own menu", async () => {
+    render(view({ defaultValue: all }));
+    const sales = screen.getByRole("checkbox", { name: "Sales" });
+    expect(fireEvent.keyDown(sales, { key: "ContextMenu" })).toBe(false);
+    await userEvent.click(await screen.findByRole("menuitem", { name: "Take out" }));
+    expect(sentence()).toBe("No unit chosen");
+  });
+
+  it("does nothing while it is disabled", async () => {
+    render(view({ defaultValue: all, disabled: true }));
+    const sales = screen.getByRole("checkbox", { name: "Sales" });
+    expect(sales).toHaveAttribute("aria-disabled", "true");
+    fireEvent.click(sales);
+    expect(fireEvent.keyDown(sales, { key: "ContextMenu" })).toBe(true);
+    expect(screen.queryByRole("menu")).toBeNull();
+    expect(screen.queryByRole("button", { name: "More for Sales" })).toBeNull();
+    expect(sentence()).toBe("Sales and all below");
+  });
+
   it("opens no menu for other keys", async () => {
     const user = userEvent.setup();
     render(view({}));
     screen.getByRole("checkbox", { name: "Sales" }).focus();
-    await user.keyboard("a{F10}");
+    await user.keyboard("a{F10}{Shift>}a{/Shift}");
     expect(screen.queryByRole("menu")).toBeNull();
   });
 
@@ -272,6 +290,7 @@ describe("ScopePicker", () => {
     await userEvent.keyboard(" {Shift>}{F10}{/Shift}");
     expect(onValueChange).not.toHaveBeenCalled();
     expect(screen.queryByRole("menu")).toBeNull();
+    expect(screen.queryByRole("button", { name: "More for Sales" })).toBeNull();
   });
 
   it("draws the ticked unit and what is above it, of five thousand", async () => {
