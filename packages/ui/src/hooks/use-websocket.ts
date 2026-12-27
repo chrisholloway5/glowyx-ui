@@ -3,12 +3,13 @@
 import { useEffect, useInsertionEffect, useState } from "react";
 import { backoffDelay, type RetryOptions } from "../lib/retry.js";
 import { useStore } from "../lib/use-store.js";
+import { useIsomorphicLayoutEffect } from "./use-isomorphic-layout-effect.js";
 
 /**
- * `"idle"` without an address and on a server, `"waiting"` in the pause before the next try, and
- * `"closed"` when no more is tried by itself.
+ * `"idle"` without an address and on a server, `"connecting"` at the first try and `"reconnecting"` at
+ * each later one, `"waiting"` in the pause before it, and `"closed"` when no more is tried by itself.
  */
-export type SocketStatus = "idle" | "connecting" | "open" | "waiting" | "closed";
+export type SocketStatus = "idle" | "connecting" | "open" | "waiting" | "reconnecting" | "closed";
 
 /** What a socket can send. */
 export type SocketData = string | Blob | BufferSource;
@@ -18,10 +19,10 @@ export interface UseWebSocketOptions {
   onMessage: (data: unknown, event: MessageEvent) => void;
   /**
    * Called when it is open. `isReturn` is `true` after a cut: something may have been missed, so ask
-   * the server for it.
+   * the server for it. What you send here goes before what `queue` has kept.
    */
   onOpen?: ((event: Event, isReturn: boolean) => void) | undefined;
-  /** Called when the server or the network has ended it. */
+  /** Called when the browser says that the server or the network has ended it. A missing heartbeat doesn't. */
   onClose?: ((event: CloseEvent) => void) | undefined;
   /** The subprotocols to ask for. */
   protocols?: string | string[] | undefined;
@@ -39,7 +40,10 @@ export interface UseWebSocketOptions {
   heartbeat?: { message: SocketData; every: number; timeout: number } | undefined;
   /** How many messages `send` keeps until it is open. Default `0`. */
   queue?: number | undefined;
-  /** Makes the socket, for a test or one of another kind. Default `new WebSocket(address, protocols)`. */
+  /**
+   * Makes the socket: for a test, for one of another kind, or to set its `binaryType`. Default
+   * `new WebSocket(address, protocols)`.
+   */
   create?: ((address: string) => WebSocket) | undefined;
 }
 
@@ -47,7 +51,10 @@ export interface UseWebSocketReturn {
   status: SocketStatus;
   /** When the next try begins, as `Date.now()` counts, or `null`. */
   retryAt: number | null;
-  /** Sends, or keeps it for later as `queue` allows. `false` when it did neither. */
+  /**
+   * Sends, or keeps it for later as `queue` allows. `false` when it did neither. `true` doesn't mean
+   * that it has arrived.
+   */
   send: (data: SocketData) => boolean;
   /** Tries now, also after `close` and when the server said no. */
   reconnect: () => void;
@@ -75,6 +82,7 @@ function createConnection() {
   /** Each try has a number. What belongs to an older one isn't heard any more. */
   let turn = 0;
   let failures = 0;
+  let isFirst = true;
   let wasOpen = false;
   let isAsleep = false;
   let kept: SocketData[] = [];
@@ -117,16 +125,26 @@ function createConnection() {
   };
 
   const connect = async () => {
-    drop("connecting");
+    drop(isFirst ? "connecting" : "reconnecting");
+    isFirst = false;
+    isAsleep = false;
     const mine = turn;
-    let made: WebSocket;
+    let to: string | null;
     try {
       // Also waits a moment for a plain address, so that StrictMode opens one socket and not two.
-      const to = await (typeof address === "function" ? address() : address);
-      if (mine !== turn || to === null) return;
-      made = options.create?.(to) ?? new WebSocket(to, options.protocols);
+      to = await (typeof address === "function" ? address() : address);
     } catch {
       if (mine === turn) tryLater();
+      return;
+    }
+    if (mine !== turn || to === null) return;
+    let made: WebSocket;
+    try {
+      made = options.create?.(to) ?? new WebSocket(to, options.protocols);
+    } catch (error) {
+      // Not an address, or one that this page may not have. No later try would be better.
+      drop("closed");
+      reportError(error);
       return;
     }
     socket = made;
@@ -137,10 +155,13 @@ function createConnection() {
       held = setTimeout(() => {
         failures = 0;
       }, HELD);
-      for (const data of kept.splice(0)) made.send(data);
       listenForLife();
       say("open");
-      options.onOpen?.(event, isReturn);
+      try {
+        options.onOpen?.(event, isReturn);
+      } finally {
+        if (mine === turn) for (const data of kept.splice(0)) made.send(data);
+      }
     };
     made.onmessage = (event) => {
       if (mine !== turn) return;
@@ -149,9 +170,14 @@ function createConnection() {
     };
     made.onclose = (event) => {
       if (mine !== turn) return;
-      if (options.shouldReconnect?.(event) ?? !isRefusal(event)) tryLater();
-      else drop("closed");
-      options.onClose?.(event);
+      let isWanted = !isRefusal(event);
+      try {
+        isWanted = options.shouldReconnect?.(event) ?? isWanted;
+      } finally {
+        if (isWanted) tryLater();
+        else drop("closed");
+        options.onClose?.(event);
+      }
     };
   };
 
@@ -175,6 +201,7 @@ function createConnection() {
     },
     start() {
       failures = 0;
+      isFirst = true;
       wasOpen = false;
       if (address !== null) void connect();
       return () => end("idle");
@@ -191,7 +218,6 @@ function createConnection() {
     },
     rise() {
       if (isAsleep) void connect();
-      isAsleep = false;
     },
     actions: {
       send(data: SocketData) {
@@ -205,7 +231,7 @@ function createConnection() {
         return true;
       },
       reconnect() {
-        if (address === null || answer.status === "open" || answer.status === "connecting") return;
+        if (address === null || (answer.status !== "waiting" && answer.status !== "closed")) return;
         failures = 0;
         void connect();
       },
@@ -231,8 +257,8 @@ export function useWebSocket(
   useInsertionEffect(() => connection.use(address, options));
   // A function is mostly written in the render. It is asked at each try, and a new one isn't another address.
   const key = typeof address === "function" ? "a function" : address;
-  // biome-ignore lint/correctness/useExhaustiveDependencies: another address is a new beginning.
-  useEffect(() => connection.start(), [connection, key]);
+  // At once with the new `onMessage`, which must hear nothing of the old address.
+  useIsomorphicLayoutEffect(() => connection.start(), [connection, key]);
 
   useEffect(() => {
     const stop = new AbortController();

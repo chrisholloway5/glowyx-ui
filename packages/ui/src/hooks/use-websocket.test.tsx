@@ -1,5 +1,5 @@
 import { act, renderHook } from "@testing-library/react";
-import { StrictMode } from "react";
+import { StrictMode, useLayoutEffect } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { type SocketAddress, type UseWebSocketOptions, useWebSocket } from "./use-websocket.js";
@@ -120,7 +120,7 @@ describe("useWebSocket", () => {
     expect(made()).toHaveLength(1);
     await pass(1);
     expect(made()).toHaveLength(2);
-    expect(result.current).toMatchObject({ status: "connecting", retryAt: null });
+    expect(result.current).toMatchObject({ status: "reconnecting", retryAt: null });
     last().cut();
     await pass(1999);
     expect(made()).toHaveLength(2);
@@ -339,6 +339,97 @@ describe("useWebSocket", () => {
     last().open();
     expect(result.current.status).toBe("open");
     expect(onOpen).toHaveBeenLastCalledWith(expect.any(Event), true);
+  });
+
+  it("says of the first try that it connects, and of each later one that it comes back", async () => {
+    const { result, rerender } = await start({ address: "wss://a", retry: steady });
+    expect(result.current.status).toBe("connecting");
+    last().cut();
+    await pass(1000);
+    expect(result.current.status).toBe("reconnecting");
+    last().open();
+    act(() => result.current.close());
+    act(() => result.current.reconnect());
+    expect(result.current.status).toBe("reconnecting");
+    // Asked once more, it doesn't begin anew.
+    await settle();
+    const count = made().length;
+    act(() => result.current.reconnect());
+    await settle();
+    expect(made()).toHaveLength(count);
+    rerender({ address: "wss://b", retry: steady });
+    await settle();
+    expect(result.current.status).toBe("connecting");
+  });
+
+  it("lets onOpen speak first, for a server that wants a name before all else", async () => {
+    const onOpen = vi.fn();
+    const { result } = await start({ address: "wss://a", queue: 5, onOpen });
+    onOpen.mockImplementation(() => {
+      result.current.send("I am Ada");
+      throw new Error("ours");
+    });
+    result.current.send("kept");
+    expect(() => last().open()).toThrow("ours");
+    expect(last().sent).toEqual(["I am Ada", "kept"]);
+  });
+
+  it("goes by the code when shouldReconnect throws", async () => {
+    const shouldReconnect = () => {
+      throw new Error("ours");
+    };
+    const { result } = await start({ address: "wss://a", retry: steady, shouldReconnect });
+    last().open();
+    expect(() => last().cut()).toThrow("ours");
+    await settle();
+    expect(result.current.status).toBe("waiting");
+  });
+
+  it("says what is wrong with an address that no try can mend", async () => {
+    const report = vi.fn();
+    vi.stubGlobal("reportError", report);
+    const error = new SyntaxError("not an address");
+    const { result } = await start({
+      address: "wss//a",
+      create: () => {
+        throw error;
+      },
+    });
+    expect(result.current.status).toBe("closed");
+    expect(report.mock.calls).toEqual([[error]]);
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it("asks once for an address when a kept page is seen again", async () => {
+    const address = vi.fn(async () => "wss://a");
+    await start({ address });
+    last().open();
+    act(() => void window.dispatchEvent(new Event("pagehide")));
+    address.mockClear();
+    setVisible("visible");
+    act(() => void window.dispatchEvent(new Event("pageshow")));
+    await settle();
+    expect(address).toHaveBeenCalledTimes(1);
+  });
+
+  it("hears nothing of the old address in the moment of the change", async () => {
+    const heard: string[] = [];
+    let old: FakeSocket | undefined;
+    const { rerender } = renderHook(
+      ({ room }: { room: string }) => {
+        useWebSocket(`wss://${room}`, { onMessage: (data) => heard.push(`${room}: ${data}`) });
+        // Before the browser has drawn the new room, and before the effects that come after that.
+        useLayoutEffect(() => {
+          if (room === "b") old?.onmessage?.(new MessageEvent("message", { data: "for a" }));
+        }, [room]);
+      },
+      { initialProps: { room: "a" } },
+    );
+    await settle();
+    old = last();
+    old.open();
+    rerender({ room: "b" });
+    expect(heard).toEqual([]);
   });
 
   it("tries again also when onClose throws", async () => {
