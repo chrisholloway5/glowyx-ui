@@ -201,6 +201,8 @@ export function LimitsPanel({
                       value={draft.stopAt}
                       onValueChange={(stopAt) => write({ stopAt })}
                       min={0}
+                      // Above some trillions a number can't hold every cent, and no such sum could be saved.
+                      max={1_000_000_000}
                       // A sum with cents is as good as a round one.
                       step="any"
                       format={{ style: "currency", currency }}

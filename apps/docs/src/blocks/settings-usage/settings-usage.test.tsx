@@ -393,6 +393,19 @@ describe("the stop", () => {
     expect(actions.saveLimits).not.toHaveBeenCalled();
   });
 
+  it("goes no further than a sum that can be counted to the cent", async () => {
+    const actions = actionsWith();
+    render(<SettingsUsage actions={actions} limits={{ tellAt: 80, stopAt: "20.00" }} />);
+    await userEvent.clear(sum());
+    await userEvent.type(sum(), "99999999999999999");
+    await userEvent.click(save());
+    await waitFor(() => expect(actions.saveLimits).toHaveBeenCalledTimes(1));
+    const kept = { tellAt: 80, stopAt: "1000000000.00" };
+    expect(actions.saveLimits).toHaveBeenLastCalledWith(kept, expect.anything());
+    expect(sum()).toHaveValue("$1,000,000,000.00");
+    expect(screen.queryByText(labels.form.failed)).toBeNull();
+  });
+
   it("keeps what is chosen when no answer came", async () => {
     const quiet = vi.spyOn(console, "error").mockImplementation(() => {});
     const saveLimits = async () => Promise.reject(new Error("No answer"));
