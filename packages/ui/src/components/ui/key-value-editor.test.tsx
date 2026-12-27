@@ -198,6 +198,15 @@ describe("KeyValueEditor", () => {
     expect(names()).toHaveLength(5);
   });
 
+  it("takes a paste back with Ctrl and the Z of a Russian keyboard too", () => {
+    render(<KeyValueEditor aria-label="Variables" defaultValue={two} />);
+    pasteInto(nameOf(3), "A=1\nB=2");
+    const key = { key: "я", code: "KeyZ" };
+    expect(fireEvent.keyDown(nameOf(3), key)).toBe(true);
+    expect(fireEvent.keyDown(nameOf(3), { ...key, ctrlKey: true })).toBe(false);
+    expect(names()).toHaveLength(3);
+  });
+
   it("fills a row with one pasted pair, and leaves a pasted word alone", () => {
     render(<KeyValueEditor aria-label="Variables" defaultValue={two} />);
     expect(pasteInto(nameOf(3), "TOKEN")).toBe(true);
