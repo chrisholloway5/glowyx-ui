@@ -1,4 +1,5 @@
 import { type Feature, features } from "./features";
+import { type Story, stories } from "./stories";
 
 /** Set when the site stands below a path, such as "/shop". */
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -74,8 +75,20 @@ export const featurePages = Object.fromEntries(
   ]),
 ) as Record<Feature["id"], Page>;
 
+/** The page of each story in stories.ts, which tells one piece of news in full. */
+export const storyPages = Object.fromEntries(
+  Object.values(stories).map(({ id, title, description }) => [
+    id,
+    page(`/changelog/${id}`, title, description),
+  ]),
+) as Record<Story["id"], Page>;
+
 /** For the sitemap and the pictures of shared links. */
-export const allPages = (): Page[] => [...Object.values(pages), ...Object.values(featurePages)];
+export const allPages = (): Page[] => [
+  ...Object.values(pages),
+  ...Object.values(featurePages),
+  ...Object.values(storyPages),
+];
 
 /** What is new, for feed readers: app/changelog/feed.xml/ writes it. */
 export const newsFeed = addressOf("/changelog/feed.xml");
@@ -84,6 +97,7 @@ export const newsFeed = addressOf("/changelog/feed.xml");
 export const places = {
   start: `${pages.home.href}#start`,
   how: `${pages.home.href}#how-it-works`,
+  byMail: `${pages.news.href}#by-mail`,
 };
 
 /** The form to start with, which knows the plan that somebody has chosen. */
