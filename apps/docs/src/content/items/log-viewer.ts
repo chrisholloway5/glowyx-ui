@@ -98,14 +98,16 @@ export default {
   props: [
     {
       component: "LogViewer",
-      rows: ...ownProps, render: renderRow ,
+      rows: { ...ownProps, render: renderRow },
       inherits: renderNote("div"),
     },
   ],
   variants: {
+    axes: {
       size: ["sm", "md"],
       surface: ["theme", "dark"],
-      text: ["plain", "wrapped", "untimed", "empty"],,
+      text: ["plain", "wrapped", "untimed", "empty"],
+    },
   },
   keyboard: [
     { keys: "Tab", action: "Through the toolbar to the log, then to the buttons of its lines." },
