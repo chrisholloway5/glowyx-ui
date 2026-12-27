@@ -171,7 +171,7 @@ export default {
     { component: "labels", rows: rows2 },
     { component: "labels of MuteStrip", rows: rows3 },
   ],
-  variants: { axes: { state: ["running", "planned"] } },
+  variants: { axes: { actions: ["none", "end", "end and longer"] } },
   keyboard: [
     { keys: "Tab", action: "Moves through the lengths, the fields and the buttons." },
     { keys: "Arrow keys", action: "Choose a length." },
