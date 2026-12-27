@@ -21,12 +21,12 @@ export const counts = {
     chart: 81,
     effect: 60,
     icon: 38,
-    hook: 159,
+    hook: 167,
     block: 156,
     template: 10,
     theme: 20,
     font: 586,
-    lib: 623,
+    lib: 624,
   },
   categories: {
     forms: 100,
@@ -50,6 +50,6 @@ export const counts = {
     "shop-templates": 20,
     themes: 20,
     typography: 610,
-    hooks: 159,
+    hooks: 167,
   },
 } as const;

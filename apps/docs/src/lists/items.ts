@@ -1534,6 +1534,7 @@ import pieProgressIconItem from "../content/items/pie-progress-icon.ts";
 import placeFactsItem from "../content/items/place-facts.ts";
 import planPartsItem from "../content/items/plan-parts.ts";
 import planPickerItem from "../content/items/plan-picker.ts";
+import platformItem from "../content/items/platform.ts";
 import playPauseIconItem from "../content/items/play-pause-icon.ts";
 import plusToggleIconItem from "../content/items/plus-toggle-icon.ts";
 import polarGridItem from "../content/items/polar-grid.ts";
@@ -2019,6 +2020,7 @@ import unitDataItem from "../content/items/unit-data.ts";
 import unitInputItem from "../content/items/unit-input.ts";
 import unwrapElementItem from "../content/items/unwrap-element.ts";
 import uptimeBarItem from "../content/items/uptime-bar.ts";
+import useAbortSignalItem from "../content/items/use-abort-signal.ts";
 import useActivePlaceItem from "../content/items/use-active-place.ts";
 import useAddressStateItem from "../content/items/use-address-state.ts";
 import useAfterPressItem from "../content/items/use-after-press.ts";
@@ -2038,6 +2040,7 @@ import useBreakpointItem from "../content/items/use-breakpoint.ts";
 import useBrowserDictationItem from "../content/items/use-browser-dictation.ts";
 import useCaretPlaceItem from "../content/items/use-caret-place.ts";
 import useCarouselScrollItem from "../content/items/use-carousel-scroll.ts";
+import useChangeEffectItem from "../content/items/use-change-effect.ts";
 import useChartCursorItem from "../content/items/use-chart-cursor.ts";
 import useChartMotionItem from "../content/items/use-chart-motion.ts";
 import useChartRangeItem from "../content/items/use-chart-range.ts";
@@ -2152,6 +2155,7 @@ import usePartItem from "../content/items/use-part.ts";
 import usePasskeyItem from "../content/items/use-passkey.ts";
 import usePasswordStrengthInputItem from "../content/items/use-password-strength-input.ts";
 import usePictureInPictureItem from "../content/items/use-picture-in-picture.ts";
+import usePlatformItem from "../content/items/use-platform.ts";
 import usePlayInViewItem from "../content/items/use-play-in-view.ts";
 import usePointerDragItem from "../content/items/use-pointer-drag.ts";
 import usePointerFollowItem from "../content/items/use-pointer-follow.ts";
@@ -2193,9 +2197,11 @@ import useSmoothTextItem from "../content/items/use-smooth-text.ts";
 import useSmsCodeItem from "../content/items/use-sms-code.ts";
 import useSortableTreeDragItem from "../content/items/use-sortable-tree-drag.ts";
 import useSoundItem from "../content/items/use-sound.ts";
+import useSpatialFocusItem from "../content/items/use-spatial-focus.ts";
 import useSpeechItem from "../content/items/use-speech.ts";
 import useSpringItem from "../content/items/use-spring.ts";
 import useStableCallbackItem from "../content/items/use-stable-callback.ts";
+import useStateMachineItem from "../content/items/use-state-machine.ts";
 import useSteadyPendingItem from "../content/items/use-steady-pending.ts";
 import useSteadyValueItem from "../content/items/use-steady-value.ts";
 import useStepUpItem from "../content/items/use-step-up.ts";
@@ -2204,6 +2210,7 @@ import useStickToBottomItem from "../content/items/use-stick-to-bottom.ts";
 import useStoreItem from "../content/items/use-store.ts";
 import useStuckItem from "../content/items/use-stuck.ts";
 import useTargetRectItem from "../content/items/use-target-rect.ts";
+import useTextFinderItem from "../content/items/use-text-finder.ts";
 import useTextFitItem from "../content/items/use-text-fit.ts";
 import useTextFormatItem from "../content/items/use-text-format.ts";
 import useTextOverlayItem from "../content/items/use-text-overlay.ts";
@@ -2219,10 +2226,12 @@ import useTreeItem from "../content/items/use-tree.ts";
 import useTurnGestureItem from "../content/items/use-turn-gesture.ts";
 import useTweenItem from "../content/items/use-tween.ts";
 import useTwoFingersItem from "../content/items/use-two-fingers.ts";
+import useUncaughtErrorsItem from "../content/items/use-uncaught-errors.ts";
 import useUndoItem from "../content/items/use-undo.ts";
 import useVariantItem from "../content/items/use-variant.ts";
 import useVideoStillsItem from "../content/items/use-video-stills.ts";
 import useViewTimeItem from "../content/items/use-view-time.ts";
+import useViewTransitionItem from "../content/items/use-view-transition.ts";
 import useVirtualRowsItem from "../content/items/use-virtual-rows.ts";
 import useVoiceRecorderItem from "../content/items/use-voice-recorder.ts";
 import useWakeLockItem from "../content/items/use-wake-lock.ts";
@@ -3784,6 +3793,7 @@ export const items = listOf(
   fontZenMaruGothicItem,
   fontZenOldMinchoItem,
   fontZillaSlabItem,
+  useAbortSignalItem,
   useAddressStateItem,
   useAnnounceItem,
   useAppUpdateItem,
@@ -3795,6 +3805,7 @@ export const items = listOf(
   useBoxSelectItem,
   useBreakpointItem,
   useCaretPlaceItem,
+  useChangeEffectItem,
   useClickOutsideItem,
   useComposingItem,
   useConfirmPressItem,
@@ -3879,6 +3890,7 @@ export const items = listOf(
   usePanZoomItem,
   usePasskeyItem,
   usePictureInPictureItem,
+  usePlatformItem,
   usePlayInViewItem,
   usePointerDragItem,
   usePositionItem,
@@ -3909,9 +3921,11 @@ export const items = listOf(
   useSmoothTextItem,
   useSmsCodeItem,
   useSoundItem,
+  useSpatialFocusItem,
   useSpeechItem,
   useSpringItem,
   useStableCallbackItem,
+  useStateMachineItem,
   useSteadyPendingItem,
   useSteadyValueItem,
   useStepsItem,
@@ -3919,6 +3933,7 @@ export const items = listOf(
   useStickToBottomItem,
   useStuckItem,
   useTargetRectItem,
+  useTextFinderItem,
   useTextFitItem,
   useTextFormatItem,
   useTextSelectionItem,
@@ -3931,10 +3946,12 @@ export const items = listOf(
   useTurnGestureItem,
   useTweenItem,
   useTwoFingersItem,
+  useUncaughtErrorsItem,
   useUndoItem,
   useVariantItem,
   useVideoStillsItem,
   useViewTimeItem,
+  useViewTransitionItem,
   useVirtualRowsItem,
   useVoiceRecorderItem,
   useWakeLockItem,
@@ -4329,6 +4346,7 @@ export const items = listOf(
   pieChartLayoutItem,
   placeFactsItem,
   planPartsItem,
+  platformItem,
   polarGridItem,
   popoverLayoutContextItem,
   popupStylesItem,

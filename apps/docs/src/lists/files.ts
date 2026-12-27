@@ -30157,6 +30157,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/unwrap-element",
     "lib/use-store",
   ],
+  "use-abort-signal": ["hooks/use-abort-signal"],
   "use-address-state": ["hooks/use-address-state", "lib/date-utils", "lib/use-store"],
   "use-announce": ["hooks/use-announce"],
   "use-app-update": ["hooks/use-app-update", "lib/use-store"],
@@ -30191,6 +30192,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
   ],
   "use-breakpoint": ["hooks/use-breakpoint", "lib/media-store", "lib/use-store"],
   "use-caret-place": ["hooks/use-caret-place", "lib/caret-in-field"],
+  "use-change-effect": ["hooks/use-change-effect", "hooks/use-stable-callback"],
   "use-click-outside": ["hooks/use-click-outside", "hooks/use-attach", "hooks/use-stable-callback"],
   "use-composing": ["hooks/use-composing", "hooks/use-attach"],
   "use-confirm-press": ["hooks/use-confirm-press", "hooks/use-stable-callback"],
@@ -30489,6 +30491,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/passkey-json",
   ],
   "use-picture-in-picture": ["hooks/use-picture-in-picture", "hooks/use-attach"],
+  "use-platform": ["hooks/use-platform", "lib/platform", "lib/use-store"],
   "use-play-in-view": [
     "hooks/use-play-in-view",
     "hooks/use-attach",
@@ -30574,6 +30577,13 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/use-store",
   ],
   "use-sound": ["hooks/use-sound", "hooks/use-stable-callback"],
+  "use-spatial-focus": [
+    "hooks/use-spatial-focus",
+    "hooks/use-attach",
+    "hooks/use-stable-callback",
+    "lib/scroll-range",
+    "lib/tabbable",
+  ],
   "use-speech": ["hooks/use-speech", "lib/use-store"],
   "use-spring": [
     "hooks/use-spring",
@@ -30584,6 +30594,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/use-store",
   ],
   "use-stable-callback": ["hooks/use-stable-callback"],
+  "use-state-machine": ["hooks/use-state-machine", "hooks/use-stable-callback"],
   "use-steady-pending": ["hooks/use-steady-pending"],
   "use-steady-value": ["hooks/use-steady-value", "hooks/use-isomorphic-layout-effect"],
   "use-step-up": ["hooks/use-step-up", "hooks/use-form-submit"],
@@ -30596,6 +30607,13 @@ export const files: Readonly<Record<string, readonly string[]>> = {
   ],
   "use-stuck": ["hooks/use-stuck", "hooks/use-attach", "lib/observe-size"],
   "use-target-rect": ["hooks/use-target-rect"],
+  "use-text-finder": [
+    "hooks/use-text-finder",
+    "hooks/use-attach",
+    "lib/find-text",
+    "lib/scroll-range",
+    "lib/use-store",
+  ],
   "use-text-fit": [
     "hooks/use-text-fit",
     "hooks/use-isomorphic-layout-effect",
@@ -30640,6 +30658,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/use-store",
   ],
   "use-two-fingers": ["hooks/use-two-fingers"],
+  "use-uncaught-errors": ["hooks/use-uncaught-errors", "hooks/use-stable-callback"],
   "use-undo": ["hooks/use-undo"],
   "use-variant": [
     "hooks/use-variant",
@@ -30655,6 +30674,14 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "hooks/use-in-view",
     "hooks/use-page-visible",
     "hooks/use-stable-callback",
+  ],
+  "use-view-transition": [
+    "hooks/use-view-transition",
+    "hooks/use-isomorphic-layout-effect",
+    "hooks/use-motion-scope",
+    "hooks/use-reduced-motion",
+    "hooks/use-stable-callback",
+    "lib/use-store",
   ],
   "use-virtual-rows": ["hooks/use-virtual-rows"],
   "use-voice-recorder": [

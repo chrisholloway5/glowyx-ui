@@ -8438,6 +8438,11 @@ export {
 export { createPartContext } from "./hooks/part-context.js";
 export type { SelectionSum } from "./hooks/selection-sums-work.js";
 export {
+  type NextSignalOptions,
+  type UseAbortSignalReturn,
+  useAbortSignal,
+} from "./hooks/use-abort-signal.js";
+export {
   type AddressField,
   type AddressFields,
   type AddressOptions,
@@ -8512,6 +8517,7 @@ export {
   type UseCaretPlaceReturn,
   useCaretPlace,
 } from "./hooks/use-caret-place.js";
+export { useChangeEffect } from "./hooks/use-change-effect.js";
 export type { ChartAnimate } from "./hooks/use-chart-motion.js";
 export type { ChartRange } from "./hooks/use-chart-range.js";
 export { type ChartSize, useChartSize } from "./hooks/use-chart-size.js";
@@ -8929,6 +8935,11 @@ export {
   usePictureInPicture,
 } from "./hooks/use-picture-in-picture.js";
 export {
+  type UsePlatformOptions,
+  type UsePlatformReturn,
+  usePlatform,
+} from "./hooks/use-platform.js";
+export {
   type UsePlayInViewOptions,
   type UsePlayInViewReturn,
   usePlayInView,
@@ -9056,6 +9067,11 @@ export {
 export { type UseSmsCodeOptions, type UseSmsCodeReturn, useSmsCode } from "./hooks/use-sms-code.js";
 export { type UseSoundOptions, type UseSoundReturn, useSound } from "./hooks/use-sound.js";
 export {
+  type FocusDirection,
+  type UseSpatialFocusOptions,
+  useSpatialFocus,
+} from "./hooks/use-spatial-focus.js";
+export {
   type SpeechStatus,
   type UseSpeechOptions,
   type UseSpeechReturn,
@@ -9063,6 +9079,14 @@ export {
 } from "./hooks/use-speech.js";
 export { type UseSpringOptions, useSpring } from "./hooks/use-spring.js";
 export { useStableCallback } from "./hooks/use-stable-callback.js";
+export {
+  type MachineEntry,
+  type MachineState,
+  type StateMachine,
+  type UseStateMachineOptions,
+  type UseStateMachineReturn,
+  useStateMachine,
+} from "./hooks/use-state-machine.js";
 export { type UseSteadyPendingOptions, useSteadyPending } from "./hooks/use-steady-pending.js";
 export {
   sameContent,
@@ -9097,6 +9121,11 @@ export {
   type UseTargetRectOptions,
   useTargetRect,
 } from "./hooks/use-target-rect.js";
+export {
+  type UseTextFinderOptions,
+  type UseTextFinderReturn,
+  useTextFinder,
+} from "./hooks/use-text-finder.js";
 export {
   type TextFit,
   type UseTextFitOptions,
@@ -9156,6 +9185,11 @@ export {
   useTwoFingers,
 } from "./hooks/use-two-fingers.js";
 export {
+  type UncaughtError,
+  type UseUncaughtErrorsOptions,
+  useUncaughtErrors,
+} from "./hooks/use-uncaught-errors.js";
+export {
   type UndoSetOptions,
   type UseUndoOptions,
   type UseUndoReturn,
@@ -9170,6 +9204,13 @@ export {
   type VideoStillsStatus,
 } from "./hooks/use-video-stills.js";
 export { type UseViewTimeOptions, useViewTime } from "./hooks/use-view-time.js";
+export {
+  type UseViewTransitionReturn,
+  useViewTransition,
+  type ViewTransitionOptions,
+  type ViewTransitionResult,
+  type ViewTransitionTarget,
+} from "./hooks/use-view-transition.js";
 export {
   useVirtualRows,
   type VirtualRow,
@@ -9958,6 +9999,7 @@ export {
   type PhoneNumber,
   parsePhone,
 } from "./lib/phone-number.js";
+export { type Platform, platformOf } from "./lib/platform.js";
 export {
   type FilledPrompt,
   fillPromptTemplate,

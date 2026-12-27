@@ -22364,6 +22364,18 @@
       }
     },
     {
+      "name": "use-abort-signal",
+      "type": "registry:hook",
+      "title": "useAbortSignal",
+      "description": "Ends a request when a newer one begins, takes too long or nobody waits any more.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-abort-signal.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-address-state",
       "type": "registry:hook",
       "title": "useAddressState",
@@ -22491,6 +22503,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-caret-place.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-change-effect",
+      "type": "registry:hook",
+      "title": "useChangeEffect",
+      "description": "Runs an effect when a value changes, and not when the component appears.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-change-effect.ts",
           "type": "registry:hook"
         }
       ]
@@ -23504,6 +23528,18 @@
       ]
     },
     {
+      "name": "use-platform",
+      "type": "registry:hook",
+      "title": "usePlatform",
+      "description": "Tells which system the visitor uses, to put the right download first.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-platform.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-play-in-view",
       "type": "registry:hook",
       "title": "usePlayInView",
@@ -23864,6 +23900,18 @@
       ]
     },
     {
+      "name": "use-spatial-focus",
+      "type": "registry:hook",
+      "title": "useSpatialFocus",
+      "description": "Moves the focus with the four arrows to whatever stands next in that direction.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-spatial-focus.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-speech",
       "type": "registry:hook",
       "title": "useSpeech",
@@ -23895,6 +23943,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-stable-callback.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-state-machine",
+      "type": "registry:hook",
+      "title": "useStateMachine",
+      "description": "Names the states something can be in and the events that lead from one to the next.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-state-machine.ts",
           "type": "registry:hook"
         }
       ]
@@ -23979,6 +24039,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-target-rect.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-text-finder",
+      "type": "registry:hook",
+      "title": "useTextFinder",
+      "description": "Finds words in a part of the page and marks them, as Ctrl+F does.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-text-finder.ts",
           "type": "registry:hook"
         }
       ]
@@ -24128,6 +24200,18 @@
       ]
     },
     {
+      "name": "use-uncaught-errors",
+      "type": "registry:hook",
+      "title": "useUncaughtErrors",
+      "description": "Hears errors nobody caught, in a click or a promise, and tells them to your own service.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-uncaught-errors.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-undo",
       "type": "registry:hook",
       "title": "useUndo",
@@ -24171,6 +24255,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-view-time.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-view-transition",
+      "type": "registry:hook",
+      "title": "useViewTransition",
+      "description": "Moves the page to its new look, and lets one element grow out of another.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-view-transition.ts",
           "type": "registry:hook"
         }
       ]
@@ -28888,6 +28984,18 @@
         {
           "path": "packages/ui/src/components/ui/plan-parts.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "platform",
+      "type": "registry:lib",
+      "title": "Platform",
+      "description": "Tells which system a browser's user agent names, on a server too.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/platform.ts",
+          "type": "registry:lib"
         }
       ]
     },

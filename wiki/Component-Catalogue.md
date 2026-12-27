@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->727 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->159 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->727 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->167 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->7,085 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -32,7 +32,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Themes and styles](#themes-and-styles) (20) ·
 [Typography](#typography) (24) ·
 [Fonts and pairings](#fonts-and-pairings) (586) ·
-[Hooks](#hooks) (159)
+[Hooks](#hooks) (167)
 
 <!-- /sync:contents -->
 
@@ -1651,6 +1651,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 | Name | What it is |
 |---|---|
+| [useAbortSignal](https://glowyx-ui.com/docs/hooks/use-abort-signal/) | Ends a request when a newer one begins, takes too long or nobody waits any more. |
 | [useAddressState](https://glowyx-ui.com/docs/hooks/use-address-state/) | Keeps filters, sorting, tab and page in the address, so Back and links work. |
 | [useAnnounce](https://glowyx-ui.com/docs/hooks/use-announce/) | Says a short message to screen readers, politely and without repeating itself. |
 | [useAppUpdate](https://glowyx-ui.com/docs/hooks/use-app-update/) | Tells when a new version of your app waits behind the one that is open. |
@@ -1662,6 +1663,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [useBoxSelect](https://glowyx-ui.com/docs/hooks/use-box-select/) | Chooses many things by drawing a box around them with the mouse. |
 | [useBreakpoint](https://glowyx-ui.com/docs/hooks/use-breakpoint/) | Tells which of Tailwind's widths the window has reached, or picks a value by width. |
 | [useCaretPlace](https://glowyx-ui.com/docs/hooks/use-caret-place/) | Tells where the caret stands on the screen, to open a list right there. |
+| [useChangeEffect](https://glowyx-ui.com/docs/hooks/use-change-effect/) | Runs an effect when a value changes, and not when the component appears. |
 | [useClickOutside](https://glowyx-ui.com/docs/hooks/use-click-outside/) | Calls you when somebody presses outside an element, but not when they scroll. |
 | [useComposing](https://glowyx-ui.com/docs/hooks/use-composing/) | Tells while a Japanese, Chinese or Korean word is put together, so Enter waits. |
 | [useConfirmPress](https://glowyx-ui.com/docs/hooks/use-confirm-press/) | One press arms, a second confirms: for buttons that must not act by accident. |
@@ -1746,6 +1748,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [usePanZoom](https://glowyx-ui.com/docs/hooks/use-pan-zoom/) | Moves and enlarges what is in a frame by pointer, wheel, pinch and keys. |
 | [usePasskey](https://glowyx-ui.com/docs/hooks/use-passkey/) | Signs in with a passkey or makes one, and turns failures into plain reasons. |
 | [usePictureInPicture](https://glowyx-ui.com/docs/hooks/use-picture-in-picture/) | Shows a video in the small window that stays above all others. |
+| [usePlatform](https://glowyx-ui.com/docs/hooks/use-platform/) | Tells which system the visitor uses, to put the right download first. |
 | [usePlayInView](https://glowyx-ui.com/docs/hooks/use-play-in-view/) | Plays a silent video while it is in view, and lets people have the last word. |
 | [usePointerDrag](https://glowyx-ui.com/docs/hooks/use-pointer-drag/) | Follows a finger, pen or mouse over an area, as fractions of its size. |
 | [usePosition](https://glowyx-ui.com/docs/hooks/use-position/) | Says where the reader is, how sure that is, and why it isn't known, after a press. |
@@ -1776,9 +1779,11 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [useSmoothText](https://glowyx-ui.com/docs/hooks/use-smooth-text/) | Lets text that arrives in lumps appear at an even pace, without falling behind. |
 | [useSmsCode](https://glowyx-ui.com/docs/hooks/use-sms-code/) | Takes the one-time code out of a text message, in Chrome with an Android phone. |
 | [useSound](https://glowyx-ui.com/docs/hooks/use-sound/) | Plays a short sound for an event, once people have allowed it with a press. |
+| [useSpatialFocus](https://glowyx-ui.com/docs/hooks/use-spatial-focus/) | Moves the focus with the four arrows to whatever stands next in that direction. |
 | [useSpeech](https://glowyx-ui.com/docs/hooks/use-speech/) | Reads a text aloud with a voice of the device, and tells which word is spoken. |
 | [useSpring](https://glowyx-ui.com/docs/hooks/use-spring/) | A number that goes to its target on a spring, and keeps its speed on the way. |
 | [useStableCallback](https://glowyx-ui.com/docs/hooks/use-stable-callback/) | A function that keeps its identity and still sees the newest props and state. |
+| [useStateMachine](https://glowyx-ui.com/docs/hooks/use-state-machine/) | Names the states something can be in and the events that lead from one to the next. |
 | [useSteadyPending](https://glowyx-ui.com/docs/hooks/use-steady-pending/) | Turns a loading flag into one that never flickers: it waits, then stays a moment. |
 | [useSteadyValue](https://glowyx-ui.com/docs/hooks/use-steady-value/) | Hands out the same object while its content is the same, so nothing runs again. |
 | [useSteps](https://glowyx-ui.com/docs/hooks/use-steps/) | Keeps the place in a list of steps: where you are, what is done, where you may go. |
@@ -1786,6 +1791,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [useStickToBottom](https://glowyx-ui.com/docs/hooks/use-stick-to-bottom/) | Keeps a scrolling area at its end while it grows, until the reader scrolls away. |
 | [useStuck](https://glowyx-ui.com/docs/hooks/use-stuck/) | Tells when a sticky header or column is stuck, such as to give it a shadow. |
 | [useTargetRect](https://glowyx-ui.com/docs/hooks/use-target-rect/) | Follows where an element is on screen, also when it mounts late or moves. |
+| [useTextFinder](https://glowyx-ui.com/docs/hooks/use-text-finder/) | Finds words in a part of the page and marks them, as Ctrl+F does. |
 | [useTextFit](https://glowyx-ui.com/docs/hooks/use-text-fit/) | Finds the largest font size at which a text still fits its box. |
 | [useTextFormat](https://glowyx-ui.com/docs/hooks/use-text-format/) | Formats a text while people type it, keeps the caret in its place, and gives you the plain value. |
 | [useTextSelection](https://glowyx-ui.com/docs/hooks/use-text-selection/) | The text somebody has selected inside an element, and where it stands. |
@@ -1798,10 +1804,12 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [useTurnGesture](https://glowyx-ui.com/docs/hooks/use-turn-gesture/) | Follows a finger or a mouse round a middle, for knobs, dials and wheels. |
 | [useTween](https://glowyx-ui.com/docs/hooks/use-tween/) | Leads a number to its new value over time, for charts, meters and sums. |
 | [useTwoFingers](https://glowyx-ui.com/docs/hooks/use-two-fingers/) | Follows two fingers on an element: how far apart, how far turned, and where. |
+| [useUncaughtErrors](https://glowyx-ui.com/docs/hooks/use-uncaught-errors/) | Hears errors nobody caught, in a click or a promise, and tells them to your own service. |
 | [useUndo](https://glowyx-ui.com/docs/hooks/use-undo/) | State with undo and redo, in steps that a person would call one step. |
 | [useVariant](https://glowyx-ui.com/docs/hooks/use-variant/) | Gives each visitor one of several versions, and the same one at the next visit. |
 | [useVideoStills](https://glowyx-ui.com/docs/hooks/use-video-stills/) | Takes pictures out of a film in the browser, to choose a cover from. |
 | [useViewTime](https://glowyx-ui.com/docs/hooks/use-view-time/) | How long somebody has really looked at an element, in seconds. |
+| [useViewTransition](https://glowyx-ui.com/docs/hooks/use-view-transition/) | Moves the page to its new look, and lets one element grow out of another. |
 | [useVirtualRows](https://glowyx-ui.com/docs/hooks/use-virtual-rows/) | Works out which rows of a long list are on screen, with rows of any height. |
 | [useVoiceRecorder](https://glowyx-ui.com/docs/hooks/use-voice-recorder/) | Records the microphone and hands you the sound, with its permission and its errors. |
 | [useWakeLock](https://glowyx-ui.com/docs/hooks/use-wake-lock/) | Keeps the screen from going dark while somebody cooks, presents or scans. |

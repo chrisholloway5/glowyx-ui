@@ -20,7 +20,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | Version | Where it stands | Its pieces by name |
 |:---|:---|:---|
-| [0.3.1: apps for companies, with rights, approvals, logs and a data grid](#031-apps-for-companies-with-rights-approvals-logs-and-a-data-grid) | finished, not released yet | 125 finished |
+| [0.3.1: apps for companies, with rights, approvals, logs and a data grid](#031-apps-for-companies-with-rights-approvals-logs-and-a-data-grid) | finished, not released yet | 133 finished |
 | [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 992 to come |
 | [0.5.0: maps, networks and 4,000 React components](#050-maps-networks-and-4000-react-components) | planned | 768 to come |
 | [0.6.0: 6,000 React components](#060-6000-react-components) | planned | 641 to come |
@@ -45,7 +45,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 | **CSS variables**: settings for colours, sizes and corners | 1,269 | 0 | 0 | **1,269** | 6,000 or more | 0.6.0 | 21 % `■■□□□□□□□□` |
 | **A Figma kit** for designers | 0 | 0 | +1 | **1** | 1 | 0.4.0 | 0 % `▨▨▨▨▨▨▨▨▨▨` |
 | **Themes**: ready-made looks | 1 | +3 | 0 | **4** | 180 or more | 0.6.0 | 2 % `□□□□□□□□□□` |
-| **Hooks**: small helpers for developers | 105 | +54 | 0 | **159** | 600 or more | 0.6.0 | 26 % `■■□□□□□□□□` |
+| **Hooks**: small helpers for developers | 105 | +62 | 0 | **167** | 600 or more | 0.6.0 | 27 % `■■□□□□□□□□` |
 
 <!-- /sync:goals -->
 
@@ -245,7 +245,7 @@ Checked, and brought together on [a branch of its own](https://github.com/chrish
 
 <!-- sync:finished -->
 
-**125 pieces wait for 0.3.1.** [The page on 0.3.1](docs/roadmap/0.3.1.md) says of each what it is.
+**133 pieces wait for 0.3.1.** [The page on 0.3.1](docs/roadmap/0.3.1.md) says of each what it is.
 
 <details>
 <summary>Components: 48</summary>
@@ -282,9 +282,9 @@ Accounts and Billing, Online Shop
 </details>
 
 <details>
-<summary>For developers: 54</summary>
+<summary>For developers: 62</summary>
 
-- **Hooks:** useAppUpdate, useBackToClose, useBoxSelect, useCaretPlace, useComposing, useCrossFilter, useDashboardState, useDeviceTilt, useDoublePress, useDragScroll, useEnterToNext, useEyeDropper, useFilePicker, useFormChanges, useFrameMessages, useGamepad, useHoldRepeat, useHover, useInstallPrompt, useItemList, useKeyframes, useListKeys, useMediaRecorder, useMediaSession, useMotionBudget, useMutationObserver, useNotification, usePictureInPicture, usePlayInView, usePosition, usePreload, usePushMessages, useScreenShare, useScript, useScrollSync, useSearchList, useSelection, useSharedState, useShrinkImages, useSmsCode, useSpeech, useSpring, useSteadyValue, useStuck, useTextSelection, useTextStream, useTurnGesture, useTween, useTwoFingers, useVariant, useVideoStills, useViewTime, useWebSocket, useWorker
+- **Hooks:** useAbortSignal, useAppUpdate, useBackToClose, useBoxSelect, useCaretPlace, useChangeEffect, useComposing, useCrossFilter, useDashboardState, useDeviceTilt, useDoublePress, useDragScroll, useEnterToNext, useEyeDropper, useFilePicker, useFormChanges, useFrameMessages, useGamepad, useHoldRepeat, useHover, useInstallPrompt, useItemList, useKeyframes, useListKeys, useMediaRecorder, useMediaSession, useMotionBudget, useMutationObserver, useNotification, usePictureInPicture, usePlatform, usePlayInView, usePosition, usePreload, usePushMessages, useScreenShare, useScript, useScrollSync, useSearchList, useSelection, useSharedState, useShrinkImages, useSmsCode, useSpatialFocus, useSpeech, useSpring, useStateMachine, useSteadyValue, useStuck, useTextFinder, useTextSelection, useTextStream, useTurnGesture, useTween, useTwoFingers, useUncaughtErrors, useVariant, useVideoStills, useViewTime, useViewTransition, useWebSocket, useWorker
 
 </details>
 
@@ -474,7 +474,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 
 <!-- sync:plan-0.3.1 -->
 
-**By name:** 125 finished. [The page on 0.3.1](docs/roadmap/0.3.1.md) names all of them and says of each what it is. With all of these, there are 883 React components.
+**By name:** 133 finished. [The page on 0.3.1](docs/roadmap/0.3.1.md) names all of them and says of each what it is. With all of these, there are 883 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
@@ -482,7 +482,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 | Charts | 10 | 0 | 0 |
 | Sections and pages for apps | 8 | 0 | 0 |
 | Whole templates | 2 | 0 | 0 |
-| For developers | 54 | 0 | 0 |
+| For developers | 62 | 0 | 0 |
 | Themes and styles | 3 | 0 | 0 |
 
 <!-- /sync:plan-0.3.1 -->
@@ -500,14 +500,14 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 
 <!-- sync:next -->
 
-**Ready so far, and not released yet: 66 more React components, 2 more whole templates, 54 more hooks and 3 more themes.** Until it is out, `npm install glowyx-ui` gives you 0.3.0.
+**Ready so far, and not released yet: 66 more React components, 2 more whole templates, 62 more hooks and 3 more themes.** Until it is out, `npm install glowyx-ui` gives you 0.3.0.
 
 | In 0.3.1 | In all | New | What they are |
 |:---|---:|---:|:---|
 | [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 727 | 58 | Each with a live preview, its code, its props and accessibility notes |
 | The same in every variant, size and state | 30,372 | 399 | Every combination that you can ask for with props |
 | [Whole templates](https://glowyx-ui.com/docs/templates/) | 10 | 2 | A finished website or app to start from |
-| [Hooks](https://glowyx-ui.com/docs/hooks/) | 159 | 54 | Among the new ones: useScript, useListKeys, useSelection, useFilePicker |
+| [Hooks](https://glowyx-ui.com/docs/hooks/) | 167 | 62 | Among the new ones: useScript, useListKeys, useSelection, useFilePicker |
 | [Sections](https://glowyx-ui.com/docs/blocks/) | 156 | 8 | Parts of a page and whole pages, to copy |
 | [Themes](https://glowyx-ui.com/docs/themes/) | 4 | 3 | Colours, corners and shadows, for light and dark mode |
 

@@ -2392,6 +2392,10 @@
       "types": "./dist/components/ui/plan-picker.d.ts",
       "default": "./dist/components/ui/plan-picker.js"
     },
+    "./platform": {
+      "types": "./dist/lib/platform.d.ts",
+      "default": "./dist/lib/platform.js"
+    },
     "./play-pause-icon": {
       "types": "./dist/components/icons/play-pause-icon.d.ts",
       "default": "./dist/components/icons/play-pause-icon.js"
@@ -3580,6 +3584,10 @@
       "types": "./dist/components/charts/uptime-bar.d.ts",
       "default": "./dist/components/charts/uptime-bar.js"
     },
+    "./use-abort-signal": {
+      "types": "./dist/hooks/use-abort-signal.d.ts",
+      "default": "./dist/hooks/use-abort-signal.js"
+    },
     "./use-address-state": {
       "types": "./dist/hooks/use-address-state.d.ts",
       "default": "./dist/hooks/use-address-state.js"
@@ -3627,6 +3635,10 @@
     "./use-caret-place": {
       "types": "./dist/hooks/use-caret-place.d.ts",
       "default": "./dist/hooks/use-caret-place.js"
+    },
+    "./use-change-effect": {
+      "types": "./dist/hooks/use-change-effect.d.ts",
+      "default": "./dist/hooks/use-change-effect.js"
     },
     "./use-chart-size": {
       "types": "./dist/hooks/use-chart-size.d.ts",
@@ -3992,6 +4004,10 @@
       "types": "./dist/hooks/use-picture-in-picture.d.ts",
       "default": "./dist/hooks/use-picture-in-picture.js"
     },
+    "./use-platform": {
+      "types": "./dist/hooks/use-platform.d.ts",
+      "default": "./dist/hooks/use-platform.js"
+    },
     "./use-play-in-view": {
       "types": "./dist/hooks/use-play-in-view.d.ts",
       "default": "./dist/hooks/use-play-in-view.js"
@@ -4120,6 +4136,10 @@
       "types": "./dist/hooks/use-sound.d.ts",
       "default": "./dist/hooks/use-sound.js"
     },
+    "./use-spatial-focus": {
+      "types": "./dist/hooks/use-spatial-focus.d.ts",
+      "default": "./dist/hooks/use-spatial-focus.js"
+    },
     "./use-speech": {
       "types": "./dist/hooks/use-speech.d.ts",
       "default": "./dist/hooks/use-speech.js"
@@ -4131,6 +4151,10 @@
     "./use-stable-callback": {
       "types": "./dist/hooks/use-stable-callback.d.ts",
       "default": "./dist/hooks/use-stable-callback.js"
+    },
+    "./use-state-machine": {
+      "types": "./dist/hooks/use-state-machine.d.ts",
+      "default": "./dist/hooks/use-state-machine.js"
     },
     "./use-steady-pending": {
       "types": "./dist/hooks/use-steady-pending.d.ts",
@@ -4159,6 +4183,10 @@
     "./use-target-rect": {
       "types": "./dist/hooks/use-target-rect.d.ts",
       "default": "./dist/hooks/use-target-rect.js"
+    },
+    "./use-text-finder": {
+      "types": "./dist/hooks/use-text-finder.d.ts",
+      "default": "./dist/hooks/use-text-finder.js"
     },
     "./use-text-fit": {
       "types": "./dist/hooks/use-text-fit.d.ts",
@@ -4212,6 +4240,10 @@
       "types": "./dist/hooks/use-two-fingers.d.ts",
       "default": "./dist/hooks/use-two-fingers.js"
     },
+    "./use-uncaught-errors": {
+      "types": "./dist/hooks/use-uncaught-errors.d.ts",
+      "default": "./dist/hooks/use-uncaught-errors.js"
+    },
     "./use-undo": {
       "types": "./dist/hooks/use-undo.d.ts",
       "default": "./dist/hooks/use-undo.js"
@@ -4227,6 +4259,10 @@
     "./use-view-time": {
       "types": "./dist/hooks/use-view-time.d.ts",
       "default": "./dist/hooks/use-view-time.js"
+    },
+    "./use-view-transition": {
+      "types": "./dist/hooks/use-view-transition.d.ts",
+      "default": "./dist/hooks/use-view-transition.js"
     },
     "./use-virtual-rows": {
       "types": "./dist/hooks/use-virtual-rows.d.ts",
