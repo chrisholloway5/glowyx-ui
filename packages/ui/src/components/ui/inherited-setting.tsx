@@ -182,7 +182,6 @@ function Setting<T>(
     );
   });
 
-  const written = format(isOwn ? setting.value : above.value);
   const aboveWritten = <bdi data-slot="inherited-setting-value">{format(above.value)}</bdi>;
   const from = above.href ? (
     <a
@@ -245,7 +244,7 @@ function Setting<T>(
           ) : (
             <>
               <p data-slot="inherited-setting-same" className="min-w-0">
-                {words.same(above.from, <bdi data-slot="inherited-setting-value">{written}</bdi>)}
+                {words.same(above.from, aboveWritten)}
               </p>
               {isLocked ? (
                 <p data-slot="inherited-setting-locked" className="text-muted-foreground">

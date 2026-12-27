@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef, useState } from "react";
 import { renderToString } from "react-dom/server";
@@ -111,6 +111,92 @@ describe("InheritedSetting", () => {
     expect(posted(container)).toBe("");
     await userEvent.click(screen.getByRole("button", { name: "Set our own" }));
     expect(posted(container)).toBe("P30D");
+  });
+
+  it("posts a text as it is and an object as JSON", () => {
+    const posts = (value: unknown) => {
+      const view = render(
+        <InheritedSetting
+          name="x"
+          defaultValue={{ own: true, value }}
+          above={{ value, from: "Company" }}
+          format={() => null}
+        >
+          {() => null}
+        </InheritedSetting>,
+      );
+      const text = posted(view.container);
+      view.unmount();
+      return text;
+    };
+    expect(posts("de")).toBe("de");
+    expect(posts({ days: 1 })).toBe('{"days":1}');
+  });
+
+  it("moves the focus also where a press gives none, as in Safari", () => {
+    render(setting());
+    fireEvent.click(screen.getByRole("button", { name: "Set our own" }));
+    expect(screen.getByRole("spinbutton")).toHaveFocus();
+    fireEvent.click(screen.getByRole("button", { name: "Back to Company's" }));
+    expect(screen.getByRole("button", { name: "Set our own" })).toHaveFocus();
+  });
+
+  it("hands the focus to the control that comes from outside, and describes it once", () => {
+    const view = render(setting({ value: { own: false, value: 30 } }));
+    act(() => screen.getByRole("button", { name: "Set our own" }).focus());
+    view.rerender(setting({ value: { own: true, value: 5 } }));
+    expect(screen.getByRole("spinbutton")).toHaveFocus();
+    view.rerender(setting({ value: { own: true, value: 6 } }));
+    expect(screen.getByRole("spinbutton").getAttribute("aria-describedby")?.split(" ")).toHaveLength(
+      1,
+    );
+  });
+
+  it("lets the control change the value, and takes all out of use when disabled", () => {
+    const { container, rerender } = render(setting({ name: "days" }));
+    fireEvent.click(screen.getByRole("button", { name: "Set our own" }));
+    fireEvent.change(screen.getByRole("spinbutton"), { target: { value: "9" } });
+    expect(posted(container)).toBe("9");
+    rerender(setting({ name: "days", disabled: true }));
+    expect(screen.getByRole("spinbutton")).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Back to Company's" })).toBeDisabled();
+    rerender(setting({ name: "days", disabled: true, value: { own: false, value: 30 } }));
+    expect(screen.getByRole("button", { name: "Set our own" })).toBeDisabled();
+  });
+
+  it("takes a held Enter for one press", () => {
+    render(setting());
+    const button = screen.getByRole("button", { name: "Set our own" });
+    const heard = vi.fn();
+    document.body.addEventListener("keydown", heard);
+    expect(fireEvent.keyDown(button, { key: "Enter", repeat: true })).toBe(false);
+    expect(heard).not.toHaveBeenCalled();
+    expect(fireEvent.keyDown(button, { key: "Enter" })).toBe(true);
+    expect(fireEvent.keyDown(button, { key: "a", repeat: true })).toBe(true);
+    expect(heard).toHaveBeenCalledTimes(2);
+    document.body.removeEventListener("keydown", heard);
+  });
+
+  it("shows where it comes from only where there is something to show", () => {
+    const where = (above: InheritedSettingProps<number>["above"]) => {
+      const view = render(setting({ above, locked: false }));
+      const found = [
+        view.container.querySelector("[data-slot=inherited-setting-where]") !== null,
+        screen.queryByRole("link") !== null,
+        screen.queryByRole("button", { name: "Where it comes from" }) !== null,
+      ];
+      expect(screen.getByRole("button", { name: "Set our own" })).toBeInTheDocument();
+      view.unmount();
+      return found;
+    };
+    expect(where({ value: 1, from: "A" })).toEqual([false, false, false]);
+    expect(where({ value: 1, from: "A", chain: [] })).toEqual([false, false, false]);
+    expect(where({ value: 1, from: "A", chain: [{ from: "A", value: 1 }] })).toEqual([
+      true,
+      false,
+      true,
+    ]);
+    expect(where({ value: 1, from: "A", href: "/a" })).toEqual([true, true, false]);
   });
 
   it("has no button when locked, and posts nothing of its own", () => {
