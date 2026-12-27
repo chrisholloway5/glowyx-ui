@@ -1050,7 +1050,6 @@
         "file-browser": "File Browser | Folders and files as rows or tiles: open, upload, rename, move, share, bring back.",
         "shell-focus": "Focus Shell | A frame without navigation, for one task from start to end, with a safe way out.",
         "import-wizard": "Import Wizard | Brings in a spreadsheet: choose a file, match its columns, mend mistakes, import.",
-        "list-and-detail": "List and Detail Screen | A narrow list at the start, the chosen entry beside it: for reading one after another.",
         "project-list": "Project List | All projects with state, progress, deadline and team, as a table or as cards.",
         "project-overview": "Project Overview | The home of one project: state, next dates, progress, money, people and news.",
         "project-plan": "Project Plan | Tasks as bars over weeks with links and milestones, and what a delay would move.",
