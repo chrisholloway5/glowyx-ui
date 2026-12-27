@@ -77,6 +77,29 @@ test("comes and gets wider without a loop that the browser reports", async ({ pa
   expect(errors).toEqual([]);
 });
 
+test("an action keeps the focus as its words get longer and shorter", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await open(page);
+  const { bar, more, shown } = parts(page, "words");
+  const errors: string[] = [];
+  page.on("pageerror", ({ message }) => errors.push(message));
+  await settled(bar);
+  const before = await box(bar);
+  await bar.getByRole("button", { name: "Follow" }).focus();
+  await page.keyboard.press("Enter");
+  const long = bar.getByRole("button", { name: "Tell nobody about these any more" });
+  await expect.poll(async () => (await box(bar)).width).toBeGreaterThan(before.width + 50);
+  await page.waitForTimeout(200);
+  await expect(long).toBeFocused();
+  await expect(more).toHaveCount(0);
+  await page.keyboard.press("Enter");
+  await expect.poll(async () => (await box(bar)).width).toBeCloseTo(before.width, 0);
+  await expect(bar.getByRole("button", { name: "Follow" })).toBeFocused();
+  expect(await shown()).toEqual(["Share", "Follow"]);
+  expect(errors).toEqual([]);
+});
+
 test("nothing sticks out of it on a phone", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });
   await open(page);

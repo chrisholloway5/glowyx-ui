@@ -638,9 +638,16 @@ export const SelectionBarActions = forwardRef<HTMLDivElement, SelectionBarAction
 
     // The bar is as wide as what is in it. Items in the menu are out of the row, so by itself it would
     // stay as narrow as it has once been. This tells it how wide all of them are together.
+    const hasMenu = hidden.size > 0;
     useIsomorphicLayoutEffect(() => {
       const element = row.current;
       if (!element || typeof ResizeObserver === "undefined") return;
+      // With all of them in the row it follows by itself, and at once: were it a frame late, an action
+      // whose words get longer wouldn't fit, and would go into the menu with the focus.
+      if (!hasMenu) {
+        element.style.width = "max-content";
+        return;
+      }
       const all = [
         ...element.querySelectorAll<HTMLElement>(":scope > [data-slot=selection-bar-item]"),
       ];
@@ -665,7 +672,7 @@ export const SelectionBarActions = forwardRef<HTMLDivElement, SelectionBarAction
         cancelAnimationFrame(frame);
         observer.disconnect();
       };
-    }, [keys.join()]);
+    }, [keys.join(), hasMenu]);
 
     const draw = (at: number, key: string, place: Item["place"]) => (
       <ItemContext.Provider
@@ -707,7 +714,7 @@ export const SelectionBarActions = forwardRef<HTMLDivElement, SelectionBarAction
             {draw(at, key, "bar")}
           </span>
         ))}
-        {hidden.size > 0 && (
+        {hasMenu && (
           <Menu>
             <Toolbar.Button
               ref={moreRef}

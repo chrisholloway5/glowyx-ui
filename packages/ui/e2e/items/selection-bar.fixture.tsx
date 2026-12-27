@@ -80,6 +80,24 @@ function List({ id, rows, ...props }: ListProps) {
   );
 }
 
+/** An action whose words get longer as it is pressed. */
+function Words() {
+  const [isOn, setIsOn] = useState(false);
+  return (
+    <section data-testid="words">
+      <SelectionBar locale="en" count={2} total={12}>
+        <SelectionBarCount />
+        <SelectionBarActions>
+          <SelectionBarAction>Share</SelectionBarAction>
+          <SelectionBarAction onClick={() => setIsOn(!isOn)}>
+            {isOn ? "Tell nobody about these any more" : "Follow"}
+          </SelectionBarAction>
+        </SelectionBarActions>
+      </SelectionBar>
+    </section>
+  );
+}
+
 function App() {
   const [width, setWidth] = useState(300);
   return (
@@ -101,6 +119,7 @@ function App() {
           </div>
         }
       />
+      <Words />
       <List id="long" rows={60} />
     </main>
   );
