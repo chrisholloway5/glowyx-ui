@@ -27,6 +27,7 @@ import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type MoneySettings, type UseMoneyReturn, useMoney } from "../../hooks/use-money.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { choiceClasses } from "../../lib/choice-styles.js";
+import { LateMenu } from "../../lib/late-menu.js";
 import type { MoneyAmount } from "../../lib/money.js";
 import { typeOf } from "../../lib/unwrap-element.js";
 import { Button, type ButtonProps } from "./button.js";
@@ -40,7 +41,7 @@ import { Collapsible, CollapsibleContent } from "./collapsible.js";
 import { Fieldset, type FieldsetProps } from "./field.js";
 import { FormValue } from "./form-value.js";
 import { InlineMessage } from "./inline-message.js";
-import { Menu, MenuContent, type MenuProps, MenuTrigger } from "./menu.js";
+import type { MenuProps } from "./menu.js";
 import { RadioGroup } from "./radio-group.js";
 
 export type PaymentMethodStatus = "ok" | "expired" | "declined";
@@ -688,23 +689,25 @@ export const PaymentMethodActions = forwardRef<HTMLElement, PaymentMethodActions
           hasFocus.current = false;
         }}
       >
-        <Menu open={open} onOpenChange={onOpenChange}>
-          <MenuTrigger
-            render={
-              <Button
-                ref={ref}
-                variant="ghost"
-                size="icon-sm"
-                aria-label={words.actions(name)}
-                disabled={disabled || isOut}
-                {...props}
-              >
-                <EllipsisIcon />
-              </Button>
-            }
-          />
-          <MenuContent align="end">{children}</MenuContent>
-        </Menu>
+        <LateMenu
+          align="end"
+          open={open}
+          onOpenChange={onOpenChange}
+          triggerRef={ref as ForwardedRef<HTMLButtonElement>}
+          trigger={
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              aria-label={words.actions(name)}
+              disabled={disabled || isOut}
+              {...props}
+            >
+              <EllipsisIcon />
+            </Button>
+          }
+        >
+          {() => children}
+        </LateMenu>
       </ChoiceCardMeta>
     );
   },

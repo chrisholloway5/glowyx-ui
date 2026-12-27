@@ -406,12 +406,33 @@ describe("a long list", () => {
 });
 
 describe("the menu of a method", () => {
-  it("is named after it, and chooses nothing", async () => {
+  const button = (digits: string) =>
+    screen.getByRole("button", { name: `Options for Debit card, Ends in ${digits}` });
+
+  it("follows its owner, also when it is open from the start", async () => {
+    const onOpenChange = vi.fn();
+    const saved = (open: boolean) => (
+      <PaymentMethodPicker>
+        <PaymentMethod value="4242" title="Debit card" detail="Ends in 4242">
+          <PaymentMethodActions open={open} onOpenChange={onOpenChange}>
+            <MenuItem>Rename</MenuItem>
+          </PaymentMethodActions>
+        </PaymentMethod>
+      </PaymentMethodPicker>
+    );
+    const { rerender } = render(saved(true));
+    expect(await screen.findByRole("menuitem", { name: "Rename" })).toBeInTheDocument();
+    rerender(saved(false));
+    await waitFor(() => expect(screen.queryByRole("menuitem")).toBeNull());
+    expect(onOpenChange).not.toHaveBeenCalled();
+    fireEvent.click(button("4242"));
+    expect(onOpenChange.mock.calls.map(([open]) => open)).toEqual([true]);
+  });
+
+  it("is named after it, opens for a press that comes early, and chooses nothing", async () => {
     const onRename = vi.fn();
     render(<Saved onRename={onRename} />);
-    await userEvent.click(
-      screen.getByRole("button", { name: "Options for Debit card, Ends in 4242" }),
-    );
+    fireEvent.click(button("4242"));
     await userEvent.click(await screen.findByRole("menuitem", { name: "Rename" }));
     expect(onRename).toHaveBeenCalledOnce();
     expect(radio("Debit card, Ends in 1881")).toBeChecked();
@@ -419,20 +440,19 @@ describe("the menu of a method", () => {
 
   it("leaves the arrow keys to itself", async () => {
     render(<Saved />);
-    const button = screen.getByRole("button", { name: "Options for Debit card, Ends in 1881" });
-    act(() => button.focus());
+    // The menu brings a button of its own, which takes the focus over.
+    await waitFor(() => expect(button("1881")).toHaveAttribute("data-slot", "menu-trigger"));
+    act(() => button("1881").focus());
     await userEvent.keyboard("{ArrowDown}");
     expect(await screen.findByRole("menuitem", { name: "Rename" })).toBeInTheDocument();
     await userEvent.keyboard("{ArrowDown}{Escape}");
-    await waitFor(() => expect(button).toHaveFocus());
+    await waitFor(() => expect(button("1881")).toHaveFocus());
     expect(radio("Debit card, Ends in 1881")).toBeChecked();
   });
 
   it("hands the focus on when it removes its method", async () => {
     render(<Saved />);
-    await userEvent.click(
-      screen.getByRole("button", { name: "Options for Debit card, Ends in 4242" }),
-    );
+    fireEvent.click(button("4242"));
     await userEvent.click(await screen.findByRole("menuitem", { name: "Remove" }));
     await waitFor(() => expect(screen.getAllByRole("radio")).toHaveLength(2));
     await waitFor(() => expect(radio("Debit card, Ends in 1881")).toHaveFocus());
