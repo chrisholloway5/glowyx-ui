@@ -298,7 +298,14 @@ export const ClipFeed = forwardRef<HTMLDivElement, ClipFeedProps>(function ClipF
     defaultValue,
     onValueChange: (next) => next !== undefined && onValueChange?.(next),
   });
-  const [last, setLast] = useState<{ id: string; at: number; found: boolean }>();
+  // Right from the start: in a render that follows on a state set in one, React 18 asks a server's page for what
+  // only the browser knows, such as reduced motion.
+  const [last, setLast] = useState<{ id: string; at: number; found: boolean } | undefined>(() => {
+    const found = value === undefined || ids.includes(value);
+    const at = value === undefined || !found ? 0 : ids.indexOf(value);
+    const id = value ?? ids[at];
+    return ids[at] && id ? { id, at, found } : undefined;
+  });
   const wanted = value ?? last?.id;
   const found = wanted === undefined ? -1 : ids.indexOf(wanted);
   // A clip that was taken away leaves its place to the next one.
