@@ -492,6 +492,33 @@ export function serverTests(): void {
     expect((await again.refused("leavePlace")).message).toContain("only owner");
   });
 
+  test("an invitation to their own place takes nothing from its only owner", async () => {
+    const odile = await as("owner+proven");
+    const address = `yard@${at}`;
+    await odile.get("invite", { addresses: [address], role: "holder", note: "" });
+    const { secret } = await odile.mailTo(address, "invitation");
+    await odile.get("makeMainEmail", { address });
+    await odile.get("openLink", { kind: "invite", secret });
+    expect((await odile.refused("joinPlace")).message).toContain("already");
+    expect((await odile.get<Me>("me")).role).toBe("owner");
+  });
+
+  test("whoever has ended the plan of a place of their own can join another one", async () => {
+    const nell = await as("new+proven", "203.0.113.72");
+    const odile = await new Visitor().pretend("owner+proven");
+    const { email } = await nell.get<Me>("me");
+    await odile.get("invite", { addresses: [email], role: "holder", note: "" });
+    const { secret } = await odile.mailTo(email, "invitation");
+    await nell.giveCard("1881");
+    const order = { plan: "terrace", period: "year", seats: 1, dueNow: "30.00", key: "one" };
+    await nell.get("changePlan", order);
+    await nell.get("openLink", { kind: "invite", secret });
+    expect((await nell.refused("joinPlace")).message).toContain("End it before you leave");
+    await nell.get("endPlan");
+    expect(await nell.get("joinPlace")).toEqual({ href: inside.keys.href });
+    expect(await nell.get<Me>("me")).toMatchObject({ role: "holder", place: "Quillet Yard" });
+  });
+
   test("whoever is removed or paused is out at once", async () => {
     const nour = await as("holder", "203.0.113.71");
     const odile = await new Visitor().pretend("owner+proven");

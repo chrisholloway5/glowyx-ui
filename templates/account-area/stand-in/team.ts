@@ -185,13 +185,16 @@ export const teamService = served<TeamService>({
         message: `This invitation is for ${invited.email}. Sign in with that address.`,
       });
     }
-    const isNeeded = before.members.length > 1 && isLastOwner(data, person.id);
-    if (isNeeded && before !== place) {
+    // They may have made this address theirs since. Another role is given by whoever may give it.
+    if (before === place) throw new Refused({ message: `You are in ${place.name} already.` });
+    if (before.members.length > 1 && isLastOwner(data, person.id)) {
       throw new Refused({
         message: `You are the only owner of ${before.name}. Make somebody else an owner there first.`,
       });
     }
-    if (before !== place && before.members.length === 1 && before.plan.status !== "free") {
+    // One that was ended costs nothing more, and nobody should have to wait for its last day.
+    const isPaidOn = !["free", "ending"].includes(before.plan.status);
+    if (before.members.length === 1 && isPaidOn) {
       throw new Refused({
         message: `${before.name} still has a plan that is paid. End it before you leave.`,
       });
