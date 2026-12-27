@@ -36,6 +36,7 @@ import {
 } from "@lexical/rich-text";
 import { cn } from "cn";
 import {
+  $addUpdateTag,
   $create,
   $createLineBreakNode,
   $createNodeSelection,
@@ -63,8 +64,13 @@ import {
   CLICK_COMMAND,
   COMMAND_PRIORITY_LOW,
   COMMAND_PRIORITY_NORMAL,
+  CONTROLLED_TEXT_INSERTION_COMMAND,
+  COPY_COMMAND,
+  CUT_COMMAND,
   createEditor,
   DRAGOVER_COMMAND,
+  DRAGSTART_COMMAND,
+  DROP_COMMAND,
   type ElementNode,
   FORMAT_TEXT_COMMAND,
   HISTORIC_TAG,
@@ -121,6 +127,7 @@ import {
   keepAllowed,
   PictureNode,
   pastedAddress,
+  pictureAddress,
   plainText,
   richTextNodes,
   textMarks,
@@ -596,7 +603,7 @@ function $moveItem(editor: LexicalEditor, out: boolean): void {
 }
 
 function $pasteText(text: string): void {
-  const lines = text.replace(/\r\n?/g, "\n").replace(/\n+$/, "");
+  const lines = text.replace(/\r\n?/g, "\n").replace(/(?<!\n)\n+$/, "");
   const selection = $getSelection();
   if (!/\n{2,}/.test(lines)) {
     if ($isRangeSelection(selection)) selection.insertRawText(lines);
@@ -623,6 +630,32 @@ function isPictureOfText(files: readonly File[], data: DataTransfer): boolean {
   const text = data.getData("text/plain").trim();
   if (!text) return false;
   return !text.split(/[\r\n]+/).every((line) => files.some(({ name }) => line.endsWith(name)));
+}
+
+/** The addresses of pictures that were copied or cut in an editor of this page: those may come back. */
+const copied = new Set<string>();
+/** The editor that the last drag began in. */
+let dragged = "";
+
+/**
+ * A click above a first or below a last divider or picture: a browser puts the caret on its wrong
+ * side, for there is no text on the right one.
+ */
+function $clickBeside(editor: LexicalEditor, event: globalThis.MouseEvent): boolean {
+  const selection = $getSelection();
+  // The end of a selection that was drawn with the mouse.
+  if ($isRangeSelection(selection) && !selection.isCollapsed()) return false;
+  const root = $getRoot();
+  for (const after of [true, false]) {
+    const node = after ? root.getLastChild() : root.getFirstChild();
+    if (!$isDecoratorNode(node)) continue;
+    const box = editor.getElementByKey(node.getKey())?.getBoundingClientRect();
+    if (!box || (after ? event.clientY <= box.bottom : event.clientY >= box.top)) continue;
+    const at = after ? root.getChildrenSize() : 0;
+    root.select(at, at);
+    return true;
+  }
+  return false;
 }
 
 /* The editor */
@@ -676,7 +709,8 @@ function useLexical(options: Options) {
   const asked = useRef<RichTextCommand | null>(null);
   /** Set by Escape: the next Tab leaves. */
   const free = useRef(false);
-  const uploads = useRef({ count: 0, done: new Map<string, Uploaded>() });
+  /** The pictures by the address of their preview, and what has become of them: `null` when it failed. */
+  const uploads = useRef(new Map<string, Uploaded | undefined>());
 
   const write = useStableCallback((from: LexicalEditor) =>
     from.getEditorState().read(() => (format === "json" ? $writeJson() : $writeHtml()), {
@@ -730,16 +764,11 @@ function useLexical(options: Options) {
 
   /** Puts the pictures that have arrived in the place of their previews. */
   const settle = useStableCallback(() => {
-    const { done } = uploads.current;
-    if (done.size === 0) return;
+    if (uploads.current.size === 0) return;
     editor.update(
       () => {
-        for (const node of $getRoot().getChildren()) {
-          const id = node instanceof PictureNode ? node.getUpload() : null;
-          const result = id === null ? undefined : done.get(id);
-          if (result === undefined) continue;
-          if (result) (node as PictureNode).setPicture(result.src, result.alt ?? "");
-          else node.remove();
+        for (const node of $nodesOfType(PictureNode)) {
+          if (uploads.current.get(node.getUpload() ?? "") !== undefined) node.markDirty();
         }
       },
       { tag: HISTORY_MERGE_TAG },
@@ -756,14 +785,19 @@ function useLexical(options: Options) {
     onNotice(pictures.length < files.length ? labels.fileRefused : null);
     if (pictures.length > 0) say(labels.pictureAdding);
     for (const file of pictures) {
-      uploads.current.count += 1;
-      const id = String(uploads.current.count);
       const preview = URL.createObjectURL(file);
-      editor.update(() => $insertObject($createPicture(preview, "", id)), { tag: PASTE_TAG });
-      const finish = (result: Uploaded) => {
-        uploads.current.done.set(id, result);
+      uploads.current.set(preview, undefined);
+      editor.update(() => $insertObject($createPicture(preview, "", preview)), { tag: PASTE_TAG });
+      const finish = (given: Uploaded) => {
+        const result = given && pictureAddress(given.src) ? given : null;
+        // Somebody may have taken it out meanwhile, and then there is nothing to say.
+        const there = editor.read(() =>
+          $nodesOfType(PictureNode).some((node) => node.getUpload() === preview),
+        );
+        uploads.current.set(preview, result);
         settle();
         URL.revokeObjectURL(preview);
+        if (!there) return;
         if (result) latest().say(latest().labels.pictureAdded);
         else latest().onNotice(latest().labels.pictureFailed);
       };
@@ -795,7 +829,8 @@ function useLexical(options: Options) {
         return;
       }
     }
-    const nodes = html ? $readHtml(html, { allowed, pictures: false }) : [];
+    const pictures = (src: string) => copied.has(src) || uploads.current.has(src);
+    const nodes = html ? $readHtml(html, { allowed, pictures }) : [];
     const [only] = nodes;
     if (
       nodes.length === 1 &&
@@ -896,6 +931,60 @@ function useLexical(options: Options) {
           },
           COMMAND_PRIORITY_LOW,
         ),
+        // What a browser puts in by itself: a word of its spell checker, or something dropped.
+        editor.registerCommand(
+          CONTROLLED_TEXT_INSERTION_COMMAND,
+          (given) => {
+            const data = typeof given === "string" ? null : given.dataTransfer;
+            if (!data || typeof given === "string") return false;
+            const text = data.getData("text/plain");
+            if (/Drop$|Yank$/.test(given.inputType)) {
+              $addUpdateTag(PASTE_TAG);
+              $paste(data.getData("text/html"), text);
+            } else $getSelection()?.insertText(text || given.data || "");
+            return true;
+          },
+          COMMAND_PRIORITY_LOW,
+        ),
+        // Lexical takes a drag from an editor by its own form, pictures with it. Any page can say so of its
+        // drag, but none knows the key of the editor.
+        editor.registerCommand(
+          DRAGSTART_COMMAND,
+          () => {
+            dragged = editor.getKey();
+            return false;
+          },
+          COMMAND_PRIORITY_LOW,
+        ),
+        editor.registerCommand(
+          DROP_COMMAND,
+          ({ dataTransfer }) => {
+            const from = dataTransfer?.getData("application/x-lexical-drag");
+            if (!from || dataTransfer?.files.length) return false;
+            return !dragged || from.length > 99 || !from.includes(dragged);
+          },
+          COMMAND_PRIORITY_LOW,
+        ),
+        ...[COPY_COMMAND, CUT_COMMAND].map((command) =>
+          editor.registerCommand(
+            command,
+            () => {
+              for (const node of $getSelection()?.getNodes() ?? []) {
+                if (node instanceof PictureNode && !node.getUpload()) copied.add(node.getSrc());
+              }
+              return false;
+            },
+            COMMAND_PRIORITY_LOW,
+          ),
+        ),
+        editor.registerNodeTransform(PictureNode, (node) => {
+          // By its address too: one on its way may be cut and put in again.
+          const id = node.getUpload() ?? node.getSrc();
+          const result = uploads.current.get(id);
+          if (result) node.setPicture(result.src, result.alt ?? "");
+          else if (result === null) node.remove();
+          else if (uploads.current.has(id) && !node.getUpload()) node.setPicture(id, "", id);
+        }),
         editor.registerCommand(
           DRAG_DROP_PASTE,
           (files) => {
@@ -1098,6 +1187,7 @@ function listenForKeys(
           window.open(link.href, "_blank", "noopener");
           return true;
         }
+        if (target === editor.getRootElement()) return $clickBeside(editor, event);
         const node = $getNearestNodeFromDOMNode(target);
         if (!$isDecoratorNode(node)) return false;
         const selection = $createNodeSelection();
@@ -1355,6 +1445,10 @@ const contentClasses = [
   "[&_img]:block [&_img]:h-auto [&_img]:max-w-full [&_img]:rounded-md",
   "[&>[data-pending]]:animate-pulse [&>[data-pending]]:opacity-60 motion-reduce:[&>[data-pending]]:animate-none",
   "[&>[data-selected]]:outline-2 [&>[data-selected]]:outline-primary",
+  // The caret beside a divider or a picture, where there is no line. It takes no room.
+  "[&>[data-lexical-cursor]]:absolute [&>[data-lexical-cursor]]:mt-0 [&>[data-lexical-cursor]]:w-5 [&>[data-lexical-cursor]]:border-current [&>[data-lexical-cursor]]:border-t",
+  "[&>[data-lexical-cursor]]:animate-pulse motion-reduce:[&>[data-lexical-cursor]]:animate-none",
+  "[&>[data-lexical-cursor]:first-child+*]:[--glowyx-rich-text-gap:0px]",
   // On paper nobody can scroll.
   "print:max-h-none!",
 ];

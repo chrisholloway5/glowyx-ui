@@ -298,7 +298,7 @@ function $blocksIn(
   run: Run,
   $new: () => ElementNode,
   allowed: Allowed,
-  pictures: boolean,
+  pictures: (src: string) => boolean,
 ): LexicalNode[] {
   const out: LexicalNode[] = [];
   /** The block that takes text now. */
@@ -365,8 +365,8 @@ function $blocksIn(
       return;
     }
     if (tag === "img") {
-      const src = pictures ? pictureAddress(element.getAttribute("src") ?? "") : null;
-      if (src) add([$createPicture(src, element.getAttribute("alt") ?? "")]);
+      const src = pictureAddress(element.getAttribute("src") ?? "");
+      if (src && pictures(src)) add([$createPicture(src, element.getAttribute("alt") ?? "")]);
       return;
     }
     if (tag === "hr") {
@@ -491,15 +491,17 @@ const linkExtras = (blank: boolean) =>
 
 export interface ReadOptions {
   allowed: Allowed;
-  /** Whether pictures come along. Those of a page that somebody copied don't: they aren't theirs. */
-  pictures: boolean;
+  /** Whether pictures come along, or which. Those of a page that somebody copied don't: they aren't theirs. */
+  pictures: boolean | ((src: string) => boolean);
 }
 
 /** The nodes for a text in HTML. Runs in an update of the editor. Nothing in `html` is run or loaded. */
 export function $readHtml(html: string, { allowed, pictures }: ReadOptions): LexicalNode[] {
   const { body } = new DOMParser().parseFromString(html, "text/html");
   const run: Run = { bits: 0, link: null, pre: false };
-  return $blocksIn(body, run, $createParagraphNode, allowed, pictures && allowed.has("image"));
+  const takes = (src: string) =>
+    allowed.has("image") && (typeof pictures === "boolean" ? pictures : pictures(src));
+  return $blocksIn(body, run, $createParagraphNode, allowed, takes);
 }
 
 /** Whether what was copied is a part of one line, which goes in between the words. */

@@ -14,7 +14,7 @@ import {
   type RichTextEditorProps,
   useRichText,
 } from "glowyx-ui/rich-text-editor";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 function Bold() {
   const { isActive, run } = useRichText();
@@ -25,14 +25,23 @@ function Bold() {
   );
 }
 
-function Editor(props: RichTextEditorProps) {
+/** `rewrite` is what its owner makes of each change. A "value" event brings one from elsewhere. */
+function Editor({
+  rewrite = (value) => value,
+  ...props
+}: RichTextEditorProps & { rewrite?: (value: string) => string }) {
   const [value, setValue] = useState(String(props.defaultValue ?? ""));
+  useEffect(() => {
+    const take = (event: Event) => setValue((event as CustomEvent<string>).detail);
+    window.addEventListener("value", take);
+    return () => window.removeEventListener("value", take);
+  }, []);
   return (
     <main style={{ width: 360, padding: 20 }}>
       <input aria-label="Before" />
       <Field>
         <FieldLabel>Article</FieldLabel>
-        <RichTextEditor {...props} value={value} onValueChange={setValue}>
+        <RichTextEditor {...props} value={value} onValueChange={(next) => setValue(rewrite(next))}>
           <Bold />
           <RichTextContent />
         </RichTextEditor>
@@ -57,6 +66,41 @@ export const Pictures = () => (
       src: "data:image/gif;base64,R0lGODlhAQABAAAAACw=",
       alt: "A rose",
     })}
+  />
+);
+
+const dot = "data:image/gif;base64,R0lGODlhAQABAAAAACw=";
+export const Lines = () => (
+  <Editor defaultValue="<p>First line</p><p>Second line</p><p>Third line</p>" />
+);
+export const Misspelt = () => <Editor defaultValue="<p>Dig <strong>teh</strong> roots</p>" />;
+export const Rose = () => (
+  <Editor defaultValue={`<p>a</p><img src="${dot}" alt="A rose"><p>b</p>`} />
+);
+export const Rule = () => <Editor defaultValue="<hr>" />;
+/** Its owner writes the same text in other words. */
+export const Tidied = () => (
+  <Editor defaultValue="<p>ab</p>" rewrite={(value) => value.replaceAll("</p>", "</p>\n")} />
+);
+/** Its owner changes the letters. */
+export const Upper = () => (
+  <Editor
+    defaultValue="<p>AB CD</p><p>EF</p>"
+    rewrite={(value) => value.replace(/[a-z]+(?![^<]*>)/g, (letters) => letters.toUpperCase())}
+  />
+);
+/** Pictures arrive when a "picture" event says so. */
+export const SlowPicture = () => (
+  <Editor
+    defaultValue="<p>AB</p>"
+    rewrite={(value) => value.replace(/[a-z]+(?![^<]*>)/g, (letters) => letters.toUpperCase())}
+    onImagePaste={() =>
+      new Promise((resolve) => {
+        window.addEventListener("picture", () => resolve({ src: dot, alt: "A rose" }), {
+          once: true,
+        });
+      })
+    }
   />
 );
 
