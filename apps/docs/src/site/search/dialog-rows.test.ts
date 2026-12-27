@@ -108,6 +108,15 @@ describe("the notes", () => {
     expect(names.filter((name) => !missing(rank(library, name), name))).toEqual([]);
   });
 
+  it("lead to the search of the variables for the name of one", () => {
+    const note = (query: string) => noteOn(library, rank(library, query), query);
+    expect(note("--primary")?.href).toBe("/docs/variables/?q=--primary");
+    expect(note(" var(--glowyx-button-height, 2rem)")?.href).toBe(
+      "/docs/variables/?q=--glowyx-button-height",
+    );
+    for (const query of ["--", "primary", "a--b"]) expect(note(query), query).toBeUndefined();
+  });
+
   it("say which words a page doesn't have", () => {
     const note = (query: string) => noteOn(library, rank(library, query), query);
     expect(note("button onclick")).toMatchObject({

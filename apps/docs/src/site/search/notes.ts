@@ -48,12 +48,22 @@ export function halfFound(
   }
 }
 
+/** The name of a CSS variable, as people take it out of their code: "--primary" or "var(--primary)". */
+const variableIn = (query: string) => /^(?:var\(\s*)?(--[\w-]*\w)/.exec(query.trim())?.[1];
+
 /** One line over the results, with a link, where they don't tell the whole. */
 export function noteOn(
   library: Library,
   groups: readonly HitGroup[],
   query: string,
 ): { text: string; href: string; link: string } | undefined {
+  const variable = variableIn(query);
+  if (variable)
+    return {
+      text: "The CSS variables have a page with a search of its own.",
+      href: `/docs/variables/?q=${encodeURIComponent(variable)}`,
+      link: `Find ${variable} there`,
+    };
   const lack = missing(groups, query);
   if (lack) return { text: lack.note, href: lack.href, link: `Go to ${lack.title}` };
   // Without the props nobody can say that something isn't among them.
