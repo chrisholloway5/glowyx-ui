@@ -205,6 +205,11 @@ export const exceptions: Readonly<
     html: 135 * kB,
     why: "It is made of some twenty components and five files, each with its link or its button to copy.",
   },
+  "/docs/blocks/bulk-change/": {
+    html: 135 * kB,
+    gz: 23 * kB,
+    why: "Nine files, each with its button to copy, and three samples of what goes to your server: the picked records in parts, and all that match, counted before.",
+  },
   "/blocks/cart-page/": {
     script: 345 * kB,
     why: "A whole cart: quantities, goods saved for later, a gift, a discount code and the sum. Its goods are drawn, 23 kB of script that photos don't need.",
