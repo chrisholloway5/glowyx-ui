@@ -124,7 +124,7 @@ export default {
     {
       id: "create",
       title: "Making a new one",
-      text: "`onCreate` gets the typed text and gives back the new record. It may open a dialog of your own and give `null` when the person closes it. The picker opens no form itself.",
+      text: "`onCreate` gets the typed text and gives back the new record. It may open a dialog of your own and give `null` when the person closes it. The picker opens no form itself. It isn't offered for a title that the list has already.",
     },
     {
       id: "people",

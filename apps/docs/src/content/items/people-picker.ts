@@ -116,6 +116,11 @@ export default {
       text: "The picker stores nothing. Keep those chosen lately in your app and pass them as `recent`, and pass the signed-in person as `self`.",
     },
     {
+      id: "order",
+      title: "What stands first",
+      text: "With `multiple`, those chosen already stand first when the list opens, each by itself, also those from a team. In their team they stand once more. Somebody who is chosen beside a team they are in counts once for `max`.",
+    },
+    {
       id: "rights",
       title: "What it leaves to you",
       text: "It doesn't sign anyone in, send invitations or give rights. Your `load` decides who may be seen.",
