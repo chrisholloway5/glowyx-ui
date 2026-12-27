@@ -131,6 +131,25 @@ export function Links() {
   );
 }
 
+/** Links in one card with lines, the second of them chosen. */
+export function LinkLines() {
+  const table = useDataTable({
+    rows: eight,
+    columns,
+    getRowId: ({ id }) => id,
+    selectionMode: "multiple",
+    defaultState: { selected: [eight[1]?.id ?? ""] },
+  });
+  return (
+    <DataTableCards
+      table={table}
+      label="Links"
+      surface="lines"
+      rowHref={({ id }) => `#guest-${id}`}
+    />
+  );
+}
+
 const word = "Donaudampfschifffahrtsgesellschaftskapitänsmützenabzeichen";
 const hard: Row[] = [
   { id: word, name: word, town: `https://example.com/${word}`, amount: 1e15, note: word },

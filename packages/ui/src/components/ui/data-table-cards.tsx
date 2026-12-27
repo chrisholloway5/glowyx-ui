@@ -189,7 +189,8 @@ const surfaces: Record<Surface, { list: string; card: string }> = {
   lines: {
     // The first and the last card have its corners, or their fill would cover them.
     list: cn(corners, border, "bg-card text-card-foreground"),
-    card: "rounded-[inherit]",
+    // With the focus it lies over the next one, whose fill would cover its ring.
+    card: "rounded-[inherit] focus-within:z-10",
   },
 };
 

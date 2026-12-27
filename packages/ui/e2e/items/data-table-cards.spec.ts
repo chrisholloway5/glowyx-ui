@@ -135,6 +135,20 @@ test("a chosen card keeps to the round corners of a list with lines", async ({ p
   expect(await corners(card(page, "Zoe 8"))).toEqual(["0px", round]);
 });
 
+test("the ring of a card with the focus lies over the next one, also a chosen one", async ({
+  page,
+}) => {
+  await open(page, "LinkLines");
+  const { x, y, width, height } = await box(card(page, "Rue 1"));
+  // Two pixels off the card, and three wide.
+  const below = { x: x + width / 2, y: y + height + 3, width: 4, height: 1 };
+  const before = await page.screenshot({ clip: below });
+  await page.getByRole("link", { name: "Rue 1" }).focus();
+  await page.keyboard.press("Shift");
+  await page.waitForTimeout(300);
+  expect((await page.screenshot({ clip: below })).equals(before)).toBe(false);
+});
+
 test("a state stands on one line with its title", async ({ page }) => {
   await open(page, "Named");
   const bottom = (text: string) =>
