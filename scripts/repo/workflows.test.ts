@@ -290,6 +290,17 @@ describe("docs.yml", () => {
     expect(minutesOf(step)).toBeLessThan(minutesOf(build) - 20);
   });
 
+  // The live site says what main has. Its check needs the deploy, so it is left out with it.
+  it("puts nothing online but main, and keeps the pictures of a rehearsal to look at", () => {
+    expect(jobs.get("deploy")).toContain("    if: github.ref == 'refs/heads/main'\n");
+    expect(jobs.get("live")).toContain("    needs: [build, deploy]\n");
+    expect(text).toContain(`  group: pages-${expression("github.ref")}\n`);
+    const kept = stepsOf(build).find((step) => step.includes("name: pictures\n")) ?? "";
+    expect(kept).toContain(
+      `if: ${expression("!cancelled() && github.ref != 'refs/heads/main'")}\n`,
+    );
+  });
+
   it("deploys nothing that is over its limits", () => {
     const [weighed, sent] = ["scripts/docs/limits.ts", "actions/upload-pages-artifact"];
     expect(build).toContain(weighed);
