@@ -3546,6 +3546,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "hooks/use-render",
     "hooks/use-scroll-state",
     "hooks/use-stable-callback",
+    "hooks/use-steady-pending",
     "hooks/use-theme-scope",
     "hooks/use-virtual-rows",
     "lib/above-keyboard",

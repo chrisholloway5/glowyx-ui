@@ -128,13 +128,17 @@ describe("BulkChange", () => {
       locked: "Sold",
     },
   ];
-  const dialog = () => screen.findByRole("dialog", { name: data.text.title });
+  /** Until the fetch is over: after a `doMock` each one asks vitest first, which may be busy for seconds. */
+  const fetched = () => act(async () => void (await import("./bulk-change-panel").catch(() => {})));
+  async function dialog() {
+    await fetched();
+    const panel = await screen.findByRole("dialog", { name: data.text.title });
+    await act(async () => {});
+    return panel;
+  }
   const press = async (name: string | RegExp) => {
     await act(async () => void fireEvent.click(screen.getByRole("button", { name })));
-    // It is fetched with the first press.
-    if (name !== labels.open) return;
-    await dialog();
-    await act(async () => {});
+    if (name === labels.open) await dialog();
   };
   const look = () => screen.getByRole("region", { name: labels.look });
   async function pick(name: string, option: string, at = 0) {
@@ -152,21 +156,29 @@ describe("BulkChange", () => {
     await pick(labels.value, "Reduced rate");
   }
 
-  const offline = () =>
+  // Each counts from the first fetch after it, so that one is made here.
+  async function offline() {
     vi.doMock("./bulk-change-panel", () => {
       throw new Error("offline");
     });
+    await fetched();
+  }
+  async function online() {
+    vi.doUnmock("./bulk-change-panel");
+    await fetched();
+  }
 
   it("says so when the dialog can't be fetched, and tries again with the next press", async () => {
-    offline();
+    await offline();
     const onOpenChange = vi.fn();
     render(<BulkChange onOpenChange={onOpenChange} />);
     const opener = screen.getByRole("button", { name: labels.open });
     await act(async () => void fireEvent.click(opener));
+    await fetched();
     expect(await screen.findByText(labels.lost)).toBeTruthy();
     expect(onOpenChange.mock.calls).toEqual([[true], [false]]);
     expect(screen.queryByRole("dialog")).toBeNull();
-    vi.doUnmock("./bulk-change-panel");
+    await online();
     await press(labels.open);
     expect(screen.queryByText(labels.lost)).toBeNull();
     expect(onOpenChange.mock.calls).toEqual([[true], [false], [true]]);
@@ -185,8 +197,14 @@ describe("BulkChange", () => {
   it("says that the dialog is on its way where the page has the button", async () => {
     const panel = await vi.importActual("./bulk-change-panel");
     let arrive = () => {};
-    vi.doMock("./bulk-change-panel", () => new Promise((come) => (arrive = () => come(panel))));
-    render(<BulkChange open />);
+    const arrival = new Promise((come) => (arrive = () => come(panel)));
+    await new Promise<void>((asked) => {
+      vi.doMock("./bulk-change-panel", () => {
+        asked();
+        return arrival;
+      });
+      render(<BulkChange open />);
+    });
     const waiting = await screen.findByRole("button", { name: labels.open });
     expect(waiting.getAttribute("aria-busy")).toBe("true");
     // It is the page that knows how many are picked, and it hasn't said so here.
@@ -194,14 +212,15 @@ describe("BulkChange", () => {
     arrive();
     await dialog();
     expect(waiting.isConnected).toBe(false);
-    vi.doUnmock("./bulk-change-panel");
+    await online();
   });
 
   it("stands in for a dialog that can't be fetched where the page has the button", async () => {
-    offline();
+    await offline();
     const onOpenChange = vi.fn();
     const page = (open: boolean) => <BulkChange open={open} onOpenChange={onOpenChange} />;
     const { container, rerender } = render(page(true));
+    await fetched();
     expect(await screen.findByText(labels.lost)).toBeTruthy();
     const again = screen.getByRole("button", { name: labels.open, description: /could not be/ });
     expect(document.activeElement).toBe(again);
@@ -210,8 +229,9 @@ describe("BulkChange", () => {
     rerender(page(false));
     expect(container.innerHTML).toBe("");
     rerender(page(true));
+    await fetched();
     expect(await screen.findByText(labels.lost)).toBeTruthy();
-    vi.doUnmock("./bulk-change-panel");
+    await online();
     await press(labels.open);
     expect(screen.queryByText(labels.lost)).toBeNull();
     expect(screen.queryByRole("button", { name: labels.open })).toBeNull();

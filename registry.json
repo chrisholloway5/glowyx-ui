@@ -9828,6 +9828,10 @@
           "type": "registry:component"
         },
         {
+          "path": "apps/docs/src/blocks/bulk-change/bulk-change-panel.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "apps/docs/src/blocks/bulk-change/bulk-change-sample.ts",
           "type": "registry:component"
         }
