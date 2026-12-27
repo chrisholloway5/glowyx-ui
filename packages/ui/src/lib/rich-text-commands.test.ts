@@ -1,60 +1,8 @@
-import { registerList } from "@lexical/list";
-import { registerRichText } from "@lexical/rich-text";
-import {
-  $create,
-  $getRoot,
-  $getSelection,
-  createEditor,
-  type LexicalEditor,
-  type RangeSelection,
-} from "lexical";
+import { $create, $getRoot, $getSelection, type RangeSelection } from "lexical";
 import { describe, expect, it } from "vitest";
-import { richTextFeatures } from "../components/ui/rich-text-editor.js";
+import { after } from "../../test/rich-text.js";
 import { $insertObject, $setLink } from "./rich-text-commands.js";
-import { $writeHtml, DividerNode, keepAllowed, richTextNodes } from "./rich-text-format.js";
-import { $paste } from "./rich-text-paste.js";
-import { $appendBlocks, $readHtml } from "./rich-text-read.js";
-
-const allowed = new Set(richTextFeatures);
-
-/** What `run` makes of a text, with the caret where a "|" stands. */
-function after(html: string, run: (editor: LexicalEditor) => void): string {
-  const editor = createEditor({
-    nodes: richTextNodes,
-    onError: (error) => {
-      throw error;
-    },
-  });
-  registerRichText(editor);
-  registerList(editor);
-  keepAllowed(editor, allowed);
-  const discrete = { discrete: true } as const;
-  editor.update(() => {
-    $appendBlocks($readHtml(html, { allowed, pictures: true }));
-    for (const node of $getRoot().getAllTextNodes()) {
-      const at = node.getTextContent().indexOf("|");
-      if (at >= 0) node.spliceText(at, 1, "").select(at, at);
-    }
-  }, discrete);
-  editor.update(() => run(editor), discrete);
-  editor.update(() => $getRoot().getAllTextNodes(), discrete);
-  return editor.getEditorState().read($writeHtml);
-}
-
-describe("pasted blocks", () => {
-  const list = "<ul><li>a<ul><li>de|ep</li><li>x</li></ul></li></ul>";
-
-  it("become items in a list within a list", () => {
-    const html = "<p>one</p><h2>two</h2><p>three</p>";
-    const out = after(list, () => void $paste(html, "", { allowed, pictures: true }));
-    expect(
-      out
-        .replace(/<[^>]*>/g, " ")
-        .trim()
-        .split(/\s+/),
-    ).toEqual(["a", "deone", "two", "threeep", "x"]);
-  });
-});
+import { DividerNode } from "./rich-text-format.js";
 
 describe("a divider or a picture", () => {
   it.each([
