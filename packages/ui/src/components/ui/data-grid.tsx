@@ -20,7 +20,6 @@ import {
 } from "react";
 import { useGridBox } from "../../hooks/data-grid-box.js";
 import { useGridChanges } from "../../hooks/data-grid-changes.js";
-import { DataGridContext } from "../../hooks/data-grid-context.js";
 import { useGridEdit } from "../../hooks/data-grid-edit.js";
 import { useGridHandle } from "../../hooks/data-grid-handle.js";
 import { useGridNews } from "../../hooks/data-grid-news.js";
@@ -41,6 +40,7 @@ import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { placeColumns } from "../../lib/data-grid-columns.js";
 import { type DataGridLabels, dataGridLabels } from "../../lib/data-grid-labels.js";
 import { rowHeights } from "../../lib/data-grid-look.js";
+import { DataGridContext } from "../../lib/data-grid-parent.js";
 import {
   createGridStore,
   type DataGridHandle,

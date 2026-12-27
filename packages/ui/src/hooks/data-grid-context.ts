@@ -1,10 +1,8 @@
 "use client";
 
-import { createContext, useContext, useSyncExternalStore } from "react";
+import { useContext, useSyncExternalStore } from "react";
+import { DataGridContext } from "../lib/data-grid-parent.js";
 import type { DataGridHandle, DataGridState } from "../lib/data-grid-store.js";
-
-/** The grid around a part. */
-export const DataGridContext = createContext<DataGridHandle<unknown> | null>(null);
 
 /**
  * The Data Grid around a part of yours. The object is always the same one and draws nothing again: ask it in events
