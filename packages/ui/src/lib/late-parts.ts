@@ -16,11 +16,14 @@ export interface LateParts<Parts> {
  * had. `ref` is for both of them. A button that the window's width hides fetches nothing: should it come into
  * sight later, its first press does.
  */
-export function useLateParts<Parts>(late: LateParts<Parts>, own?: ForwardedRef<HTMLButtonElement>) {
+export function useLateParts<Parts, Opener extends HTMLElement = HTMLButtonElement>(
+  late: LateParts<Parts>,
+  own?: ForwardedRef<Opener>,
+) {
   // A server has none of them, so its button is taken over as it is, even if another piece has fetched them by now.
   const isHydrated = useHydrated();
   const [parts, setParts] = useState(() => (isHydrated ? late.parts : undefined));
-  const button = useRef<HTMLButtonElement>(null);
+  const button = useRef<Opener>(null);
   const isPressed = useRef(false);
   const held = useRef<{ end: Promise<void>; letGo: () => void }>(undefined);
   const isHere = useRef(false);
@@ -87,7 +90,7 @@ export function useLateParts<Parts>(late: LateParts<Parts>, own?: ForwardedRef<H
     };
   }, [parts]);
 
-  const ref = useMergedRefs<HTMLButtonElement>(button, own ?? null);
+  const ref = useMergedRefs<Opener>(button, own ?? null);
   const standIn = {
     ref,
     "aria-expanded": false,
