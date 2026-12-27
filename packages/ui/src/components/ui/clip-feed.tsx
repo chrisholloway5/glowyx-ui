@@ -1015,7 +1015,7 @@ export const ClipFeedActions = forwardRef<HTMLDivElement, ClipFeedActionsProps>(
       "clip-feed-actions",
       cn(
         "dark absolute end-3 bottom-5 flex w-max flex-col items-end gap-3 text-white print:hidden [&_svg:not([class*='size-'])]:size-5",
-        "[&>*]:rounded-full [&>*]:bg-black/60 [&>*]:text-white [&>*]:hover:bg-black/80 forced-colors:[&>*]:bg-[ButtonFace] forced-colors:[&>*]:text-[ButtonText]",
+        "[&>*]:rounded-full [&>*]:bg-black/60 [&>*]:text-white [&>*]:hover:bg-black/80 forced-colors:[&>*]:border forced-colors:[&>*]:border-[ButtonText] forced-colors:[&>*]:bg-[ButtonFace] forced-colors:[&>*]:text-[ButtonText]",
         actions === "beside" &&
           "[@container_clip-feed_(min-aspect-ratio:1/1)]:start-full [@container_clip-feed_(min-aspect-ratio:1/1)]:end-auto [@container_clip-feed_(min-aspect-ratio:1/1)]:bottom-2 [@container_clip-feed_(min-aspect-ratio:1/1)]:ms-3 [@container_clip-feed_(min-aspect-ratio:1/1)]:items-start",
       ),
