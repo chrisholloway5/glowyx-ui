@@ -172,8 +172,8 @@ describe("Gauge", () => {
     const ticks = Array.from(slots("tick"), (t) => t.getAttribute("text-anchor"));
     expect(ticks).toEqual(["end", "middle", "start"]);
     // Wide enough for the longest text, and as wide on the other side.
-    expect(box()[0]).toBe(-123.859);
-    expect(box()[2]).toBe(247.718);
+    expect(box()[0]).toBe(-126.199);
+    expect(box()[2]).toBe(252.398);
   });
 
   it("places the number by the shape of the dial, and hides it from a second reading", () => {
@@ -292,8 +292,8 @@ describe("Gauge", () => {
     expect(size()).toBe("13");
     rerender(gauge({ ticks: [0, 50, 100], size: "sm" }));
     expect(size()).toBe("16");
-    // Room above for the number at the top, and beside for the widest: "100" from 100.459 on.
-    expect(box()[0]).toBe(-129.259);
+    // Room above for the number at the top, and beside for the widest: "100" at the end side.
+    expect(box()[0]).toBe(-132.139);
     expect(box()[1]).toBe(-126);
   });
 

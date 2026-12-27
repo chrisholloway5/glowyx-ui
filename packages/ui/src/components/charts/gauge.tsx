@@ -136,8 +136,8 @@ export const Gauge = forwardRef<HTMLElement, GaugeProps>(function Gauge(
     const { x, y } = pointOnCircle(angle(tick.at), OUTER + 16);
     const anchor = x < -20 ? "end" : x > 20 ? "start" : "middle";
     const text = written[i] as string;
-    // As far from the middle as the text may reach: a digit is a little over half as wide as it is high.
-    const reach = Math.abs(x) + text.length * tickSize * (anchor === "middle" ? 0.3 : 0.6);
+    // As far from the middle as the text may reach: a digit is over half as wide as it is high, and a K or an M wider.
+    const reach = Math.abs(x) + text.length * tickSize * (anchor === "middle" ? 0.33 : 0.66);
     return { value: tick.value, x, y, anchor, text, reach } as const;
   });
 
