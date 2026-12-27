@@ -1,13 +1,13 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { type ReactElement, useRef } from "react";
 import { describe, expect, it, vi } from "vitest";
-import { useRecipientsRest } from "./recipients-field-rest.js";
+import { useLeftText } from "./use-left-text.js";
 
 function Box({ take }: { take: () => void }): ReactElement {
   const input = useRef<HTMLInputElement>(null);
   return (
     <form aria-label="Mail">
-      <div {...useRecipientsRest(input, take)}>
+      <div {...useLeftText(input, take)}>
         <input ref={input} aria-label="To" />
         <button type="button">Inside</button>
       </div>
@@ -16,7 +16,7 @@ function Box({ take }: { take: () => void }): ReactElement {
   );
 }
 
-describe("useRecipientsRest", () => {
+describe("useLeftText", () => {
   it("takes the text when the focus leaves, and not when it goes to a neighbour", () => {
     const take = vi.fn();
     render(<Box take={take} />);
@@ -97,9 +97,9 @@ describe("useRecipientsRest", () => {
     fireEvent.click(after);
     vi.runAllTimers();
     fireEvent.click(after);
-    expect(take.mock.calls).toEqual([[true]]);
+    expect(take.mock.calls).toEqual([[true, expect.any(Event)]]);
     fireEvent.submit(screen.getByRole("form"));
-    expect(take).toHaveBeenLastCalledWith(false);
+    expect(take).toHaveBeenLastCalledWith(false, expect.any(Event));
     vi.useRealTimers();
   });
 
@@ -132,5 +132,19 @@ describe("useRecipientsRest", () => {
     expect(take).not.toHaveBeenCalled();
     fireEvent.submit(screen.getByRole("form", { name: "Mail" }));
     expect(take).toHaveBeenCalledTimes(1);
+  });
+
+  it("takes the text before a form in a shadow root is sent", () => {
+    const take = vi.fn();
+    const host = document.createElement("div");
+    document.body.append(host);
+    const root = host.attachShadow({ mode: "open" });
+    const container = document.createElement("div");
+    root.append(container);
+    const { unmount } = render(<Box take={take} />, { container });
+    fireEvent.submit(root.querySelector("form") as HTMLFormElement);
+    expect(take).toHaveBeenCalledExactlyOnceWith(false, expect.any(Event));
+    unmount();
+    host.remove();
   });
 });

@@ -14,7 +14,6 @@ import { useStableCallback } from "../hooks/use-stable-callback.js";
 import { chipClasses } from "./chip-styles.js";
 import { type FieldSize, fieldClasses } from "./field-styles.js";
 import { dragged, RecipientsChipMenu, RecipientsChips } from "./recipients-field-chips.js";
-import { useRecipientsRest } from "./recipients-field-rest.js";
 import { RecipientsSuggestions, useRecipientsSuggestions } from "./recipients-field-suggestions.js";
 import {
   hasSeparator,
@@ -23,6 +22,7 @@ import {
   type RecipientsFieldLabels,
   type RecipientsLine,
 } from "./recipients-field-text.js";
+import { useLeftText } from "./use-left-text.js";
 
 /** So many chips show while the focus is elsewhere. */
 const FOLD = 20;
@@ -133,7 +133,7 @@ export const RecipientsLineField = forwardRef<RecipientsLineHandle, RecipientsLi
       setOpen(false);
       write(onAdd(line, from, pasted));
     };
-    const rest = useRecipientsRest(input, (isLeft) => {
+    const rest = useLeftText(input, (isLeft) => {
       if (isLeft) setFocused(false);
       if (text.trim()) add(text, false);
     });
