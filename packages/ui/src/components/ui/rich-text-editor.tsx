@@ -1150,7 +1150,7 @@ const contentClasses = [
   // The room between blocks. Before a heading there is more, and before the first there is none.
   "[&>*]:mx-0 [&>*]:mb-0 [&>*]:mt-(--glowyx-rich-text-gap,0.75em) [&>:first-child]:[--glowyx-rich-text-gap:0px]",
   "[&>:is(h2,h3):not(:first-child)]:[--glowyx-rich-text-gap:1.1em]",
-  "[&>:is(h2,h3)+*]:[--glowyx-rich-text-gap:0.4em]",
+  "[&>:is(h2,h3)+:is(p,ul,ol,blockquote,code,[data-lexical-decorator])]:[--glowyx-rich-text-gap:0.4em]",
   "[&_:is(h2,h3)]:font-semibold [&_:is(h2,h3)]:leading-snug [&_:is(h2,h3)]:tracking-tight",
   "[&_h2]:text-[1.35em] [&_h3]:text-[1.125em]",
   "[&_strong]:font-semibold",
@@ -1173,7 +1173,8 @@ const contentClasses = [
   // The caret beside a divider or a picture, where there is no line. It takes no room.
   "[&>[data-lexical-cursor]]:absolute [&>[data-lexical-cursor]]:mt-0 [&>[data-lexical-cursor]]:w-5 [&>[data-lexical-cursor]]:border-current [&>[data-lexical-cursor]]:border-t",
   "[&>[data-lexical-cursor]]:animate-pulse motion-reduce:[&>[data-lexical-cursor]]:animate-none",
-  "[&>[data-lexical-cursor]:first-child+*]:[--glowyx-rich-text-gap:0px]",
+  // Lexical puts an empty picture before a text that begins with one of them.
+  "[&>:is(img:first-child,img:first-child+[data-lexical-cursor])+[data-lexical-decorator]]:[--glowyx-rich-text-gap:0px]",
   // On paper nobody can scroll.
   "print:max-h-none!",
 ];

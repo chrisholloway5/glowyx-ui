@@ -732,3 +732,27 @@ withClipboard("a node of its owner is copied with what it knows", async ({ page,
   await expect(value(page)).toContainText('<span data-person="7">@Ines</span>');
   await expect(value(page)).toContainText('<span data-place=""></span>');
 });
+
+test(
+  "there is less room behind a heading, and none before the first block",
+  everywhere,
+  async ({ page }) => {
+    await open(page, "Words");
+    await give(page, "<hr><p>a</p><p>b</p><h2>C</h2><p>d</p><h3>E</h3><hr><ul><li>f</li></ul>");
+    /** The room before each block, for a letter of its size, and "|" for the caret beside a divider. */
+    const rooms = () =>
+      textIn(page).evaluate((root) =>
+        [...root.querySelectorAll(":scope > :not(img)")].map((block) => {
+          if (block.hasAttribute("data-lexical-cursor")) return "|";
+          const { marginTop, fontSize } = getComputedStyle(block);
+          return Math.round((Number.parseFloat(marginTop) / Number.parseFloat(fontSize)) * 100);
+        }),
+      );
+    await expect(textIn(page).getByText("d")).toBeVisible();
+    expect(await rooms()).toEqual([0, 75, 75, 110, 40, 110, 40, 75]);
+    await putCaret(page, "a", 0);
+    await page.keyboard.press("ArrowLeft");
+    await page.keyboard.press("ArrowLeft");
+    expect(await rooms()).toEqual(["|", 0, 75, 75, 110, 40, 110, 40, 75]);
+  },
+);
