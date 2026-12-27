@@ -10,15 +10,23 @@ import {
   type KeyboardEvent,
   useEffect,
   useId,
+  useMemo,
   useRef,
   useState,
 } from "react";
 import { useAnnounce } from "../../hooks/use-announce.js";
 import { useFocusHandover } from "../../hooks/use-focus-handover.js";
+import { useFormReset } from "../../hooks/use-form-reset.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
-import { offersFor, wordsOf } from "../../lib/recovery-phrase-field-words.js";
+import {
+  defaultLabels,
+  Offers,
+  offersFor,
+  plainWord,
+  wordsOf,
+} from "../../lib/recovery-phrase-field-words.js";
 import { Input } from "./input.js";
 
 export interface RecoveryPhraseFieldDetails {
@@ -35,8 +43,10 @@ export interface RecoveryPhraseFieldLabels {
   word: (at: number, of: number) => string;
   /** The name of the list under a field. Default "Words". */
   list: string;
-  /** Said when a field is left with such a word. Default "Word 3 isn't in the list". */
+  /** Written and said once a field is left with such a word. Default "Word 3 isn't in the list". */
   unknown: (at: number) => string;
+  /** The same for several. Default "Words 3 and 7 aren't in the list". */
+  unknowns: (at: number[]) => string;
   /** Default "The text has 13 words, this phrase 12." */
   tooMany: (count: number, length: number) => string;
   /** Default "Checking the phrase". */
@@ -79,18 +89,6 @@ export interface RecoveryPhraseFieldOwnProps {
 export type RecoveryPhraseFieldProps = RecoveryPhraseFieldOwnProps &
   Omit<ComponentPropsWithoutRef<"div">, keyof RecoveryPhraseFieldOwnProps>;
 
-const defaultLabels: RecoveryPhraseFieldLabels = {
-  group: "Recovery phrase",
-  word: (at, of) => `Word ${at} of ${of}`,
-  list: "Words",
-  unknown: (at) => `Word ${at} isn't in the list`,
-  tooMany: (count, length) => `The text has ${count} words, this phrase ${length}.`,
-  checking: "Checking the phrase",
-  right: "The phrase is right",
-  wrong: "These words don't fit together",
-  failed: "The phrase couldn't be checked",
-};
-
 /**
  * Takes the words that bring back a key, one in each field: with help for each, a paste that fills all
  * and a check of the whole. It brings no list of words and sends them nowhere.
@@ -119,35 +117,53 @@ export const RecoveryPhraseField = forwardRef<HTMLDivElement, RecoveryPhraseFiel
     const id = useId();
     const listId = `${id}-list`;
     const root = useRef<HTMLDivElement>(null);
-    const ref = useMergedRefs(root, forwardedRef);
+    const { key: resets, ref } = useFormReset(useMergedRefs(root, forwardedRef));
     const { announce, region } = useAnnounce();
     const [own, setOwn] = useState<readonly string[]>(defaultValue ?? []);
     const given = value ?? own;
     const entries = Array.from({ length }, (_, at) => given[at] ?? "");
     const [focus, setFocus] = useState<number>();
-    const [active, setActive] = useState(0);
+    /** Whether the word in the field with the focus is being typed: it is judged once that is over. */
+    const [typing, setTyping] = useState(false);
+    const [active, setActive] = useState(-1);
     const [closed, setClosed] = useState(false);
-    const [problem, setProblem] = useState<string>();
+    const [tooLong, setTooLong] = useState<string>();
     const usable = !disabled && !readOnly;
 
-    const known = list ? new Set(list) : undefined;
-    const isKnown = (word: string) => !known || known.has(word);
+    /** The words of the list by their plain form. */
+    const known = useMemo(
+      () => list && new Map(list.map((word) => [plainWord(word), word])),
+      [list],
+    );
+    const isKnown = (word: string) => !known || known.has(plainWord(word));
     const complete = entries.every(Boolean);
     const whole = entries.join(" ");
     const ready = complete && entries.every(isKnown);
 
     const typed = focus === undefined ? "" : (entries[focus] ?? "");
-    const offers = usable && list && !closed ? offersFor(typed, list) : [];
-    // A whole word stays as it is until an arrow chooses another.
-    const chosen = active < 0 ? (known?.has(typed) ? -1 : 0) : Math.min(active, offers.length - 1);
-    const current = offers.length ? chosen : -1;
+    const { offers, guessed } =
+      usable && known && !closed ? offersFor(typed, known) : { offers: [], guessed: false };
+    // A whole word stays as it is until an arrow chooses another, and a wrong one isn't put right by a guess.
+    const first = guessed || known?.has(plainWord(typed)) ? -1 : 0;
+    const current = offers.length ? (active < 0 ? first : Math.min(active, offers.length - 1)) : -1;
 
     const inputs = () => root.current?.querySelectorAll("input") ?? [];
     const go = (at: number) => (inputs()[at] as HTMLInputElement | undefined)?.focus();
+    // React writes the value of a field into the page's HTML too, where others can read it. So the
+    // fields get their words here, past React, and a server writes none.
+    useIsomorphicLayoutEffect(() => {
+      inputs().forEach((input, at) => {
+        const word = entries[at] as string;
+        if (input.value !== word) input.value = word;
+      });
+    });
 
-    const update = (next: string[]) => {
+    const update = (words: string[]) => {
+      // As the list writes it.
+      const next = words.map((word) => known?.get(plainWord(word)) ?? word);
       setOwn(next);
-      setProblem(undefined);
+      setTyping(false);
+      setTooLong(undefined);
       setActive(-1);
       setClosed(false);
       const done = next.every(Boolean);
@@ -168,7 +184,7 @@ export const RecoveryPhraseField = forwardRef<HTMLDivElement, RecoveryPhraseFiel
     const fill = (at: number, parts: string[]) => {
       const from = parts.length === length ? 0 : at;
       if (parts.length > length - from) {
-        setProblem(words.tooMany(parts.length, length));
+        setTooLong(words.tooMany(parts.length, length));
         announce(words.tooMany(parts.length, length));
         return;
       }
@@ -190,6 +206,7 @@ export const RecoveryPhraseField = forwardRef<HTMLDivElement, RecoveryPhraseFiel
     const onChange = (at: number, text: string) => {
       if (!/\s/.test(text)) {
         update(withWord(at, text.toLowerCase()));
+        setTyping(true);
         return;
       }
       // Some phones type no key for a space, and some fill in several words.
@@ -200,17 +217,22 @@ export const RecoveryPhraseField = forwardRef<HTMLDivElement, RecoveryPhraseFiel
 
     const onKeyDown = (at: number) => (event: KeyboardEvent<HTMLInputElement>) => {
       const { key } = event;
+      // The keys of an input method, which ends a word with Enter. Safari tells it by 229 alone.
+      if (event.nativeEvent.isComposing || event.keyCode === 229) return;
       if (key === "Backspace" && !entries[at] && at > 0) {
         event.preventDefault();
-        go(at - 1);
+        // Not while the key is held: it would rub out one word after the other.
+        if (!event.repeat) go(at - 1);
         return;
       }
       if (!usable) return;
       if (key === "ArrowDown" || key === "ArrowUp") {
         event.preventDefault();
         setClosed(false);
-        const step = key === "ArrowDown" ? 1 : -1;
-        if (offers.length) setActive((current + step + offers.length) % offers.length);
+        const { length: count } = offers;
+        // From none, up goes to the last.
+        const from = key === "ArrowDown" ? current + 1 : (current < 0 ? count : current) - 1;
+        if (count) setActive((from + count) % count);
       } else if (key === "Escape" && offers.length) {
         event.preventDefault();
         setClosed(true);
@@ -220,14 +242,26 @@ export const RecoveryPhraseField = forwardRef<HTMLDivElement, RecoveryPhraseFiel
         const word = entries[at] as string;
         if (offer !== undefined) take(at, offer);
         else if (word && isKnown(word)) take(at, word);
+        else setTyping(false);
       }
     };
 
-    const leave = (at: number) => {
-      setFocus(undefined);
-      const word = entries[at] as string;
-      if (word && !isKnown(word)) announce(words.unknown(at + 1));
-    };
+    /** The numbers of the words that aren't in the list. */
+    const strange = entries.flatMap((word, at) =>
+      word === "" || isKnown(word) || (focus === at && typing) ? [] : [at + 1],
+    );
+    const problem =
+      tooLong ??
+      (strange.length > 1 ? words.unknowns(strange) : strange[0] && words.unknown(strange[0]));
+    const told = useRef(strange);
+    const news = useStableCallback(() => {
+      const more = strange.some((at) => !told.current.includes(at));
+      told.current = strange;
+      if (more && !tooLong) announce(problem as string);
+    });
+    const strangers = strange.join();
+    // biome-ignore lint/correctness/useExhaustiveDependencies: said when other words are strange
+    useEffect(news, [strangers, news]);
 
     /** What `check` answered, and about which words. */
     const [answer, setAnswer] = useState<{
@@ -246,7 +280,7 @@ export const RecoveryPhraseField = forwardRef<HTMLDivElement, RecoveryPhraseFiel
           if (gone) return;
           if (result === true) setAnswer({ about: whole, state: "right" });
           else {
-            const text = typeof result === "string" ? result : undefined;
+            const text = (typeof result === "string" && result) || undefined;
             setAnswer({ about: whole, state: "wrong", text });
           }
         },
@@ -273,15 +307,12 @@ export const RecoveryPhraseField = forwardRef<HTMLDivElement, RecoveryPhraseFiel
       });
     });
 
-    const reset = useStableCallback(() => {
+    const [seen, setSeen] = useState(resets);
+    if (seen !== resets) {
+      setSeen(resets);
       setOwn([...(defaultValue ?? [])]);
-      setProblem(undefined);
-    });
-    useEffect(() => {
-      const form = root.current?.closest("form");
-      form?.addEventListener("reset", reset);
-      return () => form?.removeEventListener("reset", reset);
-    }, [reset]);
+      setTooLong(undefined);
+    }
 
     useFocusHandover(root, length, () => inputs()[length - 1] as HTMLInputElement);
     // A disabled field gives up the focus: it stays with the whole instead.
@@ -318,10 +349,10 @@ export const RecoveryPhraseField = forwardRef<HTMLDivElement, RecoveryPhraseFiel
           data-slot="recovery-phrase-field-list"
           className="grid @2xl:grid-cols-4 @lg:grid-cols-3 @xs:grid-cols-2 grid-cols-1 gap-2"
         >
-          {entries.map((word, at) => {
+          {entries.map((_, at) => {
             const here = focus === at;
             const open = here && offers.length > 0;
-            const wrong = !here && word !== "" && !isKnown(word);
+            const wrong = strange.includes(at + 1);
             return (
               <li
                 // biome-ignore lint/suspicious/noArrayIndexKey: a field is its place
@@ -347,11 +378,12 @@ export const RecoveryPhraseField = forwardRef<HTMLDivElement, RecoveryPhraseFiel
                     aria-expanded={here && list ? open : undefined}
                     aria-autocomplete={here && list ? "list" : undefined}
                     aria-controls={open ? listId : undefined}
-                    aria-activedescendant={open ? `${listId}-${current}` : undefined}
+                    aria-activedescendant={
+                      current >= 0 && open ? `${listId}-${current}` : undefined
+                    }
                     aria-label={words.word(at + 1, length)}
                     aria-invalid={wrong || state === "wrong" ? true : undefined}
                     name={name}
-                    value={word}
                     disabled={disabled}
                     readOnly={readOnly}
                     autoComplete="off"
@@ -359,13 +391,16 @@ export const RecoveryPhraseField = forwardRef<HTMLDivElement, RecoveryPhraseFiel
                     autoCorrect="off"
                     spellCheck={false}
                     data-1p-ignore=""
+                    data-bwignore=""
+                    data-form-type="other"
                     data-lpignore="true"
                     onFocus={() => {
                       setFocus(at);
+                      setTyping(false);
                       setActive(-1);
                       setClosed(false);
                     }}
-                    onBlur={() => leave(at)}
+                    onBlur={() => setFocus(undefined)}
                     onChange={(event) => onChange(at, event.target.value)}
                     onPaste={onPaste(at)}
                     onKeyDown={onKeyDown(at)}
@@ -379,31 +414,13 @@ export const RecoveryPhraseField = forwardRef<HTMLDivElement, RecoveryPhraseFiel
                   />
                 )}
                 {open && (
-                  <div
+                  <Offers
                     id={listId}
-                    role="listbox"
-                    aria-label={words.list}
-                    data-slot="recovery-phrase-field-options"
-                    className="absolute start-7 end-0 top-full z-50 mt-1 rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-md"
-                  >
-                    {offers.map((offer, i) => (
-                      // biome-ignore lint/a11y/useKeyWithClickEvents: the field has the keys
-                      <div
-                        key={offer}
-                        id={`${listId}-${i}`}
-                        role="option"
-                        tabIndex={-1}
-                        aria-selected={i === current}
-                        data-slot="recovery-phrase-field-option"
-                        className="flex min-h-6 cursor-default items-center rounded-sm px-2 py-1 font-mono aria-selected:bg-accent aria-selected:text-accent-foreground aria-selected:outline-1 forced-colors:aria-selected:outline"
-                        // The focus stays in the field.
-                        onPointerDown={(event) => event.preventDefault()}
-                        onClick={() => take(at, offer)}
-                      >
-                        {offer}
-                      </div>
-                    ))}
-                  </div>
+                    label={words.list}
+                    offers={offers}
+                    current={current}
+                    onTake={(offer) => take(at, offer)}
+                  />
                 )}
               </li>
             );

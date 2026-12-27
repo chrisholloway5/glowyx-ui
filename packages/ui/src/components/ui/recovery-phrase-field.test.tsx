@@ -36,8 +36,14 @@ const type = (at: number, text: string) => {
   act(() => field(at).focus());
   fireEvent.change(field(at), { target: { value: text } });
 };
-const paste = (at: number, text: string) =>
-  fireEvent.paste(field(at), { clipboardData: { getData: () => text } });
+const paste = (at: number, text: string, of?: number) =>
+  fireEvent.paste(field(at, of), { clipboardData: { getData: () => text } });
+/** The fields start again once the browser has emptied its own. */
+const reset = (form: HTMLFormElement | null) =>
+  act(async () => {
+    form?.reset();
+    await new Promise((done) => setTimeout(done, 20));
+  });
 const key = (at: number, name: string) => fireEvent.keyDown(field(at), { key: name });
 const said = () => document.querySelector("[data-slot=announcer]")?.textContent;
 const pass = (ms: number) => act(() => vi.advanceTimersByTimeAsync(ms));
@@ -340,7 +346,7 @@ describe("RecoveryPhraseField", () => {
     expect(options()).toEqual(["bread"]);
   });
 
-  it("sends the words with a form and goes back when it is reset", () => {
+  it("sends the words with a form and goes back when it is reset", async () => {
     const { container } = render(
       <form>
         <Phrase name="phrase" />
@@ -349,7 +355,7 @@ describe("RecoveryPhraseField", () => {
     const form = container.querySelector("form") as HTMLFormElement;
     paste(1, twelve.join(" "));
     expect(new FormData(form).getAll("phrase")).toEqual(twelve);
-    act(() => form.reset());
+    await reset(form);
     expect(values().join("")).toBe("");
   });
 
@@ -462,7 +468,7 @@ describe("RecoveryPhraseField", () => {
     expect(slot("state")).toHaveTextContent("Checking the phrase");
   });
 
-  it("marks no empty field, and forgets a problem on reset", () => {
+  it("marks no empty field, and forgets a problem on reset", async () => {
     const { container } = render(
       <form>
         <Phrase />
@@ -472,8 +478,183 @@ describe("RecoveryPhraseField", () => {
     act(() => field(2).focus());
     expect(field(1)).not.toHaveAttribute("aria-invalid");
     paste(2, [...twelve, "apple"].join(" "));
-    act(() => (container.querySelector("form") as HTMLFormElement).reset());
+    await reset(container.querySelector("form"));
     expect(slot("problem")).toBeNull();
+  });
+
+  it("writes no word into the page's HTML, neither here nor on a server", () => {
+    const html = renderToString(<Phrase name="phrase" defaultValue={twelve} covered={false} />);
+    for (const word of twelve) expect(html).not.toContain(word);
+    const { container } = render(<Phrase name="phrase" defaultValue={twelve} />);
+    expect(values()).toEqual(twelve);
+    act(() => field(2).focus());
+    fireEvent.change(field(2), { target: { value: "zebra" } });
+    act(() => field(3).focus());
+    paste(3, "harbor ivory");
+    act(() => field(8).focus());
+    expect(values()[1]).toBe("zebra");
+    // The list under a field shows words, but the field has the focus then.
+    for (const word of ["zebra", ...values()]) expect(container.innerHTML).not.toContain(word);
+  });
+
+  it("goes back to the app's words when the app takes no others", () => {
+    render(<Phrase value={["apple"]} />);
+    type(1, "arm");
+    expect(field(1).value).toBe("apple");
+    type(2, "bread");
+    expect(field(2).value).toBe("");
+  });
+
+  it("calls no word unknown that was just taken from the list, or replaced by a paste", async () => {
+    vi.useFakeTimers();
+    render(<Phrase />);
+    type(1, "app");
+    key(1, "Enter");
+    await pass(600);
+    expect(field(1).value).toBe("apple");
+    expect(said()).toBe("");
+    type(2, "zzz");
+    paste(2, "bread cabin");
+    await pass(600);
+    expect(said()).toBe("");
+    type(4, "ap");
+    fireEvent.click(screen.getByRole("option", { name: "apple" }));
+    await pass(600);
+    expect(said()).toBe("");
+  });
+
+  it("says after a paste which words aren't in the list, by their numbers, and shows it", async () => {
+    vi.useFakeTimers();
+    const { container } = render(<Phrase />);
+    act(() => field(1).focus());
+    paste(
+      1,
+      ["apple", "secretone", ...twelve.slice(2, 6), "secrettwo", ...twelve.slice(7)].join(" "),
+    );
+    await pass(600);
+    expect(said()).toBe("Words 2 and 7 aren't in the list");
+    expect(slot("problem")).toHaveTextContent("Words 2 and 7 aren't in the list");
+    expect(container.textContent).not.toContain("secret");
+    type(2, "bread");
+    act(() => field(7).focus());
+    expect(slot("problem")).toHaveTextContent("Word 7 isn't in the list");
+    type(7, "frost");
+    expect(slot("problem")).toBeNull();
+  });
+
+  it("still calls a wrong word wrong when somebody comes back to it, until it is changed", () => {
+    render(<Phrase />);
+    type(1, "zzz");
+    act(() => field(2).focus());
+    act(() => field(1).focus());
+    expect(field(1)).toHaveAttribute("aria-invalid", "true");
+    type(1, "zz");
+    expect(field(1)).not.toHaveAttribute("aria-invalid");
+  });
+
+  it("puts no other word in place of a wrong one by itself", async () => {
+    vi.useFakeTimers();
+    render(<Phrase />);
+    type(1, "breat");
+    expect(options()).toEqual(["bread"]);
+    expect(field(1)).not.toHaveAttribute("aria-activedescendant");
+    key(1, " ");
+    expect(field(1).value).toBe("breat");
+    expect(field(1)).toHaveFocus();
+    await pass(600);
+    expect(said()).toBe("Word 1 isn't in the list");
+    key(1, "ArrowDown");
+    key(1, "Enter");
+    expect(field(1).value).toBe("bread");
+  });
+
+  it("leaves the keys of an input method alone", () => {
+    const words = ["あいこくしん", "あいさつ"];
+    render(<Phrase words={words} />);
+    type(1, "あい");
+    for (const event of [
+      { key: "Enter", isComposing: true },
+      { key: "Enter", keyCode: 229 },
+      { key: " ", isComposing: true },
+      { key: "ArrowDown", isComposing: true },
+      { key: "Escape", keyCode: 229 },
+    ]) {
+      expect(fireEvent.keyDown(field(1), event)).toBe(true);
+    }
+    expect(field(1).value).toBe("あい");
+    expect(field(1)).toHaveFocus();
+    expect(options()).toHaveLength(2);
+  });
+
+  it("knows a word with accents, whichever way its letters are written", () => {
+    // The lists of the standard have the letter and its accent apart, a keyboard types them as one.
+    const words = ["ábaco", "académie", "zorro"].map((word) => word.normalize("NFKD"));
+    const onValueChange = vi.fn();
+    render(<Phrase length={3} words={words} onValueChange={onValueChange} />);
+    act(() => field(1, 3).focus());
+    paste(1, "ÁBACO Académie zorro".normalize("NFC"), 3);
+    expect(onValueChange.mock.lastCall).toEqual([words, { complete: true, valid: true }]);
+    act(() => field(1, 3).focus());
+    fireEvent.change(field(1, 3), { target: { value: "áb".normalize("NFC") } });
+    expect(options()).toEqual([words[0]]);
+  });
+
+  it.each([
+    ["quotes and brackets", JSON.stringify(twelve)],
+    ["signs that can't be seen", twelve.map((word) => `\u200B${word}\u2060`).join("\uFEFF ")],
+    ["full stops behind and lines between", twelve.map((word) => `- ${word}.`).join("\n|\n")],
+    ["Japanese blanks", twelve.join("\u3000")],
+  ])("reads a paste with %s", (_, text) => {
+    render(<Phrase />);
+    act(() => field(1).focus());
+    paste(1, text);
+    expect(values()).toEqual(twelve);
+  });
+
+  it("doesn't rub out one word after the other while Backspace is held", () => {
+    render(<Phrase defaultValue={twelve} />);
+    type(5, "");
+    fireEvent.keyDown(field(5), { key: "Backspace", repeat: true });
+    expect(field(5)).toHaveFocus();
+    fireEvent.keyDown(field(5), { key: "Backspace" });
+    expect(field(4)).toHaveFocus();
+  });
+
+  it("takes an empty answer of the check for a wrong phrase, and doesn't let it be sent", async () => {
+    render(<Phrase value={twelve} check={() => ""} />);
+    await act(async () => {});
+    expect(slot("state")).toHaveTextContent("These words don't fit together");
+    expect(field(1).validity.customError).toBe(true);
+  });
+
+  it("says nothing of a phrase that was there from the start of the page but what the check says", async () => {
+    vi.useFakeTimers();
+    render(<Phrase defaultValue={["zzz"]} />);
+    await pass(600);
+    expect(said()).toBe("");
+  });
+
+  it("is reset only when the form is, not when the app calls it off", async () => {
+    const { container } = render(
+      <form onReset={(event) => event.preventDefault()}>
+        <Phrase name="phrase" />
+      </form>,
+    );
+    paste(1, twelve.join(" "));
+    await reset(container.querySelector("form"));
+    expect(values()).toEqual(twelve);
+  });
+
+  it("still sends the words it began with after a reset", async () => {
+    const { container } = render(
+      <form>
+        <Phrase name="phrase" defaultValue={twelve} />
+      </form>,
+    );
+    const form = container.querySelector("form") as HTMLFormElement;
+    type(1, "arm");
+    await reset(form);
+    expect(new FormData(form).getAll("phrase")).toEqual(twelve);
   });
 
   it("takes the words of another language", () => {
