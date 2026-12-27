@@ -131,6 +131,16 @@ describe("ApprovalChain", () => {
     expect(sentence(2)).toBe("Step 3, Board, 2 of 2, not needed");
   });
 
+  it("says that somebody waits only in a step that still needs them", () => {
+    const { rerender } = render(<ApprovalChain steps={steps} {...props} />);
+    expect(rows()[1]).toHaveTextContent("Cleo, waiting");
+    expect(rows()[2]).toHaveTextContent("Eve, waiting");
+    const refused = withFinance(person("ben", "Ben", "no"), person("cleo", "Cleo"));
+    rerender(<ApprovalChain steps={refused} {...props} />);
+    expect(rows()[1]).toHaveTextContent("Cleo");
+    for (const row of rows()) expect(row).not.toHaveTextContent("waiting");
+  });
+
   it("goes back to the start after a send back, with the note", () => {
     render(
       <ApprovalChain

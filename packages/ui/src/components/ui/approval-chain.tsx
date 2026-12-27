@@ -448,7 +448,9 @@ export const ApprovalChain = forwardRef<HTMLDivElement, ApprovalChainProps>(func
                                 data-slot="approval-chain-text"
                                 className="text-muted-foreground"
                               >
-                                {`, ${words.person(person.state)}`}
+                                {/* Nobody waits any more in a step that has ended. */}
+                                {(person.state !== "waiting" || /open|later/.test(status)) &&
+                                  `, ${words.person(person.state)}`}
                                 {person.standIn && person.state === "away" && (
                                   <>, {words.standIn(person.standIn)}</>
                                 )}
