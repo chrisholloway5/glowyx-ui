@@ -309,7 +309,7 @@ export const RecoveryPhraseField = forwardRef<HTMLDivElement, RecoveryPhraseFiel
         aria-label={words.group}
         tabIndex={-1}
         className={cn(
-          "@container grid min-w-0 gap-3 text-sm focus-visible:outline-hidden",
+          "@container grid w-full min-w-0 [contain-intrinsic-inline-size:min(16rem,75vw)] gap-3 text-sm focus-visible:outline-hidden",
           className,
         )}
         {...props}

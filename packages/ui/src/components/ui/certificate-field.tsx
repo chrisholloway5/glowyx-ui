@@ -368,7 +368,7 @@ export const CertificateField = forwardRef<HTMLDivElement, CertificateFieldProps
                 <bdi
                   data-slot="certificate-field-fact"
                   suppressHydrationWarning
-                  className={cn("whitespace-pre-line break-all", copy && "font-mono")}
+                  className={cn("whitespace-pre-line", copy && "break-all font-mono")}
                   dir={copy ? "ltr" : undefined}
                 >
                   {text || words.unknown}

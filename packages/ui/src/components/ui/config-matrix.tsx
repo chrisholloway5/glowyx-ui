@@ -294,7 +294,7 @@ export const ConfigMatrix = forwardRef<HTMLDivElement, ConfigMatrixProps>(functi
       data-size={size}
       tabIndex={-1}
       className={cn(
-        "@container grid min-w-0 gap-3 focus-visible:outline-hidden",
+        "@container grid w-full min-w-0 [contain-intrinsic-inline-size:min(16rem,75vw)] gap-3 focus-visible:outline-hidden",
         sizeClasses[size],
         className,
       )}
