@@ -271,7 +271,7 @@ export const Parameter = forwardRef<HTMLElement, ParameterProps>(function Parame
     "parameter",
     cn(
       // Holds the hidden words, which would otherwise escape a scrolling container.
-      "group/parameter relative flex min-w-0 scroll-mt-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+1rem)] flex-wrap items-baseline gap-x-3 gap-y-1 border-border border-t py-(--glowyx-parameter-list-gap,--spacing(3)) first:border-t-0 group-data-[size=sm]/parameters:py-(--glowyx-parameter-list-gap,--spacing(2))",
+      "group/parameter relative flex min-w-0 scroll-mt-[calc(max(0px,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))-var(--glowyx-kept-top,0px))+1rem)] flex-wrap items-baseline gap-x-3 gap-y-1 border-border border-t py-(--glowyx-parameter-list-gap,--spacing(3)) first:border-t-0 group-data-[size=sm]/parameters:py-(--glowyx-parameter-list-gap,--spacing(2))",
       // Where an address has led to. The tint goes past the text at both sides, and takes no room.
       "target:bg-(--glowyx-parameter-tint) target:shadow-[0.5rem_0_0_var(--glowyx-parameter-tint),-0.5rem_0_0_var(--glowyx-parameter-tint)] [--glowyx-parameter-tint:color-mix(in_oklab,--theme(--color-primary)_8%,transparent)] forced-colors:target:outline-2 forced-colors:target:outline-[Highlight]",
       wide.row,
