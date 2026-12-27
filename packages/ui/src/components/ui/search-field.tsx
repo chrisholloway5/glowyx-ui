@@ -162,6 +162,7 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(functi
     if (!isTaken.current) change(typed, { reason: "input-change", event: new Event("input") });
     isTaken.current = true;
     searchAfter(typed);
+    // eslint-disable-next-line -- what is typed later comes with its own events
   }, []);
   const clear = (reason: "clear-press" | "escape-key", event: Event) => {
     change("", { reason, event });
