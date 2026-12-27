@@ -9,6 +9,7 @@ import { parseSync } from "vite";
 import { describe, expect, it } from "vitest";
 import { blockFiles, loadLibrary } from "../items/library.ts";
 import { repo } from "../items/load.ts";
+import { type BarrelEntry, splitBarrelImports } from "./lib.ts";
 
 interface Node {
   type: string;
@@ -95,4 +96,29 @@ describe("the classes of a template", () => {
     );
     expect(wrong).toEqual([]);
   });
+});
+
+/** Knows every name, so that only the form of an import can be wrong. */
+class AnyName extends Map<string, BarrelEntry> {
+  override get(): BarrelEntry {
+    return { from: "./copied" };
+  }
+}
+
+it("take from the library only in a form that the copy registry can split", async () => {
+  // One that can't be split stops the whole registry, and the build of the docs with it.
+  const library = await loadLibrary();
+  const split = (path: string) => splitBarrelImports(library.read(path), path, new AnyName());
+  const wrong = library.items
+    .filter(({ kind }) => kind === "block")
+    .flatMap(({ id }) => blockFiles(library, id))
+    .flatMap((path) => {
+      try {
+        split(path);
+        return [];
+      } catch (error) {
+        return [String(error)];
+      }
+    });
+  expect(wrong).toEqual([]);
 });
