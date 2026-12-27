@@ -158,6 +158,98 @@ describe("useSpatialFocus", () => {
     expect(tile("Beside")).toHaveFocus();
   });
 
+  it("takes what is scrolled away for somewhere in its box, and only when nothing else is there", () => {
+    const shelf = (names: readonly string[], layout: Readonly<Record<string, Rect>>) => (
+      <Area names={["side"]} layout={{ side: [0, 0, 50, 60] }}>
+        <div
+          style={{ overflowY: "auto" }}
+          ref={(element) => {
+            if (element) element.getBoundingClientRect = () => new DOMRect(100, 0, 100, 100);
+          }}
+        >
+          {names.map((name) => (
+            <button key={name} type="button" ref={place(layout)}>
+              {name}
+            </button>
+          ))}
+        </div>
+      </Area>
+    );
+    const layout: Readonly<Record<string, Rect>> = {
+      gone: [100, -80, 100, 40],
+      here: [100, 40, 100, 40],
+      later: [100, 120, 100, 40],
+    };
+    const { unmount } = render(shelf(["gone", "here", "later"], layout));
+    act(() => tile("side").focus());
+    // Its place is below, but there is nothing to be seen.
+    expect(press("side", "ArrowDown")).toBe(true);
+    press("side", "ArrowRight");
+    expect(tile("here")).toHaveFocus();
+    unmount();
+
+    render(shelf(["gone", "later"], layout));
+    act(() => tile("side").focus());
+    press("side", "ArrowRight");
+    expect(tile("gone")).toHaveFocus();
+  });
+
+  it("leaves tabs to the side they lie, and out of them the other way", () => {
+    render(
+      <Area names={["above"]} layout={{ above: [0, 0, 100, 40] }}>
+        <div role="tablist">
+          <button type="button" role="tab" aria-selected ref={place({ Films: [0, 60, 100, 40] })}>
+            Films
+          </button>
+          <button type="button" role="tab" ref={place({ Series: [120, 60, 100, 40] })}>
+            Series
+          </button>
+        </div>
+        <div role="tablist" aria-orientation="vertical">
+          <button type="button" role="tab" ref={place({ New: [0, 120, 100, 40] })}>
+            New
+          </button>
+          <button type="button" role="tab" ref={place({ Old: [0, 180, 100, 40] })}>
+            Old
+          </button>
+        </div>
+      </Area>,
+    );
+    act(() => tile("Films").focus());
+    expect(press("Films", "ArrowRight")).toBe(true);
+    expect(press("Films", "ArrowDown")).toBe(false);
+    expect(tile("New")).toHaveFocus();
+    expect(press("New", "ArrowDown")).toBe(true);
+    expect(tile("New")).toHaveFocus();
+    expect(press("New", "ArrowUp")).toBe(true);
+  });
+
+  it("goes on where a tile stood that has gone with the focus", () => {
+    const names = ["1", "2", "3", "4"];
+    const { rerender } = render(<Area names={names} layout={wall} />);
+    act(() => tile("3").focus());
+    // The press that takes it away, as from a list of one's own.
+    press("3", "Enter");
+    // Those after it move up: the fourth stands in its place now.
+    const moved = { ...wall, "4": wall["3"] as Rect };
+    rerender(<Area names={["1", "2", "4"]} layout={moved} />);
+    expect(document.body).toHaveFocus();
+    expect(fireEvent.keyDown(document.body, { key: "ArrowLeft" })).toBe(false);
+    expect(tile("4")).toHaveFocus();
+    // Somebody who has left it by a press beside it scrolls the page as ever.
+    act(() => tile("4").blur());
+    expect(fireEvent.keyDown(document.body, { key: "ArrowLeft" })).toBe(true);
+    expect(document.body).toHaveFocus();
+    // And so does somebody who was at work elsewhere when it went.
+    const elsewhere = document.body.appendChild(document.createElement("button"));
+    elsewhere.focus();
+    fireEvent.keyDown(elsewhere, { key: "a" });
+    rerender(<Area names={["1", "2"]} layout={wall} />);
+    elsewhere.remove();
+    expect(fireEvent.keyDown(document.body, { key: "ArrowLeft" })).toBe(true);
+    expect(document.body).toHaveFocus();
+  });
+
   it("goes to the one at the middle of a wide tile, and on in the middle of its run", () => {
     const layout: Readonly<Record<string, Rect>> = {
       wide: [0, 0, 300, 50],

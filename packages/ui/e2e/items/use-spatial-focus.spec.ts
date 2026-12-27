@@ -47,6 +47,62 @@ test("brings a tile below into view", { tag: "@engines" }, async ({ page }) => {
   await expect(button(page, "Far")).toBeInViewport({ ratio: 1 });
 });
 
+test("shows all of a box that scrolls before it goes on", { tag: "@engines" }, async ({ page }) => {
+  await open(page);
+  await button(page, "Row 1").focus();
+  // Save stands nearer than the fourth row does.
+  expect(await walk(page, "Down", "Down", "Down")).toEqual(["Row 2", "Row 3", "Row 4"]);
+  await button(page, "Row 12").focus();
+  expect(await walk(page, "Down", "Up")).toEqual(["Save", "Row 12"]);
+  await button(page, "Film 2").focus();
+  expect(await walk(page, "Right", "Right", "Right", "Right")).toEqual([
+    "Film 3",
+    "Film 4",
+    "Film 5",
+    "Aside",
+  ]);
+});
+
+test("passes by what a box doesn't show", { tag: "@engines" }, async ({ page }) => {
+  await open(page);
+  // The rows go on below Save, but nobody sees them there.
+  await button(page, "Save").focus();
+  expect((await walk(page, "Down"))[0]).toMatch(/^Film/);
+  await button(page, "Foot").focus();
+  expect(await walk(page, "Down")).toEqual(["Foot"]);
+});
+
+test("goes into a box that takes the focus too, and reads one without buttons to its end", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await open(page);
+  await button(page, "Before").focus();
+  expect(await walk(page, "Right", "Left")).toEqual(["Row 2", "Before"]);
+  // Where Tab has left the focus.
+  await page.getByRole("region", { name: "List" }).focus();
+  expect(await walk(page, "Down")).toEqual(["Row 1"]);
+  const terms = page.getByRole("region", { name: "Terms" });
+  await terms.focus();
+  await page.keyboard.press("ArrowDown");
+  await expect.poll(() => terms.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
+  await expect(terms).toBeFocused();
+  await terms.evaluate((element) => element.scrollTo({ top: 999, behavior: "instant" }));
+  expect(await walk(page, "Down")).toEqual(["Foot"]);
+});
+
+test("walks the same way from right to left", { tag: "@engines" }, async ({ page }) => {
+  await load(page, { dir: "rtl" });
+  await expect(page.getByTestId("area")).toHaveAttribute("data-ready", "");
+  await button(page, "Film 2").focus();
+  expect(await walk(page, "Left", "Left", "Left", "Left", "Right")).toEqual([
+    "Film 3",
+    "Film 4",
+    "Film 5",
+    "Aside",
+    "Film 5",
+  ]);
+});
+
 test("leaves a field and a menu their arrows", { tag: "@engines" }, async ({ page }) => {
   await open(page);
   const field = page.getByLabel("Search");

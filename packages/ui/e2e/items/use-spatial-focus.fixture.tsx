@@ -52,8 +52,56 @@ function Page() {
   );
 }
 
+const rows = Array.from({ length: 12 }, (_, i) => i + 1);
+const wide = { width: 120, height: 30, marginBottom: 12, flex: "none" };
+
+/** Boxes that hold more than they show, and what stands round them. */
+function Boxes() {
+  const area = useRef<HTMLDivElement>(null);
+  useSpatialFocus(area);
+  return (
+    <div ref={area} style={{ width: 420, marginTop: 20 }}>
+      <div style={{ display: "flex", gap: 20 }}>
+        <button type="button">Before</button>
+        {/* It takes the focus itself, as a ScrollArea does, and what it holds as well. */}
+        {/* biome-ignore lint/a11y/noNoninteractiveTabindex: it scrolls */}
+        <section aria-label="List" tabIndex={0} style={{ height: 114, overflow: "auto" }}>
+          {rows.map((row) => (
+            <button key={row} type="button" style={{ ...wide, display: "block" }}>
+              Row {row}
+            </button>
+          ))}
+        </section>
+      </div>
+      <button type="button" style={{ display: "block", margin: "4px 0 0 80px" }}>
+        Save
+      </button>
+      <div style={{ display: "flex", marginTop: 60 }}>
+        <div style={{ display: "flex", gap: 20, width: 300, overflowX: "auto" }}>
+          {rows.slice(0, 5).map((row) => (
+            <button key={row} type="button" style={wide}>
+              Film {row}
+            </button>
+          ))}
+        </div>
+        <button type="button" style={{ height: 30, marginInlineStart: 4 }}>
+          Aside
+        </button>
+      </div>
+      {/* biome-ignore lint/a11y/noNoninteractiveTabindex: it scrolls */}
+      <section aria-label="Terms" tabIndex={0} style={{ height: 60, overflow: "auto" }}>
+        <div style={{ height: 130 }}>Nothing in it takes the focus.</div>
+      </section>
+      <button type="button" style={{ display: "block", margin: "400px 0 0 80px" }}>
+        Foot
+      </button>
+    </div>
+  );
+}
+
 createRoot(document.getElementById("root") as HTMLElement).render(
   <StrictMode>
     <Page />
+    <Boxes />
   </StrictMode>,
 );

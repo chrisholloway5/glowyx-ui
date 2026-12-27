@@ -71,14 +71,19 @@ export function Wall({ onPlay }: { onPlay: (film: string) => void }) {
       text: "It is measured at each press, so tiles may move, come and go. The nearest in the same row or column comes first, and of several beside one another the one at the middle. Down and up again leads back to the tile where it began. Only when the row or column has nothing more, a tile further to the side is taken.",
     },
     {
+      id: "scrolling",
+      title: "Boxes that scroll",
+      text: "Inside such a box the arrows go to its last tile before they go on beside it, and from outside they reach what it shows just then. A box with text alone needs `tabIndex={0}`: then the arrows stop there, scroll it to its end and go on.",
+    },
+    {
       id: "fields",
       title: "Fields and lists",
-      text: "What needs the arrows itself keeps them: a slider, a number, a select, a text of several lines, a list, a menu, tabs. In a single line of text left and right move the caret, and up and down go on. The button of a menu opens it with up and down, so leave a way past it to the side. A handler of your own keeps an arrow with `preventDefault`.",
+      text: "What needs the arrows itself keeps them: a slider, a number, a select, radio buttons, a text of several lines, a grid, a menu. A remote control has no Tab to get out of those again, so give its page buttons in their place. In a single line of text left and right move the caret, and up and down go on. So it is with tabs in a row. The button of a menu opens it with up and down: leave a way past it to the side. A handler of your own keeps an arrow with `preventDefault`.",
     },
     {
       id: "first",
       title: "Where it begins",
-      text: "The arrows go on from what has the focus. A page for a television should give it to its first tile when it opens, since a remote control has no Tab.",
+      text: "The arrows go on from what has the focus. A page for a television should give it to its first tile when it opens, since a remote control has no Tab. When the tile with the focus is taken away, the next arrow goes to what stands in its place.",
     },
   ],
   signature:
@@ -99,4 +104,8 @@ export function Wall({ onPlay }: { onPlay: (film: string) => void }) {
   },
   accessibility:
     "Tab reaches every element as before. A screen reader keeps the arrows for itself, so nothing may be reached with them alone. Give the tiles a focus ring that can be seen from across the room.",
+  size: {
+    limit: 2000,
+    why: "It measures every tile at each press, knows what a box that scrolls shows just now and what is still to come in it, and finds the place of a tile that has gone.",
+  },
 } as const satisfies Item;
