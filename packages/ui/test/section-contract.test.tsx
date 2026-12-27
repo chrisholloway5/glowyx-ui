@@ -87,6 +87,12 @@ describe("leftInEnglish", () => {
     const html = "<p>Request</p><pre><code>const paid = true;</code></pre>";
     expect(leftInEnglish(holds(html))).toEqual(["Request"]);
   });
+
+  it("knows that the clock of a place is written the same everywhere", () => {
+    expect(leftInEnglish(holds("<p>13:02 GMT+1</p><p>13:02 local time</p>"))).toEqual([
+      "13:02 local time",
+    ]);
+  });
 });
 
 describe("speakGerman", () => {

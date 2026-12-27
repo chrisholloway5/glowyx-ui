@@ -246,6 +246,16 @@ export const blocks = {
     import("../blocks/numbers-split/numbers-split.tsx").then((file) => ({
       default: file.NumbersSplit,
     })),
+  "order-confirmation": () =>
+    import("../blocks/order-confirmation/order-confirmation.tsx").then((file) => ({
+      default: file.OrderConfirmation,
+    })),
+  "order-list": () =>
+    import("../blocks/order-list/order-list.tsx").then((file) => ({ default: file.OrderList })),
+  "order-tracking": () =>
+    import("../blocks/order-tracking/order-tracking.tsx").then((file) => ({
+      default: file.OrderTracking,
+    })),
   "page-intro-facts": () =>
     import("../blocks/page-intro-facts/page-intro-facts.tsx").then((file) => ({
       default: file.PageIntroFacts,
@@ -295,6 +305,10 @@ export const blocks = {
   "questions-split": () =>
     import("../blocks/questions-split/questions-split.tsx").then((file) => ({
       default: file.QuestionsSplit,
+    })),
+  "return-request": () =>
+    import("../blocks/return-request/return-request.tsx").then((file) => ({
+      default: file.ReturnRequest,
     })),
   "search-results-page": () =>
     import("../blocks/search-results-page/search-results-page.tsx").then((file) => ({

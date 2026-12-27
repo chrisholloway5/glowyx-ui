@@ -10766,6 +10766,62 @@
       ]
     },
     {
+      "name": "order-confirmation",
+      "type": "registry:block",
+      "title": "Order Confirmation",
+      "description": "Thank you, what happens next, when it comes, and everything that was ordered.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/order-confirmation/order-confirmation.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/order-confirmation/order-confirmation-asks.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/order-confirmation/order-confirmation-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/order-confirmation/order-confirmation-picture.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "order-list",
+      "type": "registry:block",
+      "title": "Order List",
+      "description": "A customer's past orders with their state, what was in them and what can be done.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/order-list/order-list.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/order-list/order-list-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/order-list/order-list-find.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/order-list/order-list-pages.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/order-list/order-list-picture.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/order-list/order-list-view.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "food-order-tracking",
       "type": "registry:block",
       "title": "Order on Its Way",
@@ -10797,6 +10853,38 @@
         },
         {
           "path": "apps/docs/src/blocks/food-order-tracking/food-order-tracking-view.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "order-tracking",
+      "type": "registry:block",
+      "title": "Parcel Tracking",
+      "description": "Where a parcel is, looked up without an account, and what to do when it is late.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/order-tracking/order-tracking.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/order-tracking/order-tracking-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/order-tracking/order-tracking-find.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/order-tracking/order-tracking-sample.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/order-tracking/order-tracking-times.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/order-tracking/order-tracking-view.tsx",
           "type": "registry:component"
         }
       ]
@@ -10953,6 +11041,42 @@
         },
         {
           "path": "apps/docs/src/blocks/food-menu/food-menu-windows.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "return-request",
+      "type": "registry:block",
+      "title": "Send Something Back",
+      "description": "Pick goods, give a reason, choose money or exchange and get the label.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/return-request/return-request.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/return-request/return-request-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/return-request/return-request-picture.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/return-request/return-request-sample.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/return-request/return-request-steps.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/return-request/return-request-sums.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/return-request/return-request-view.tsx",
           "type": "registry:component"
         }
       ]

@@ -126,7 +126,8 @@ const onKeys = /^(?:Ctrl|Alt|Shift|Meta|Enter|Esc|Tab|Space|Backspace|Del|Ins|Ho
  * Lines of code in a `pre` aren't.
  */
 export function leftInEnglish(root: Element, known: readonly string[] = []): string[] {
-  const codes = known.filter((one) => /^\p{Lu}[\p{Lu}\d]+$/u.test(one));
+  // Every language says "GMT+1" for the clock of a place.
+  const codes = ["GMT", ...known.filter((one) => /^\p{Lu}[\p{Lu}\d]+$/u.test(one))];
   const isEnglish = (text: string) =>
     /[a-z]{2}/i.test(codes.reduce((rest, code) => rest.split(code).join(""), text));
   const copy = root.cloneNode(true) as Element;

@@ -215,6 +215,8 @@ export const OrderCard = forwardRef<HTMLElement, OrderCardProps>(function OrderC
         data-size={size}
         data-cancelled={cancelled ? "" : undefined}
         aria-label={words.name(words.order(id), status.label)}
+        // The state may hold a day, and a server doesn't write each as the reader's browser does.
+        suppressHydrationWarning
         className={cn(
           // The container and the box of the link's surface are one element, or the first would hold the
           // second. So its width can't come from what is in it.
@@ -283,6 +285,9 @@ const icons: Record<Status, LucideIcon> = {
   error: CircleXIcon,
 };
 
+/** At large text on a small phone the words go below the icon, before one of them is cut in two. */
+const headline = "min-w-0 flex-1 basis-18";
+
 /** The headline: how the order stands. It is the link to the order, and its surface is the card. */
 export const OrderCardStatus = forwardRef<HTMLElement, OrderCardStatusProps>(
   function OrderCardStatus({ label, tone, detail, icon, ...props }, ref) {
@@ -311,7 +316,7 @@ export const OrderCardStatus = forwardRef<HTMLElement, OrderCardStatusProps>(
           <>
             <Heading
               data-slot="order-card-headline"
-              className={cn("m-0 flex items-start gap-2 font-semibold", words)}
+              className={cn("m-0 flex flex-wrap items-start gap-x-2 font-semibold", words)}
             >
               {own !== null && (
                 <span
@@ -330,17 +335,20 @@ export const OrderCardStatus = forwardRef<HTMLElement, OrderCardStatusProps>(
                   href={href}
                   render={linkRender}
                   aria-label={labels.action(text, number)}
-                  className="min-w-0"
+                  className={headline}
+                  suppressHydrationWarning
                 >
-                  <bdi>{text}</bdi>
+                  <bdi suppressHydrationWarning>{text}</bdi>
                 </LinkOverlay>
               ) : (
-                <bdi className="glowyx min-w-0">{text}</bdi>
+                <bdi className={`glowyx ${headline}`} suppressHydrationWarning>
+                  {text}
+                </bdi>
               )}
             </Heading>
             {more != null && (
               <div data-slot="order-card-detail" className="mt-0.5 text-sm leading-5">
-                {typeof more === "string" ? <bdi>{more}</bdi> : more}
+                {typeof more === "string" ? <bdi suppressHydrationWarning>{more}</bdi> : more}
               </div>
             )}
           </>
@@ -378,14 +386,18 @@ export const OrderCardHeader = forwardRef<HTMLElement, OrderCardHeaderProps>(
       "div",
       "order-card-header",
       cn(
-        "flex min-w-0 items-start justify-between gap-4",
+        // With large text on a small phone the total goes below.
+        "flex min-w-0 flex-wrap items-start justify-between gap-x-4 gap-y-1",
         isRow && "@min-[30rem]:flex-1 @min-[30rem]:basis-48 @min-[30rem]:items-center",
       ),
       {
         ...props,
         children: (
           <>
-            <div data-slot="order-card-main" className="flex min-w-0 flex-col gap-1">
+            <div
+              data-slot="order-card-main"
+              className="flex min-w-0 flex-1 basis-32 flex-col gap-1"
+            >
               {children}
               <p
                 data-slot="order-card-meta"
@@ -406,7 +418,9 @@ export const OrderCardHeader = forwardRef<HTMLElement, OrderCardHeaderProps>(
                     <time
                       data-slot="order-card-date"
                       dateTime={time.machine}
-                      className="whitespace-nowrap"
+                      // On a page of the other direction its day would change places with its year.
+                      dir="auto"
+                      className="inline-block max-w-full"
                       suppressHydrationWarning
                     >
                       {time.text}
@@ -423,7 +437,10 @@ export const OrderCardHeader = forwardRef<HTMLElement, OrderCardHeaderProps>(
                 locale={locale}
                 free={false}
                 size="sm"
-                className={cn("shrink-0 font-semibold", isSmall ? "leading-5" : "leading-6")}
+                className={cn(
+                  "max-w-full shrink-0 font-semibold",
+                  isSmall ? "leading-5" : "leading-6",
+                )}
               />
             )}
           </>
@@ -584,7 +601,7 @@ export interface OrderCardActionsOwnProps {
 export type OrderCardActionsProps = OrderCardActionsOwnProps & Omit<PartProps<"div">, "children">;
 
 /** Long words wrap in it, where a button of its own accord would stick out of a narrow card. */
-const actionClasses = "h-auto min-h-8 max-w-full shrink whitespace-normal py-1";
+const actionClasses = "h-auto min-h-8 max-w-full shrink whitespace-normal py-1 text-center";
 
 /** An action that leads somewhere, as a link that looks like a button. */
 function ActionLink({

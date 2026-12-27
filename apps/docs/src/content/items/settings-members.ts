@@ -37,6 +37,10 @@ export default {
       code: "<SettingsMembers onInvite={() => setIsInviting(true)} />",
     },
     {
+      text: "Leave out what whoever looks may not know: `twoFactor` of the members, since it tells a thief where to begin, and with `null` the invitations. The section then says nothing of it.",
+      code: "<SettingsMembers members={membersFor(account)} invitations={null} />",
+    },
+    {
       text: "`keptBy` names the directory that keeps a person, such as that of a large company. They are then changed there, and the row says so.",
     },
     {

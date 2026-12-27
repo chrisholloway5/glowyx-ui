@@ -963,7 +963,7 @@ export const WizardNext = forwardRef<HTMLElement, WizardNextProps>(function Wiza
       type="submit"
       form={formId(value)}
       loading={loading || pending}
-      className={mergeClassName("ms-auto min-w-28", className)}
+      className={mergeClassName("ms-auto min-w-[min(7rem,100%)]", className)}
       onClick={(event) => {
         onClick?.(event);
         // The second press of a double click would check the next step, which nobody has seen yet.
