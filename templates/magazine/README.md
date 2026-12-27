@@ -76,6 +76,7 @@ People choose letters, get a mail, and press a button in it. Until then nothing 
 - The sign stands behind `#`, so it is in no log of a server. Many mail programs open every link by themselves, and so only the button on the page confirms, and never the visit.
 - Answer the same for an address that you know already. Else the form tells everybody who reads your letters.
 - When your server can't answer, let the function throw. The page says so then, and offers to try again.
+- `confirm()` answers with the lasting sign of whoever has pressed, the one that the foot of their letters has. With it the page leads them on to their choice.
 - `countSince()` in the same file may tell a reader who has left the front page open how many pieces have come out since. As it is it says none, and nothing is shown.
 
 Whoever types `slow@example.com` waits for five seconds, and `offline@example.com` gets no answer, so that you can see both.

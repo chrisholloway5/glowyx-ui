@@ -24,6 +24,8 @@ export function LettersConfirm({
 }) {
   const [state, setState] = useState<State>("looking");
   const [reader, setReader] = useState<Reader | null>(null);
+  /** At the end of the link to change them: without it nobody knows there whose letters they are. */
+  const [sign, setSign] = useState("");
   const [busy, setBusy] = useState<"yes" | "no" | null>(null);
   const answer = useRef<HTMLElement>(null);
   const hold = (element: HTMLElement | null) => {
@@ -34,7 +36,9 @@ export function LettersConfirm({
   const look = async () => {
     setState("looking");
     try {
-      const found = await readerOf(location.hash.slice(1));
+      const own = location.hash.slice(1);
+      const found = await readerOf(own);
+      setSign(own);
       setReader(found);
       setState(found && !found.isCertain ? "asking" : found ? "done" : "none");
     } catch {
@@ -57,8 +61,15 @@ export function LettersConfirm({
     setBusy(what);
     hasPressed.current = true;
     try {
-      await (what === "yes" ? confirm : forget)(location.hash.slice(1));
-      setState(what === "yes" ? "done" : "forgotten");
+      const own = location.hash.slice(1);
+      if (what === "yes") {
+        const lasting = await confirm(own);
+        setSign(lasting ?? "");
+        setState(lasting === null ? "none" : "done");
+      } else {
+        await forget(own);
+        setState("forgotten");
+      }
     } catch {
       setState("failed");
     }
@@ -106,7 +117,11 @@ export function LettersConfirm({
           </div>
         </>
       )}
-      {state === "done" && say(words.done, words.doneText, { href: change, label: words.change })}
+      {state === "done" &&
+        say(words.done, words.doneText, {
+          href: `${change}#${sign}`,
+          label: words.change,
+        })}
       {state === "forgotten" &&
         say(words.forgotten, words.forgottenText, { href: choose, label: words.choose })}
       {state === "none" && say(words.none, words.noneText, { href: choose, label: words.choose })}

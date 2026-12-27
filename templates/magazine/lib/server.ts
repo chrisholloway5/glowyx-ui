@@ -76,11 +76,16 @@ export async function readerOf(_sign: string): Promise<Reader | null> {
   return read();
 }
 
-/** Makes it certain. Only a press on a button calls this: many mail boxes open every link by themselves. */
-export async function confirm(_sign: string): Promise<void> {
+/**
+ * Makes it certain. Only a press on a button calls this: many mail boxes open every link by themselves. It answers
+ * with the reader's lasting sign, the one at the foot of their letters, so that they can change them at once. `null`
+ * if the sign leads to nobody any more, as when the address was forgotten in another window.
+ */
+export async function confirm(sign: string): Promise<string | null> {
+  await answer(read()?.email);
   const reader = read();
-  await answer(reader?.email);
   if (reader) write({ ...reader, isCertain: true });
+  return reader && sign;
 }
 
 /** Forgets an address and everything that belongs to it. */
@@ -89,8 +94,11 @@ export async function forget(_sign: string): Promise<void> {
   write(null);
 }
 
-/** Another choice of letters for somebody who is certain. An empty one ends all of them. */
-export async function save(letters: readonly string[]): Promise<void> {
+/** Another choice of letters for whoever has this sign, /letters/yours#k7Qx…. An empty one ends all of them. */
+export async function save(
+  letters: readonly string[],
+  _sign: string = location.hash.slice(1),
+): Promise<void> {
   const reader = read();
   await answer(reader?.email);
   write(reader && letters.length > 0 ? { ...reader, letters } : null);
