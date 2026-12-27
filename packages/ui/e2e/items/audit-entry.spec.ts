@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { test as withClipboard } from "../clipboard.js";
 import { fixture } from "../support.js";
 import type {} from "./audit-entry.fixture.js";
 
@@ -28,4 +29,17 @@ test("opens the raw record as a tree", async ({ page }) => {
   await open(page);
   await page.getByRole("button", { name: "Raw record" }).click();
   await expect(page.getByRole("tree", { name: "Raw record" })).toBeVisible();
+});
+
+withClipboard("copies the raw record", async ({ page }) => {
+  const address = "https://glowyx.test/";
+  await page.route(address, (route) => route.fulfill({ contentType: "text/html", body: "" }));
+  await page.goto(address);
+  await open(page);
+  await page.getByRole("button", { name: "Copy the record" }).click();
+  await expect(page.locator("[data-slot=copy-button][data-copied]")).toBeVisible();
+  await page.evaluate(() => document.body.append(document.createElement("textarea")));
+  const field = page.locator("textarea");
+  await field.press("ControlOrMeta+V");
+  await expect(field).toHaveValue('{\n  "id": 1\n}');
 });

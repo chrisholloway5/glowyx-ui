@@ -35,7 +35,13 @@ describe("AuditEntry", () => {
   it("says who, for whom, from where and by which app", () => {
     render(<AuditEntry entry={entry} locale="en-US" />);
     const article = screen.getByRole("article", { name: "Changed the price" });
-    for (const text of ["Ana Silva", "For Ben Ode", "Porto", "203.0.113.7", "Back office 4.2"]) {
+    for (const text of [
+      "Ana Silva",
+      "For \u2068Ben Ode\u2069",
+      "Porto",
+      "203.0.113.7",
+      "Back office 4.2",
+    ]) {
       expect(article).toHaveTextContent(text);
     }
     expect(screen.getByRole("link", { name: "Winter coat" })).toHaveAttribute(
@@ -80,11 +86,9 @@ describe("AuditEntry", () => {
     render(<AuditEntry entry={{ ...entry, raw }} />);
     await user.click(screen.getByRole("button", { name: "Copy the record" }));
     await waitFor(async () => expect(await navigator.clipboard.readText()).not.toBe(""));
-    expect(JSON.parse(await navigator.clipboard.readText())).toEqual({
-      id: "e1",
-      big: "9007199254740993",
-      self: "[circle]",
-    });
+    expect(await navigator.clipboard.readText()).toBe(
+      '{\n  "id": "e1",\n  "big": 9007199254740993,\n  "self": "[circular]"\n}',
+    );
     await waitFor(() => expect(screen.getAllByText("Copied").length).toBeGreaterThan(0));
   });
 
@@ -109,18 +113,20 @@ describe("AuditEntry", () => {
       "aria-disabled",
       "true",
     );
-    expect(fireEvent.keyDown(article, { key: "ArrowRight", altKey: true })).toBe(true);
+    // Alt and an arrow is the browser's way back: one press too many mustn't leave the page.
+    expect(fireEvent.keyDown(article, { key: "ArrowRight", altKey: true })).toBe(false);
   });
 
   it("says the action of the entry that a press brought", async () => {
     const user = userEvent.setup();
-    const { rerender } = render(<AuditEntry entry={entry} next={() => {}} />);
+    const props = { locale: "en-US", next: () => {} };
+    const { rerender } = render(<AuditEntry entry={entry} {...props} />);
     await user.click(screen.getByRole("button", { name: "Next entry" }));
-    rerender(
-      <AuditEntry entry={{ ...entry, id: "e2", action: "Sent an invoice" }} next={() => {}} />,
-    );
+    rerender(<AuditEntry entry={{ ...entry, id: "e2", action: "Sent an invoice" }} {...props} />);
     await waitFor(() =>
-      expect(screen.getAllByRole("status").map((s) => s.textContent)).toContain("Sent an invoice"),
+      expect(screen.getAllByRole("status").map((s) => s.textContent)).toContain(
+        "Sent an invoice, Dec 24, 2026, 11:30:05 PM UTC",
+      ),
     );
     expect(screen.getByRole("button", { name: "Next entry" })).toHaveFocus();
   });
@@ -186,7 +192,7 @@ describe("AuditEntry", () => {
     expect(screen.getByRole("link")).toHaveAttribute("href", "/log/1");
   });
 
-  it("steps to addresses by link and by Alt and an arrow", () => {
+  it("steps to addresses by link and by Alt and an arrow", async () => {
     const { container } = render(<AuditEntry entry={base} previous="#before" next="#after" />);
     const step = (way: string) =>
       container.querySelector(`[data-slot=audit-entry-${way}]`) as HTMLElement;
@@ -196,7 +202,7 @@ describe("AuditEntry", () => {
     expect(step("previous").querySelectorAll("svg")).toHaveLength(1);
     expect(step("next").querySelectorAll("svg")).toHaveLength(1);
     fireEvent.keyDown(screen.getByRole("article"), { key: "ArrowRight", altKey: true });
-    expect(window.location.hash).toBe("#after");
+    await waitFor(() => expect(window.location.hash).toBe("#after"));
   });
 
   it("merges className last and forwards ref", () => {
@@ -209,6 +215,198 @@ describe("AuditEntry", () => {
   it("has no axe violations", async () => {
     render(<AuditEntry entry={{ ...entry, raw: { a: 1 } }} href="/log/e1" next={() => {}} />);
     await expectNoA11yViolations(document.body);
+  });
+});
+
+describe("from one entry to the next", () => {
+  const raw = { id: "e1", list: [1, 2] };
+  const long = "A long value. ".repeat(20);
+  const first: AuditEntryData = { ...entry, raw, changes: [{ label: "Text", after: long }] };
+  const second: AuditEntryData = { ...first, id: "e2", at: "2026-12-25T08:00:00Z" };
+  const go = () => {};
+
+  it("keeps the focus when the raw record it was in has gone", async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(<AuditEntry entry={first} previous={go} next={go} />);
+    await user.click(screen.getByRole("button", { name: "Raw record" }));
+    const item = (await screen.findAllByRole("treeitem"))[0] as HTMLElement;
+    act(() => item.focus());
+    rerender(<AuditEntry entry={second} previous={go} next={go} />);
+    expect(screen.queryByRole("tree")).toBeNull();
+    expect(screen.getByRole("button", { name: "Previous entry" })).toHaveFocus();
+  });
+
+  it("keeps the focus in an entry without steps, which somebody else changes", () => {
+    const { rerender } = render(<AuditEntry entry={first} />);
+    act(() => screen.getByRole("button", { name: "Copy the record" }).focus());
+    rerender(<AuditEntry entry={{ ...first, raw: undefined }} />);
+    expect(screen.getByRole("article")).toHaveFocus();
+  });
+
+  it("begins anew: nothing is unfolded, and nothing copied", async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(<AuditEntry entry={first} />);
+    await user.click(screen.getByRole("button", { name: "Copy the record" }));
+    await waitFor(() => expect(document.querySelector("[data-copied]")).not.toBeNull());
+    await user.click(screen.getByRole("button", { name: "Raw record" }));
+    rerender(<AuditEntry entry={second} />);
+    expect(document.querySelector("[data-copied]")).toBeNull();
+    expect(screen.queryByRole("tree")).toBeNull();
+    // Back at the first it is closed as well.
+    rerender(<AuditEntry entry={first} />);
+    expect(screen.getByRole("button", { name: "Raw record" })).toHaveAttribute(
+      "aria-expanded",
+      "false",
+    );
+  });
+
+  it("tells two entries of the same action apart, and says nothing nobody asked for", async () => {
+    const user = userEvent.setup();
+    const said = () => screen.getAllByRole("status").map((one) => one.textContent);
+    const { rerender } = render(<AuditEntry entry={first} locale="en-US" next={go} />);
+    rerender(<AuditEntry entry={second} locale="en-US" next={go} />);
+    await act(() => new Promise((done) => setTimeout(done, 200)));
+    expect(said().join("")).toBe("");
+    await user.click(screen.getByRole("button", { name: "Next entry" }));
+    rerender(<AuditEntry entry={{ ...first, id: "e3" }} locale="en-US" next={go} />);
+    await waitFor(() =>
+      expect(said()).toContain("Changed the price, Dec 24, 2026, 11:30:05 PM UTC"),
+    );
+  });
+
+  it("stays on the page at the last entry, and leaves the keys alone without steps", () => {
+    const { rerender } = render(<AuditEntry entry={first} next={go} />);
+    const article = screen.getByRole("article");
+    expect(fireEvent.keyDown(article, { key: "ArrowLeft", altKey: true })).toBe(false);
+    rerender(<AuditEntry entry={first} />);
+    expect(fireEvent.keyDown(article, { key: "ArrowLeft", altKey: true })).toBe(true);
+  });
+
+  it("goes to an address the way a press on its link does", () => {
+    const pressed = vi.fn((event: Event) => event.preventDefault());
+    render(<AuditEntry entry={first} next="/log/e2" />);
+    screen.getByRole("link", { name: "Next entry" }).addEventListener("click", pressed);
+    fireEvent.keyDown(screen.getByRole("article"), { key: "ArrowRight", altKey: true });
+    expect(pressed).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("what stands in it", () => {
+  const row = (change: NonNullable<AuditEntryData["changes"]>[number]) => {
+    render(<AuditEntry entry={{ ...entry, changes: [change] }} />);
+    return screen.getAllByRole("row").at(-1) as HTMLElement;
+  };
+  const copied = async (raw: unknown, changes = entry.changes) => {
+    const user = userEvent.setup();
+    render(<AuditEntry entry={{ ...entry, raw, changes }} />);
+    await user.click(screen.getByRole("button", { name: "Copy the record" }));
+    await waitFor(() => expect(document.querySelector("[data-copied]")).not.toBeNull());
+    return navigator.clipboard.readText();
+  };
+
+  it("says yes and no, and 0", () => {
+    expect(row({ label: "Two-step sign-in", before: false, after: true })).toHaveTextContent(
+      "Two-step sign-inNoYes",
+    );
+    expect(row({ label: "Stock", before: 0, after: 12 })).toHaveTextContent("Stock012");
+  });
+
+  it("keeps the line breaks of a value", () => {
+    const cell = row({ label: "Note", before: "a b", after: "a\nb" }).lastElementChild;
+    expect(cell?.querySelector("bdi")).toHaveClass("whitespace-pre-wrap");
+  });
+
+  it("covers the hidden values in the raw record too", async () => {
+    const raw = {
+      key: "new-secret-value",
+      note: "was old-secret-value until today",
+      deep: [{ key: "old-secret-value" }],
+      price: 64,
+    };
+    const text = await copied(raw);
+    expect(text).not.toContain("secret-value");
+    expect(JSON.parse(text)).toMatchObject({ key: "Changed, not shown", price: 64 });
+    fireEvent.click(screen.getByRole("button", { name: "Raw record" }));
+    await screen.findByRole("tree");
+    expect(document.body).not.toHaveTextContent("secret-value");
+    expect(raw.key).toBe("new-secret-value");
+  });
+
+  it("covers a hidden number, but not what only holds it", async () => {
+    const changes = [{ label: "Pay", before: 12, after: 5200, hidden: true }];
+    expect(JSON.parse(await copied({ old: 12, pay: 5200, at: "12:30" }, changes))).toEqual({
+      old: "Changed, not shown",
+      pay: "Changed, not shown",
+      at: "12:30",
+    });
+  });
+
+  it("copies what stands in it twice, and a text as it is", async () => {
+    const shared = { town: "Porto" };
+    expect(JSON.parse(await copied({ from: shared, to: shared, list: [shared] }))).toEqual({
+      from: shared,
+      to: shared,
+      list: [shared],
+    });
+  });
+
+  it("copies a text without quotes", async () => {
+    expect(await copied("2026-12-24 price 64")).toBe("2026-12-24 price 64");
+  });
+
+  it("covers a text that is no JSON, a key, and a secret that begins like another", async () => {
+    const changes = [{ label: "Key", before: "abcd", after: "abcdef", hidden: true }];
+    expect(await copied("key=abcdef;old=abcd", changes)).toBe(
+      "key=Changed, not shown;old=Changed, not shown",
+    );
+  });
+
+  it("covers a JSON text without breaking it, also where a key is __proto__", async () => {
+    const changes = [{ label: "Pay", before: 'a"b', after: 5200, hidden: true }];
+    const text = await copied(
+      '{"pay":5200,"old":"a\\"b","5200":1,"__proto__":{"x":5200}}',
+      changes,
+    );
+    expect(text).not.toMatch(/5200|a\\"b/);
+    expect(Object.keys(JSON.parse(text))).toContain("__proto__");
+  });
+
+  it("covers a circle and a record of 20,000 levels", async () => {
+    const changes = [{ label: "Key", after: "secret", hidden: true }];
+    const raw: Record<string, unknown> = { key: "secret" };
+    raw.self = raw;
+    let deep: unknown = "secret";
+    for (let level = 0; level < 20_000; level += 1) deep = [deep];
+    raw.deep = deep;
+    const text = await copied(raw, changes);
+    expect(text).not.toContain("secret");
+    expect(text).toContain('"self": "[circular]"');
+  });
+
+  it("has a word of yours for everything in it", async () => {
+    const user = userEvent.setup();
+    vi.spyOn(navigator.clipboard, "writeText").mockRejectedValue(new Error("no"));
+    if ("write" in navigator.clipboard) {
+      vi.spyOn(navigator.clipboard, "write").mockRejectedValue(new Error("no"));
+    }
+    onTestFinished(() => {
+      vi.restoreAllMocks();
+    });
+    render(
+      <AuditEntry
+        entry={{ ...entry, raw: { a: 1 }, changes: [{ label: "Text", after: "a\nb\nc\nd\ne" }] }}
+        labels={{ notCopied: "Nicht kopiert", more: "Mehr", tree: { keys: () => "ein Feld" } }}
+      />,
+    );
+    await user.click(screen.getByRole("button", { name: "Copy the record" }));
+    expect((await screen.findAllByText("Nicht kopiert")).length).toBeGreaterThan(0);
+    await user.click(screen.getByRole("button", { name: "Raw record" }));
+    expect(await screen.findByRole("tree")).toHaveTextContent("ein Feld");
+  });
+
+  it("keeps the direction of a name in the words around it", () => {
+    render(<AuditEntry entry={{ ...entry, actor: { name: "Ana", onBehalfOf: "نور" } }} />);
+    expect(screen.getByRole("article")).toHaveTextContent("For \u2068نور\u2069");
   });
 });
 

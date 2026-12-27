@@ -1,32 +1,27 @@
 "use client";
 
 import { cn } from "cn";
-import { BanIcon, CheckIcon, ChevronRightIcon } from "lucide-react";
+import { BanIcon, CheckIcon } from "lucide-react";
 import {
   type ForwardedRef,
+  Fragment,
   forwardRef,
   type KeyboardEvent,
-  lazy,
   type ReactNode,
-  Suspense,
+  useEffect,
   useId,
-  useState,
+  useRef,
 } from "react";
 import { useAnnounce } from "../../hooks/use-announce.js";
 import { useDateSettings } from "../../hooks/use-date-settings.js";
+import { useFocusHandover } from "../../hooks/use-focus-handover.js";
+import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
-import { written } from "../../lib/audit-entry-raw.js";
+import { RawRecord } from "../../lib/audit-entry-raw.js";
 import { Step } from "../../lib/audit-entry-step.js";
 import { safeUrl } from "../../lib/safe-url.js";
-import { Button } from "./button.js";
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./collapsible.js";
-import { CopyButton } from "./copy-button.js";
+import type { JsonViewerLabels } from "./json-viewer.js";
 import { ShowMore } from "./show-more.js";
-
-/** The tree of the raw record comes when somebody opens it, and not with the page. */
-const Tree = /* @__PURE__ */ lazy(() =>
-  import("./json-viewer.js").then(({ JsonViewer }) => ({ default: JsonViewer })),
-);
 
 export interface AuditEntryData {
   id: string;
@@ -54,7 +49,10 @@ export interface AuditEntryData {
         label: string;
         before?: ReactNode | undefined;
         after?: ReactNode | undefined;
-        /** A secret: says that it changed, and draws neither value. */
+        /**
+         * A secret: says that it changed, draws neither value and covers both in `raw`. What a server
+         * passes still travels to the browser, so leave `before` and `after` out there.
+         */
         hidden?: boolean | undefined;
       }[]
     | undefined;
@@ -99,12 +97,26 @@ export interface AuditEntryLabels {
   hidden: string;
   /** For a value that wasn't there. Default "Nothing". */
   nothing: string;
+  /** For `true`. Default "Yes". */
+  yes: string;
+  /** For `false`. Default "No". */
+  no: string;
+  /** Unfolds a long value. Default "Show more". */
+  more: string;
+  /** Default "Show less". */
+  less: string;
   /** Opens the raw record. Default "Raw record". */
   raw: string;
   /** Default "Copy the record". */
   copy: string;
   /** Default "Copied". */
   copied: string;
+  /** Default "Not copied". */
+  notCopied: string;
+  /** In place of the raw record when the code that draws it doesn't come. Default "Couldn’t load the record". */
+  notLoaded: string;
+  /** The words in the tree of the raw record. */
+  tree?: Partial<JsonViewerLabels> | undefined;
   /** Default "Link to this entry". */
   link: string;
   /** Default "Previous entry". */
@@ -131,9 +143,15 @@ const words: AuditEntryLabels = {
   after: "After",
   hidden: "Changed, not shown",
   nothing: "Nothing",
+  yes: "Yes",
+  no: "No",
+  more: "Show more",
+  less: "Show less",
   raw: "Raw record",
   copy: "Copy the record",
   copied: "Copied",
+  notCopied: "Not copied",
+  notLoaded: "Couldn’t load the record",
   link: "Link to this entry",
   previous: "Previous entry",
   next: "Next entry",
@@ -189,18 +207,24 @@ function Code({ children }: { children: ReactNode }) {
   );
 }
 
-function Value({ value, nothing }: { value: ReactNode; nothing: string }) {
+function Value({ value, labels }: { value: ReactNode; labels: AuditEntryLabels }) {
   if (value === undefined || value === null || value === "") {
     return (
       <span data-slot="audit-entry-missing" className="text-muted-foreground">
-        {nothing}
+        {labels.nothing}
       </span>
     );
   }
-  if (typeof value !== "string" || value.length <= 120) return <bdi>{value}</bdi>;
+  if (typeof value === "boolean") return value ? labels.yes : labels.no;
+  const whole = (
+    <bdi data-slot="audit-entry-text" className="whitespace-pre-wrap">
+      {value}
+    </bdi>
+  );
+  if (typeof value !== "string" || (value.length <= 120 && !value.includes("\n"))) return whole;
   return (
-    <ShowMore lines={3} size="sm">
-      <bdi>{value}</bdi>
+    <ShowMore lines={3} size="sm" moreLabel={labels.more} lessLabel={labels.less}>
+      {whole}
     </ShowMore>
   );
 }
@@ -239,7 +263,8 @@ export const AuditEntry = forwardRef<HTMLElement, AuditEntryProps>(function Audi
 ) {
   const labels = { ...words, ...own };
   const id = useId();
-  const [openFor, setOpenFor] = useState<string | null>(null);
+  const root = useRef<HTMLElement>(null);
+  const rootRef = useMergedRefs(ref as ForwardedRef<HTMLElement>, root);
   const { announce, region } = useAnnounce({ delay: 100 });
   const Heading = `h${headingLevel}` as const;
   const { actor, subject, place, client, changes = [], result = "done", raw } = entry;
@@ -251,30 +276,37 @@ export const AuditEntry = forwardRef<HTMLElement, AuditEntryProps>(function Audi
   const hasSteps = previous !== undefined || next !== undefined;
 
   // The next one is said once it is here, since the page doesn't change for a screen reader by itself.
-  const [asked, setAsked] = useState<string | null>(null);
-  if (asked !== null && asked !== entry.id) {
-    setAsked(null);
-    announce(entry.action);
-  }
+  // With its time: the action may be the same.
+  const asked = useRef<string | undefined>(undefined);
+  useEffect(() => {
+    if (asked.current === undefined || asked.current === entry.id) return;
+    asked.current = undefined;
+    announce(`${entry.action}, ${time.text}`);
+  });
   const step = (to: (() => void) | string | undefined) => {
-    if (typeof to === "function") {
-      setAsked(entry.id);
-      to();
-    }
+    if (typeof to !== "function") return;
+    asked.current = entry.id;
+    to();
   };
+  // What had the focus may have been in the old entry.
+  useFocusHandover(
+    root,
+    entry,
+    () =>
+      root.current?.querySelector<HTMLElement>("[data-slot=audit-entry-foot] :is(a,button)") ??
+      root.current,
+  );
 
   const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
-    if (!event.altKey || event.ctrlKey || event.metaKey || event.defaultPrevented) return;
+    if (!hasSteps || !event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.defaultPrevented) return;
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
     const isRtl = getComputedStyle(event.currentTarget).direction === "rtl";
-    const back = (event.key === "ArrowLeft") !== isRtl;
-    const to = back ? previous : next;
-    if (to === undefined) return;
-    // Else the browser would leave the page.
+    const way = (event.key === "ArrowLeft") !== isRtl ? "previous" : "next";
+    // Else the browser would leave the page, also from the first and the last entry.
     event.preventDefault();
-    if (typeof to === "function") return step(to);
-    const address = safeUrl(to)?.href;
-    if (address !== undefined) window.location.assign(address);
+    // A press, so that the app's router hears of a link.
+    event.currentTarget.querySelector<HTMLElement>(`[data-slot=audit-entry-${way}]`)?.click();
   };
 
   const kind = actor.kind && actor.kind !== "person" && labels[actor.kind];
@@ -291,211 +323,181 @@ export const AuditEntry = forwardRef<HTMLElement, AuditEntryProps>(function Audi
       ...props,
       children: (
         <>
-          <Heading
-            id={`${id}-title`}
-            data-slot="audit-entry-title"
-            className="m-0 wrap-anywhere font-semibold text-base"
-          >
-            <bdi>{entry.action}</bdi>
-          </Heading>
-          <dl data-slot="audit-entry-facts" className="m-0 flex flex-col gap-1.5">
-            <Fact label={labels.who}>
-              <bdi data-slot="audit-entry-actor" className="font-medium">
-                {actor.name}
-              </bdi>
-              {kind && (
-                <span data-slot="audit-entry-kind" className="text-muted-foreground">
-                  {" "}
-                  ({kind})
-                </span>
-              )}
-              {actor.detail && (
-                <span data-slot="audit-entry-note" className="block text-muted-foreground">
-                  <bdi>{actor.detail}</bdi>
-                </span>
-              )}
-              {actor.onBehalfOf && (
-                <span data-slot="audit-entry-behalf" className="block">
-                  {labels.onBehalfOf(actor.onBehalfOf)}
-                </span>
-              )}
-            </Fact>
-            <Fact label={labels.when}>
-              <time
-                data-slot="audit-entry-time"
-                dateTime={time.iso}
-                suppressHydrationWarning
-                className="tabular-nums"
-              >
-                {time.text}
-              </time>
-            </Fact>
-            {subject && (
-              <Fact label={labels.subject}>
-                {subjectLink ? (
-                  <a
-                    data-slot="audit-entry-subject"
-                    href={subjectLink.href}
-                    className="inline-flex min-h-6 items-center text-primary underline underline-offset-4"
-                  >
-                    <bdi>{subject.label}</bdi>
-                  </a>
-                ) : (
-                  <bdi>{subject.label}</bdi>
-                )}
-              </Fact>
-            )}
-            {full && (place?.address || place?.town) && (
-              <Fact label={labels.from}>
-                {place.town && (
-                  <bdi data-slot="audit-entry-place" className="block">
-                    {place.town}
-                  </bdi>
-                )}
-                {place.address && <Code>{place.address}</Code>}
-              </Fact>
-            )}
-            {full && client && (
-              <Fact label={labels.client}>
-                <bdi>{client}</bdi>
-              </Fact>
-            )}
-            <Fact label={labels.result}>
-              <span
-                data-slot="audit-entry-result"
-                data-result={result}
-                className={cn(
-                  "inline-flex items-center gap-1.5",
-                  result === "refused" && "font-semibold",
-                )}
-              >
-                <Outcome
-                  data-slot="audit-entry-icon"
-                  aria-hidden="true"
-                  className={cn(
-                    "size-4 shrink-0 forced-colors:text-inherit",
-                    result === "refused" ? "text-destructive" : "text-success",
-                  )}
-                />
-                {result === "refused" ? labels.refused : labels.done}
-              </span>
-            </Fact>
-          </dl>
-          {changes.length > 0 && (
-            <table
-              data-slot="audit-entry-changes"
-              className="w-full table-fixed border-collapse text-start"
+          {/* Another entry begins anew: folded, and not copied yet. */}
+          <Fragment key={entry.id}>
+            <Heading
+              id={`${id}-title`}
+              data-slot="audit-entry-title"
+              className="m-0 wrap-anywhere font-semibold text-base"
             >
-              <caption data-slot="audit-entry-caption" className="sr-only">
-                {labels.changes}
-              </caption>
-              <thead>
-                <tr
-                  data-slot="audit-entry-head"
-                  className="border-border border-b text-muted-foreground"
+              <bdi>{entry.action}</bdi>
+            </Heading>
+            <dl data-slot="audit-entry-facts" className="m-0 flex flex-col gap-1.5">
+              <Fact label={labels.who}>
+                <bdi data-slot="audit-entry-actor" className="font-medium">
+                  {actor.name}
+                </bdi>
+                {kind && (
+                  <span data-slot="audit-entry-kind" className="text-muted-foreground">
+                    {" "}
+                    ({kind})
+                  </span>
+                )}
+                {actor.detail && (
+                  <span data-slot="audit-entry-note" className="block text-muted-foreground">
+                    <bdi>{actor.detail}</bdi>
+                  </span>
+                )}
+                {actor.onBehalfOf && (
+                  <span data-slot="audit-entry-behalf" className="block">
+                    {labels.onBehalfOf(`\u2068${actor.onBehalfOf}\u2069`)}
+                  </span>
+                )}
+              </Fact>
+              <Fact label={labels.when}>
+                <time
+                  data-slot="audit-entry-time"
+                  dateTime={time.iso}
+                  suppressHydrationWarning
+                  className="tabular-nums"
                 >
-                  <th
-                    data-slot="audit-entry-column"
-                    scope="col"
-                    className="py-1 pe-2 text-start font-medium"
-                  >
-                    {labels.field}
-                  </th>
-                  <th
-                    data-slot="audit-entry-column"
-                    scope="col"
-                    className="py-1 pe-2 text-start font-medium"
-                  >
-                    {labels.before}
-                  </th>
-                  <th
-                    data-slot="audit-entry-column"
-                    scope="col"
-                    className="py-1 text-start font-medium"
-                  >
-                    {labels.after}
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {changes.map((change, index) => (
-                  <tr
-                    data-slot="audit-entry-row"
-                    // Two fields may have the same name.
-                    // biome-ignore lint/suspicious/noArrayIndexKey: a record doesn't change its order
-                    key={index}
-                    className="border-border border-b align-top last:border-0"
-                  >
-                    <th
-                      data-slot="audit-entry-field"
-                      scope="row"
-                      className="wrap-anywhere py-1.5 pe-2 text-start font-normal"
+                  {time.text}
+                </time>
+              </Fact>
+              {subject && (
+                <Fact label={labels.subject}>
+                  {subjectLink ? (
+                    <a
+                      data-slot="audit-entry-subject"
+                      href={subjectLink.href}
+                      className="inline-flex min-h-6 items-center text-primary underline underline-offset-4"
                     >
-                      <bdi>{change.label}</bdi>
-                    </th>
-                    {change.hidden ? (
-                      <td
-                        colSpan={2}
-                        data-slot="audit-entry-hidden"
-                        className="wrap-anywhere py-1.5 text-muted-foreground"
-                      >
-                        {labels.hidden}
-                      </td>
-                    ) : (
-                      <>
-                        <td
-                          data-slot="audit-entry-before"
-                          className="wrap-anywhere py-1.5 pe-2 text-muted-foreground"
-                        >
-                          <Value value={change.before} nothing={labels.nothing} />
-                        </td>
-                        <td
-                          data-slot="audit-entry-after"
-                          className="wrap-anywhere py-1.5 font-medium"
-                        >
-                          <Value value={change.after} nothing={labels.nothing} />
-                        </td>
-                      </>
-                    )}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          )}
-          {full && raw !== undefined && (
-            <div data-slot="audit-entry-raw" className="flex min-w-0 flex-col items-start gap-2">
-              <CopyButton
-                value={() => written(raw)}
-                label={labels.copy}
-                copiedLabel={labels.copied}
-                showLabel
-                variant="outline"
-                size="sm"
-              />
-              <Collapsible
-                // Another entry begins closed.
-                open={openFor === entry.id}
-                onOpenChange={(open) => setOpenFor(open ? entry.id : null)}
-                className="w-full min-w-0"
-              >
-                <CollapsibleTrigger
-                  render={<Button variant="ghost" size="sm" className="-ms-3.5" />}
+                      <bdi>{subject.label}</bdi>
+                    </a>
+                  ) : (
+                    <bdi>{subject.label}</bdi>
+                  )}
+                </Fact>
+              )}
+              {full && (place?.address || place?.town) && (
+                <Fact label={labels.from}>
+                  {place.town && (
+                    <span data-slot="audit-entry-place" className="block">
+                      <bdi>{place.town}</bdi>
+                    </span>
+                  )}
+                  {place.address && <Code>{place.address}</Code>}
+                </Fact>
+              )}
+              {full && client && (
+                <Fact label={labels.client}>
+                  <bdi>{client}</bdi>
+                </Fact>
+              )}
+              <Fact label={labels.result}>
+                <span
+                  data-slot="audit-entry-result"
+                  data-result={result}
+                  className={cn(
+                    "inline-flex items-center gap-1.5",
+                    result === "refused" && "font-semibold",
+                  )}
                 >
-                  <ChevronRightIcon
+                  <Outcome
                     data-slot="audit-entry-icon"
                     aria-hidden="true"
-                    className="size-4 shrink-0 in-data-panel-open:rotate-90 rtl:-scale-x-100 rtl:in-data-panel-open:-rotate-90"
+                    className={cn(
+                      "size-4 shrink-0 forced-colors:text-inherit",
+                      result === "refused" ? "text-destructive" : "text-success",
+                    )}
                   />
-                  {labels.raw}
-                </CollapsibleTrigger>
-                <CollapsibleContent>
-                  <Suspense>
-                    <Tree value={raw} label={labels.raw} size="sm" surface="muted" />
-                  </Suspense>
-                </CollapsibleContent>
-              </Collapsible>
-            </div>
-          )}
+                  {result === "refused" ? labels.refused : labels.done}
+                </span>
+              </Fact>
+            </dl>
+            {changes.length > 0 && (
+              <table
+                data-slot="audit-entry-changes"
+                className="w-full table-fixed border-collapse text-start"
+              >
+                <caption data-slot="audit-entry-caption" className="sr-only">
+                  {labels.changes}
+                </caption>
+                <thead>
+                  <tr
+                    data-slot="audit-entry-head"
+                    className="border-border border-b text-muted-foreground"
+                  >
+                    <th
+                      data-slot="audit-entry-column"
+                      scope="col"
+                      className="py-1 pe-2 text-start font-medium"
+                    >
+                      {labels.field}
+                    </th>
+                    <th
+                      data-slot="audit-entry-column"
+                      scope="col"
+                      className="py-1 pe-2 text-start font-medium"
+                    >
+                      {labels.before}
+                    </th>
+                    <th
+                      data-slot="audit-entry-column"
+                      scope="col"
+                      className="py-1 text-start font-medium"
+                    >
+                      {labels.after}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {changes.map((change, index) => (
+                    <tr
+                      data-slot="audit-entry-row"
+                      // Two fields may have the same name.
+                      // biome-ignore lint/suspicious/noArrayIndexKey: a record doesn't change its order
+                      key={index}
+                      className="border-border border-b align-top last:border-0"
+                    >
+                      <th
+                        data-slot="audit-entry-field"
+                        scope="row"
+                        className="wrap-anywhere py-1.5 pe-2 text-start font-normal"
+                      >
+                        <bdi>{change.label}</bdi>
+                      </th>
+                      {change.hidden ? (
+                        <td
+                          colSpan={2}
+                          data-slot="audit-entry-hidden"
+                          className="wrap-anywhere py-1.5 text-muted-foreground"
+                        >
+                          {labels.hidden}
+                        </td>
+                      ) : (
+                        <>
+                          <td
+                            data-slot="audit-entry-before"
+                            className="wrap-anywhere py-1.5 pe-2 text-muted-foreground"
+                          >
+                            <Value value={change.before} labels={labels} />
+                          </td>
+                          <td
+                            data-slot="audit-entry-after"
+                            className="wrap-anywhere py-1.5 font-medium"
+                          >
+                            <Value value={change.after} labels={labels} />
+                          </td>
+                        </>
+                      )}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+            {full && raw !== undefined && <RawRecord entry={entry} labels={labels} />}
+          </Fragment>
           {(self || hasSteps) && (
             <div data-slot="audit-entry-foot" className="flex min-w-0 flex-wrap items-center gap-2">
               {hasSteps && (
@@ -519,7 +521,7 @@ export const AuditEntry = forwardRef<HTMLElement, AuditEntryProps>(function Audi
         </>
       ),
     },
-    ref as ForwardedRef<HTMLElement>,
-    { "aria-labelledby": `${id}-title`, "data-variant": variant, onKeyDown },
+    rootRef,
+    { "aria-labelledby": `${id}-title`, "data-variant": variant, tabIndex: -1, onKeyDown },
   );
 });

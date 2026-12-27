@@ -42,9 +42,14 @@ const dataRows: PropDocs<AuditEntryData> = {
   client: { type: "string", description: "By which app." },
   changes: {
     type: "{ label: string; before?: ReactNode; after?: ReactNode; hidden?: boolean }[]",
-    description: "The values before and after. With `hidden` neither is drawn.",
+    description:
+      "The values before and after. With `hidden` neither is drawn, but both still reach the browser if you pass them.",
   },
-  raw: { type: "unknown", description: "The record as it came, to read and copy." },
+  raw: {
+    type: "unknown",
+    description:
+      "The record as it came, or its JSON, to read and copy. Without the values of hidden changes.",
+  },
   result: { type: '"done" | "refused"', default: '"done"', description: "How it ended." },
 };
 
@@ -74,7 +79,7 @@ export default {
     {
       id: "secrets",
       title: "Secrets",
-      text: "With `hidden: true` neither value of a change reaches the page. The `raw` record is shown and copied as you pass it, so take secrets out of it before.",
+      text: "With `hidden: true` neither value of a change is drawn, and where the same text or number stands in `raw`, it is covered there too, in the tree and in what is copied. A secret in another form isn't found. And what a server passes to a component travels to the browser with the page, drawn or not. So leave `before` and `after` out, and take the secret out of `raw`, before you pass the entry.",
     },
     {
       id: "not-a-feed",
@@ -99,10 +104,10 @@ export default {
     {
       keys: "Alt + Left / Right",
       action:
-        "The entry before and after, while the focus is in this one. The two change places from right to left.",
+        "The entry before and after, while the focus is in this one. The two change places from right to left. At the first and the last nothing happens, and the page stays.",
     },
   ],
   accessibility:
-    "An article named by the action. The facts are a description list and the changes a table with the headers Before and After. Refused is a word with a sign. After a step to another entry its action is said once.",
+    "An article named by the action. The facts are a description list and the changes a table with the headers Before and After. Refused is a word with a sign. After a step to another entry its action and time are said once. A focus in what the next entry doesn't have goes to the step buttons.",
   motion: "Only the raw record unfolds, at once with reduced motion.",
 } as const satisfies Item;
