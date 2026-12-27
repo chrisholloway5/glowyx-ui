@@ -25,3 +25,27 @@ export function Several() {
     </form>
   );
 }
+
+/** Pages of twenty, each of which ends with a team. */
+const page = (at: number): PickerPerson[] => [
+  ...Array.from({ length: 19 }, (_, i) => ({ id: `p${at}-${i}`, name: `Person ${at}-${i}` })),
+  { id: `t${at}`, name: `Team ${at}`, members: [{ id: `m${at}`, name: `Member ${at}` }] },
+];
+
+export function Pages() {
+  return (
+    <div style={{ fontFamily: "Arial", padding: 16, maxWidth: 420 }}>
+      <Field>
+        <FieldLabel>Reviewers</FieldLabel>
+        <PeoplePicker<true>
+          multiple
+          load={async ({ cursor }) => {
+            const at = Number(cursor ?? 0);
+            return { items: page(at), cursor: at < 2 ? `${at + 1}` : null };
+          }}
+          delay={0}
+        />
+      </Field>
+    </div>
+  );
+}

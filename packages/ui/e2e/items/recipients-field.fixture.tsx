@@ -16,3 +16,17 @@ export function Lines() {
     </div>
   );
 }
+
+export function Many() {
+  return (
+    <form data-testid="form" style={{ fontFamily: "Arial", padding: 16, maxWidth: 520 }}>
+      <RecipientsField
+        name={{ to: "to" }}
+        defaultValue={{
+          to: Array.from({ length: 30 }, (_, at) => ({ address: `person${at}@example.com` })),
+        }}
+      />
+      <button type="button">Save</button>
+    </form>
+  );
+}

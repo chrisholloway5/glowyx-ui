@@ -23,3 +23,15 @@ test("goes on with Enter, and offers the same again as a link", everywhere, asyn
   await expect(field).toBeFocused();
   await expect(link).toHaveCount(0);
 });
+
+test("leaves what to do in reach when nothing is found", everywhere, async ({ page }) => {
+  await open(page, "Missing");
+  await page.locator("html[data-hydrated]").waitFor({ state: "attached" });
+  await page.getByRole("combobox", { name: "School" }).click();
+  await page.keyboard.type("qqq");
+  const link = page.getByRole("link", { name: "Ask us" });
+  await expect(link).toBeVisible();
+  await page.keyboard.press("Escape");
+  await link.click();
+  await expect(page).toHaveURL(/#help$/);
+});

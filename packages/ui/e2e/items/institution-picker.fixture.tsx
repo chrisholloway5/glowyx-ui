@@ -20,3 +20,14 @@ export function Remembering() {
     </div>
   );
 }
+
+export function Missing() {
+  return (
+    <div style={{ fontFamily: "Arial", padding: 16, maxWidth: 420 }}>
+      <Field>
+        <FieldLabel>School</FieldLabel>
+        <InstitutionPicker institutions={schools} notListed={<a href="#help">Ask us</a>} />
+      </Field>
+    </div>
+  );
+}

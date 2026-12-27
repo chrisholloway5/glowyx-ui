@@ -43,3 +43,23 @@ test("keeps long names inside a screen of 320 px", everywhere, async ({ page }) 
   const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(over).toBeLessThanOrEqual(0);
 });
+
+test(
+  "loads the next page when its end comes, and not all of them",
+  everywhere,
+  async ({ page }) => {
+    await open(page, "Pages");
+    await page.locator("html[data-hydrated]").waitFor({ state: "attached" });
+    await page.getByRole("combobox", { name: "Reviewers" }).click();
+    const options = page.getByRole("option");
+    await expect(options).toHaveCount(20);
+    // Long enough for a page that nobody asked for.
+    await page.waitForTimeout(300);
+    await expect(options).toHaveCount(20);
+    await options.last().scrollIntoViewIfNeeded();
+    await expect(options).toHaveCount(40);
+    await options.last().scrollIntoViewIfNeeded();
+    await expect(options).toHaveCount(60);
+    await expect(options.last()).toContainText("Team 2");
+  },
+);

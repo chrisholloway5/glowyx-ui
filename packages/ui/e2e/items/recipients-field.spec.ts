@@ -60,3 +60,43 @@ test(
     await expect(to).not.toHaveValue("");
   },
 );
+
+test(
+  "unfolds a long line at a press, and folds it again on leaving",
+  everywhere,
+  async ({ page }) => {
+    await open(page, "Many");
+    await page.locator("html[data-hydrated]").waitFor({ state: "attached" });
+    await expect(chips(page, "to")).toHaveCount(20);
+    await page.getByRole("button", { name: "and 10 more" }).click();
+    await expect(chips(page, "to")).toHaveCount(30);
+    await expect(page.getByRole("combobox", { name: "To" })).toBeFocused();
+    await page.keyboard.press("ArrowLeft");
+    await page.keyboard.press("ArrowLeft");
+    const far = page.getByRole("button", { name: /^person28@/ });
+    await expect(far).toBeFocused();
+    await page.keyboard.press("F2");
+    await expect(page.getByRole("menu")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("menu")).toHaveCount(0);
+    await expect(far).toBeFocused();
+    await page.getByRole("button", { name: "Save" }).focus();
+    await expect(chips(page, "to")).toHaveCount(20);
+  },
+);
+
+test("lets a press on Save through while a text becomes a chip", everywhere, async ({ page }) => {
+  await open(page, "Many");
+  await page.locator("html[data-hydrated]").waitFor({ state: "attached" });
+  const save = page.getByRole("button", { name: "Save" });
+  await save.evaluate((button) => {
+    button.addEventListener("click", () => {
+      const form = button.closest("form") as HTMLFormElement;
+      button.dataset.sent = `${new FormData(form).getAll("to").length}`;
+    });
+  });
+  await page.getByRole("combobox", { name: "To" }).click();
+  await page.keyboard.type("one.more@example.com");
+  await save.click();
+  await expect(save).toHaveAttribute("data-sent", "31");
+});

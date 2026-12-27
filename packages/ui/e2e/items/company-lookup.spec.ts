@@ -33,3 +33,29 @@ test("fits a long name into a screen of 320 px", everywhere, async ({ page }) =>
   const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(over).toBeLessThanOrEqual(0);
 });
+
+test("takes the company away when the emptied field is left", everywhere, async ({ page }) => {
+  await choose(page);
+  await page.getByRole("button", { name: "Change" }).click();
+  // The last letter with a key of its own: the name must not come back at once.
+  await field(page).fill("N");
+  await page.keyboard.press("Backspace");
+  await expect(field(page)).toHaveValue("");
+  // Beside the open list, which stands over the button.
+  await page.mouse.click(700, 20);
+  await expect(page.locator("[data-slot=company-lookup-card]")).toHaveCount(0);
+  await expect(field(page)).toHaveValue("");
+  await expect
+    .poll(() =>
+      page.getByTestId("form").evaluate((form: HTMLFormElement) => new FormData(form).get("firm")),
+    )
+    .toBe("");
+});
+
+test("gives the name back when half a word is left", everywhere, async ({ page }) => {
+  await choose(page);
+  await page.getByRole("button", { name: "Change" }).click();
+  await field(page).fill("xy");
+  await page.mouse.click(700, 20);
+  await expect(field(page)).toHaveValue(/Nordwind/);
+});
