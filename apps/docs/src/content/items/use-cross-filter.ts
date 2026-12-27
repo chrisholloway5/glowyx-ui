@@ -4,7 +4,7 @@ export default {
   kind: "hook",
   id: "use-cross-filter",
   title: "useCrossFilter",
-  description: "One set of rows and many charts: a pick in one filters all the others, never its own.",
+  description: "One set of rows, many charts: a pick in one filters all the others.",
   category: "hooks",
   keywords: [
     "cross filtering",
@@ -17,13 +17,28 @@ export default {
     "filters in the address",
   ],
   imports: ["Button", "useCrossFilter"],
-  usage: `const { rows, rowsFor, setFilter, clear, count, total } = useCrossFilter(sales, {
-  region: { value: (row) => row.region },
-});
+  usage: `const sales = [
+  { region: "North", price: 120 },
+  { region: "South", price: 80 },
+];
+const dimensions = {
+  region: { value: (row: (typeof sales)[number]) => row.region },
+  price: { value: (row: (typeof sales)[number]) => row.price },
+};
 
-<Chart rows={rowsFor("region")} onPick={(region) => setFilter("region", { in: [region] })} />
-<p role="status">{count} of {total} rows</p>
-<Button onClick={clear}>Clear filters</Button>`,
+export function Dashboard() {
+  const { rowsFor, setFilter, count, total } = useCrossFilter(sales, dimensions);
+
+  return (
+    <>
+      <Button onClick={() => setFilter("region", { in: ["North"] })}>Only the north</Button>
+      <p>Regions still to pick: {rowsFor("region").length}</p>
+      <p role="status">
+        {count} of {total} rows
+      </p>
+    </>
+  );
+}`,
   clientUsage: true,
   examples: ["use-cross-filter-basic", "use-cross-filter-range", "use-cross-filter-address"],
   exampleTitles: {
@@ -34,95 +49,72 @@ export default {
   notes: [
     {
       id: "own-pick",
-      title: "A chart is not filtered by its own pick",
-      text: "That is the rule people miss when they write this by hand. `rowsFor(name)` leaves that dimension's own filter out and applies the rest, so a chart of regions keeps every bar and has something left to pick. A table takes `rows`, which every filter applies to.",
-      code: `// Every region stays, so the others can still be picked.
-<RegionChart rows={rowsFor("region")} />
-// Only North, and only Shop.
-<SalesTable rows={rows} />`,
+      title: "A chart isn't filtered by its own pick",
+      text: "Filtered by itself it would lose all its other bars, and there would be nothing left to pick. So give a chart `rowsFor(name)`, which leaves out the filter of that name, and a table `rows`.",
     },
     {
       id: "cost",
-      title: "One pass, not one per chart",
-      text: "Each answer is kept until the rows or a filter changes, so ten charts over 50,000 rows filter once and not ten times. Dragging a range works out only what depends on it. The rows and the dimensions are compared by identity: build them once, outside the render, or every render filters again.",
+      title: "Write the dimensions outside your component",
+      text: "Each answer is kept until its rows, its functions or one of its filters change, so ten charts over 50,000 rows don't filter at each render. Functions and lists that are made anew in each render undo that.",
     },
     {
       id: "plain-data",
-      title: "A filter is plain data",
-      text: "A filter is `{ in: [...] }` or `{ from, to }`, so it can be kept in storage or put into an address and given back as `defaultFilters`. A filter for a name that has no dimension is kept and ignored, so an old address doesn't break the page. An empty list, or a range without any end, removes the filter.",
+      title: "Filters are plain data",
+      text: "They can be stored and given back in `defaultFilters`, or stand in the address with `useAddressState`, as in the third example. A name that has no dimension any more is kept and changes nothing.",
     },
     {
       id: "missing",
       title: "Rows without a value",
-      text: "A row whose dimension has no value passes only while that dimension has no filter. Give the dimension a value for every row, such as `\"Unknown\"`, when a missing value should stay in the charts.",
-    },
-    {
-      id: "controlled",
-      title: "Holding the filters yourself",
-      text: "Give `filters` and the hook changes them only through that prop, and calls `onFiltersChange` in the event that asks. Without it the hook keeps them itself and `defaultFilters` is what it begins with. New rows keep the filters.",
+      text: 'Where the value is `null` or `undefined`, a row passes only while that dimension has no filter. Give back a word of your own, such as "Unknown", to make it something that can be picked.',
     },
   ],
   signature:
-    "useCrossFilter<Row>(rows: Row[], dimensions: CrossFilterDimensions<Row>, options?: UseCrossFilterOptions): UseCrossFilterResult<Row>",
+    "useCrossFilter<Row>(rows: readonly Row[], dimensions: CrossFilterDimensions<Row>, options?: UseCrossFilterOptions): CrossFilterModel<Row>",
   parameters: {
-    rows: {
-      type: "Row[]",
-      description:
-        "The rows to filter. Compared by identity: build it once, or every render filters again.",
-    },
+    rows: { type: "readonly Row[]", required: true, description: "All rows." },
     dimensions: {
       type: "Record<string, { value: (row: Row) => string | number | null | undefined }>",
-      description:
-        "One entry per dimension, by the name the charts use. Its `value` gives the row's value for that dimension, or undefined when the row has none.",
+      required: true,
+      description: "What can be filtered, by name, and how to read it from a row.",
     },
-    "options.filters": {
-      type: "CrossFilters",
-      description:
-        "The filters, when the owner holds them. undefined leaves them to the hook. Then the hook changes them only through this prop.",
-    },
+    "options.filters": { type: "CrossFilters", description: "The filters, when you hold them." },
     "options.defaultFilters": {
       type: "CrossFilters",
-      default: "no filters",
-      description:
-        "What the hook begins with when it holds the filters itself. Later changes of it do nothing.",
+      default: "{}",
+      description: "The filters at first.",
     },
     "options.onFiltersChange": {
       type: "(filters: CrossFilters) => void",
-      description:
-        "Called once in the event that asks for another set of filters, controlled or not, with the whole set.",
+      description: "Called with all filters when one changes.",
     },
   },
   returns: {
-    type: "UseCrossFilterResult<Row>",
-    description:
-      "The rows to draw and the filters to change them with. Every answer is kept until the rows or a filter changes.",
+    type: "CrossFilterModel<Row>",
+    description: "The rows for each chart and for a table, and what changes the filters.",
     rows: {
       rows: {
-        type: "Row[]",
-        description: "The rows that pass every filter. A table takes these.",
+        type: "readonly Row[]",
+        description: "The rows that pass every filter, as for a table.",
       },
       rowsFor: {
-        type: "(name: string) => Row[]",
-        description:
-          "The rows that pass every filter but its own. A chart of that dimension takes these, so its other bars stay.",
+        type: "(name: string) => readonly Row[]",
+        description: "The rows for the chart of that dimension: every filter counts but its own.",
       },
       filters: {
         type: "CrossFilters",
-        description: "The filters now in force, by name. A name without a dimension is in it and does nothing.",
+        description:
+          'The filters by name: { in: ["North"] } for some values, { from: 10, to: 20 } for a range with both its ends.',
       },
       setFilter: {
         type: "(name: string, filter: CrossFilter | null) => void",
         description:
-          "Sets one filter, or removes it with null, an empty list or a range without any end. The same in every render.",
+          "Sets the filter of a dimension. null, an empty list and a range without ends take it away.",
       },
-      clear: {
-        type: "() => void",
-        description: "Removes every filter. The same in every render.",
-      },
+      clear: { type: "() => void", description: "Takes all filters away." },
       count: { type: "number", description: "How many rows pass every filter." },
-      total: { type: "number", description: "How many rows there are altogether." },
+      total: { type: "number", description: "How many rows there are." },
     },
   },
   accessibility:
-    "The hook draws nothing. Put the line that belongs beside such a dashboard, \"312 of 4,810 rows\", in an element with `role=\"status\"` that is there from the start, and one button that clears every filter, so that a screen reader hears the change and can undo it. Each bar is a button with `aria-pressed`.",
+    'It draws nothing. A pick changes charts that somebody may not see, so say what is left, such as "312 of 4,810 rows", in an element with `role="status"`, and have one button that takes all filters away. Bars that can be picked are buttons with `aria-pressed`.',
 } as const satisfies Item;

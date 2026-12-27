@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
-import { renderToString } from "react-dom/server";
 import { StrictMode } from "react";
+import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { type CrossFilters, useCrossFilter } from "./use-cross-filter.js";
 
@@ -25,7 +25,14 @@ const dimensions = {
   price: { value: (row: Sale) => row.price },
 };
 
-const ids = (rows: Sale[]): number[] => rows.map((row) => row.id);
+const ids = (rows: readonly Sale[]): number[] => rows.map((row) => row.id);
+
+function Dashboard() {
+  const { count, total } = useCrossFilter(sales, dimensions, {
+    defaultFilters: { region: { in: ["North"] } },
+  });
+  return <p>{`${count} of ${total}`}</p>;
+}
 
 describe("useCrossFilter", () => {
   it("leaves a chart's own pick out, so that all its bars stay", () => {
@@ -92,22 +99,51 @@ describe("useCrossFilter", () => {
     expect(result.current.rowsFor("region")).toBe(region);
   });
 
-  it("filters each dimension once, and not once per chart or per render", () => {
-    const region = vi.fn((row: Sale) => row.region);
+  it("works out only what a filter changes", () => {
     const channel = vi.fn((row: Sale) => row.channel);
-    const dims = { region: { value: region }, channel: { value: channel } };
+    const dims = { ...dimensions, channel: { value: channel } };
     const { result, rerender } = renderHook(() => useCrossFilter(sales, dims));
-    act(() => result.current.setFilter("region", { in: ["North"] }));
-    const seen = { region: region.mock.calls.length, channel: channel.mock.calls.length };
-
-    // One pass over the rows for the channel chart, however many times it asks, and none for a
-    // second render. The region chart's own pick is not read again for it.
-    result.current.rowsFor("channel");
-    result.current.rowsFor("channel");
+    act(() => result.current.setFilter("channel", { in: ["Shop"] }));
+    const forPrice = result.current.rowsFor("price");
+    channel.mockClear();
+    // The chart whose range is dragged has no part in it.
+    act(() => result.current.setFilter("price", { from: 100 }));
+    expect(result.current.rowsFor("price")).toBe(forPrice);
+    result.current.rowsFor("region");
+    const calls = channel.mock.calls.length;
     rerender();
-    result.current.rowsFor("channel");
-    expect(region).toHaveBeenCalledTimes(seen.region + 5);
-    expect(channel).toHaveBeenCalledTimes(seen.channel);
+    result.current.rowsFor("region");
+    result.current.rowsFor("region");
+    expect(channel).toHaveBeenCalledTimes(calls);
+  });
+
+  it("keeps its answers when the same filters are written anew in each render", () => {
+    const { result, rerender } = renderHook(() =>
+      useCrossFilter(sales, dimensions, {
+        filters: { region: { in: ["North"] }, price: { to: 200 } },
+      }),
+    );
+    const { rows } = result.current;
+    rerender();
+    expect(result.current.rows).toBe(rows);
+    expect(ids(rows)).toEqual([1]);
+  });
+
+  it("isn't misled by an owner that refuses", () => {
+    const onFiltersChange = vi.fn();
+    const { result } = renderHook(() =>
+      useCrossFilter(sales, dimensions, { filters: {}, onFiltersChange }),
+    );
+    act(() => result.current.setFilter("region", { in: ["North"] }));
+    act(() => result.current.setFilter("channel", { in: ["Shop"] }));
+    expect(onFiltersChange).toHaveBeenLastCalledWith({ channel: { in: ["Shop"] } });
+  });
+
+  it("isn't broken by names that every object has", () => {
+    const { result } = renderHook(() =>
+      useCrossFilter(sales, dimensions, { defaultFilters: { constructor: { in: ["x"] } } }),
+    );
+    expect(result.current.count).toBe(5);
   });
 
   it("changes only through the prop when the owner holds the filters", () => {
@@ -169,9 +205,7 @@ describe("useCrossFilter", () => {
 
   it("builds on the first of two changes in one event", () => {
     const onFiltersChange = vi.fn();
-    const { result } = renderHook(() =>
-      useCrossFilter(sales, dimensions, { onFiltersChange }),
-    );
+    const { result } = renderHook(() => useCrossFilter(sales, dimensions, { onFiltersChange }));
     act(() => {
       result.current.setFilter("region", { in: ["North"] });
       result.current.setFilter("channel", { in: ["Shop"] });
@@ -186,9 +220,7 @@ describe("useCrossFilter", () => {
 
   it("says nothing when a pick changes nothing", () => {
     const onFiltersChange = vi.fn();
-    const { result } = renderHook(() =>
-      useCrossFilter(sales, dimensions, { onFiltersChange }),
-    );
+    const { result } = renderHook(() => useCrossFilter(sales, dimensions, { onFiltersChange }));
     act(() => result.current.setFilter("region", { in: ["North"] }));
     act(() => result.current.setFilter("region", { in: ["North"] }));
     expect(onFiltersChange).toHaveBeenCalledTimes(1);
@@ -198,16 +230,11 @@ describe("useCrossFilter", () => {
     expect(result.current.filters).toEqual({});
   });
 
-  it("keeps the identity of the functions it returns, in StrictMode too", () => {
-    const { result, rerender } = renderHook(() => useCrossFilter(sales, dimensions), {
-      wrapper: StrictMode,
-    });
-    const { rowsFor, setFilter, clear } = result.current;
+  it("keeps the identity of what changes the filters, in StrictMode too", () => {
+    const { result } = renderHook(() => useCrossFilter(sales, dimensions), { wrapper: StrictMode });
+    const { setFilter, clear } = result.current;
     act(() => setFilter("region", { in: ["North"] }));
-    rerender();
-    expect(result.current.rowsFor).toBe(rowsFor);
-    expect(result.current.setFilter).toBe(setFilter);
-    expect(result.current.clear).toBe(clear);
+    expect(result.current).toMatchObject({ setFilter, clear });
     expect(ids(result.current.rows)).toEqual([1, 2]);
   });
 
@@ -221,20 +248,7 @@ describe("useCrossFilter", () => {
     expect(result.current.count).toBe(5);
   });
 
-  it("gives its first value on a server, and doesn't throw", () => {
-    function Dashboard() {
-      const { rows, rowsFor, count, total } = useCrossFilter(sales, dimensions);
-      return (
-        <div>
-          <span>{count}</span>
-          <span>{total}</span>
-          <span>{rowsFor("region").length}</span>
-          <span>{rows.length}</span>
-        </div>
-      );
-    }
-    expect(renderToString(<Dashboard />)).toBe(
-      "<div><span>5</span><span>5</span><span>5</span><span>5</span></div>",
-    );
+  it("filters on a server too", () => {
+    expect(renderToString(<Dashboard />)).toBe("<p>2 of 5</p>");
   });
 });

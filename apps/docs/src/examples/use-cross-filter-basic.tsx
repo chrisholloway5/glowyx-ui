@@ -1,82 +1,34 @@
 "use client";
 
-import { Button, useCrossFilter } from "glowyx-ui";
+import {
+  Button,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+  useCrossFilter,
+} from "glowyx-ui";
 
-interface Sale {
-  id: number;
-  city: string;
-  region: string;
-  channel: string;
-}
-
-const sales: Sale[] = [
+const sales = [
   { id: 1, city: "Lisbon", region: "South", channel: "Shop" },
   { id: 2, city: "Lisbon", region: "South", channel: "Web" },
   { id: 3, city: "Porto", region: "North", channel: "Shop" },
-  { id: 4, city: "Porto", region: "North", channel: "Web" },
-  { id: 5, city: "Faro", region: "South", channel: "Shop" },
-  { id: 6, city: "Braga", region: "North", channel: "Shop" },
-  { id: 7, city: "Aveiro", region: "Centre", channel: "Web" },
+  { id: 4, city: "Braga", region: "North", channel: "Shop" },
+  { id: 5, city: "Faro", region: "South", channel: "Web" },
+  { id: 6, city: "Aveiro", region: "Centre", channel: "Web" },
 ];
+type Sale = (typeof sales)[number];
 
 const dimensions = {
   region: { value: (row: Sale) => row.region },
   channel: { value: (row: Sale) => row.channel },
 };
-
-/** The values a filter of this name picks, or none. */
-function picked(filters: Record<string, unknown>, name: string): readonly (string | number)[] {
-  const filter = filters[name];
-  if (typeof filter !== "object" || filter === null || !("in" in filter)) return [];
-  const list = filter.in;
-  return Array.isArray(list) ? list : [];
-}
-
-function Chart(props: {
-  title: string;
-  name: string;
-  rows: Sale[];
-  value: (row: Sale) => string;
-  chosen: readonly (string | number)[];
-  onPick: (name: string, filter: { in: readonly (string | number)[] } | null) => void;
-}) {
-  const counts = new Map<string, number>();
-  for (const row of props.rows) {
-    const value = props.value(row);
-    counts.set(value, (counts.get(value) ?? 0) + 1);
-  }
-  const most = Math.max(1, ...Array.from(counts.values()));
-
-  return (
-    <div className="rounded-lg border border-border bg-card p-4 text-card-foreground">
-      <h3 className="text-sm font-medium">{props.title}</h3>
-      <ul className="mt-3 flex flex-col gap-2">
-        {Array.from(counts.keys()).map((value) => {
-          const count = counts.get(value) ?? 0;
-          const on = props.chosen.includes(value);
-          return (
-            <li key={value}>
-              <button
-                type="button"
-                aria-pressed={on}
-                onClick={() => props.onPick(props.name, on ? null : { in: [value] })}
-                className="flex w-full items-center gap-2 text-sm"
-              >
-                <span className="w-16 shrink-0 text-left">{value}</span>
-                <span
-                  aria-hidden="true"
-                  className={`h-3 rounded-sm ${on ? "bg-primary" : "bg-muted"}`}
-                  style={{ width: `${Math.round((count / most) * 100)}%` }}
-                />
-                <span className="text-muted-foreground">{count}</span>
-              </button>
-            </li>
-          );
-        })}
-      </ul>
-    </div>
-  );
-}
+const charts = [
+  { name: "region", title: "Region", bars: ["North", "Centre", "South"] },
+  { name: "channel", title: "Channel", bars: ["Shop", "Web"] },
+] as const;
 
 export default function UseCrossFilterBasic() {
   const { rows, rowsFor, filters, setFilter, clear, count, total } = useCrossFilter(
@@ -85,68 +37,76 @@ export default function UseCrossFilterBasic() {
   );
 
   return (
-    <div className="flex w-full max-w-2xl flex-col gap-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <p role="status" aria-live="polite" className="text-muted-foreground text-sm">
-          {count} of {total} rows
+    <div className="flex w-full max-w-xl flex-col gap-4">
+      <div className="flex items-center justify-between gap-2">
+        <p role="status" className="text-muted-foreground text-sm">
+          {count} of {total} sales
         </p>
-        <Button variant="outline" size="sm" onClick={clear} disabled={count === total}>
+        <Button
+          variant="outline"
+          size="sm"
+          disabled={Object.keys(filters).length === 0}
+          focusableWhenDisabled
+          onClick={clear}
+        >
           Clear filters
         </Button>
       </div>
-
       <div className="grid gap-4 sm:grid-cols-2">
-        <Chart
-          title="Region"
-          name="region"
-          rows={rowsFor("region")}
-          value={(row) => row.region}
-          chosen={picked(filters, "region")}
-          onPick={setFilter}
-        />
-        <Chart
-          title="Channel"
-          name="channel"
-          rows={rowsFor("channel")}
-          value={(row) => row.channel}
-          chosen={picked(filters, "channel")}
-          onPick={setFilter}
-        />
+        {charts.map(({ name, title, bars }) => {
+          const filter = filters[name];
+          const picked = filter && "in" in filter ? filter.in : [];
+          return (
+            <fieldset key={name} className="flex flex-col gap-1">
+              <legend className="mb-1 font-medium text-sm">{title}</legend>
+              {bars.map((bar) => {
+                const many = rowsFor(name).filter((row) => row[name] === bar).length;
+                const isPicked = picked.includes(bar);
+                return (
+                  <Button
+                    key={bar}
+                    variant="ghost"
+                    size="sm"
+                    aria-pressed={isPicked}
+                    className="justify-start gap-2 aria-pressed:bg-accent"
+                    onClick={() =>
+                      setFilter(name, {
+                        in: isPicked ? picked.filter((one) => one !== bar) : [...picked, bar],
+                      })
+                    }
+                  >
+                    <span className="w-14 text-start">{bar}</span>
+                    <span
+                      aria-hidden="true"
+                      className="h-3 rounded-sm bg-primary"
+                      style={{ width: `${many * 1.5}rem` }}
+                    />
+                    <span className="text-muted-foreground">{many}</span>
+                  </Button>
+                );
+              })}
+            </fieldset>
+          );
+        })}
       </div>
-
-      <table className="w-full text-sm">
-        <caption className="sr-only">Sales</caption>
-        <thead>
-          <tr>
-            <th scope="col" className="text-left font-medium">
-              City
-            </th>
-            <th scope="col" className="text-left font-medium">
-              Region
-            </th>
-            <th scope="col" className="text-left font-medium">
-              Channel
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.length === 0 ? (
-            <tr>
-              <td colSpan={3} className="text-muted-foreground">
-                No rows match.
-              </td>
-            </tr>
-          ) : (
-            rows.map((row) => (
-              <tr key={row.id}>
-                <td>{row.city}</td>
-                <td>{row.region}</td>
-                <td>{row.channel}</td>
-              </tr>
-            ))
-          )}
-        </tbody>
-      </table>
+      <Table aria-label="Sales">
+        <TableHeader>
+          <TableRow>
+            <TableHead>City</TableHead>
+            <TableHead>Region</TableHead>
+            <TableHead>Channel</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {rows.map((row) => (
+            <TableRow key={row.id}>
+              <TableCell>{row.city}</TableCell>
+              <TableCell>{row.region}</TableCell>
+              <TableCell>{row.channel}</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
     </div>
   );
 }
