@@ -218,8 +218,8 @@ export const LogLine = memo(function LogLine(props: LogLineProps) {
         {(plain.length > fold || hasDetail) && (
           <span
             data-slot="log-viewer-presses"
-            // At the end of a long line nobody would find them.
-            className={cn("flex shrink-0 gap-1", !wrap && "sticky end-1 rounded-sm bg-card")}
+            // At the end of a long line nobody would find them. On a phone they would hide the text.
+            className={cn("flex shrink-0 gap-1", !wrap && "end-1 rounded-sm bg-card sm:sticky")}
           >
             {plain.length > fold && (
               <button

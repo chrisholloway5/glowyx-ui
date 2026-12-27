@@ -981,7 +981,7 @@ describe("while lines come and go", () => {
     });
 
     it("take what the app says for right where lines are the same", () => {
-      const same = ["tick", "tick", "tick", "tock"];
+      const same = ["tick", "tick", "tick", "tick"];
       const { rerender } = render(view(["tick", ...same], props));
       fireEvent.click(details(1));
       rerender(view([...same, "tick"], { ...props, dropped: 1 }));

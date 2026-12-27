@@ -108,15 +108,15 @@ function readFields(line: string): LogEntry | undefined {
   const found = fieldsOf(line);
   if (!found) return undefined;
   /** The first of the keys that can be read, which is taken out. */
-  const take = <T>(keys: string[], read: (value: unknown) => T | undefined) => {
+  function take<T>(keys: string[], read: (value: unknown) => T | undefined): T | undefined {
     for (const key of keys) {
-      const value = read(found[key]);
+      const value = read(found?.[key]);
       if (value === undefined) continue;
-      delete found[key];
+      delete found?.[key];
       return value;
     }
     return undefined;
-  };
+  }
   const message = take(["msg", "message"], text);
   if (message === undefined) return undefined;
   const entry: LogEntry = {

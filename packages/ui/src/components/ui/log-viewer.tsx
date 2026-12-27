@@ -24,6 +24,7 @@ import { useVirtualRows } from "../../hooks/use-virtual-rows.js";
 import { LogViewerContext, type LogViewerState, logLevels } from "../../lib/log-viewer-context.js";
 import { copyMarked, selectAll, useMarked } from "../../lib/log-viewer-copy.js";
 import type { LogEntry, LogLevel } from "../../lib/log-viewer-data.js";
+import { aroundHit, type LogHit, nextHit, reveal, useHits } from "../../lib/log-viewer-hits.js";
 import {
   type LogViewerLabels,
   logWords,
@@ -36,7 +37,6 @@ import {
   useWaiting,
 } from "../../lib/log-viewer-hooks.js";
 import { foldOf, LogLine, lineText, writtenLine } from "../../lib/log-viewer-line.js";
-import { aroundHit, type LogHit, nextHit, reveal, useHits } from "../../lib/log-viewer-search.js";
 import { Button } from "./button.js";
 
 /** Up to here every line stays in the page, so that the browser's own search finds it. */
