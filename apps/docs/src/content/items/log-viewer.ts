@@ -17,7 +17,8 @@ const ownProps: PropDocs<LogViewerOwnProps> = {
   },
   onFollowChange: {
     type: "(follow: boolean) => void",
-    description: "Runs when the reader scrolls away or comes back, and on Pause and Follow.",
+    description:
+      "Runs when the reader scrolls away, opens a line or comes back, and on Pause and Follow.",
   },
   levels: {
     type: '("debug" | "info" | "warn" | "error")[]',
@@ -27,7 +28,8 @@ const ownProps: PropDocs<LogViewerOwnProps> = {
   search: { type: "string", description: "What is searched for, when you control it." },
   onSearchChange: { type: "(search: string) => void", description: "Runs when it changes." },
   showTime: { type: "boolean", default: "true", description: "Shows the time of each line." },
-  wrap: { type: "boolean", default: "false", description: "Wraps long lines." },
+  wrap: { type: "boolean", description: "Whether long lines wrap, when you control it." },
+  defaultWrap: { type: "boolean", default: "false", description: "Whether they wrap at first." },
   onWrapChange: { type: "(wrap: boolean) => void", description: "Runs when the toolbar turns it." },
   ansi: {
     type: "boolean",
@@ -88,12 +90,17 @@ export default {
     {
       id: "parsing",
       title: "Lines as text",
-      text: "`parseLogLine` reads a time, a level and a source at the start of a line, and JSON and logfmt with a message. What it doesn't know stays in the text. For other forms make the entries yourself.",
+      text: "`parseLogLine` reads a time, a level and a source at the start of a line, and JSON and logfmt with a message, behind which their other fields stand. What it doesn't know stays in the text. A time without a zone counts as the reader's. For other forms make the entries yourself.",
+    },
+    {
+      id: "reading",
+      title: "While somebody reads",
+      text: "The log follows its end until the reader scrolls up, opens a line or goes to a hit. While text is marked it holds still too, and says how many lines wait. A copy has each line as one line of text, also those that aren't in the page and what is folded away. A line shows its time without the day: the whole moment is its title, and stands in the download.",
     },
     {
       id: "long",
       title: "Long logs",
-      text: "Above 500 lines only those near the view are in the page, so the browser's own search finds only those. Use the search of the toolbar for the whole log.",
+      text: "Above 500 lines only those near the view are in the page, so the browser's own search finds only those. Use the search of the toolbar for the whole log: it counts up to 100 hits in one line. Only lines that changed are drawn again, as long as `labels` stays the same object.",
     },
   ],
   props: [
@@ -114,9 +121,10 @@ export default {
     { keys: "Tab", action: "Through the toolbar to the log, then to the buttons of its lines." },
     { keys: "Up / Down / Page Up / Home", action: "Scroll the log. Going up stops following." },
     { keys: "End", action: "Goes to the newest line and follows again." },
+    { keys: "Ctrl or Cmd + A", action: "Marks the whole log, and not the page round it." },
     { keys: "Enter in the search", action: "The next hit. With Shift the one before." },
   ],
   accessibility:
-    "A region with your label that takes focus. It is not a live log, which would read every line: with `live` only new errors are said, at most once in five seconds. Levels are words in each line. The count of hits is said once.",
+    "A region with your label that takes focus. It is not a live log, which would read every line: with `live` only new errors are said, at most once in five seconds. Levels are words in each line. The count of hits is said once, and each step says the line of its hit.",
   motion: "Going to a hit or to the end happens at once.",
 } as const satisfies Item;

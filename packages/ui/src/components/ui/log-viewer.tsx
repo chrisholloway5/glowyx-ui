@@ -5,6 +5,7 @@ import {
   type FocusEvent,
   type ForwardedRef,
   forwardRef,
+  type KeyboardEvent,
   type ReactNode,
   useEffect,
   useMemo,
@@ -12,7 +13,6 @@ import {
   useState,
 } from "react";
 import { useAnnounce } from "../../hooks/use-announce.js";
-import { useAsyncAction } from "../../hooks/use-async-action.js";
 import { useControllableState } from "../../hooks/use-controllable-state.js";
 import { useDateSettings } from "../../hooks/use-date-settings.js";
 import { useFocusHandover } from "../../hooks/use-focus-handover.js";
@@ -21,8 +21,8 @@ import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { useVirtualRows } from "../../hooks/use-virtual-rows.js";
-import { findText, type TextRange } from "../../lib/find-text.js";
 import { LogViewerContext, type LogViewerState, logLevels } from "../../lib/log-viewer-context.js";
+import { copyMarked, selectAll, useMarked } from "../../lib/log-viewer-copy.js";
 import type { LogEntry, LogLevel } from "../../lib/log-viewer-data.js";
 import {
   type LogViewerLabels,
@@ -30,9 +30,13 @@ import {
   useEntries,
   useErrorSpeech,
   useFollowing,
-  useSelecting,
+  useLogClock,
+  useOlder,
+  useUnfolded,
+  useWaiting,
 } from "../../lib/log-viewer-hooks.js";
-import { type LineWords, LogLine, lineText } from "../../lib/log-viewer-line.js";
+import { foldOf, LogLine, lineText, writtenLine } from "../../lib/log-viewer-line.js";
+import { aroundHit, type LogHit, nextHit, reveal, useHits } from "../../lib/log-viewer-search.js";
 import { Button } from "./button.js";
 
 /** Up to here every line stays in the page, so that the browser's own search finds it. */
@@ -59,8 +63,10 @@ export interface LogViewerOwnProps {
   onSearchChange?: ((search: string) => void) | undefined;
   /** Shows the time of each line. Default `true`. */
   showTime?: boolean | undefined;
-  /** Wraps long lines, at first or when you change it. Default `false`. */
+  /** Whether long lines wrap, when you control it. */
   wrap?: boolean | undefined;
+  /** Whether they wrap at first. Default `false`. */
+  defaultWrap?: boolean | undefined;
   /** Runs when wrapping is turned on or off. */
   onWrapChange?: ((wrap: boolean) => void) | undefined;
   /** Draws the colours and links of terminal codes. Default `true`. */
@@ -93,13 +99,6 @@ export type { LogViewerLabels };
 
 export type LogViewerProps = LogViewerOwnProps & Omit<PartProps<"div">, keyof LogViewerOwnProps>;
 
-interface Hit {
-  id: string;
-  /** The line's place among those shown, and the hit's place in the line. */
-  row: number;
-  n: number;
-}
-
 /**
  * Reads long and live logs: follows the end until the reader scrolls up, filters by level and searches.
  * It fetches nothing.
@@ -117,6 +116,7 @@ export const LogViewer = forwardRef<HTMLElement, LogViewerProps>(function LogVie
     onSearchChange,
     showTime = true,
     wrap: wrapProp,
+    defaultWrap = false,
     onWrapChange,
     ansi = true,
     height = "24rem",
@@ -134,7 +134,7 @@ export const LogViewer = forwardRef<HTMLElement, LogViewerProps>(function LogVie
   },
   ref,
 ) {
-  const labels = { ...logWords, ...own };
+  const labels = useMemo(() => ({ ...logWords, ...own }), [own]);
   const { locale, timeZone } = useDateSettings({ locale: ownLocale, timeZone: ownZone });
   const [follow, setFollow] = useControllableState<boolean>({
     value: followProp,
@@ -154,56 +154,31 @@ export const LogViewer = forwardRef<HTMLElement, LogViewerProps>(function LogVie
     onValueChange: onSearchChange,
     name: "search",
   });
-  const [wrap, setWrap] = useState(wrapProp ?? false);
-  const [lastWrap, setLastWrap] = useState(wrapProp);
-  if (wrapProp !== lastWrap) {
-    setLastWrap(wrapProp);
-    setWrap(wrapProp ?? false);
-  }
+  const [wrap, setWrap] = useControllableState<boolean>({
+    value: wrapProp,
+    defaultValue: defaultWrap,
+    onValueChange: onWrapChange,
+    name: "wrap",
+  });
 
   const entries = useEntries(given, dropped);
-  const shown = useMemo(
-    () =>
-      levels.length === logLevels.length
-        ? entries
-        : entries.filter((entry) => !entry.level || levels.includes(entry.level)),
-    [entries, levels],
-  );
+  const all = levels.length === logLevels.length;
+  const isShown = ({ level }: LogEntry) => all || !level || levels.includes(level);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: isShown reads nothing but the levels
+  const shown = useMemo(() => (all ? entries : entries.filter(isShown)), [entries, levels]);
   const count = shown.length;
   const hidden = entries.length - count;
+  const { hits, current, rangesOf, standOn } = useHits(shown, query);
+  const stood = hits[current];
+  const total = hits.length;
 
-  // ---- Search: each line is gone through once for a query.
-  const found = useMemo(() => ({ query, lines: new WeakMap<LogEntry, TextRange[]>() }), [query]);
-  const rangesOf = (entry: LogEntry) => {
-    let ranges = found.lines.get(entry);
-    if (!ranges) {
-      ranges = found.query
-        ? findText(lineText(entry).plain, found.query, { terms: "phrase", limit: 100 })
-        : [];
-      found.lines.set(entry, ranges);
-    }
-    return ranges;
-  };
-  // biome-ignore lint/correctness/useExhaustiveDependencies: rangesOf reads found
-  const hits = useMemo(() => {
-    const all: Hit[] = [];
-    if (found.query) {
-      shown.forEach((entry, row) => {
-        for (const n of rangesOf(entry).keys()) all.push({ id: entry.id, row, n });
-      });
-    }
-    return all;
-    // eslint-disable-next-line -- rangesOf reads nothing but `found`, which is listed
-  }, [shown, found]);
-  const [stood, setStood] = useState<{ id: string; n: number; query: string } | null>(null);
-  const current =
-    stood?.query === query ? hits.findIndex((hit) => hit.id === stood.id && hit.n === stood.n) : -1;
-
-  // ---- The box.
+  // ---- The box. It holds still while the reader is somewhere else, and while text is marked.
   const box = useRef<HTMLElement>(null);
-  const selecting = useSelecting(box);
-  const [focused, setFocused] = useState<string | null>(null);
-  const keep = focused === null ? [] : [shown.findIndex((entry) => entry.id === focused)];
+  const items = useRef<ReturnType<typeof useVirtualRows>["items"]>([]);
+  const marked = useMarked(box, items);
+  const holds = marked?.isEmpty === false;
+  const follows = follow && !holds;
+  const [focused, setFocused] = useState<string>();
   const rows = useVirtualRows({
     count,
     getKey: (row) => shown[row]?.id ?? row,
@@ -211,86 +186,80 @@ export const LogViewer = forwardRef<HTMLElement, LogViewerProps>(function LogVie
     scroller: box,
     overscan: count <= FEW ? Number.POSITIVE_INFINITY : 10,
     initialCount: count <= FEW ? Number.POSITIVE_INFINITY : 40,
-    keep: keep.filter((row) => row >= 0),
-    anchor: follow && !selecting ? "end" : "start",
+    // The line with the focus, and those at the ends of what is marked: gone from the page, both would be lost.
+    keep: [focused, marked?.from, marked?.to]
+      .map((id) => (id === undefined ? -1 : shown.findIndex((entry) => entry.id === id)))
+      .filter((row) => row >= 0),
+    anchor: follows ? "end" : "start",
+  });
+  useIsomorphicLayoutEffect(() => {
+    items.current = rows.items;
   });
 
   const lastId = shown[count - 1]?.id;
-  const toEnd = useStableCallback(() => {
+  const goToEnd = useStableCallback(() => {
     if (count > 0) rows.scrollToIndex(count - 1, { align: "end" });
   });
   useIsomorphicLayoutEffect(() => {
-    if (follow && !selecting && lastId !== undefined) toEnd();
-  }, [follow, selecting, lastId, toEnd]);
-
-  const handlers = useFollowing(setFollow, toEnd);
+    if (follows && lastId !== undefined) goToEnd();
+  }, [follows, lastId, goToEnd]);
+  /** Follows from now on, also when text is marked, which would hold the box still. */
+  const followEnd = () => {
+    if (holds) box.current?.ownerDocument.getSelection()?.removeAllRanges();
+    setFollow(true);
+    goToEnd();
+  };
+  const { goes, handlers } = useFollowing(setFollow, followEnd);
+  const waiting = useWaiting(entries, isShown, !follows);
 
   // A line that the buffer drops, or the button for older ones, may go with the focus on it.
   const root = useRef<HTMLElement>(null);
   useFocusHandover(root, rows.items, () => box.current);
   const rootRef = useMergedRefs(ref as ForwardedRef<HTMLElement>, root);
 
-  // ---- What has come since the reader left.
-  const [mark, setMark] = useState<string | null>(null);
-  if (follow && mark !== null) setMark(null);
-  if (!follow && mark === null && lastId !== undefined) setMark(lastId);
-  let waiting = 0;
-  if (!follow && mark !== null) {
-    let row = count - 1;
-    while (row >= 0 && shown[row]?.id !== mark) row -= 1;
-    waiting = row < 0 ? count : count - 1 - row;
-  }
-
   // ---- Saying: hits once, and errors calmly.
-  const number = new Intl.NumberFormat(locale);
+  const number = useMemo(() => new Intl.NumberFormat(locale), [locale]);
   const { announce, region } = useAnnounce({ delay: 500 });
-  const total = hits.length;
   const told = useRef(query);
   useEffect(() => {
     if (told.current === query) return;
     told.current = query;
     if (query) announce(total ? `${labels.search}: ${number.format(total)}` : labels.noHits);
   });
+  const errors = useErrorSpeech(entries, live, labels.errors);
+  const older = useOlder(entries, onLoadOlder, (added) =>
+    announce(labels.olderLoaded(number.format(added), added)),
+  );
 
-  useErrorSpeech(entries, live, (count, last) => announce(labels.errors(count, last)));
+  const show = useStableCallback((entry: LogEntry) => {
+    rows.scrollToIndex(shown.indexOf(entry), { align: "nearest" });
+  });
+  const { open, onToggle } = useUnfolded((entry) => {
+    // What somebody opens to read mustn't be pushed away by the next line, nor open below the box.
+    goes();
+    setFollow(false);
+    requestAnimationFrame(() => show(entry));
+  });
 
   // ---- Going from hit to hit.
   const step = (by: 1 | -1) => {
-    if (!total) return;
-    // From the end of the log at first, where the newest lines are.
-    const next = current < 0 ? (by > 0 ? 0 : total - 1) : (current + by + total) % total;
-    const hit = hits[next] as Hit;
-    setStood({ id: hit.id, n: hit.n, query });
+    if (!total || !box.current) return;
+    const next = nextHit(hits, current, by, box.current, rows.items);
+    const hit = hits[next] as LogHit;
+    const entry = shown[hit.row] as LogEntry;
+    const range = rangesOf(entry)[hit.n];
+    const { plain } = lineText(entry);
+    goes();
+    standOn(hit);
     setFollow(false);
+    if (range && range.end > foldOf(plain)) onToggle(entry, "text", true);
     rows.scrollToIndex(hit.row, { align: "center" });
-    announce(labels.hits(number.format(next + 1), number.format(total)));
+    reveal(box);
+    const place = labels.hits(number.format(next + 1), number.format(total));
+    announce(range ? `${place}: ${aroundHit(plain, range)}` : place);
   };
 
-  const [open, setOpen] = useState<ReadonlySet<string>>(new Set());
-  const toggle = (key: string, on: boolean) =>
-    setOpen((was) => {
-      const set = new Set(was);
-      if (on) set.add(key);
-      else set.delete(key);
-      return set;
-    });
-  const older = useAsyncAction(async () => onLoadOlder?.());
-
-  const clock = useMemo(
-    () =>
-      showTime
-        ? new Intl.DateTimeFormat(locale, {
-            timeZone,
-            hour: "2-digit",
-            minute: "2-digit",
-            second: "2-digit",
-            fractionalSecondDigits: 3,
-            hourCycle: "h23",
-          })
-        : undefined,
-    [showTime, locale, timeZone],
-  );
-  const lineWords: LineWords = labels;
+  const clock = useLogClock(showTime, locale, timeZone);
 
   const state: LogViewerState = {
     lines: entries,
@@ -302,12 +271,9 @@ export const LogViewer = forwardRef<HTMLElement, LogViewerProps>(function LogVie
     levels,
     setLevels: (next) => setLevels(next),
     wrap,
-    setWrap: (next) => {
-      setWrap(next);
-      onWrapChange?.(next);
-    },
+    setWrap: (next) => setWrap(next),
     follow,
-    setFollow,
+    setFollow: (next) => (next ? followEnd() : setFollow(false)),
     levelName: labels.level,
     number,
     labels,
@@ -334,17 +300,12 @@ export const LogViewer = forwardRef<HTMLElement, LogViewerProps>(function LogVie
           )}
           {onLoadOlder && (
             <div data-slot="log-viewer-older-row" className="flex flex-wrap items-center gap-2">
-              <Button
-                variant="outline"
-                size="sm"
-                loading={older.pending}
-                onClick={() => void older.run()}
-              >
+              <Button variant="outline" size="sm" loading={older.pending} onClick={older.run}>
                 {labels.older}
               </Button>
-              {older.error !== null && (
+              {older.failed && (
                 <p
-                  data-slot="log-viewer-dropped"
+                  data-slot="log-viewer-older-failed"
                   role="alert"
                   className="m-0 font-medium text-destructive text-xs"
                 >
@@ -360,21 +321,42 @@ export const LogViewer = forwardRef<HTMLElement, LogViewerProps>(function LogVie
             tabIndex={0}
             data-slot="log-viewer-box"
             data-wrap={wrap ? "" : undefined}
+            // A log reads from left to right on every page, and its lines begin below each other.
+            dir="ltr"
             style={{ height }}
             className={cn(
               "isolate min-w-0 overflow-auto overscroll-contain rounded-md border border-border bg-card py-1 font-mono text-card-foreground focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring [scrollbar-color:var(--input)_transparent]",
               size === "sm" ? "text-xs leading-5" : "text-[0.8125rem] leading-5",
             )}
             {...handlers}
+            onKeyDown={(event: KeyboardEvent<HTMLElement>) => {
+              handlers.onKeyDown(event);
+              selectAll(event);
+            }}
+            onCopy={(event) =>
+              copyMarked(event, {
+                items: rows.items,
+                count,
+                lineAt: (row) => writtenLine(shown[row] as LogEntry, clock, labels),
+                textAt: (row) => lineText(shown[row] as LogEntry).plain,
+              })
+            }
             onFocus={(event: FocusEvent<HTMLElement>) => {
-              if (event.target === event.currentTarget) setFocused(null);
+              if (event.target === event.currentTarget) setFocused(undefined);
             }}
             onBlur={(event) => {
-              if (!event.currentTarget.contains(event.relatedTarget)) setFocused(null);
+              const { currentTarget, relatedTarget, target } = event;
+              // Another window came in front, and the focus will be back here.
+              if (target === target.ownerDocument.activeElement) return;
+              if (!currentTarget.contains(relatedTarget)) setFocused(undefined);
             }}
           >
             {count === 0 ? (
-              <p data-slot="log-viewer-empty" className={cn(note, "p-4 text-center font-sans")}>
+              <p
+                dir="auto"
+                data-slot="log-viewer-empty"
+                className={cn(note, "p-4 text-center font-sans")}
+              >
                 {entries.length === 0 ? labels.empty : labels.allHidden}
               </p>
             ) : (
@@ -394,19 +376,17 @@ export const LogViewer = forwardRef<HTMLElement, LogViewerProps>(function LogVie
                       <LogLine
                         entry={entry}
                         hits={rangesOf(entry)}
-                        current={
-                          current >= 0 && hits[current]?.id === entry.id ? (stood?.n ?? -1) : -1
-                        }
+                        current={stood?.id === entry.id ? stood.n : -1}
                         clock={clock}
                         number={number}
                         wrap={wrap}
                         ansi={ansi}
-                        open={open.has(entry.id)}
-                        onOpen={(next) => toggle(entry.id, next)}
-                        detailed={open.has(`details of ${entry.id}`)}
-                        onDetail={(next) => toggle(`details of ${entry.id}`, next)}
-                        detail={renderDetail}
-                        words={lineWords}
+                        open={open.has(`text ${entry.id}`)}
+                        detailed={open.has(`details ${entry.id}`)}
+                        onToggle={onToggle}
+                        hasDetail={renderDetail !== undefined}
+                        detail={open.has(`details ${entry.id}`) ? renderDetail : undefined}
+                        words={labels}
                       />
                     </div>
                   );
@@ -420,7 +400,7 @@ export const LogViewer = forwardRef<HTMLElement, LogViewerProps>(function LogVie
                 {labels.hidden(number.format(hidden), hidden)}
               </p>
             )}
-            {!follow && (live || waiting > 0) && (
+            {!follows && (live || waiting > 0) && (
               <p data-slot="log-viewer-paused" className={note}>
                 {labels.paused(number.format(waiting), waiting)}
               </p>
@@ -431,8 +411,7 @@ export const LogViewer = forwardRef<HTMLElement, LogViewerProps>(function LogVie
                 size="sm"
                 className="ms-auto"
                 onClick={() => {
-                  setFollow(true);
-                  toEnd();
+                  followEnd();
                   // The button goes, and the focus goes to what it showed.
                   box.current?.focus({ preventScroll: true });
                 }}
@@ -442,6 +421,7 @@ export const LogViewer = forwardRef<HTMLElement, LogViewerProps>(function LogVie
             )}
           </div>
           {region}
+          {errors}
         </LogViewerContext.Provider>
       ),
     },

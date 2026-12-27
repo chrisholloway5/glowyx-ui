@@ -6,7 +6,7 @@ import { afterEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { passTime } from "../../../test/pass-time.js";
 import { type LogEntry, parseLogLine, useLogBuffer } from "../../lib/log-viewer-data.js";
-import { LogViewer } from "./log-viewer.js";
+import { LogViewer, type LogViewerProps } from "./log-viewer.js";
 import { LogToolbar } from "./log-viewer-toolbar.js";
 
 const entry = (id: number, text: string, level: LogEntry["level"] = "info"): LogEntry => ({
@@ -26,6 +26,8 @@ const drawn = () =>
   [...document.querySelectorAll("[data-slot=log-viewer-text]")].map((node) => node.textContent);
 const said = () =>
   [...document.querySelectorAll("[role=status]")].map((node) => node.textContent).join("");
+
+const paused = () => !document.querySelector("[data-follow]");
 
 /** jsdom lays nothing out, so the box's sizes are given to it. */
 function sizes(element: HTMLElement, scrollTop: number) {
@@ -460,7 +462,6 @@ it("hydrates for a German reader without a difference", async () => {
 
 describe("what the reader does", () => {
   const scrolls = (element: HTMLElement) => vi.mocked(element.scrollTo);
-  const paused = () => !document.querySelector("[data-follow]");
 
   it("tells the reader's scrolling from the box's own", () => {
     const onFollowChange = vi.fn();
@@ -630,11 +631,31 @@ describe("what the reader does", () => {
     expect(document.querySelector("[data-slot=log-viewer-hits]")).toHaveTextContent("2 of 2");
   });
 
-  it("follows the wrap prop and marks its states on the elements", () => {
-    const { container, rerender } = render(<LogViewer label="Server" lines={three} />);
-    expect(box()).not.toHaveAttribute("data-wrap");
-    rerender(<LogViewer label="Server" lines={three} wrap size="sm" surface="dark" />);
+  it("wraps by the toolbar, or as the app says", () => {
+    const onWrapChange = vi.fn();
+    const { unmount } = render(
+      <LogViewer label="Server" lines={three} defaultWrap onWrapChange={onWrapChange}>
+        <LogToolbar />
+      </LogViewer>,
+    );
     expect(box()).toHaveAttribute("data-wrap");
+    fireEvent.click(screen.getByRole("button", { name: "Wrap lines" }));
+    expect(box()).not.toHaveAttribute("data-wrap");
+    expect(onWrapChange).toHaveBeenLastCalledWith(false);
+    unmount();
+    render(
+      <LogViewer label="Server" lines={three} wrap={false}>
+        <LogToolbar />
+      </LogViewer>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Wrap lines" }));
+    expect(box()).not.toHaveAttribute("data-wrap");
+  });
+
+  it("marks its states on the elements", () => {
+    const { container, rerender } = render(
+      <LogViewer label="Server" lines={three} size="sm" surface="dark" />,
+    );
     const root = container.firstElementChild;
     expect(root).toHaveAttribute("data-size", "sm");
     expect(root).toHaveAttribute("data-surface", "dark");
@@ -681,6 +702,10 @@ describe("what the reader does", () => {
     act(() => press.focus());
     goTo(9000);
     expect(press).toBeInTheDocument();
+    // Another window comes in front: the browser says blur, but the button stays the active element.
+    fireEvent.blur(press);
+    goTo(9500);
+    expect(press).toHaveFocus();
     act(() => box().focus());
     goTo(12_000);
     expect(press).not.toBeInTheDocument();
@@ -715,5 +740,383 @@ describe("what the reader does", () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     expect(() => render(<LogToolbar />)).toThrow("inside a LogViewer");
     vi.restoreAllMocks();
+  });
+});
+
+describe("while lines come and go", () => {
+  const view = (lines: (LogEntry | string)[], props: Partial<LogViewerProps> = {}) => (
+    <LogViewer label="Server" lines={lines} locale="en-US" timeZone="UTC" {...props}>
+      <LogToolbar />
+    </LogViewer>
+  );
+  const field = () => screen.getByRole("searchbox");
+  const details = (at: number) =>
+    screen.getAllByRole("button", { name: "Details" })[at] as HTMLElement;
+  /** Everything that is said in the next seconds. */
+  const heard = async (seconds: number) => {
+    const all = new Set<string>();
+    for (let n = 0; n < seconds * 10; n += 1) {
+      await passTime(100);
+      all.add(said());
+    }
+    return [...all].join("|");
+  };
+
+  it("draws only the line that came, and only the lines that a search changes", () => {
+    const draws: string[] = [];
+    const labels = { level: (level: string) => `${draws.push(level)}` };
+    const many = Array.from({ length: 400 }, (_, n) => entry(n, `line ${n}.`));
+    const { rerender } = render(view(many, { labels }));
+    draws.length = 0;
+    rerender(view([...many, entry(400, "new")], { labels }));
+    // The line, and its level once more in the toolbar.
+    expect(draws.length).toBeLessThan(10);
+    draws.length = 0;
+    fireEvent.change(field(), { target: { value: "line 7." } });
+    expect(draws.length).toBeLessThan(10);
+  });
+
+  it("doesn't take lines for new because the last one seen is filtered away", () => {
+    const { rerender } = render(view(three, { follow: false }));
+    rerender(view(three, { follow: false, levels: ["debug", "info", "warn"] }));
+    expect(screen.queryByRole("button", { name: /new line/ })).toBeNull();
+    // And counts only those that would be seen.
+    const more = [...three, entry(4, "a"), entry(5, "b", "error")];
+    rerender(view(more, { follow: false, levels: ["debug", "info", "warn"] }));
+    expect(screen.getByRole("button", { name: "1 new line" })).toBeInTheDocument();
+  });
+
+  it("lets go when a line is opened, so that it isn't pushed away", () => {
+    render(view(three, { renderDetail: () => "more" }));
+    fireEvent.click(details(2));
+    expect(paused()).toBe(true);
+    fireEvent.click(screen.getByRole("button", { name: "Follow" }));
+    fireEvent.click(details(2));
+    expect(paused()).toBe(false);
+  });
+
+  it("lets go of the end by a scrollbar that is held, and by keys in a line", async () => {
+    vi.useFakeTimers();
+    render(view(three, { renderDetail: () => "more" }));
+    const scroll = (top: number, height: number) => {
+      sizes(box(), top);
+      Object.defineProperty(box(), "scrollHeight", { configurable: true, value: height });
+      fireEvent.scroll(box());
+    };
+    scroll(800, 1000);
+    fireEvent.pointerDown(box());
+    await passTime(2000);
+    // In a fast log it goes down even so, only slower than the end does.
+    scroll(810, 1100);
+    expect(paused()).toBe(true);
+    fireEvent.pointerUp(document.body);
+    fireEvent.click(screen.getByRole("button", { name: "Follow" }));
+    await passTime(2000);
+    scroll(790, 1200);
+    expect(paused()).toBe(false);
+    fireEvent.keyDown(details(0), { key: "PageUp" });
+    scroll(700, 1300);
+    expect(paused()).toBe(true);
+  });
+
+  it("stays at a hit near the end, and doesn't take going there for the reader's scrolling", () => {
+    render(view(three, { defaultFollow: false }));
+    sizes(box(), 100);
+    fireEvent.scroll(box());
+    fireEvent.change(field(), { target: { value: "gone" } });
+    fireEvent.keyDown(field(), { key: "Enter" });
+    box().scrollTop = 800;
+    fireEvent.scroll(box());
+    expect(paused()).toBe(true);
+    // The reader's own scrolling to the end counts again.
+    fireEvent.wheel(box(), { deltaY: 10 });
+    box().scrollTop = 801;
+    fireEvent.scroll(box());
+    expect(paused()).toBe(false);
+  });
+
+  it("folds a line again though the hit in it is stood on", () => {
+    render(view([entry(1, "Error: no\n  at needle"), entry(2, "needle")]));
+    fireEvent.change(field(), { target: { value: "needle" } });
+    fireEvent.keyDown(field(), { key: "Enter" });
+    expect(drawn()[0]).toBe("Error: no\n  at needle");
+    // What was opened on the way stays open, or the lines would jump at every step.
+    fireEvent.keyDown(field(), { key: "Enter" });
+    expect(drawn()[0]).toBe("Error: no\n  at needle");
+    fireEvent.keyDown(field(), { key: "Enter" });
+    fireEvent.click(screen.getByRole("button", { name: "Show less" }));
+    expect(drawn()[0]).toBe("Error: no…");
+  });
+
+  it("begins the search with what the reader sees, and goes round", () => {
+    const at = (top: number) => new DOMRect(0, top, 300, 24);
+    render(view(["hit 0", "hit 1", "no", "hit 3", "hit 4"], { defaultFollow: false }));
+    vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (
+      this: Element,
+    ) {
+      if (this === box()) return new DOMRect(0, 0, 300, 48);
+      // The third and the fourth line are in view.
+      const row = [...(box().firstElementChild?.children ?? [])].indexOf(this);
+      return at(row < 0 ? 0 : (row - 2) * 24);
+    });
+    const hits = () => document.querySelector("[data-slot=log-viewer-hits]")?.textContent;
+    fireEvent.change(field(), { target: { value: "hit" } });
+    fireEvent.keyDown(field(), { key: "Enter" });
+    expect(hits()).toBe("3 of 4");
+    fireEvent.keyDown(field(), { key: "Enter" });
+    fireEvent.keyDown(field(), { key: "Enter" });
+    expect(hits()).toBe("1 of 4");
+    // A new search, backwards.
+    fireEvent.change(field(), { target: { value: "hit " } });
+    fireEvent.keyDown(field(), { key: "Enter", shiftKey: true });
+    expect(hits()).toBe("3 of 4");
+    fireEvent.change(field(), { target: { value: "hit 0" } });
+    fireEvent.keyDown(field(), { key: "Enter" });
+    expect(hits()).toBe("1 of 1");
+    fireEvent.change(field(), { target: { value: "hit 4" } });
+    fireEvent.keyDown(field(), { key: "Enter", shiftKey: true });
+    expect(hits()).toBe("1 of 1");
+  });
+
+  it("brings the hit itself into view, and not only its line", async () => {
+    vi.useFakeTimers();
+    const scrollIntoView = vi.fn();
+    Element.prototype.scrollIntoView = scrollIntoView;
+    onTestFinished(() => void Reflect.deleteProperty(Element.prototype, "scrollIntoView"));
+    render(view([`${"x".repeat(1500)} needle`]));
+    fireEvent.change(field(), { target: { value: "needle" } });
+    fireEvent.keyDown(field(), { key: "Enter" });
+    await passTime(500);
+    expect(scrollIntoView.mock.contexts[0]).toBe(document.querySelector("mark"));
+    expect(scrollIntoView).toHaveBeenCalledWith(
+      expect.objectContaining({ block: "nearest", inline: "nearest" }),
+    );
+    // And then leaves the reader alone.
+    scrollIntoView.mockClear();
+    await passTime(2000);
+    expect(scrollIntoView).not.toHaveBeenCalled();
+  });
+
+  it("says the line round a hit, short", async () => {
+    vi.useFakeTimers();
+    render(view(["first", `one\n${"x".repeat(300)} needle ${"y".repeat(300)}\nthree`]));
+    fireEvent.change(field(), { target: { value: "needle" } });
+    fireEvent.keyDown(field(), { key: "Enter" });
+    await passTime(600);
+    expect(said()).toMatch(/^1 of 1: x+ needle y+$/);
+    expect(said().length).toBeLessThan(220);
+    fireEvent.change(field(), { target: { value: "first" } });
+    fireEvent.keyDown(field(), { key: "Enter" });
+    await passTime(600);
+    expect(said()).toBe("1 of 1: first");
+  });
+
+  it("says an error though a search is said at the same time", async () => {
+    vi.useFakeTimers();
+    const { rerender } = render(view(three, { live: true }));
+    rerender(view([...three, entry(4, "boom", "error")], { live: true }));
+    await passTime(100);
+    fireEvent.change(field(), { target: { value: "disk" } });
+    const all = await heard(2);
+    expect(all).toContain("Error: boom");
+    expect(all).toContain("Search the log: 2");
+  });
+
+  it("says no error any more once it isn't live, nor counts it later", async () => {
+    vi.useFakeTimers();
+    const lines = [...three, entry(4, "boom", "error")];
+    const { rerender } = render(view(three, { live: true }));
+    rerender(view(lines, { live: true }));
+    await passTime(700);
+    const more = [...lines, entry(5, "bang", "error")];
+    rerender(view(more, { live: true }));
+    rerender(view(more));
+    expect(await heard(8)).not.toContain("bang");
+    rerender(view(more, { live: true }));
+    rerender(view([...more, entry(6, "crash", "error")], { live: true }));
+    expect(await heard(2)).toContain("Error: crash");
+  });
+
+  it("says how many older lines have come, and only after they were asked for", async () => {
+    vi.useFakeTimers();
+    const older = [entry(-1, "a"), entry(0, "b")];
+    const props = { onLoadOlder: () => {} };
+    const { rerender } = render(view(three, props));
+    rerender(view([entry(0, "b"), ...three], props));
+    expect(await heard(1)).not.toContain("loaded");
+    rerender(view(three, props));
+    fireEvent.click(screen.getByRole("button", { name: "Load older lines" }));
+    // A new line comes first.
+    rerender(view([...three, entry(4, "new")], props));
+    rerender(view([...older, ...three, entry(4, "new")], props));
+    expect(await heard(1)).toContain("2 older lines loaded");
+    rerender(view([entry(-2, "z"), ...older, ...three], props));
+    expect(await heard(6)).not.toContain("1 older");
+  });
+
+  describe("lines as text", () => {
+    const props = { renderDetail: (line: LogEntry) => `of ${line.text}` };
+    const opened = () =>
+      [...document.querySelectorAll("[data-slot=log-viewer-detail]")].map((one) => one.textContent);
+
+    it.each<[string, string[], number]>([
+      ["older ones come in front", ["a", "b", "c", "d"], 0],
+      ["older ones are dropped, which the app says", ["d", "e"], 1],
+      ["older ones are dropped, which it doesn't say", ["d", "e"], 0],
+      ["new ones come", ["c", "d", "e"], 0],
+    ])("keep what is open when %s", (_, lines, dropped) => {
+      const { rerender } = render(view(["c", "d"], props));
+      fireEvent.click(details(1));
+      expect(opened()).toEqual(["of d"]);
+      rerender(view(lines, { ...props, dropped }));
+      expect(opened()).toEqual(["of d"]);
+    });
+
+    it("open nothing when another log comes", () => {
+      const { rerender } = render(view(["c", "d"], props));
+      fireEvent.click(details(1));
+      rerender(view(["x", "y", "z"], props));
+      expect(drawn()).toEqual(["x", "y", "z"]);
+      expect(opened()).toEqual([]);
+    });
+
+    it("take what the app says for right where lines are the same", () => {
+      const same = ["tick", "tick", "tick", "tock"];
+      const { rerender } = render(view(["tick", ...same], props));
+      fireEvent.click(details(1));
+      rerender(view([...same, "tick"], { ...props, dropped: 1 }));
+      expect(opened()).toEqual(["of tick"]);
+      expect(details(0)).toHaveAttribute("aria-expanded", "true");
+    });
+
+    it("are read once", () => {
+      const labels = { level: vi.fn((level: string) => level) };
+      const lines = Array.from({ length: 300 }, (_, n) => `INFO line ${n}`);
+      const { rerender } = render(view(lines, { labels }));
+      labels.level.mockClear();
+      rerender(view([...lines.slice(5), "INFO new"], { labels, dropped: 5 }));
+      expect(labels.level.mock.calls.length).toBeLessThan(10);
+    });
+  });
+
+  it("takes a line of 100,000 breaks at once", () => {
+    const from = performance.now();
+    render(view([`${"\n".repeat(100_000)}x`, `y${"\n".repeat(100_000)}`]));
+    expect(performance.now() - from).toBeLessThan(2000);
+    expect(drawn()[1]).toBe("y");
+  });
+});
+
+describe("marking and copying", () => {
+  const lines: LogEntry[] = [
+    { ...entry(1, "one"), source: "web" },
+    { id: "2", text: "two" },
+    entry(3, "Error: no\n  at a\n  at b", "error"),
+    entry(4, "four"),
+  ];
+  const texts = () => document.querySelectorAll("[data-slot=log-viewer-text]");
+  const inside = (row: number) => texts()[row]?.querySelector("span")?.firstChild as Text;
+  function mark(from: Node, start: number, to: Node, end: number) {
+    const selection = document.getSelection() as Selection;
+    act(() => {
+      selection.setBaseAndExtent(from, start, to, end);
+      document.dispatchEvent(new Event("selectionchange"));
+    });
+  }
+  function copy(): string | undefined {
+    let copied: string | undefined;
+    const clipboardData = { setData: (_: string, text: string) => (copied = text) };
+    const isNative = fireEvent.copy(box(), { clipboardData });
+    expect(isNative).toBe(copied === undefined);
+    return copied;
+  }
+  const show = (props: Partial<LogViewerProps> = {}) =>
+    render(<LogViewer label="Server" lines={lines} locale="en-US" timeZone="UTC" {...props} />);
+  afterEach(() => document.getSelection()?.removeAllRanges());
+
+  it("copies each line as one line, cut where it was marked", () => {
+    show();
+    mark(inside(0), 1, inside(1), 2);
+    expect(copy()).toBe("ne\ntw");
+    mark(inside(0), 0, inside(3), 4);
+    // Folded, and yet whole: it is marked from end to end.
+    expect(copy()).toBe(
+      "one\ntwo\n10:00:00.005 ERROR Error: no\n  at a\n  at b\n10:00:00.005 INFO four",
+    );
+    mark(box().querySelector("time")?.firstChild as Text, 0, inside(0), 3);
+    expect(copy()).toBe("10:00:00.005 INFO web one");
+  });
+
+  it("copies what is folded away only with the end of the line", () => {
+    show();
+    const dots = texts()[2]?.lastChild as Text;
+    mark(inside(2), 7, dots, 1);
+    expect(copy()).toBe("no\n  at a\n  at b");
+    mark(inside(2), 7, inside(2), 9);
+    expect(copy()).toBe("no");
+  });
+
+  it("leaves out the next line when a whole one was marked by three presses", () => {
+    show();
+    mark(inside(0), 0, texts()[1]?.closest("[data-slot=log-viewer-row]") as Node, 0);
+    expect(copy()).toBe("one");
+  });
+
+  it("leaves to the browser what isn't lines", () => {
+    show({ renderDetail: () => <p>more about it</p> });
+    expect(copy()).toBeUndefined();
+    mark(inside(0), 1, inside(0), 1);
+    expect(copy()).toBeUndefined();
+    fireEvent.click(screen.getAllByRole("button", { name: "Details" })[0] as HTMLElement);
+    const more = screen.getByText("more about it").firstChild as Text;
+    mark(more, 0, more, 4);
+    expect(copy()).toBeUndefined();
+    // From the page into the log.
+    mark(document.body, 0, inside(1), 1);
+    expect(copy()).toBeUndefined();
+  });
+
+  it("marks the log with Ctrl and A, and copies all of it, drawn or not", () => {
+    const many = Array.from({ length: 3000 }, (_, n) => ({ id: `${n}`, text: `line ${n}` }));
+    show({ lines: many, renderDetail: () => "more" });
+    expect(texts().length).toBeLessThan(100);
+    const press = screen.getAllByRole("button", { name: "Details" })[0] as HTMLElement;
+    expect(fireEvent.keyDown(press, { key: "a", ctrlKey: true })).toBe(true);
+    expect(fireEvent.keyDown(box(), { key: "a" })).toBe(true);
+    expect(fireEvent.keyDown(box(), { key: "b", ctrlKey: true })).toBe(true);
+    expect(fireEvent.keyDown(box(), { key: "a", ctrlKey: true })).toBe(false);
+    expect(copy()).toBe(many.map((line) => line.text).join("\n"));
+    document.getSelection()?.removeAllRanges();
+    expect(fireEvent.keyDown(box(), { key: "A", metaKey: true })).toBe(false);
+    expect(copy()?.length).toBeGreaterThan(20_000);
+  });
+
+  it("holds still while text is marked, says so, and goes on by itself", () => {
+    const { rerender } = show();
+    const add = (count: number) =>
+      rerender(
+        <LogViewer
+          label="Server"
+          lines={[...lines, ...Array.from({ length: count }, (_, n) => entry(5 + n, "new"))]}
+          locale="en-US"
+          timeZone="UTC"
+        />,
+      );
+    // A press alone marks nothing.
+    mark(inside(1), 1, inside(1), 1);
+    add(1);
+    expect(screen.queryByRole("button", { name: /new line/ })).toBeNull();
+    mark(inside(0), 0, inside(1), 2);
+    add(3);
+    expect(screen.getByText("Paused, 2 lines wait")).toBeInTheDocument();
+    act(() => {
+      document.getSelection()?.removeAllRanges();
+      document.dispatchEvent(new Event("selectionchange"));
+    });
+    expect(screen.queryByText(/Paused/)).toBeNull();
+    mark(inside(0), 0, inside(1), 2);
+    add(5);
+    fireEvent.click(screen.getByRole("button", { name: "2 new lines" }));
+    expect(String(document.getSelection())).toBe("");
   });
 });

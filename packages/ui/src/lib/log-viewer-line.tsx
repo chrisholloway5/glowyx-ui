@@ -1,5 +1,5 @@
 import { cn } from "cn";
-import type { ReactNode } from "react";
+import { memo, type ReactNode } from "react";
 import type { LogEntry, LogLevel } from "./log-viewer-data.js";
 import { type AnsiSpan, ansiStyle, parseAnsi } from "./parse-ansi.js";
 
@@ -24,7 +24,9 @@ export function lineText(entry: LogEntry): LineText {
   let found = parsed.get(entry);
   if (!found) {
     const spans: AnsiSpan[] = [];
-    parseAnsi(entry.text.replace(/\n+$/, "")).lines.forEach((line, index) => {
+    let end = entry.text.length;
+    while (entry.text[end - 1] === "\n") end -= 1;
+    parseAnsi(entry.text.slice(0, end)).lines.forEach((line, index) => {
       if (index) spans.push({ text: "\n" });
       spans.push(...line);
     });
@@ -32,6 +34,34 @@ export function lineText(entry: LogEntry): LineText {
     parsed.set(entry, found);
   }
   return found;
+}
+
+/** Where a line is cut while it is folded: at its first break, or where it gets too long. */
+export function foldOf(plain: string): number {
+  const broken = plain.indexOf("\n");
+  return Math.min(broken < 0 ? plain.length : broken, LONGEST);
+}
+
+function timeOf({ time }: LogEntry): Date | undefined {
+  const date = new Date(time ?? Number.NaN);
+  return Number.isNaN(date.getTime()) ? undefined : date;
+}
+
+/** A line as it is read, with what is folded away. */
+export function writtenLine(
+  entry: LogEntry,
+  clock: Intl.DateTimeFormat | undefined,
+  words: LineWords,
+): string {
+  const time = timeOf(entry);
+  return [
+    time && clock?.format(time),
+    entry.level && words.level(entry.level).toUpperCase(),
+    entry.source,
+    lineText(entry).plain,
+  ]
+    .filter(Boolean)
+    .join(" ");
 }
 
 export interface LineWords {
@@ -53,10 +83,12 @@ export interface LogLineProps {
   wrap: boolean;
   ansi: boolean;
   open: boolean;
-  onOpen: (open: boolean) => void;
-  /** Whether its details show, and the change of that. */
+  /** Whether its details show. */
   detailed: boolean;
-  onDetail: (detailed: boolean) => void;
+  /** Unfolds the line or its details, or folds them. */
+  onToggle: (entry: LogEntry, part: "text" | "details", on: boolean) => void;
+  hasDetail: boolean;
+  /** Draws the details. Only a line that shows them gets it, so that the others needn't be drawn again. */
   detail: ((entry: LogEntry) => ReactNode) | undefined;
   words: LineWords;
 }
@@ -92,7 +124,7 @@ function pieces({ spans }: LineText, props: LogLineProps, end: number) {
           <mark
             data-slot="log-viewer-mark"
             data-current={next === current ? "" : undefined}
-            className="rounded-xs bg-warning/30 text-inherit underline data-current:bg-warning data-current:text-background forced-colors:bg-[Mark] forced-colors:text-[MarkText] forced-colors:data-current:outline-2 forced-colors:data-current:outline"
+            className="scroll-m-8 rounded-xs bg-warning/30 text-inherit underline data-current:bg-warning data-current:text-background forced-colors:bg-[Mark] forced-colors:text-[MarkText] forced-colors:data-current:outline-2 forced-colors:data-current:outline"
           >
             {piece}
           </mark>
@@ -128,39 +160,35 @@ function pieces({ spans }: LineText, props: LogLineProps, end: number) {
   return out;
 }
 
-export function LogLine(props: LogLineProps) {
-  const { entry, hits, current, clock, number, wrap, open, onOpen, detail, words } = props;
-  const { detailed, onDetail } = props;
+/** Drawn again only when something of its own changes: a live log has a new line in every frame. */
+export const LogLine = memo(function LogLine(props: LogLineProps) {
+  const { entry, clock, number, wrap, open, detailed, onToggle, hasDetail, detail, words } = props;
   const text = lineText(entry);
   const { plain } = text;
-  const broken = plain.indexOf("\n");
-  const first = broken < 0 ? plain.length : broken;
-  const cut = Math.min(first, LONGEST);
-  // The hit that is stood on is never out of sight.
-  const shown = open || (hits[current]?.end ?? 0) > cut;
-  const end = shown ? plain.length : cut;
+  const fold = foldOf(plain);
+  const end = open ? plain.length : fold;
   const more = plain.split("\n").length - 1;
-  const date = new Date(entry.time ?? Number.NaN);
-  const isTime = !Number.isNaN(date.getTime());
+  const time = timeOf(entry);
 
   return (
     <div data-slot="log-viewer-line" data-level={entry.level} className="min-w-0">
       <div
-        data-slot="log-viewer-row"
+        data-slot="log-viewer-parts"
         className={cn(
           "flex items-baseline gap-x-2 px-3 py-0.5",
           wrap ? "flex-wrap" : "w-max min-w-full",
           entry.level === "error" && "bg-destructive/10",
         )}
       >
-        {clock && isTime && (
+        {clock && time && (
           <time
             data-slot="log-viewer-time"
-            dateTime={date.toISOString()}
+            dateTime={time.toISOString()}
+            title={time.toISOString()}
             suppressHydrationWarning
             className="shrink-0 text-muted-foreground tabular-nums"
           >
-            {clock.format(date)}
+            {clock.format(time)}
           </time>
         )}
         {entry.level && (
@@ -185,41 +213,54 @@ export function LogLine(props: LogLineProps) {
           )}
         >
           {pieces(text, props, end)}
-          {!shown && plain.length > end && "…"}
+          {plain.length > end && "…"}
         </span>
-        {(more > 0 || first > LONGEST) && (
-          <button
-            data-slot="log-viewer-unfold"
-            type="button"
-            aria-expanded={shown}
-            className={press}
-            suppressHydrationWarning
-            onClick={() => onOpen(!shown)}
+        {(plain.length > fold || hasDetail) && (
+          <span
+            data-slot="log-viewer-presses"
+            // At the end of a long line nobody would find them.
+            className={cn("flex shrink-0 gap-1", !wrap && "sticky end-1 rounded-sm bg-card")}
           >
-            {shown
-              ? words.showLess
-              : more > 0
-                ? words.unfold(number.format(more), more)
-                : words.showAll(number.format(plain.length))}
-          </button>
-        )}
-        {detail && (
-          <button
-            data-slot="log-viewer-details"
-            type="button"
-            aria-expanded={detailed}
-            className={press}
-            onClick={() => onDetail(!detailed)}
-          >
-            {words.details}
-          </button>
+            {plain.length > fold && (
+              <button
+                data-slot="log-viewer-unfold"
+                type="button"
+                aria-expanded={open}
+                className={press}
+                suppressHydrationWarning
+                onClick={() => onToggle(entry, "text", !open)}
+              >
+                {open
+                  ? words.showLess
+                  : more > 0
+                    ? words.unfold(number.format(more), more)
+                    : words.showAll(number.format(plain.length))}
+              </button>
+            )}
+            {hasDetail && (
+              <button
+                data-slot="log-viewer-details"
+                type="button"
+                aria-expanded={detailed}
+                className={press}
+                onClick={() => onToggle(entry, "details", !detailed)}
+              >
+                {words.details}
+              </button>
+            )}
+          </span>
         )}
       </div>
-      {detail && detailed && (
-        <div data-slot="log-viewer-detail" className="border-border border-y px-3 py-2 font-sans">
+      {detail && (
+        <div
+          // The log reads from left to right on every page. This is the app's, in its own language.
+          dir="auto"
+          data-slot="log-viewer-detail"
+          className="border-border border-y px-3 py-2 font-sans"
+        >
           {detail(entry)}
         </div>
       )}
     </div>
   );
-}
+});
