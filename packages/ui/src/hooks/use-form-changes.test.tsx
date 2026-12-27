@@ -108,6 +108,26 @@ function Counting({
   );
 }
 
+/** A hidden value that code writes, a field that typing brings, and another form beside it. */
+function Several({ plan = "small", isLocked = false }: { plan?: string; isLocked?: boolean }) {
+  const form = useRef<HTMLFormElement>(null);
+  const [name, setName] = useState("");
+  const { changed } = useFormChanges(form);
+  return (
+    <>
+      <form ref={form}>
+        <fieldset disabled={isLocked}>
+          <input type="hidden" name="plan" value={plan} />
+          <input aria-label="Name" name="name" onChange={(event) => setName(event.target.value)} />
+          {name && <input aria-label="Title" name="title" defaultValue="Dr" />}
+        </fieldset>
+        <p role="status">{changed.join(", ") || "saved"}</p>
+      </form>
+      <form aria-label="Search" />
+    </>
+  );
+}
+
 function Outside() {
   const form = useRef<HTMLFormElement>(null);
   const { changed } = useFormChanges(form);
@@ -309,6 +329,49 @@ describe("useFormChanges", () => {
     await act(() => new Promise((done) => setTimeout(done, 10)));
     await userEvent.click(screen.getByRole("button", { name: "Add" }));
     await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("rows"));
+  });
+
+  it("counts a value that code writes, without any event", async () => {
+    const { rerender, unmount } = render(<Several />);
+    const pause = () => act(() => new Promise((done) => setTimeout(done, 10)));
+    await pause();
+    rerender(<Several plan="large" />);
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent(/^plan$/));
+    rerender(<Several plan="small" />);
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("saved"));
+    // Nothing of it stays on the page.
+    const add = vi.spyOn(document, "addEventListener");
+    const remove = vi.spyOn(document, "removeEventListener");
+    unmount();
+    render(<Several />).unmount();
+    const names = (calls: unknown[][]) =>
+      calls.map(([name]) => name).filter((name) => name === "keyup");
+    expect(names(add.mock.calls)).toHaveLength(1);
+    expect(names(remove.mock.calls)).toHaveLength(2);
+    vi.restoreAllMocks();
+  });
+
+  it("counts a field that typing brings, though nobody pressed anything", async () => {
+    render(<Several />);
+    await act(() => new Promise((done) => setTimeout(done, 10)));
+    screen.getByLabelText("Name").focus();
+    await userEvent.keyboard("A");
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("name, title"));
+  });
+
+  it("forgets a locked field when its form resets, and not when another one does", async () => {
+    const { rerender } = render(<Several />);
+    await userEvent.type(screen.getByLabelText("Name"), "A");
+    rerender(<Several isLocked />);
+    const pause = () => act(() => new Promise((done) => setTimeout(done, 10)));
+    await pause();
+    expect(screen.getByRole("status")).toHaveTextContent("name");
+    screen.getByLabelText<HTMLFormElement>("Search").reset();
+    await pause();
+    expect(screen.getByRole("status")).toHaveTextContent("name");
+    screen.getByLabelText<HTMLInputElement>("Name").form?.reset();
+    await pause();
+    expect(screen.getByRole("status")).not.toHaveTextContent("name");
   });
 
   describe.skipIf(Number(version.split(".")[0]) < 19)("with an action", () => {
