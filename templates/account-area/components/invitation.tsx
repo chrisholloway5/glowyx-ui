@@ -16,11 +16,11 @@ export function Invitation() {
     return (
       <AtTheDoor
         title={link ? "We don’t know this invitation" : "Open the link in the mail"}
-        action={{ label: pages.start.title, href: pages.start.href }}
+        action={{ label: pages.signIn.title, href: pages.signIn.href }}
       >
         {link
-          ? "A part of the link may be missing. Open it once more from the mail, or ask whoever invited you for a new one."
-          : "Whoever invited you has a mail sent to you, and its link leads here. No mail? Ask them to which address it went."}
+          ? "Have you joined already? Then sign in. Otherwise a part of the link may be missing, or the invitation was taken back: ask whoever sent it for a new one."
+          : "Have you joined already? Then sign in. Otherwise a mail was sent to you, and its link leads here. No mail? Ask whoever invited you to which address it went."}
       </AtTheDoor>
     );
   }

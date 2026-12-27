@@ -256,6 +256,36 @@ test.describe("getting in", () => {
 });
 
 test.describe("while somebody is in", () => {
+  test("the mail of an invitation is a way back in, also after they have joined", async ({
+    page,
+  }) => {
+    await open(page, "/settings/members", "owner+proven");
+    const addresses = page.getByRole("textbox", { name: "Email addresses" });
+    await addresses.fill("wendeline@people.example");
+    await addresses.press("Enter");
+    await button(page, "Send 1 invitation").click();
+    await expect(page.locator("main")).toContainText("1 invitation is on its way");
+    const link = (await post(page)).getByRole("link").first();
+    const href = (await link.getAttribute("href")) ?? "";
+    await page.keyboard.press("Escape");
+    await button(page, /^Account: /).click();
+    await page.getByRole("menuitem", { name: "Sign out" }).click();
+    await isAt(page, "/sign-in");
+    await page.goto(href);
+    await page.getByLabel("Your name").fill("Wendeline Osk");
+    await page.getByLabel("Password", { exact: true }).fill("a wet dog in the hall");
+    await button(page, /join/).click();
+    await isAt(page, "/keys");
+    for (const again of [() => page.goBack(), () => page.goto(href)]) {
+      await again();
+      await expect(page.locator("main")).toContainText("Have you joined already?");
+      await page.getByRole("link", { name: "Sign in" }).click();
+      await expect(page.locator("main")).toContainText("Wendeline Osk");
+      await page.getByRole("link", { name: "Go on" }).click();
+      await isAt(page, "/keys");
+    }
+  });
+
   test("a session that ends while somebody types keeps their words", async ({ page }) => {
     await open(page, "/settings/profile", "holder+short:4");
     await nickname(page).fill("Nour, or No");
@@ -381,6 +411,17 @@ test.describe("while somebody is in", () => {
     await page.keyboard.press("Enter");
     await expect(field).toHaveCount(0);
     await expect(nickname(page)).toBeFocused();
+  });
+
+  test("what comes in the place of a pressed button has the focus", async ({ page }) => {
+    await open(page, "/settings/security/second-step", "owner+proven");
+    await button(page, "Turn it off").press("Enter");
+    await expect(title(page)).toHaveText("Your second step is off");
+    await expect(title(page)).toBeFocused();
+    await open(page, "/settings/plan/end", "owner+proven");
+    await button(page, /^End it on/).press("Enter");
+    await expect(title(page)).toContainText("ends on");
+    await expect(title(page)).toBeFocused();
   });
 
   test("the code after the password has the focus when a session has ended", async ({ page }) => {
