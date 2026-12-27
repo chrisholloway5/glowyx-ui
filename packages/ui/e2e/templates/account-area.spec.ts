@@ -55,6 +55,20 @@ async function post(page: Page): Promise<FrameLocator> {
   return letter;
 }
 
+/** The six digits of the newest mail. */
+async function codeByMail(page: Page): Promise<string> {
+  const words = await (await post(page)).locator("body").innerText();
+  await page.keyboard.press("Escape");
+  const [code = ""] = /\b\d{3}\s?\d{3}\b/.exec(words) ?? [];
+  expect(code).toMatch(/\d{3}/);
+  return code.replace(/\s/, "");
+}
+
+async function typeCode(page: Page, code: string) {
+  await page.getByRole("textbox").first().click();
+  await page.keyboard.type(code);
+}
+
 /** Everything that a browser keeps of a page after somebody has left it. */
 async function kept(page: Page): Promise<string> {
   let all = "";
@@ -141,16 +155,12 @@ test.describe("getting in", () => {
     expect(await page.locator("main").innerText()).toBe(unknown);
     await signIn(page, "maren");
     await isAt(page, "/sign-in/code", next);
-    const letter = await post(page);
-    const [code = ""] = /\b\d{3}\s?\d{3}\b/.exec(await letter.locator("body").innerText()) ?? [];
-    expect(code).toMatch(/\d{3}/);
-    await page.keyboard.press("Escape");
+    const code = await codeByMail(page);
     // A reload in the middle of it asks for the same code.
     await page.reload();
-    await page.getByRole("textbox").first().click();
-    await page.keyboard.type(code.replace(/\s/, ""));
+    await typeCode(page, code);
     await isAt(page, "/settings/security");
-    expect(await kept(page)).not.toContain(code.replace(/\s/, ""));
+    expect(await kept(page)).not.toContain(code);
   });
 
   test("puts no password into the address when somebody is faster than the scripts", async ({
@@ -508,6 +518,123 @@ test.describe("money", () => {
     await expect(page.locator("main")).not.toContainText("refused the card");
   });
 
+  const payIt = (page: Page) => button(page, "Pay £30.00");
+  const failed = async (page: Page) => {
+    await go(page, "/settings/billing/bills");
+    await expect(page.locator("main li").first()).toBeVisible();
+    return page.locator("main li").filter({ hasText: "Not paid" }).count();
+  };
+
+  test("the mail about a missing payment leads over the door to one button that pays it", async ({
+    page,
+  }) => {
+    await open(page, "/sign-in", "out+failed");
+    const letter = await post(page);
+    await letter.getByRole("link", { name: "Pay the bill" }).first().click();
+    // The link opens nothing by itself.
+    const next = `?next=${encodeURIComponent(`${root}/settings/billing/pay/`)}`;
+    await isAt(page, "/sign-in", next);
+    await signIn(page, "imke");
+    await isAt(page, "/sign-in/code", next);
+    await typeCode(page, await codeByMail(page));
+    await isAt(page, "/settings/billing/pay");
+    await expect(title(page)).toHaveText("We couldn’t charge £30.00");
+    await payIt(page).click();
+    await expect(title(page)).toHaveText("Paid");
+    await expect(title(page)).toBeFocused();
+    expect(await failed(page)).toBe(0);
+  });
+
+  test("a line on the first page says that a payment is missing, until it is there", async ({
+    page,
+  }) => {
+    await open(page, "/keys", "owner+failed");
+    const bar = page.getByRole("region", { name: "Payment" });
+    await expect(bar).toContainText("£30.00 didn’t go through");
+    await bar.getByRole("link", { name: "Pay now" }).click();
+    await isAt(page, "/settings/billing/pay");
+    await payIt(page).click();
+    await expect(title(page)).toHaveText("Paid");
+    await page.getByRole("link", { name: "Keys" }).click();
+    await expect(page.locator("main")).toContainText("Kiln room");
+    await expect(bar).toHaveCount(0);
+    // Whoever can't pay it isn't told.
+    await open(page, "/keys", "holder+failed");
+    await expect(page.locator("main")).toContainText("Kiln room");
+    await expect(bar).toHaveCount(0);
+    await go(page, "/settings/billing/pay");
+    await expect(title(page)).toHaveText("Only owners and bookkeeping see the bills");
+    await expect(page.locator("main")).not.toContainText("£");
+  });
+
+  test("a card that is refused again charges nothing, and can be tried once more", async ({
+    page,
+  }) => {
+    await open(page, "/settings/billing/pay", "owner+failed+card-refused");
+    await payIt(page).click();
+    await expect(page.locator("main")).toContainText("Your bank has refused it");
+    await expect(page.locator("main")).toContainText("Nothing was charged");
+    await expect(payIt(page)).toBeEnabled();
+    expect(await failed(page)).toBe(1);
+  });
+
+  test("a bill whose payment is under way is offered to nobody a second time", async ({
+    page,
+    context,
+  }) => {
+    await open(page, "/settings/billing/pay", "owner+failed+card-late");
+    const other = await context.newPage();
+    await open(other, "/settings/billing/pay", "+");
+    await expect(payIt(other)).toBeEnabled();
+    await payIt(page).click();
+    await expect(page.locator("main")).toContainText("Please don’t pay again");
+    // The other window doesn't know of it yet. It pays nothing either.
+    await payIt(other).click();
+    await expect(other.locator("main")).toContainText("Please don’t pay again");
+    await page.reload();
+    await expect(title(page)).toHaveText("A payment of £30.00 is under way");
+    await expect(payIt(page)).toHaveCount(0);
+    for (const each of [page, other]) {
+      await expect(title(each)).toHaveText("Paid", { timeout: 30_000 });
+    }
+    expect(await failed(page)).toBe(0);
+    expect(await bills(page)).toBe(9);
+  });
+
+  test("silence is looked into, and isn't paid a second time", async ({ page }) => {
+    await open(page, "/settings/billing/pay", "owner+failed+card-lost");
+    await payIt(page).click();
+    await expect(title(page)).toHaveText("Paid");
+    expect(await failed(page)).toBe(0);
+    expect(await bills(page)).toBe(9);
+  });
+
+  test("another card asks who it is, pays the bill and leads back to it", async ({ page }) => {
+    await open(page, "/settings/billing/pay", "owner+failed");
+    await page.getByText("Another card", { exact: true }).click();
+    await payIt(page).click();
+    const asked = page.getByRole("dialog").or(page.getByRole("alertdialog"));
+    await expect(asked).toContainText(/password|code/i);
+    await page.keyboard.press("Escape");
+    await expect(page.locator("main")).toContainText("Another card needs your password or a code");
+    await payIt(page).click();
+    await asked.getByLabel("Password", { exact: true }).fill(password);
+    await asked.getByRole("button", { name: /go on|confirm|check/i }).click();
+    const rest = `?back=${encodeURIComponent(`${root}/settings/billing/pay`)}`;
+    await isAt(page, "/sample/card", rest);
+    // Somebody goes back without one, and the button isn't stuck.
+    await page.goBack();
+    await isAt(page, "/settings/billing/pay");
+    await expect(payIt(page)).toBeEnabled();
+    await page.getByText("Another card", { exact: true }).click();
+    await payIt(page).click();
+    await isAt(page, "/sample/card", rest);
+    await button(page, /1881/).click();
+    await isAt(page, "/settings/billing/pay");
+    await expect(title(page)).toHaveText("Paid");
+    expect(await failed(page)).toBe(0);
+  });
+
   test("a bill is one sheet of paper", async ({ page, browserName }) => {
     await open(page, "/settings/billing/bills", "owner");
     await page.getByRole("link", { name: "SNK-0031" }).click();
@@ -542,7 +669,7 @@ test.describe("states", () => {
       const all = await page
         .locator("main a[rel=external]")
         .evaluateAll((links) => links.map((link) => link.getAttribute("href") ?? ""));
-      expect(all.length).toBeGreaterThan(70);
+      expect(all.length).toBeGreaterThan(79);
       for (const href of all.filter((_, at) => at % parts === part)) {
         const [path = "", words = ""] = href.split("?pretend=");
         await page.goto(new URL(`${path}/?pretend=${words}+slow:1`, page.url()).href);

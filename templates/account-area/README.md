@@ -49,6 +49,7 @@ A page can hide a button. Whoever wants to can still send what the button would 
 - **The last owner.** Look whether one is left in the same transaction that takes one away.
 - **Every sum.** From your own prices, never from the page. `changePlan` gets the sum that was shown only to refuse when it isn't right any more.
 - **Whether it was paid.** Hand the `key` on to your payment service, and nothing is paid twice. Banks answer late: say `underWay`, and change the plan when your payment service calls you.
+- **One payment at a time for each bill.** A bill that was refused can be paid on its page, with a new card, with a change of plan, or by a try of your own, and in two windows at once. `payBill` looks whether it is still to be paid and marks it as under way in one step, and only then asks your payment service. The page and the link in the mail open nothing by themselves: whoever comes has to be signed in, and may have to be let in to the bills.
 
 `server/answer.ts` stands in front of all of them. It takes requests from your own pages alone, sets cookies that no script can read, and never writes down what was sent. It reads the network address out of the last part of `x-forwarded-for`, which is only right if your host writes it there. Look that up, since the counting stands on it. `next.config.ts` lets no other site show a page of yours in a frame, where it could catch the clicks.
 
