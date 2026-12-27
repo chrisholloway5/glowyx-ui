@@ -30,7 +30,7 @@ import type {
   ThemeItem,
 } from "./item.ts";
 import { categories, hasPage, isDrawn, itemHref, themeSort } from "./kinds.ts";
-import { isNew, isReleased, notOnNpm, onNpm } from "./on-npm.ts";
+import { isNew, isReleased, notOnNpm, npmVersion, onNpm } from "./on-npm.ts";
 import type { SitePage } from "./pages.ts";
 import { readRepo, repoRoot } from "./repo.ts";
 import { GITHUB_URL, REGISTRY_URL, SITE_URL, sourceUrl } from "./site.ts";
@@ -615,6 +615,7 @@ export function llmsText(
     `${isReleased() ? "" : "The package isn't on npm yet: until it is, copy the source. "}Install all components with \`npm install glowyx-ui\`, or copy the source of the ones you want. Import from \`glowyx-ui\`; each component also has a path of its own, such as \`glowyx-ui/button\`.`,
     `Every piece is a shadcn registry item too. Add one with \`${add(["button"])}\`. The full list: ${REGISTRY_URL}/registry.json`,
     `With \`"registries": { "@glowyx": "${REGISTRY_URL}/{name}.json" }\` in \`components.json\`, the short form works: \`npx shadcn@latest add @glowyx/button\`. Search by words with \`npx shadcn@latest search @glowyx -q dialog\`.`,
+    `The docs are for version ${npmVersion()}. For an older one, the changelog leads to the docs of that time.`,
     "Every page of the docs has a Markdown copy at `index.md`, with all that is needed to install and use the piece: its code, its props, its keys.",
     ...sections.flatMap(([title, text]) => (text ? [`## ${title}`, text] : [])),
     "## Elsewhere",

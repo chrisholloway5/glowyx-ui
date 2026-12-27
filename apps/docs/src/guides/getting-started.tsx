@@ -445,11 +445,13 @@ export const guide: Guide = {
           <SubHeading id="versions">Versions</SubHeading>
           <P>
             Until 1.0, names and props may change in a minor version, such as {next.minor}. A patch,
-            such as {next.patch}, never breaks anything. The{" "}
-            <A href="https://github.com/chrisholloway5/glowyx-ui/blob/main/packages/ui/CHANGELOG.md">
-              changelog
-            </A>{" "}
+            such as {next.patch}, never breaks anything. The <A href="/changelog/">changelog</A>{" "}
             lists every change and what to do about it.
+          </P>
+          <P>
+            These docs follow the newest version. If you stay on an older one, open it in the
+            changelog: its page leads to the code and the docs of that time on GitHub. The comments
+            in your editor are always those of the version that you have.
           </P>
           <P>
             To update the package, run <CommandWords command="npm install glowyx-ui@latest" />.

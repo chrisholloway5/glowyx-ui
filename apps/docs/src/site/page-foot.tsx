@@ -24,13 +24,15 @@ function FootLink({ href, children }: { href: string; children: ReactNode }) {
 const reportUrl = (title: string) =>
   `${GITHUB_URL}/issues/new?template=bug_report.yml&title=${encodeURIComponent(`${title}: `)}`;
 
-/** What stands last on a piece's page: the page as plain text, its source, and the version it describes. */
+/**
+ * What stands last on a piece's page: the page as plain text, its source, and whether npm has it yet. The
+ * version that all pages are about stands under it (docs-version.tsx).
+ */
 export function PageFoot({ item }: { item: PageItem }) {
   // A font has no source of ours, only the lines that load it.
   const source = sourceOf(item) ?? `apps/docs/src/content/items/${item.id}.ts`;
   const inPackage = isDrawn(item) || item.kind === "hook";
-  const version = npmVersion();
-  const newer = isReleased() ? `Not on npm yet: newer than ${version}` : "Not on npm yet";
+  const newer = isReleased() ? `Not on npm yet: newer than ${npmVersion()}` : "Not on npm yet";
   return (
     <ul
       aria-label="About this page"
@@ -45,10 +47,10 @@ export function PageFoot({ item }: { item: PageItem }) {
       <li>
         <FootLink href={reportUrl(item.title)}>Report a problem</FootLink>
       </li>
-      {inPackage ? (
+      {inPackage && !onNpm(item.id) ? (
         <li className="sm:ms-auto">
           <SiteLink href={CHANGELOG} className="hover:underline">
-            {onNpm(item.id) ? `On npm: ${version}` : newer}
+            {newer}
           </SiteLink>
         </li>
       ) : null}
