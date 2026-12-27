@@ -1,4 +1,4 @@
-import type { UptimeBarLabels, UptimeStatus } from "glowyx-ui";
+import type { UptimeBarItem, UptimeBarLabels, UptimeStatus } from "glowyx-ui";
 import type { OverallStatus, StatusService } from "./status-page-rules";
 import { daysWith } from "./status-page-sample";
 
@@ -13,8 +13,9 @@ export interface StatusGroup {
   id: string;
   label: string;
   services: readonly (StatusService & {
-    days: ReturnType<typeof daysWith>;
-    /** The share of the time that it worked, out of 100. */
+    /** The oldest first. */
+    days: readonly UptimeBarItem[];
+    /** The share of the time that it worked in all of `days`, out of 100. */
     uptime?: number | undefined;
   })[];
 }
@@ -44,18 +45,27 @@ export interface StatusWork {
   services: readonly string[];
 }
 
+/** The moment that the sample stands still at. */
+export const updatedAt = "2026-12-27T09:00:00Z";
+
 export const groups: readonly StatusGroup[] = [
   {
     id: "shop",
     label: "Shop",
     services: [
-      { id: "web", name: "Web shop", status: "up", days: daysWith(), uptime: 100 },
+      {
+        id: "web",
+        name: "Web shop",
+        status: "up",
+        days: daysWith({ 41: { status: "down", value: 12 } }),
+        uptime: 99.99,
+      },
       {
         id: "checkout",
         name: "Checkout",
         status: "degraded",
-        days: daysWith({ 0: { status: "degraded", value: 25 }, 12: { status: "down", value: 40 } }),
-        uptime: 99.955,
+        days: daysWith({ 0: { status: "degraded", value: 50 } }),
+        uptime: 99.961,
       },
     ],
   },
@@ -67,8 +77,11 @@ export const groups: readonly StatusGroup[] = [
         id: "mail",
         name: "Receipts by mail",
         status: "up",
-        days: daysWith({ 33: { status: "maintenance", value: 60 } }),
-        uptime: 99.996,
+        days: daysWith({
+          12: { status: "degraded", value: 40 },
+          33: { status: "maintenance", value: 60 },
+        }),
+        uptime: 99.969,
       },
     ],
   },
@@ -109,6 +122,21 @@ export const incidents: readonly StatusPageIncident[] = [
       },
     ],
   },
+  {
+    id: "shop-down",
+    title: "The shop could not be reached",
+    status: "resolved",
+    from: "2026-11-16T04:02:00Z",
+    to: "2026-11-16T04:14:00Z",
+    services: ["web"],
+    updates: [
+      {
+        at: "2026-11-16T04:14:00Z",
+        status: "resolved",
+        text: "A second server has taken over.",
+      },
+    ],
+  },
 ];
 
 export const planned: readonly StatusWork[] = [
@@ -123,16 +151,20 @@ export const planned: readonly StatusWork[] = [
 
 export const labels = {
   updated: "Updated",
-  lastHeard: (ago: string) => `Last heard ${ago}. The figures below may be out of date.`,
-  services: "Services",
+  /** In place of the answer once the figures are old. */
+  stale: "We don't know how it is right now",
+  lastHeard: (ago: string, answer: string) => `Last heard ${ago}: ${answer}.`,
+  noAge: "Nobody knows how old these figures are.",
   incidents: "Incidents",
-  noIncidents: "Nothing has gone wrong lately.",
+  noIncidents: "No incident has been reported lately.",
   planned: "Planned work",
+  goingOn: "Going on now",
   tell: "Tell me",
   affected: (list: string) => `Affects ${list}`,
-  course: (count: string) => `Course in ${count} steps`,
-  courseOne: "Course in 1 step",
-  uptime: (share: string) => `${share} of the time working`,
+  course: (count: number, written: string) =>
+    count === 1 ? "Course in 1 step" : `Course in ${written} steps`,
+  uptime: (share: string, days: number, written: string) =>
+    days === 1 ? `Worked ${share} of the day` : `Worked ${share} of ${written} days`,
   days: (name: string) => `${name}: the last days`,
   overall: {
     up: "All systems work",
@@ -140,7 +172,7 @@ export const labels = {
     partial: "Part of it is down",
     down: "Everything is down",
     maintenance: "Planned work is going on",
-    none: "We can't tell about every service",
+    none: "We can't tell whether all of it works",
   } satisfies Record<OverallStatus, string>,
   states: {
     up: "Working",
@@ -157,9 +189,6 @@ export const labels = {
   } as Readonly<Record<string, string>>,
   bar: {
     today: "Today",
-    start30: "30 days ago",
-    start60: "60 days ago",
-    start90: "90 days ago",
     noData: "No data",
     words: {
       time: "Time",
@@ -169,7 +198,8 @@ export const labels = {
       hint: "Point at a bar to select it",
       select: (name: string) => `Select ${name}`,
       deselect: (name: string) => `Deselect ${name}`,
-      start: (_: number, written: string) => `${written} days ago`,
+      start: (count: number, written: string) =>
+        count === 1 ? "1 day ago" : `${written} days ago`,
       summary: (_: number, written: string, parts: string) => `${written} in all: ${parts}.`,
     } satisfies UptimeBarLabels,
   },

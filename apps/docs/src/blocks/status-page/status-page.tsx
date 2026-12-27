@@ -27,7 +27,14 @@ import {
   CircleXIcon,
   WrenchIcon,
 } from "lucide-react";
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import {
+  type FocusEvent,
+  type ReactNode,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import {
   groups as ourGroups,
   incidents as ourIncidents,
@@ -37,13 +44,15 @@ import {
   type StatusGroup,
   type StatusPageIncident,
   type StatusWork,
+  updatedAt as ourUpdated,
   text,
 } from "./status-page-data";
-import { type OverallStatus, overallOf, shareBelow } from "./status-page-rules";
+import { knownStatus, type OverallStatus, overallOf, shareBelow } from "./status-page-rules";
 
 export interface StatusNews {
   groups: readonly StatusGroup[];
   incidents: readonly StatusPageIncident[];
+  planned?: readonly StatusWork[] | undefined;
   updatedAt: string | number | Date;
 }
 
@@ -53,11 +62,14 @@ export interface StatusPageProps extends Omit<SectionProps, "title" | "children"
   groups?: readonly StatusGroup[] | undefined;
   incidents?: readonly StatusPageIncident[] | undefined;
   planned?: readonly StatusWork[] | undefined;
-  /** When your server last looked. Without it nothing counts as old. */
+  /** When your server last looked. Without it, and without `refresh`, nothing counts as old. */
   updatedAt?: string | number | Date | undefined;
   /** After how many milliseconds without news the answer counts as old. Default 300,000. */
   staleAfter?: number | undefined;
-  /** Brings newer figures, every minute while the page is looked at. */
+  /**
+   * Brings newer figures, every minute while the page is looked at, and at once when somebody comes
+   * back to it. What it brought last counts as newer than props without `updatedAt`.
+   */
   refresh?: ((signal: AbortSignal) => Promise<StatusNews>) | undefined;
   /** What people can sign up with, under "Tell me". */
   subscribe?: ReactNode | undefined;
@@ -68,6 +80,8 @@ export interface StatusPageProps extends Omit<SectionProps, "title" | "children"
 }
 
 const EVERY = 60_000;
+/** After so long without an answer it is asked again. */
+const PATIENCE = 30_000;
 const time = (value: string | number | Date) => new Date(value).getTime();
 // A date from outside that nobody can read must not break the page.
 const machine = (value: string | number | Date) =>
@@ -97,7 +111,7 @@ export function StatusPage({
   groups: givenGroups = ourGroups,
   incidents: givenIncidents = ourIncidents,
   planned = ourPlanned,
-  updatedAt: givenUpdated,
+  updatedAt: ownUpdated,
   staleAfter = 300_000,
   refresh,
   subscribe,
@@ -109,21 +123,35 @@ export function StatusPage({
   ...props
 }: StatusPageProps) {
   const labels = { ...ourLabels, ...given };
-  const news = useNews(refresh);
+  // The sample stands still at its moment.
+  const isSample = givenGroups === ourGroups && ownUpdated === undefined && !refresh;
+  const givenUpdated = isSample ? ourUpdated : ownUpdated;
+  const reader = useNow({
+    every: "minute",
+    now: now ?? (isSample ? ourUpdated : undefined),
+    paused: isSample && now === undefined,
+  });
+
+  const [news, setNews] = useState<StatusNews>();
   // Newer figures from the app win over those that were fetched.
   const fetched =
-    news && (givenUpdated === undefined || time(news.updatedAt) >= time(givenUpdated))
+    news && !(givenUpdated !== undefined && time(news.updatedAt) < time(givenUpdated))
       ? news
       : undefined;
   const groups = fetched?.groups ?? givenGroups;
   const incidents = fetched?.incidents ?? givenIncidents;
-  const updatedAt = fetched?.updatedAt ?? givenUpdated;
+  const updatedAt = fetched ? fetched.updatedAt : givenUpdated;
+  const age = useAge(updatedAt, reader, refresh !== undefined);
+  // What nobody can read is no sign that it is fresh.
+  const stale = Number.isNaN(age) || age > staleAfter;
+  useNews(refresh, age > EVERY, setNews);
 
-  const reader = useNow({ every: "minute", now });
-  const age = updatedAt === undefined || reader === null ? 0 : reader - time(updatedAt);
-  const stale = age > staleAfter;
-  const overall = overallOf(groups, incidents, labels.overall);
-  const Icon = icons[overall.status];
+  const isOver = (work: StatusWork) => reader !== null && time(work.to) < reader;
+  const isGoingOn = (work: StatusWork) =>
+    reader !== null && time(work.from) <= reader && time(work.to) >= reader;
+  const works = (fetched?.planned ?? planned).filter((work) => !isOver(work));
+  const overall = overallOf(groups, incidents, labels.overall, works.some(isGoingOn));
+  const Icon = icons[stale ? "none" : overall.status];
   const ago = () => {
     const format = new Intl.RelativeTimeFormat(locale, { numeric: "always" });
     const past = Math.floor(age / 60_000);
@@ -146,17 +174,29 @@ export function StatusPage({
   const moment = (value: string | number | Date) => (
     <LocalTime value={value} locale={locale} timeZone={timeZone} />
   );
+  const stepOf = (status: string) =>
+    Object.hasOwn(labels.incident, status) ? labels.incident[status] : status;
   const open = incidents.filter(({ status }) => status !== "resolved");
   const over = incidents.filter(({ status }) => status === "resolved");
+  const Below = `h${(headingLevel ?? 2) + 2}` as "h4";
+
+  // An incident may go while its line has the focus: that goes on to the heading above.
+  const history = useRef<HTMLHeadingElement>(null);
+  const inside = useRef(false);
+  useLayoutEffect(() => {
+    const { activeElement, body } = document;
+    if (inside.current && (!activeElement || activeElement === body)) history.current?.focus();
+  });
 
   const course = (incident: StatusPageIncident) => (
     <Timeline size="sm" className="mt-3">
-      {incident.updates.map((update) => (
-        <TimelineItem key={time(update.at)}>
+      {incident.updates.map((update, i) => (
+        // Two steps may have one moment. Counted from the first one, as new ones come before it.
+        <TimelineItem key={incident.updates.length - i}>
           <TimelineMarker />
           <TimelineContent>
             <TimelineTitle>
-              <bdi>{labels.incident[update.status] ?? update.status}</bdi>
+              <bdi>{stepOf(update.status)}</bdi>
             </TimelineTitle>
             <TimelineTime dateTime={machine(update.at)}>{moment(update.at)}</TimelineTime>
             <p className="min-w-0 wrap-anywhere">
@@ -171,15 +211,19 @@ export function StatusPage({
   const incident = (one: StatusPageIncident) => {
     const head = (
       <>
-        <SectionItemTitle>
+        <SectionItemTitle render={<Below />}>
           <bdi>{one.title}</bdi>
         </SectionItemTitle>
         <p className="mt-1 text-muted-foreground text-sm">
           <span className="font-medium">
-            <bdi>{labels.incident[one.status] ?? one.status}</bdi>
+            <bdi>{stepOf(one.status)}</bdi>
           </span>
           {" · "}
-          {moment(one.from)}
+          {one.to === undefined ? (
+            moment(one.from)
+          ) : (
+            <LocalTime start={one.from} end={one.to} locale={locale} timeZone={timeZone} />
+          )}
           {one.services.length > 0 && (
             <>
               {" · "}
@@ -199,9 +243,7 @@ export function StatusPage({
               suppressHydrationWarning
               className="min-h-6 cursor-pointer rounded-sm text-sm focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-solid"
             >
-              {one.updates.length === 1
-                ? labels.courseOne
-                : labels.course(count.format(one.updates.length))}
+              {labels.course(one.updates.length, count.format(one.updates.length))}
             </summary>
             {course(one)}
           </details>
@@ -234,15 +276,17 @@ export function StatusPage({
           <div className="min-w-0 wrap-anywhere">
             {/* Its words change with the state alone, so it speaks only then. */}
             <p role="status" className="font-semibold text-xl">
-              {overall.text}
+              {stale ? labels.stale : overall.text}
             </p>
-            {updatedAt !== undefined && (
+            {(updatedAt !== undefined || stale) && (
               <p data-slot="status-page-age" className="text-sm" suppressHydrationWarning>
-                {stale ? (
-                  <bdi suppressHydrationWarning>{labels.lastHeard(ago())}</bdi>
+                {Number.isNaN(age) ? (
+                  labels.noAge
+                ) : stale ? (
+                  <bdi suppressHydrationWarning>{labels.lastHeard(ago(), overall.text)}</bdi>
                 ) : (
                   <>
-                    {labels.updated} {moment(updatedAt)}
+                    {labels.updated} {moment(updatedAt ?? 0)}
                   </>
                 )}
               </p>
@@ -257,7 +301,9 @@ export function StatusPage({
             </SectionItemTitle>
             <ul className="flex min-w-0 flex-col gap-5">
               {group.services.map((service) => {
-                const Mark = icons[service.status];
+                const status = knownStatus(service.status);
+                const Mark = icons[status];
+                const { days, uptime = Number.NaN } = service;
                 return (
                   <li key={service.id} className="min-w-0">
                     <p className="mb-1 flex min-w-0 flex-wrap items-center justify-between gap-x-4 gap-y-1">
@@ -267,28 +313,31 @@ export function StatusPage({
                       <span className="flex items-center gap-1.5 text-sm">
                         <Mark
                           aria-hidden="true"
-                          className={cn("size-4 shrink-0", colours[service.status])}
+                          className={cn(
+                            "size-4 shrink-0",
+                            stale ? "text-muted-foreground" : colours[status],
+                          )}
                         />
-                        {labels.states[service.status]}
+                        {labels.states[status]}
                       </span>
                     </p>
                     <UptimeBar
-                      items={service.days}
+                      items={days}
                       locale={locale}
                       statusLabels={labels.states as Record<UptimeStatus, string>}
-                      startLabels={{
-                        sm: labels.bar.start30,
-                        md: labels.bar.start60,
-                        lg: labels.bar.start90,
-                      }}
-                      endLabel={labels.bar.today}
+                      // Of old figures the last day may not be today.
+                      endLabel={stale ? days.at(-1)?.label : labels.bar.today}
                       noValueLabel={labels.bar.noData}
                       labels={labels.bar.words}
                       label={labels.days(service.name)}
                       uptimeText={
-                        service.uptime === undefined
-                          ? undefined
-                          : labels.uptime(percent.format(shareBelow(service.uptime) / 100))
+                        uptime >= 0 && uptime <= 100
+                          ? labels.uptime(
+                              percent.format(shareBelow(uptime) / 100),
+                              days.length,
+                              count.format(days.length),
+                            )
+                          : undefined
                       }
                     />
                   </li>
@@ -298,8 +347,20 @@ export function StatusPage({
           </div>
         ))}
 
-        <div className="min-w-0">
-          <SectionItemTitle className="mb-3">{labels.incidents}</SectionItemTitle>
+        <div
+          className="min-w-0"
+          onFocus={() => {
+            inside.current = true;
+          }}
+          onBlur={(event: FocusEvent<HTMLElement>) => {
+            // The window was left, and not what is in it.
+            if (document.activeElement === event.target) return;
+            inside.current = event.currentTarget.contains(event.relatedTarget);
+          }}
+        >
+          <SectionItemTitle ref={history} tabIndex={-1} className="mb-3">
+            {labels.incidents}
+          </SectionItemTitle>
           {incidents.length === 0 ? (
             <p className="text-muted-foreground">{labels.noIncidents}</p>
           ) : (
@@ -307,11 +368,11 @@ export function StatusPage({
           )}
         </div>
 
-        {planned.length > 0 && (
+        {works.length > 0 && (
           <div className="min-w-0">
             <SectionItemTitle className="mb-3">{labels.planned}</SectionItemTitle>
             <ul className="flex min-w-0 flex-col gap-3">
-              {planned.map((work) => (
+              {works.map((work) => (
                 <li
                   key={work.id}
                   className="min-w-0 rounded-xl border border-border p-4 wrap-anywhere"
@@ -320,14 +381,24 @@ export function StatusPage({
                     <bdi>{work.title}</bdi>
                   </p>
                   <p className="text-muted-foreground text-sm">
+                    {isGoingOn(work) && (
+                      <>
+                        <span className="font-medium text-foreground">{labels.goingOn}</span>
+                        {" · "}
+                      </>
+                    )}
                     <LocalTime
                       start={work.from}
                       end={work.to}
                       locale={locale}
                       timeZone={timeZone}
                     />
-                    {" · "}
-                    <bdi suppressHydrationWarning>{labels.affected(named(work.services))}</bdi>
+                    {work.services.length > 0 && (
+                      <>
+                        {" · "}
+                        <bdi suppressHydrationWarning>{labels.affected(named(work.services))}</bdi>
+                      </>
+                    )}
                   </p>
                 </li>
               ))}
@@ -346,37 +417,91 @@ export function StatusPage({
   );
 }
 
-/** The figures that `refresh` brought last: one question at a time, only while the page is seen. */
-function useNews(refresh: StatusPageProps["refresh"]) {
-  const [news, setNews] = useState<StatusNews>();
+/** What passes for the moment of the figures: nobody has news from later than when it came. */
+interface Heard {
+  value: number | undefined;
+  at: number | null;
+}
+
+/**
+ * How old the figures are in milliseconds, or `NaN` where nobody can read when they were made. A
+ * server's clock may be ahead: its news is as old as it has been here. Without a moment of their own
+ * they are as old as the page, but only where newer ones should have come.
+ */
+function useAge(
+  updatedAt: string | number | Date | undefined,
+  reader: number | null,
+  isAsked: boolean,
+): number {
+  const value = updatedAt === undefined ? undefined : time(updatedAt);
+  const [heard, setHeard] = useState<Heard>({ value, at: reader });
+  const isSame = Object.is(heard.value, value);
+  if (!isSame || (heard.at === null && reader !== null)) setHeard({ value, at: reader });
+  if (value === undefined && !isAsked) return 0;
+  const came = isSame ? heard.at : reader;
+  if (reader === null || came === null) return Number.isNaN(value) ? Number.NaN : 0;
+  return Math.max(0, reader - Math.min(value ?? came, came));
+}
+
+/** Asks `refresh` for newer figures: one question at a time, and only while the page is seen. */
+function useNews(
+  refresh: StatusPageProps["refresh"],
+  isOld: boolean,
+  tell: (change: (last: StatusNews | undefined) => StatusNews) => void,
+) {
   const visible = usePageVisible();
-  const ask = useRef(refresh);
+  const latest = useRef({ refresh, isOld });
+  const ask = useRef<() => unknown>(null);
+  /** When it was asked last. Two reasons to ask may fall into one moment. */
+  const asked = useRef(0);
   useEffect(() => {
-    ask.current = refresh;
+    latest.current = { refresh, isOld };
   });
   const can = refresh !== undefined;
   useEffect(() => {
     if (!can || !visible) return;
-    let controller: AbortController | undefined;
-    let busy = false;
+    let current: AbortController | undefined;
     const run = async () => {
-      if (busy) return;
-      busy = true;
-      controller = new AbortController();
-      const { signal } = controller;
+      if (current || Date.now() - asked.current < EVERY / 2) return;
+      asked.current = Date.now();
+      const controller = new AbortController();
+      current = controller;
+      const end = () => {
+        clearTimeout(patience);
+        if (current === controller) current = undefined;
+      };
+      // One that never answers must not be the last question.
+      const patience = setTimeout(() => {
+        controller.abort();
+        end();
+      }, PATIENCE);
       try {
-        const next = await ask.current?.(signal);
-        if (next && !signal.aborted) setNews(next);
+        const next = await latest.current.refresh?.(controller.signal);
+        // A server in trouble may answer with something else.
+        if (!controller.signal.aborted && Array.isArray(next?.groups)) {
+          // Another server, or a cache, may know less than the one before.
+          tell((last) => (last && time(next.updatedAt) < time(last.updatedAt) ? last : next));
+        }
       } catch {
         // The old figures stay, and after a while the band says that they are old.
       }
-      busy = false;
+      end();
     };
+    ask.current = run;
+    // Whoever comes back to the page doesn't wait a minute for it.
+    if (latest.current.isOld) void run();
     const timer = setInterval(run, EVERY);
     return () => {
       clearInterval(timer);
-      controller?.abort();
+      ask.current = null;
+      if (!current) return;
+      current.abort();
+      // It brought nothing, so the next one needn't wait.
+      asked.current = 0;
     };
-  }, [can, visible]);
-  return news;
+  }, [can, visible, tell]);
+  // Nor does whoever got an old copy of it.
+  useEffect(() => {
+    if (isOld) ask.current?.();
+  }, [isOld]);
 }
