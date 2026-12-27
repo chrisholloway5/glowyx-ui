@@ -127,6 +127,7 @@ const articles = (count: number, written: string) =>
 /** Where a label gets a number twice, the second is written as the page's language does. */
 export const labels = {
   open: "Change…",
+  lost: "The choices could not be loaded. Try again.",
   close: "Close",
   cancel: "Cancel",
   // What should change

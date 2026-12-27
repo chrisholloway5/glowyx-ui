@@ -20,7 +20,7 @@ export default {
   picture: { press: "Change…" },
   makeItYours: [
     {
-      text: "Pass the records that are picked in your table, and in `fields` what can be changed: one of some options, or tags. Only what somebody picks here is changed. An empty value is never taken for emptying a field: that is a choice of its own, for fields with `clearable`.",
+      text: "Pass the records that are picked in your table, and in `fields` what can be changed: one of some options, or tags. Only what somebody picks here is changed. An empty value is never taken for emptying a field: that is a choice of its own, for fields with `clearable`. The dialog is fetched when somebody is about to open it, so the page with your table doesn't carry it.",
       code: `<BulkChange
   title={\`Change \${picked.length} articles\`}
   summary={\`\${picked.length} articles picked\`}

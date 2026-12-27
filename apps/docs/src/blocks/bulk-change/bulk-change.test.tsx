@@ -12,6 +12,8 @@ import {
 } from "./bulk-change";
 import { applyTo, countsOf, isReady, isSame, planOf, undoTo, verbsOf } from "./bulk-change-apply";
 import * as data from "./bulk-change-data";
+// Fetched when somebody is about to open it. Here it is ready, or a busy computer would load it within a test's wait.
+import "./bulk-change-panel";
 
 afterEach(cleanup);
 
@@ -126,8 +128,14 @@ describe("BulkChange", () => {
       locked: "Sold",
     },
   ];
-  const press = (name: string | RegExp) =>
-    act(async () => void fireEvent.click(screen.getByRole("button", { name })));
+  const dialog = () => screen.findByRole("dialog", { name: data.text.title });
+  const press = async (name: string | RegExp) => {
+    await act(async () => void fireEvent.click(screen.getByRole("button", { name })));
+    // It is fetched with the first press.
+    if (name !== labels.open) return;
+    await dialog();
+    await act(async () => {});
+  };
   const look = () => screen.getByRole("region", { name: labels.look });
   async function pick(name: string, option: string, at = 0) {
     await userEvent.click(screen.getAllByRole("combobox", { name })[at] as HTMLElement);
@@ -143,6 +151,56 @@ describe("BulkChange", () => {
     await pick(labels.field, "Tax class");
     await pick(labels.value, "Reduced rate");
   }
+
+  const offline = () =>
+    vi.doMock("./bulk-change-panel", () => {
+      throw new Error("offline");
+    });
+
+  it("says so when the dialog can't be fetched, and tries again with the next press", async () => {
+    offline();
+    const onOpenChange = vi.fn();
+    render(<BulkChange onOpenChange={onOpenChange} />);
+    const opener = screen.getByRole("button", { name: labels.open });
+    await act(async () => void fireEvent.click(opener));
+    expect(await screen.findByText(labels.lost)).toBeTruthy();
+    expect(onOpenChange.mock.calls).toEqual([[true], [false]]);
+    expect(screen.queryByRole("dialog")).toBeNull();
+    vi.doUnmock("./bulk-change-panel");
+    await press(labels.open);
+    expect(screen.queryByText(labels.lost)).toBeNull();
+    expect(onOpenChange.mock.calls).toEqual([[true], [false], [true]]);
+  });
+
+  it("fetches the dialog when somebody is about to press, and opens nothing by that", async () => {
+    render(<BulkChange />);
+    const opener = screen.getByRole("button", { name: labels.open });
+    fireEvent.pointerEnter(opener);
+    act(() => opener.focus());
+    await act(async () => {});
+    expect(screen.queryByRole("dialog")).toBeNull();
+    await press(labels.open);
+  });
+
+  it("stands in for a dialog that can't be fetched where the page has the button", async () => {
+    offline();
+    const onOpenChange = vi.fn();
+    const page = (open: boolean) => <BulkChange open={open} onOpenChange={onOpenChange} />;
+    const { container, rerender } = render(page(true));
+    expect(await screen.findByText(labels.lost)).toBeTruthy();
+    const again = screen.getByRole("button", { name: labels.open, description: /could not be/ });
+    expect(document.activeElement).toBe(again);
+    // A page that takes it away once it is closed would take the message away too.
+    expect(onOpenChange).not.toHaveBeenCalled();
+    rerender(page(false));
+    expect(container.innerHTML).toBe("");
+    rerender(page(true));
+    expect(await screen.findByText(labels.lost)).toBeTruthy();
+    vi.doUnmock("./bulk-change-panel");
+    await press(labels.open);
+    expect(screen.queryByText(labels.lost)).toBeNull();
+    expect(screen.queryByRole("button", { name: labels.open })).toBeNull();
+  });
 
   it("shows before and after, and counts only real changes", async () => {
     await reduced();
@@ -335,6 +393,7 @@ describe("BulkChange", () => {
     const onChange = vi.fn(() => new Promise<BulkAnswer>((done) => (finish = done)));
     const page = (open: boolean) => <BulkChange records={four} onChange={onChange} open={open} />;
     const { rerender } = render(page(true));
+    await dialog();
     await pick(labels.field, "Tax class");
     await pick(labels.value, "Reduced rate");
     await press(labels.submit);
@@ -508,8 +567,11 @@ describe("BulkChange", () => {
     });
   });
 
-  it("draws the dialog alone where the page has a button of its own", () => {
-    const { container } = render(<BulkChange records={four} open={false} />);
+  it("draws the dialog alone where the page has a button of its own", async () => {
+    const { container, rerender } = render(<BulkChange records={four} open={false} />);
     expect(container.innerHTML).toBe("");
+    rerender(<BulkChange records={four} open />);
+    await dialog();
+    expect(container.textContent).toBe("");
   });
 });
