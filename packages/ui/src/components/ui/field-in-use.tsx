@@ -4,6 +4,8 @@ import { cn } from "cn";
 import {
   type ForwardedRef,
   forwardRef,
+  type KeyboardEvent,
+  type MouseEvent,
   type ReactElement,
   type SyntheticEvent,
   useEffect,
@@ -381,7 +383,7 @@ export const FieldInUse = forwardRef<HTMLDivElement, FieldInUseProps>(function F
     ref as ForwardedRef<HTMLElement>,
     {
       onInput: input,
-      onKeyDownCapture: (event) => {
+      onKeyDownCapture: (event: KeyboardEvent<HTMLElement>) => {
         if (block(event) || by) return;
         const found = find();
         const changes = event.key.length === 1 || /^(Backspace|Delete)$/.test(event.key);
@@ -389,14 +391,14 @@ export const FieldInUse = forwardRef<HTMLDivElement, FieldInUseProps>(function F
         if (!isText(found) && changes && !event.ctrlKey && !event.metaKey) begin();
       },
       onKeyUpCapture: keep,
-      onMouseUpCapture: (event) => {
+      onMouseUpCapture: (event: MouseEvent<HTMLElement>) => {
         if (!block(event)) keep();
       },
       onSelectCapture: keep,
       onMouseDownCapture: block,
       onPointerDownCapture: block,
       onPointerUpCapture: block,
-      onClickCapture: (event) => {
+      onClickCapture: (event: MouseEvent<HTMLElement>) => {
         if (block(event) || by) return;
         if ((event.target as Element).closest("[role=option]")) begin();
       },

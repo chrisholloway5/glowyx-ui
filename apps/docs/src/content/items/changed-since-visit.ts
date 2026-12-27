@@ -57,7 +57,7 @@ export default {
   keywords: ["what changed", "new since last visit", "unread changes", "change markers", "review"],
   imports: ["ChangedSinceVisit", "ChangedBar", "ChangedPart"],
   usage:
-    '<ChangedSinceVisit rememberKey="order-4211">\n  <ChangedBar sticky />\n  <ChangedPart id="address" label="Address" changedAt={order.addressChangedAt} by="Ana">\n    <Address />\n  </ChangedPart>\n</ChangedSinceVisit>',
+    '<ChangedSinceVisit rememberKey="order-4211">\n  <ChangedBar sticky />\n  <ChangedPart id="address" label="Address" changedAt={order.addressChangedAt} by="Ana">\n    <p>{order.address}</p>\n  </ChangedPart>\n</ChangedSinceVisit>',
   examples: [
     "changed-since-visit-basic",
     "changed-since-visit-next-change",

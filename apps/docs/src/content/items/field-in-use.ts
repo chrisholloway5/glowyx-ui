@@ -47,6 +47,7 @@ export default {
   category: "forms",
   keywords: ["field lock", "collaborative editing", "live editing", "someone is typing", "claim"],
   imports: ["FieldInUse", "Field", "FieldLabel", "Input"],
+  clientUsage: true,
   usage:
     "<FieldInUse by={lock} onClaim={claim} onRelease={release}>\n  <Field>\n    <FieldLabel>Title</FieldLabel>\n    <Input value={title} onChange={(event) => setTitle(event.target.value)} />\n  </Field>\n</FieldInUse>",
   examples: ["field-in-use-basic", "field-in-use-several", "field-in-use-taken-back"],

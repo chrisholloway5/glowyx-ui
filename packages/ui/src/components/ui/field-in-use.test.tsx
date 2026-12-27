@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
-import { createRef, StrictMode, useState } from "react";
+import { userEvent } from "@testing-library/user-event";
+import { createRef, type Ref, StrictMode, useState } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -14,7 +14,11 @@ import { Textarea } from "./textarea.js";
 const ben = { id: "ben", name: "Ben" };
 const cleo = { id: "cleo", name: "Cleo" };
 
-type Props = Partial<FieldInUseProps> & { text?: string; area?: boolean };
+type Props = Partial<FieldInUseProps> & {
+  text?: string;
+  area?: boolean;
+  ref?: Ref<HTMLDivElement>;
+};
 
 function App({ text, area, ...props }: Props) {
   const [own, setOwn] = useState("");
