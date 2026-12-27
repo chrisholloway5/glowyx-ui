@@ -128,3 +128,7 @@ jobs:
       - run: node scripts/docs/check-live.ts
         env:
           EXPECTED: ${{ needs.build.outputs.expected }}
+      # Bing and others then come for the pages that changed. Google reads the sitemap by itself.
+      - if: github.ref == 'refs/heads/main'
+        continue-on-error: true
+        run: node scripts/docs/index-now.ts

@@ -6,6 +6,9 @@ import { sourceOf } from "../content/source-file.ts";
 import { trailOf } from "../content/trail.ts";
 import { pageAt, pagesByPath, pieceAt, shareImage } from "./page-metadata";
 
+/** The package's page on npm. */
+const NPM_URL = "https://www.npmjs.com/package/glowyx-ui";
+
 /** Whether people can import a piece from the version on npm. */
 const inPackage = (item: PageItem) => (isDrawn(item) || item.kind === "hook") && onNpm(item.id);
 
@@ -21,6 +24,13 @@ const frontPage = (): object[] => {
       url,
       image: shareImage("/"),
       codeRepository: GITHUB_URL,
+      // The same library on GitHub and npm, so that a search engine takes the three for one thing.
+      sameAs: [GITHUB_URL, NPM_URL],
+      author: {
+        "@type": "Person",
+        name: "chrisholloway5",
+        url: "https://github.com/chrisholloway5",
+      },
       programmingLanguage: "TypeScript",
       runtimePlatform: "React",
       license: sourceUrl("LICENSE"),
