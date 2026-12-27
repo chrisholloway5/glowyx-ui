@@ -66,7 +66,7 @@ export const RightsTableRow = memo(function RightsTableRow({
       <th
         scope="row"
         data-slot="rights-table-right"
-        className="sticky start-0 z-1 min-w-28 max-w-52 bg-card px-2 py-1.5 text-start align-middle font-normal"
+        className="sticky start-0 z-1 min-w-[min(7rem,30vw)] max-w-52 bg-card px-2 py-1.5 text-start align-middle font-normal"
       >
         <bdi data-slot="rights-table-label">{label}</bdi>
         {hint !== undefined && (

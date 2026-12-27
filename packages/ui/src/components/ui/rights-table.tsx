@@ -1,5 +1,6 @@
 "use client";
 
+import { cn } from "cn";
 import { CheckIcon } from "lucide-react";
 import {
   type ForwardedRef,
@@ -71,6 +72,9 @@ export interface RightsTableOwnProps {
 export type RightsTableProps = Omit<PartProps<"div">, keyof RightsTableOwnProps | "children"> &
   RightsTableOwnProps;
 
+/** What a rem is now, in pixels. */
+const rootSize = () => Number.parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+
 /**
  * Roles across, rights down: allowed, denied, from above or only for one's own, with what changed
  * before it is saved. It shows and collects: the server has to refuse as well.
@@ -122,12 +126,18 @@ export const RightsTable = forwardRef<HTMLDivElement, RightsTableProps>(function
   const box = useRef<HTMLDivElement>(null);
   const corner = useRef<HTMLTableCellElement>(null);
   const ref = useMergedRefs(root, forwardedRef);
+  const wide = useRef(0);
+  // By the size of the words: large ones need as much room on a desk as others on a phone.
+  const fit = useCallback(() => setNarrow(wide.current > 0 && wide.current < 36 * rootSize()), []);
   useAttach(
     root,
     useCallback(
       (element: HTMLDivElement) =>
-        observeSize(element, ({ width }) => setNarrow(width > 0 && width < 576)),
-      [],
+        observeSize(element, ({ width }) => {
+          wide.current = width;
+          fit();
+        }),
+      [fit],
     ),
   );
   // A cell that the arrow keys reach isn't left below the headings that stay.
@@ -136,11 +146,12 @@ export const RightsTable = forwardRef<HTMLDivElement, RightsTableProps>(function
     useCallback(
       (element: HTMLTableCellElement) =>
         observeSize(element, ({ width, height }) => {
+          fit();
           if (!box.current) return;
           box.current.style.scrollPaddingBlockStart = `${height}px`;
           box.current.style.scrollPaddingInlineStart = `${width}px`;
         }),
-      [],
+      [fit],
     ),
   );
 
@@ -290,7 +301,11 @@ export const RightsTable = forwardRef<HTMLDivElement, RightsTableProps>(function
             ref={box}
             data-slot="rights-table-scroll"
             tabIndex={-1}
-            className="max-h-[70vh] overflow-auto rounded-md border border-border bg-card text-card-foreground focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
+            className={cn(
+              "max-h-[70vh] overflow-auto rounded-md border border-border bg-card text-card-foreground focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
+              // Beside one role the names go along: they would leave no room for it.
+              narrow && "scroll-ps-0! [&_tr>*]:start-auto",
+            )}
           >
             <table
               {...grid.gridProps}

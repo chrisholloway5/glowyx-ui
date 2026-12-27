@@ -93,3 +93,22 @@ test("opens one menu for the menu key, also when the key lets go", async ({ page
   await expect(page.getByRole("menu")).toHaveCount(1);
   expect(await page.title()).not.toBe("a second menu");
 });
+
+for (const width of [320, 720]) {
+  test(`shows a whole cell with text of double the size, ${width} px wide`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await open(page);
+    await page.addStyleTag({ content: "html { font-size: 200% }" });
+    await expect(page.getByRole("combobox", { name: "Role" })).toBeVisible();
+    await page.getByRole("button", { name: /^Role 1, See plans/ }).focus();
+    const covered = await page.evaluate(() => {
+      const cell = document.activeElement as HTMLElement;
+      const { left, top, width, height } = cell.getBoundingClientRect();
+      return [0.05, 0.5, 0.95].filter((part) => {
+        const there = document.elementFromPoint(left + width * part, top + height / 2);
+        return !cell.contains(there);
+      });
+    });
+    expect(covered).toEqual([]);
+  });
+}
