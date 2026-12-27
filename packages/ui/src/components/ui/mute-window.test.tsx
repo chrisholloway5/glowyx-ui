@@ -482,6 +482,8 @@ describe("MuteWindow", () => {
     await passTime(1000);
     expect(screen.getByRole("status")).toBeEmptyDOMElement();
     await passTime(1_140_000, 60_000);
+    // It is said a moment after the strip shows it.
+    await passTime(200);
     expect(screen.getByRole("status")).toHaveTextContent("Ends in 10 min");
   });
 

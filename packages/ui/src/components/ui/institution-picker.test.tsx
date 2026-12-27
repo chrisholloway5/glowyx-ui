@@ -25,6 +25,8 @@ const choose = async (name: RegExp) => {
 const click = () => vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
 
 afterEach(() => {
+  // What waits to be written is written now: the next test would find it otherwise.
+  window.dispatchEvent(new Event("pagehide"));
   localStorage.clear();
   vi.restoreAllMocks();
 });
