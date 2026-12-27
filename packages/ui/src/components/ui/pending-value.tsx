@@ -2,9 +2,18 @@
 
 import { cn } from "cn";
 import { ArrowRightIcon, ClockIcon } from "lucide-react";
-import { type ForwardedRef, forwardRef, type ReactNode, useEffect, useRef, useState } from "react";
+import {
+  type ForwardedRef,
+  forwardRef,
+  type ReactNode,
+  type RefObject,
+  useRef,
+  useState,
+} from "react";
 import { useAsyncAction } from "../../hooks/use-async-action.js";
 import { useDateSettings } from "../../hooks/use-date-settings.js";
+import { useFocusHandover } from "../../hooks/use-focus-handover.js";
+import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import type { InstantLike, TimeZoneId } from "../../lib/time-zone.js";
 import { Button } from "./button.js";
@@ -102,12 +111,127 @@ function dayOf(day: string, locale: Intl.LocalesArgument) {
   }).format(date);
 }
 
+/** Who changed it, since when and why, behind a button. It goes with what waits. */
+function Details({
+  by,
+  since,
+  reason,
+  from,
+  onWithdraw,
+  words,
+  value,
+  ...time
+}: Pick<PendingValueOwnProps, "by" | "since" | "reason" | "from" | "onWithdraw"> & {
+  words: PendingValueLabels;
+  /** What takes the focus when the button has gone. */
+  value: RefObject<HTMLSpanElement | null>;
+  locale: Intl.LocalesArgument;
+  timeZone: TimeZoneId;
+  now: InstantLike | undefined;
+}) {
+  const [open, setOpen] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const action = useAsyncAction(async () => {
+    await onWithdraw?.();
+  });
+  const facts: [term: string, detail: ReactNode][] = [];
+  if (by) facts.push([words.by, <bdi key="by">{by}</bdi>]);
+  if (since !== undefined)
+    facts.push([words.since, <RelativeTime key="since" value={since} {...time} />]);
+  if (reason) facts.push([words.reason, reason]);
+
+  return (
+    <Popover
+      open={open}
+      onOpenChange={(next) => {
+        setOpen(next);
+        // It was read. One that comes while it is closed waits there.
+        if (!next && action.error !== null) action.reset();
+      }}
+    >
+      <PopoverTrigger
+        ref={trigger}
+        render={
+          <Button
+            size="icon-xs"
+            variant="ghost"
+            className="ms-1 align-middle"
+            aria-label={words.details}
+          >
+            <ClockIcon aria-hidden="true" />
+          </Button>
+        }
+      />
+      <PopoverContent
+        size="sm"
+        finalFocus={() => (trigger.current?.isConnected ? trigger.current : value.current)}
+      >
+        <PopoverTitle>{words.title}</PopoverTitle>
+        {facts.length > 0 && (
+          <dl data-slot="pending-value-facts" className="flex flex-col gap-1 text-sm">
+            {facts.map(([term, detail]) => (
+              <div
+                key={term}
+                data-slot="pending-value-fact"
+                className="flex min-w-0 flex-wrap gap-x-1.5"
+              >
+                <dt data-slot="pending-value-term" className="text-muted-foreground">
+                  {term}
+                </dt>
+                <dd data-slot="pending-value-detail" className="min-w-0 wrap-anywhere">
+                  {detail}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        )}
+        {from && (
+          <p data-slot="pending-value-from" className="text-sm">
+            {words.from(dayOf(from, time.locale))}
+          </p>
+        )}
+        {onWithdraw && (
+          <Button
+            size="sm"
+            variant="outline"
+            className="self-start"
+            loading={action.pending}
+            onClick={async () => {
+              if ((await action.run()).ok) setOpen(false);
+            }}
+          >
+            {words.withdraw}
+          </Button>
+        )}
+        {action.error !== null && (
+          <p role="alert" data-slot="pending-value-error" className="text-destructive text-sm">
+            {(action.error as Error).message || words.failed}
+          </p>
+        )}
+      </PopoverContent>
+    </Popover>
+  );
+}
+
 /**
  * The value that counts beside the one that waits for a yes, with who changed it and since when. It
  * takes a line, a table cell or a description list.
  */
-export const PendingValue = forwardRef<HTMLSpanElement, PendingValueProps>(function PendingValue(
+export const PendingValue = forwardRef<HTMLSpanElement, PendingValueProps>(
+  function PendingValue(props, ref) {
+    const { value, pending } = props;
+    const waits =
+      pending !== null && pending !== undefined && pending !== false && !Object.is(pending, value);
+    // Once something has waited, the value keeps an element of ours: it takes the focus of the button.
+    const [hasWaited, setHasWaited] = useState(waits);
+    if (waits && !hasWaited) setHasWaited(true);
+    return waits || hasWaited ? <Both ref={ref} waits={waits} {...props} /> : value;
+  },
+);
+
+const Both = forwardRef<HTMLSpanElement, PendingValueProps & { waits: boolean }>(function Both(
   {
+    waits,
     value,
     pending,
     by,
@@ -125,43 +249,30 @@ export const PendingValue = forwardRef<HTMLSpanElement, PendingValueProps>(funct
     className,
     ...props
   },
-  ref,
+  forwardedRef,
 ) {
   const words = { ...pendingValueLabels, ...labels };
+  const root = useRef<HTMLSpanElement>(null);
+  const ref = useMergedRefs(root, forwardedRef);
+  const current = useRef<HTMLSpanElement>(null);
   const { locale, timeZone, now } = useDateSettings({
     locale: ownLocale,
     timeZone: ownZone,
     now: ownNow,
   });
-  const [open, setOpen] = useState(false);
-  const [withdrawn, setWithdrawn] = useState(false);
-  const current = useRef<HTMLSpanElement>(null);
-  const done = useRef(false);
-  const action = useAsyncAction(async () => {
-    await onWithdraw?.();
-  });
-  const waits =
-    pending !== null && pending !== undefined && pending !== false && !Object.is(pending, value);
-
-  // The button that had the focus has gone with what waited.
-  useEffect(() => {
-    if (withdrawn) current.current?.focus();
-  }, [withdrawn]);
-  // Another value that waits is news again.
-  useEffect(() => {
-    if (!waits) return;
-    done.current = false;
-    setWithdrawn(false);
-  }, [waits]);
+  // The button goes with what waited, whoever has said yes or taken it back.
+  useFocusHandover(root, waits, () => current.current);
 
   const stack = layout === "stack";
-  const element = usePart(
+  const hasDetails = by || since !== undefined || reason || from || onWithdraw;
+  return usePart(
     "span",
     "pending-value",
     cn(
       "min-w-0 wrap-anywhere",
-      stack ? "flex flex-col items-start" : "inline",
-      size === "sm" ? "text-sm" : "text-base",
+      // Blocks, and no flex: they follow the `text-end` of a column of numbers.
+      stack && "block",
+      waits && (size === "sm" ? "text-sm" : "text-base"),
     ),
     {
       className,
@@ -172,12 +283,15 @@ export const PendingValue = forwardRef<HTMLSpanElement, PendingValueProps>(funct
             ref={current}
             tabIndex={-1}
             data-slot="pending-value-current"
-            className="rounded-sm font-semibold focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
+            className={cn(
+              "rounded-sm focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
+              waits && "font-semibold",
+            )}
           >
             {value}
           </span>
           {waits && (
-            <span data-slot="pending-value-next" className={cn(stack && "flex items-center gap-1")}>
+            <span data-slot="pending-value-next" className={cn(stack && "block")}>
               <span data-slot="pending-value-said" className="sr-only">
                 {words.willBe}
               </span>
@@ -185,8 +299,8 @@ export const PendingValue = forwardRef<HTMLSpanElement, PendingValueProps>(funct
                 aria-hidden="true"
                 data-slot="pending-value-arrow"
                 className={cn(
-                  "inline size-3.5 shrink-0 align-middle text-muted-foreground rtl:-scale-x-100",
-                  !stack && "mx-1.5",
+                  "me-1.5 inline size-3.5 shrink-0 align-middle text-muted-foreground rtl:-scale-x-100",
+                  !stack && "ms-1.5",
                 )}
               />
               <span
@@ -201,94 +315,18 @@ export const PendingValue = forwardRef<HTMLSpanElement, PendingValueProps>(funct
               <span data-slot="pending-value-said" className="sr-only">
                 {words.waiting}
               </span>
-              <Popover open={open} onOpenChange={setOpen}>
-                <PopoverTrigger
-                  render={
-                    <Button
-                      size="icon-xs"
-                      variant="ghost"
-                      className="ms-1 align-middle"
-                      aria-label={words.details}
-                    >
-                      <ClockIcon aria-hidden="true" />
-                    </Button>
-                  }
+              {hasDetails ? (
+                <Details
+                  value={current}
+                  {...{ by, since, reason, from, onWithdraw, words, locale, timeZone, now }}
                 />
-                <PopoverContent
-                  size="sm"
-                  finalFocus={() => (done.current ? current.current : true)}
-                >
-                  <PopoverTitle>{words.title}</PopoverTitle>
-                  <dl data-slot="pending-value-facts" className="flex flex-col gap-1 text-sm">
-                    {by && (
-                      <div data-slot="pending-value-fact" className="flex flex-wrap gap-x-1.5">
-                        <dt data-slot="pending-value-term" className="text-muted-foreground">
-                          {words.by}
-                        </dt>
-                        <dd data-slot="pending-value-detail">
-                          <bdi>{by}</bdi>
-                        </dd>
-                      </div>
-                    )}
-                    {since !== undefined && (
-                      <div data-slot="pending-value-fact" className="flex flex-wrap gap-x-1.5">
-                        <dt data-slot="pending-value-term" className="text-muted-foreground">
-                          {words.since}
-                        </dt>
-                        <dd data-slot="pending-value-detail">
-                          <RelativeTime
-                            value={since}
-                            locale={locale}
-                            timeZone={timeZone}
-                            now={now}
-                          />
-                        </dd>
-                      </div>
-                    )}
-                    {reason ? (
-                      <div data-slot="pending-value-fact" className="flex flex-wrap gap-x-1.5">
-                        <dt data-slot="pending-value-term" className="text-muted-foreground">
-                          {words.reason}
-                        </dt>
-                        <dd data-slot="pending-value-detail" className="min-w-0 wrap-anywhere">
-                          {reason}
-                        </dd>
-                      </div>
-                    ) : null}
-                  </dl>
-                  {from && (
-                    <p data-slot="pending-value-from" className="text-sm">
-                      {words.from(dayOf(from, locale))}
-                    </p>
-                  )}
-                  {onWithdraw && (
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      className="self-start"
-                      loading={action.pending}
-                      onClick={async () => {
-                        const result = await action.run();
-                        if (!result.ok) return;
-                        done.current = true;
-                        setOpen(false);
-                        setWithdrawn(true);
-                      }}
-                    >
-                      {words.withdraw}
-                    </Button>
-                  )}
-                  {action.error !== null && (
-                    <p
-                      role="alert"
-                      data-slot="pending-value-error"
-                      className="text-destructive text-sm"
-                    >
-                      {(action.error as Error).message || words.failed}
-                    </p>
-                  )}
-                </PopoverContent>
-              </Popover>
+              ) : (
+                <ClockIcon
+                  aria-hidden="true"
+                  data-slot="pending-value-icon"
+                  className="ms-1.5 inline size-3.5 shrink-0 align-middle text-muted-foreground"
+                />
+              )}
             </span>
           )}
         </>
@@ -302,6 +340,4 @@ export const PendingValue = forwardRef<HTMLSpanElement, PendingValueProps>(funct
       "data-tone": tone,
     },
   );
-  // Without one there is nothing of ours, but for what takes the focus after a withdrawal.
-  return !waits && !withdrawn ? value : element;
 });

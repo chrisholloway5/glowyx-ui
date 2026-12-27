@@ -68,16 +68,16 @@ export default {
     {
       id: "server",
       title: "What it says is yours",
-      text: "Which value counts and which waits comes from your server, and so does whether it can still be withdrawn. When the yes has come, give the new value and drop pending.",
+      text: "Which value counts and which waits comes from your server, and so does whether it can still be withdrawn. When the yes has come, give the new value and drop pending. The button for the details is there once you give by, since, reason, from or onWithdraw.",
     },
   ],
   props: [{ component: "PendingValue", rows: ownProps, inherits: renderNote("span") }],
   variants: { axes: { layout: ["inline", "stack"], size: ["md", "sm"] } },
   keyboard: [
-    { keys: "Tab", action: "Goes to the button for the details." },
+    { keys: "Tab", action: "Goes to the button for the details, if there are any." },
     { keys: "Enter, Space", action: "Opens them." },
     { keys: "Escape", action: "Closes them and goes back to the button." },
   ],
   accessibility:
-    'It reads as one sentence: the value, "will be", the waiting one, "waiting for approval". The arrow is hidden, and the waiting value has a dashed line as well as a colour. A withdrawal moves the focus to the value.',
+    'It reads as one sentence: the value, "will be", the waiting one, "waiting for approval". The arrow is hidden, and the waiting value has a dashed line as well as a colour. When the button goes with what waited, the value takes its focus.',
 } as const satisfies Item;
