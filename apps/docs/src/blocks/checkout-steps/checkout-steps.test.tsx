@@ -14,6 +14,8 @@ import {
   waysTo,
 } from "./checkout-steps-answers";
 import * as data from "./checkout-steps-data";
+// The page fetches it once it stands. Here it is ready, so that it always comes at once, and never only on some computers.
+import "./checkout-steps-choices";
 
 afterEach(() => {
   cleanup();
@@ -41,6 +43,8 @@ testSectionContract(CheckoutSteps, {
   optional: { help: null, terms: null, taxRate: null },
   data,
   level: 1,
+  // The ways to pay come with a file of their own, right after the script. All the rest has to stay as it was sent.
+  changing: "[data-slot=checkout-payment]",
   later: [
     // The ways of the other countries.
     ...textsIn(ways.slice(1)),
