@@ -1003,6 +1003,25 @@ export function serverTests(): void {
       expect((await late.get<Quote>("quotePlan", ten)).dueNow).toBe("60.00");
     });
 
+    test("on a free plan nothing waits for a day that was over long ago", async () => {
+      setClock(noon);
+      const nell = await as("new");
+      setClock("2027-06-01T12:00:00Z");
+      await nell.get("signInAgain", { password });
+      const three = { plan: "cottage", period: "month", seats: 3 };
+      expect(await nell.get("quotePlan", three)).toMatchObject({
+        startsAt: "now",
+        dueNow: "0.00",
+        next: null,
+      });
+      await nell.get("changePlan", { ...three, dueNow: "0.00", key: "one" });
+      expect((await nell.get<Billing>("billing")).bills).toMatchObject({
+        choice: three,
+        coming: null,
+        subscription: { status: "free", next: null },
+      });
+    });
+
     test("what is left over from a payment is taken off the next bills", async () => {
       setClock(noon);
       const odile = await as("owner+proven");

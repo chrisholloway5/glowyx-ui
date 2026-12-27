@@ -122,6 +122,8 @@ export function sumOf(now: KeptPlan, wanted: PlanChoice, there: number, today: s
   const full = priceOf(choice);
   const isLonger = choice.period === "year" && now.period === "month";
   const isShorter = choice.period === "month" && now.period === "year";
+  // A free plan has no period that would have to run out first.
+  const isFree = now.status === "free" && full === 0;
   const isNow = before === 0 ? full > 0 : full > 0 && !isShorter && (isLonger || full >= before);
   const { most = 0, name = "" } = planOf(choice.plan) ?? {};
   const over =
@@ -140,7 +142,10 @@ export function sumOf(now: KeptPlan, wanted: PlanChoice, there: number, today: s
   let lines: Sum["lines"] = [];
   let after: KeptPlan;
   let next: { amount: number; date: string } | null;
-  if (!isNow) {
+  if (isFree) {
+    after = { ...kept, ...choice };
+    next = null;
+  } else if (!isNow) {
     // What was paid for is used up first.
     after = {
       ...kept,
@@ -194,7 +199,7 @@ export function sumOf(now: KeptPlan, wanted: PlanChoice, there: number, today: s
     lines,
     after,
     quote: {
-      startsAt: isNow ? "now" : now.to,
+      startsAt: isNow || isFree ? "now" : now.to,
       lines: lines.map(({ text, amount }) => ({ text, amount: amountOf(amount) })),
       dueNow: amountOf(dueNow),
       next: next && { amount: amountOf(next.amount), date: next.date },
