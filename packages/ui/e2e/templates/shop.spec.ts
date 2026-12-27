@@ -1041,8 +1041,11 @@ test.describe("the till", () => {
     await page.evaluate(() =>
       localStorage.setItem("shop-pretend", JSON.stringify({ orders: [], sold: { "SW-102": 99 } })),
     );
-    await placeOrder(page).click();
-    await expect(page.getByText(checkoutWords.allGone)).toBeVisible();
+    await placeOrder(page).press("Enter");
+    const news = page.locator("[role=status]").filter({ hasText: checkoutWords.allGone });
+    await expect(news).toBeVisible();
+    // The button is gone, and the focus with it: it would fall to the top of the page.
+    await expect(news).toBeFocused();
     expect(await ordersOf(page)).toEqual([]);
   });
 

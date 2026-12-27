@@ -1,7 +1,7 @@
 "use client";
 
 import { InlineMessage, Link, Spinner } from "glowyx-ui";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CheckoutSteps, type CheckoutStepsProps } from "@/components/checkout-steps/checkout-steps";
 import type { CheckoutAmounts } from "@/components/checkout-steps/checkout-steps-answers";
 import { orderLinks } from "@/content/order-words";
@@ -78,6 +78,14 @@ export function TillSteps() {
 
   // What is sold out may have stayed behind after an order. That one was placed all the same.
   const isAllGone = items.length > 0 && wanted.length === 0 && basket.last === null;
+  const news = useRef<HTMLSpanElement>(null);
+  const hasPressed = useRef(false);
+  useEffect(() => {
+    // The button that had the focus is gone with the goods. Whoever opens the page is left where they are.
+    if (isAllGone && hasPressed.current && document.activeElement === document.body) {
+      news.current?.focus();
+    }
+  }, [isAllGone]);
   const rates = [...new Set(items.map(({ taxRate }) => taxRate ?? 0))];
   const wayIn = (values: { shipping?: unknown; way?: unknown }) =>
     ways.find(({ id }) => id === (values.way === "pickup" ? "fetch" : values.shipping)) ?? ways[0];
@@ -96,6 +104,7 @@ export function TillSteps() {
   /** What the steps make of an answer of the server. */
   const told = async (asked: Promise<OrderAnswer>): Promise<Answer> => {
     setWaiting(true);
+    hasPressed.current = true;
     const answer = await asked.catch((error) => {
       setWaiting(false);
       throw error;
@@ -147,7 +156,9 @@ export function TillSteps() {
         tone="info"
         live="polite"
         size="md"
-        className="mx-auto max-w-6xl px-4 pt-4 empty:hidden lg:px-8"
+        ref={news}
+        tabIndex={-1}
+        className="mx-auto max-w-6xl px-4 pt-4 outline-none empty:hidden lg:px-8"
       >
         {isAllGone && checkoutWords.allGone}
         {before !== null && (
