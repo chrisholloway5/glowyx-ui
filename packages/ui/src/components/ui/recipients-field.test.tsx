@@ -346,7 +346,7 @@ describe("RecipientsField", () => {
     expect(chips()).toEqual(["ana@example.com"]);
     expect(box()).toHaveValue("");
     expect(box()).toHaveAttribute("aria-expanded", "false");
-    expect(screen.queryByRole("listbox")).toBeNull();
+    await waitFor(() => expect(screen.queryByRole("listbox")).toBeNull());
   });
 
   it("moves a chip that is dropped on another line", () => {

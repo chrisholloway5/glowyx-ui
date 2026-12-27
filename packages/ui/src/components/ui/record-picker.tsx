@@ -7,13 +7,13 @@ import {
   type ReactElement,
   type ReactNode,
   type RefAttributes,
-  useLayoutEffect,
   useRef,
   useState,
 } from "react";
 import { useAnnounce } from "../../hooks/use-announce.js";
 import type { AsyncOptionsPage, AsyncOptionsRequest } from "../../hooks/use-async-options.js";
 import { useFormReset, useResetValue } from "../../hooks/use-form-reset.js";
+import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import {
   PickerList,
@@ -218,7 +218,7 @@ const Root = forwardRef(function RecordPicker(
 
   // The newest ones, for a record that takes its time to be made.
   const latest = useRef({ value, change });
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     latest.current = { value, change };
   });
 
