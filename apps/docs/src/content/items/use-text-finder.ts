@@ -128,12 +128,12 @@ export default {
     {
       id: "where",
       title: "What is found",
-      text: "The query is one phrase. A word is found over an `<em>` in the middle of it, but not from the end of one paragraph into the next. Left out is what nobody sees: hidden elements, a closed `<details>`, and what stands in a field. Keep the field and the count outside of the element, or the count would find itself.",
+      text: "The query is one phrase. A word is found over an `<em>` in the middle of it, but not from the end of one paragraph into the next. Left out is what nobody sees: hidden elements, a closed `<details>`, what stands in a field, and the words in a `<canvas>` or a `<video>` for browsers that can't draw it. Keep the field and the count outside of the element, or the count would find itself.",
     },
     {
       id: "changing",
       title: "Content that changes",
-      text: "New text is searched a tenth of a second later, and also what a class, `hidden` or `open` shows or hides. The present place stays the same one, also when others come before it, and nothing scrolls by itself. In a very long text hand over `useDeferredValue(query)`, so that typing stays smooth. A list that draws only its rows in view has only those to search.",
+      text: "New text is searched a tenth of a second later, also what a class, `hidden` or `open` shows or hides, and all of it when the element itself is shown at last, as in the panel of a tab. The present place stays the same one, also when others come before it, and nothing scrolls by itself. In a very long text hand over `useDeferredValue(query)`, so that typing stays smooth. A list that draws only its rows in view has only those to search.",
     },
     {
       id: "scrolling",

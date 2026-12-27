@@ -51,6 +51,7 @@ function Page() {
           {`${"far ".repeat(40)}plum${" away".repeat(20)}`}
         </pre>
         <p style={{ visibility: "hidden" }}>plum</p>
+        <p style={{ contentVisibility: "hidden" }}>plum</p>
         <details open={isOpen}>
           <summary>More</summary>
           <p>The last plum.</p>

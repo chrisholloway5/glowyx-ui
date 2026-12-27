@@ -37,9 +37,9 @@ const present = (page: Page, box: string) =>
 
 test("marks what people see, and nothing else", { tag: "@engines" }, async ({ page }) => {
   await open(page);
-  // Neither the invisible one nor the one in the closed part.
+  // Neither the two invisible ones nor the one in the closed part.
   await expect(said(page)).toHaveText("1 of 3");
-  expect(await marked(page, false)).toEqual(["plum", "plum", "plum"]);
+  expect(await marked(page, false)).toEqual(["plum", "plum"]);
   expect(await marked(page, true)).toEqual(["plum"]);
   await press(page, "Fold");
   await expect(said(page)).toHaveText("1 of 4");
@@ -85,6 +85,23 @@ test("draws the marks, in colours of your own too", { tag: "@engines" }, async (
     CSS.highlights.clear();
   });
   expect((await box.screenshot()).equals(withMarks)).toBe(false);
+});
+
+test("paints the place that was the present one as all others again", { tag: "@engines" }, async ({
+  page,
+}) => {
+  await open(page);
+  // All in the first line, so nothing scrolls.
+  await page.getByLabel("Find").fill("a");
+  await expect(said(page)).toHaveText(/^1 of/);
+  const box = page.getByTestId("box");
+  const first = await box.screenshot();
+  await press(page, "Next");
+  await expect(said(page)).toHaveText(/^2 of/);
+  expect((await box.screenshot()).equals(first)).toBe(false);
+  await press(page, "Previous");
+  await expect(said(page)).toHaveText(/^1 of/);
+  expect((await box.screenshot()).equals(first)).toBe(true);
 });
 
 test("takes the colour of the element for the present one", { tag: "@engines" }, async ({

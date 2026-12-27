@@ -46,8 +46,9 @@ const NOTHING = { count: 0, index: -1 };
 /** So long is waited for more changes of the content, in ms. */
 const WAIT = 100;
 
-/** What holds text that nobody reads there: code, and what a field began with. */
-const NO_TEXT = "script, style, textarea, select";
+/** What holds text that nobody reads there: code, what a field began with, and words for old browsers. */
+const NO_TEXT =
+  "script, style, textarea, select, canvas, video, audio, object, iframe, progress, meter";
 
 const canMark = () =>
   typeof CSS === "object" && "highlights" in CSS && typeof Highlight === "function";
@@ -64,14 +65,17 @@ function runsOf(root: Element): Run[] {
     const before = known.get(element);
     if (before) return before;
     const outer = element === root || !element.parentElement ? null : about(element.parentElement);
-    const { display } = getComputedStyle(element);
+    const { display, contentVisibility } = getComputedStyle(element);
     const isOut = outer?.isOut === true || display === "none" || element.matches(NO_TEXT);
     const made = {
       block: outer && /^(inline|contents)?$/.test(display) ? outer.block : element,
       isOut,
-      // Also what stands in a closed <details>. The second name is the one of older browsers.
+      // The two hide what they hold and are drawn themselves, so they are asked for by name.
       isDrawn:
         !isOut &&
+        contentVisibility !== "hidden" &&
+        !element.matches("details:not([open])") &&
+        // Also what stands in one of those. The second name is the one of older browsers.
         element.checkVisibility?.({ visibilityProperty: true, checkVisibilityCSS: true }) !== false,
     };
     known.set(element, made);
@@ -203,7 +207,7 @@ function createMarks(element: Element) {
   const set = (name: string, places: readonly Range[]) => {
     const highlight = new Highlight();
     for (const place of places) highlight.add(place);
-    // The present one lies on top of all.
+    // The present one goes before what another finder has marked there.
     highlight.priority = name === now ? 1 : 0;
     highlights.set(name, highlight);
   };
@@ -213,8 +217,17 @@ function createMarks(element: Element) {
   };
   return {
     clear,
-    show: (places: readonly Range[]) => set(all, places),
-    present: (place: Range) => set(now, [place]),
+    show: (places: readonly Range[]) => {
+      clear();
+      set(all, places);
+    },
+    /** Marked once: the colour of a selection can be half clear, and nobody could read it over the other. */
+    present: (place: Range) => {
+      const others = highlights.get(all);
+      for (const before of highlights.get(now) ?? []) others?.add(before);
+      others?.delete(place);
+      set(now, [place]);
+    },
     remove: () => {
       clear();
       root.adoptedStyleSheets = root.adoptedStyleSheets.filter((each) => each !== sheet);
@@ -315,9 +328,18 @@ export function useTextFinder(
       if (scroll && place && before && before.search !== search) reveal(place);
 
       // One that waits isn't put off again, or a text that never rests would never be searched.
-      const changes = new MutationObserver(() => {
+      const soon = () => {
         timer ??= setTimeout(find, WAIT);
+      };
+      // Something round it may have been closed, such as the panel of a tab.
+      let isShown = element.getClientRects().length > 0;
+      const sizes = new ResizeObserver(() => {
+        if (element.getClientRects().length > 0 === isShown) return;
+        isShown = !isShown;
+        soon();
       });
+      sizes.observe(element);
+      const changes = new MutationObserver(soon);
       changes.observe(element, {
         childList: true,
         characterData: true,
@@ -336,6 +358,7 @@ export function useTextFinder(
       return () => {
         clearTimeout(timer);
         changes.disconnect();
+        sizes.disconnect();
         move.current = null;
         marks.current?.clear();
         setAnswer(NOTHING);

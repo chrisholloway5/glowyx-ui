@@ -4,6 +4,7 @@ import { type ComponentType, type ReactNode, StrictMode, useRef } from "react";
 import { hydrateRoot, type Root } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { triggerResize } from "../../test/observers.js";
 import {
   type UseTextFinderOptions,
   type UseTextFinderReturn,
@@ -46,7 +47,7 @@ function Area({ query, children, isGone = false, ...options }: AreaProps) {
 }
 
 const marked = (name: string) => [...(registry.get(name) ?? [])].map(String);
-/** What is marked as found, and what as the present one, by component. */
+/** What is marked as found beside the present one, and what as the present one, by component. */
 const all = () => [...registry.keys()].filter((name) => !name.endsWith("-now")).map(marked);
 const now = () => [...registry.keys()].filter((name) => name.endsWith("-now")).map(marked);
 const said = () => [finder.count, finder.index];
@@ -95,7 +96,7 @@ describe("useTextFinder", () => {
     );
     expect(said()).toEqual([2, 0]);
     expect(finder.supported).toBe(true);
-    expect(all()).toEqual([["bicycle", "Bicycle"]]);
+    expect(all()).toEqual([["Bicycle"]]);
     expect(now()).toEqual([["bicycle"]]);
     expect(sheets[0]?.text).toContain([...registry.keys()][0]);
   });
@@ -141,6 +142,54 @@ describe("useTextFinder", () => {
       </Area>,
     );
     expect(finder.count).toBe(1);
+  });
+
+  it("leaves out the words for browsers that can't draw a thing, and what a fold holds directly", () => {
+    render(
+      <Area query="needle">
+        <canvas>needle</canvas>
+        <object data="needle.pdf" aria-label="A needle">
+          needle
+        </object>
+        <progress>needle</progress>
+        <meter>needle</meter>
+        <details>
+          <summary>A needle</summary>
+          needle
+        </details>
+        <details open>
+          <summary>More</summary>
+          needle
+        </details>
+      </Area>,
+    );
+    expect(finder.count).toBe(2);
+  });
+
+  it("marks the present place once: two colours over each other can't be read", () => {
+    render(<Area query="bike">a BIKE, a Bike and a bike</Area>);
+    expect([all(), now()]).toEqual([[["Bike", "bike"]], [["BIKE"]]]);
+    act(() => finder.next());
+    expect(now()).toEqual([["Bike"]]);
+    expect(all()[0]?.sort()).toEqual(["BIKE", "bike"]);
+  });
+
+  it("searches when it is shown at last, as in the panel of a tab", () => {
+    render(
+      <Area query="bike">
+        <p style={{ display: "none" }}>A bike</p>
+      </Area>,
+    );
+    expect(finder.count).toBe(0);
+    // Nothing in it has changed that an observer of the content would hear of.
+    area().querySelector("p")?.removeAttribute("style");
+    area().getClientRects = () => [new DOMRect(0, 0, 9, 9)] as unknown as DOMRectList;
+    triggerResize(area(), 9, 9);
+    pass(100);
+    expect(finder.count).toBe(1);
+    // Another size alone is no reason: a long text would be read at every step of a window that is dragged.
+    triggerResize(area(), 8, 8);
+    expect(vi.getTimerCount()).toBe(0);
   });
 
   it("hands its options on, and stops at the limit over all paragraphs", () => {
@@ -260,14 +309,14 @@ describe("useTextFinder", () => {
         <Area query="car">A car</Area>
       </>,
     );
-    expect(all()).toEqual([["bike"], ["car"]]);
+    expect(now()).toEqual([["bike"], ["car"]]);
     rerender(
       <>
         <Area query="">A bike</Area>
         <Area query="car">A car</Area>
       </>,
     );
-    expect(all()).toEqual([["car"]]);
+    expect(now()).toEqual([["car"]]);
   });
 
   it("counts and goes on where the browser can't mark", () => {
