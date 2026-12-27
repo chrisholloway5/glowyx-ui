@@ -201,6 +201,17 @@ describe("UptimeBar", () => {
     expect(screen.queryByRole("button")).toBeNull();
   });
 
+  it("keeps the focus when new days come, and when all of them go from under the button", () => {
+    const { rerender } = render(bar({ onValueChange: () => {} }));
+    fireEvent.focus(slider());
+    fireEvent.change(slider(), { target: { value: "1" } });
+    rerender(bar({ onValueChange: () => {}, items: [...days(2), ...some] }));
+    expect(slider()).toHaveAttribute("aria-valuetext", "13 December: Down, 5 minutes");
+    screen.getByRole("button", { name: "Select 13 December" }).focus();
+    rerender(bar({ onValueChange: () => {}, items: [] }));
+    expect(screen.getByText("No data")).toHaveFocus();
+  });
+
   it("has no axe violations", async () => {
     render(bar({ onValueChange: () => {}, uptimeText: "99.9 % uptime" }));
     await expectNoA11yViolations(document.body);

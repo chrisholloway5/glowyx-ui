@@ -251,6 +251,17 @@ describe("EventStrip", () => {
     expect(all("tooltip")).toHaveLength(0);
   });
 
+  it("keeps its place when rows are sorted again, and the focus when all of them go", () => {
+    const { rerender } = render(strip({ onValueChange: () => {} }));
+    fireEvent.focus(slider());
+    key("ArrowDown");
+    rerender(strip({ onValueChange: () => {}, rows: [...rows].reverse() }));
+    expect(says()).toContain("Server 2");
+    screen.getByRole("button", { name: "Select Server 2" }).focus();
+    rerender(strip({ onValueChange: () => {}, rows: [] }));
+    expect(screen.getByText("No data")).toHaveFocus();
+  });
+
   it("has no axe violations", async () => {
     render(strip({ onValueChange: () => {} }));
     await expectNoA11yViolations(document.body);

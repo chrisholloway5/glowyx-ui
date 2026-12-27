@@ -4,7 +4,9 @@ import { cn } from "cn";
 import { type ForwardedRef, forwardRef, useMemo, useRef } from "react";
 import { useOwnState } from "../../hooks/chart-context.js";
 import { type ChartCursorKey, useChartCursor } from "../../hooks/use-chart-cursor.js";
+import { useFocusHandover } from "../../hooks/use-focus-handover.js";
 import { useFormatLocale } from "../../hooks/use-format-locale.js";
+import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import type { PartProps } from "../../hooks/use-part.js";
 import { readTime, type TimeValue } from "../../lib/chart-time.js";
 import { seriesColor } from "../../lib/chart-utils.js";
@@ -104,6 +106,11 @@ export const EventStrip = forwardRef<HTMLElement, EventStripProps>(function Even
   ref: ForwardedRef<HTMLElement>,
 ) {
   const locale = useFormatLocale(given);
+  // The button under the chart goes with the last of the data: the focus then waits in the empty box.
+  const rootRef = useRef<HTMLElement>(null);
+  useFocusHandover(rootRef, rows, () =>
+    rootRef.current?.querySelector<HTMLElement>(`[data-slot="${slot}-empty"]`),
+  );
   const labels = { ...words, ...givenLabels };
   const places = useMemo(
     () => eventPlaces(rows, { from, to, alignOn, timeZone }),
@@ -228,7 +235,7 @@ export const EventStrip = forwardRef<HTMLElement, EventStripProps>(function Even
   return (
     <ChartFigure
       {...props}
-      ref={ref}
+      ref={useMergedRefs(ref, rootRef)}
       slot={slot}
       empty={rows.length === 0 || (total === 0 && !places.rows.some((row) => row.unaligned))}
       summaryText={labels.summary(labels.events(total), rows.length)}

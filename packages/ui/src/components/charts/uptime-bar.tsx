@@ -5,8 +5,10 @@ import { type ForwardedRef, forwardRef, useRef, useState } from "react";
 import { useOwnState } from "../../hooks/chart-context.js";
 import { useChartCursor } from "../../hooks/use-chart-cursor.js";
 import { useElementSize } from "../../hooks/use-element-size.js";
+import { useFocusHandover } from "../../hooks/use-focus-handover.js";
 import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
+import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import type { PartProps } from "../../hooks/use-part.js";
 import { round } from "../../lib/chart-utils.js";
 import { ChartFigure, ChartFigurePlot, type ChartFigureProps } from "./chart-figure.js";
@@ -145,6 +147,11 @@ export const UptimeBar = forwardRef<HTMLElement, UptimeBarProps>(function Uptime
   ref: ForwardedRef<HTMLElement>,
 ) {
   const locale = useFormatLocale(given);
+  // The button under the chart goes with the last of the data: the focus then waits in the empty box.
+  const rootRef = useRef<HTMLElement>(null);
+  useFocusHandover(rootRef, items, () =>
+    rootRef.current?.querySelector<HTMLElement>(`[data-slot="${slot}-empty"]`),
+  );
   const labels = { ...words, ...givenLabels };
   const states = { ...statuses, none: noValueLabel, ...statusLabels };
   const bars = items.slice(-visible.lg);
@@ -212,7 +219,7 @@ export const UptimeBar = forwardRef<HTMLElement, UptimeBarProps>(function Uptime
   return (
     <ChartFigure
       {...props}
-      ref={ref}
+      ref={useMergedRefs(ref, rootRef)}
       slot={slot}
       empty={bars.length === 0}
       summaryText={labels.summary(
