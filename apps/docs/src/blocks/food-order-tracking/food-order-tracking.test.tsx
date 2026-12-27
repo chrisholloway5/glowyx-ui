@@ -158,6 +158,30 @@ describe("the time", () => {
     expect(said()).toContain("It gets later than we said. Here at about 19:45.");
   });
 
+  it("reads out each delay, also the second one after the same promise", async () => {
+    const { show } = track({ at: null });
+    const late = { was: clock("19:23:00") };
+    show({ status: on("cooking", { heardAt: clock("19:03:30"), at: clock("19:44:00"), late }) });
+    await pass(2_000);
+    expect(said()).toContain("Here at about 19:45.");
+    /** All that is told while the time passes: a message is taken away again after a while. */
+    const told = async (seconds: number) => {
+      const all: string[] = [];
+      for (let second = 0; second < seconds; second++) {
+        await pass(1_000);
+        all.push(said());
+      }
+      return all.join("|");
+    };
+    // Five minutes more are nobody's news.
+    show({ status: on("cooking", { heardAt: clock("19:06:00"), at: clock("19:50:00"), late }) });
+    expect(await told(70)).not.toContain("19:50");
+    expect(headline()).toHaveTextContent("19:50");
+    show({ status: on("cooking", { heardAt: clock("19:09:00"), at: clock("20:14:00"), late }) });
+    expect(await told(70)).toContain("It gets later than we said. Here at about 20:15.");
+    expect(headline()).toHaveTextContent("20:15");
+  });
+
   it("promises nothing that has gone by", () => {
     const { show } = track({
       status: on("riding", { heardAt: clock("19:26:00") }),
@@ -238,6 +262,18 @@ describe("the news", () => {
     view.unmount();
     await pass(90_000);
     expect(signals).toHaveLength(before);
+  });
+
+  it("takes the later of two answers that name the same moment", async () => {
+    const answers = [on("ready"), on("riding")];
+    const onRefresh = vi.fn(async () => answers.shift() ?? on("door"));
+    track({ at: null, onRefresh });
+    await pass(31_000);
+    expect(screen.getByText(/It is packed/)).toBeVisible();
+    await pass(30_000);
+    expect(screen.getByText("Ravi is on the way to you.")).toBeVisible();
+    await pass(30_000);
+    expect(headline()).toHaveTextContent("Ravi is at your door");
   });
 
   it("doesn't turn the order back when an old answer comes late", async () => {
@@ -336,6 +372,9 @@ describe("what it works with", () => {
     const old = on("cooking", { heardAt: clock("19:00:00") });
     expect(newer(old, status)).toBe(status);
     expect(newer(status, old)).toBe(status);
-    expect(newer(null, old)).toBe(old);
+    expect(newer(old, null)).toBe(old);
+    // Of the same moment the one that came second.
+    const same = { ...old };
+    expect(newer(old, same)).toBe(same);
   });
 });

@@ -41,6 +41,7 @@ import {
 import { FoodMap, type FoodPlan } from "./food-order-tracking-map";
 import { FoodOrderedDishes } from "./food-order-tracking-order";
 import {
+  FIVE,
   type FoodRider,
   type FoodStage,
   type FoodStatus,
@@ -209,7 +210,7 @@ export function FoodTrackingView({
   const { announce, region } = useAnnounce();
 
   const [asked, setAsked] = useState<FoodStatus | null>(null);
-  const status = newer(asked, givenStatus);
+  const status = newer(givenStatus, asked);
   const { stage, rider, late } = status;
   const isRiding = stage === "riding" || stage === "lost";
   const isCollected = order.way === "collection";
@@ -227,7 +228,7 @@ export function FoodTrackingView({
           own.signal.addEventListener("abort", () => refuse(own.signal.reason));
         });
         const answer = await Promise.race([onRefresh({ signal: own.signal }), ended]);
-        setAsked((last) => newer(last, answer));
+        setAsked((last) => (last ? newer(last, answer) : answer));
       } catch {
         // Nothing to do: the page says by itself when it last heard, and asks again.
       } finally {
@@ -278,17 +279,19 @@ export function FoodTrackingView({
   const title = headline();
   const sentence = saying();
 
-  // Told once for each part, for a stop less and for a delay. A time that moves by itself is nobody's news.
+  // Told once for each part, for a stop less and for each delay. A time that moves by itself is nobody's news.
   const words = [late && !isOver(stage) ? labels.lateTitle : "", title, sentence]
     .filter(Boolean)
     .join(". ");
   const mark = `${stage} ${late?.was} ${isRiding ? status.stops : ""}`;
-  const lastMark = useRef(mark);
+  const lastTold = useRef({ mark, time });
   useEffect(() => {
-    if (lastMark.current === mark) return;
-    lastMark.current = mark;
+    const last = lastTold.current;
+    const isLater = late && last.time !== null && time !== null && time >= last.time + 2 * FIVE;
+    if (last.mark === mark && !isLater) return;
+    lastTold.current = { mark, time };
     announce(words);
-  }, [mark, words, announce]);
+  }, [mark, words, late, time, announce]);
 
   const steps = [
     { id: "taken", label: labels.taken },

@@ -37,7 +37,7 @@ export interface FoodStatus {
 }
 
 export const MINUTE = 60_000;
-const FIVE = 5 * MINUTE;
+export const FIVE = 5 * MINUTE;
 /** So long without news, and the page says when it last heard. */
 const QUIET = 3 * MINUTE;
 
@@ -55,6 +55,6 @@ export const isOver = (stage: FoodStage) => stage === "here" || stage === "refus
 export const isQuiet = ({ stage, heardAt }: FoodStatus, now: number) =>
   !isOver(stage) && now - Date.parse(heardAt) > QUIET;
 
-/** The newer of two. An answer that was long on its way doesn't turn the order back. */
-export const newer = (one: FoodStatus | null, other: FoodStatus) =>
-  one && Date.parse(one.heardAt) >= Date.parse(other.heardAt) ? one : other;
+/** The newer of two, and of the same moment the second. An answer that was long on its way doesn't turn the order back. */
+export const newer = (one: FoodStatus, other: FoodStatus | null) =>
+  other && !(Date.parse(one.heardAt) > Date.parse(other.heardAt)) ? other : one;
