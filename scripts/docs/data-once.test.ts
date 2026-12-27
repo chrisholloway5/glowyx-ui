@@ -97,9 +97,9 @@ describe("a page that wakes up", () => {
   /** Runs what the page has in its head, and then Next.js. `come`: how somebody came to the page. */
   function open(come = "navigate") {
     const html = withoutData(pageWith(data), data);
-    const code = html
+    const [code = ""] = html
       .slice(html.lastIndexOf("<script>", html.indexOf("</head>")) + 8)
-      .split("</script>")[0];
+      .split("</script>");
     expect(code).toContain("__next_s");
     new Function("self", "fetch", "location", "performance", code)(
       globalThis,
