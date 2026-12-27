@@ -36,10 +36,9 @@ export function useGridPresses<Row>({
       if (event.defaultPrevented || writing.isOn() || !target.closest(CELL)) return;
       if (target.matches(FIELDS)) return;
       const { key, ctrlKey, metaKey, altKey, shiftKey } = event;
-      if (
-        (key === "Delete" || key === "Backspace") &&
-        !(ctrlKey || metaKey || altKey || shiftKey)
-      ) {
+      const isHeld = ctrlKey || metaKey || altKey;
+      if (key === "Tab" && !isHeld && writing.pass(shiftKey ? -1 : 1)) event.preventDefault();
+      if ((key === "Delete" || key === "Backspace") && !isHeld && !shiftKey) {
         event.preventDefault();
         const { active, range } = grid.getState();
         if (active && !writing.isSpill(active))

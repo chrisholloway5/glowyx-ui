@@ -340,6 +340,38 @@ describe("DataGrid's edits", () => {
     expect(cell(0, 3)).toHaveFocus();
   });
 
+  it("leaves a cell of a run as it is with another Tab, until Escape or an arrow key ends the run", async () => {
+    const user = userEvent.setup();
+    render(<Sheet />);
+    const isLeft = () => !screen.getByRole("grid").contains(document.activeElement);
+    goTo(0, 1);
+    await user.keyboard("1{Tab}{Tab}");
+    expect(cell(0, 3)).toHaveFocus();
+    await user.keyboard("{Shift>}{Tab}{/Shift}");
+    expect(cell(0, 2)).toHaveFocus();
+    // Over the name of the next row, which is fixed.
+    await user.keyboard("{Tab}{Tab}5{Enter}");
+    expect(text(1, 1)).toBe("5");
+    // Enter went down in the column where the run began.
+    expect(cell(2, 1)).toHaveFocus();
+    await user.keyboard("{Tab}");
+    expect(isLeft()).toBe(true);
+
+    for (const key of ["{Escape}", "{ArrowUp}{ArrowDown}"]) {
+      goTo(1, 1);
+      await user.keyboard(`2{Tab}${key}`);
+      expect(cell(1, 2)).toHaveFocus();
+      await user.keyboard("{Tab}");
+      expect(isLeft()).toBe(true);
+    }
+    // Nor does it hold anybody at the end of the sheet.
+    goTo(3, 2);
+    await user.keyboard("3{Tab}");
+    expect(cell(3, 3)).toHaveFocus();
+    await user.keyboard("{Tab}");
+    expect(isLeft()).toBe(true);
+  });
+
   it("ends once when Enter and a blur come together, and keeps the text when one clicks elsewhere", async () => {
     const user = userEvent.setup();
     render(<Sheet />);

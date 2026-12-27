@@ -52,6 +52,12 @@ export function useGridEdit<Row>(options: GridEditOptions<Row>) {
   const { store, rows, columns, getRowId, placeOf, canEdit, focus, say, words } = options;
   /** Where a run of Tabs began, and where it is now. */
   const run = useRef<{ column: number; at: CellPosition } | null>(null);
+  // An arrow key went elsewhere, or Escape took the mark away.
+  useIsomorphicLayoutEffect(() => {
+    const { active, range } = store.getState();
+    const at = run.current?.at;
+    if (!range || at?.row !== active?.row || at?.column !== active?.column) run.current = null;
+  });
 
   const start = (cell: CellPosition, firstKey?: string): boolean => {
     const row = rows[cell.row];
@@ -124,17 +130,16 @@ export function useGridEdit<Row>(options: GridEditOptions<Row>) {
   };
 
   const goOn = (cell: CellPosition, move: GridMove) => {
-    const last = run.current;
-    const isRun = last?.at.row === cell.row && last.at.column === cell.column;
+    const began = run.current?.column ?? cell.column;
     if (move === "next" || move === "previous") {
       const at = nextFree(cell, move === "next" ? 1 : -1) ?? cell;
-      run.current = { column: isRun ? last.column : cell.column, at };
+      run.current = { column: began, at };
       return focus(at);
     }
     run.current = null;
     const row = cell.row + (move === "down" ? 1 : -1);
     // After a run of Tabs back to where it began, as people fill in one row after the other.
-    const column = isRun && move === "down" ? last.column : cell.column;
+    const column = move === "down" ? began : cell.column;
     focus(row in rows ? { row, column } : cell);
   };
 
@@ -173,6 +178,18 @@ export function useGridEdit<Row>(options: GridEditOptions<Row>) {
     }),
     /** Whether somebody writes in a cell now. The keys are the field's then. */
     isOn: () => store.getState().edit !== null,
+    /**
+     * Tab on a cell of a run that nobody writes in: on to the next one, as people leave some of a row as they are.
+     * `false` where there is none, and Tab leaves the grid.
+     */
+    pass(by: 1 | -1): boolean {
+      const last = run.current;
+      const at = last && nextFree(last.at, by);
+      if (!at) return false;
+      last.at = at;
+      focus(at);
+      return true;
+    },
     /** The next Enter goes straight down again. */
     endRun() {
       run.current = null;
