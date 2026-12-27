@@ -104,6 +104,8 @@ export function SiteFooterContact({
           {wayHref && (
             <a
               href={wayHref}
+              // Your server may know the country in it by another name than the browser.
+              suppressHydrationWarning
               aria-label={labels.wayNamed(streetOf(place))}
               className={buttonVariants({ size: "lg", variant: "outline" })}
             >
@@ -120,7 +122,7 @@ export function SiteFooterContact({
         )}
       >
         {hours && (
-          <section className="min-w-0 @[64rem]/foot:col-start-2 @[64rem]/foot:row-start-1 @[40rem]/foot:max-[64rem]/foot:order-last">
+          <section className="min-w-0 @[64rem]/foot:col-start-2 @[64rem]/foot:row-start-1">
             <Heading className={heading}>{labels.hours}</Heading>
             <SiteFooterContactHours
               {...{ hours, locale }}
@@ -151,6 +153,7 @@ export function SiteFooterContact({
             {wayHref && (
               <Link
                 href={wayHref}
+                suppressHydrationWarning
                 aria-label={labels.wayNamed(streetOf(place))}
                 tone="default"
                 className="mt-3 inline-block @max-[40rem]/foot:hidden"
