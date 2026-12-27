@@ -255,7 +255,7 @@ function DataGridRender<Row>(props: DataGridProps<Row>, ref: ForwardedRef<HTMLEl
     onRangeChange,
     marked: (high, wide) => words.marked(count(high), count(wide)),
   });
-  const change = useGridChanges<Row>({
+  const { change, refusedAt, forget } = useGridChanges<Row>({
     table,
     getState: store.getState,
     mark: store.mark,
@@ -276,6 +276,8 @@ function DataGridRender<Row>(props: DataGridProps<Row>, ref: ForwardedRef<HTMLEl
     canEdit,
     editorOf,
     change,
+    refusedAt,
+    forget,
     reveal,
     focus: cells.focus,
     say,

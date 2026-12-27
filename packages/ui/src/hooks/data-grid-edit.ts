@@ -25,6 +25,8 @@ export interface GridEditOptions<Row> {
   canEdit: (row: Row, column: DataColumn<Row>) => boolean;
   editorOf: (column: DataColumn<Row>) => GridEditor | undefined;
   change: DataGridHandle<Row>["change"];
+  refusedAt: (place: GridPlace) => { value: unknown } | undefined;
+  forget: (places: readonly GridPlace[]) => void;
   reveal: (cell: CellPosition) => void;
   focus: (cell: CellPosition) => void;
   say: (message: string) => void;
@@ -60,8 +62,11 @@ export function useGridEdit<Row>(options: GridEditOptions<Row>) {
     options.reveal(cell);
     const place = { id: getRowId(row), column: column.id };
     const before = heldValue(column, row, store.markOf(place.id, place.column));
+    // Nobody has to type again what couldn't be saved. A letter begins a new value all the same.
+    const lost = firstKey === undefined && options.refusedAt(place);
+    const edit = { ...place, before, firstKey, ...(lost && { value: lost.value }) };
     // At once: the next letter has to find the field, and a phone shows its keys only within the press itself.
-    flushSync(() => store.set({ edit: { ...place, before, firstKey } }));
+    flushSync(() => store.set({ edit }));
     return true;
   };
 
@@ -110,18 +115,21 @@ export function useGridEdit<Row>(options: GridEditOptions<Row>) {
     const row = rows[cell?.row ?? -1] as Row;
     const now = column && heldValue(column, row, store.markOf(place.id, place.column));
     if (isField) store.set({ edit: null });
-    if (!isSameValue(now, value)) {
-      options.change([{ ...place, value }]);
-      // Somebody else had written there meanwhile. The one who typed last wins, and hears of it.
-      if (isField && !isSameValue(edit.before, now)) say(words.overwritten(options.write(now)));
-    }
+    options.change([{ ...place, value }]);
+    // Somebody else had written there meanwhile. The one who typed last wins, and hears of it.
+    if (isField && !isSameValue(value, now) && !isSameValue(edit.before, now))
+      say(words.overwritten(options.write(now)));
     if (cell && move !== "stay") goOn(cell, move);
   });
 
   return {
     start,
     commit,
-    cancel: useStableCallback(() => store.set({ edit: null })),
+    cancel: useStableCallback(() => {
+      const { edit } = store.getState();
+      if (edit && "value" in edit) options.forget([edit]);
+      store.set({ edit: null });
+    }),
     /** Whether somebody writes in a cell now. The keys are the field's then. */
     isOn: () => store.getState().edit !== null,
     /** The next Enter goes straight down again. */

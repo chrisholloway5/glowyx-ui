@@ -509,6 +509,42 @@ describe("DataGrid while a change is saved", () => {
     expect(text(0, 1)).toBe("9");
   });
 
+  it("brings back what was refused for another try, and Escape or the old value ends it", async () => {
+    const user = userEvent.setup();
+    const refuse = () => Promise.reject(new Error("The server is asleep."));
+    asked.mockImplementationOnce(refuse).mockImplementationOnce(refuse);
+    render(<Sheet />);
+    goTo(1, 3);
+    await user.keyboard("Three parts{Enter}");
+    await waitFor(() => expect(cell(1, 3)).toHaveAttribute("aria-invalid", "true"));
+    goTo(1, 3);
+    await user.keyboard("{F2}");
+    expect(field()).toHaveValue("Three parts");
+    // Enter alone asks for it again.
+    await user.keyboard("{Enter}");
+    expect(asked).toHaveBeenCalledTimes(2);
+    await waitFor(() => expect(cell(1, 3)).toHaveAttribute("aria-invalid", "true"));
+    goTo(1, 3);
+    // A letter begins anew, and leaving that is no answer to the refusal.
+    await user.keyboard("x");
+    expect(field()).toHaveValue("x");
+    await user.keyboard("{Escape}");
+    expect(cell(1, 3)).toHaveAttribute("aria-invalid", "true");
+    await user.keyboard("{F2}{Escape}");
+    expect(cell(1, 3)).not.toHaveAttribute("aria-invalid");
+    await user.keyboard("{F2}");
+    expect(field()).toHaveValue("Two parts");
+    await user.keyboard("{Escape}");
+    asked.mockImplementationOnce(refuse);
+    await user.keyboard("Four{Enter}");
+    await waitFor(() => expect(cell(1, 3)).toHaveAttribute("aria-invalid", "true"));
+    goTo(1, 3);
+    asked.mockClear();
+    await user.keyboard("Two parts{Enter}");
+    expect(asked).not.toHaveBeenCalled();
+    expect(cell(1, 3)).not.toHaveAttribute("aria-invalid");
+  });
+
   it("says nothing of an old value that is refused while a newer one is on its way", async () => {
     const user = userEvent.setup();
     const ends: { save: () => void; refuse: (reason: Error) => void }[] = [];

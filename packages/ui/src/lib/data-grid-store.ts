@@ -111,8 +111,14 @@ export interface DataGridState<Row> {
   active: CellPosition | null;
   /** What is marked, counted from 0. */
   range: CellRange | null;
-  /** The cell that is written in, the letter it began with and what it held then. */
-  edit: (GridPlace & { firstKey?: string | undefined; before?: unknown }) | null;
+  /** The cell that is written in, the letter it began with and what it held then. `value` is what was refused before. */
+  edit:
+    | (GridPlace & {
+        firstKey?: string | undefined;
+        before?: unknown | undefined;
+        value?: unknown | undefined;
+      })
+    | null;
 }
 
 /** All that can be done with a grid. The object is always the same one, so it can wait in an effect. */

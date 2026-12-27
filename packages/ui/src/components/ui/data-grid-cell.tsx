@@ -78,6 +78,7 @@ export const GridCell = memo(
     const value = heldValue(column, row, mark);
     const editor = view.editorOf(column);
     const isEdited = has(sign.edited);
+    const edit = isEdited ? view.store.getState().edit : null;
     const isFixed = has(sign.fixed);
     const isOdd = isFixed && !view.isFixed;
 
@@ -138,8 +139,8 @@ export const GridCell = memo(
         {editor && !isFixed && (isEdited || editor.always) ? (
           <Editing
             editor={editor}
-            value={value ?? null}
-            firstKey={isEdited ? view.store.getState().edit?.firstKey : undefined}
+            value={(edit && "value" in edit ? edit.value : value) ?? null}
+            firstKey={edit?.firstKey}
             onCommit={(next, move) => commit({ id, column: column.id }, next, move)}
             onCancel={cancel}
             row={row}
