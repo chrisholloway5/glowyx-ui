@@ -5,7 +5,7 @@ export function plain(name: string): string | null {
   const last = name.split(/[/\\]/).pop() ?? "";
   const clean = last
     // biome-ignore lint/suspicious/noControlCharactersInRegex: these are what is taken out
-    .replace(/[\u0000-\u001f\u007f-\u009f\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, "")
+    .replace(/[\u0000-\u001f\u007f-\u009f\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, "") // eslint-disable-line -- as said above
     .trim();
   return clean === "" || clean === "." || clean === ".." ? null : clean;
 }

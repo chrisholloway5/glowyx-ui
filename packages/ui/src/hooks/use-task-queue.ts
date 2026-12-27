@@ -14,7 +14,7 @@ export interface QueuedTask<Job, Result> {
   /** What the job gave, when it is `done`. */
   result?: Result | undefined;
   /** What it threw, when it has `failed`. */
-  error?: unknown;
+  error?: unknown | undefined;
 }
 
 export interface TaskRunContext {

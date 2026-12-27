@@ -274,6 +274,7 @@ export function useLoadPages<Item>(
   );
 
   // Before the effect has run, the list of the key before is not the answer to this one.
-  const { key: _, ...state } = shown.key === key ? shown : starting<Item>(key);
-  return { ...state, ...does };
+  const now = shown.key === key ? shown : starting<Item>(key);
+  const { items, status, loadingMore, hasMore, error } = now;
+  return { items, status, loadingMore, hasMore, error, ...does };
 }

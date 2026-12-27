@@ -28,7 +28,7 @@ export interface DownloadState {
   /** Bytes a second, while it comes. */
   speed?: number | undefined;
   /** What failed. For an answer that refuses, its `message` is what the server wrote. */
-  error?: unknown;
+  error?: unknown | undefined;
 }
 
 export interface UseDownloadReturn extends DownloadState {

@@ -54,7 +54,7 @@ export interface UploadedFile {
   /** The seconds that are left, while it is sent. */
   left?: number | undefined;
   /** What failed, while `status` is `error`. */
-  error?: unknown;
+  error?: unknown | undefined;
 }
 
 export interface UseUploadReturn {
@@ -98,7 +98,9 @@ export function useUpload(options: UseUploadOptions): UseUploadReturn {
   });
 
   const forget = (id: string) => {
-    latest.current.stored.setValue(({ [id]: _, ...rest }) => rest);
+    latest.current.stored.setValue((all) =>
+      Object.fromEntries(Object.entries(all).filter(([one]) => one !== id)),
+    );
   };
 
   const run = async (job: Job, { signal, onProgress }: TaskRunContext) => {

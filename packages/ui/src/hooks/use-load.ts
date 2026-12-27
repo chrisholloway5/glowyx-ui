@@ -46,8 +46,8 @@ export interface UseLoadReturn<T> {
 type Load<T> = (request: UseLoadRequest) => Promise<T> | T;
 
 interface State {
-  data?: unknown;
-  error?: unknown;
+  data?: unknown | undefined;
+  error?: unknown | undefined;
   status: LoadStatus;
 }
 
