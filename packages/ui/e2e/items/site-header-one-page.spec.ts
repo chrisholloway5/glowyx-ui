@@ -133,7 +133,16 @@ test("the list stays below the header in a low window, and opening it moves noth
     await expect(list.getByRole("link").first()).toBeFocused();
     const [top, header] = [await list.boundingBox(), await page.locator("header").boundingBox()];
     expect(top?.y ?? 0).toBeGreaterThanOrEqual(header?.height ?? 999);
-    for (const _ of props?.parts ?? []) await page.keyboard.press("Tab");
+    for (const { label } of props?.parts.slice(1) ?? []) {
+      await page.keyboard.press("Tab");
+      const link = list.getByRole("link", { name: label });
+      await expect(link).toBeFocused();
+      // The whole link is seen, where the list scrolls too. Firefox leaves a pixel of it under the edge.
+      const [row, box] = [await link.boundingBox(), await list.boundingBox()];
+      if (!row || !box) throw new Error("There is no list.");
+      expect(row.y).toBeGreaterThanOrEqual(box.y - 1);
+      expect(row.y + row.height).toBeLessThanOrEqual(box.y + box.height + 1);
+    }
     expect(await page.evaluate(() => scrollY)).toBe(before);
     await page.keyboard.press("Escape");
     await expect(button).toHaveText(part === "place" ? /Place 3 of 5/ : /Part 5 5 of 9/);
