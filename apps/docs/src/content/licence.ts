@@ -1,5 +1,3 @@
-import { GITHUB_URL } from "./site.ts";
-
 /** What a licence for commercial use costs. */
 export interface LicencePlan {
   id: string;
@@ -33,6 +31,14 @@ export const licencePlans: readonly LicencePlan[] = [
     action: "Buy for a team",
     buy: "https://buy.stripe.com/5kQ8wP3KYfi2gpebgoco001",
   },
+  {
+    id: "company",
+    title: "Company",
+    price: 499,
+    who: "For any number of developers in one company.",
+    action: "Buy for a company",
+    buy: "https://buy.stripe.com/9B68wPbdqgm62yo5W4co002",
+  },
 ];
 
 /**
@@ -41,5 +47,21 @@ export const licencePlans: readonly LicencePlan[] = [
  */
 export const proTemplates = { free: "software-site", since: "1.1.0" } as const;
 
-/** Where somebody asks for a licence, or for more developers than a plan has. */
-export const ASK_FOR_LICENCE = `${GITHUB_URL}/discussions/new?category=q-a&title=Commercial%20licence`;
+/** Who sells the licence, as Companies House has it: company 15400700. */
+export const company = {
+  name: "Progressive Robot Ltd",
+  number: "15400700",
+  office: "Egerton House, 55 Hoole Road, Chester, England, CH2 3NJ",
+  contact: "https://www.progressiverobot.com/contact/",
+  privacy: "https://www.progressiverobot.com/privacy-policy/",
+  phone: "+44 1244 911212",
+} as const;
+
+/** Where buyers find their order, and get help with a payment. Stripe sells for us under this name. */
+export const ONELINK_HELP = "https://support.onelink.com/topics/sold-through-onelink";
+
+/** The days in which a buyer gets the money back without a reason. */
+export const REFUND_DAYS = 14;
+
+/** The day on which the terms, the refunds and the privacy page last changed. */
+export const TERMS_DAY = "28 December 2026";
