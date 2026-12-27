@@ -13,7 +13,7 @@ export interface UseAppUpdateOptions {
   /** How often it looks for a new version, in milliseconds. `0` for never. Default an hour. */
   every?: number | undefined;
   /** What tells your worker to call `skipWaiting()`. Default `{ type: "SKIP_WAITING" }`. */
-  message?: unknown;
+  message?: unknown | undefined;
   /** Default `true`. */
   enabled?: boolean | undefined;
 }
