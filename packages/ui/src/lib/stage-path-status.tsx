@@ -1,7 +1,8 @@
 import { cn } from "cn";
 import { TriangleAlertIcon, TrophyIcon, XIcon } from "lucide-react";
 import { forwardRef } from "react";
-import { epochOf, type InstantLike, type TimeZoneId } from "./time-zone.js";
+import { isPlainDate } from "./date-utils.js";
+import { dayBounds, epochOf, type InstantLike, type TimeZoneId } from "./time-zone.js";
 
 const ring =
   "rounded-md focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring";
@@ -70,11 +71,11 @@ export const stagePathWords: StagePathLabels = {
   noReason: "",
 };
 
-/** Milliseconds, or nothing for what is missing or can't be read. */
-export const timeOf = (at: InstantLike | undefined) => {
+/** Milliseconds, a plain day from its start, or nothing for what is missing or can't be read. */
+export const timeOf = (at: InstantLike | undefined, zone: TimeZoneId) => {
   if (at === undefined) return undefined;
   try {
-    return epochOf(at);
+    return epochOf(isPlainDate(at) ? dayBounds(at, zone).start : at);
   } catch {
     return undefined;
   }

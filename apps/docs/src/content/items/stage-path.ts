@@ -17,7 +17,8 @@ const ownProps: PropDocs<StagePathOwnProps> = {
   },
   since: {
     type: "string | number | Date",
-    description: "Since when it is in this stage. Longer than `usualDays` is said.",
+    description:
+      "Since when it is in this stage: a moment, or a day. Longer than `usualDays` is said.",
   },
   ends: {
     type: '{ id, label, kind: "won" | "lost" }[]',
@@ -30,7 +31,7 @@ const ownProps: PropDocs<StagePathOwnProps> = {
   onMove: {
     type: "(to, { from, note }) => unknown",
     description:
-      "Moves it, or ends it when `to` is the id of an end. A promise shows the new stage as on its way; a refusal brings the old one back and is said. With `value` and without it there are no buttons.",
+      "Moves it, or ends it when `to` is the id of an end. A promise shows the new stage as on its way; a refusal brings the old one back and is said. The question about an end stays open with its reason until it has ended. With `value` and without it there are no buttons.",
   },
   allowBack: { type: "boolean", default: "true", description: "Whether it can go back." },
   allowSkip: {
@@ -84,7 +85,7 @@ export default {
     {
       id: "check",
       title: "Check on your server",
-      text: "The path asks for what is missing, but only your server can stop a move that isn't allowed. Refuse the promise of `onMove` with a reason, and it is said.",
+      text: "The path asks for what is missing, but only your server can stop a move that isn't allowed. Refuse the promise of `onMove` with a reason, and it is said and written.",
     },
     {
       id: "narrow",
@@ -97,6 +98,7 @@ export default {
   keyboard: [
     { keys: "Tab", action: "Through the stages that can be moved to, and the ends." },
     { keys: "Enter or Space", action: "Moves, or asks for what is missing." },
+    { keys: "Enter in the reason", action: "Ends it." },
     { keys: "Escape", action: "Closes the question and goes back to its button." },
   ],
   accessibility:

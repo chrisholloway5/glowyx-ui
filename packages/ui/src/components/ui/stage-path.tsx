@@ -78,7 +78,7 @@ export interface StagePathOwnProps {
   defaultValue?: string | undefined;
   /** Called once a move is done. */
   onValueChange?: ((value: string, details: StagePathMove) => void) | undefined;
-  /** Since when it is in this stage. */
+  /** Since when it is in this stage: a moment, or a day such as "2026-05-03". */
   since?: InstantLike | undefined;
   /** The ways it can end. Default: none. */
   ends?: readonly StagePathEnd[] | undefined;
@@ -285,7 +285,7 @@ export const StagePath = forwardRef<HTMLElement, StagePathProps>(function StageP
   }, [question]);
 
   const clock = useNow({ every: "hour", now: ownNow ?? settingsNow });
-  const start = timeOf(since);
+  const start = timeOf(since, timeZone);
   const days =
     start === undefined || clock === null || ended || shown !== current
       ? undefined
@@ -411,7 +411,7 @@ export const StagePath = forwardRef<HTMLElement, StagePathProps>(function StageP
               ref={here as RefObject<HTMLParagraphElement>}
               kind={end?.kind}
               title={labels.ended(end?.label ?? ended.id)}
-              at={timeOf(ended.at)}
+              at={timeOf(ended.at, timeZone)}
               reason={ended.reason}
               locale={locale}
               timeZone={timeZone}

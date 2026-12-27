@@ -4,6 +4,7 @@ import { createRef, type FormEvent } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { DateSettingsProvider } from "../../hooks/use-date-settings.js";
 import { StagePath, type StagePathProps, type StagePathStage } from "./stage-path.js";
 
 const stages: StagePathStage[] = [
@@ -503,5 +504,19 @@ describe("StagePath, while something else happens", () => {
     await confirm();
     expect(reason()).toHaveAccessibleDescription("Say why first.");
     expect(reason()).toHaveFocus();
+  });
+
+  it("counts from a plain day in the zone of the page", () => {
+    vi.useFakeTimers({ now: new Date("2026-05-10T06:00:00Z") });
+    onTestFinished(() => void vi.useRealTimers());
+    render(
+      <DateSettingsProvider timeZone="America/Los_Angeles" locale="en-US">
+        {path({ since: "2026-05-07" })}
+        {path({ ends, ended: { id: "won", at: "2026-05-07" } })}
+      </DateSettingsProvider>,
+    );
+    // It is still the evening of the 9th there.
+    expect(screen.getByText("2 days in this stage")).toBeInTheDocument();
+    expect(screen.getByText("May 7, 2026")).toBeInTheDocument();
   });
 });
