@@ -8,7 +8,9 @@ import { axeProblems } from "./axe-problems";
 
 test("every group of variables has its page, with a row for each", async ({ page }) => {
   await page.goto("/docs/variables/");
-  await expect(page.getByRole("main")).toContainText(`${counts.variables} CSS variables`);
+  await expect(page.getByRole("main")).toContainText(
+    `${counts.variables.toLocaleString("en-US")} CSS variables`,
+  );
   for (const [id, { title, count }] of Object.entries(variableGroups)) {
     await page.goto(`/docs/variables/${id}/`);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
