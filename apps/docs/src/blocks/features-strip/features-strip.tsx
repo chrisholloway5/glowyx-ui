@@ -152,7 +152,7 @@ function Words({ title, text, href, icon, compact }: StripPromise & { compact: b
     <a
       href={href}
       className={cn(
-        "group/promise rounded-md no-underline focus-visible:outline-(length:--glowyx-ring-width,3px) focus-visible:outline-ring",
+        "group/promise rounded-md no-underline focus-visible:outline-(length:--glowyx-ring-width,3px) focus-visible:outline-ring focus-visible:outline-offset-2",
         box,
       )}
     >
