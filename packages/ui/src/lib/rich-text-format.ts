@@ -209,7 +209,7 @@ export const richTextNodes = [
 
 /** What has no place in a text, with everything in it. */
 const unread = new Set(
-  "script style title meta link base head template noscript iframe object embed svg math button select textarea input audio video canvas".split(
+  "script style title meta link base head template noscript iframe object embed svg math button select textarea input audio video canvas xml".split(
     " ",
   ),
 );
@@ -262,11 +262,14 @@ function runOf(element: HTMLElement, run: Run, allowed: Allowed): Run {
   return { bits: bits & bitsOf(allowed), link, pre };
 }
 
-/** Word writes a list as paragraphs, each with its bullet or number as text in front. */
-function wordItem(element: HTMLElement): "bullet" | "number" | null {
-  if (!/mso-list:\s*l\d/i.test(element.getAttribute("style") ?? "")) return null;
+/** Word writes a list as paragraphs, each with its level, and its bullet or number as text in front. */
+function wordItem(element: HTMLElement): { type: "bullet" | "number"; level: number } | null {
+  const style = element.getAttribute("style") ?? "";
+  const found = /mso-list:\s*l\d+(?:\s+level(\d))?/i.exec(style);
+  if (!found) return null;
   const marker = [...element.querySelectorAll("span")].find(isWordMarker);
-  return /^\s*\(?[\p{L}\d]+[.)]/u.test(marker?.textContent ?? "") ? "number" : "bullet";
+  const numbered = /^\s*\(?[\p{L}\d]+[.)]/u.test(marker?.textContent ?? "");
+  return { type: numbered ? "number" : "bullet", level: Number(found[1] ?? 1) };
 }
 const isWordMarker = (element: Element) =>
   /mso-list:\s*ignore/i.test(element.getAttribute("style") ?? "");
@@ -296,7 +299,8 @@ function $blocksIn(
   let open: ElementNode | null = null;
   /** The last letter in it. */
   let tail = "";
-  let wordList: ListNode | null = null;
+  /** The lists of a word processor that are open, from the outside in. */
+  let wordLists: ListNode[] = [];
   const inside = (element: Node, run: Run, $make: () => ElementNode) =>
     $blocksIn(element, run, $make, allowed, pictures);
 
@@ -391,24 +395,34 @@ function $blocksIn(
       const type = tag === "ul" ? "bullet" : "number";
       if (allowed.has(type === "bullet" ? "bullets" : "numbers")) {
         const start = Number.parseInt(element.getAttribute("start") ?? "", 10);
-        const list = $createListNode(type, Number.isFinite(start) ? start : 1);
+        // A browser counts no further, and begins at 1 then.
+        const list = $createListNode(type, Math.abs(start) < 2 ** 31 ? start : 1);
         $fillList(list, element, (item) => inside(item, run, $createListItemNode));
         if (!list.isEmpty()) add([list]);
         return;
       }
     }
     const word = tag === "p" ? wordItem(element) : null;
-    if (word && allowed.has(word === "bullet" ? "bullets" : "numbers")) {
+    if (word && allowed.has(word.type === "bullet" ? "bullets" : "numbers")) {
       close();
       const item = $createListItemNode();
       for (const made of inside(element, run, $createListItemNode)) {
         if ($isElementNode(made)) item.append(...made.getChildren());
       }
-      if (!wordList || out.at(-1) !== wordList || wordList.getListType() !== word) {
-        wordList = $createListNode(word);
-        out.push(wordList);
+      // Another block has come in between.
+      if (out.at(-1) !== wordLists[0]) wordLists = [];
+      wordLists.length = Math.min(wordLists.length, word.level);
+      if (wordLists.length === word.level && wordLists.at(-1)?.getListType() !== word.type) {
+        wordLists.pop();
       }
-      wordList.append(item);
+      if (wordLists.length < word.level) {
+        const list = $createListNode(word.type);
+        const around = wordLists.at(-1);
+        if (around) around.append($createListItemNode().append(list));
+        else out.push(list);
+        wordLists.push(list);
+      }
+      wordLists.at(-1)?.append(item);
       return;
     }
     const cell = tag === "td" || tag === "th";
