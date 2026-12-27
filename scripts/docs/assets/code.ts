@@ -2,14 +2,15 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import {
   type RegistryItem,
+  targetPath,
   withAllItNeeds,
   withDefaultAliases,
 } from "../../../apps/docs/src/content/copied-file.ts";
 import type { Item } from "../../../apps/docs/src/content/item.ts";
 import { themeSort } from "../../../apps/docs/src/content/kinds.ts";
-import { codeFile } from "../../../apps/docs/src/site/code/code-file.ts";
+import { codeFile, copiedFile } from "../../../apps/docs/src/site/code/code-file.ts";
 import { colorCode, langOf } from "../../../apps/docs/src/site/code/color.ts";
-import { pack } from "../../../apps/docs/src/site/code/runs.ts";
+import { type PackedRuns, pack } from "../../../apps/docs/src/site/code/runs.ts";
 import { withoutNotes } from "../../../apps/docs/src/site/code/without-notes.ts";
 import { blockFiles, loadLibrary } from "../../items/library.ts";
 import { repo } from "../../items/load.ts";
@@ -31,7 +32,8 @@ function readItem(registry: string, id: string): RegistryItem {
 /**
  * code/ours/ and code/copied/: every file that a page shows on demand, already coloured. Ours are the
  * examples and the files of sections, by their path in the repository. Copied are the files of all
- * pieces, as the CLI writes them. And code/sizes.json: what each piece's own file weighs.
+ * pieces, as the CLI writes them: the colours alone, by registry item, since the text of each is in the
+ * registry. And code/sizes.json: what each piece's own file weighs.
  */
 export async function codeOf(
   all: readonly Item[],
@@ -41,14 +43,14 @@ export async function codeOf(
   const library = await loadLibrary();
   const kept = keptIn(cache);
   const written = new Map<string, string>();
-  const add = async (path: string, form: "ours" | "copied", text: string) => {
+  /** The file's `PackedRuns` as JSON, or nothing for a kind of file that has no colours. */
+  const colored = async (path: string, text: string) => {
     const lang = langOf(path);
-    if (!lang) return;
-    const json = await kept.of(`${HOW} ${lang}`, text, async () =>
-      JSON.stringify(pack(await colorCode(text, lang))),
-    );
-    // The address without its first slash is the file's place in public/.
-    written.set(codeFile(path, form).slice(1), json);
+    return lang
+      ? kept.of(`${HOW} ${lang}`, text, async () =>
+          JSON.stringify(pack(await colorCode(text, lang))),
+        )
+      : undefined;
   };
 
   // The registry lists what has files to copy. A theme's and a font's page print their few lines.
@@ -66,14 +68,27 @@ export async function codeOf(
         ? [`packages/ui/src/themes/${item.id}.css`]
         : []),
     ];
-    for (const path of ours) await add(path, "ours", withoutNotes(library.read(path)));
+    for (const path of ours) {
+      const json = await colored(path, withoutNotes(library.read(path)));
+      // The address without its first slash is the file's place in public/.
+      if (json) written.set(codeFile(path).slice(1), json);
+    }
   }
 
-  const { files } = withAllItNeeds(
+  const { items: brought } = withAllItNeeds(
     wanted.map(({ id }) => id).filter((id) => copyable.has(id)),
     (id) => readItem(registry, id),
   );
-  for (const [path, text] of files) await add(path, "copied", withDefaultAliases(text));
+  for (const id of brought) {
+    const inks: Record<string, string> = {};
+    for (const file of readItem(registry, id).files) {
+      const path = targetPath(file.path);
+      const json = await colored(path, withDefaultAliases(file.content));
+      if (json) inks[path] = (JSON.parse(json) as PackedRuns)[0];
+    }
+    const [address = ""] = copiedFile(id, "").split("#");
+    written.set(address.slice(1), JSON.stringify(inks));
+  }
 
   const sizes = await ownSizes(
     library,

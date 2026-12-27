@@ -34,7 +34,7 @@ afterEach(() => {
   isBare = false;
 });
 
-const file = codeFile("lib/one.ts", "ours");
+const file = codeFile("lib/one.ts");
 
 const controls: readonly Control[] = [
   { part: "Button", prop: "children", kind: "text", start: "Save" },

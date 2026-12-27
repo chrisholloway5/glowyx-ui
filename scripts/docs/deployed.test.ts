@@ -131,6 +131,18 @@ describe("siteProblems", () => {
     ]);
   });
 
+  it("finds a file that the colours of its item don't have", async () => {
+    await put("code/copied/a.json", '{"components/ui/a.tsx":"f1"}');
+    const box = (name: string) => `{\\"file\\":\\"/code/copied/a.json#${name}\\"}`;
+    await put(
+      "docs/a/index.html",
+      `<title>A</title><script>self.push("${box("components/ui/a.tsx")}${box("lib/b.ts")}")</script>`,
+    );
+    expect(await problems()).toEqual([
+      "docs/a/index.html points to /code/copied/a.json#lib/b.ts, which isn't there",
+    ]);
+  });
+
   it("finds two pages with one title, and one without", async () => {
     await put("docs/a/index.html", "<title>Docs</title>");
     await put("docs/b/index.html", "<p>B</p>");

@@ -34,9 +34,11 @@ export function itemName(url: string): string {
 /**
  * The files and npm packages of some items, each followed by those of every item it depends on, and
  * the ids of all of them. A file's path is the one it has in an app; its text is still the registry's.
+ * `itemOf` has the item that each file is from.
  */
 export function withAllItNeeds(ids: Iterable<string>, read: (id: string) => RegistryItem) {
   const files = new Map<string, string>();
+  const itemOf = new Map<string, string>();
   const packages = new Set<string>();
   const items = new Set<string>();
   const visit = (id: string) => {
@@ -45,11 +47,13 @@ export function withAllItNeeds(ids: Iterable<string>, read: (id: string) => Regi
     const item = read(id);
     for (const { path, content } of item.files) {
       const target = targetPath(path);
-      if (!files.has(target)) files.set(target, content);
+      if (files.has(target)) continue;
+      files.set(target, content);
+      itemOf.set(target, id);
     }
     for (const dependency of item.dependencies ?? []) packages.add(packageName(dependency));
     for (const url of item.registryDependencies ?? []) visit(itemName(url));
   };
   for (const id of ids) visit(id);
-  return { files, packages: [...packages], items };
+  return { files, itemOf, packages: [...packages], items };
 }

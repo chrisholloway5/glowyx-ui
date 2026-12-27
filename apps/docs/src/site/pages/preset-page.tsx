@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import type { StylesItem, ThemeItem } from "../../content/item.ts";
 import { sourceUrl } from "../../content/site.ts";
 import { inMode } from "../../theme/theme-file.ts";
-import { codeFile } from "../code/code-file";
+import { codeFile, copiedFile } from "../code/code-file";
 import { LateCode } from "../code/late-code";
 import { CodeBlock, type CodeLang } from "../code-block";
 import { DocsPage, type DocsSection } from "../docs-page";
@@ -37,7 +37,7 @@ const classes = (count: number) => (count === 1 ? "1 class" : `${count} classes`
 /** A file's code, to copy by hand: as the CLI writes it, if it has it. */
 function FileCode({ id }: { id: string }) {
   const path = `packages/ui/src/themes/${id}.css`;
-  const file = hasItem(id) ? codeFile(`styles/${id}.css`, "copied") : codeFile(path, "ours");
+  const file = hasItem(id) ? copiedFile(id, `styles/${id}.css`) : codeFile(path);
   return <LateCode file={file} title={`${id}.css`} source={sourceUrl(path)} />;
 }
 

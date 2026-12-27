@@ -45,7 +45,7 @@ export function Preview({
           title: "Code",
           content: (
             <LateCode
-              file={codeFile(path, "ours")}
+              file={codeFile(path)}
               title={`${exampleKey}.tsx`}
               source={sourceUrl(path)}
               lines={code.trimEnd().split("\n").length}

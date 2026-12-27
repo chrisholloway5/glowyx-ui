@@ -1,9 +1,14 @@
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeAll, expect, it } from "vitest";
-import { textOf, unpack } from "../../../apps/docs/src/site/code/runs.ts";
+import {
+  type RegistryItem,
+  targetPath,
+  withDefaultAliases,
+} from "../../../apps/docs/src/content/copied-file.ts";
+import { isWhole, textOf, unpack } from "../../../apps/docs/src/site/code/runs.ts";
 import { loadLibrary } from "../../items/library.ts";
 import { repo } from "../../items/load.ts";
 import { codeOf } from "./code.ts";
@@ -43,14 +48,25 @@ it("leaves out of an example what is for our linter", async () => {
   expect(code).not.toContain("biome-ignore");
 });
 
-it("has the copied files of a piece and of all it needs, with an app's own paths", () => {
-  expect(read("code/copied/components/ui/select.tsx.json")).toContain('from "@/lib/popup-styles"');
-  expect(files.has("code/copied/lib/popup-styles.ts.json")).toBe(true);
-  expect(read("code/copied/components/analytics-dashboard/analytics-dashboard.tsx.json")).toContain(
-    'from "@/components/ui/card"',
+it("has the colours of a piece's copied files and of all it needs, which fit the registry's text", () => {
+  const items = [...files.keys()].flatMap(
+    (path) => /^code\/copied\/(.+)\.json$/.exec(path)?.[1] ?? [],
   );
-  const texts = [...files.keys()].filter((path) => path.startsWith("code/copied/")).map(read);
-  expect(texts.filter((text) => text.includes("@/registry/"))).toEqual([]);
+  expect(items).toEqual(expect.arrayContaining(["select", "popup-styles", "analytics-dashboard"]));
+  for (const id of items) {
+    const item: RegistryItem = JSON.parse(readFileSync(join(out, "r", `${id}.json`), "utf8"));
+    const inks: Record<string, string> = JSON.parse(files.get(`code/copied/${id}.json`) ?? "{}");
+    expect(Object.keys(inks)).toEqual(item.files.map(({ path }) => targetPath(path)));
+    for (const { path, content } of item.files) {
+      const text = withDefaultAliases(content).trimEnd();
+      expect(text).not.toContain("@/registry/");
+      expect(isWhole([inks[targetPath(path)] ?? "", text])).toBe(true);
+      // Keywords are where they stand in the text: the colours are not those of another one as long.
+      const runs = unpack([inks[targetPath(path)] ?? "", text]);
+      const keywords = runs.flatMap(([ink, word]) => (ink === "k" ? word : [])).join("|");
+      if (/\.tsx?$/.test(path)) expect(keywords).toMatch(/\bexport\b/);
+    }
+  }
 });
 
 it("says what a piece's own file weighs", () => {

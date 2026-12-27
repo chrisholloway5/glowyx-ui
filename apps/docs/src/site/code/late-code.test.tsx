@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { codeFile } from "./code-file";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { codeFile, copiedFile } from "./code-file";
 import { CodeFiles } from "./code-files";
 import { LateCode } from "./late-code";
 import { pack } from "./runs";
@@ -44,7 +44,7 @@ afterEach(() => {
 });
 
 const file = (name: string) => ({
-  file: codeFile(`components/ui/${name}`, "copied"),
+  file: codeFile(`components/ui/${name}`),
   title: `components/ui/${name}`,
   source: `https://github.com/x/${name}`,
   lines: 12,
@@ -61,7 +61,7 @@ it("links to the file on GitHub until the code is there, and fetches it when it 
   render(<LateCode {...file("a.tsx")} />);
   show();
   await screen.findByText("code of a.tsx.json");
-  expect(fetched).toEqual(["/code/copied/components/ui/a.tsx.json"]);
+  expect(fetched).toEqual(["/code/ours/components/ui/a.tsx.json"]);
 });
 
 it("says when it couldn't load, keeps the link, and tries again", async () => {
@@ -76,6 +76,60 @@ it("says when it couldn't load, keeps the link, and tries again", async () => {
   fireEvent.click(again);
   const code = await screen.findByText("code of b.tsx.json");
   expect(document.activeElement?.contains(code)).toBe(true);
+});
+
+describe("a copied file", () => {
+  const text = 'import { a } from "@/registry/glowyx/lib/a";\n';
+  /** What the site has: the text in the registry, the colours beside it. */
+  const holds = (id: string, inks: string) =>
+    vi.stubGlobal("fetch", async (address: string) => {
+      fetched.push(address);
+      return Response.json(
+        address.startsWith("/r/")
+          ? {
+              name: id,
+              files: [
+                { path: `registry/glowyx/ui/${id}.tsx`, content: text },
+                { path: `registry/glowyx/lib/${id}.ts`, content: `// ${text}` },
+              ],
+            }
+          : { [`components/ui/${id}.tsx`]: inks, [`lib/${id}.ts`]: "m31" },
+      );
+    });
+  const copied = (id: string, path: string) => ({
+    file: copiedFile(id, path),
+    title: path,
+    source: `https://github.com/x/${path}`,
+  });
+
+  it("is the registry's text with the paths of an app, in our colours, and both come once", async () => {
+    holds("e", "k6f12s9p1");
+    render(<LateCode {...copied("e", "components/ui/e.tsx")} />);
+    render(<LateCode {...copied("e", "lib/e.ts")} />);
+    show();
+    await waitFor(() => expect(document.querySelectorAll("pre")).toHaveLength(2));
+    const [first, second] = document.querySelectorAll("pre");
+    expect(first?.textContent).toBe('import { a } from "@/lib/a";');
+    expect([...(first?.querySelectorAll("span") ?? [])].map((run) => run.textContent)).toEqual([
+      "import",
+      '"@/lib/a"',
+      ";",
+    ]);
+    expect(second?.querySelector(".m")?.textContent).toBe('// import { a } from "@/lib/a";');
+    expect(fetched.sort()).toEqual(["/code/copied/e.json", "/r/e.json"]);
+  });
+
+  it.each([
+    ["f", "k6f2"],
+    ["g", "k6f200"],
+  ])("is whole and without colours when they are of another version: %s, %s", async (id, inks) => {
+    holds(id, inks);
+    render(<LateCode {...copied(id, `components/ui/${id}.tsx`)} />);
+    show();
+    await waitFor(() => expect(document.querySelector("pre")).not.toBeNull());
+    expect(document.querySelector("pre")?.textContent).toBe('import { a } from "@/lib/a";');
+    expect(document.querySelector("pre span")).toBeNull();
+  });
 });
 
 it("copies a file of a list without opening it", async () => {

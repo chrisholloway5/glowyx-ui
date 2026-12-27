@@ -11,7 +11,7 @@ import { REGISTRY_URL, sourceUrl } from "../content/site.ts";
 import { entryOf, importStatement, usageSnippet } from "../content/snippets.ts";
 import { files as filesByPiece } from "../lists/files.ts";
 import { items } from "../lists/items.ts";
-import { codeFile } from "./code/code-file";
+import { copiedFile } from "./code/code-file";
 import { CodeFiles } from "./code/code-files";
 import { CodeBlock } from "./code-block";
 import { ComponentLinks } from "./component-links";
@@ -225,7 +225,7 @@ export function InstallTabs({ item }: { item: DrawnItem | HookItem }) {
               <CodeFiles
                 open={own}
                 files={[...manual.files].map(([path, content]) => ({
-                  file: codeFile(path, "copied"),
+                  file: copiedFile(manual.itemOf.get(path) ?? item.id, path),
                   title: path,
                   source: sourceUrl(repoPath(path)),
                   lines: content.trimEnd().split("\n").length,

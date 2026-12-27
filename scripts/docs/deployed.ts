@@ -69,7 +69,7 @@ function readPage(html: string, ours: readonly string[]) {
   const others = new Set<string>();
   const ids = new Set<string>();
   // Code that is fetched when it first shows (site/code/late-code.tsx) stands in the router's copy.
-  const code = new Set(html.match(/\/code\/(?:ours|copied)\/[^"\\]+\.json(?=\\?")/g));
+  const code = new Set(html.match(/\/code\/(?:ours|copied)\/[^"\\]+\.json(?:#[^"\\]+)?(?=\\?")/g));
   // The second copy of a page's content, for the router, holds nothing new and is half of its bytes.
   for (const [tag, name = ""] of withoutScripts(html).matchAll(/<([a-z][\w-]*)[^<>]*>/gi)) {
     for (const [, key, value = ""] of tag.matchAll(/\s(id|href|src)="([^"]*)"/g)) {
@@ -163,6 +163,20 @@ export async function siteProblems(
     return answer && nameOf(place.url, answer);
   };
 
+  /** The names in each file of code that holds several: "/code/copied/dialog.json#components/ui/dialog.tsx". */
+  const named = new Map<string, ReadonlySet<string>>();
+  const hasCode = async (code: string) => {
+    const [address = "", part] = code.slice(1).split("#");
+    const place = [home, ...elsewhere].find(({ files }) => files.has(address));
+    if (!place || !part) return Boolean(place);
+    let names = named.get(address);
+    if (!names) {
+      names = new Set(Object.keys(JSON.parse(await readFile(join(place.out, address), "utf8"))));
+      named.set(address, names);
+    }
+    return names.has(part);
+  };
+
   const pages = [home, ...elsewhere].flatMap((place) =>
     [...place.files]
       .filter((file) => file.endsWith(".html"))
@@ -173,8 +187,7 @@ export async function siteProblems(
     ids.set(path, page.ids);
     for (const other of page.others) problems.push(`${path} loads ${other} from another host`);
     for (const code of page.code)
-      if (![home, ...elsewhere].some(({ files }) => files.has(code.slice(1))))
-        note(path, `${code}, which isn't there`);
+      if (!(await hasCode(code))) note(path, `${code}, which isn't there`);
     if (!page.leadsOn && !isMissing(file)) {
       const twin = titles.get(page.title);
       if (!page.title) problems.push(`${path} has no title`);
