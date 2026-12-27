@@ -11,11 +11,11 @@ const options: PropDocs<UsePushMessagesOptions> = {
   save: {
     type: "(subscription: PushSubscriptionJSON) => unknown",
     description:
-      "Hands the subscription to your server. Messages are on once it is done, and stay off when it fails.",
+      "Hands the subscription to your server. Messages are on once it is done, and stay as they were when it fails.",
   },
   remove: {
     type: "(endpoint: string) => unknown",
-    description: "Tells your server which one to forget.",
+    description: "Tells your server which one to forget, also one that was made with an older key.",
   },
 };
 
@@ -99,7 +99,12 @@ export default {
     {
       id: "agree",
       title: "Device and server agree",
-      text: "When `save` throws, the subscription is ended again, so nobody waits for messages that no server sends. So throw when your server's answer isn't `ok`. When `remove` fails, messages are off all the same: at its next message your server hears that the address is gone.",
+      text: "When `save` throws, the subscription it was to hand over is ended again, so nobody waits for messages that no server sends. So throw when your server's answer isn't `ok`. When `remove` fails, messages are off all the same: at its next message your server hears that the address is gone.",
+    },
+    {
+      id: "person",
+      title: "One for the browser, not for a person",
+      text: "The subscription belongs to the browser, whoever is signed in. So call `unsubscribe` when somebody signs out, or messages for them come to whoever sits there next. A browser may also exchange the subscription by itself: your worker hears of that as `pushsubscriptionchange`, and hands your server the new one.",
     },
   ],
   signature: "usePushMessages(options: UsePushMessagesOptions): UsePushMessagesReturn",

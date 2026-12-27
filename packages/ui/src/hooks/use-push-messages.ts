@@ -12,9 +12,9 @@ export type PushMessagesStatus = "unknown" | "unsupported" | "blocked" | "off" |
 export interface UsePushMessagesOptions {
   /** Your server's public VAPID key, as base64url text: what `web-push generate-vapid-keys` prints. */
   publicKey: string;
-  /** Hands the subscription to your server. Messages are on once it is done, and stay off when it fails. */
+  /** Hands the subscription to your server. Messages are on once it is done, and stay as they were when it fails. */
   save: (subscription: PushSubscriptionJSON) => unknown;
-  /** Tells your server which one to forget. */
+  /** Tells your server which one to forget, also one that was made with an older key. */
   remove?: ((endpoint: string) => unknown) | undefined;
 }
 
@@ -77,6 +77,7 @@ async function findWorker(container: ServiceWorkerContainer): Promise<ServiceWor
   return found;
 }
 
+const noop = () => {};
 const asError = (cause: unknown) => (cause instanceof Error ? cause : new Error(String(cause)));
 
 interface Call {
@@ -85,6 +86,9 @@ interface Call {
 }
 
 const start: State = { status: "unknown", pending: false, error: null };
+
+/** Every use of the hook on the page: they speak of the same subscription. */
+const lookers = new Set<() => unknown>();
 
 function createPush(onChange: (state: State) => void, latest: () => UsePushMessagesOptions) {
   let state = start;
@@ -141,6 +145,7 @@ function createPush(onChange: (state: State) => void, latest: () => UsePushMessa
         if (running === mine) {
           running = undefined;
           set({ pending: false });
+          for (const other of lookers) if (other !== look) other();
         }
       }
     })();
@@ -164,7 +169,12 @@ function createPush(onChange: (state: State) => void, latest: () => UsePushMessa
       const key = toBytes(latest().publicKey);
       // A browser refuses a second key while there is a subscription with the first.
       const old = await pushManager.getSubscription();
-      if (old && !isMadeWith(old, key)) await old.unsubscribe();
+      const isKept = old !== null && isMadeWith(old, key);
+      if (old && !isKept) {
+        await old.unsubscribe();
+        // Whether the server has forgotten it is no matter of the new one.
+        await Promise.resolve(old.endpoint).then(latest().remove).catch(noop);
+      }
       const subscription = await pushManager.subscribe({
         userVisibleOnly: true,
         applicationServerKey: key,
@@ -172,9 +182,9 @@ function createPush(onChange: (state: State) => void, latest: () => UsePushMessa
       try {
         await latest().save(subscription.toJSON());
       } catch (error) {
-        // The device isn't to wait for messages that no server knows of.
-        await subscription.unsubscribe().catch(() => false);
-        set({ status: "off" });
+        // The device isn't to wait for messages that no server knows of. One from before is known.
+        if (!isKept) await subscription.unsubscribe().catch(noop);
+        set({ status: isKept ? "on" : "off" });
         throw error;
       }
       set({ status: "on" });
@@ -206,17 +216,25 @@ function createPush(onChange: (state: State) => void, latest: () => UsePushMessa
   return {
     subscribe,
     unsubscribe,
-    /** Looks now, and each time the page is seen again: people change the permission elsewhere. */
+    /** Looks now, and when people may have changed the permission: away from the page, or beside it. */
     watch() {
       isAlive = true;
       const onVisible = () => {
         if (!document.hidden) void look();
       };
+      const wait = new AbortController();
+      const { signal } = wait;
       void look();
-      document.addEventListener("visibilitychange", onVisible);
+      lookers.add(look);
+      document.addEventListener("visibilitychange", onVisible, { signal });
+      navigator.permissions
+        ?.query({ name: "notifications" })
+        .then((status) => status.addEventListener("change", look, { signal }))
+        .catch(noop);
       return () => {
         isAlive = false;
-        document.removeEventListener("visibilitychange", onVisible);
+        lookers.delete(look);
+        wait.abort();
       };
     },
   };

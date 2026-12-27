@@ -227,6 +227,27 @@ describe("usePushMessages", () => {
     unmount();
   });
 
+  it("keeps a subscription that was there before when save fails", async () => {
+    const page = install("granted", "granted");
+    const held = new Subscription("https://push.example/held", bytes(1, 2, 3));
+    page.manager.subscriptions.push(held);
+    page.manager.subscribe.mockResolvedValue(held);
+    const { result, unmount } = use(key, async () => {
+      throw new Error("The server is down.");
+    });
+    await settle();
+    await act(async () => {
+      expect(await result.current.subscribe()).toBe(false);
+    });
+    // The server knows of it from the last time, and goes on sending.
+    expect(held.unsubscribe).not.toHaveBeenCalled();
+    expect(result.current).toMatchObject({
+      status: "on",
+      error: new Error("The server is down."),
+    });
+    unmount();
+  });
+
   it("is blocked when the answer is no, and off when the question is closed", async () => {
     const denied = install("default", "denied");
     const first = use(key, async () => true);
@@ -293,16 +314,55 @@ describe("usePushMessages", () => {
     unmount();
   });
 
-  it("ends a subscription with another key before it makes one", async () => {
+  it("ends a subscription with another key before it makes one, and tells the server", async () => {
     const page = install("granted", "granted");
     const old = new Subscription("https://push.example/old", bytes(1, 2, 4));
     page.manager.subscriptions.push(old);
-    const { result, unmount } = use(key, async () => true);
+    const remove = vi.fn(async () => {
+      throw new Error("The server has never heard of it.");
+    });
+    const { result, unmount } = use(key, async () => true, remove);
     await settle();
     await act(() => result.current.subscribe());
     expect(old.unsubscribe).toHaveBeenCalledTimes(1);
-    expect(result.current.status).toBe("on");
+    expect(remove).toHaveBeenCalledWith("https://push.example/old");
+    expect(result.current).toMatchObject({ status: "on", error: null });
     unmount();
+  });
+
+  it("says the same in two places of a page", async () => {
+    install("granted", "granted");
+    const header = use(key, async () => true);
+    const settings = use(key, async () => true);
+    await settle();
+    await act(() => settings.result.current.subscribe());
+    await settle();
+    expect(header.result.current.status).toBe("on");
+    await act(() => header.result.current.unsubscribe());
+    await settle();
+    expect(settings.result.current.status).toBe("off");
+    header.unmount();
+    settings.unmount();
+  });
+
+  it("hears of a permission that changes beside the page, which stays in sight", async () => {
+    const page = install("default", "granted");
+    const permission = new EventTarget();
+    const query = vi.fn(async () => permission);
+    Object.defineProperty(navigator, "permissions", { value: { query }, configurable: true });
+    const { result, unmount } = use(key, async () => true);
+    await settle();
+    expect(query).toHaveBeenCalledWith({ name: "notifications" });
+    page.permission.value = "denied";
+    act(() => void permission.dispatchEvent(new Event("change")));
+    await settle();
+    expect(result.current.status).toBe("blocked");
+
+    unmount();
+    const before = page.container.getRegistration.mock.calls.length;
+    permission.dispatchEvent(new Event("change"));
+    expect(page.container.getRegistration).toHaveBeenCalledTimes(before);
+    Reflect.deleteProperty(navigator, "permissions");
   });
 
   it("is off in the end when it is turned off in the middle of turning on", async () => {
