@@ -13,6 +13,7 @@ import {
   SelectionBarActions,
   SelectionBarClear,
   SelectionBarCount,
+  safeUrl,
   Timeline,
   TimelineContent,
   TimelineItem,
@@ -22,6 +23,7 @@ import {
 } from "glowyx-ui";
 import {
   type FormEvent,
+  type KeyboardEvent,
   type ReactNode,
   type RefObject,
   useEffect,
@@ -30,7 +32,7 @@ import {
   useState,
 } from "react";
 import type { labels as ourLabels } from "./alert-inbox-data";
-import { type AlertGroup, isAsleep, type Person, safeLink } from "./alert-inbox-rules";
+import { type AlertGroup, isAsleep, type Person } from "./alert-inbox-rules";
 
 export type AskKind = "give" | "sleep" | "close";
 
@@ -39,24 +41,35 @@ export interface Ask {
   kind: AskKind;
   place: "detail" | "bar";
   ids: string[];
+  /** The ids of the alarms that were in those rows when it was asked. */
+  alerts: string[];
+}
+
+/** What an answer brings along. */
+export interface Extra {
+  value?: string | undefined;
+  note?: string | undefined;
+  /** Of all alarms in the rows, only these. */
+  only?: readonly string[] | undefined;
 }
 
 interface Shared {
   labels: typeof ourLabels;
+  count: Intl.NumberFormat;
   me: Person;
   people: readonly Person[];
   causes: readonly { id: string; label: string }[];
   sleeps: readonly { minutes: number; label: string }[];
   ask: Ask | undefined;
-  setAsk: (ask: Ask | undefined) => void;
+  onCancel: () => void;
   question: (kind: AskKind, targets: readonly AlertGroup[], place: Ask["place"]) => void;
   /** Nothing where alarms can only be read. */
   act:
     | ((
         kind: "take" | "give" | "sleep" | "wake" | "close" | "reopen",
         targets: readonly AlertGroup[],
-        extra?: string,
-      ) => unknown)
+        extra?: Extra,
+      ) => void)
     | undefined;
   pending: boolean;
 }
@@ -68,44 +81,53 @@ function Question({
   causes,
   sleeps,
   kind,
+  what,
   pending,
   onSubmit,
   onCancel,
-}: Pick<Shared, "labels" | "people" | "causes" | "sleeps" | "pending"> & {
+}: Pick<Shared, "labels" | "people" | "causes" | "sleeps" | "pending" | "onCancel"> & {
   kind: AskKind;
-  onSubmit: (extra: string) => void;
-  onCancel: () => void;
+  /** Which alarms, where that can't be seen. */
+  what?: string | undefined;
+  onSubmit: (extra: Extra) => void;
 }) {
   const id = useId();
-  const [value, setValue] = useState("");
+  const [chosen, setChosen] = useState("");
   const [note, setNote] = useState("");
   const field = useRef<HTMLSelectElement>(null);
-  useEffect(() => {
-    // Where the question was asked from, to go back to on Cancel.
-    const from = document.activeElement as HTMLElement | null;
-    field.current?.focus();
-    return () => {
-      if (from?.isConnected && document.activeElement === document.body) from.focus();
-    };
-  }, []);
+  useEffect(() => field.current?.focus(), []);
   const choices =
     kind === "give"
       ? people.map((person) => [person.id, person.name] as const)
       : kind === "sleep"
         ? sleeps.map((sleep) => [String(sleep.minutes), sleep.label] as const)
         : causes.map((cause) => [cause.id, cause.label] as const);
+  // One that is offered no more isn't sent either.
+  const value = choices.some(([key]) => key === chosen) ? chosen : "";
   const name = { give: labels.person, sleep: labels.duration, close: labels.cause }[kind];
-  const go = { give: labels.give2, sleep: labels.sleep2, close: labels.close2 }[kind];
+  const go = { give: labels.giveNow, sleep: labels.sleepNow, close: labels.closeNow }[kind];
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    if (value) onSubmit(kind === "close" ? `${value}\n${note}` : value);
+    if (value) onSubmit({ value, note: kind === "close" ? note.trim() : "" });
   };
   return (
     <form
       data-slot="alert-inbox-question"
       className="flex min-w-0 flex-col gap-2 rounded-lg border border-border bg-background p-3"
       onSubmit={submit}
+      onKeyDown={(event: KeyboardEvent) => {
+        // While a word is being composed, Escape is about that word.
+        if (event.key !== "Escape" || event.nativeEvent.isComposing) return;
+        event.preventDefault();
+        event.stopPropagation();
+        onCancel();
+      }}
     >
+      {what && (
+        <p className="font-medium text-sm wrap-anywhere">
+          <bdi>{what}</bdi>
+        </p>
+      )}
       <label htmlFor={id} className="font-medium text-sm">
         {name}
       </label>
@@ -114,7 +136,7 @@ function Question({
         id={id}
         required
         value={value}
-        onChange={(event) => setValue(event.target.value)}
+        onChange={(event) => setChosen(event.target.value)}
       >
         <NativeSelectOption value="">{labels.pick}</NativeSelectOption>
         {choices.map(([key, label]) => (
@@ -143,36 +165,48 @@ function Question({
   );
 }
 
-const asked = (ask: Ask | undefined, place: Ask["place"]) =>
-  ask && ask.place === place ? ask : undefined;
+/** How many places an alarm comes from, and how much of its course, is written out. */
+const SOURCES = 5;
+const STEPS = 50;
 
 /** One alarm with all that is known about it. */
 export function Detail({
   group,
   now,
   heading,
+  severity,
+  several,
   locale,
   timeZone,
   ...shared
 }: Shared & {
   group: AlertGroup;
   now: number;
-  heading: RefObject<HTMLHeadingElement | null>;
+  heading: RefObject<HTMLElement | null>;
+  /** How grave it is, in words. */
+  severity: string;
+  /** How often it has come in, in words. */
+  several: string;
   locale: string;
   timeZone: string | undefined;
 }) {
-  const { labels, me, act, pending, ask, setAsk, question } = shared;
-  const count = new Intl.NumberFormat(locale);
+  const { labels, count, me, people, act, pending, ask, question, onCancel } = shared;
   const moment = (value: number) => <LocalTime value={value} locale={locale} timeZone={timeZone} />;
-  const link = safeLink(group.runbook);
+  // The address comes with the data: one that runs a script is no link.
+  const link = safeUrl(group.runbook)?.href;
   const open = group.status === "open";
   const asleep = isAsleep(group, now);
-  const mine = group.owner?.id === me.id;
-  const here = asked(ask, "detail");
-  const form = here?.ids.includes(group.id) ? here : undefined;
+  const mine = me.id !== "" && group.owner?.id === me.id;
+  const events = group.events.slice(0, STEPS);
+  const left = group.events.length - events.length;
+  const rest = group.sources.length - SOURCES;
+  const sources = new Intl.ListFormat(locale).format([
+    ...group.sources.slice(0, SOURCES),
+    ...(rest > 0 ? [labels.andMore(rest, count.format(rest))] : []),
+  ]);
   const facts: [string, ReactNode][] = [
-    [labels.source, <bdi key="source">{group.source}</bdi>],
-    [labels.came, labels.times(count.format(group.count))],
+    ...(sources ? [[labels.source, <bdi key="source">{sources}</bdi>] as [string, ReactNode]] : []),
+    [labels.came, several],
     [labels.first, moment(group.firstAt)],
     [labels.last, moment(group.lastAt)],
     [labels.owner, group.owner ? <bdi key="owner">{group.owner.name}</bdi> : labels.nobody],
@@ -183,7 +217,8 @@ export function Detail({
         <bdi>{group.title}</bdi>
       </SectionItemTitle>
       <p className="font-medium text-sm">
-        {labels.severities[group.severity]}
+        <bdi>{severity}</bdi>
+        {!open && <> · {labels.isClosed}</>}
         {asleep && (
           <>
             {" · "}
@@ -203,13 +238,15 @@ export function Detail({
               >
                 {group.owner && !mine ? labels.takeFrom(group.owner.name) : labels.take}
               </Button>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => question("give", [group], "detail")}
-              >
-                {labels.give}
-              </Button>
+              {people.length > 0 && (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => question("give", [group], "detail")}
+                >
+                  {labels.give}
+                </Button>
+              )}
               {asleep ? (
                 <Button
                   variant="outline"
@@ -238,7 +275,9 @@ export function Detail({
               </Button>
             </>
           ) : (
+            // A button of its own: the focus mustn't go from Take to this one when somebody else closes it.
             <Button
+              key="reopen"
               variant="outline"
               size="sm"
               loading={pending}
@@ -249,18 +288,19 @@ export function Detail({
           )}
         </div>
       )}
-      {form && act && (
+      {ask && act && (
         <Question
-          key={`${form.kind}:${group.id}`}
+          key={`${ask.kind}:${group.id}`}
           {...shared}
-          kind={form.kind}
-          onSubmit={(extra) => act(form.kind, [group], extra)}
-          onCancel={() => setAsk(undefined)}
+          kind={ask.kind}
+          onSubmit={(extra) => act(ask.kind, [group], { ...extra, only: ask.alerts })}
+          onCancel={onCancel}
         />
       )}
       <dl className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1 text-sm">
-        {facts.map(([name, value]) => (
-          <div key={name} className="contents">
+        {facts.map(([name, value], i) => (
+          // biome-ignore lint/suspicious/noArrayIndexKey: always the same ones, in the same order.
+          <div key={i} className="contents">
             <dt className="text-muted-foreground">{name}</dt>
             <dd className="min-w-0">{value}</dd>
           </div>
@@ -273,10 +313,11 @@ export function Detail({
           </a>
         </p>
       )}
-      {group.events.length > 0 && (
+      {events.length > 0 && (
         <Timeline size="sm" label={labels.course}>
-          {group.events.map((event) => (
-            <TimelineItem key={`${event.at}:${event.text}`}>
+          {events.map((event, i) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: two hundred of one minute may say the same. Counted from the first, as new ones come before it.
+            <TimelineItem key={group.events.length - i}>
               <TimelineMarker />
               <TimelineContent>
                 <TimelineTitle>
@@ -290,39 +331,64 @@ export function Detail({
           ))}
         </Timeline>
       )}
+      {left > 0 && (
+        <p className="text-muted-foreground text-sm">{labels.earlier(left, count.format(left))}</p>
+      )}
     </div>
   );
 }
 
-/** What can be done with the chosen alarms together. */
+/** What can be done with the chosen alarms together, and what a letter asks about one of them. */
 export function Bar({
   targets,
+  asked,
+  what,
   onClear,
+  list,
+  locale,
   ...shared
-}: Shared & { targets: readonly AlertGroup[]; onClear: () => void }) {
-  const { labels, act, pending, ask, setAsk, question } = shared;
+}: Shared & {
+  /** The chosen ones. */
+  targets: readonly AlertGroup[];
+  /** Those that the question is about: with a letter that may be one that isn't chosen. */
+  asked: readonly AlertGroup[];
+  what: string;
+  onClear: () => void;
+  /** Gets the focus back when the bar goes. */
+  list: RefObject<HTMLElement | null>;
+  locale: string;
+}) {
+  const { labels, count, me, people, act, pending, ask, question, onCancel } = shared;
   if (!act) return null;
-  const form = asked(ask, "bar");
-  const about = form ? targets.filter((group) => form.ids.includes(group.id)) : [];
   const open = targets.every((group) => group.status === "open");
+  const others = targets.filter((group) => group.owner && group.owner.id !== me.id).length;
   return (
-    <div className={cn("sticky bottom-0 flex min-w-0 flex-col gap-2 empty:hidden", form && "p-2")}>
-      {form && about.length > 0 && (
+    <div className={cn("sticky bottom-0 flex min-w-0 flex-col gap-2 empty:hidden", ask && "p-2")}>
+      {ask && asked.length > 0 && (
         <Question
-          key={`${form.kind}:${form.ids.join()}`}
+          key={`${ask.kind}:${ask.ids.join()}`}
           {...shared}
-          kind={form.kind}
-          onSubmit={(extra) => act(form.kind, about, extra)}
-          onCancel={() => setAsk(undefined)}
+          kind={ask.kind}
+          what={what}
+          onSubmit={(extra) => act(ask.kind, asked, { ...extra, only: ask.alerts })}
+          onCancel={onCancel}
         />
       )}
-      <SelectionBar count={targets.length} onClear={onClear} strategy="sticky">
+      <SelectionBar
+        label={labels.actions}
+        count={targets.length}
+        onClear={onClear}
+        target={list}
+        strategy="sticky"
+        labels={labels.bar}
+        locale={locale}
+      >
         <SelectionBarCount />
         <SelectionBarActions>
           {open ? (
             <>
               <SelectionBarAction loading={pending} onClick={() => act("take", targets)}>
-                {labels.take}
+                {others > 0 ? labels.takeMany(others, count.format(others)) : labels.take}
               </SelectionBarAction>
               <SelectionBarAction onClick={() => question("close", targets, "bar")}>
                 {labels.close}
@@ -330,12 +396,18 @@ export function Bar({
               <SelectionBarAction onClick={() => question("sleep", targets, "bar")}>
                 {labels.sleep}
               </SelectionBarAction>
-              <SelectionBarAction onClick={() => question("give", targets, "bar")}>
-                {labels.give}
-              </SelectionBarAction>
+              {people.length > 0 && (
+                <SelectionBarAction onClick={() => question("give", targets, "bar")}>
+                  {labels.give}
+                </SelectionBarAction>
+              )}
             </>
           ) : (
-            <SelectionBarAction loading={pending} onClick={() => act("reopen", targets)}>
+            <SelectionBarAction
+              key="reopen"
+              loading={pending}
+              onClick={() => act("reopen", targets)}
+            >
               {labels.reopen}
             </SelectionBarAction>
           )}
