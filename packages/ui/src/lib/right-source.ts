@@ -19,7 +19,7 @@ export interface RightsRole {
   fixed?: string | undefined;
 }
 
-export interface Right {
+export interface RightsItem {
   id: string;
   label: string;
   hint?: string | undefined;
@@ -32,7 +32,7 @@ export interface Right {
 export interface RightsGroup {
   id: string;
   label: string;
-  rights: readonly Right[];
+  rights: readonly RightsItem[];
 }
 
 /** By role, then by right. */
@@ -49,6 +49,7 @@ export function effectiveRight(
   roleId: string,
   rightId: string,
   value: RightsValue,
+  notGiven = "Not given",
 ): EffectiveRight {
   const seen = new Set<string>();
   let role = roles.get(roleId);
@@ -62,14 +63,18 @@ export function effectiveRight(
     }
     role = role.above === undefined ? undefined : roles.get(role.above);
   }
-  return { state: "deny", source: { kind: "rule", label: "Not given" } };
+  return { state: "deny", source: { kind: "rule", label: notGiven } };
 }
 
-/** What each role has of each right. Only for showing: the server has to work it out for itself. */
-export function effective(
+/**
+ * What each role has of each right. Only for showing: the server has to work it out for itself.
+ * `notGiven` is the label of the source where no role says anything, for another language.
+ */
+export function effectiveRights(
   roles: readonly RightsRole[],
   groups: readonly RightsGroup[],
   value: RightsValue,
+  notGiven?: string,
 ): Record<string, Record<string, EffectiveRight>> {
   const byId = new Map(roles.map((role) => [role.id, role]));
   const rights = groups.flatMap((group) => group.rights);
@@ -77,7 +82,7 @@ export function effective(
     roles.map((role) => [
       role.id,
       Object.fromEntries(
-        rights.map((right) => [right.id, effectiveRight(byId, role.id, right.id, value)]),
+        rights.map((right) => [right.id, effectiveRight(byId, role.id, right.id, value, notGiven)]),
       ),
     ]),
   );

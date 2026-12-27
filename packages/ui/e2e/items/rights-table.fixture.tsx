@@ -14,6 +14,14 @@ const groups: RightsGroup[] = [
       { id: "delete", label: "Delete plans" },
     ],
   },
+  {
+    id: "rooms",
+    label: "Rooms",
+    rights: Array.from({ length: 24 }, (_, at) => ({
+      id: `room${at}`,
+      label: `Book room ${at + 1}`,
+    })),
+  },
 ];
 
 const root = document.getElementById("root");

@@ -2,9 +2,9 @@ import { cn } from "cn";
 import {
   type EffectiveRight,
   effectiveRight,
-  type Right,
   type RightState,
   type RightsGroup,
+  type RightsItem,
   type RightsRole,
   type RightsValue,
 } from "./right-source.js";
@@ -27,8 +27,12 @@ export interface RightsTableLabels {
   /** The whole name of a cell. */
   cell: (role: string, right: string, state: RightState, from: string | null) => string;
   from: (role: string) => string;
+  /** No role above says anything either. */
+  notGiven: string;
   changed: string;
-  also: (rights: string) => string;
+  also: (rights: readonly string[]) => string;
+  /** A role to choose on a narrow box, with the number of its changes. */
+  roleChanged: (role: string, count: number) => string;
 }
 
 const inName: Record<RightState, string> = {
@@ -44,7 +48,8 @@ export const rightsTableLabels: RightsTableLabels = {
   role: "Role",
   search: "Search rights",
   onlyChanged: "Show only what changed",
-  unsaved: (count) => `${count} ${count === 1 ? "change" : "changes"} not saved`,
+  unsaved: (count) =>
+    `${count.toLocaleString("en-US")} ${count === 1 ? "change" : "changes"} not saved`,
   nothingFound: "No right fits",
   nothingChanged: "Nothing has changed",
   allow: "Allowed",
@@ -55,8 +60,10 @@ export const rightsTableLabels: RightsTableLabels = {
   cell: (role, right, state, from) =>
     `${role}, ${right}: ${inName[state]}${from === null ? "" : `, from ${from}`}`,
   from: (role) => `from ${role}`,
+  notGiven: "not given",
   changed: "not saved yet",
-  also: (rights) => `Also on: ${rights}`,
+  also: (rights) => `Also on: ${rights.join(", ")}`,
+  roleChanged: (role, count) => `${role} (${count} not saved)`,
 };
 
 export interface RightsTableChange {
@@ -71,7 +78,7 @@ const order: readonly RightState[] = ["allow", "own", "deny", "inherit"];
 const usual: readonly RightState[] = ["allow", "deny", "inherit"];
 
 /** What can be chosen for a role: without a role above there is nothing to take. */
-export const choicesOf = (right: Right, role: RightsRole) =>
+export const choicesOf = (right: RightsItem, role: RightsRole) =>
   order.filter(
     (state) =>
       (right.states ?? usual).includes(state) && (state !== "inherit" || role.above !== undefined),
@@ -85,10 +92,10 @@ export const chosenIn = (value: RightsValue, role: RightsRole, right: string): R
 /** The value after a choice, and the rights that it switched on with it. */
 export function chooseRight(
   roles: ReadonlyMap<string, RightsRole>,
-  rights: ReadonlyMap<string, Right>,
+  rights: ReadonlyMap<string, RightsItem>,
   value: RightsValue,
   role: RightsRole,
-  right: Right,
+  right: RightsItem,
   state: RightState,
 ): { next: RightsValue; also: string[] } {
   const set: Record<string, RightState> = { ...value[role.id], [right.id]: state };
@@ -131,72 +138,106 @@ export function shownRights(
     .filter((group) => group.rights.length > 0);
 }
 
-/** The cells that differ from what is stored: how many, and in which rights. */
+/** The cells that differ from what is stored: how many, in which rights, and how many of each role. */
 export function changesOf(
   roles: readonly RightsRole[],
-  rights: ReadonlyMap<string, Right>,
+  rights: ReadonlyMap<string, RightsItem>,
   value: RightsValue,
   saved: RightsValue | undefined,
-): { count: number; rights: Set<string> } {
-  const changed = { count: 0, rights: new Set<string>() };
+): { count: number; rights: Set<string>; roles: Map<string, number> } {
+  const changed = { count: 0, rights: new Set<string>(), roles: new Map<string, number>() };
   if (!saved) return changed;
   for (const role of roles) {
     for (const right of rights.keys()) {
       if (chosenIn(value, role, right) === chosenIn(saved, role, right)) continue;
       changed.count += 1;
       changed.rights.add(right);
+      changed.roles.set(role.id, (changed.roles.get(role.id) ?? 0) + 1);
     }
   }
   return changed;
 }
 
-export interface CellData {
-  chosen: RightState;
-  got: EffectiveRight;
+/** The words below a state: whom it comes from, or that nobody gives it. */
+const sourceOf = (words: RightsTableLabels, chosen: RightState, got: EffectiveRight) => {
+  if (got.source.kind === "role") return words.from(got.source.label);
+  return chosen === "inherit" ? words.notGiven : null;
+};
+
+/** The whole name of a cell. Denied by the role itself and given by nobody are two things. */
+function nameOf(
+  words: RightsTableLabels,
+  role: RightsRole,
+  right: RightsItem,
+  chosen: RightState,
+  got: EffectiveRight,
+): string {
+  const from = got.source.kind === "role" ? got.source.label : null;
+  const name = words.cell(role.label, right.label, got.state, from);
+  return chosen === "inherit" && from === null ? `${name}, ${words.notGiven}` : name;
+}
+
+/** All that a cell shows. */
+export interface CellText {
+  role: string;
+  state: EffectiveRight["state"];
+  name: string;
+  text: string;
+  source: string | null;
+  inherited: boolean;
   changed: boolean;
+  /** The role can't be changed, and its heading says why. */
+  fixed: boolean;
 }
 
 /** What one row shows, column by column. */
 export const cellsOf = (
+  words: RightsTableLabels,
   roles: ReadonlyMap<string, RightsRole>,
   columns: readonly RightsRole[],
-  right: string,
+  right: RightsItem,
   value: RightsValue,
   saved: RightsValue | undefined,
-): CellData[] =>
-  columns.map((role) => ({
-    chosen: chosenIn(value, role, right),
-    got: effectiveRight(roles, role.id, right, value),
-    changed: saved !== undefined && chosenIn(value, role, right) !== chosenIn(saved, role, right),
-  }));
+): CellText[] =>
+  columns.map((role) => {
+    const chosen = chosenIn(value, role, right.id);
+    const got = effectiveRight(roles, role.id, right.id, value);
+    const changed = saved !== undefined && chosen !== chosenIn(saved, role, right.id);
+    const name = nameOf(words, role, right, chosen, got);
+    return {
+      role: role.id,
+      state: got.state,
+      name: changed ? `${name}, ${words.changed}` : name,
+      text: words[got.state],
+      source: sourceOf(words, chosen, got),
+      inherited: chosen === "inherit",
+      changed,
+      fixed: role.fixed !== undefined,
+    };
+  });
 
-/** The role that a right comes from, when it isn't the role itself. */
-export const fromOf = (got: EffectiveRight) =>
-  got.source.kind === "role" ? got.source.label : null;
-
-export const namesOf = (rights: ReadonlyMap<string, Right>, ids: readonly string[] = []) =>
-  ids
-    .map((id) => rights.get(id)?.label)
-    .filter(Boolean)
-    .join(", ");
-
-/** What a press gives: the choice after the one that stands there. */
-export function nextState(value: RightsValue, role: RightsRole, right: Right) {
-  const choices = choicesOf(right, role);
-  return choices[(choices.indexOf(chosenIn(value, role, right.id)) + 1) % choices.length];
+/** What "from above" would give, for the menu. */
+export function aboveOf(
+  words: RightsTableLabels,
+  roles: ReadonlyMap<string, RightsRole>,
+  role: RightsRole,
+  right: string,
+  value: RightsValue,
+): string {
+  const without = { ...value, [role.id]: { ...value[role.id], [right]: "inherit" as const } };
+  const got = effectiveRight(roles, role.id, right, without);
+  return `${words[got.state]}, ${sourceOf(words, "inherit", got)}`;
 }
 
-/** What is said after a choice. */
-export function said(
-  words: RightsTableLabels,
-  rights: ReadonlyMap<string, Right>,
-  role: RightsRole,
-  right: Right,
-  got: EffectiveRight,
-  also: readonly string[],
-) {
-  const cell = words.cell(role.label, right.label, got.state, fromOf(got));
-  return also.length > 0 ? `${cell}. ${words.also(namesOf(rights, also))}` : cell;
+export const namesOf = (rights: ReadonlyMap<string, RightsItem>, ids: readonly string[] = []) =>
+  ids.flatMap((id) => rights.get(id)?.label ?? []);
+
+/** What a press gives: the choice after the one that stands there, if there is another. */
+export function nextState(value: RightsValue, role: RightsRole, right: RightsItem) {
+  const choices = choicesOf(right, role);
+  const chosen = chosenIn(value, role, right.id);
+  const next = choices[(choices.indexOf(chosen) + 1) % choices.length];
+  return next === chosen ? undefined : next;
 }
 
 /** The look of the button of a cell. */
@@ -224,36 +265,21 @@ export const menuKey = (event: {
   return asks;
 };
 
-/** Whether the menu of a cell still has something to choose for. */
-export function canAsk(
-  menu: { role: RightsRole; right: Right },
-  roles: readonly RightsRole[],
-  groups: readonly RightsGroup[],
-  off: boolean,
-): boolean {
-  const role = roles.find((each) => each.id === menu.role.id);
-  return (
-    !off &&
-    !!role &&
-    role.fixed === undefined &&
-    groups.some((group) => group.rights.some((right) => right.id === menu.right.id))
-  );
-}
-
 /** What a choice gives: the new value, what to tell the app, and what to say. */
 export function picked(
   words: RightsTableLabels,
   roles: ReadonlyMap<string, RightsRole>,
-  rights: ReadonlyMap<string, Right>,
+  rights: ReadonlyMap<string, RightsItem>,
   value: RightsValue,
   role: RightsRole,
-  right: Right,
+  right: RightsItem,
   state: RightState,
 ): [RightsValue, RightsTableChange, string] {
   const { next, also } = chooseRight(roles, rights, value, role, right, state);
   const got = effectiveRight(roles, role.id, right.id, next);
   const change = { role: role.id, right: right.id, state, also };
-  return [next, change, said(words, rights, role, right, got, also)];
+  const name = nameOf(words, role, right, state, got);
+  return [next, change, also.length > 0 ? `${name}. ${words.also(namesOf(rights, also))}` : name];
 }
 
 /** The roles and the rights by their ids. */

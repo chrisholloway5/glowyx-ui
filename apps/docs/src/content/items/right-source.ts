@@ -8,11 +8,11 @@ export default {
     "Where a right comes from, and what each role has of each, for the pieces on rights.",
   exports: [
     "EffectiveRight",
-    "effective",
-    "Right",
+    "effectiveRights",
     "RightSource",
     "RightState",
     "RightsGroup",
+    "RightsItem",
     "RightsRole",
     "RightsValue",
   ],

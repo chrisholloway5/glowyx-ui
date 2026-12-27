@@ -11,10 +11,10 @@ const ownProps: PropDocs<RightsTableOwnProps> = {
       "The columns. above is the role it takes from; fixed says why a role can't be changed.",
   },
   groups: {
-    type: "{ id: string; label: string; rights: Right[] }[]",
+    type: "{ id: string; label: string; rights: RightsItem[] }[]",
     default: "[]",
     description:
-      "The rows. A right is { id, label, hint?, states?, needs? }: states [] means not possible, needs names rights switched on with it.",
+      "The rows. A right is { id, label, hint?, states?, needs? }: states [] means not possible, needs names rights switched on with it. They stay on when the needed one is switched off.",
   },
   value: {
     type: "Record<roleId, Record<rightId, RightState>>",
@@ -27,7 +27,8 @@ const ownProps: PropDocs<RightsTableOwnProps> = {
   },
   saved: {
     type: "RightsValue",
-    description: "What is stored. Differences are marked and counted, and can be shown alone.",
+    description:
+      "What is stored. Differences are marked and counted, and can be shown alone. Give it the new rights only once your server has taken them.",
   },
   search: { type: "boolean", default: "true", description: "A field that searches the rights." },
   size: { type: '"sm" | "md"', default: '"md"', description: "Icons alone, or with a word." },
@@ -36,7 +37,7 @@ const ownProps: PropDocs<RightsTableOwnProps> = {
   labels: {
     type: "Partial<RightsTableLabels>",
     description:
-      "The words, for another language: table, right, role, search, onlyChanged, unsaved, nothingFound, nothingChanged, allow, own, deny, inherit, notPossible, cell, from, changed and also.",
+      "The words, for another language: table, right, role, search, onlyChanged, unsaved, nothingFound, nothingChanged, allow, own, deny, inherit, notPossible, cell, from, notGiven, changed, also and roleChanged.",
   },
 };
 
@@ -85,8 +86,11 @@ export default {
     { keys: "Tab", action: "Reaches one cell, and leaves the table with the next press." },
     { keys: "Arrow keys", action: "Move between the cells." },
     { keys: "Enter, Space", action: "Take the next state the cell allows." },
-    { keys: "Context menu key, Shift + F10", action: "Offers all states of the cell." },
+    {
+      keys: "Context menu key, Shift + F10",
+      action: "Offers all states of the cell, and says what the role above would give.",
+    },
   ],
   accessibility:
-    "A table with row and column headings. Each cell is one button that says the role, the right, the state and where it comes from. States differ by icon and word, not by colour alone. On a narrow box one role shows at a time, chosen above.",
+    "A table with row and column headings. Each cell is one button that says the role, the right, the state and where it comes from. States differ by icon and word, not by colour alone, and a right that a role denies is not said like one that nobody gives. On a narrow box one role shows at a time, chosen above, with the number of its changes.",
 } as const satisfies Item;

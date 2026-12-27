@@ -1,6 +1,6 @@
 "use client";
 
-import { effective, RightsTable, type RightsValue } from "glowyx-ui";
+import { effectiveRights, RightsTable, type RightsValue } from "glowyx-ui";
 import { useState } from "react";
 
 const roles = [
@@ -27,7 +27,7 @@ export default function RightsTableInheritedRights() {
     lead: { book: "deny" },
     owner: { see: "allow", book: "allow" },
   });
-  const lead = effective(roles, groups, value).lead?.see;
+  const lead = effectiveRights(roles, groups, value).lead?.see;
   return (
     <div className="flex w-full flex-col gap-3">
       <RightsTable roles={roles} groups={groups} value={value} onValueChange={setValue} />

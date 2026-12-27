@@ -1,13 +1,19 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef } from "react";
+import { createRef, useState } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { triggerResize } from "../../../test/observers.js";
 import type { RightsGroup, RightsRole, RightsValue } from "../../lib/right-source.js";
-import type { RightsTableLabels } from "../../lib/rights-table-rules.js";
+import { cellClasses } from "../../lib/rights-table-rules.js";
 import { RightsTable, type RightsTableProps } from "./rights-table.js";
+
+// How often a cell is drawn.
+vi.mock("../../lib/rights-table-rules.js", async (real) => {
+  const rules = await real<typeof import("../../lib/rights-table-rules.js")>();
+  return { ...rules, cellClasses: vi.fn(rules.cellClasses) };
+});
 
 const roles: RightsRole[] = [
   { id: "member", label: "Member" },
@@ -31,6 +37,11 @@ const table = (props: Partial<RightsTableProps> = {}) => (
   <RightsTable roles={roles} groups={groups} defaultValue={value} {...props} />
 );
 const cell = (name: RegExp) => screen.getByRole("button", { name });
+
+function App() {
+  const [now, setNow] = useState(value);
+  return table({ value: now, onValueChange: setNow, labels: { also: String } });
+}
 
 describe("RightsTable", () => {
   it("is a table whose cells are buttons that say role, right, state and source", () => {
@@ -64,16 +75,12 @@ describe("RightsTable", () => {
     expect(cell(/^Member, See plans: allowed$/)).toBeInTheDocument();
   });
 
-  it("draws one row for one press", async () => {
-    const drawn = vi.fn((role: string, right: string) => `${role}, ${right}`);
-    const labels: Partial<RightsTableLabels> = { cell: drawn };
-    render(table({ labels }));
-    await userEvent.tab();
-    await userEvent.tab();
-    drawn.mockClear();
+  it("draws one row for one press, also with words written in place", async () => {
+    render(<App />);
+    act(() => cell(/^Member, See plans/).focus());
+    vi.mocked(cellClasses).mockClear();
     fireEvent.click(cell(/^Member, See plans/));
-    const rights = new Set(drawn.mock.calls.map((call) => call[1]));
-    expect([...rights]).toEqual(["See plans"]);
+    expect(cellClasses).toHaveBeenCalledTimes(roles.length);
   });
 
   it("marks and counts what is not saved, and filters without losing the row one stands on", async () => {
@@ -105,7 +112,11 @@ describe("RightsTable", () => {
     expect(document.body).toHaveFocus();
     fireEvent.contextMenu(cell(/^Editor, Delete plans/));
     const items = await screen.findAllByRole("menuitemradio");
-    expect(items.map((item) => item.textContent)).toEqual(["Allowed", "Denied", "From above"]);
+    expect(items.map((item) => item.textContent)).toEqual([
+      "Allowed",
+      "Denied",
+      "From aboveDenied, not given",
+    ]);
     await userEvent.click(screen.getByRole("menuitemradio", { name: "Allowed" }));
     expect(cell(/^Editor, Delete plans: allowed$/)).toBeInTheDocument();
   });
@@ -332,5 +343,219 @@ describe("RightsTable", () => {
     expect(onFocus).toHaveBeenCalled();
     expect(onKeyDown).toHaveBeenCalled();
     expect(onKeyDownCapture).toHaveBeenCalled();
+  });
+
+  const three: RightsRole[] = [
+    { id: "member", label: "Member" },
+    { id: "editor", label: "Editor", above: "member" },
+    { id: "admin", label: "Admin", above: "editor" },
+  ];
+  const right = (id: string, label: string) => ({ id, label });
+  const plans: RightsGroup = {
+    id: "plans",
+    label: "Plans",
+    rights: [
+      right("see", "See plans"),
+      right("delete", "Delete plans"),
+      right("copy", "Copy plans"),
+    ],
+  };
+  const given: RightsValue = { member: { see: "allow" } };
+  const chain = (props: Partial<RightsTableProps> = {}) => (
+    <RightsTable roles={three} groups={[plans]} defaultValue={given} {...props} />
+  );
+  const at = () => document.activeElement?.getAttribute("aria-label");
+
+  it("keeps the focus on the right and role when somebody adds another before it", () => {
+    const { rerender } = render(chain());
+    act(() => cell(/^Editor, Delete plans/).focus());
+    rerender(chain({ roles: [{ id: "guest", label: "Guest" }, ...roles] }));
+    expect(at()).toMatch(/^Editor, Delete plans/);
+    rerender(
+      chain({ roles, groups: [{ ...plans, rights: [right("new", "New"), ...plans.rights] }] }),
+    );
+    expect(at()).toMatch(/^Editor, Delete plans/);
+  });
+
+  it("goes to a named cell when its right goes, and its role", () => {
+    const { rerender } = render(chain());
+    act(() => cell(/^Editor, Delete plans/).focus());
+    rerender(
+      chain({ groups: [{ ...plans, rights: plans.rights.filter((r) => r.id !== "delete") }] }),
+    );
+    expect(at()).toMatch(/^Editor, /);
+    rerender(
+      chain({
+        roles: roles.filter((r) => r.id !== "editor"),
+        groups: [{ ...plans, rights: plans.rights.filter((r) => r.id !== "delete") }],
+      }),
+    );
+    expect(document.body).not.toHaveFocus();
+  });
+
+  it("keeps the focus when the last right goes", () => {
+    const { rerender } = render(chain());
+    act(() => cell(/^Editor, Delete plans/).focus());
+    rerender(chain({ groups: [] }));
+    expect(document.body).not.toHaveFocus();
+  });
+
+  it("says of a denied right whether it is denied here or only given by nobody", () => {
+    render(chain({ defaultValue: { editor: { see: "deny" } } }));
+    const own = cell(/^Editor, See plans/)
+      .getAttribute("aria-label")
+      ?.replace("See", "X");
+    const none = cell(/^Editor, Delete plans/)
+      .getAttribute("aria-label")
+      ?.replace("Delete", "X");
+    expect(own).not.toBe(none);
+    expect(cell(/^Editor, See plans/).textContent).not.toBe(
+      cell(/^Editor, Delete plans/).textContent,
+    );
+  });
+
+  it("marks an inherited one by more than its colour when it is small", () => {
+    render(
+      chain({ size: "sm", defaultValue: { member: { see: "allow" }, editor: { see: "allow" } } }),
+    );
+    const strip = (el: HTMLElement) => el.innerHTML;
+    expect(strip(cell(/^Admin, See plans/))).not.toBe(strip(cell(/^Editor, See plans/)));
+  });
+
+  it("says nothing of a choice that the app doesn't take", async () => {
+    const { container } = render(chain({ value: given, onValueChange: () => {} }));
+    fireEvent.click(cell(/^Member, See plans/));
+    await act(() => new Promise((done) => setTimeout(done, 700)));
+    expect(container.querySelector("[data-slot=announcer]")).toHaveTextContent("");
+  });
+
+  it("doesn't send the form round it by Enter in the search", () => {
+    render(
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+        }}
+      >
+        {chain()}
+        <button type="submit">Save</button>
+      </form>,
+    );
+    expect(fireEvent.keyDown(screen.getByRole("searchbox"), { key: "Enter" })).toBe(false);
+  });
+
+  it("tells the app nothing when there is nothing else to choose", () => {
+    const onValueChange = vi.fn();
+    render(
+      chain({
+        onValueChange,
+        groups: [
+          { id: "g", label: "G", rights: [{ id: "see", label: "See plans", states: ["allow"] }] },
+        ],
+      }),
+    );
+    fireEvent.click(cell(/^Member, See plans/));
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+
+  it("says on a narrow box in which roles something has changed", () => {
+    const { container } = render(
+      chain({ saved: given, defaultValue: { ...given, admin: { copy: "allow" } } }),
+    );
+    act(() => triggerResize(container.firstElementChild as Element, 320));
+    expect(screen.getByRole("option", { name: /^Admin/ })).toHaveTextContent(/1/);
+  });
+
+  it("the open menu offers what the app offers now", async () => {
+    const { rerender } = render(chain());
+    fireEvent.contextMenu(cell(/^Editor, Delete plans/));
+    await screen.findByRole("menu");
+    rerender(
+      chain({
+        groups: [
+          {
+            ...plans,
+            rights: [
+              right("see", "See plans"),
+              { id: "delete", label: "Delete plans", states: ["deny", "inherit"] },
+            ],
+          },
+        ],
+      }),
+    );
+    expect(screen.queryByRole("menuitemradio", { name: "Allowed" })).toBeNull();
+  });
+
+  it("a press after a filter doesn't change another", async () => {
+    const onValueChange = vi.fn();
+    render(chain({ onValueChange }));
+    act(() => cell(/^Editor, Copy plans/).focus());
+    await userEvent.type(screen.getByRole("searchbox"), "See");
+    await userEvent.clear(screen.getByRole("searchbox"));
+    await userEvent.tab();
+    expect(at()).toMatch(/^Editor, Copy plans/);
+  });
+
+  it("says what 'From above' would give in the menu", async () => {
+    render(chain({ defaultValue: { member: { see: "allow" }, editor: { see: "deny" } } }));
+    fireEvent.contextMenu(cell(/^Editor, See plans/));
+    expect(await screen.findByRole("menuitemradio", { name: /^From above/ })).toHaveTextContent(
+      /Member/,
+    );
+  });
+
+  it("says that nobody gives a right, and nothing of that where the role itself denies it", () => {
+    render(chain({ defaultValue: { editor: { see: "deny" } } }));
+    expect(cell(/^Editor, See plans: denied$/)).toHaveTextContent(/^Denied$/);
+    expect(cell(/^Editor, Copy plans: denied, not given$/)).toHaveTextContent("Denied not given");
+    expect(cell(/^Admin, See plans: denied, from Editor$/)).toHaveTextContent("from Editor");
+  });
+
+  it("stays at the role somebody stands on when the box gets narrow", () => {
+    const { container } = render(chain());
+    act(() => cell(/^Admin, Copy plans/).focus());
+    act(() => triggerResize(container.firstElementChild as Element, 320));
+    expect(at()).toMatch(/^Admin, Copy plans/);
+    act(() => triggerResize(container.firstElementChild as Element, 900));
+    expect(at()).toMatch(/^Admin, Copy plans/);
+  });
+
+  it("keeps the focus when the choice of a role goes, or the filter", async () => {
+    const { container, rerender } = render(chain({ saved: given, search: false }));
+    act(() => triggerResize(container.firstElementChild as Element, 320));
+    act(() => screen.getByRole("combobox").focus());
+    act(() => triggerResize(container.firstElementChild as Element, 900));
+    expect(at()).toMatch(/^Member, See plans/);
+    act(() => screen.getByRole("button", { name: "Show only what changed" }).focus());
+    rerender(chain({ search: false }));
+    expect(at()).toMatch(/^Member, See plans/);
+  });
+
+  it("opens no second menu when the key that opened ours lets go in it", async () => {
+    render(chain());
+    fireEvent.keyDown(cell(/^Member, See plans/), { key: "ContextMenu" });
+    expect(fireEvent.contextMenu(await screen.findByRole("menu"))).toBe(false);
+  });
+
+  it("says a choice only once, and not one that others have made since", async () => {
+    const { container, rerender } = render(chain({ value: given }));
+    const said = async () => {
+      await act(() => new Promise((done) => setTimeout(done, 700)));
+      return container.querySelector("[data-slot=announcer]")?.textContent;
+    };
+    fireEvent.click(cell(/^Member, See plans/));
+    rerender(chain({ value: { member: { see: "allow" }, admin: { copy: "allow" } } }));
+    rerender(chain({ value: { member: { see: "deny" } } }));
+    expect(await said()).toBe("");
+  });
+
+  it("keeps the focus in the second of two groups that hold one right", async () => {
+    render(chain({ groups: [plans, { ...plans, id: "again", label: "Again" }] }));
+    const [first, second] = screen.getAllByRole("button", { name: /^Editor, See plans/ });
+    act(() => second?.focus());
+    expect(second).toHaveFocus();
+    await userEvent.keyboard("{ArrowUp}");
+    expect(at()).toMatch(/^Editor, Copy plans/);
+    act(() => first?.focus());
+    expect(first).toHaveFocus();
   });
 });

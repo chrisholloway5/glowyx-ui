@@ -58,3 +58,38 @@ test("takes one step for a held key", async ({ page }) => {
   await page.keyboard.up("Enter");
   await expect(cell).toHaveAccessibleName("Role 1, See plans: allowed");
 });
+
+test("leaves no cell below the headings that stay", async ({ page }) => {
+  await open(page);
+  /** Whether what has the focus can be seen: at the middle of its upper and first edge nothing lies on it. */
+  const isSeen = () =>
+    page.evaluate(() => {
+      const cell = document.activeElement as HTMLElement;
+      const { left, top, width, height } = cell.getBoundingClientRect();
+      return [
+        [left + width / 2, top + 2],
+        [left + 2, top + height / 2],
+      ].every(([x, y]) => cell.contains(document.elementFromPoint(x as number, y as number)));
+    });
+  await page.getByRole("button", { name: /^Role 1, See plans/ }).focus();
+  await page.keyboard.press("Control+End");
+  await expect(page.getByRole("button", { name: /^Role 8, Book room 24/ })).toBeFocused();
+  for (let step = 0; step < 16; step++) await page.keyboard.press("ArrowUp");
+  expect(await isSeen()).toBe(true);
+  for (let step = 0; step < 6; step++) await page.keyboard.press("ArrowLeft");
+  await expect(page.getByRole("button", { name: /^Role 2, Book room 8/ })).toBeFocused();
+  expect(await isSeen()).toBe(true);
+});
+
+test("opens one menu for the menu key, also when the key lets go", async ({ page }) => {
+  await open(page);
+  await page.evaluate(() => {
+    addEventListener("contextmenu", (event) => {
+      if (!event.defaultPrevented) document.title = "a second menu";
+    });
+  });
+  await page.getByRole("button", { name: /^Role 1, See plans/ }).focus();
+  await page.keyboard.press("ContextMenu", { delay: 200 });
+  await expect(page.getByRole("menu")).toHaveCount(1);
+  expect(await page.title()).not.toBe("a second menu");
+});

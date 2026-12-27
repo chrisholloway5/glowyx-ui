@@ -1,35 +1,35 @@
 "use client";
 
-import { CheckIcon, MinusIcon, PencilIcon, UserIcon, XIcon } from "lucide-react";
-import { type ForwardedRef, forwardRef, memo, useCallback, useId, useRef, useState } from "react";
+import { CheckIcon } from "lucide-react";
+import {
+  type ForwardedRef,
+  forwardRef,
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from "react";
 import { useAnnounce } from "../../hooks/use-announce.js";
 import { useAttach } from "../../hooks/use-attach.js";
 import { useControllableState } from "../../hooks/use-controllable-state.js";
-import { type GridCellsCellProps, useGridCells } from "../../hooks/use-grid-cells.js";
+import { useFocusHandover } from "../../hooks/use-focus-handover.js";
+import { useGridCells } from "../../hooks/use-grid-cells.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { observeSize } from "../../lib/observe-size.js";
-import type {
-  Right,
-  RightState,
-  RightsGroup,
-  RightsRole,
-  RightsValue,
-} from "../../lib/right-source.js";
+import type { RightState, RightsGroup, RightsRole, RightsValue } from "../../lib/right-source.js";
+import { RightsTableRow } from "../../lib/rights-table-row.js";
 import {
+  aboveOf,
   backTo,
-  type CellData,
-  canAsk,
-  cellClasses,
   cellsOf,
   changesOf,
   choicesOf,
   chosenIn,
   rightsTableLabels as defaultLabels,
-  fromOf,
   mapsOf,
-  menuKey,
   namesOf,
   nextState,
   picked,
@@ -70,149 +70,6 @@ export interface RightsTableOwnProps {
 export type RightsTableProps = Omit<PartProps<"div">, keyof RightsTableOwnProps | "children"> &
   RightsTableOwnProps;
 
-const icons = { allow: CheckIcon, own: UserIcon, deny: XIcon };
-
-interface RowProps {
-  /** All that the row shows, as a text: a row is drawn again only when this changes. */
-  signature: string;
-  words: Partial<RightsTableLabels> | undefined;
-  right: Right;
-  row: number;
-  roles: readonly RightsRole[];
-  cells: readonly CellData[];
-  needs: string;
-  size: "sm" | "md";
-  off: boolean;
-  dim: boolean;
-  id: string;
-  cellProps: (cell: { row: number; column: number }) => GridCellsCellProps;
-  onPress: (role: RightsRole, right: Right) => void;
-  onAsk: (role: RightsRole, right: Right, anchor: HTMLElement) => void;
-  onStand: (right: string) => void;
-}
-
-const RightsRow = memo(
-  function RightsRow({
-    words: labels,
-    right,
-    row,
-    roles,
-    cells,
-    needs,
-    size,
-    off,
-    dim,
-    id,
-    cellProps,
-    onPress,
-    onAsk,
-    onStand,
-  }: RowProps) {
-    const words = { ...defaultLabels, ...labels };
-    return (
-      <tr data-slot="rights-table-row" className="border-border border-t">
-        <th
-          scope="row"
-          data-slot="rights-table-right"
-          className="sticky start-0 z-1 min-w-28 max-w-52 bg-card px-2 py-1.5 text-start align-middle font-normal"
-        >
-          <bdi data-slot="rights-table-label">{right.label}</bdi>
-          {right.hint !== undefined && (
-            <span data-slot="rights-table-hint" className="block text-muted-foreground text-xs">
-              {right.hint}
-            </span>
-          )}
-          {needs !== "" && (
-            <span data-slot="rights-table-needs" className="block text-muted-foreground text-xs">
-              {words.also(needs)}
-            </span>
-          )}
-        </th>
-        {roles.map((role, column) => {
-          const { chosen, got, changed } = cells[column] as CellData;
-          if (right.states?.length === 0) {
-            return (
-              <td
-                key={role.id}
-                data-slot="rights-table-cell"
-                data-state="none"
-                className="px-1 text-center"
-                {...cellProps({ row, column })}
-              >
-                <MinusIcon
-                  data-slot="rights-table-icon"
-                  aria-hidden="true"
-                  className="mx-auto size-4 text-muted-foreground"
-                />
-                <span data-slot="rights-table-hidden-text" className="sr-only">
-                  {words.notPossible}
-                </span>
-              </td>
-            );
-          }
-          const Icon = icons[got.state];
-          const from = fromOf(got);
-          const fixed = role.fixed !== undefined;
-          const name = words.cell(role.label, right.label, got.state, from);
-          return (
-            <td
-              key={role.id}
-              data-slot="rights-table-cell"
-              className="px-1 py-1 text-center"
-              {...cellProps({ row, column })}
-            >
-              <button
-                type="button"
-                data-slot="rights-table-button"
-                data-state={got.state}
-                data-inherited={chosen === "inherit" ? "" : undefined}
-                data-changed={changed ? "" : undefined}
-                aria-label={changed ? `${name}, ${words.changed}` : name}
-                aria-disabled={off || fixed || undefined}
-                aria-describedby={fixed ? `${id}fixed-${role.id}` : undefined}
-                onClick={() => onPress(role, right)}
-                onKeyDown={(event) => menuKey(event) && onAsk(role, right, event.currentTarget)}
-                onFocus={() => onStand(right.id)}
-                onContextMenu={(event) => {
-                  event.preventDefault();
-                  onAsk(role, right, event.currentTarget);
-                }}
-                className={cellClasses(chosen === "inherit", changed, off || fixed, dim)}
-              >
-                <span
-                  data-slot="rights-table-state"
-                  className="inline-flex items-center gap-1 whitespace-nowrap"
-                >
-                  <Icon
-                    data-slot="rights-table-icon"
-                    aria-hidden="true"
-                    className="size-4 shrink-0"
-                  />
-                  {size === "md" && words[got.state]}
-                </span>
-                {/* So that the two lines are two words also where they are read as one. */}{" "}
-                {size === "md" && from !== null && (
-                  <span data-slot="rights-table-from" className="text-xs">
-                    {words.from(from)}
-                  </span>
-                )}
-                {changed && (
-                  <PencilIcon
-                    data-slot="rights-table-mark"
-                    aria-hidden="true"
-                    className="absolute end-0.5 top-0.5 size-3 text-foreground"
-                  />
-                )}
-              </button>
-            </td>
-          );
-        })}
-      </tr>
-    );
-  },
-  (before, after) => before.signature === after.signature && before.words === after.words,
-);
-
 /**
  * Roles across, rights down: allowed, denied, from above or only for one's own, with what changed
  * before it is saved. It shows and collects: the server has to refuse as well.
@@ -244,15 +101,25 @@ export const RightsTable = forwardRef<HTMLDivElement, RightsTableProps>(function
   });
   const [query, setQuery] = useState("");
   const [onlyChanged, setOnlyChanged] = useState(false);
-  // While only the changes show, the row somebody stands on stays, changed or not.
-  const [stand, setStand] = useState<string | null>(null);
-  const [oneRole, setOneRole] = useState<string | undefined>(undefined);
+  /** Where somebody is: by name, as others may add or take away a role or a right, else by number. */
+  const [at, setAt] = useState<{
+    row: number;
+    column: number;
+    role?: string | undefined;
+    right?: string | undefined;
+    /** While only the changes show, the row somebody stands on stays, changed or not. */
+    stays?: boolean;
+  }>({ row: 0, column: 0 });
   const [narrow, setNarrow] = useState(false);
-  const [menu, setMenu] = useState<{ role: RightsRole; right: Right; open: boolean } | null>(null);
+  const [menu, setMenu] = useState<{ role: string; right: string; open: boolean } | null>(null);
   const anchor = useRef<HTMLElement | null>(null);
   const { announce, region } = useAnnounce();
+  /** What is said once it is so: an app may not take a choice. */
+  const unsaid = useRef<{ change: RightsTableChange; was: RightsValue; text: string } | null>(null);
 
   const root = useRef<HTMLDivElement>(null);
+  const box = useRef<HTMLDivElement>(null);
+  const corner = useRef<HTMLTableCellElement>(null);
   const ref = useMergedRefs(root, forwardedRef);
   useAttach(
     root,
@@ -262,42 +129,95 @@ export const RightsTable = forwardRef<HTMLDivElement, RightsTableProps>(function
       [],
     ),
   );
+  // A cell that the arrow keys reach isn't left below the headings that stay.
+  useAttach(
+    corner,
+    useCallback(
+      (element: HTMLTableCellElement) =>
+        observeSize(element, ({ width, height }) => {
+          if (!box.current) return;
+          box.current.style.scrollPaddingBlockStart = `${height}px`;
+          box.current.style.scrollPaddingInlineStart = `${width}px`;
+        }),
+      [],
+    ),
+  );
 
   const [byId, all] = mapsOf(roles, groups);
   const changes = changesOf(roles, all, value, saved);
-  const count = changes.count;
 
   const filtering = onlyChanged && saved !== undefined;
-  const only = filtering ? new Set([...changes.rights, stand ?? ""]) : null;
-  const sections = shownRights(groups, query, only);
-  const shownRole = byId.get(oneRole ?? "") ?? roles[0];
+  const only = filtering ? new Set([...changes.rights, at.stays ? at.right : ""]) : null;
+  const sections = shownRights(groups, query, only as ReadonlySet<string> | null);
+  const shown = sections.flatMap((group) => group.rights);
+  // The one that somebody is at, so that a phone that is turned shows no other.
+  const shownRole = byId.get(at.role ?? "") ?? roles[0];
   const columns = narrow && shownRole ? [shownRole] : roles;
 
+  const stand = useStableCallback((row: number, column: number) =>
+    setAt({ row, column, role: columns[column]?.id, right: shown[row]?.id, stays: true }),
+  );
+  // By number first: one right may stand in two groups.
+  const rowNow =
+    shown[at.row]?.id === at.right ? at.row : shown.findIndex((right) => right.id === at.right);
+  const columnNow = columns.findIndex((role) => role.id === at.role);
   const grid = useGridCells({
-    rowCount: sections.reduce((sum, group) => sum + group.rights.length, 0),
+    rowCount: shown.length,
     columnCount: columns.length,
+    active: {
+      row: rowNow < 0 ? at.row : rowNow,
+      column: columnNow < 0 ? at.column : columnNow,
+    },
+    onActiveChange: ({ row, column }) => stand(row, column),
   });
 
-  const choose = (role: RightsRole, right: Right, state: RightState) => {
-    const [next, change, text] = picked(words, byId, all, value, role, right, state);
+  const choose = (role: RightsRole, right: string, state: RightState) => {
+    const item = all.get(right);
+    if (!item) return;
+    const [next, change, text] = picked(words, byId, all, value, role, item, state);
+    unsaid.current = { change, was: value, text };
     setValue(next);
     onValueChange?.(next, change);
-    announce(text);
   };
+  useEffect(() => {
+    const said = unsaid.current;
+    if (!said || said.was === value) return;
+    unsaid.current = null;
+    if (value[said.change.role]?.[said.change.right] === said.change.state) announce(said.text);
+  });
 
   const off = readOnly || disabled;
-  const press = useStableCallback((role: RightsRole, right: Right) => {
-    if (off || role.fixed !== undefined) return;
-    const state = nextState(value, role, right);
+  /** The role, if somebody may change it. */
+  const open = (id: string | undefined) => {
+    const role = columns.find((each) => each.id === id);
+    return off || role?.fixed !== undefined ? undefined : role;
+  };
+  const press = useStableCallback((id: string, right: string) => {
+    const role = open(id);
+    const item = all.get(right);
+    const state = role && item && nextState(value, role, item);
     if (state) choose(role, right, state);
   });
-  const ask = useStableCallback((role: RightsRole, right: Right, button: HTMLElement) => {
-    if (off || role.fixed !== undefined) return;
+  const ask = useStableCallback((role: string, right: string, button: HTMLElement) => {
+    if (!open(role)) return;
     anchor.current = button;
     setMenu({ role, right, open: true });
   });
-  // The menu goes when somebody else has taken away what it is about.
-  if (menu?.open && !canAsk(menu, columns, sections, off)) setMenu({ ...menu, open: false });
+  // What the menu is about, as it is now. It goes when somebody else has taken it away.
+  const asked = menu && {
+    role: open(menu.role),
+    right: shown.find((right) => right.id === menu.right),
+  };
+  if (menu?.open && !(asked?.role && asked.right)) setMenu({ ...menu, open: false });
+
+  // The last cell, the choice of a role and the filter can go while the focus is in them.
+  useFocusHandover(
+    root,
+    `${shown.length > 0 && columns.length > 0} ${narrow} ${saved !== undefined}`,
+    () =>
+      root.current?.querySelector<HTMLElement>("[data-active] button, input[type=search]") ??
+      box.current,
+  );
 
   let row = 0;
   return usePart(
@@ -319,6 +239,8 @@ export const RightsTable = forwardRef<HTMLDivElement, RightsTableProps>(function
                 placeholder={words.search}
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
+                // It searches as one types. In a form Enter would send all rights away.
+                onKeyDown={(event) => event.key === "Enter" && event.preventDefault()}
               />
             )}
             {narrow && roles.length > 1 && (
@@ -326,26 +248,29 @@ export const RightsTable = forwardRef<HTMLDivElement, RightsTableProps>(function
                 size="sm"
                 aria-label={words.role}
                 value={shownRole?.id}
-                onValueChange={setOneRole}
+                onValueChange={(role) => setAt({ ...at, role })}
               >
-                {roles.map((role) => (
-                  <option key={role.id} value={role.id}>
-                    {role.label}
-                  </option>
-                ))}
+                {roles.map(({ id, label }) => {
+                  const changed = changes.roles.get(id);
+                  return (
+                    <option key={id} value={id}>
+                      {changed ? words.roleChanged(label, changed) : label}
+                    </option>
+                  );
+                })}
               </NativeSelect>
             )}
             {saved !== undefined && (
               <>
                 <span data-slot="rights-table-count" className="ms-auto">
-                  {words.unsaved(count)}
+                  {words.unsaved(changes.count)}
                 </span>
                 <Button
                   size="sm"
                   variant={onlyChanged ? "secondary" : "outline"}
                   aria-pressed={onlyChanged}
                   onClick={() => {
-                    setStand(null);
+                    setAt({ ...at, stays: false });
                     setOnlyChanged(!onlyChanged);
                   }}
                 >
@@ -355,7 +280,12 @@ export const RightsTable = forwardRef<HTMLDivElement, RightsTableProps>(function
               </>
             )}
           </div>
-          <div data-slot="rights-table-scroll" className="max-h-[70vh] overflow-auto">
+          <div
+            ref={box}
+            data-slot="rights-table-scroll"
+            tabIndex={-1}
+            className="max-h-[70vh] overflow-auto rounded-md border border-border bg-card text-card-foreground focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
+          >
             <table
               {...grid.gridProps}
               data-slot="rights-table-table"
@@ -365,6 +295,7 @@ export const RightsTable = forwardRef<HTMLDivElement, RightsTableProps>(function
               <thead data-slot="rights-table-head">
                 <tr data-slot="rights-table-head-row">
                   <th
+                    ref={corner}
                     scope="col"
                     data-slot="rights-table-corner"
                     className="sticky start-0 top-0 z-3 bg-card px-2 py-1.5 text-start font-medium"
@@ -415,37 +346,27 @@ export const RightsTable = forwardRef<HTMLDivElement, RightsTableProps>(function
                     </th>
                   </tr>
                   {group.rights.map((right) => {
-                    const at = row++;
-                    const cells = cellsOf(byId, columns, right.id, value, saved);
+                    const number = row++;
                     const needs = namesOf(all, right.needs);
-                    const active = grid.active?.row === at ? grid.active.column : null;
                     return (
-                      <RightsRow
+                      <RightsTableRow
                         key={right.id}
-                        signature={JSON.stringify([
-                          at,
-                          active,
-                          right,
-                          columns,
-                          cells,
-                          needs,
-                          size,
-                          [off, disabled],
-                        ])}
-                        words={labels}
-                        right={right}
-                        row={at}
-                        roles={columns}
-                        cells={cells}
-                        needs={needs}
+                        id={id}
+                        row={number}
+                        active={grid.active?.row === number ? grid.active.column : null}
+                        right={right.id}
+                        label={right.label}
+                        hint={right.hint}
+                        needs={needs.length > 0 ? words.also(needs) : null}
+                        none={right.states?.length === 0 ? words.notPossible : null}
+                        cells={cellsOf(words, byId, columns, right, value, saved)}
                         size={size}
                         off={off}
                         dim={disabled}
-                        id={id}
                         cellProps={grid.cellProps}
                         onPress={press}
                         onAsk={ask}
-                        onStand={setStand}
+                        onStand={stand}
                       />
                     );
                   })}
@@ -455,30 +376,42 @@ export const RightsTable = forwardRef<HTMLDivElement, RightsTableProps>(function
           </div>
           {sections.length === 0 && (
             <p data-slot="rights-table-empty" className="text-muted-foreground">
-              {filtering && count === 0 ? words.nothingChanged : words.nothingFound}
+              {filtering && changes.count === 0 ? words.nothingChanged : words.nothingFound}
             </p>
           )}
           <Menu
             open={menu?.open ?? false}
             onOpenChange={(open) => menu && setMenu({ ...menu, open })}
           >
-            {menu && (
+            {menu && asked?.role && asked.right && (
               <MenuContent
                 anchor={anchor}
                 finalFocus={() => backTo(anchor.current, root.current)}
                 align="start"
+                // The key that opened it lets go here, and the browser's own menu would come on top.
+                onContextMenu={(event) => event.preventDefault()}
               >
                 <MenuRadioGroup
-                  aria-label={`${menu.role.label}, ${menu.right.label}`}
-                  value={chosenIn(value, menu.role, menu.right.id)}
+                  aria-label={`${asked.role.label}, ${asked.right.label}`}
+                  value={chosenIn(value, asked.role, menu.right)}
                   onValueChange={(state: RightState) => {
-                    choose(menu.role, menu.right, state);
+                    if (asked.role) choose(asked.role, menu.right, state);
                     setMenu({ ...menu, open: false });
                   }}
                 >
-                  {choicesOf(menu.right, menu.role).map((state) => (
+                  {choicesOf(asked.right, asked.role).map((state) => (
                     <MenuRadioItem key={state} value={state}>
-                      {words[state]}
+                      <span data-slot="rights-table-choice" className="flex flex-col">
+                        {words[state]}
+                        {state === "inherit" && asked.role && (
+                          <span
+                            data-slot="rights-table-hint"
+                            className="text-muted-foreground text-xs"
+                          >
+                            {aboveOf(words, byId, asked.role, menu.right, value)}
+                          </span>
+                        )}
+                      </span>
                     </MenuRadioItem>
                   ))}
                 </MenuRadioGroup>
