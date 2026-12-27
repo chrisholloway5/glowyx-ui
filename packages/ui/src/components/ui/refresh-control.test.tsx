@@ -1,11 +1,177 @@
-import { describe, it } from "vitest";
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import { createRef } from "react";
+import { renderToString } from "react-dom/server";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { passTime } from "../../../test/pass-time.js";
+import { RefreshControl } from "./refresh-control.js";
+
+const start = Date.parse("2026-12-24T10:00:00Z");
+const minutes = (n: number) => n * 60_000;
+
+function hide(hidden: boolean) {
+  Object.defineProperty(document, "visibilityState", {
+    configurable: true,
+    value: hidden ? "hidden" : "visible",
+  });
+  act(() => void document.dispatchEvent(new Event("visibilitychange")));
+}
+
+const button = () => screen.getByRole("button", { name: /^Refresh/ });
+const said = () =>
+  [...document.querySelectorAll("[role=status]")].map((n) => n.textContent).join("");
+
+beforeEach(() => {
+  vi.useFakeTimers({ now: start });
+});
+afterEach(() => {
+  hide(false);
+  vi.useRealTimers();
+});
 
 describe("RefreshControl", () => {
-  it.todo("calls once on return after an hour hidden");
-  it.todo("never runs two fetches at once");
-  it.todo("slows down after refusals and goes back to normal");
-  it.todo("says nothing by itself and says Updated after a press");
-  it.todo("warns when the figures are old");
-  it.todo("rests while paused");
-  it.todo("names the button by its age");
+  it("calls once on return after an hour hidden", async () => {
+    const onRefresh = vi.fn();
+    render(<RefreshControl onRefresh={onRefresh} defaultEvery={60} locale="en-US" />);
+    hide(true);
+    await passTime(minutes(60), 60_000);
+    expect(onRefresh).not.toHaveBeenCalled();
+    hide(false);
+    await passTime(0);
+    expect(onRefresh).toHaveBeenCalledTimes(1);
+  });
+
+  it("calls by its rhythm", async () => {
+    const onRefresh = vi.fn();
+    render(<RefreshControl onRefresh={onRefresh} defaultEvery={60} locale="en-US" />);
+    await passTime(minutes(3) + 500, 1000);
+    expect(onRefresh).toHaveBeenCalledTimes(3);
+  });
+
+  it("never runs two fetches at once", async () => {
+    let end = () => {};
+    const onRefresh = vi.fn(
+      () =>
+        new Promise<void>((done) => {
+          end = done;
+        }),
+    );
+    render(<RefreshControl onRefresh={onRefresh} defaultEvery={60} locale="en-US" />);
+    await passTime(minutes(5), 1000);
+    expect(onRefresh).toHaveBeenCalledTimes(1);
+    expect(button()).toHaveAttribute("aria-busy", "true");
+    fireEvent.click(button());
+    expect(onRefresh).toHaveBeenCalledTimes(1);
+    await act(async () => end());
+    await passTime(minutes(1), 1000);
+    expect(onRefresh).toHaveBeenCalledTimes(2);
+  });
+
+  it("slows down after refusals and goes back to normal", async () => {
+    let fail = true;
+    const calls: number[] = [];
+    const onRefresh = vi.fn(async () => {
+      calls.push((Date.now() - start) / 60_000);
+      if (fail) throw new Error("no");
+    });
+    render(<RefreshControl onRefresh={onRefresh} defaultEvery={60} locale="en-US" />);
+    await passTime(minutes(23), 1000);
+    expect(calls.map(Math.round)).toEqual([1, 3, 7, 15, 23]);
+    expect(screen.getByText(/^Tries again in/)).toBeInTheDocument();
+    fail = false;
+    await passTime(minutes(10), 1000);
+    expect(calls.slice(5).map(Math.round)).toEqual([31, 32, 33]);
+    expect(screen.queryByText(/^Tries again/)).toBeNull();
+  });
+
+  it("says nothing by itself and says Updated after a press", async () => {
+    let fail = false;
+    const onRefresh = vi.fn(async () => {
+      if (fail) throw new Error("no");
+    });
+    render(<RefreshControl onRefresh={onRefresh} defaultEvery={60} locale="en-US" />);
+    await passTime(minutes(1) + 2000, 1000);
+    expect(onRefresh).toHaveBeenCalledTimes(1);
+    expect(said()).toBe("");
+    fireEvent.click(button());
+    await passTime(500);
+    expect(said()).toBe("Updated");
+    fail = true;
+    fireEvent.click(button());
+    await passTime(500);
+    expect(said()).toBe("Couldn’t update");
+  });
+
+  it("warns when the figures are old", async () => {
+    const { container } = render(
+      <RefreshControl onRefresh={() => {}} updatedAt={start} staleAfter={120} locale="en-US" />,
+    );
+    expect(container.firstElementChild).toHaveAttribute("data-state", "off");
+    await passTime(minutes(2) + 1000, 1000);
+    expect(container.firstElementChild).toHaveAttribute("data-state", "old");
+    expect(screen.getByText(/^Old · Updated 2 min/)).toBeInTheDocument();
+  });
+
+  it("rests while paused", async () => {
+    const onRefresh = vi.fn();
+    const { rerender } = render(
+      <RefreshControl onRefresh={onRefresh} every={60} paused locale="en-US" />,
+    );
+    await passTime(minutes(10), 1000);
+    expect(onRefresh).not.toHaveBeenCalled();
+    expect(screen.getByText("Paused")).toBeInTheDocument();
+    rerender(<RefreshControl onRefresh={onRefresh} every={60} locale="en-US" />);
+    await passTime(0);
+    expect(onRefresh).toHaveBeenCalledTimes(1);
+  });
+
+  it("names the button by its age and the menu by its rhythm", async () => {
+    render(
+      <RefreshControl
+        onRefresh={() => {}}
+        updatedAt={start - minutes(3)}
+        defaultEvery={300}
+        locale="en-US"
+      />,
+    );
+    expect(
+      screen.getByRole("button", { name: "Refresh, updated 3 minutes ago" }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "How often: every 5 minutes" })).toBeInTheDocument();
+    expect(screen.getByRole("group", { name: "Data" })).toBeInTheDocument();
+  });
+
+  it("tells the app about another rhythm", async () => {
+    const onEveryChange = vi.fn();
+    render(<RefreshControl onRefresh={() => {}} onEveryChange={onEveryChange} locale="en-US" />);
+    fireEvent.click(screen.getByRole("button", { name: "How often: off" }));
+    await passTime(100);
+    fireEvent.click(screen.getByRole("menuitemradio", { name: "Every minute" }));
+    await passTime(100);
+    expect(onEveryChange).toHaveBeenCalledWith(60);
+    expect(screen.getByRole("button", { name: "How often: every minute" })).toBeInTheDocument();
+  });
+
+  it("merges className last and forwards ref", () => {
+    const ref = createRef<never>();
+    const { container } = render(
+      <RefreshControl ref={ref} className="opacity-50" onRefresh={() => {}} />,
+    );
+    expect(ref.current).toBe(container.firstElementChild);
+    expect(container.firstElementChild).toHaveClass("opacity-50");
+  });
+
+  it("renders on a server", () => {
+    expect(
+      renderToString(
+        <RefreshControl onRefresh={() => {}} updatedAt={start} now={start + 1000} locale="en-US" />,
+      ),
+    ).toContain("Updated");
+  });
+
+  it("has no axe violations", async () => {
+    vi.useRealTimers();
+    render(<RefreshControl onRefresh={() => {}} updatedAt={Date.now()} defaultEvery={60} />);
+    await expectNoA11yViolations(document.body);
+  });
 });
