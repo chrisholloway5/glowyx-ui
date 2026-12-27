@@ -12,7 +12,9 @@ export function SiteEnd() {
       className="pb-6 not-has-data-[slot=site-footer-main]:pt-6 print:hidden"
     >
       <div className="flex flex-wrap gap-x-8 gap-y-2 *:min-w-0 text-muted-foreground text-sm">
-        <p>© 2026 {site.name}</p>
+        <p>
+          © {new Date().getFullYear()} {site.name}
+        </p>
         <p>
           {words.mistake}{" "}
           <Link href={`mailto:${site.email}`} tone="default">
