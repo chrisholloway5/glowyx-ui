@@ -193,7 +193,7 @@ export default {
       dropped: {
         type: "{ name, label, text }[]",
         description:
-          'What a link said that is unknown: { name: "team", label: "Team", text: "east" }. A text is cut after 60 signs.',
+          'What a link said that is unknown: { name: "team", label: "Team", text: "east" }. For period, compare, bucket and mark the label is the name. A text is cut after 60 signs.',
       },
       isDefault: { type: "boolean", description: "Nothing differs from the defaults." },
       describe: {

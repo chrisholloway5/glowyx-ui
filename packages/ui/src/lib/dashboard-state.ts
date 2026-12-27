@@ -106,7 +106,7 @@ const usualPeriod: DashboardPeriod = { preset: "last-30-days" };
 /** Options in the order of the field and each once, so that one choice has one address. */
 function inOrder({ kind, options }: QueryField, value: unknown): unknown {
   if (kind !== "choice" || !Array.isArray(value)) return value;
-  const chosen = new Set(value);
+  const chosen = new Set(value.map(String));
   return options
     ? options.flatMap((each) => (chosen.has(each.value) ? each.value : []))
     : [...chosen];

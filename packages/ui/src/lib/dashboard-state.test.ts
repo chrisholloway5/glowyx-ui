@@ -150,6 +150,16 @@ describe("there and back", () => {
     expect(there("?total=5..5").filters).toEqual(range);
   });
 
+  it("takes a number for an option that is written as one", () => {
+    const sizes = ["10", "20"].map((value) => ({ value, label: `${value} rooms` }));
+    const given = {
+      fields: [{ id: "size", label: "Size", kind: "choice", options: sizes }],
+    } as const;
+    const query = dashboardStateToQuery({ filters: [is("size", [20, 10])] }, given);
+    expect(query).toBe("?size=10,20");
+    expect(there(query, given).filters).toEqual([is("size", ["10", "20"])]);
+  });
+
   it("knows a preset of the app, and a field that is called like a parameter", () => {
     const own: DashboardOptions = {
       fields: [
