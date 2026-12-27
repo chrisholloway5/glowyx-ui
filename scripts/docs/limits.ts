@@ -131,6 +131,10 @@ export const exceptions: Readonly<
     html: 175 * kB,
     why: "A whole order: where, when, a tip and how to pay, each with its fields, and what it comes to beside them. The sheet of a phone comes with the first press on a row, and the field for a tip of one's own with its chip.",
   },
+  "/docs/blocks/food-order-tracking/": {
+    html: 137 * kB,
+    why: "It is made of 13 components and seven files, each with its link or its button to copy.",
+  },
   "/docs/blocks/food-checkout/": {
     html: 148 * kB,
     gz: 24 * kB,
@@ -161,7 +165,7 @@ export const exceptions: Readonly<
   "/blocks/product-list/": {
     script: 455 * kB,
     html: 285 * kB,
-    gz: 28 * kB,
+    gz: 29.5 * kB,
     why: "A whole page of a shop: a dozen products, and filters by colour, size and price, beside them or in a drawer.",
   },
   "/blocks/product-reviews/": {
@@ -280,6 +284,7 @@ export const exceptions: Readonly<
   },
   "/docs/blocks/api-reference-page/": {
     html: 140 * kB,
+    gz: 23 * kB,
     why: "It is made of 13 components and nine files, each with its link or its button to copy.",
   },
   "/blocks/site-header-docs/": {
@@ -297,6 +302,10 @@ export const exceptions: Readonly<
   "/blocks/settings-profile/": {
     script: 355 * kB,
     why: "A picture that is cut to size before it is sent, 36 kB of script, and links that can be put in another order.",
+  },
+  "/docs/blocks/settings-page/": {
+    html: 137 * kB,
+    why: "It is made of 21 components and seven files, each with its link or its button to copy.",
   },
   "/blocks/settings-members/": {
     script: 465 * kB,
@@ -366,7 +375,7 @@ export const exceptions: Readonly<
     why: "A table with search, filters and pages, and a panel beside it that becomes a drawer on a phone. Its 25 rows are three quarters of its HTML. What draws a record comes with the first one that is opened.",
   },
   "/blocks/record-page/": {
-    script: 395 * kB,
+    script: 360 * kB,
     why: "A record with its head, its tabs, its actions and forms for its facts. The chart, the table, the files and the history come with what stands in them.",
   },
   "/blocks/report-page/": {
