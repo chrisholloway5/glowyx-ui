@@ -81,6 +81,8 @@ export const groups: readonly SettingsPageGroup[] = [
         icon: <PaletteIcon />,
         places: [
           { label: "Dark mode", id: "theme", words: "night light colour color" },
+          { label: "Text size", id: "text-size", words: "bigger larger font letters" },
+          { label: "Movement", id: "motion", words: "animation still reduced" },
           { label: "Time zone", id: "formats", words: "language date clock" },
         ],
       },
@@ -89,13 +91,14 @@ export const groups: readonly SettingsPageGroup[] = [
         icon: <BellIcon />,
         places: [
           { label: "Pause everything", id: "pause", words: "mute silence" },
-          { label: "Quiet hours", id: "times", words: "night weekend summary" },
+          { label: "Quiet hours", id: "quiet", words: "night weekend summary" },
         ],
       },
       {
         ...page(inside.security),
         icon: <ShieldCheckIcon />,
         places: [
+          { label: "Second step", id: "second-step", words: "two factor 2fa code app" },
           { label: "Password", id: "password", words: "change reset" },
           { label: "Devices", id: "devices", words: "sessions sign out everywhere logout" },
         ],
@@ -112,7 +115,7 @@ export const groups: readonly SettingsPageGroup[] = [
         icon: <UsersRoundIcon />,
         places: [
           { label: "Invite people", id: "invite", words: "add user team mail" },
-          { label: "Leave the place", id: "people", words: "quit exit" },
+          { label: "Leave the place", id: "members", words: "quit exit" },
         ],
       },
       {
@@ -122,6 +125,7 @@ export const groups: readonly SettingsPageGroup[] = [
         ask: true,
         places: [
           { label: "Card", id: "card", words: "payment method credit debit" },
+          { label: "What stands on the bills", id: "bill-to", words: "tax vat company address" },
           { label: "Bills", id: "bills", words: "invoice receipt" },
         ],
       },

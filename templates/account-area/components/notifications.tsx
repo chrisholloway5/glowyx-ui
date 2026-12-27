@@ -12,6 +12,7 @@ export function Notifications({ data }: { data: DataOf<"notifications"> }) {
   const { me } = useSession();
   return (
     <SettingsNotifications
+      id="pause"
       locale={locale}
       timeZone={timeZone}
       notifications={data}

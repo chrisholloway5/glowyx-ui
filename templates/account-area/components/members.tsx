@@ -58,7 +58,6 @@ export function Members({ data }: { data: DataOf<"team"> }) {
       />
       {given.length > 0 && (
         <InviteTeam
-          id="invite"
           team={{
             name,
             seats: { total: seats, used: members.length },

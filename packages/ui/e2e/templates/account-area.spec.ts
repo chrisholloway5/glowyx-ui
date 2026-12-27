@@ -248,6 +248,27 @@ test.describe("while somebody is in", () => {
     await expect(about(other)).toHaveValue("");
   });
 
+  test("the search in the settings leads to things that are there", async ({ page }) => {
+    await open(page, "/settings", "owner");
+    const found = new Set<string>();
+    for (const letter of "aeioutnspwb") {
+      await page.getByRole("searchbox").fill(letter);
+      const hits = page.locator("[data-settings-hits] a");
+      await expect(hits.first()).toBeVisible();
+      for (const hit of await hits.all()) found.add((await hit.getAttribute("href")) ?? "");
+    }
+    const places = [...found].filter((href) => href.includes("#")).sort();
+    expect(places.length).toBeGreaterThan(20);
+    for (const href of places) {
+      const [path = "", place] = href.split("#");
+      const wanted = `${path.replace(/\/?$/, "/")}`;
+      if (new URL(page.url()).pathname !== wanted) {
+        await page.goto(new URL(wanted, page.url()).href);
+      }
+      await expect(page.locator(`[id="${place}"]`), href).toHaveCount(1);
+    }
+  });
+
   test("signing out empties the page, also behind the Back button", async ({ page }) => {
     await open(page, "/settings/profile", "owner");
     await expect(page.locator("main").getByRole("textbox").first()).toHaveValue(/Odile/);
