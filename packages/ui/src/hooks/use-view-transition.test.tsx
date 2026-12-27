@@ -1,0 +1,330 @@
+import { act, render, screen } from "@testing-library/react";
+import { StrictMode, useState } from "react";
+import { renderToString } from "react-dom/server";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { setReducedMotion } from "../../test/observers.js";
+import { MotionScopeContext } from "./use-motion-scope.js";
+import {
+  type UseViewTransitionReturn,
+  useViewTransition,
+  type ViewTransitionOptions,
+  type ViewTransitionResult,
+} from "./use-view-transition.js";
+
+let view: UseViewTransitionReturn;
+let show: (next: string) => void;
+
+function Page() {
+  const [shown, setShown] = useState("list");
+  view = useViewTransition();
+  show = setShown;
+  return (
+    <p>
+      {shown} {view.running ? "runs" : "rests"}
+    </p>
+  );
+}
+
+/** A page that takes the component with the hook away. */
+function Site() {
+  const [shown, setShown] = useState("list");
+  show = setShown;
+  return shown === "list" ? <Page2 /> : <p>{shown}</p>;
+}
+
+function Page2() {
+  view = useViewTransition();
+  return <p>list</p>;
+}
+
+/** One run of a made-up browser, which follows the rules of the real ones. */
+interface Run {
+  types: readonly string[] | undefined;
+  /** The next frame: the old picture is taken, and the change is made. */
+  frame: () => Promise<void>;
+  /** The end of what moves. */
+  end: () => Promise<void>;
+  skipped: boolean;
+}
+let runs: Run[];
+let running: { skip: () => void } | undefined;
+
+const page = document as unknown as { startViewTransition?: unknown };
+
+type Begin = (() => Promise<void>) | { update: () => Promise<void>; types: readonly string[] };
+
+function startViewTransition(begin: Begin) {
+  running?.skip();
+  const update = typeof begin === "function" ? begin : begin.update;
+  let done: Promise<void> | undefined;
+  let ready = () => {};
+  let cut = () => {};
+  const isReady = new Promise<void>((resolve, reject) => {
+    ready = resolve;
+    cut = () => reject(new DOMException("It was skipped.", "AbortError"));
+  });
+  let finish = () => {};
+  const finished = new Promise<void>((resolve) => {
+    finish = resolve;
+  });
+  const call = () => {
+    done ??= update();
+    return done;
+  };
+  const run: Run = {
+    types: typeof begin === "function" ? undefined : begin.types,
+    skipped: false,
+    frame: async () => {
+      await call();
+      if (!run.skipped) ready();
+    },
+    end: async () => {
+      await run.frame();
+      finish();
+    },
+  };
+  const skip = () => {
+    if (run.skipped) return;
+    run.skipped = true;
+    cut();
+    // The change is made all the same, only a little later.
+    queueMicrotask(() => call().then(finish));
+  };
+  running = { skip };
+  runs.push(run);
+  return { ready: isReady, finished, updateCallbackDone: finished, skipTransition: skip };
+}
+
+/** Starts a run, and keeps what it ends with. */
+function start(update: () => unknown, options?: ViewTransitionOptions) {
+  const ended = vi.fn<(result: ViewTransitionResult | Error) => void>();
+  act(() => {
+    view.transition(update, options).then(ended, ended);
+  });
+  return ended;
+}
+
+const frame = (at = 0) => act(async () => runs[at]?.frame());
+const end = (at = 0) => act(async () => runs[at]?.end());
+const nameOf = (element: HTMLElement) => element.style.viewTransitionName || "";
+
+beforeEach(() => {
+  runs = [];
+  running = undefined;
+  page.startViewTransition = startViewTransition;
+  vi.stubGlobal("ViewTransition", class {});
+});
+
+afterEach(async () => {
+  // The hook keeps the newest run of the page, so none may stay open.
+  for (const run of runs) await act(async () => run.end());
+  Reflect.deleteProperty(document, "startViewTransition");
+  setReducedMotion(false);
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+});
+
+describe("useViewTransition", () => {
+  it("makes the change in the browser's own time, and has drawn it when the picture is taken", async () => {
+    render(<Page />);
+    const change = vi.fn(() => show("detail"));
+    const ended = start(change);
+    expect(change).not.toHaveBeenCalled();
+    expect(screen.getByText("list runs")).toBeInTheDocument();
+    await act(async () => {
+      const made = runs[0]?.frame();
+      expect(screen.getByText("detail runs")).toBeInTheDocument();
+      await made;
+    });
+    expect(ended).not.toHaveBeenCalled();
+    await end();
+    expect(ended).toHaveBeenCalledWith("finished");
+    expect(change).toHaveBeenCalledTimes(1);
+    expect(screen.getByText("detail rests")).toBeInTheDocument();
+  });
+
+  it("waits for a change that takes its time, and for what it sets at last", async () => {
+    render(<Page />);
+    let arrive = () => {};
+    start(async () => {
+      await new Promise<void>((resolve) => {
+        arrive = resolve;
+      });
+      show("detail");
+    });
+    let isTaken = false;
+    await act(async () => {
+      runs[0]?.frame().then(() => {
+        isTaken = true;
+        expect(screen.getByText("detail runs")).toBeInTheDocument();
+      });
+    });
+    expect(isTaken).toBe(false);
+    await act(async () => arrive());
+    expect(isTaken).toBe(true);
+  });
+
+  it.each([
+    ["without view transitions", () => Reflect.deleteProperty(document, "startViewTransition")],
+    [
+      "in a hidden tab",
+      () => vi.spyOn(document, "visibilityState", "get").mockReturnValue("hidden"),
+    ],
+    ["with reduced motion", () => setReducedMotion(true)],
+  ])("makes the change without moving anything %s", async (_, prepare) => {
+    render(<Page />);
+    act(() => {
+      prepare();
+    });
+    const change = vi.fn(() => show("detail"));
+    const ended = start(change);
+    await act(async () => {});
+    expect(screen.getByText("detail rests")).toBeInTheDocument();
+    expect(ended).toHaveBeenCalledWith("skipped");
+    expect(change).toHaveBeenCalledTimes(1);
+    expect(runs).toHaveLength(0);
+  });
+
+  it("moves nothing in a part of the page that is paused", async () => {
+    render(
+      <MotionScopeContext.Provider value={{ paused: true, setPaused: () => {} }}>
+        <Page />
+      </MotionScopeContext.Provider>,
+    );
+    start(() => show("detail"));
+    await act(async () => {});
+    expect(screen.getByText("detail rests")).toBeInTheDocument();
+    expect(runs).toHaveLength(0);
+  });
+
+  it("gives the name to the old element, then to the new one, and takes it away", async () => {
+    render(<Page />);
+    const small = document.createElement("img");
+    const large = document.createElement("img");
+    let picture = small;
+    start(
+      () => {
+        picture = large;
+      },
+      { names: { photo: () => picture, gone: () => null } },
+    );
+    expect(nameOf(small)).toBe("photo");
+    await frame();
+    expect([nameOf(small), nameOf(large)]).toEqual(["", "photo"]);
+    await end();
+    expect(nameOf(large)).toBe("");
+  });
+
+  it("brings a name back that was there before", async () => {
+    render(<Page />);
+    const box = document.createElement("div");
+    box.style.viewTransitionName = "own";
+    start(() => {}, { names: { photo: box } });
+    expect(nameOf(box)).toBe("photo");
+    await frame();
+    expect(nameOf(box)).toBe("photo");
+    await end();
+    expect(nameOf(box)).toBe("own");
+  });
+
+  it("ends a run when another begins, and leaves the names of the newer one", async () => {
+    render(<Page />);
+    const box = document.createElement("div");
+    const steps: string[] = [];
+    const names = { photo: box };
+    const first = start(() => steps.push("first"), { names });
+    // The first change is still to come, and has to be there before the second begins.
+    const second = start(() => steps.push("second"), { names });
+    expect(steps).toEqual(["first"]);
+    await act(async () => {});
+    expect(first).toHaveBeenCalledWith("skipped");
+    expect(view.running).toBe(true);
+    expect(nameOf(box)).toBe("photo");
+    await frame(1);
+    expect(steps).toEqual(["first", "second"]);
+    expect(nameOf(box)).toBe("photo");
+    await end(1);
+    expect(second).toHaveBeenCalledWith("finished");
+    expect(view.running).toBe(false);
+    expect(nameOf(box)).toBe("");
+  });
+
+  it("says skipped for a run that was cut short halfway", async () => {
+    render(<Page />);
+    const first = start(() => {});
+    await frame();
+    start(() => {});
+    await act(async () => {});
+    expect(first).toHaveBeenCalledWith("skipped");
+  });
+
+  it("fails with the error of the change, and leaves nothing behind", async () => {
+    render(<Page />);
+    const box = document.createElement("div");
+    const error = new Error("There is no such page.");
+    const thrown = start(
+      () => {
+        throw error;
+      },
+      { names: { photo: box } },
+    );
+    await frame();
+    expect(thrown).toHaveBeenCalledWith(error);
+    expect(nameOf(box)).toBe("");
+    expect(view.running).toBe(false);
+
+    const rejected = start(() => Promise.reject(error));
+    await frame(1);
+    expect(rejected).toHaveBeenCalledWith(error);
+
+    act(() => setReducedMotion(true));
+    const still = start(() => Promise.reject(error));
+    await act(async () => {});
+    expect(still).toHaveBeenCalledWith(error);
+  });
+
+  it("gives the types only to a browser that knows them", async () => {
+    render(<Page />);
+    start(() => {}, { types: ["back"] });
+    expect(runs[0]?.types).toBeUndefined();
+    await end();
+    vi.stubGlobal(
+      "ViewTransition",
+      class {
+        get types() {
+          return new Set();
+        }
+      },
+    );
+    start(() => {}, { types: ["back"] });
+    expect(runs[1]?.types).toEqual(["back"]);
+  });
+
+  it("ends well when the change takes its own component away", async () => {
+    render(<Site />, { wrapper: StrictMode });
+    const ended = start(async () => {
+      await Promise.resolve();
+      show("detail");
+    });
+    // Not waited for inside: React draws only when `act` is over.
+    let isTaken = false;
+    await act(async () => {
+      runs[0]?.frame().then(() => {
+        isTaken = true;
+      });
+    });
+    expect(isTaken).toBe(true);
+    expect(screen.getByText("detail")).toBeInTheDocument();
+    await end();
+    expect(ended).toHaveBeenCalledWith("finished");
+
+    // Whoever kept the function can still use it.
+    const late = start(async () => show("list"));
+    await end(1);
+    expect(late).toHaveBeenCalledWith("finished");
+  });
+
+  it("rests on a server", () => {
+    expect(renderToString(<Page />)).toContain("rests");
+  });
+});
