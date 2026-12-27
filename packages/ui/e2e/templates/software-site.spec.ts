@@ -20,7 +20,9 @@ import {
   newsFeed,
   pages,
   site,
+  storyPages,
 } from "../../../../templates/software-site/content/site.ts";
+import { stories } from "../../../../templates/software-site/content/stories.ts";
 import { serve } from "../pieces/page.ts";
 import { needsBuild, openTemplate } from "./page.ts";
 
@@ -110,6 +112,43 @@ test("counts the events of the free plan as people say it, also if there is only
   expect(eventsAYear(1)).toBe("1 event a year");
   expect(eventsAYear(2)).toBe("2 events a year");
   expect(filesWith("events a year")).toEqual([]);
+});
+
+test("goes from the news to the page of one of them, and on to the next", async ({ page }) => {
+  for (const { title } of Object.values(stories)) {
+    expect(filesWith(title)).toEqual(["content/stories.ts"]);
+  }
+  await open(page, "/changelog/");
+  const main = page.locator("main");
+  await main.getByRole("link", { name: "How a new number gets around" }).click();
+  await expect(page).toHaveURL(/\/changelog\/one-number\/?$/);
+  await expect(page.locator("h1")).toHaveText(stories["one-number"].title);
+  // Every change of its release, which stand once in the list of releases.
+  await expect(main.getByText("The calendar opens on the day of your next event")).toBeVisible();
+  await expect(page.locator("header [aria-current]")).toHaveText(pages.news.title);
+  await main.getByRole("link", { name: stories.print.title }).click();
+  await expect(page.locator("h1")).toHaveText(stories.print.title);
+  await expect(main.getByText("Needs a change on your side.")).toBeVisible();
+  // Back to its place among all releases, by the version above the title.
+  await main.getByRole("link", { name: "Version 3.2" }).click();
+  await expect(page).toHaveURL(/\/changelog\/?#print$/);
+  await expect(page.locator("#print")).toBeInViewport();
+});
+
+test("asks for an address for the news by mail, and says that the sample sends nothing", async ({
+  page,
+}) => {
+  await open(page, "/changelog/");
+  await page.getByRole("link", { name: "Get it by mail" }).click();
+  const letter = page.locator("#by-mail");
+  await expect(letter.locator("form")).toBeInViewport();
+  await letter.getByRole("button", { name: "Send it to me" }).click();
+  await expect(letter).toContainText("Enter your email address.");
+  const field = letter.getByLabel("Your email address");
+  await expect(field).toBeFocused();
+  await field.fill("ines@example.com");
+  await page.keyboard.press("Enter");
+  await expect(letter).toContainText("This is a sample: nothing was sent.");
 });
 
 test("goes from the button of a plan to the form, which knows the plan", async ({ page }) => {
@@ -248,6 +287,12 @@ for (const width of [1280, 390]) {
     });
     const page = await context.newPage();
     const main = page.locator("main");
+    // Where a form would send nothing, the address to write to stands in its place.
+    const writesInstead = async (place: string) => {
+      const mail = `${place} a[href="mailto:${site.email}"]`;
+      await expect(page.locator(`${place} form`)).toBeHidden();
+      await expect(page.locator(mail).filter({ visible: true }).first()).toBeVisible();
+    };
     // A question is a button too, and its answer stands below it already.
     const does = main
       .locator("button:not([data-slot=question-trigger]), input, select, [role=radio]")
@@ -262,6 +307,12 @@ for (const width of [1280, 390]) {
     await expect(does).toHaveCount(0);
     // Every release, also those that a button would bring.
     await allSeen("ol > li[id]");
+    await writesInstead("#by-mail");
+    for (const path of ["/changelog/one-number/", "/contact/"]) {
+      await show(path);
+      await expect(does).toHaveCount(0);
+    }
+    await writesInstead("main");
     await show("/pricing/");
     await expect(does).toHaveCount(0);
     await allSeen("[data-slot=question-answer]");
@@ -272,11 +323,14 @@ for (const width of [1280, 390]) {
     }
     await show("/");
     await allSeen("figure blockquote");
+    await writesInstead("#start");
     await context.close();
   });
 }
 
-test("tells feed readers the news of the page, each at its own place there", async ({ page }) => {
+test("tells feed readers the news, each at its own page or at its place in the list", async ({
+  page,
+}) => {
   await open(page, "/changelog/");
   const feed = `${pathOf(id)}/changelog/feed.xml`;
   await expect(page.locator('main a[href$="/feed.xml"]')).toHaveAttribute("href", feed);
@@ -299,13 +353,18 @@ test("tells feed readers the news of the page, each at its own place there", asy
   const places = await page
     .locator("main ol > li")
     .evaluateAll((all) => all.map((each) => [each.id, each.querySelector("h2")?.textContent]));
-  expect(entries.map(({ title, href }) => [new URL(href ?? "").hash.slice(1), title])).toEqual(
-    places,
+  const own = new Map(Object.entries(storyPages));
+  const list = pages.news.href;
+  expect(entries.map(({ title, href }) => [href, title])).toEqual(
+    places.map(([place = "", title]) => [
+      `${site.url}${pathOf(id)}${own.get(place ?? "")?.href ?? `${list}#${place}`}`,
+      title,
+    ]),
   );
-  for (const { href, content } of entries) {
-    expect(href?.startsWith(`${site.url}${pathOf(id)}${pages.news.href}#`)).toBe(true);
-    expect(content).toMatch(/^<p>.*<li>/s);
-  }
+  for (const { content } of entries) expect(content).toMatch(/^<p>.*<li>/s);
+  // A reader that is given the address of one piece finds the feed as well.
+  await open(page, "/changelog/print/");
+  await expect(page.locator('head link[type="application/atom+xml"]')).toHaveCount(1);
 });
 
 test("says above its terms and its privacy notice that they are samples and no legal advice", async ({
