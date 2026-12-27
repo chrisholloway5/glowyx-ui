@@ -1,6 +1,7 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef } from "react";
+import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -118,6 +119,43 @@ describe("EventStrip", () => {
     expect(ref.current).toBe(container.firstElementChild);
     expect(container.firstElementChild).toHaveClass("opacity-50");
     expect(renderToString(strip())).toContain("event-strip");
+  });
+
+  it("writes for a German reader once the page has hydrated, without a complaint", async () => {
+    const container = document.body.appendChild(document.createElement("div"));
+    const chart = <EventStrip label="Restarts" rows={rows} alignOn={{ a: at("10:01") }} />;
+    container.innerHTML = renderToString(chart);
+    const Numbers = Intl.NumberFormat;
+    // A call with no locale formats in German, as a visitor's browser would.
+    vi.spyOn(Intl, "NumberFormat").mockImplementation(
+      class extends Numbers {
+        constructor(locales?: Intl.LocalesArgument, options?: Intl.NumberFormatOptions) {
+          super(locales ?? "de-DE", options);
+        }
+      },
+    );
+    const complaint = vi.spyOn(console, "error").mockImplementation(() => {});
+    await act(async () => {
+      hydrateRoot(container, chart);
+    });
+    expect(complaint).not.toHaveBeenCalled();
+    expect(container).toHaveTextContent("Min.");
+    vi.restoreAllMocks();
+    container.remove();
+  });
+
+  it("leaves out what is no time or outside the line, and draws many on one place stronger", () => {
+    const events = [5000, "soon", 9000, 1000, 2000, 2000, 2000, 2000, 2000];
+    const all = eventPlaces([{ id: "a", events }]);
+    expect([all.from, all.to]).toEqual([1000, 9000]);
+    const cut = eventPlaces([{ id: "a", events }], { from: 2000, to: 5000 });
+    expect([...(cut.rows[0]?.slots ?? [])]).toEqual([
+      [600, 1],
+      [0, 5],
+    ]);
+    expect(eventPaths(cut.rows[0]?.slots ?? new Map()).map((p) => p.strength)).toEqual([1, 3]);
+    const none = eventPlaces([{ id: "a", events: [] }]);
+    expect([none.from, none.to]).toEqual([-30_000, 30_000]);
   });
 
   it("has no axe violations", async () => {

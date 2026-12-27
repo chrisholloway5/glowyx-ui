@@ -1,7 +1,8 @@
-import { render, screen, within } from "@testing-library/react";
+import { act, render, screen, within } from "@testing-library/react";
 import { createRef } from "react";
+import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { BulletChart, type BulletChartProps } from "./bullet-chart.js";
 
@@ -122,6 +123,31 @@ describe("BulletChart", () => {
     expect(ref.current).toBe(container.firstElementChild);
     expect(container.firstElementChild).toHaveClass("opacity-50");
     expect(renderToString(chart())).toContain("Revenue");
+  });
+
+  it("writes for a German reader once the page has hydrated, without a complaint", async () => {
+    const container = document.body.appendChild(document.createElement("div"));
+    const chart = (
+      <BulletChart label="Sales" data={[{ n: "a", v: 1234.5 }]} index="n" valueKey="v" />
+    );
+    container.innerHTML = renderToString(chart);
+    const Numbers = Intl.NumberFormat;
+    // A call with no locale formats in German, as a visitor's browser would.
+    vi.spyOn(Intl, "NumberFormat").mockImplementation(
+      class extends Numbers {
+        constructor(locales?: Intl.LocalesArgument, options?: Intl.NumberFormatOptions) {
+          super(locales ?? "de-DE", options);
+        }
+      },
+    );
+    const complaint = vi.spyOn(console, "error").mockImplementation(() => {});
+    await act(async () => {
+      hydrateRoot(container, chart);
+    });
+    expect(complaint).not.toHaveBeenCalled();
+    expect(container).toHaveTextContent("1.234,5");
+    vi.restoreAllMocks();
+    container.remove();
   });
 
   it("has no axe violations", async () => {
