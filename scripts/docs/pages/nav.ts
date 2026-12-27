@@ -3,6 +3,7 @@ import {
   hasWords,
   type ListedCategory,
 } from "../../../apps/docs/src/content/category-words.ts";
+import { isHelper } from "../../../apps/docs/src/content/helpers.ts";
 import type { Item, PageItem } from "../../../apps/docs/src/content/item.ts";
 import {
   categories,
@@ -28,7 +29,7 @@ export const categoryPath = (id: ListedCategory) =>
   id === "hooks" ? "/docs/hooks/" : (`/docs/categories/${id}/` as const);
 
 /** The pages that hold all of a kind, each with the number of what is on it. */
-function doorsOf(items: readonly PageItem[]) {
+function doorsOf(items: readonly PageItem[], helpers: number) {
   const many = (page: string) => items.filter(({ kind }) => kinds[kind].page === page).length;
   // A pairing is made of fonts that are counted already, and a preset isn't what people call a theme.
   const fonts = items.filter((item) => item.kind === "font" && !item.pairing).length;
@@ -41,6 +42,7 @@ function doorsOf(items: readonly PageItem[]) {
     "/docs/themes/": themes.length,
     "/docs/fonts/": fonts,
     "/docs/variables/": counts.variables,
+    "/docs/helpers/": helpers,
   };
   return ownPages.flatMap(({ path, title, soon }) => {
     const number = numbers[path];
@@ -74,7 +76,7 @@ export const navList: PageWriter = (all) => {
   const guides = ownPages
     .filter(({ group, soon }) => group === "guides" && !soon)
     .map(({ path, title }) => JSON.stringify([afterDocs(path), title]));
-  const doors = doorsOf(items).map((door) => JSON.stringify(door));
+  const doors = doorsOf(items, all.filter(isHelper).length).map((door) => JSON.stringify(door));
   return new Map([
     [
       "generated/nav.ts",
