@@ -58,7 +58,8 @@ export function useGridEditor({
     },
     onBlur({ currentTarget }) {
       // Another window has come in front, and people come back.
-      if (currentTarget.ownerDocument.activeElement === currentTarget) return;
+      const page = currentTarget.getRootNode() as Document | ShadowRoot;
+      if (page.activeElement === currentTarget) return;
       commit("stay");
     },
   };

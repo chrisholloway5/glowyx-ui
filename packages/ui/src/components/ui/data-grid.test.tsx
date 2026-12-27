@@ -395,6 +395,22 @@ describe("DataGrid's edits", () => {
     expect(text(0, 3)).toBe("Oak and elm!");
   });
 
+  it("goes on with the edit when another window was in front, also in a shadow root", async () => {
+    const host = document.body.appendChild(document.createElement("div"));
+    const root = host.attachShadow({ mode: "open" });
+    const container = root.appendChild(document.createElement("div"));
+    render(<Sheet />, { container });
+    const find = (name: string) => root.querySelector(name) as HTMLInputElement;
+    const note = find('[data-grid-cell="0:3"]');
+    act(() => note.focus());
+    fireEvent.keyDown(note, { key: "x" });
+    fireEvent.blur(find("[data-slot=data-grid-editor]"));
+    expect(find("[data-slot=data-grid-editor]")).toHaveValue("x");
+    act(() => find("[data-slot=data-grid-editor]").blur());
+    expect(note).toHaveTextContent("x");
+    host.remove();
+  });
+
   it("leaves the keys to a word that is being composed", async () => {
     const user = userEvent.setup();
     render(<Sheet />);
