@@ -1,4 +1,5 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
+import { test as withClipboard } from "../clipboard.js";
 import { itemPage } from "./page.js";
 
 const { open } = itemPage("rich-text-editor");
@@ -246,7 +247,7 @@ test("letters that are pasted over bold ones are bold", everywhere, async ({ pag
   await expect(value(page)).toHaveText("<p>Dig <strong>the</strong> roots</p>");
 });
 
-test("copies and pastes itself", async ({ page, context }) => {
+withClipboard("copies and pastes itself", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await open(page, "List");
   await textIn(page).click();
@@ -531,7 +532,7 @@ test("what is dropped on a divider comes after it", async ({ page }) => {
   );
 });
 
-test("a picture can be cut and put elsewhere", async ({ page, context }) => {
+withClipboard("a picture can be cut and put elsewhere", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await open(page, "Rose");
   await page.locator("[data-slot=rich-text-picture]").click();
@@ -716,7 +717,7 @@ test(
   },
 );
 
-test("a node of its owner is copied with what it knows", async ({ page, context }) => {
+withClipboard("a node of its owner is copied with what it knows", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await open(page, "Additions");
   await textIn(page).getByText("now").click();
