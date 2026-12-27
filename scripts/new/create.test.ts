@@ -202,6 +202,7 @@ describe("a new piece of every kind", () => {
     "packages/ui/icons",
     "packages/ui/src",
     "packages/ui/test",
+    "packages/ui/CHANGELOG.md",
     "packages/ui/package.json",
     "packages/ui/README.md",
     "packages/ui/tsconfig.json",
