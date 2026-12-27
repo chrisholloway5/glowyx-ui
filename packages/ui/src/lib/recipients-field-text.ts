@@ -77,8 +77,11 @@ export const recipientsFieldLabels: RecipientsFieldLabels = {
   more: (count) => `and ${count} more`,
 };
 
+/** What stands between two addresses. Other scripts have commas of their own. */
+const BETWEEN = /[,;،؛，；、\n\r]/;
+
 /** The parts between commas, semicolons and line ends that stand in no quotes and no `<…>`. */
-function split(text: string): string[] {
+function split(text: string, isWhole = false): string[] {
   const parts: string[] = [];
   let part = "";
   let quoted = false;
@@ -87,26 +90,33 @@ function split(text: string): string[] {
     if (sign === '"') quoted = !quoted;
     else if (!quoted && sign === "<") angled = true;
     else if (!quoted && sign === ">") angled = false;
-    if (!quoted && !angled && /[,;\n\r]/.test(sign)) {
+    if (!quoted && !angled && BETWEEN.test(sign)) {
       parts.push(part);
       part = "";
     } else part += sign;
   }
-  parts.push(part);
+  // A quote or `<` that nothing closes would take all that follows for one name.
+  if (isWhole && (quoted || angled)) parts.push(...part.split(BETWEEN));
+  else parts.push(part);
   return parts.map((one) => one.trim()).filter(Boolean);
 }
 
+/** Whether a text ends with a comma or its like, outside of quotes. */
+export const isFinished = (text: string): boolean => {
+  const { length } = split(text);
+  return length > 0 && split(`${text}x`).length > length;
+};
+
 /** Whether a text reads as one finished address, or several, and not as a name. */
-export const hasSeparator = (text: string): boolean =>
-  split(text).length > 1 || /[,;\n]\s*$/.test(split(text).length === 1 ? text : "");
+export const hasSeparator = (text: string): boolean => split(text).length > 1 || isFinished(text);
 
 /**
  * Reads what was typed or pasted, such as `Ana Silva <ana@example.com>; ben@example.com`. What can't
  * be read is kept, as the address, so that it shows and can be put right.
  */
 export function parseRecipients(text: string): Recipient[] {
-  return split(text).flatMap((part) => {
-    const angled = /^(.*?)<([^<>]*)>$/.exec(part);
+  return split(text, true).flatMap((part) => {
+    const angled = /^(.*?)<\s*([^<>\s][^<>]*)>$/.exec(part);
     if (angled) {
       const [, before = "", address = ""] = angled;
       const name = before
@@ -126,5 +136,5 @@ export function parseRecipients(text: string): Recipient[] {
 /** A recipient as it was typed, for putting it right. */
 export const writeRecipient = ({ name, address }: Recipient): string => {
   if (!name) return address;
-  return `${/[,;<>]/.test(name) ? `"${name}"` : name} <${address}>`;
+  return `${/[<>]/.test(name) || BETWEEN.test(name) ? `"${name}"` : name} <${address}>`;
 };

@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { hasSeparator, parseRecipients, writeRecipient } from "./recipients-field-text.js";
+import {
+  hasSeparator,
+  isFinished,
+  parseRecipients,
+  writeRecipient,
+} from "./recipients-field-text.js";
 
 describe("parseRecipients", () => {
   it.each([
@@ -18,6 +23,21 @@ describe("parseRecipients", () => {
     ["line ends", "a@x.de\r\nb@x.de", [{ address: "a@x.de" }, { address: "b@x.de" }]],
     ["a trailing comma", "a@x.de,", [{ address: "a@x.de" }]],
     ["a name without address", "Ana Silva", [{ address: "Ana Silva" }]],
+    [
+      "a name with empty brackets",
+      "Ana <>, b@x.de",
+      [{ address: "Ana <>" }, { address: "b@x.de" }],
+    ],
+    [
+      "a quote that nothing closes",
+      'a@x.de; Ana "Annie <b@x.de>; c@x.de',
+      [{ address: "a@x.de" }, { name: 'Ana "Annie', address: "b@x.de" }, { address: "c@x.de" }],
+    ],
+    [
+      "commas of other scripts",
+      "a@x.de，b@x.de، c@x.de",
+      [{ address: "a@x.de" }, { address: "b@x.de" }, { address: "c@x.de" }],
+    ],
     ["blanks between addresses", "a@x.de b@x.de", [{ address: "a@x.de" }, { address: "b@x.de" }]],
   ])("reads %s", (_, text, expected) => {
     expect(parseRecipients(text)).toEqual(expected);
@@ -32,5 +52,10 @@ describe("parseRecipients", () => {
     expect(hasSeparator("a@x.de, b@x.de")).toBe(true);
     expect(hasSeparator("a@x.de,")).toBe(true);
     expect(hasSeparator("Silva Ana")).toBe(false);
+    expect(hasSeparator('"Silva, Ana')).toBe(false);
+    expect(isFinished("a@x.de; ")).toBe(true);
+    expect(isFinished("a@x.de, b")).toBe(false);
+    expect(isFinished('"Silva,')).toBe(false);
+    expect(isFinished(",")).toBe(false);
   });
 });
