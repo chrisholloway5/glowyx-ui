@@ -542,7 +542,7 @@ Online Shop
 - [ ] **Eight more whole templates:** Event, Course, Help Desk, Project Tool, Customer Management, Identity and Access, Staff Portal and System Monitoring.
 - [ ] **About 180 more sections and pages:** front pages for different trades, dashboards for money, sales, people and projects, mail and chat apps, and pages for tickets and bookings.
 - [ ] **About 90 components** for tables, boards, maps, files and texts, among them a data grid, a file tree, a street map and a rich text editor.
-- [ ] **More charts,** among them a scatter chart, a gauge, a treemap and a sankey chart.
+- [ ] **More charts,** among them a scatter chart, a treemap and a sankey chart.
 - [ ] **About 30 effects,** among them sparkles, parallax and a globe.
 - [ ] **About 40 themes,** the first eleven of them named below, and a small panel in which people choose one.
 - [ ] **About 455 pieces that got their name on 26 December,** among them an editor made of blocks, panels that people dock where they like, and what [large companies need](#what-large-companies-need): roles and rights, approvals, logs and work on the same record.

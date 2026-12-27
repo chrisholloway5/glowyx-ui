@@ -364,12 +364,12 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BulletChart(
                   </td>
                 )}
                 <td className={number} suppressHydrationWarning>
-                  <bdi>{r.valueText}</bdi>
+                  <bdi suppressHydrationWarning>{r.valueText}</bdi>
                 </td>
                 {extras.map((e) => (
                   <td key={e.key} className={cn(number, "@max-md:p-0")} suppressHydrationWarning>
                     <span data-slot={`${slot}-${e.key}-text`} className={extra}>
-                      <bdi>
+                      <bdi suppressHydrationWarning>
                         {e.key === "target"
                           ? r.targetText
                           : e.key === "range"

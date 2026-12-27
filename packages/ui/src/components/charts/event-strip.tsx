@@ -34,7 +34,8 @@ export interface EventStripLabels {
   summary: (events: string, rows: number) => string;
 }
 
-export interface EventStripOwnProps extends Omit<ChartFigureProps, "animate" | "format"> {
+export interface EventStripOwnProps
+  extends Omit<ChartFigureProps, "animate" | "format" | "size" | "noValueLabel"> {
   rows: readonly EventStripRow[];
   /** Where the line begins. Default the first event. Lined up, milliseconds from the shared event. */
   from?: TimeValue | undefined;
@@ -96,10 +97,8 @@ export const EventStrip = forwardRef<HTMLElement, EventStripProps>(function Even
     onValueChange,
     timeZone = "UTC",
     labels: givenLabels,
-    size,
     locale: given,
     indexLabel,
-    noValueLabel,
     ...props
   },
   ref: ForwardedRef<HTMLElement>,
@@ -353,7 +352,7 @@ export const EventStrip = forwardRef<HTMLElement, EventStripProps>(function Even
         >
           {lines.map(({ at, label }) => (
             <li key={`${at} ${label}`} data-slot={`${slot}-note`} className="wrap-anywhere min-w-0">
-              <bdi>{`${label}: ${time(at)}`}</bdi>
+              <bdi suppressHydrationWarning>{`${label}: ${time(at)}`}</bdi>
             </li>
           ))}
           {rows.map((row, i) =>

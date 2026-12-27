@@ -4,6 +4,7 @@ import { cn } from "cn";
 import { type ForwardedRef, forwardRef } from "react";
 import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import type { PartProps } from "../../hooks/use-part.js";
+import type { TimeValue } from "../../lib/chart-time.js";
 import { budgetPoints, type ErrorBudgetOptions, errorBudget } from "../../lib/error-budget-math.js";
 import { Meter } from "../ui/meter.js";
 import type { ChartFigureProps } from "./chart-figure.js";
@@ -30,7 +31,7 @@ export interface ErrorBudgetChartOwnProps
   extends Omit<ChartFigureProps, "animate" | "format">,
     Omit<ErrorBudgetOptions, "now"> {
   /** Up to when to reckon. Default the time of the last point. */
-  now?: ErrorBudgetOptions["now"];
+  now?: TimeValue | undefined;
   /** Whose calendar the dates show, as an IANA name. Default "UTC". */
   timeZone?: string | undefined;
   /** The other words. Default English. */
