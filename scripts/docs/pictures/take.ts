@@ -169,6 +169,12 @@ async function makeRoom(page: Page): Promise<void> {
   );
 }
 
+/** What is pressed to open something. A button that opens a list to search in says that it is a combobox. */
+const opener = (page: Page, name: string) => {
+  const main = page.getByRole("main");
+  return main.getByRole("button", { name }).or(main.getByRole("combobox", { name })).first();
+};
+
 /**
  * Opens what the piece opens: what the entry says, else what the page finds by itself. Says whether it
  * is open only as long as the pointer is there.
@@ -184,7 +190,7 @@ async function act(page: Page, id: string, notes: PictureNotes, wait: number): P
       .or(main.getByLabel(hover))
       .or(main.getByRole("link", { name: hover }));
     await named.filter({ visible: true }).first().hover();
-  } else if (press) await main.getByRole("button", { name: press }).first().click();
+  } else if (press) await opener(page, press).click();
   else {
     const find = (id: string) => window.probes.opener(id);
     const how = press === false ? undefined : await page.evaluate(find, id);
@@ -317,7 +323,7 @@ export async function takePiece(browser: Browser, item: DrawnItem): Promise<Pict
 /** The pictures of a section: its first window on a desktop, a tablet and a phone. */
 export async function takeTemplate(
   browser: Browser,
-  { id }: BlockItem,
+  { id, picture }: BlockItem,
   shots: readonly Shot[],
 ): Promise<Pictures> {
   const taken: Pictures = new Map();
@@ -330,6 +336,13 @@ export async function takeTemplate(
     try {
       await page.waitForTimeout(600);
       await settle(page);
+      if (picture) {
+        // A section that is a dialog shows one button until that is pressed.
+        await opener(page, picture.press).click();
+        await page.mouse.move(0, 0);
+        await page.waitForTimeout(700);
+        await settle(page);
+      }
       for (const mode of modes) {
         await setMode(page, mode);
         const image = await photograph(page, { x: 0, y: 0, ...window });
