@@ -286,27 +286,27 @@ export const ansiClasses: Readonly<
 > = {
   black: { text: "text-foreground", background: "bg-muted" },
   red: {
-    text: "text-[color-mix(in_oklab,oklch(0.62_0.2_27)_55%,--theme(--color-foreground))]",
+    text: "text-[color-mix(in_oklab,oklch(0.62_0.2_27)_65%,--theme(--color-foreground))]",
     background: "bg-[color-mix(in_oklab,oklch(0.62_0.2_27)_18%,--theme(--color-background))]",
   },
   green: {
-    text: "text-[color-mix(in_oklab,oklch(0.62_0.16_150)_55%,--theme(--color-foreground))]",
+    text: "text-[color-mix(in_oklab,oklch(0.62_0.16_150)_65%,--theme(--color-foreground))]",
     background: "bg-[color-mix(in_oklab,oklch(0.62_0.16_150)_18%,--theme(--color-background))]",
   },
   yellow: {
-    text: "text-[color-mix(in_oklab,oklch(0.62_0.13_85)_55%,--theme(--color-foreground))]",
+    text: "text-[color-mix(in_oklab,oklch(0.62_0.13_85)_65%,--theme(--color-foreground))]",
     background: "bg-[color-mix(in_oklab,oklch(0.62_0.13_85)_18%,--theme(--color-background))]",
   },
   blue: {
-    text: "text-[color-mix(in_oklab,oklch(0.62_0.19_262)_55%,--theme(--color-foreground))]",
+    text: "text-[color-mix(in_oklab,oklch(0.62_0.19_262)_65%,--theme(--color-foreground))]",
     background: "bg-[color-mix(in_oklab,oklch(0.62_0.19_262)_18%,--theme(--color-background))]",
   },
   magenta: {
-    text: "text-[color-mix(in_oklab,oklch(0.62_0.2_330)_55%,--theme(--color-foreground))]",
+    text: "text-[color-mix(in_oklab,oklch(0.62_0.2_330)_65%,--theme(--color-foreground))]",
     background: "bg-[color-mix(in_oklab,oklch(0.62_0.2_330)_18%,--theme(--color-background))]",
   },
   cyan: {
-    text: "text-[color-mix(in_oklab,oklch(0.62_0.11_205)_55%,--theme(--color-foreground))]",
+    text: "text-[color-mix(in_oklab,oklch(0.62_0.11_205)_65%,--theme(--color-foreground))]",
     background: "bg-[color-mix(in_oklab,oklch(0.62_0.11_205)_18%,--theme(--color-background))]",
   },
   white: { text: "text-foreground", background: "bg-muted" },
@@ -357,7 +357,7 @@ export function ansiStyle(look: AnsiLook): AnsiStyle {
     const { c, h } = convertColor({ space: "rgb", r, g, b, alpha: 1 } as RgbColor, "oklch");
     style[`--glowyx-parse-ansi-${part}`] = `oklch(0.62 ${c.toFixed(3)} ${h.toFixed(1)})`;
     return part === "text"
-      ? "text-[color-mix(in_oklab,var(--glowyx-parse-ansi-text)_55%,--theme(--color-foreground))]"
+      ? "text-[color-mix(in_oklab,var(--glowyx-parse-ansi-text)_65%,--theme(--color-foreground))]"
       : "bg-[color-mix(in_oklab,var(--glowyx-parse-ansi-background)_18%,--theme(--color-background))]";
   };
   const isNamed = (color: AnsiColor): color is AnsiColorName => Object.hasOwn(ansiClasses, color);
