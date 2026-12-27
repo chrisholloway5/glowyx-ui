@@ -198,7 +198,8 @@ export function EventFields(props: EventFieldsProps) {
                 onValueChange={(hall) => set({ hall: hall as string | null })}
               >
                 <SelectTrigger aria-required>
-                  <SelectValue placeholder={labels.chooseHall} />
+                  {/* The server and the browser may write a number differently. */}
+                  <SelectValue suppressHydrationWarning placeholder={labels.chooseHall} />
                 </SelectTrigger>
                 <SelectContent>
                   {halls.map(({ value, label, places }) => (
