@@ -2,8 +2,10 @@
 
 import {
   ResponsiveDialog,
+  ResponsiveDialogBody,
   ResponsiveDialogContent,
   ResponsiveDialogDescription,
+  ResponsiveDialogFooter,
   ResponsiveDialogHeader,
   ResponsiveDialogTitle,
 } from "glowyx-ui";
@@ -16,6 +18,8 @@ export interface FoodItemDialogProps extends FoodItemFormOptions {
   dish: FoodDish | null;
   onClose: () => void;
 }
+
+const parts = { Body: ResponsiveDialogBody, Foot: ResponsiveDialogFooter };
 
 /** The same choices over a menu: a window in the middle, and a sheet on a phone. It closes once the dish is added. */
 export function FoodItemDialog({ dish, onClose, onRemove, ...options }: FoodItemDialogProps) {
@@ -39,7 +43,7 @@ export function FoodItemDialog({ dish, onClose, onRemove, ...options }: FoodItem
               {...options}
               dish={shown.dish}
               value={shown.value}
-              place="dialog"
+              dialog={parts}
               onAdded={onClose}
               onRemove={
                 onRemove &&

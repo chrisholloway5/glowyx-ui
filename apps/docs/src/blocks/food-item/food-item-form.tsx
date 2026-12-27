@@ -19,13 +19,19 @@ import {
   InlineMessage,
   Link,
   QuantityStepper,
-  ResponsiveDialogBody,
-  ResponsiveDialogFooter,
   StatusButton,
   Textarea,
   useAnnounce,
 } from "glowyx-ui";
-import { type ReactNode, useEffect, useId, useRef, useState } from "react";
+import {
+  type ComponentType,
+  type HTMLAttributes,
+  type ReactNode,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from "react";
 import {
   type FoodDish,
   type FoodOption,
@@ -72,8 +78,11 @@ export interface FoodItemFormOptions {
 
 export interface FoodItemFormProps extends FoodItemFormOptions {
   dish: FoodDish;
-  /** On a page the foot sticks to the window, in a dialog to the dialog. */
-  place?: "page" | "dialog";
+  /**
+   * The body and the foot of the dialog around it. Without one the foot sticks to the window. It is handed in, so
+   * that a page of one dish doesn't load a dialog.
+   */
+  dialog?: Record<"Body" | "Foot", ComponentType<HTMLAttributes<HTMLDivElement>>> | undefined;
   /** Runs once it has been added. */
   onAdded?: (() => void) | undefined;
   /** What stands before the choices. */
@@ -98,7 +107,7 @@ export function FoodItemForm({
   currency = ourCurrency,
   locale = ourLocale,
   labels: ownLabels,
-  place = "page",
+  dialog,
   children,
 }: FoodItemFormProps) {
   const labels = { ...ourLabels, ...ownLabels };
@@ -151,18 +160,23 @@ export function FoodItemForm({
     }
   };
 
-  const Body = place === "dialog" ? ResponsiveDialogBody : "div";
-  const Foot = place === "dialog" ? ResponsiveDialogFooter : "div";
+  const { Body, Foot } = dialog ?? { Body: "div", Foot: "div" };
 
   return (
     <Form
-      className={place === "dialog" ? "contents" : "grid min-w-0 grid-cols-1 gap-6"}
+      className={dialog ? "contents" : "grid min-w-0 grid-cols-1 gap-6"}
       onSubmit={(event) => {
         event.preventDefault();
         void add();
       }}
     >
-      <Body className="grid min-w-0 grid-cols-1 content-start gap-6">
+      <Body
+        className={cn(
+          "grid min-w-0 grid-cols-1 content-start gap-6",
+          // Or the foot of the page would lie over what somebody reaches with the Tab key.
+          !dialog && "**:scroll-mb-36",
+        )}
+      >
         {children}
         {Boolean(dish.groups?.length || dish.leaveOut?.length) && (
           <AddOnPicker
@@ -249,7 +263,7 @@ export function FoodItemForm({
       <Foot
         className={cn(
           "flex flex-row flex-wrap items-center gap-x-4 gap-y-3 noscript:hidden",
-          place === "page" &&
+          !dialog &&
             "sticky bottom-0 z-10 border-border border-t bg-background pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]",
         )}
       >
@@ -292,7 +306,7 @@ export function FoodItemForm({
           disabled={Boolean(closed)}
           className="min-w-[min(100%,11rem)] flex-1"
         >
-          {value ? labels.save(sum) : labels.add(sum)}
+          <span suppressHydrationWarning>{value ? labels.save(sum) : labels.add(sum)}</span>
         </StatusButton>
         {region}
       </Foot>

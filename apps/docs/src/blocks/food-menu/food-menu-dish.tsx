@@ -10,6 +10,8 @@ export interface FoodMenuDishProps {
   count: number;
   /** Why it can't be ordered now, such as "Only from 11:30 to 14:30". */
   closed: string | undefined;
+  /** While its sizes are being fetched. */
+  isLoading: boolean;
   onAdd: () => void;
   allergens: readonly Allergen[];
   diets: readonly Allergen[];
@@ -30,6 +32,7 @@ export function FoodMenuDish({
   headingLevel,
   count,
   closed,
+  isLoading,
   onAdd,
   allergens,
   diets,
@@ -111,6 +114,7 @@ export function FoodMenuDish({
               aria-label={name}
               suppressHydrationWarning
               aria-haspopup={dish.groups?.length ? "dialog" : undefined}
+              loading={isLoading}
               onClick={onAdd}
             >
               {count > 0 ? count : <PlusIcon aria-hidden="true" />}

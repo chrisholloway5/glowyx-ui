@@ -429,6 +429,7 @@ export const labels = {
   sendCollect: "Go on to the time",
   sending: "One moment",
   failed: "That didn't work. Your order is still here: please try again.",
+  lost: "This could not be loaded. Try again.",
   /** Said while nobody takes the order: take it out once you pass `onOrder`. */
   sample: "This is a sample, so nothing was ordered.",
   /** The order of last time. */

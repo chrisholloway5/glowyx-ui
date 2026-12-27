@@ -42,6 +42,8 @@ testSectionContract(TableBooking, {
   // The name of a time zone looks like a text, and is none.
   data: { ...data, hours: undefined },
   addresses: [data.place?.href?.slice(1) ?? ""],
+  // Whose clock isn't the restaurant's is told so, and only the browser knows that.
+  changing: "[data-abroad]",
   // What only a press, a fault or an answer brings to light.
   later: [
     data.deposit?.terms ?? "",

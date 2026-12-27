@@ -113,6 +113,19 @@ export const exceptions: Readonly<
     gz: 32 * kB,
     why: "Its five pictures and a face are drawn, in the HTML and once more in React's data: 78 kB, 10 of them gzipped, that photos don't need. Without them it is as light as others.",
   },
+  "/blocks/form-create/": {
+    script: 490 * kB,
+    html: 240 * kB,
+    why: "One long form with every kind of field in it: a calendar, times, prices, lists, pictures to upload, and rows that are added and moved. They all stand on the page from the start. Two thirds of its HTML is the class names of those fields.",
+  },
+  "/blocks/table-booking/": {
+    script: 420 * kB,
+    why: "A booking from the number of people to the entry in a calendar: days with a calendar to look further ahead, free times, and a form that is a sheet on a phone.",
+  },
+  "/blocks/food-menu/": {
+    html: 202 * kB,
+    why: "A whole menu of twenty dishes, all there without scripts, each with a button of its own. Gzipped it is as light as others.",
+  },
   "/blocks/panel-trend/": {
     script: 380 * kB,
     why: "A chart as lines, areas or bars, with its axes, its marks and its table: 73 kB of script, and a list and buttons to choose what it shows.",
