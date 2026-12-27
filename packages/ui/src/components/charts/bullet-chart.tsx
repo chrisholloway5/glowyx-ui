@@ -35,13 +35,13 @@ export interface BulletChartOwnProps<T extends object = object>
   valueKey: NumericKey<T>;
   /** The field with its target. Default none. */
   targetKey?: NumericKey<T> | undefined;
-  /** A field with the ends of the three ranges of a row, `[low, middle, high]`. Default none. */
+  /** A field with the ends of the ranges of a row, such as `[low, middle, high]`. Up to five. Default none. */
   bandsKey?: (keyof T & string) | undefined;
   /** The same ends for every row. Default none. */
   bands?: readonly number[] | undefined;
   /** A field with a second figure, such as last year's, drawn thin. Default none. */
   compareKey?: NumericKey<T> | undefined;
-  /** What the ranges mean, from the worst. Default "Poor", "Fair" and "Good". */
+  /** What the ranges mean, from the worst, one for each. Default "Poor", "Fair" and "Good". */
   bandLabels?: readonly string[] | undefined;
   /** Less is better: the good range comes first. Default false. */
   lowerIsBetter?: boolean | undefined;
@@ -101,8 +101,14 @@ const words: BulletChartLabels = {
       .filter(Boolean)
       .join(" "),
 };
-/** How dark a range is, from the worst. */
-const shades = ["bg-muted-foreground/45", "bg-muted-foreground/28", "bg-muted-foreground/14"];
+/** How dark a range is, from the worst. The best is always the lightest. */
+const shades = [
+  "bg-muted-foreground/45",
+  "bg-muted-foreground/36",
+  "bg-muted-foreground/28",
+  "bg-muted-foreground/21",
+  "bg-muted-foreground/14",
+];
 const heights = { sm: "h-4", md: "h-6", lg: "h-8" } as const;
 const widths = { sm: "w-3", md: "w-5", lg: "w-7" } as const;
 const mark = "absolute [print-color-adjust:exact]";
@@ -110,6 +116,9 @@ const inked = "forced-colors:bg-[CanvasText]";
 
 const field = (row: object, key = "") => (row as Record<string, unknown>)[key];
 
+/** The one of a list that the range takes that is `rank` of `count` from the worst: the first, the last, and evenly between. */
+const spread = <T,>(list: readonly T[], rank: number, count: number) =>
+  list[count > 1 ? Math.round((rank / (count - 1)) * (list.length - 1)) : list.length - 1];
 const Chart = forwardRef<HTMLElement, ErasedProps>(function BulletChart(
   {
     data,
@@ -171,13 +180,18 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BulletChart(
 
   const rows = read.map((r) => {
     const { min, max } = scale === "shared" ? shared : reach([r]);
-    const names = r.lower ? [...bandLabels].reverse() : bandLabels;
-    // The last range goes on to the end of the scale.
-    const zones = r.ends.map((to, i) => ({
-      to: i === r.ends.length - 1 ? max : to,
-      label: names[i] ?? "",
-      tone: "neutral" as const,
-    }));
+    const count = r.ends.length;
+    const zones = r.ends.map((end, i) => {
+      const rank = r.lower ? count - 1 - i : i;
+      return {
+        // The last range goes on to the end of the scale.
+        to: i === count - 1 ? max : end,
+        label:
+          (count > bandLabels.length ? bandLabels[rank] : spread(bandLabels, rank, count)) ?? "",
+        tone: "neutral" as const,
+        shade: spread(shades, rank, count),
+      };
+    });
     const measure = measureScale({ min, max, value: r.value, target: r.target, bands: zones });
     const own = field(r.row, formatKey) as Intl.NumberFormatOptions | undefined;
     const number = exactFormat([r.value, r.target, r.compare], locale, own ?? format);
@@ -185,12 +199,16 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BulletChart(
     const detail = field(r.row, detailKey);
     return {
       ...r,
+    // A figure on a border has reached it: where less is better that is the range below.
+    const range = r.lower
+      ? zones.find(({ to }) => r.value !== null && r.value <= to)
+      : measure.band;
       measure,
       detail: typeof detail === "string" ? detail : undefined,
       valueText: write(r.value),
       targetText: write(r.target),
       compareText: write(r.compare),
-      rangeText: measure.band?.label ?? noValueLabel,
+      rangeText: range?.label,
       comparedAt: r.compare === null ? null : (r.compare - min) / (max - min),
     };
   });
@@ -222,7 +240,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BulletChart(
           className={cn(mark, "inset-0 bg-muted forced-colors:border")}
         />
       ) : (
-        r.measure.bands.map(({ start, end }, i) => (
+        r.measure.bands.map(({ start, end, band }) => (
           <span
             key={start}
             data-slot={`${slot}-band`}
@@ -230,7 +248,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BulletChart(
               mark,
               upright ? "inset-x-0" : "inset-y-0",
               "forced-colors:border forced-colors:border-[CanvasText]",
-              shades[r.lower ? shades.length - 1 - i : i] ?? "bg-muted",
+              r.zones.find((zone) => zone === band)?.shade,
             )}
             style={place(start, end)}
           />
