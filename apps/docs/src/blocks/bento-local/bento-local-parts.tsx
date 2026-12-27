@@ -10,9 +10,6 @@ import {
   formatDate,
   formatMoney,
   type InstantLike,
-  LocatorMap,
-  type LocatorMapDrawing,
-  LocatorMapPin,
   OpeningHours,
   OpeningHoursStatus,
   OpeningHoursTable,
@@ -22,8 +19,7 @@ import {
   useNow,
   type Weekday,
 } from "glowyx-ui";
-import { type CSSProperties, useMemo } from "react";
-import { labels as ourLabels, type offers as ourOffers, type SmallPlan } from "./bento-local-data";
+import { labels as ourLabels, type offers as ourOffers } from "./bento-local-data";
 
 type OwnLabels = Partial<typeof ourLabels> | undefined;
 
@@ -137,50 +133,5 @@ export function BentoLocalOffer({
         </p>
       )}
     </BentoTileText>
-  );
-}
-
-/** A drawing of the streets for the eye. The address stands beside it as text, so nobody is told of it twice. */
-export function BentoLocalPlan({ plan, name }: { plan: SmallPlan; name: string }) {
-  const { size, door, blocks, green, water, waterWidth = 40, bridges } = plan;
-  const [width, height] = size;
-  const [x, y] = door;
-  const map = useMemo<LocatorMapDrawing>(
-    () => ({ viewBox: [0, 0, width, height], path: blocks, project: () => ({ x, y }) }),
-    [width, height, blocks, x, y],
-  );
-  return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden"
-      style={
-        {
-          "--plan-width": `${width / 10}rem`,
-          "--plan-height": `${height / 10}rem`,
-          "--from-left": x / width,
-          "--from-top": y / height,
-        } as CSSProperties
-      }
-    >
-      <div className="absolute top-[calc(50%-var(--from-top)*var(--plan-height)+0.75rem)] start-[calc(50%-var(--from-start)*var(--plan-width))] h-(--plan-height) w-(--plan-width) [--from-start:var(--from-left)] rtl:[--from-start:calc(1-var(--from-left))]">
-        <svg
-          aria-hidden="true"
-          viewBox={`0 0 ${width} ${height}`}
-          className="absolute inset-0 size-full fill-none [print-color-adjust:exact] forced-colors:hidden"
-        >
-          <path
-            d={water}
-            strokeWidth={waterWidth}
-            className="stroke-[color-mix(in_oklab,var(--info)_24%,var(--card))]"
-          />
-          <path d={bridges} strokeWidth={18} className="stroke-card" />
-          <path d={green} className="fill-[color-mix(in_oklab,var(--success)_22%,var(--card))]" />
-        </svg>
-        <LocatorMap label={name} map={map} view="all" className="absolute inset-0 gap-0">
-          {/* Only to be looked at: the cell around it is the link. */}
-          <LocatorMapPin tabIndex={-1} value="door" title={name} latitude={0} longitude={0} />
-        </LocatorMap>
-      </div>
-    </div>
   );
 }

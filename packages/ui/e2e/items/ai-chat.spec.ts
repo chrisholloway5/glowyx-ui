@@ -9,6 +9,8 @@ const box = (page: Page) => page.getByRole("textbox", { name: "Your question" })
 const sideways = (page: Page) =>
   page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 const scrolled = (page: Page) => talk(page).evaluate((log) => Math.round(log.scrollTop));
+/** How far the conversation can be scrolled at the most. */
+const furthest = (page: Page) => talk(page).evaluate((log) => log.scrollHeight - log.clientHeight);
 
 const text = (words: string) => [{ type: "text", text: words }];
 /** Long enough to be still on its way while a test does something. */
@@ -56,7 +58,9 @@ test("the view stays where somebody reads, while the answer goes on", async ({ p
   await openPiece(page, show, { props: { sample, previews: {} } });
   await box(page).fill("A long one, please");
   await box(page).press("Enter");
-  await expect(talk(page)).toContainText("Line 24 ");
+  // By what has come, not by a line or a time: an answer comes slower on a slow machine.
+  await expect(talk(page)).toContainText("Line 2 ");
+  await expect.poll(() => furthest(page)).toBeGreaterThan(400);
   await talk(page).hover();
   await page.mouse.wheel(0, 4000);
   await page.waitForTimeout(300);
@@ -64,7 +68,8 @@ test("the view stays where somebody reads, while the answer goes on", async ({ p
   await page.waitForTimeout(400);
   const before = await scrolled(page);
   expect(before).toBeGreaterThan(0);
-  await expect(talk(page)).toContainText("Line 45 ");
+  const whole = await furthest(page);
+  await expect.poll(() => furthest(page)).toBeGreaterThan(whole + 200);
   expect(Math.abs((await scrolled(page)) - before)).toBeLessThanOrEqual(1);
   await expect(page.getByRole("button", { name: "Go to the latest answer" })).toBeVisible();
 });

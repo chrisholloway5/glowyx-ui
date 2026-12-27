@@ -56,6 +56,53 @@ for (const dir of [undefined, "rtl"] as const) {
   });
 }
 
+for (const dir of [undefined, "rtl"] as const) {
+  test(`cuts no name on the map in two${dir ? ", from right to left either" : ""}`, {
+    tag,
+  }, async ({ page }) => {
+    await openPiece(page, show, dir && { dir });
+    // As wide as the font that many a Linux has: a fifth wider than ours.
+    await page.addStyleTag({
+      content: 'body, body * { font-family: Verdana, "DejaVu Sans", sans-serif !important }',
+    });
+    for (const width of [
+      320, 345, 360, 390, 412, 430, 480, 540, 640, 700, 768, 900, 1024, 1280, 1920,
+    ]) {
+      await page.setViewportSize({ width, height: 900 });
+      const whole = await page.evaluate(() => {
+        const names = [...document.querySelectorAll("svg text")];
+        const frame = names[0]?.closest(".overflow-hidden")?.getBoundingClientRect();
+        // The card that lies on the map. On a phone its box is gone.
+        const card = document.querySelector("table")?.parentElement?.parentElement;
+        const under = card?.getBoundingClientRect();
+        if (!frame || !under) throw new Error("no map");
+        const meets = (one: DOMRect, other: DOMRect) =>
+          one.right > other.left + 1 &&
+          one.left < other.right - 1 &&
+          one.bottom > other.top + 1 &&
+          one.top < other.bottom - 1;
+        const seen = names.flatMap((name) => {
+          const box = name.getBoundingClientRect();
+          const isPast =
+            box.left < frame.left - 1 ||
+            box.right > frame.right + 1 ||
+            box.top < frame.top - 1 ||
+            box.bottom > frame.bottom + 1;
+          return Number.parseFloat(getComputedStyle(name).fontSize) > 0 && meets(box, frame)
+            ? [{ name: name.textContent, isCut: isPast || meets(box, under) }]
+            : [];
+        });
+        return {
+          cut: seen.filter(({ isCut }) => isCut).map(({ name }) => name),
+          names: seen.map(({ name }) => name),
+        };
+      });
+      expect(whole.cut, `${width}`).toEqual([]);
+      expect(whole.names, `${width}`).toContain("Tern Street");
+    }
+  });
+}
+
 test("on a phone the two buttons come first, then the map, then the hours", { tag }, async ({
   page,
 }) => {

@@ -11,6 +11,7 @@ import {
 import { CalendarPlusIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { feed as ourFeed, labels as ourLabels, text } from "./events-page-data";
+import { featured as ourFeatured } from "./events-page-featured";
 import { EventsPageFinder, type EventsPageFinderProps } from "./events-page-finder";
 
 export interface EventsPageProps
@@ -29,7 +30,7 @@ export function EventsPage({
   description = text.description,
   feed = ourFeed,
   events,
-  featured,
+  featured = ourFeatured,
   kinds,
   access,
   state,

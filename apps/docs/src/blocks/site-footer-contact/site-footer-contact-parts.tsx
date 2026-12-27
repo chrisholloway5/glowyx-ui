@@ -25,6 +25,26 @@ export function SiteFooterContactHours({
 }
 
 /**
+ * The size of a name on the map, in units of the drawing: none where the frame, or what lies on it, would cut the name
+ * in two. A letter counts as 0.65 of its height, which is more than one takes on average, also in a wide font.
+ */
+function nameSize(text: string, right: number, down: number, turn: number) {
+  const tilt = (turn * Math.PI) / 180;
+  const half = (text.length * 11 * 0.65) / 2;
+  const wide = half * Math.cos(tilt) + 2;
+  const high = half * Math.abs(Math.sin(tilt)) + 6;
+  const rooms = [
+    ["left", wide - right],
+    ["right", wide + right],
+    ["top", high - down],
+    ["bottom", high + down],
+  ] as const;
+  // Rounded, as a browser and your server may reckon the last places otherwise.
+  const over = rooms.map(([side, need]) => `var(--room-${side}) - ${(need / 10).toFixed(2)}rem`);
+  return `clamp(0px, 999 * min(${over.join(", ")}), 11px)`;
+}
+
+/**
  * The plan of your streets, larger than its frame, with the door in the middle of what is seen. It is drawn with the page
  * and asks nobody for anything.
  */
@@ -49,7 +69,7 @@ export function SiteFooterContactPlan({
   const whole = `0 0 ${width} ${height}`;
   return (
     <div
-      className="absolute inset-0 overflow-hidden"
+      className="absolute inset-0 overflow-hidden [container-type:size]"
       style={
         {
           "--plan-width": `${width / 10}rem`,
@@ -59,7 +79,7 @@ export function SiteFooterContactPlan({
         } as CSSProperties
       }
     >
-      <div className="absolute start-[calc(50%-var(--from-start)*var(--plan-width))] top-[calc(50%-var(--from-top)*var(--plan-height)+0.75rem)] h-(--plan-height) w-(--plan-width) [--from-start:var(--from-left)] rtl:[--from-start:calc(1-var(--from-left))]">
+      <div className="absolute start-[calc(50%-var(--from-start)*var(--plan-width))] top-[calc(50%-var(--from-top)*var(--plan-height)+0.75rem)] h-(--plan-height) w-(--plan-width) [--from-start:var(--from-left)] rtl:[--from-start:calc(1-var(--from-left))] [--room-bottom:calc(50cqh-0.75rem)] [--room-left:50cqw] [--room-right:50cqw] [--room-top:calc(50cqh+0.75rem)]">
         <svg
           aria-hidden="true"
           viewBox={whole}
@@ -84,14 +104,15 @@ export function SiteFooterContactPlan({
         <svg
           aria-hidden="true"
           viewBox={whole}
-          className="pointer-events-none absolute inset-0 size-full fill-muted-foreground text-[11px] forced-colors:fill-[CanvasText]"
+          className="pointer-events-none absolute inset-0 size-full fill-muted-foreground forced-colors:fill-[CanvasText]"
         >
-          {names.map(({ text, x, y, turn = 0 }) => (
+          {names.map(({ text, x: nameX, y: nameY, turn = 0 }) => (
             <text
-              key={`${text} ${x} ${y}`}
-              transform={`translate(${x} ${y}) rotate(${turn})`}
+              key={`${text} ${nameX} ${nameY}`}
+              transform={`translate(${nameX} ${nameY}) rotate(${turn})`}
               textAnchor="middle"
               dominantBaseline="central"
+              style={{ fontSize: nameSize(text, nameX - x, nameY - y, turn) }}
             >
               {text}
             </text>

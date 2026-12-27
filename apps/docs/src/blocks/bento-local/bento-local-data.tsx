@@ -1,5 +1,4 @@
-import { type PlaceFacts, SamplePicture, type Weekday } from "glowyx-ui";
-import type { ReactNode } from "react";
+import type { PlaceFacts, Weekday } from "glowyx-ui";
 
 export const text = {
   title: "The Low Door, at a glance",
@@ -53,16 +52,6 @@ export const access: { title: string; text: string } | null = {
   title: "No step at the door",
   text: "The door is wide enough for a wheelchair, and so is the washroom. Bicycles stand in the yard.",
 };
-
-/** The large picture, and the small one. Any element that says what is on it. */
-export const pictures: readonly ReactNode[] = [
-  <SamplePicture key="room" scene="table" label="A wooden table by the window, laid for two" />,
-  <SamplePicture
-    key="street"
-    scene="street"
-    label="Mill Lane with its lamp and the old lime tree"
-  />,
-];
 
 export interface SmallPlan {
   /** The width and the height of the drawing. 10 of its units are 1rem on the page. */

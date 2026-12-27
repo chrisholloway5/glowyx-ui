@@ -40,7 +40,7 @@ export default {
       text: "Search engines want each event on a page of its own, with its Structured Data there. This list writes none.",
     },
     {
-      text: "`featured` names the one that stands large on top. It goes away by itself once it is over.",
+      text: "`featured`, in `events-page-featured.tsx`, names the one that stands large on top. It goes away by itself once it is over.",
     },
     {
       text: '`state="loading"` and `state="failed"` are for a source that takes its time. With `onRetry` there is a button to ask it again.',

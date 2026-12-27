@@ -26,7 +26,7 @@ export default {
       code: 'offers={{ 4: { title: "Split pea soup", price: 5.8 } }}',
     },
     {
-      text: "What you leave out has no cell, and the others close up: a place without a phone, without offers or without pictures.",
+      text: "What you leave out has no cell, and the others close up: a place without a phone, without offers or without pictures. Yours go into `bento-local-pictures.tsx`.",
       code: "<BentoLocal offers={null} pictures={[]} />",
     },
     {

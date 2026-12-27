@@ -96,7 +96,7 @@ export const plan: StreetPlan | null = {
   bridges: "M71 295L69 383M351 296L356 384M626 229L622 317M886 172L883 260",
   names: [
     { text: "Tern Street", x: 450, y: 187 },
-    { text: "Tern Street", x: 664, y: 191, turn: 2 },
+    { text: "Tern Street", x: 634, y: 190, turn: 2 },
     { text: "Market Way", x: 482, y: 64 },
     { text: "Old Quay", x: 455, y: 285 },
     { text: "Station", x: 672, y: 96, turn: 2 },
