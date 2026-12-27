@@ -88,7 +88,7 @@ export const labels = {
   /** Why, and what helps. `card` is missing when it was taken away since. */
   reasons: {
     declined: (card: string | undefined) =>
-      `Your bank said no${card ? ` to ${card}` : ""}. Call them and ask them to allow it, or use another card.`,
+      `Your bank said no${card ? ` to ${card}` : ""}. Ask them to allow it, or use another card.`,
     expired: (card: string | undefined) =>
       `${card ?? "The card"} has run out. Use another card, or the new one from your bank.`,
     confirm: (card: string | undefined) =>

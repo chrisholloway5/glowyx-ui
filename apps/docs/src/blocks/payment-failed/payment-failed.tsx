@@ -178,7 +178,8 @@ export function PaymentFailed({
       <p role="status" className="sr-only">
         {isNews && words}
       </p>
-      <AuthPanel size="md" className="max-w-md">
+      {/* On a small phone the sum, the reason and the button are seen at once, in a wide font too. */}
+      <AuthPanel size="md" className="max-w-md @max-[30rem]/auth-page:gap-5">
         {account && <AuthErrand>{labels.forAccount(account.name)}</AuthErrand>}
         <AuthHeader>
           {brand}
@@ -187,7 +188,7 @@ export function PaymentFailed({
             id={titleId}
             tabIndex={-1}
             render={<Heading />}
-            className="text-2xl"
+            className="@min-[30rem]/auth-page:text-2xl"
             suppressHydrationWarning
           >
             {words}

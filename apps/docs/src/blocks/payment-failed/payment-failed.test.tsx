@@ -59,7 +59,7 @@ describe("the page", () => {
   it("says the sum, why, and until which day all goes on", () => {
     render(<PaymentFailed />);
     expect(title()).toHaveTextContent("We couldn’t charge $108.00");
-    expect(screen.getByText(/Your bank said no to Visa, ending in 4242\. Call them/)).toBeVisible();
+    expect(screen.getByText(/Your bank said no to Visa, ending in 4242\. Ask them/)).toBeVisible();
     expect(screen.getByText(`Everything keeps working until ${until}.`)).toBeVisible();
     cleanup();
     render(<PaymentFailed today="2026-06-29" />);

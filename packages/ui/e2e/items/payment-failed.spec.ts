@@ -26,12 +26,20 @@ test("pays from the keyboard, and stands on Paid afterwards", { tag: "@engines" 
 test("shows the sum, the reason and the button at once on a phone", { tag: "@engines" }, async ({
   page,
 }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 375, height: 667 });
   await openPiece(page, show, { props: mail });
-  await expect(page.getByRole("button", { name: "Pay $108.00" })).toBeInViewport({ ratio: 1 });
+  const pay = page.getByRole("button", { name: "Pay $108.00" });
+  await expect(pay).toBeInViewport({ ratio: 1 });
   await page.getByRole("radio", { name: "Another card" }).click();
   await expect(page.getByText("Card number")).toBeInViewport({ ratio: 1 });
-  await expect(page.getByRole("button", { name: "Pay $108.00" })).toBeInViewport({ ratio: 1 });
+  // A line for the next phone, whose letters are wider: the button isn't at the very edge.
+  await expect
+    .poll(async () => {
+      const { y = 667, height = 0 } = (await pay.boundingBox()) ?? {};
+      return 667 - y - height;
+    })
+    .toBeGreaterThanOrEqual(24);
 });
 
 test("the bar stays away for the day once it is closed, and pushes the app down instead of covering it", {
