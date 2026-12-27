@@ -15,6 +15,7 @@ import {
   RecordPanelBody,
   RecordPanelFooter,
   StatusCell,
+  useStableCallback,
 } from "glowyx-ui";
 import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 import type {
@@ -82,20 +83,22 @@ export function ToolRecord({
     };
   }, []);
 
+  const save = useStableCallback((id: string, change: ToolChange) =>
+    onSave?.(tool, change, seen.current[id]),
+  );
+  const follow = useStableCallback((id: string, isOpen: boolean, hasBegun: boolean) => {
+    if (hasBegun) seen.current[id] = tool;
+    else if (isThere.current) onWriting(id, isOpen);
+  });
+
   const field = (id: "name" | "rate" | "note", label: string, value: string) => ({
     label,
     value,
     readOnly: onSave === undefined,
     onSave: (text: string) =>
-      onSave?.(
-        tool,
-        id === "rate" ? { rate: readRate(text) ?? tool.rate } : { [id]: text.trim() },
-        seen.current[id],
-      ),
-    onEditingChange: (isOpen: boolean, { reason }: InlineEditEditingDetails) => {
-      if (reason === "edit") seen.current[id] = tool;
-      else if (isThere.current) onWriting(id, isOpen);
-    },
+      save(id, id === "rate" ? { rate: readRate(text) ?? tool.rate } : { [id]: text.trim() }),
+    onEditingChange: (isOpen: boolean, { reason }: InlineEditEditingDetails) =>
+      follow(id, isOpen, reason === "edit"),
     onInput: () => onWriting(id, true),
     size: "md" as const,
     labels: labels.edit,
