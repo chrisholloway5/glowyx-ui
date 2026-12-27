@@ -29,7 +29,7 @@ export const words = {
 
   /** The two numbers are counted by the page itself: the steps that were drawn on it, and how high they are. */
   cameDown: ["You have come down ", " steps on this page, ", " cm in all."],
-  /** Left out on a phone, where it isn't true. */
+  /** Left out wherever it isn't true: on a phone, and below a stair that is drawn smaller. */
   oneToOne: "Where people stand on them, a pixel is a centimetre.",
 
   /** The drawing of all stairs. */

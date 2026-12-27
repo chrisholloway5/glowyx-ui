@@ -23,8 +23,8 @@ export function SiteEnd() {
             {between}
             <span className="came-down-cm text-foreground tabular-nums" />
             {after}
-            {/* On a phone everything is drawn a little smaller. */}
-            <span className="max-sm:hidden"> {words.oneToOne}</span>
+            {/* Not on a phone, where everything is drawn a little smaller, and not where a project's own stair is. */}
+            <span className="one-to-one"> {words.oneToOne}</span>
           </span>
         </>
       }

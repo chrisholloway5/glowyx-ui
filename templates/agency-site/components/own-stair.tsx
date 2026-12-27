@@ -11,6 +11,8 @@ const write = (value: number, unit: string, digits: number) =>
 
 /** So wide and so high a drawing gets at most. Below that it is as large as people are on this site. */
 const MOST = { length: 700, height: 420 };
+/** Up to this width it is as large on every page beside a phone's. */
+const EVERYWHERE = 590;
 
 /**
  * The last flight of a project's page, down to the foot: the very stair that the page is about, from three numbers in
@@ -23,6 +25,10 @@ export function OwnStair({ project: { stair, price } }: { project: Project }) {
   const scale = Math.min(1, MOST.length / length, MOST.height / height);
   const lead = 60 / scale;
   const head = TALL + 25;
+  const wide = Math.round((lead + length) * scale);
+  // The ground goes on to the edge of the page, below the first step, and out below the last one: where two shapes only
+  // meet, a light line would stand between them.
+  const ground = `M-30000 ${head}H${lead + stair.going}V${head + height - stair.rise / 2}H${lead + length}V${head + height + 4 / scale}H-30000z`;
   const facts = [
     [
       words.stair.step,
@@ -45,6 +51,7 @@ export function OwnStair({ project: { stair, price } }: { project: Project }) {
     <section
       aria-labelledby={titleId}
       className="own-stair"
+      data-smaller={scale < 1 || wide > EVERYWHERE ? "" : undefined}
       style={{ counterIncrement: `steps ${stair.steps} cm ${Math.round(height)}` }}
     >
       <div>
@@ -70,16 +77,14 @@ export function OwnStair({ project: { stair, price } }: { project: Project }) {
         <div
           aria-hidden="true"
           className="own-stair-body"
-          style={{ "--wide": Math.round((lead + length) * scale) } as CSSProperties}
+          style={{ "--wide": wide } as CSSProperties}
         >
           <svg
             viewBox={`0 0 ${lead + length} ${height + head}`}
             className="rtl:-scale-x-100"
             aria-hidden="true"
           >
-            {/* It goes on to the edge of the page, below the first step and out at the foot: where two shapes only meet,
-                a light line would stand between them. */}
-            <path d={`M-30000 ${head}H${lead + stair.going}v${height * 1.1}H-30000z`} />
+            <path d={ground} />
             <path d={profileOf(stair)} transform={`translate(${lead} ${head})`} />
             <Figure x={lead / 2} y={head} className="fill-foreground" />
           </svg>

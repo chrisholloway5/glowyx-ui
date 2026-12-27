@@ -383,6 +383,14 @@ body {
     display: none;
   }
 }
+@media (width < 40rem) {
+  .one-to-one {
+    display: none;
+  }
+}
+body:has(.own-stair[data-smaller]) .one-to-one {
+  display: none;
+}
 
 /* The stair that a page is about, at the end of the page. */
 /* The stair itself is a container, so its two sides are laid out one level below. */
@@ -431,6 +439,8 @@ body {
 .people-stair {
   position: relative;
   overflow: clip;
+  /* The next part begins a little below it, or a light line would show between them. */
+  margin-bottom: -1px;
 }
 .people-stair > * {
   --rise: calc(17 * var(--cm));

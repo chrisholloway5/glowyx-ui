@@ -258,6 +258,24 @@ test.describe("the page of a project", () => {
   });
 });
 
+test("a pixel is a centimetre wherever the foot of the page says so", async ({ page }) => {
+  const sentence = page.getByText("a pixel is a centimetre");
+  const seen: string[] = [];
+  for (const width of [660, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const { id: own } of projects) {
+      await openTemplate(page, { id, show: `/work/${own}/` });
+      if (!(await sentence.isVisible())) continue;
+      seen.push(own);
+      const perCm = await page
+        .locator(".own-stair-body > svg")
+        .evaluate((svg) => (svg as SVGSVGElement).getScreenCTM()?.a);
+      expect(perCm, `${own} at ${width}`).toBeCloseTo(1, 1);
+    }
+  }
+  expect(new Set(seen)).toEqual(new Set(["house-in-a-row", "between-roofs"]));
+});
+
 test.describe("the drawing board", () => {
   test("draws with the keys alone, and the stair goes along to the talk", async ({ page }) => {
     await open(page, "/services/stairs-in-houses/");
