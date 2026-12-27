@@ -289,6 +289,22 @@ test("Back asks once, and the focus is at the row after it", { tag: "@engines" }
   await expect(link("Guest 1")).toBeFocused();
 });
 
+test("the page stays where it is while Back asks", { tag: "@engines" }, async ({ page }) => {
+  await page.setViewportSize(wide);
+  await open(page, "AddressEdit");
+  const top = () => page.evaluate(() => Math.round(window.scrollY));
+  await page.getByRole("link", { name: "Guest 50", exact: true }).click();
+  await page.getByRole("textbox", { name: "Town" }).fill("Faro");
+  const before = await top();
+  expect(before).toBeGreaterThan(500);
+  await page.evaluate(() => history.back());
+  await expect(page.getByRole("alertdialog", { name: "Leave without saving?" })).toBeVisible();
+  await page.waitForTimeout(400);
+  expect(Math.abs((await top()) - before)).toBeLessThan(5);
+  // What is kept for the way back from another page holds for the record's entry as before.
+  expect(await page.evaluate(() => history.scrollRestoration)).toBe("auto");
+});
+
 test("leaves the page where it is scrolled to", { tag: "@engines" }, async ({ page }) => {
   await page.setViewportSize(wide);
   await open(page, "AddressEdit");

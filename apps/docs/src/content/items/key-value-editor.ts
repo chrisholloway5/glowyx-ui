@@ -34,6 +34,18 @@ const rows: PropDocs<KeyValueEditorOwnProps> = {
     description:
       "Which values show as dots: none, those that people mark with a lock, or all. A button shows one at a time.",
   },
+  switches: {
+    type: "boolean",
+    default: "false",
+    description:
+      "Puts a checkbox before each row, to leave it out for a while without losing it. Such a pair has off set to true.",
+  },
+  repeats: {
+    type: "boolean",
+    default: "false",
+    description:
+      "Whether a name may be there more than once, as in ?tag=a&tag=b. A paste then adds every pair and changes none.",
+  },
   suggestions: {
     type: "readonly string[]",
     description: "Names to choose from, without those that are taken. Others can be typed as well.",
@@ -96,6 +108,10 @@ const pairRows: PropDocs<KeyValuePair> = {
     type: "boolean",
     description: "The server has a value and keeps it to itself. The row says “Set”.",
   },
+  off: {
+    type: "boolean",
+    description: "With switches: the pair stays in the list and isn't to be used.",
+  },
 };
 
 export default {
@@ -122,11 +138,13 @@ export default {
     "key-value-editor-headers",
     "key-value-editor-labels",
     "key-value-editor-secrets",
+    "key-value-editor-switches",
   ],
   exampleTitles: {
     "key-value-editor-headers": "Names to choose from",
     "key-value-editor-labels": "Up to ten, with a rule for names",
     "key-value-editor-secrets": "Values that are kept secret",
+    "key-value-editor-switches": "Pairs to switch off, and names that repeat",
   },
   notes: [
     {
@@ -137,7 +155,7 @@ export default {
     {
       id: "form",
       title: "In a form",
-      text: "Pairs are numbered without a gap, and an empty row isn't sent. On your server, `readFormData` turns the names back into a list. While a name is missing or stands twice, a form isn't sent, and the focus goes to that row. An error of your server for the whole list goes to the Field around it. With `secrets` set to optional, a secret pair also sends name[0].secret as true.",
+      text: "Pairs are numbered without a gap, and an empty row isn't sent. On your server, `readFormData` turns the names back into a list. While a name is missing or stands twice, a form isn't sent, and the focus goes to that row. An error of your server for the whole list goes to the Field around it. With `secrets` set to optional, a secret pair also sends name[0].secret as true, and with `switches` one that is off sends name[0].off.",
       code: 'const { variables } = readFormData(await request.formData(), {\n  arrays: ["variables"],\n  booleans: ["variables[].secret"],\n});',
     },
     {
@@ -168,7 +186,15 @@ export default {
     axes: {
       size: ["sm", "md"],
       secrets: ["none", "optional", "all"],
-      state: ["default", "empty", "same name twice", "locked value", "disabled", "read-only"],
+      state: [
+        "default",
+        "empty",
+        "same name twice",
+        "locked value",
+        "switched off",
+        "disabled",
+        "read-only",
+      ],
     },
     except: [
       {
@@ -191,7 +217,7 @@ export default {
     { keys: "Enter", action: "Sends the form. In a value with several lines, begins a new one." },
   ],
   accessibility:
-    "It is a group with a list of rows, and takes its name from the FieldLabel, or give it an aria-label. Each field has a whole name of its own, such as “Name, row 2” and “Value of PORT”, and so has each button: “Remove PORT”. The heads above the columns are for the eye alone. Rows that come and go are spoken, values never are. After a row is removed, the focus is on the next one's button. A wrong name is marked, and its message is read with the field.",
+    "It is a group with a list of rows, and takes its name from the FieldLabel, or give it an aria-label. Each field has a whole name of its own, such as “Name, row 2” and “Value of PORT”, and so has each button: “Remove PORT”. The checkbox before a row is called “Use PORT”. The heads above the columns are for the eye alone. Rows that come and go are spoken, values never are. After a row is removed, the focus is on the next one's button. A wrong name is marked, and its message is read with the field.",
   variables: [
     {
       name: "--glowyx-key-value-editor-gap",

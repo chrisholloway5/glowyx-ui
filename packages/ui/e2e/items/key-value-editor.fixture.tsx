@@ -76,3 +76,17 @@ export function Many() {
   );
   return <Page value={value} onValueChange={setValue} />;
 }
+
+/** Pairs with a checkbox before them, of which one is off, and a name that is there twice. */
+export function Switches() {
+  return (
+    <Page
+      switches
+      repeats
+      defaultValue={[
+        { id: "a", key: "tag", value: "kitchen" },
+        { id: "b", key: "tag", value: "garden", off: true },
+      ]}
+    />
+  );
+}

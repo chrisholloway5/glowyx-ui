@@ -7,7 +7,6 @@ import {
   SampleGood,
   type SampleGoodName,
   type SampleGoodView,
-  ShopPicture,
   sampleGoodNames,
 } from "./sample-goods.js";
 
@@ -160,78 +159,5 @@ describe("SampleGood", () => {
       onRecoverableError: (error: unknown) => errors.push(error),
     });
     expect(errors).toEqual([]);
-  });
-});
-
-describe("ShopPicture", () => {
-  it("draws a photograph, a scene or a good, each with the alt of the data", () => {
-    const { container, rerender } = render(
-      <ShopPicture picture={{ src: "/coat.jpg", alt: "The coat", width: 800, height: 1000 }} />,
-    );
-    const photo = screen.getByRole("img", { name: "The coat" }) as HTMLImageElement;
-    expect(photo.tagName).toBe("IMG");
-    expect([photo.width, photo.height]).toEqual([800, 1000]);
-    rerender(<ShopPicture picture={{ scene: "table", alt: "A laid table" }} />);
-    expect(container.querySelector("[data-scene=table]")?.getAttribute("aria-label")).toBe(
-      "A laid table",
-    );
-    rerender(
-      <ShopPicture
-        picture={{ good: "coat", view: "back", color: "olive", alt: "The coat's back" }}
-      />,
-    );
-    const good = screen.getByRole("img", { name: "The coat's back" });
-    expect(good.getAttribute("data-good")).toBe("coat");
-    expect(good.getAttribute("data-view")).toBe("back");
-    expect(good.style.getPropertyValue("--glowyx-good-color")).toBe("olive");
-  });
-
-  it("gives all three the same box and the same props", () => {
-    const pictures = [
-      { src: "/a.jpg", alt: "a", width: 1, height: 1 },
-      { scene: "hills", alt: "b" },
-      { good: "bowl", alt: "c" },
-    ] as const;
-    render(
-      pictures.map((picture) => (
-        <ShopPicture
-          key={picture.alt}
-          picture={picture}
-          fit="contain"
-          loading="lazy"
-          sizes="50vw"
-          data-place="card"
-          className="rounded-lg"
-        />
-      )),
-    );
-    const drawn = screen.getAllByRole("img");
-    expect(drawn).toHaveLength(3);
-    for (const element of drawn) {
-      expect(element.getAttribute("data-slot")).toBe("shop-picture");
-      expect(element.getAttribute("data-place")).toBe("card");
-      const classes = element.getAttribute("class");
-      expect(classes).toContain("aspect-4/5");
-      expect(classes).toContain("rounded-lg");
-    }
-    expect(drawn[0]?.getAttribute("class")).toContain("object-contain");
-    expect(drawn[0]?.getAttribute("loading")).toBe("lazy");
-    // What only a photograph has isn't left on a drawing.
-    for (const element of drawn.slice(1)) {
-      expect(element.hasAttribute("loading")).toBe(false);
-      expect(element.hasAttribute("sizes")).toBe(false);
-    }
-  });
-
-  it("is hidden when the text beside it says the same", () => {
-    const { container } = render(
-      <>
-        <ShopPicture alt="" picture={{ good: "bowl", alt: "Bowl" }} />
-        <ShopPicture alt="" picture={{ scene: "hills", alt: "Hills" }} />
-        <ShopPicture alt="" picture={{ src: "/a.jpg", alt: "A", width: 1, height: 1 }} />
-      </>,
-    );
-    expect(screen.queryByRole("img")).toBeNull();
-    expect(container.querySelector("img")?.getAttribute("alt")).toBe("");
   });
 });

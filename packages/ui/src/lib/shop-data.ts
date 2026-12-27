@@ -1,12 +1,10 @@
-import type {
-  SampleGoodName,
-  SampleGoodView,
-  ShopPictureProps,
-} from "../components/ui/sample-goods.js";
+import type { SampleGoodName, SampleGoodView } from "../components/ui/sample-goods.js";
+import type { ShopPictureProps } from "../components/ui/shop-picture.js";
 import type { Address } from "./address-formats.js";
 import { addDays, type PlainDate, type PlainTime } from "./date-utils.js";
 import { fromMinor, multiplyMoney, splitMoney, sumMoney, taxIn, toMinor } from "./money.js";
-import type { ChosenOptions, ProductOption, ProductVariant } from "./variant-options.js";
+import { productPhotos } from "./shop-product.js";
+import type { ProductOption, ProductVariant } from "./variant-options.js";
 
 /**
  * The types that all shop templates speak, and the invented goods, orders and people they show. Data
@@ -288,20 +286,6 @@ export interface ShopSettings {
   returnDays: number;
 }
 
-/**
- * The pictures that go with what is chosen: those that show it, and those that go with everything. All
- * of them when no picture fits, since a page without a picture helps nobody.
- */
-export function productPhotos(
-  product: Pick<ShopProduct, "pictures">,
-  chosen: ChosenOptions,
-): readonly ShopPhoto[] {
-  const fitting = product.pictures.filter(({ shows = {} }) =>
-    Object.entries(shows).every(([name, value]) => !chosen[name] || chosen[name] === value),
-  );
-  return fitting.length > 0 ? fitting : product.pictures;
-}
-
 /** What a list or a page says of the price. */
 export interface ShopPrice {
   value: string;
@@ -311,29 +295,6 @@ export interface ShopPrice {
   from: boolean;
   /** None of them can be had. */
   isSoldOut: boolean;
-}
-
-/**
- * The lowest price of what is chosen, of those that can be had if any can: a list that shows the price of
- * a size nobody can buy leads people on.
- */
-export function productPrice(
-  product: Pick<ShopProduct, "variants">,
-  chosen: ChosenOptions = {},
-): ShopPrice {
-  const fitting = product.variants.filter(({ options }) =>
-    Object.entries(chosen).every(([name, value]) => !value || options[name] === value),
-  );
-  const there = fitting.filter(({ available, stock }) => available !== false && stock > 0);
-  const among = there.length > 0 ? there : fitting.length > 0 ? fitting : product.variants;
-  const sorted = [...among].sort((a, b) => Number(a.price) - Number(b.price));
-  const [lowest, highest] = [sorted[0], sorted.at(-1)];
-  return {
-    value: lowest?.price ?? "0",
-    ...(lowest?.was ? { was: lowest.was } : undefined),
-    from: lowest?.price !== highest?.price,
-    isSoldOut: there.length === 0,
-  };
 }
 
 /** The colours by the value that stands in an address: "?colour=moss". */

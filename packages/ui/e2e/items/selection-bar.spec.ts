@@ -59,6 +59,80 @@ test("what doesn't fit is in the menu, in order, and comes back when there is ro
   expect(await shown()).toEqual(all);
 });
 
+test("comes and gets wider without a loop that the browser reports", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("console", (message) => {
+    if (message.type() === "error") errors.push(message.text());
+  });
+  // Chromium and Firefox tell only the window about it.
+  await page.addInitScript(() =>
+    window.addEventListener("error", ({ message }) => console.error(message)),
+  );
+  await open(page);
+  const { boxes, bar } = parts(page, "panel");
+  await boxes.first().check();
+  await settled(bar);
+  await page.getByRole("button", { name: "Wider" }).click();
+  await page.waitForTimeout(300);
+  expect(errors).toEqual([]);
+});
+
+test("an action keeps the focus as its words get longer and shorter", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await open(page);
+  const { bar, more, shown } = parts(page, "words");
+  const errors: string[] = [];
+  page.on("pageerror", ({ message }) => errors.push(message));
+  await settled(bar);
+  const before = await box(bar);
+  await bar.getByRole("button", { name: "Follow" }).focus();
+  await page.keyboard.press("Enter");
+  const long = bar.getByRole("button", { name: "Tell nobody about these any more" });
+  await expect.poll(async () => (await box(bar)).width).toBeGreaterThan(before.width + 50);
+  await page.waitForTimeout(200);
+  await expect(long).toBeFocused();
+  await expect(more).toHaveCount(0);
+  await page.keyboard.press("Enter");
+  await expect.poll(async () => (await box(bar)).width).toBeCloseTo(before.width, 0);
+  await expect(bar.getByRole("button", { name: "Follow" })).toBeFocused();
+  expect(await shown()).toEqual(["Share", "Follow"]);
+  expect(errors).toEqual([]);
+});
+
+test("an action goes into the menu and comes back as its words change, without a loop", {
+  tag: "@engines",
+}, async ({ page }) => {
+  const errors: string[] = [];
+  page.on("console", (message) => {
+    if (message.type() === "error") errors.push(message.text());
+  });
+  await page.addInitScript(() =>
+    window.addEventListener("error", ({ message }) => console.error(message)),
+  );
+  await page.setViewportSize({ width: 340, height: 700 });
+  await open(page);
+  const { bar, more, shown } = parts(page, "words");
+  const long = "Tell nobody about these any more";
+  await settled(bar);
+  expect(await shown()).toEqual(["Share", "Follow"]);
+  await bar.getByRole("button", { name: "Follow" }).click();
+  await expect(more).toBeVisible();
+  // Shorter in the menu: there is room for both again.
+  await more.click();
+  await page.getByRole("menuitem", { name: long }).click();
+  await expect(more).toHaveCount(0);
+  expect(await shown()).toEqual(["Share", "Follow"]);
+  // Longer, and then a wider window.
+  await bar.getByRole("button", { name: "Follow" }).click();
+  await expect(more).toBeVisible();
+  await page.setViewportSize({ width: 900, height: 700 });
+  await expect(more).toHaveCount(0);
+  expect(await shown()).toEqual(["Share", long]);
+  await page.waitForTimeout(300);
+  expect(errors).toEqual([]);
+});
+
 test("nothing sticks out of it on a phone", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });
   await open(page);
@@ -110,6 +184,29 @@ test("it sticks in view, and a focused row scrolls out from under it", async ({ 
     .poll(async () => (await box(boxes.nth(20))).bottom - (await box(bar)).y)
     .toBeLessThanOrEqual(0);
   expect((await box(bar)).bottom).toBeLessThanOrEqual(600);
+});
+
+test("a row that gets the focus in the gap under the bar comes out above it", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await page.setViewportSize({ width: 1000, height: 600 });
+  await open(page);
+  const { boxes, bar } = parts(page, "long");
+  await boxes.first().focus();
+  await page.keyboard.press("Space");
+  await expect(bar).toBeVisible();
+  await settled(bar);
+  await boxes.nth(9).focus();
+  await page.waitForTimeout(100);
+  // The next one stands between the bar and the edge of the window, where the browser needn't scroll.
+  const { bottom } = await box(boxes.nth(10));
+  await page.evaluate((by) => window.scrollBy(0, by), Math.round(bottom) - 599);
+  expect((await box(boxes.nth(10))).y).toBeGreaterThanOrEqual((await box(bar)).bottom);
+  await page.keyboard.press("Tab");
+  await expect(boxes.nth(10)).toBeFocused();
+  await expect
+    .poll(async () => (await box(boxes.nth(10))).bottom - (await box(bar)).y)
+    .toBeLessThanOrEqual(0);
 });
 
 test("after a question that empties the selection the focus is in the list", async ({ page }) => {

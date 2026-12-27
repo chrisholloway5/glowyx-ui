@@ -5,8 +5,6 @@ import { addressFormat, addressLines } from "./address-formats.js";
 import { addDays, isPlainDate } from "./date-utils.js";
 import { multiplyMoney, sumMoney, toMinor } from "./money.js";
 import {
-  productPhotos,
-  productPrice,
   SHOP_NOW,
   type ShopOrder,
   type ShopPhoto,
@@ -17,6 +15,7 @@ import {
   sampleReviews,
   sampleShop,
 } from "./shop-data.js";
+import { productPhotos, productPrice } from "./shop-product.js";
 import { findVariant, optionStates } from "./variant-options.js";
 
 const productById = new Map(sampleProducts.map((product) => [product.id, product]));
@@ -143,7 +142,7 @@ describe("sampleProducts", () => {
   });
 });
 
-describe("picturesOf", () => {
+describe("productPhotos", () => {
   it("gives the views of the chosen colour, and all when none is chosen", () => {
     const coat = product("rain-coat");
     const views = productPhotos(coat, { Colour: "harbour", Size: "M" }).flatMap((picture) =>

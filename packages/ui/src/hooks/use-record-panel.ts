@@ -141,7 +141,9 @@ function addEntry(state: unknown, address: string) {
   restoration = own;
   history.scrollRestoration = "manual";
   history.pushState(state, "", address);
-  history.scrollRestoration = own;
+  // Put back in the middle of a way back, it has to wait as the list does: WebKit scrolls afterwards, to the
+  // place of the entry that is there by then, and a new one stands at the top.
+  if (!isResting) history.scrollRestoration = own;
 }
 
 /** Back at the list: from another page the browser is to find its place there as ever. */
@@ -297,7 +299,7 @@ function useLoadedRecord<Row>(
 /** The open row. Marked as important, or the table's own fill under a pointer would win. */
 const openRow =
   "bg-(--glowyx-table-fill)! [--glowyx-table-fill:--theme(--color-primary/12%)]! forced-colors:outline-2 forced-colors:-outline-offset-2 forced-colors:outline-[Highlight]";
-/** What names a row in a DataTable, and opens it. */
+/** What names a row in a DataTable, or a card in DataTableCards, and opens it. */
 const nameOfRow = "[data-slot=data-table-row-button],[data-slot=link-overlay]";
 
 /**
@@ -450,7 +452,11 @@ export function useRecordPanel<Row>(options: UseRecordPanelOptions<Row>): Record
           ...attributes,
           onClick: (event: MouseEvent<HTMLTableRowElement>) => {
             const link = (event.target as Element).closest(nameOfRow);
-            if (event.defaultPrevented || link?.closest("tr") !== event.currentTarget) return;
+            if (
+              event.defaultPrevented ||
+              link?.closest("[data-record-panel]") !== event.currentTarget
+            )
+              return;
             // With one of these keys it opens a tab, where the address shows the record.
             if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
             event.preventDefault();
@@ -469,7 +475,7 @@ export function useRecordPanel<Row>(options: UseRecordPanelOptions<Row>): Record
   );
 
   const findRow = useStableCallback(() => {
-    const drawn = [...document.querySelectorAll<HTMLElement>("tr[data-record-panel]")].filter(
+    const drawn = [...document.querySelectorAll<HTMLElement>("[data-record-panel]")].filter(
       (each) => each.dataset.recordPanel?.startsWith(mark),
     );
     const last = known.read();

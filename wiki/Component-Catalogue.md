@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->666 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->105 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->669 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->105 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->7,085 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -10,9 +10,9 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 <!-- sync:contents -->
 
-[Forms and inputs](#forms-and-inputs) (86) ·
+[Forms and inputs](#forms-and-inputs) (87) ·
 [Dates and times](#dates-and-times) (45) ·
-[Data display](#data-display) (62) ·
+[Data display](#data-display) (64) ·
 [Media](#media) (36) ·
 [Navigation](#navigation) (45) ·
 [Layout](#layout) (23) ·
@@ -103,6 +103,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Ranking List](https://glowyx-ui.com/docs/components/ranking-list/) | Puts options in order of importance by dragging, buttons or typed numbers. |
 | [Rating](https://glowyx-ui.com/docs/components/rating/) | Gives or shows a rating with stars, or with any icon of your own. |
 | [Repeater](https://glowyx-ui.com/docs/components/repeater/) | A group of fields people can add, remove and put in order, as often as needed. |
+| [Request Builder](https://glowyx-ui.com/docs/components/request-builder/) | Puts an API call together: method, address, parameters, headers and body, then sends it. |
 | [Resizable Textarea](https://glowyx-ui.com/docs/components/resizable-textarea/) | A text area with a handle that also works by finger and by keys, and row limits. |
 | [Save Status](https://glowyx-ui.com/docs/components/save-status/) | Says that a field or page saves itself: saving, saved, or not saved with a retry. |
 | [Schema Form](https://glowyx-ui.com/docs/components/schema-form/) | Draws a whole form from a list of its fields, with your own controls where needed. |
@@ -196,6 +197,8 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Contact Details](https://glowyx-ui.com/docs/components/contact-details/) | Phone, email, address and hours as facts people can press, copy and read. |
 | [Data Table](https://glowyx-ui.com/docs/components/data-table/) | A table that sorts, selects, pins and pages your rows, from a list of columns. |
 | [Data Table Bulk Bar](https://glowyx-ui.com/docs/components/data-table-bulk-bar/) | Appears when table rows are ticked, says how many, and offers what to do with them. |
+| [Data Table Cards](https://glowyx-ui.com/docs/components/data-table-cards/) | Draws the rows of a data table as cards, for phones or as a second view. |
+| [Data Table Cells](https://glowyx-ui.com/docs/components/data-table-cells/) | Cells for what tables mostly hold: money, dates, people, states, tags, ids and small charts. |
 | [Data Table Columns](https://glowyx-ui.com/docs/components/data-table-columns/) | A panel where people choose which columns a table shows, their order and pins. |
 | [Data Table Export](https://glowyx-ui.com/docs/components/data-table-export/) | A menu to download or copy a table's rows, or to print them all. |
 | [Data Table Filters](https://glowyx-ui.com/docs/components/data-table-filters/) | Filters for a table's columns: buttons with tick lists, ranges and what is active. |

@@ -170,12 +170,15 @@ const variantClasses: Record<Variant, string> = {
     "isolate flex min-w-0 flex-col gap-4 px-5 pt-6 pb-8 text-card-foreground [--glowyx-cart-line-surface:var(--card)]",
 };
 
-/** Folded, only the bar is left. Without a header nothing could unfold it, so nothing is hidden. */
+/**
+ * Folded, only the bar is left. Without a header nothing could unfold it, so nothing is hidden, and nothing
+ * is on paper either: a sheet is as narrow as a phone, and nobody can press on it.
+ */
 const foldedClasses = {
   phone:
-    "max-md:has-[>[data-slot=order-summary-header]]:[&>:not([data-slot=order-summary-header],[data-stays],[data-slot=announcer])]:hidden",
+    "not-print:max-md:has-[>[data-slot=order-summary-header]]:[&>:not([data-slot=order-summary-header],[data-stays],[data-slot=announcer])]:hidden",
   always:
-    "has-[>[data-slot=order-summary-header]]:[&>:not([data-slot=order-summary-header],[data-stays],[data-slot=announcer])]:hidden",
+    "not-print:has-[>[data-slot=order-summary-header]]:[&>:not([data-slot=order-summary-header],[data-stays],[data-slot=announcer])]:hidden",
 };
 
 /**
@@ -425,7 +428,7 @@ export const OrderSummaryHeader = forwardRef<HTMLElement, OrderSummaryHeaderProp
                     aria-hidden="true"
                     data-slot="order-summary-chevron"
                     className={cn(
-                      "size-4 shrink-0 text-muted-foreground transition-transform duration-150 motion-reduce:transition-none",
+                      "size-4 shrink-0 text-muted-foreground transition-transform duration-150 motion-reduce:transition-none print:hidden",
                       open && "rotate-180",
                     )}
                   />

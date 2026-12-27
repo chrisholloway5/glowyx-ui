@@ -1,7 +1,7 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 806,
+    "components": 809,
     "templates": 6,
     "icons": 7085,
     "fonts": 532,
@@ -23,6 +23,7 @@
       "query-builder": "Query Builder | Builds conditions with all, any and nested groups, for segments and rules.",
       "question-matrix": "Question Matrix | Several statements answered on one scale, as a table, and as cards on a phone.",
       "repeater": "Repeater | A group of fields people can add, remove and put in order, as often as needed.",
+      "request-builder": "Request Builder | Puts an API call together: method, address, parameters, headers and body, then sends it.",
       "schema-form": "Schema Form | Draws a whole form from a list of its fields, with your own controls where needed.",
       "share-actions": "Share Actions | Passes a page on: a copy of its address, the device's own share sheet, email or print.",
       "signature-pad": "Signature Pad | Signs by finger, pen or mouse, or by typing a name, and gives a clean picture.",
@@ -66,6 +67,8 @@
       "barcode": "Barcode | Draws a barcode for a product, a parcel or a ticket, with its check digit.",
       "contact-details": "Contact Details | Phone, email, address and hours as facts people can press, copy and read.",
       "data-table": "Data Table | A table that sorts, selects, pins and pages your rows, from a list of columns.",
+      "data-table-cards": "Data Table Cards | Draws the rows of a data table as cards, for phones or as a second view.",
+      "data-table-cells": "Data Table Cells | Cells for what tables mostly hold: money, dates, people, states, tags, ids and small charts.",
       "data-table-columns": "Data Table Columns | A panel where people choose which columns a table shows, their order and pins.",
       "data-table-export": "Data Table Export | A menu to download or copy a table's rows, or to print them all.",
       "diff-viewer": "Diff Viewer | Shows what changed between two texts, side by side or in one column.",

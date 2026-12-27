@@ -282,3 +282,47 @@ test(
     expect(await page.locator("html").getAttribute("data-touched")).toBe("150");
   },
 );
+
+for (const dir of ["ltr", "rtl"] as const) {
+  test(
+    `a checkbox stands before each pair, level with its name, ${dir}`,
+    everywhere,
+    async ({ page }) => {
+      await open(page, "Switches", { dir });
+      for (const width of [1000, 320]) {
+        await page.setViewportSize({ width, height: 900 });
+        for (const row of [0, 1]) {
+          const tick = await box(page.getByRole("checkbox").nth(row));
+          const name = await box(names(page).nth(row));
+          expect(tick.y + tick.height / 2).toBeCloseTo(name.y + name.height / 2, 0);
+          const between =
+            dir === "ltr" ? name.x - tick.x - tick.width : tick.x - name.x - name.width;
+          expect(between).toBeGreaterThanOrEqual(8);
+        }
+        // The empty row begins where the others do.
+        expect((await box(names(page).nth(2))).x).toBeCloseTo((await box(names(page).nth(1))).x, 0);
+        const wide = await page.evaluate(() => document.documentElement.scrollWidth);
+        expect(wide).toBeLessThanOrEqual(width);
+      }
+    },
+  );
+}
+
+test(
+  "a pair is switched off and on by keyboard, and a form hears of it",
+  everywhere,
+  async ({ page }) => {
+    await open(page, "Switches");
+    const ticks = page.getByRole("checkbox", { name: "Use tag" });
+    await expect(ticks.first()).toBeChecked();
+    await expect(ticks.last()).not.toBeChecked();
+    await ticks.first().press("Space");
+    await expect(ticks.first()).not.toBeChecked();
+    await expect(ticks.first()).toBeFocused();
+    await ticks.last().press("Space");
+    const data = await sent(page);
+    expect(data).toContainEqual(["env[0].off", "true"]);
+    expect(data).not.toContainEqual(["env[1].off", "true"]);
+    expect(data).toContainEqual(["env[1].key", "tag"]);
+  },
+);

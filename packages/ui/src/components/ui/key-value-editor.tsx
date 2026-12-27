@@ -48,6 +48,7 @@ import {
   AutocompleteList,
 } from "./autocomplete.js";
 import { Button } from "./button.js";
+import { Checkbox } from "./checkbox.js";
 
 /** One row of a KeyValueEditor. */
 export interface KeyValuePair {
@@ -60,6 +61,8 @@ export interface KeyValuePair {
   secret?: boolean | undefined;
   /** The server has a value and keeps it to itself. The row says "Set", and `value` is empty. */
   locked?: boolean | undefined;
+  /** With `switches`: the row stays in the list and isn't to be used. */
+  off?: boolean | undefined;
 }
 
 /** What has changed the list. */
@@ -81,6 +84,8 @@ export interface KeyValueEditorLabels {
   hide: (name: string) => string;
   /** The button with a lock, which is pressed while the value is a secret. Default `"Keep PORT secret"`. */
   secret: (name: string) => string;
+  /** The checkbox before a row, with `switches`. Default `"Use PORT"`. */
+  use: (name: string) => string;
   /** In place of a locked value. Default `"Set"`. */
   set: string;
   /** The button beside that. Default `"Replace"`. */
@@ -127,6 +132,7 @@ const english: KeyValueEditorLabels = {
   show: (name) => `Show value of ${name}`,
   hide: (name) => `Hide value of ${name}`,
   secret: (name) => `Keep ${name} secret`,
+  use: (name) => `Use ${name}`,
   set: "Set",
   replace: "Replace",
   replaceValue: (name) => `Replace value of ${name}`,
@@ -170,6 +176,16 @@ export interface KeyValueEditorOwnProps {
    * at a time. Default `"none"`.
    */
   secrets?: "none" | "optional" | "all" | undefined;
+  /**
+   * Puts a checkbox before each row, to leave it out for a while without losing it. Such a pair has
+   * `off`, and nothing is wrong with its name. Default `false`.
+   */
+  switches?: boolean | undefined;
+  /**
+   * Whether a name may be there more than once, as in an address: `?tag=a&tag=b`. A paste then adds every
+   * pair, and changes none. Default `false`.
+   */
+  repeats?: boolean | undefined;
   /** Names to choose from. Others can be typed as well. */
   suggestions?: readonly string[] | undefined;
   /**
@@ -243,6 +259,8 @@ const joined = {
     corner.topEnd,
   ),
 };
+/** Room for the checkbox before a row. */
+const switched = "relative ps-7";
 /** The one that nobody has written in yet. */
 const quiet = "border-dashed bg-transparent shadow-none";
 /** As wide as the button that isn't there, so that the fields of all rows end at one line. */
@@ -264,6 +282,7 @@ interface RowTexts {
   show: string;
   hide: string;
   secret: string;
+  use: string;
   set: string;
   replace: string;
   replaceValue: string;
@@ -292,6 +311,7 @@ interface RowProps {
   sent: string | undefined;
   isDraft: boolean;
   secrets: "none" | "optional" | "all";
+  hasSwitch: boolean;
   hasSuggestions: boolean;
   multiline: boolean;
   size: "sm" | "md";
@@ -328,6 +348,7 @@ const Row = memo(function Row({
   sent,
   isDraft,
   secrets,
+  hasSwitch,
   hasSuggestions,
   multiline,
   size,
@@ -338,6 +359,7 @@ const Row = memo(function Row({
   actions,
 }: RowProps): ReactElement {
   const { id, key: name, value, locked = false } = pair;
+  const isOff = hasSwitch && pair.off === true;
   const row = useRef<HTMLLIElement>(null);
   const [isShown, setShown] = useState(false);
   // The server's value counts until a new one is typed, and again when that is deleted.
@@ -396,6 +418,7 @@ const Row = memo(function Row({
     joined.key,
     "font-mono @md/pairs:placeholder:text-transparent",
     isDraft && quiet,
+    isOff && "text-muted-foreground",
   );
 
   const valueProps = {
@@ -422,7 +445,8 @@ const Row = memo(function Row({
     },
   };
   const valueClasses = cn(
-    "min-w-0 flex-1 rounded-[inherit] border-0 bg-transparent text-foreground outline-none",
+    "min-w-0 flex-1 rounded-[inherit] border-0 bg-transparent outline-none",
+    isOff ? "text-muted-foreground" : "text-foreground",
     "disabled:cursor-(--glowyx-cursor-disabled,not-allowed) forced-colors:disabled:text-[GrayText]",
     fieldClasses.typing,
     text,
@@ -436,11 +460,28 @@ const Row = memo(function Row({
       data-slot="key-value-editor-row"
       data-row={id}
       data-draft={isDraft ? "" : undefined}
-      className={cn(grid, "min-w-0")}
+      className={cn(grid, "min-w-0", hasSwitch && switched)}
       onBlur={({ currentTarget, relatedTarget }) => {
         if (!currentTarget.contains(relatedTarget)) actions.leave(id, true);
       }}
     >
+      {hasSwitch && !isDraft && (
+        <BaseField.Root render={contentsOnly}>
+          <span
+            data-slot="key-value-editor-switch"
+            className="absolute start-0 top-0 flex h-(--pairs-row) items-center"
+          >
+            <Checkbox
+              aria-label={texts.use}
+              checked={!isOff}
+              onCheckedChange={(checked) => actions.edit(id, { off: !checked })}
+              disabled={disabled}
+              readOnly={readOnly}
+              className="relative after:absolute after:-inset-2 after:content-['']"
+            />
+          </span>
+        </BaseField.Root>
+      )}
       {hasSuggestions ? (
         // The Field around it belongs to the whole list: without one of its own this would take it.
         <BaseField.Root render={contentsOnly}>
@@ -660,6 +701,7 @@ const Row = memo(function Row({
           {secrets === "optional" && isSecret && (
             <Sent name={`${sent}.secret`} value="true" form={form} disabled={disabled} />
           )}
+          {isOff && <Sent name={`${sent}.off`} value="true" form={form} disabled={disabled} />}
         </>
       )}
     </li>
@@ -736,6 +778,8 @@ export const KeyValueEditor = forwardRef<HTMLDivElement, KeyValueEditorProps>(
       valueLabel = "Value",
       validateKey,
       secrets = "none",
+      switches = false,
+      repeats = false,
       suggestions = noNames,
       parse = "env",
       multiline = false,
@@ -763,7 +807,7 @@ export const KeyValueEditor = forwardRef<HTMLDivElement, KeyValueEditorProps>(
     const [resets, setResets] = useState(0);
     const [pairs, setPairs] = useResetValue<Pairs>(resets, valueProp, defaultValue, isSamePairs);
     const isHeader = parse === "headers";
-    const check = { isHeader, validateKey, missing: words.missing, twice: words.twice };
+    const check = { isHeader, repeats, validateKey, missing: words.missing, twice: words.twice };
     const allWrong = wrongNames(pairs, check);
     const [first] = allWrong.values();
     const group = useFieldGroup({
@@ -871,7 +915,8 @@ export const KeyValueEditor = forwardRef<HTMLDivElement, KeyValueEditorProps>(
 
     const paste = useStableCallback((id: string, text: string, replacesAll: boolean) => {
       if (!parse) return false;
-      const { pairs: found, skipped } = isHeader ? parseHeaders(text) : parseEnv(text);
+      const read = isHeader ? parseHeaders : parseEnv;
+      const { pairs: found, skipped } = read(text, repeats);
       const at = rows.findIndex((row) => row.id === id);
       const row = rows[at];
       const [only] = found;
@@ -879,9 +924,11 @@ export const KeyValueEditor = forwardRef<HTMLDivElement, KeyValueEditorProps>(
       if (found.length === 1) {
         // One pair in the middle of a name is a text like any other.
         if (!replacesAll) return false;
-        const isElsewhere = pairs.some(
-          (each) => each !== row && nameKey(each.key, isHeader) === nameKey(only.key, isHeader),
-        );
+        const isElsewhere =
+          !repeats &&
+          pairs.some(
+            (each) => each !== row && nameKey(each.key, isHeader) === nameKey(only.key, isHeader),
+          );
         if (!isElsewhere && !isEmptyPair(row)) {
           edit(id, { ...only, locked: false });
           leave(id);
@@ -891,6 +938,7 @@ export const KeyValueEditor = forwardRef<HTMLDivElement, KeyValueEditorProps>(
       const isEmpty = isEmptyPair(row);
       const { added, changed, over, ...merged } = mergePairs(pairs, isEmpty ? at : at + 1, found, {
         isHeader,
+        repeats,
         room: max - pairs.length + (isEmpty && at < pairs.length ? 1 : 0),
         empty: isEmpty ? id : undefined,
         newId: () => {
@@ -946,6 +994,7 @@ export const KeyValueEditor = forwardRef<HTMLDivElement, KeyValueEditorProps>(
     };
 
     const offer = useStableCallback((id: string) => {
+      if (repeats) return [...suggestions];
       const taken = new Set(
         pairs.filter((each) => each.id !== id).map(({ key }) => nameKey(key, isHeader)),
       );
@@ -1052,6 +1101,7 @@ export const KeyValueEditor = forwardRef<HTMLDivElement, KeyValueEditorProps>(
               className={cn(
                 grid,
                 "hidden text-muted-foreground text-xs @md/pairs:grid forced-colors:text-inherit",
+                switches && switched,
               )}
             >
               <span>{keyLabel}</span>
@@ -1084,6 +1134,7 @@ export const KeyValueEditor = forwardRef<HTMLDivElement, KeyValueEditorProps>(
                   show: words.show(called),
                   hide: words.hide(called),
                   secret: words.secret(called),
+                  use: words.use(called),
                   set: words.set,
                   replace: words.replace,
                   replaceValue: words.replaceValue(called),
@@ -1101,6 +1152,7 @@ export const KeyValueEditor = forwardRef<HTMLDivElement, KeyValueEditorProps>(
                       sent={isSent ? fieldName([name, number++]) : undefined}
                       isDraft={isDraft}
                       secrets={secrets}
+                      hasSwitch={switches}
                       hasSuggestions={suggestions.length > 0}
                       multiline={multiline}
                       size={size}

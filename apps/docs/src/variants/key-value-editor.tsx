@@ -12,6 +12,10 @@ const pairs: Record<string, KeyValuePair[]> = {
     { id: "a", key: "PORT", value: "3000" },
     { id: "b", key: "TOKEN", value: "", locked: true },
   ],
+  "switched off": [
+    { id: "a", key: "PORT", value: "3000" },
+    { id: "b", key: "TOKEN", value: "hush-7f3a", secret: true, off: true },
+  ],
 };
 const others: KeyValuePair[] = [
   { id: "a", key: "PORT", value: "3000" },
@@ -28,6 +32,7 @@ export default function KeyValueEditorVariant({
         {...look}
         aria-label={`Variables: ${state}`}
         defaultValue={pairs[state] ?? others}
+        switches={state === "switched off"}
         disabled={state === "disabled"}
         readOnly={state === "read-only"}
       />

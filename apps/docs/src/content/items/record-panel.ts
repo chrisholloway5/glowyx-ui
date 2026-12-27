@@ -256,7 +256,7 @@ export default {
     {
       id: "where",
       title: "Where it goes",
-      text: "Put it after the table in a row, `flex`. It looks at the width of that row: from 60rem on it stands beside the table, which stays in use, and below that it is a drawer over it. `besideFrom` changes where that is. It keeps in view while the page scrolls. For a list that isn't a DataTable there is ListDetail.",
+      text: "Put it after the table in a row, `flex`. It looks at the width of that row: from 60rem on it stands beside the table, which stays in use, and below that it is a drawer over it. `besideFrom` changes where that is. It keeps in view while the page scrolls. DataTableCards takes the same `features`, so a record opens from a card too. For a list that isn't a DataTable there is ListDetail.",
     },
     {
       id: "next",

@@ -112,6 +112,17 @@ describe("parseEnv", () => {
     expect(parsed.skipped).toBe(0);
   });
 
+  it("keeps a name that is written twice where names may repeat", () => {
+    expect(rowsOf(parseEnv("tag=a\ntag=b", true))).toEqual([
+      ["tag", "a"],
+      ["tag", "b"],
+    ]);
+    expect(rowsOf(parseHeaders("Accept: a\naccept: b", true))).toEqual([
+      ["Accept", "a"],
+      ["accept", "b"],
+    ]);
+  });
+
   it("counts what it can't read", () => {
     expect(parseEnv("hello\n=1\n# comment\n\nA=1\ntwo words=2")).toEqual({
       pairs: [{ key: "A", value: "1" }],
@@ -240,7 +251,51 @@ describe("mergePairs", () => {
   });
 });
 
+describe("mergePairs where names may repeat or are switched off", () => {
+  const options = { isHeader: false, room: 9, empty: undefined };
+
+  it("adds every pair and changes none", () => {
+    const merged = mergePairs([row("a", "tag", "1")], 1, [{ key: "tag", value: "2" }], {
+      ...options,
+      repeats: true,
+      newId: () => "new",
+    });
+    expect(merged.rows).toEqual([row("a", "tag", "1"), row("new", "tag", "2")]);
+    expect(merged.changed).toEqual([]);
+  });
+
+  it("switches a pair on again that is pasted, also with the value it has", () => {
+    const off = row("a", "Accept", "text/html", { off: true });
+    const merged = mergePairs([off], 1, [{ key: "Accept", value: "text/html" }], {
+      ...options,
+      newId: () => "new",
+    });
+    expect(merged.rows).toEqual([{ ...off, off: false, locked: false }]);
+    expect(merged.changed).toEqual([off]);
+  });
+
+  it("changes the one in use where the same name is also there switched off", () => {
+    const off = row("a", "HOST", "old", { off: true });
+    const used = row("b", "HOST", "new");
+    const merged = mergePairs([off, used], 2, [{ key: "HOST", value: "newer" }], {
+      ...options,
+      newId: () => "new",
+    });
+    expect(merged.rows).toEqual([off, { ...used, value: "newer", locked: false }]);
+    expect(merged.changed).toEqual([used]);
+  });
+});
+
 describe("wrongNames", () => {
+  it("leaves alone what is switched off, and names that may repeat", () => {
+    const all = [row("a", "PORT", "1"), row("b", "PORT", "2"), row("c", "", "3", { off: true })];
+    expect([...wrongNames(all, { ...words, isHeader: false, repeats: true })]).toEqual([]);
+    const [first, second] = all as [PairRow, PairRow, PairRow];
+    expect([
+      ...wrongNames([first, { ...second, off: true }], { ...words, isHeader: false }),
+    ]).toEqual([]);
+  });
+
   const words = { missing: "Enter a name", twice: (key: string) => `${key} is there twice` };
   const rows = [
     row("a", "PORT", "1"),

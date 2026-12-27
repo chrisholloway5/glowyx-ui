@@ -195,16 +195,23 @@ const OPENER = "[aria-expanded=true]:not([role=treeitem],[role=row],[role=gridce
 const activeIn = (element: Element) =>
   (element.getRootNode() as Document | ShadowRoot).activeElement;
 
+/** Room beside the bar, in pixels: the gap between it and the edge that it sticks to, and as much again. */
+const BESIDE = 32;
+
 /** Scrolls what has got the focus by keyboard out from under the bar. */
-function uncover(element: Element | null, bar: Element | null) {
+function uncover(element: Element | null, bar: HTMLElement | null) {
   if (!(element instanceof HTMLElement) || !bar || bar.contains(element)) return;
   if (!element.matches(":focus-visible")) return;
   const over = bar.getBoundingClientRect();
   const at = element.getBoundingClientRect();
   // Beside the bar counts too: the box at the start of a row has the focus, and its text is covered.
-  if (at.bottom <= over.top || at.top >= over.bottom) return;
+  // So does the gap between the bar and its edge: only a strip of the row shows there.
+  const { side } = bar.dataset;
+  const top = over.top - (side === "top" ? BESIDE : 0);
+  const bottom = over.bottom + (side === "bottom" ? BESIDE : 0);
+  if (at.bottom <= top || at.top >= bottom) return;
   const before = element.style.scrollMarginBlock;
-  element.style.scrollMarginBlock = `${over.height + 32}px`;
+  element.style.scrollMarginBlock = `${over.height + BESIDE}px`;
   element.scrollIntoView({ block: "nearest" });
   element.style.scrollMarginBlock = before;
 }
@@ -638,24 +645,38 @@ export const SelectionBarActions = forwardRef<HTMLDivElement, SelectionBarAction
 
     // The bar is as wide as what is in it. Items in the menu are out of the row, so by itself it would
     // stay as narrow as it has once been. This tells it how wide all of them are together.
+    const hasMenu = hidden.size > 0;
     useIsomorphicLayoutEffect(() => {
       const element = row.current;
       if (!element || typeof ResizeObserver === "undefined") return;
+      // With all of them in the row it follows by itself, and at once: were it a frame late, an action
+      // whose words get longer wouldn't fit, and would go into the menu with the focus.
+      if (!hasMenu) {
+        element.style.width = "max-content";
+        return;
+      }
       const all = [
         ...element.querySelectorAll<HTMLElement>(":scope > [data-slot=selection-bar-item]"),
       ];
+      let widest = 0;
       const add = () => {
         const gap = Number.parseFloat(getComputedStyle(element).columnGap) || 0;
         const sum = all.reduce(
           (sum, item) => sum + Number.parseFloat(getComputedStyle(item).width),
           gap * (all.length - 1),
         );
-        if (Number.isFinite(sum)) element.style.width = `${Math.ceil(sum)}px`;
+        // Never narrower. While they don't all fit, the row has the room there is, however wide this is.
+        // Were it to change the row's size here, a browser would report a loop.
+        if (sum > widest) {
+          widest = sum;
+          element.style.width = `${Math.ceil(sum)}px`;
+        }
       };
+      add();
       const observer = new ResizeObserver(add);
       for (const item of all) observer.observe(item);
       return () => observer.disconnect();
-    }, [keys.join()]);
+    }, [keys.join(), hasMenu]);
 
     const draw = (at: number, key: string, place: Item["place"]) => (
       <ItemContext.Provider
@@ -697,7 +718,7 @@ export const SelectionBarActions = forwardRef<HTMLDivElement, SelectionBarAction
             {draw(at, key, "bar")}
           </span>
         ))}
-        {hidden.size > 0 && (
+        {hasMenu && (
           <Menu>
             <Toolbar.Button
               ref={moreRef}

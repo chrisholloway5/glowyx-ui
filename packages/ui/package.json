@@ -860,6 +860,14 @@
       "types": "./dist/components/ui/data-table-bulk-bar.d.ts",
       "default": "./dist/components/ui/data-table-bulk-bar.js"
     },
+    "./data-table-cards": {
+      "types": "./dist/components/ui/data-table-cards.d.ts",
+      "default": "./dist/components/ui/data-table-cards.js"
+    },
+    "./data-table-cells": {
+      "types": "./dist/components/ui/data-table-cells.d.ts",
+      "default": "./dist/components/ui/data-table-cells.js"
+    },
     "./data-table-columns": {
       "types": "./dist/components/ui/data-table-columns.d.ts",
       "default": "./dist/components/ui/data-table-columns.js"
@@ -2424,6 +2432,14 @@
       "types": "./dist/components/ui/repeater.d.ts",
       "default": "./dist/components/ui/repeater.js"
     },
+    "./request-builder": {
+      "types": "./dist/components/ui/request-builder.d.ts",
+      "default": "./dist/components/ui/request-builder.js"
+    },
+    "./request-text": {
+      "types": "./dist/lib/request-text.d.ts",
+      "default": "./dist/lib/request-text.js"
+    },
     "./resizable-panels": {
       "types": "./dist/components/ui/resizable-panels.d.ts",
       "default": "./dist/components/ui/resizable-panels.js"
@@ -2687,6 +2703,14 @@
     "./shop-data": {
       "types": "./dist/lib/shop-data.d.ts",
       "default": "./dist/lib/shop-data.js"
+    },
+    "./shop-picture": {
+      "types": "./dist/components/ui/shop-picture.d.ts",
+      "default": "./dist/components/ui/shop-picture.js"
+    },
+    "./shop-product": {
+      "types": "./dist/lib/shop-product.d.ts",
+      "default": "./dist/lib/shop-product.js"
     },
     "./shortcut-keys": {
       "types": "./dist/components/ui/shortcut-keys.d.ts",

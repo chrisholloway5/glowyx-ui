@@ -1,5 +1,6 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import { openPiece } from "./page.js";
+import { withoutScripts } from "./without-scripts.js";
 
 const show = { id: "product-list", show: "block" };
 const goods = (page: Page) => page.getByRole("list", { name: "Products" });
@@ -265,4 +266,20 @@ test.describe("with a finger", () => {
     await expect(panel.getByRole("textbox", { name: "From" })).not.toHaveValue("");
     await expect(panel).toBeVisible();
   });
+});
+
+test("without scripts it says how many goods there are, and shows nothing that does nothing", async ({
+  browser,
+  page,
+}) => {
+  await openPiece(page, show);
+  const number = /^\d+ products$/;
+  const count = (page: Page) => page.locator("p").filter({ hasText: number });
+  const told = await count(page).textContent();
+  const still = await withoutScripts(browser, page);
+  await expect(count(still)).toBeVisible();
+  await expect(count(still)).toHaveText(told ?? "none");
+  await expect(still.getByRole("combobox")).toHaveCount(0);
+  await expect(still.getByRole("button", { name: "Filter" })).toHaveCount(0);
+  await still.context().close();
 });

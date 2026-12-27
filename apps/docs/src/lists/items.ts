@@ -318,6 +318,8 @@ import dashboardPartsItem from "../content/items/dashboard-parts.ts";
 import dashboardStartItem from "../content/items/dashboard-start.ts";
 import dataTableItem from "../content/items/data-table.ts";
 import dataTableBulkBarItem from "../content/items/data-table-bulk-bar.ts";
+import dataTableCardsItem from "../content/items/data-table-cards.ts";
+import dataTableCellsItem from "../content/items/data-table-cells.ts";
 import dataTableColumnsItem from "../content/items/data-table-columns.ts";
 import dataTableExportItem from "../content/items/data-table-export.ts";
 import dataTableExportRowsItem from "../content/items/data-table-export-rows.ts";
@@ -326,6 +328,7 @@ import dataTableFiltersItem from "../content/items/data-table-filters.ts";
 import dataTablePaginationItem from "../content/items/data-table-pagination.ts";
 import dataTablePartsItem from "../content/items/data-table-parts.ts";
 import dataTableToolbarItem from "../content/items/data-table-toolbar.ts";
+import dataTableViewItem from "../content/items/data-table-view.ts";
 import dataTableViewsItem from "../content/items/data-table-views.ts";
 import dateConditionsItem from "../content/items/date-conditions.ts";
 import dateFieldItem from "../content/items/date-field.ts";
@@ -1503,6 +1506,8 @@ import rememberedItem from "../content/items/remembered.ts";
 import renderEmailItem from "../content/items/render-email.ts";
 import repeatModeIconItem from "../content/items/repeat-mode-icon.ts";
 import repeaterItem from "../content/items/repeater.ts";
+import requestBuilderItem from "../content/items/request-builder.ts";
+import requestTextItem from "../content/items/request-text.ts";
 import resizablePanelsItem from "../content/items/resizable-panels.ts";
 import resizableTextareaItem from "../content/items/resizable-textarea.ts";
 import resourceScheduleItem from "../content/items/resource-schedule.ts";
@@ -1604,6 +1609,8 @@ import shineSweepItem from "../content/items/shine-sweep.ts";
 import shippingOptionsItem from "../content/items/shipping-options.ts";
 import shopCampaignItem from "../content/items/shop-campaign.ts";
 import shopDataItem from "../content/items/shop-data.ts";
+import shopPictureItem from "../content/items/shop-picture.ts";
+import shopProductItem from "../content/items/shop-product.ts";
 import shopQueryItem from "../content/items/shop-query.ts";
 import shortcutKeysItem from "../content/items/shortcut-keys.ts";
 import shortcutWordsItem from "../content/items/shortcut-words.ts";
@@ -2087,6 +2094,7 @@ export const items = listOf(
   rankingListItem,
   ratingItem,
   repeaterItem,
+  requestBuilderItem,
   resizableTextareaItem,
   saveStatusItem,
   schemaFormItem,
@@ -2170,6 +2178,8 @@ export const items = listOf(
   contactDetailsItem,
   dataTableItem,
   dataTableBulkBarItem,
+  dataTableCardsItem,
+  dataTableCellsItem,
   dataTableColumnsItem,
   dataTableExportItem,
   dataTableFiltersItem,
@@ -3666,6 +3676,7 @@ export const items = listOf(
   dataTableExportRowsItem,
   dataTableFilterValuesItem,
   dataTablePartsItem,
+  dataTableViewItem,
   dateConditionsItem,
   dateFieldContextItem,
   dateFieldPartsItem,
@@ -3878,6 +3889,7 @@ export const items = listOf(
   relativeFormatItem,
   rememberedItem,
   renderEmailItem,
+  requestTextItem,
   resourceScheduleItem,
   resourceSchedulerMoveItem,
   retryItem,
@@ -3917,6 +3929,8 @@ export const items = listOf(
   shareMenuItem,
   sheetHeightsItem,
   shopDataItem,
+  shopPictureItem,
+  shopProductItem,
   shopQueryItem,
   shortcutKeysItem,
   shortcutWordsItem,

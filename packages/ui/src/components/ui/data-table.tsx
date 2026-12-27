@@ -18,24 +18,29 @@ import {
   type RefAttributes,
   type TableHTMLAttributes,
   useContext,
-  useEffect,
   useId,
-  useMemo,
   useRef,
   useState,
 } from "react";
-import { useAnnounce } from "../../hooks/use-announce.js";
 import type { DataTableModel } from "../../hooks/use-data-table.js";
-import { useHydrated } from "../../hooks/use-hydrated.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import type { PartProps } from "../../hooks/use-part.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
-import { handFocusOn } from "../../lib/hand-focus-on.js";
+import {
+  isForRow,
+  keepText,
+  sortedBy,
+  type TableViewLabels,
+  tableViewLabels,
+  tickReach,
+  useRowTicks,
+  useTableNotice,
+  useTableText,
+} from "../../lib/data-table-view.js";
 import { rowFocus } from "../../lib/row-focus.js";
 import { type TableHeaderCell, tableHeaderRows } from "../../lib/table-header-rows.js";
 import {
-  columnLabel,
   columnValue,
   type DataColumn,
   type DataValue,
@@ -44,9 +49,6 @@ import {
   type TableFeature,
   type TablePlace,
 } from "../../lib/table-model.js";
-import { Alert, AlertDescription } from "./alert.js";
-import { AlertActions } from "./alert-actions.js";
-import { Button } from "./button.js";
 import { Checkbox } from "./checkbox.js";
 import { LinkArea, LinkOverlay } from "./link-overlay.js";
 import { RadioGroup, RadioGroupItem } from "./radio-group.js";
@@ -67,60 +69,12 @@ import {
 } from "./table.js";
 
 /** The words of a DataTable. Numbers come as text, written for the reader's language. */
-export interface DataTableLabels {
-  /** The name of the checkbox in the header. Default "Select all rows on this page". */
-  selectPage: string;
-  /** The name of a row's checkbox or radio button: "Select INV-1042". */
-  selectRow: (row: string) => string;
-  /** The name of the column of checkboxes when it has none in its header. Default "Select". */
-  select: string;
+export interface DataTableLabels extends TableViewLabels {
   /** The name of the column with `rowActions`. Default "Actions". */
   actions: string;
-  /** Said aloud after a sort: "Sorted by Amount, descending, then by Date, ascending". */
-  sorted: (columns: readonly { column: string; direction: "ascending" | "descending" }[]) => string;
-  /** Said aloud when the table is sorted by nothing. Default "Not sorted". */
-  unsorted: string;
-  /** Said aloud after a search: "12 of 340 rows match". `total` is only there when it is known. */
-  matching: (count: string, total: string | undefined) => string;
-  /** There are no rows at all. Default "Nothing here yet". */
-  empty: string;
-  /** There are rows, but the search or a filter hides them all. Default "Nothing matches". */
-  noMatches: string;
-  /** The button that takes the search and the filters away. Default "Clear filters". */
-  clear: string;
-  /** The button that calls `onRetry`. Default "Try again". */
-  retry: string;
-  /** Said aloud while the first rows are on their way. Default "Loading". */
-  loading: string;
-  /** What a column without a `cell` writes for `true`. Default "Yes". */
-  yes: string;
-  /** And for `false`. Default "No". */
-  no: string;
 }
 
-const directions = { ascending: "ascending", descending: "descending" };
-const defaultLabels: DataTableLabels = {
-  selectPage: "Select all rows on this page",
-  selectRow: (row) => `Select ${row}`,
-  select: "Select",
-  actions: "Actions",
-  sorted: (columns) =>
-    `Sorted by ${columns.map(({ column, direction }) => `${column}, ${directions[direction]}`).join(", then by ")}`,
-  unsorted: "Not sorted",
-  matching: (count, total) =>
-    total
-      ? `${count} of ${total} rows match`
-      : count === "1"
-        ? "1 row matches"
-        : `${count} rows match`,
-  empty: "Nothing here yet",
-  noMatches: "Nothing matches",
-  clear: "Clear filters",
-  retry: "Try again",
-  loading: "Loading",
-  yes: "Yes",
-  no: "No",
-};
+const defaultLabels: DataTableLabels = { ...tableViewLabels, actions: "Actions" };
 
 type Side = "start" | "end";
 type RenderLink = (link: { href: string }) => ReactElement;
@@ -303,34 +257,7 @@ const cellProps = (view: View, { id, align, minWidth, maxWidth }: DataColumn<unk
 
 /** As wide as what is in it. */
 const narrow = "w-px";
-/** The least that a finger finds, round a checkbox of 16px. */
-const reach =
-  "relative after:absolute after:-inset-2.5 after:content-[''] forced-colors:after:hidden";
-
 // ---- The rows.
-
-/** What a press in a row is meant for, and not for the row. */
-const pressable =
-  "a,button,input,select,textarea,label,summary,[role=button],[role=checkbox],[role=radio],[role=switch],[tabindex],[contenteditable],[data-select]";
-
-/** With Shift the browser would mark the text between two presses. The focus still comes. */
-function keepText(event: MouseEvent<HTMLElement>, control: HTMLElement | null) {
-  if (!event.shiftKey) return;
-  event.preventDefault();
-  control?.focus();
-}
-
-function isForRow(event: MouseEvent<HTMLElement>): boolean {
-  const { currentTarget: row, detail } = event;
-  const target = event.target as Element;
-  // What is portalled out of the row, such as a menu, isn't in it, though its events come by here.
-  if (event.defaultPrevented || target.closest("tr") !== row) return false;
-  const stop = target.closest(pressable);
-  if (stop && stop !== row && row.contains(stop)) return false;
-  // Somebody has marked a text in it, to copy it.
-  const selection = detail > 0 && row.ownerDocument.getSelection();
-  return !(selection && !selection.isCollapsed && row.contains(selection.anchorNode));
-}
 
 /** Opens the row's link from a cell that lies above it, as one that stays in place while others scroll. */
 function openLink(event: MouseEvent<HTMLElement>) {
@@ -455,6 +382,7 @@ const DrawnRow = memo(
       <TableRow
         ref={forwardedRef}
         tone={tone}
+        data-row={id}
         data-selected={isSelected}
         {...mergePropsN<"tr">([
           {
@@ -495,7 +423,7 @@ const DrawnRow = memo(
                     aria-label={view.selectRow(name)}
                     value={id}
                     disabled={isLocked}
-                    className={reach}
+                    className={tickReach}
                   />
                 ) : (
                   <Checkbox
@@ -503,7 +431,7 @@ const DrawnRow = memo(
                     checked={isSelected}
                     disabled={isLocked}
                     onCheckedChange={(checked, { event }) => view.tick(id, checked, event)}
-                    className={reach}
+                    className={tickReach}
                     suppressHydrationWarning
                   />
                 )}
@@ -853,7 +781,7 @@ export const DataTableHeader = forwardRef<HTMLElement, DataTableHeaderProps>(
                     indeterminate={table.pageSelection === "some"}
                     disabled={!table.pageRows.some(table.isRowSelectable)}
                     onCheckedChange={() => table.togglePage(table.pageSelection !== "all")}
-                    className={reach}
+                    className={tickReach}
                   />
                 ) : (
                   <span data-slot="data-table-title-text" className="sr-only">
@@ -940,96 +868,6 @@ export const DataTableFooter = forwardRef<HTMLElement, DataTableFooterProps>(
 
 // ---- The table.
 
-/** A sentence in place of the rows, with a button that leads out. */
-function Message({ children, action }: { children: ReactNode; action?: ReactNode }) {
-  // What people have made for the place, such as an EmptyState, has its own look.
-  if (typeof children !== "string" && typeof children !== "number") return children;
-  return (
-    <div
-      data-slot="data-table-empty"
-      className="flex min-h-32 flex-col items-center justify-center gap-3 px-4 py-8 text-center text-muted-foreground"
-    >
-      <p data-slot="data-table-empty-text">{children}</p>
-      {action}
-    </div>
-  );
-}
-
-/** A button that goes with the message it stands in. The focus goes on from there. */
-function LastButton({ children, onPress }: { children: ReactNode; onPress: () => void }) {
-  const box = useRef<HTMLSpanElement>(null);
-  useIsomorphicLayoutEffect(() => {
-    const element = box.current;
-    return () => {
-      if (element) handFocusOn(element);
-    };
-  }, []);
-  return (
-    <span ref={box} data-slot="data-table-button" className="contents">
-      <Button variant="outline" size="sm" onClick={onPress}>
-        {children}
-      </Button>
-    </span>
-  );
-}
-
-/** Says a new order, and how many rows a search leaves, once they are there. */
-function useNews(
-  table: DataTableModel<unknown>,
-  words: DataTableLabels,
-  count: (value: number) => string,
-  { isLoading, isFirst }: { isLoading: boolean; isFirst: boolean },
-): { say: () => void; region: ReactNode } {
-  const { announce, region } = useAnnounce();
-  const { sort, search } = table.state;
-  const told = useRef({ sort, search });
-  /** The rows there were when somebody searched. A server hasn't answered while they are the same. */
-  const asked = useRef<readonly unknown[] | null>(null);
-
-  useEffect(() => {
-    if (isFirst) announce(words.loading);
-  }, [isFirst, announce, words.loading]);
-
-  useEffect(() => {
-    const before = told.current;
-    told.current = { sort, search };
-    if (before.search !== search) asked.current = table.rows;
-    const isServer = table.mode === "server";
-    const { rowCount } = table;
-    if (asked.current && !isLoading && !(isServer && asked.current === table.rows)) {
-      asked.current = null;
-      if (rowCount === undefined) return;
-      const total = isServer || rowCount === table.rows.length ? undefined : table.rows.length;
-      return announce(words.matching(count(rowCount), total === undefined ? total : count(total)));
-    }
-    if (before.sort === sort) return;
-    announce(sort.length === 0 ? words.unsorted : words.sorted(sortedBy(table)));
-  });
-  const say = useStableCallback(() => {
-    asked.current = table.rows;
-  });
-  return { say, region };
-}
-
-/** The plain names of all columns, by their ids. */
-function columnNames(columns: readonly DataColumn<unknown>[]): Map<string, string> {
-  return new Map(
-    columns.flatMap((column) => [
-      [column.id, columnLabel(column)] as const,
-      ...(column.columns ? columnNames(column.columns) : []),
-    ]),
-  );
-}
-
-/** What the table is sorted by, for a sentence. */
-function sortedBy({ state, columns }: DataTableModel<unknown>) {
-  const names = columnNames(columns);
-  return state.sort.map(({ column, direction }) => ({
-    column: names.get(column) ?? column,
-    direction,
-  }));
-}
-
 const Root = forwardRef<HTMLDivElement, DataTableProps>(function DataTable(
   {
     table,
@@ -1070,31 +908,7 @@ const Root = forwardRef<HTMLDivElement, DataTableProps>(function DataTable(
   useIsomorphicLayoutEffect(() => {
     if (root.current) focus.settle(root.current);
   });
-  const { yes, no } = words;
-  const hydrated = useHydrated();
-  // A server doesn't know the reader's language and time zone, so both begin with the same ones.
-  const { write, count } = useMemo(() => {
-    const language = locale ?? (hydrated ? undefined : "en-US");
-    const numbers = new Intl.NumberFormat(language, {
-      // It may be a year or an order's number. An amount has a `cell` of its own.
-      useGrouping: false,
-      maximumFractionDigits: 20,
-    });
-    const days = new Intl.DateTimeFormat(language, {
-      dateStyle: "medium",
-      timeZone: hydrated ? undefined : "UTC",
-    });
-    const counts = new Intl.NumberFormat(language);
-    return {
-      count: (value: number) => counts.format(value),
-      write: (value: DataValue): string | null => {
-        if (value === null || value === undefined) return null;
-        if (typeof value === "number") return numbers.format(value);
-        if (typeof value === "boolean") return value ? yes : no;
-        return value instanceof Date ? days.format(value) : value;
-      },
-    };
-  }, [locale, hydrated, yes, no]);
+  const { write, count } = useTableText({ locale, yes: words.yes, no: words.no });
 
   const { state, visibleColumns, selectionMode } = table;
   const columns = features.reduce(
@@ -1104,17 +918,7 @@ const Root = forwardRef<HTMLDivElement, DataTableProps>(function DataTable(
 
   // ---- What people do with the rows.
 
-  const last = useRef<string | null>(null);
-  const tick = useStableCallback((id: string, selected: boolean, event: Event) => {
-    const from = last.current;
-    last.current = id;
-    if ((event as Partial<globalThis.MouseEvent>).shiftKey && from !== null) {
-      const ids = table.pageRows.map(table.getRowId);
-      const ends = [ids.indexOf(from), ids.indexOf(id)].sort((a, b) => a - b) as [number, number];
-      if (ends[0] >= 0) return table.toggleRow(ids.slice(ends[0], ends[1] + 1), selected);
-    }
-    table.toggleRow(id, selected);
-  });
+  const tick = useRowTicks(table);
   const act = useStableCallback((row: unknown, event: MouseEvent<HTMLElement>) =>
     onRowAction?.(row, event),
   );
@@ -1156,47 +960,16 @@ const Root = forwardRef<HTMLDivElement, DataTableProps>(function DataTable(
   });
   for (const feature of features) entries = feature.entries?.(entries, table) ?? entries;
 
-  const isFirst = loading && entries.length === 0;
-  const { say, region } = useNews(table, words, count, { isLoading: loading, isFirst });
-  const hasError = error !== undefined && error !== null && error !== false;
-  const alert = hasError && (
-    <Alert variant="error" size="sm" data-slot="data-table-error">
-      <AlertDescription>{error}</AlertDescription>
-      {onRetry && (
-        <AlertActions side="end">
-          <LastButton onPress={onRetry}>{words.retry}</LastButton>
-        </AlertActions>
-      )}
-    </Alert>
-  );
-  const isAsked = state.search.trim() !== "" || state.filters.length > 0;
-  const isHidden = isAsked && (table.mode === "server" || table.rows.length > 0);
-  let message: ReactNode;
-  if (entries.length === 0 && !loading && !hasError) {
-    message = isHidden ? (
-      <Message
-        action={
-          <LastButton
-            onPress={() => {
-              say();
-              table.clearFilters();
-            }}
-          >
-            {words.clear}
-          </LastButton>
-        }
-      >
-        {noMatches ?? words.noMatches}
-      </Message>
-    ) : (
-      <Message>{empty ?? words.empty}</Message>
-    );
-  } else if (entries.length === 0 && !loading)
-    message = (
-      <div data-slot="data-table-notice" className="p-3">
-        {alert}
-      </div>
-    );
+  const { message, alert, region } = useTableNotice(table, {
+    words,
+    count,
+    shown: entries.length,
+    loading,
+    error,
+    onRetry,
+    empty,
+    noMatches,
+  });
 
   const tableProps = mergePropsN<"table">([
     {
@@ -1268,11 +1041,7 @@ const Root = forwardRef<HTMLDivElement, DataTableProps>(function DataTable(
       {...mergePropsN<"div">([focus.handlers, props])}
     >
       <WholeContext.Provider value={whole}>
-        {alert && message === undefined && (
-          <div data-slot="data-table-notice" className="mb-3">
-            {alert}
-          </div>
-        )}
+        {alert}
         {selectionMode === "single" ? (
           <RadioGroup
             aria-label={label ?? words.select}
