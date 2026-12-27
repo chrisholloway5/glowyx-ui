@@ -309,7 +309,7 @@ const answers: Sample["answers"] = [
       },
       {
         type: "text",
-        text: "Your own sheet names six things for a loaf that is sold packed:[^1]\n\n- the name of the bread\n- what is in it, the most first\n- **rye and wheat in bold**, since both have gluten\n- the weight\n- the day until which it is good\n- your name and address\n\nFor a loaf from the counter a sign with the name, the price and the allergens is enough, says the same page.",
+        text: "Your own sheet names six things for a loaf that is sold packed[^1]:\n\n- the name of the bread\n- what is in it, the most first\n- **rye and wheat in bold**, since both have gluten\n- the weight\n- the day until which it is good\n- your name and address\n\nFor a loaf from the counter a sign with the name, the price and the allergens is enough, says the same page.",
       },
       {
         type: "source",

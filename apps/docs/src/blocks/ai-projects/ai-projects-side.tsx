@@ -203,7 +203,7 @@ export function InstructionsCard({
             <span className="wrap-anywhere whitespace-pre-line">{instructions}</span>
           </ShowMore>
           {instructionsAt !== undefined && (
-            <p className="mt-2 mb-0 text-muted-foreground text-xs/5">
+            <p className="mt-2 mb-0 text-muted-foreground text-xs/5" suppressHydrationWarning>
               {labels.changedOn(day.format(instructionsAt))}
             </p>
           )}
@@ -287,7 +287,9 @@ export function FilesCard({
             getAriaValueText={() => inWords}
             className="mt-2"
           />
-          <p className="mt-1.5 mb-0 text-muted-foreground text-xs/5">{inWords}</p>
+          <p className="mt-1.5 mb-0 text-muted-foreground text-xs/5" suppressHydrationWarning>
+            {inWords}
+          </p>
         </>
       )}
       <p role="status" className="wrap-anywhere m-0 text-destructive text-sm not-empty:mt-3">
@@ -307,7 +309,7 @@ export function FilesCard({
               <Mark aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
               <span className="min-w-0 flex-1">
                 <span className="wrap-anywhere block">{name}</span>
-                <span className="block text-muted-foreground text-xs/5">
+                <span className="block text-muted-foreground text-xs/5" suppressHydrationWarning>
                   {formatBytes(size, { locale })}
                   {status === "reading" && `, ${labels.reading}`}
                 </span>

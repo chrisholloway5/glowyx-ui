@@ -220,11 +220,16 @@ function Row({
           <span className="wrap-anywhere block">{name}</span>
         )}
         {isReady && (
-          <span className="block text-muted-foreground text-xs/5">{facts.join(", ")}</span>
+          <span className="block text-muted-foreground text-xs/5" suppressHydrationWarning>
+            {facts.join(", ")}
+          </span>
         )}
         {status === "reading" && (
           <>
-            <span className="block text-muted-foreground text-xs/5 tabular-nums">
+            <span
+              className="block text-muted-foreground text-xs/5 tabular-nums"
+              suppressHydrationWarning
+            >
               {labels.reading(percent)}
             </span>
             <Progress

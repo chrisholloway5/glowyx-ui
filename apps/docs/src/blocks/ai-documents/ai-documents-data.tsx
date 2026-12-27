@@ -151,7 +151,7 @@ export const sample: Sample = {
   missing:
     "None of the ticked files says anything about that. Tick another one, or ask in other words.",
   nearest: (question) =>
-    `No model has read “${question}”. This sample only looks for its words, and most of them stand here:[^1]`,
+    `No model has read “${question}”. This sample only looks for its words, and most of them stand here.[^1]`,
   unreadable: "This sample reads files of plain text only. Your own app can read others.",
   files: [
     {

@@ -1,7 +1,7 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 782,
+    "components": 786,
     "templates": 6,
     "icons": 7085,
     "fonts": 532,
@@ -444,6 +444,12 @@
       "export-dialog": "Export Dialog | Which rows, which columns and in what form: a file that arrives as expected.",
       "form-drawer": "Quick Create Drawer | A short form that opens over the list, saves, and can begin the next one at once.",
       "shell-sidebar": "Sidebar Shell | An app's frame with a sidebar: workspace, grouped pages, search, account and content."
+    },
+    "sections-assistants": {
+      "ai-documents": "AI: ask your documents | Questions about your own files, with answers that point to the exact passage.",
+      "ai-chat": "AI: chat | A complete assistant: earlier chats, the conversation, sources and a box to ask in.",
+      "ai-projects": "AI: project space | Chats, files and standing instructions for one piece of work, kept together.",
+      "ai-start": "AI: start | The first screen of an assistant: a greeting, a box to ask in and ideas to begin."
     },
     "templates": {
       "admin-panel": "Admin Panel | The inside of a shop or a product: lists to work through, records and figures.",

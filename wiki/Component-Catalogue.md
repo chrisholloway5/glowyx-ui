@@ -27,7 +27,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Commerce](#commerce) (62) ·
 [Templates](#templates) (6) ·
 [Website sections](#website-sections) (77) ·
-[App sections](#app-sections) (26) ·
+[App sections](#app-sections) (30) ·
 [Shop sections](#shop-sections) (14) ·
 [Themes and styles](#themes-and-styles) (17) ·
 [Typography](#typography) (24) ·
@@ -853,6 +853,10 @@ The npm package has all of this but the fonts and the templates. Copy a template
 |---|---|
 | [Accept an Invitation](https://glowyx-ui.com/docs/blocks/invite-accept/) | Says who invites whom into what, with a way for the wrong account and a dead link. |
 | [Account Settings](https://glowyx-ui.com/docs/blocks/settings-account/) | The address you sign in with, the ones that get you back in, a phone number, and the end. |
+| [AI: ask your documents](https://glowyx-ui.com/docs/blocks/ai-documents/) | Questions about your own files, with answers that point to the exact passage. |
+| [AI: chat](https://glowyx-ui.com/docs/blocks/ai-chat/) | A complete assistant: earlier chats, the conversation, sources and a box to ask in. |
+| [AI: project space](https://glowyx-ui.com/docs/blocks/ai-projects/) | Chats, files and standing instructions for one piece of work, kept together. |
+| [AI: start](https://glowyx-ui.com/docs/blocks/ai-start/) | The first screen of an assistant: a greeting, a box to ask in and ideas to begin. |
 | [Analytics dashboard](https://glowyx-ui.com/docs/blocks/analytics-dashboard/) | A sales dashboard you install and make your own: key numbers, charts, a target and recent orders, built from Glowyx's charts and components. |
 | [Bulk Change](https://glowyx-ui.com/docs/blocks/bulk-change/) | Changes some fields of many records at once, with a look at the result before. |
 | [Check Your Inbox](https://glowyx-ui.com/docs/blocks/check-inbox/) | Says which mail to look for, sends it again and lets people mend a wrong address. |

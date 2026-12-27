@@ -4,6 +4,16 @@ import type { ComponentType } from "react";
 
 /** The component of each block. */
 export const blocks = {
+  "ai-chat": () =>
+    import("../blocks/ai-chat/ai-chat.tsx").then((file) => ({ default: file.AiChat })),
+  "ai-documents": () =>
+    import("../blocks/ai-documents/ai-documents.tsx").then((file) => ({
+      default: file.AiDocuments,
+    })),
+  "ai-projects": () =>
+    import("../blocks/ai-projects/ai-projects.tsx").then((file) => ({ default: file.AiProjects })),
+  "ai-start": () =>
+    import("../blocks/ai-start/ai-start.tsx").then((file) => ({ default: file.AiStart })),
   "analytics-dashboard": () =>
     import("../blocks/analytics-dashboard/analytics-dashboard.tsx").then((file) => ({
       default: file.AnalyticsDashboard,

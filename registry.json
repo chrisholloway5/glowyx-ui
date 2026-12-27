@@ -9254,6 +9254,190 @@
       ]
     },
     {
+      "name": "ai-documents",
+      "type": "registry:block",
+      "title": "AI: ask your documents",
+      "description": "Questions about your own files, with answers that point to the exact passage.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/ai-documents/ai-documents.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/ai-documents/ai-documents-code.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/ai-documents/ai-documents-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/ai-documents/ai-documents-files.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/ai-documents/ai-documents-later.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/ai-documents/ai-documents-markdown.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/ai-documents/ai-documents-parse.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/ai-documents/ai-documents-place.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/ai-documents/ai-documents-reader.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/ai-documents/ai-documents-sample.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/ai-documents/ai-documents-talk.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/ai-documents/ai-documents-types.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-chat",
+      "type": "registry:block",
+      "title": "AI: chat",
+      "description": "A complete assistant: earlier chats, the conversation, sources and a box to ask in.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/ai-chat/ai-chat.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/ai-chat/ai-chat-answer.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/ai-chat/ai-chat-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/ai-chat/ai-chat-feedback.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/ai-chat/ai-chat-later.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/ai-chat/ai-chat-markdown.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/ai-chat/ai-chat-models.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/ai-chat/ai-chat-parse.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/ai-chat/ai-chat-prompt.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/ai-chat/ai-chat-sample.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/ai-chat/ai-chat-tools.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/ai-chat/ai-chat-types.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-projects",
+      "type": "registry:block",
+      "title": "AI: project space",
+      "description": "Chats, files and standing instructions for one piece of work, kept together.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/ai-projects/ai-projects.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/ai-projects/ai-projects-all.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/ai-projects/ai-projects-chats.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/ai-projects/ai-projects-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/ai-projects/ai-projects-dialogs.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/ai-projects/ai-projects-one.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/ai-projects/ai-projects-sample.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/ai-projects/ai-projects-side.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/ai-projects/ai-projects-types.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-start",
+      "type": "registry:block",
+      "title": "AI: start",
+      "description": "The first screen of an assistant: a greeting, a box to ask in and ideas to begin.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/ai-start/ai-start.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/ai-start/ai-start-conversation.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/ai-start/ai-start-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/ai-start/ai-start-later.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/ai-start/ai-start-talk.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "analytics-dashboard",
       "type": "registry:block",
       "title": "Analytics dashboard",
