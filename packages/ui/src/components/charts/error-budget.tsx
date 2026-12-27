@@ -24,6 +24,8 @@ export interface ErrorBudgetLabels {
   none: string;
   burn: (hours: string, rate: string) => string;
   fast: string;
+  /** Stands at the line where the budget is used up. */
+  mark: string;
   requests: (count: string) => string;
 }
 
@@ -55,6 +57,7 @@ const words: ErrorBudgetLabels = {
   none: "No failure is allowed",
   burn: (hours, rate) => `Last ${hours}: ${rate} times the even pace`,
   fast: "Burning fast",
+  mark: "Used up",
   requests: (count) => `${count} requests`,
 };
 
@@ -149,7 +152,7 @@ export const ErrorBudget = forwardRef<HTMLElement, ErrorBudgetProps>(function Er
       annotations={
         budget.goneAt === null
           ? []
-          : [{ type: "line", axis: "index", at: budget.goneAt, tone: "error" }]
+          : [{ type: "line", axis: "index", at: budget.goneAt, label: labels.mark, tone: "error" }]
       }
     >
       <ChartPlot>
