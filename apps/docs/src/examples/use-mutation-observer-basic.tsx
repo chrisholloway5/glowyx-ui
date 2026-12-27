@@ -12,8 +12,11 @@ export default function UseMutationObserverBasic() {
   const editor = useRef<HTMLDivElement>(null);
   const [words, setWords] = useState(() => countWords(start));
 
+  // biome-ignore lint/performance/useDomNodeTextContent: that one makes a word of the end of a line and the next
+  const count = () => setWords(countWords(editor.current?.innerText ?? ""));
+
   // React knows nothing of what is typed into an element like this.
-  useMutationObserver(editor, () => setWords(countWords(editor.current?.textContent ?? "")), {
+  useMutationObserver(editor, count, {
     childList: true,
     characterData: true,
     subtree: true,

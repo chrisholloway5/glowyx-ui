@@ -26,7 +26,8 @@ export default {
   useMutationObserver(
     editor,
     () => {
-      const text = editor.current?.textContent?.trim() ?? "";
+      // Not textContent, which knows nothing of lines and makes one word of two.
+      const text = editor.current?.innerText.trim() ?? "";
       setWords(text === "" ? 0 : text.split(/\\s+/).length);
     },
     { characterData: true, childList: true, subtree: true },
@@ -42,7 +43,7 @@ export default {
         aria-label="Note"
         className="min-h-24 border"
       />
-      <p aria-live="polite">{words} words</p>
+      <p>{words} words</p>
     </div>
   );
 }`,
@@ -56,12 +57,12 @@ export default {
     {
       id: "own-children",
       title: "This or your own state",
-      text: "Take this hook for content that React didn't make: a rich text editor, a map, a widget of another firm. You know already when your own children change: a state says it better.",
+      text: "Take this hook for content that React didn't make: a rich text editor, a map, a widget of another firm. It also tells of what React changes there, but you know already when your own children change: a state says it better.",
     },
     {
       id: "circle",
       title: "Changes you make yourself come back",
-      text: "If `onChange` changes the element that is watched, that is told as well, which can go on for ever. Call `observer.takeRecords()` after your change to throw away what it has added.",
+      text: "If `onChange` changes the element that is watched, that is told as well, which can go on for ever and freeze the page. Call `observer.takeRecords()` after your change to throw away what it has added.",
     },
     {
       id: "kinds",
