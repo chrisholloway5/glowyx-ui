@@ -52,12 +52,12 @@ export default function UseCrossFilterBasic() {
           Clear filters
         </Button>
       </div>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,15rem),1fr))] gap-4">
         {charts.map(({ name, title, bars }) => {
           const filter = filters[name];
           const picked = filter && "in" in filter ? filter.in : [];
           return (
-            <fieldset key={name} className="flex flex-col gap-1">
+            <fieldset key={name} className="flex min-w-0 flex-col gap-1">
               <legend className="mb-1 font-medium text-sm">{title}</legend>
               {bars.map((bar) => {
                 const many = rowsFor(name).filter((row) => row[name] === bar).length;
@@ -75,12 +75,13 @@ export default function UseCrossFilterBasic() {
                       })
                     }
                   >
-                    <span className="w-14 text-start">{bar}</span>
-                    <span
-                      aria-hidden="true"
-                      className="h-3 rounded-sm bg-primary"
-                      style={{ width: `${many * 1.5}rem` }}
-                    />
+                    <span className="w-14 shrink-0 text-start">{bar}</span>
+                    <span aria-hidden="true" className="flex min-w-0 flex-1">
+                      <span
+                        className="h-3 rounded-sm bg-primary forced-colors:bg-[CanvasText]"
+                        style={{ width: `${(many / total) * 100}%` }}
+                      />
+                    </span>
                     <span className="text-muted-foreground">{many}</span>
                   </Button>
                 );
