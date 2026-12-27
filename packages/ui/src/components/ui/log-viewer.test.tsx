@@ -846,6 +846,29 @@ describe("while lines come and go", () => {
     expect(paused()).toBe(true);
   });
 
+  it("knows a finger's scrolling, and lets go of it when the browser takes over", async () => {
+    vi.useFakeTimers();
+    render(view(three));
+    const scroll = (top: number, height: number) => {
+      sizes(box(), top);
+      Object.defineProperty(box(), "scrollHeight", { configurable: true, value: height });
+      fireEvent.scroll(box());
+    };
+    scroll(800, 1000);
+    // The browser takes the finger for scrolling, and sends no pointerup.
+    fireEvent.pointerDown(box());
+    fireEvent.pointerCancel(box());
+    await passTime(2000);
+    scroll(810, 1100);
+    expect(paused()).toBe(false);
+    fireEvent.touchMove(box());
+    scroll(700, 1200);
+    expect(paused()).toBe(true);
+    // The box goes to the end itself, and the browser doesn't go there as well.
+    expect(fireEvent.keyDown(box(), { key: "End" })).toBe(false);
+    expect(paused()).toBe(false);
+  });
+
   it("stays at a hit near the end, and doesn't take going there for the reader's scrolling", () => {
     render(view(three, { defaultFollow: false }));
     sizes(box(), 100);
