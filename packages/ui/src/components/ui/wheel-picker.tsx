@@ -372,9 +372,14 @@ function Column<Value extends WheelPickerValue>(
     if (roll.asked && open >= 0 && items[at]) setValue(items[at].value);
   });
 
-  /** Browsers say it a moment later. By then the next key may have sent it on to another row. */
+  /**
+   * Browsers say it a moment later. By then the next key may have sent it on to another row. Under a held
+   * key Safari says it of the roll before when the next one is more than halfway, so near isn't there yet.
+   */
   const onScrollEnd = useStableCallback(() => {
-    if (roll.target === null || roll.target === placeNow()) settle();
+    const { target } = roll;
+    const top = box.current?.scrollTop ?? 0;
+    if (target === null || Math.abs(top - target * rowHeight()) < 1) settle();
   });
 
   /**
