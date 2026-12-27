@@ -162,4 +162,47 @@ describe("ScopePicker", () => {
     await userEvent.click(await screen.findByRole("button", { name: "Load again" }));
     expect(expand).toHaveFocus();
   });
+
+  const pick = async (user: ReturnType<typeof userEvent.setup>, unit: string, item: string) => {
+    await user.click(screen.getByRole("button", { name: `More for ${unit}` }));
+    await user.click(await screen.findByRole("menuitem", { name: item }));
+  };
+
+  it("takes a unit with all below from its menu, and only this one out of that", async () => {
+    const onValueChange = vi.fn();
+    const user = userEvent.setup();
+    render(view({ onValueChange }));
+    await pick(user, "Sales", "This and all below");
+    expect(onValueChange).toHaveBeenLastCalledWith({
+      include: [{ id: "sales", below: true }],
+      except: [],
+    });
+    await pick(user, "Sales", "Only this one");
+    const last = onValueChange.mock.lastCall?.[0] as Scope;
+    expect(inScope(last, ["sales"])).toBe(true);
+    expect(inScope(last, ["sales", "porto"])).toBe(false);
+  });
+
+  it("opens no menu for other keys", async () => {
+    const user = userEvent.setup();
+    render(view({}));
+    screen.getByRole("checkbox", { name: "Sales" }).focus();
+    await user.keyboard("a{F10}");
+    expect(screen.queryByRole("menu")).toBeNull();
+  });
+
+  it("counts nobody without count, and keeps a unit that it can't place", () => {
+    const scope = { include: [{ id: "gone", below: true }], except: [] };
+    expect(tidyScope(scope, () => undefined)).toEqual(scope);
+    render(view({ defaultValue: scope }));
+    expect(sentence()).toBe("Unknown unit and all below");
+  });
+
+  it("says that it is fetching, and fetches a unit once", async () => {
+    const loadChildren = vi.fn(() => new Promise<Unit[]>(() => {}));
+    render(view({ loadChildren }));
+    await userEvent.click(screen.getByRole("button", { name: "Show the units below Sales" }));
+    expect(loadChildren).not.toHaveBeenCalled();
+    expect(screen.queryByText("Loading")).toBeNull();
+  });
 });

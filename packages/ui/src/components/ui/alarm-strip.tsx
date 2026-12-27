@@ -11,6 +11,7 @@ import { type ForwardedRef, forwardRef, useEffect, useRef, useState } from "reac
 import { useAnnounce } from "../../hooks/use-announce.js";
 import { useAsyncAction } from "../../hooks/use-async-action.js";
 import { useFocusHandover } from "../../hooks/use-focus-handover.js";
+import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { useNow } from "../../hooks/use-now.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
@@ -152,7 +153,7 @@ export const AlarmStrip = forwardRef<HTMLElement, AlarmStripProps>(function Alar
   forwardedRef,
 ) {
   const say = { ...defaults, ...labels };
-  const count = new Intl.NumberFormat(locale);
+  const count = new Intl.NumberFormat(useFormatLocale(locale));
   const root = useRef<HTMLElement>(null);
   const ref = useMergedRefs(root, forwardedRef);
   const clock = useNow({ every: "second", now });

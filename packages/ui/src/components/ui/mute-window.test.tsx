@@ -1,7 +1,8 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { createRef } from "react";
+import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { passTime } from "../../../test/pass-time.js";
 import { MuteStrip, MuteWindowDialog, type MuteWindowDialogOwnProps } from "./mute-window.js";
@@ -106,5 +107,103 @@ describe("MuteWindow", () => {
     await act(async () => screen.getByRole("button", { name: "End" }).focus());
     await passTime(61_000, 1000);
     expect(document.activeElement).toHaveAttribute("data-slot", "mute-strip-after");
+  });
+
+  it("hydrates for a German reader without a mismatch, and then writes as they do", async () => {
+    vi.useRealTimers();
+    const html = renderToString(<MuteStrip from={start} to={start + 3_600_000} now={start} />);
+    expect(html).toContain("11:00 AM");
+    const container = document.createElement("div");
+    container.innerHTML = html;
+    document.body.append(container);
+    onTestFinished(() => container.remove());
+    // What is asked without a language comes out German, as in that reader's browser.
+    const Original = Intl.DateTimeFormat;
+    class German extends Original {
+      constructor(locales?: Intl.LocalesArgument, options?: Intl.DateTimeFormatOptions) {
+        super(locales ?? "de-DE", options);
+      }
+    }
+    vi.spyOn(Intl, "DateTimeFormat").mockImplementation(German);
+    const onRecoverableError = vi.fn();
+    await act(async () => {
+      hydrateRoot(container, <MuteStrip from={start} to={start + 3_600_000} now={start} />, {
+        onRecoverableError,
+      });
+    });
+    expect(onRecoverableError).not.toHaveBeenCalled();
+    await act(async () => {});
+    expect(container.textContent).not.toMatch(/ [AP]M/);
+    vi.restoreAllMocks();
+  });
+
+  it("shows who and why, and offers only what it was given to do", async () => {
+    const onExtend = vi.fn().mockRejectedValue(new Error("Not allowed"));
+    const { container, rerender } = render(<MuteStrip from={start} to={start + 3_600_000} />);
+    const strip = () => container.querySelector("[data-slot=mute-strip]");
+    expect(screen.queryByRole("button")).toBeNull();
+    expect(strip()).not.toHaveTextContent(",");
+    expect(container.querySelector("[data-slot=mute-strip-reason]")).toBeNull();
+    expect(container.querySelector("[data-slot=mute-strip-soon]")).toBeNull();
+    expect(container.querySelector("[data-slot=mute-strip-failed]")).toBeNull();
+    rerender(
+      <MuteStrip from={start} to={start + 3_600_000} by="Ana" reason="Works" onExtend={onExtend} />,
+    );
+    expect(strip()).toHaveTextContent(", Ana");
+    expect(strip()).toHaveTextContent("Works");
+    await act(async () => fireEvent.click(screen.getByRole("button", { name: "30 min longer" })));
+    expect(onExtend).toHaveBeenCalledWith(30);
+    expect(screen.getByRole("alert")).toHaveTextContent("Not allowed");
+  });
+
+  it("refuses a start and an end that are gone", async () => {
+    const onMute = vi.fn();
+    render(
+      view({
+        onMute,
+        defaultValue: {
+          from: start - 7_200_000,
+          to: start - 3_600_000,
+          reason: "x",
+          exceptCritical: true,
+        },
+      }),
+    );
+    await press("Mute");
+    expect(screen.getByRole("alert")).toHaveTextContent("still to come");
+    expect(onMute).not.toHaveBeenCalled();
+  });
+
+  it("stays while it mutes, and a late answer does not close what was opened again", async () => {
+    let done = () => {};
+    const onMute = () =>
+      new Promise<void>((resolve) => {
+        done = resolve;
+      });
+    const { rerender } = render(view({ onMute, open: true }));
+    why("x");
+    await press("Mute");
+    fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
+    await passTime(500);
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    rerender(view({ onMute, open: false }));
+    await passTime(1000);
+    const onOpenChange = vi.fn();
+    rerender(view({ onMute, open: true, onOpenChange }));
+    await passTime(1000);
+    await act(async () => done());
+    expect(onOpenChange).not.toHaveBeenCalled();
+  });
+
+  it("opens from its button, and asks for no preview that nobody gives", async () => {
+    render(
+      <MuteWindowDialog scope="x" onMute={() => {}}>
+        <button type="button">Quiet</button>
+      </MuteWindowDialog>,
+    );
+    await press("Quiet");
+    await passTime(1000);
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(document.querySelector("[data-slot=mute-window-preview]")).toBeNull();
   });
 });

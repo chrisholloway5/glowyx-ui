@@ -1,7 +1,8 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { createRef } from "react";
+import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { passTime } from "../../../test/pass-time.js";
 import { type QueueState, QueueStatus, type QueueStatusOwnProps } from "./queue-status.js";
@@ -96,5 +97,45 @@ describe("QueueStatus", () => {
     screen.getAllByRole("button")[1]?.focus();
     rerender(view([queue("a")], props));
     expect(screen.getByRole("button")).toHaveFocus();
+  });
+
+  it("hydrates for a German reader without a mismatch, and then writes as they do", async () => {
+    vi.useRealTimers();
+    const html = renderToString(<QueueStatus queues={[queue("a", { waiting: 1840 })]} />);
+    expect(html).toContain("1,840 waiting");
+    const container = document.createElement("div");
+    container.innerHTML = html;
+    document.body.append(container);
+    onTestFinished(() => container.remove());
+    // What is asked without a language comes out German, as in that reader's browser.
+    const Original = Intl.NumberFormat;
+    class German extends Original {
+      constructor(locales?: Intl.LocalesArgument, options?: Intl.NumberFormatOptions) {
+        super(locales ?? "de-DE", options);
+      }
+    }
+    vi.spyOn(Intl, "NumberFormat").mockImplementation(German);
+    const onRecoverableError = vi.fn();
+    await act(async () => {
+      hydrateRoot(container, <QueueStatus queues={[queue("a", { waiting: 1840 })]} />, {
+        onRecoverableError,
+      });
+    });
+    expect(onRecoverableError).not.toHaveBeenCalled();
+    await act(async () => {});
+    expect(container).toHaveTextContent("1.840 waiting");
+    vi.restoreAllMocks();
+  });
+
+  it("sorts anew after ten seconds, and tells which row was pressed", async () => {
+    const onQueueClick = vi.fn();
+    const { rerender } = render(view([queue("a", late), queue("b")], { onQueueClick }));
+    await act(async () => {});
+    rerender(view([queue("a"), queue("b", late)], { onQueueClick }));
+    expect(names()).toEqual(["Queue a", "Queue b"]);
+    await passTime(11_000, 1000);
+    expect(names()).toEqual(["Queue b", "Queue a"]);
+    fireEvent.click(screen.getAllByRole("button")[0] as Element);
+    expect(onQueueClick).toHaveBeenCalledWith("b");
   });
 });

@@ -1,8 +1,9 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef, useState } from "react";
+import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import {
   EscalationPolicy,
@@ -99,5 +100,56 @@ describe("EscalationPolicy", () => {
     await user.click(screen.getByRole("button", { name: "Edit step 2" }));
     await user.click(screen.getByRole("button", { name: "Take out Ben" }));
     expect(screen.getByRole("spinbutton")).toHaveFocus();
+  });
+
+  it("hydrates for a German reader without a mismatch, and then writes as they do", async () => {
+    vi.useRealTimers();
+    const html = renderToString(
+      <EscalationPolicy steps={[{ id: "1", after: 1840, targets: [ana], ways: ["call"] }]} />,
+    );
+    expect(html).toContain("After 1,840 min");
+    const container = document.createElement("div");
+    container.innerHTML = html;
+    document.body.append(container);
+    onTestFinished(() => container.remove());
+    // What is asked without a language comes out German, as in that reader's browser.
+    const Original = Intl.NumberFormat;
+    class German extends Original {
+      constructor(locales?: Intl.LocalesArgument, options?: Intl.NumberFormatOptions) {
+        super(locales ?? "de-DE", options);
+      }
+    }
+    vi.spyOn(Intl, "NumberFormat").mockImplementation(German);
+    const onRecoverableError = vi.fn();
+    await act(async () => {
+      hydrateRoot(
+        container,
+        <EscalationPolicy steps={[{ id: "1", after: 1840, targets: [ana], ways: ["call"] }]} />,
+        { onRecoverableError },
+      );
+    });
+    expect(onRecoverableError).not.toHaveBeenCalled();
+    await act(async () => {});
+    expect(container).toHaveTextContent("After 1.840 min");
+    vi.restoreAllMocks();
+  });
+
+  it("tests a step on oneself and says why that failed", async () => {
+    const onTest = vi.fn().mockRejectedValue(new Error("No telephone"));
+    const user = userEvent.setup();
+    const { container } = render(<Held onTest={onTest} />);
+    expect(container.querySelector("[data-slot=escalation-policy-failed]")).toBeNull();
+    await user.click(screen.getByRole("button", { name: "Edit step 1" }));
+    await user.click(screen.getAllByRole("button", { name: "Test on me" })[0] as Element);
+    expect(onTest).toHaveBeenCalledWith(steps[0]);
+    expect(await screen.findByRole("alert")).toHaveTextContent("No telephone");
+  });
+
+  it("offers nothing to change when it is read only, and no time without a next step", () => {
+    const active = { step: "2", since: "2026-05-04T10:00:00Z" };
+    const { container } = render(<Held readOnly active={active} />);
+    expect(screen.queryByRole("button")).toBeNull();
+    expect(container).not.toHaveTextContent("Next in");
+    expect(screen.getAllByRole("listitem")[1]).toHaveTextContent("Now.");
   });
 });

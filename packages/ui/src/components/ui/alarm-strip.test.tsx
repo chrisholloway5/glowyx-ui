@@ -1,8 +1,9 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef } from "react";
+import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { passTime } from "../../../test/pass-time.js";
 import { type Alarm, AlarmStrip, type AlarmStripOwnProps, orderAlarms } from "./alarm-strip.js";
@@ -110,5 +111,81 @@ describe("AlarmStrip", () => {
     expect(screen.getByText("Pump 1 is fine again")).toBeInTheDocument();
     await passTime(11_000, 1000);
     expect(screen.queryByText("Pump 1 is fine again")).toBeNull();
+  });
+
+  it("hydrates for a German reader without a mismatch, and then writes as they do", async () => {
+    vi.useRealTimers();
+    const html = renderToString(
+      <AlarmStrip alarms={Array.from({ length: 1001 }, (_, i) => alarm(String(i)))} />,
+    );
+    expect(html).toContain("and 1,000 more");
+    const container = document.createElement("div");
+    container.innerHTML = html;
+    document.body.append(container);
+    onTestFinished(() => container.remove());
+    // What is asked without a language comes out German, as in that reader's browser.
+    const Original = Intl.NumberFormat;
+    class German extends Original {
+      constructor(locales?: Intl.LocalesArgument, options?: Intl.NumberFormatOptions) {
+        super(locales ?? "de-DE", options);
+      }
+    }
+    vi.spyOn(Intl, "NumberFormat").mockImplementation(German);
+    const onRecoverableError = vi.fn();
+    await act(async () => {
+      hydrateRoot(
+        container,
+        <AlarmStrip alarms={Array.from({ length: 1001 }, (_, i) => alarm(String(i)))} />,
+        { onRecoverableError },
+      );
+    });
+    expect(onRecoverableError).not.toHaveBeenCalled();
+    await act(async () => {});
+    expect(container).toHaveTextContent("and 1.000 more");
+    vi.restoreAllMocks();
+  });
+
+  it("says nothing is on only when asked to", () => {
+    const { rerender } = render(view([]));
+    expect(screen.queryByText("No alarms")).toBeNull();
+    rerender(view([], { showCalm: true }));
+    expect(screen.getByText("No alarms")).toBeInTheDocument();
+  });
+
+  it("names the source, and says when its news are old", () => {
+    const { container, rerender } = render(view([alarm("1", { source: "Hall 2" })]));
+    expect(container).toHaveTextContent("Hall 2 · ");
+    expect(container).not.toHaveTextContent("No news");
+    rerender(view([alarm("1")], { updatedAt: "2000-01-01T00:00:00Z" }));
+    expect(container).not.toHaveTextContent("Hall 2");
+    expect(container).toHaveTextContent("No news for");
+  });
+
+  it("says why Seen did not work", async () => {
+    render(view([alarm("1")], { onSeen: () => Promise.reject(new Error("Offline")) }));
+    expect(screen.queryByRole("alert", { name: "Offline" })).toBeNull();
+    await userEvent.click(screen.getByRole("button", { name: "Seen" }));
+    expect(await screen.findByText("Offline")).toBeInTheDocument();
+  });
+
+  it("opens in the page without following the link when nobody is to open it", () => {
+    const onOpen = vi.fn();
+    render(view([alarm("1", { href: "#pump" })], { onOpen }));
+    expect(fireEvent.click(screen.getByRole("link", { name: "Pump 1" }))).toBe(true);
+    expect(onOpen).toHaveBeenCalledWith("1");
+  });
+
+  it("says that one is fine again, and counts its comings", async () => {
+    vi.useFakeTimers({ now: new Date("2026-05-04T10:05:00Z") });
+    const ended = alarm("1", { endedAt: "2026-05-04T10:05:00Z" });
+    const { container, rerender } = render(view([alarm("1")]));
+    rerender(view([alarm("1")]));
+    expect(container).not.toHaveTextContent("times in 10 min");
+    rerender(view([ended]));
+    await passTime(300);
+    expect(screen.getByRole("status")).toHaveTextContent("Pump 1 is fine again");
+    rerender(view([alarm("1")]));
+    await passTime(1000);
+    expect(container).toHaveTextContent("2 times in 10 min");
   });
 });

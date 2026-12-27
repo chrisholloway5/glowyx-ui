@@ -14,8 +14,10 @@ import {
 } from "react";
 import { useAnnounce } from "../../hooks/use-announce.js";
 import { useControllableState } from "../../hooks/use-controllable-state.js";
+import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
+import { scopePickerWords } from "../../lib/scope-picker-words.js";
 import { Button } from "./button.js";
 import { Checkbox } from "./checkbox.js";
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "./menu.js";
@@ -132,23 +134,6 @@ export interface ScopePickerOwnProps<Node> {
 export type ScopePickerProps<Node = unknown> = ScopePickerOwnProps<Node> &
   Omit<PartProps<"div">, keyof ScopePickerOwnProps<Node> | "children">;
 
-const named = ({ name, below }: { name: string; below: boolean }) =>
-  below ? `${name} and all below` : name;
-
-const defaults: ScopePickerLabels = {
-  sentence: (include, except, count) =>
-    `${include.map(named).join(", ")}${except.length ? `, except ${except.map(({ name }) => name).join(", ")}` : ""}${count ? `: ${count}` : ""}`,
-  none: "No unit chosen",
-  unknown: "Unknown unit",
-  expand: (name) => `Show the units below ${name}`,
-  more: (name) => `More for ${name}`,
-  only: "Only this one",
-  all: "This and all below",
-  takeOut: "Take out",
-  loading: "Loading",
-  retry: "Load again",
-};
-
 const empty: Scope = { include: [], except: [] };
 const without = (list: readonly ScopeEntry[], ids: ReadonlySet<string>) =>
   list.filter(({ id }) => !ids.has(id));
@@ -255,7 +240,7 @@ function Unit({ tree, node, above }: { tree: Tree; node: unknown; above: readonl
             />
           </Button>
         ) : (
-          <span data-slot="scope-picker-gap" aria-hidden="true" className="size-6" />
+          <span data-slot="scope-picker-gap" className="size-6" />
         )}
         <label
           data-slot="scope-picker-choice"
@@ -348,14 +333,14 @@ const Picker = forwardRef<HTMLElement, ScopePickerProps>(function ScopePicker(
     required = false,
     disabled = false,
     readOnly = false,
-    locale,
+    locale: given,
     labels,
     className,
     ...props
   },
   ref,
 ) {
-  const say = { ...defaults, ...labels };
+  const say = { ...scopePickerWords, ...labels };
   const id = useId();
   const [scope, setScope] = useControllableState<Scope, never[]>({
     value,
@@ -394,6 +379,7 @@ const Picker = forwardRef<HTMLElement, ScopePickerProps>(function ScopePicker(
   const posted = JSON.stringify(scope);
   const [counted, setCounted] = useState<{ of: string; count: number } | null>(null);
   const { announce, region } = useAnnounce({ delay: 600 });
+  const locale = useFormatLocale(given);
   const label = (n: number) =>
     countLabel?.(n) ?? `${new Intl.NumberFormat(locale).format(n)} people`;
   const ask = useStableCallback(async (signal: AbortSignal) => {

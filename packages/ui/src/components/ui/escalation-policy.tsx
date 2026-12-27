@@ -5,6 +5,7 @@ import { TriangleAlertIcon } from "lucide-react";
 import { type ForwardedRef, forwardRef, type ReactNode, useEffect, useRef, useState } from "react";
 import { useAsyncAction } from "../../hooks/use-async-action.js";
 import { useFocusHandover } from "../../hooks/use-focus-handover.js";
+import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { useNow } from "../../hooks/use-now.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
@@ -164,7 +165,7 @@ export const EscalationPolicy = forwardRef<HTMLElement, EscalationPolicyProps>(
       onTest,
       readOnly = false,
       size = "md",
-      locale,
+      locale: given,
       now,
       labels,
       className,
@@ -173,6 +174,7 @@ export const EscalationPolicy = forwardRef<HTMLElement, EscalationPolicyProps>(
     forwardedRef,
   ) {
     const say = { ...defaults, ...labels };
+    const locale = useFormatLocale(given);
     const count = new Intl.NumberFormat(locale);
     const list = new Intl.ListFormat(locale);
     const root = useRef<HTMLElement>(null);

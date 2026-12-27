@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { forwardRef, useRef, useState } from "react";
 import { useFocusHandover } from "../../hooks/use-focus-handover.js";
+import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { useNow } from "../../hooks/use-now.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
@@ -146,7 +147,7 @@ export const QueueStatus = forwardRef<HTMLElement, QueueStatusProps>(function Qu
   ref,
 ) {
   const say = { ...defaults, ...labels };
-  const count = new Intl.NumberFormat(locale);
+  const count = new Intl.NumberFormat(useFormatLocale(locale));
   const root = useRef<HTMLElement>(null);
   const merged = useMergedRefs(root, ref);
   useFocusHandover(

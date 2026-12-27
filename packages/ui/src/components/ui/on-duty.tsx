@@ -3,6 +3,7 @@
 import { cn } from "cn";
 import { PhoneIcon, SendIcon, TriangleAlertIcon } from "lucide-react";
 import { forwardRef, useEffect, useRef, useState } from "react";
+import { useDateSettings } from "../../hooks/use-date-settings.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { useNow } from "../../hooks/use-now.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
@@ -116,8 +117,8 @@ export const OnDuty = forwardRef<HTMLElement, OnDutyProps>(function OnDuty(
     size = "md",
     updatedAt,
     staleAfter = 120_000,
-    locale,
-    timeZone,
+    locale: givenLocale,
+    timeZone: givenZone,
     now,
     labels,
     className,
@@ -126,6 +127,7 @@ export const OnDuty = forwardRef<HTMLElement, OnDutyProps>(function OnDuty(
   ref,
 ) {
   const say = { ...defaults, ...labels };
+  const { locale, timeZone } = useDateSettings({ locale: givenLocale, timeZone: givenZone });
   const clock = useNow({ every: "minute", now });
   // Standing in can take the button away, and the dialog then has nowhere to give the focus back.
   const root = useRef<HTMLElement>(null);
@@ -141,7 +143,7 @@ export const OnDuty = forwardRef<HTMLElement, OnDutyProps>(function OnDuty(
   });
   // The reader's zone is only known in the browser.
   const [here, setHere] = useState<string | null>(null);
-  useEffect(() => setHere(Intl.DateTimeFormat().resolvedOptions().timeZone), []);
+  useEffect(() => setHere(new Intl.DateTimeFormat().resolvedOptions().timeZone), []);
 
   const time = (value: string | number | Date | undefined) => {
     if (value === undefined) return null;

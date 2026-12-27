@@ -17,6 +17,8 @@ import {
 import { useAnnounce } from "../../hooks/use-announce.js";
 import { useAsyncAction } from "../../hooks/use-async-action.js";
 import { useControllableState } from "../../hooks/use-controllable-state.js";
+import { useDateSettings } from "../../hooks/use-date-settings.js";
+import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import { useNow } from "../../hooks/use-now.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
@@ -143,7 +145,7 @@ function Form({
   close,
 }: FormProps) {
   const say = { ...muteWindowWords, ...labels };
-  const count = new Intl.NumberFormat(locale);
+  const count = new Intl.NumberFormat(useFormatLocale(locale));
   const id = useId();
   const clock = () => (now === undefined ? Date.now() : new Date(now).getTime());
   const start = value ?? defaultValue;
@@ -190,6 +192,14 @@ function Form({
     };
   }, [asks, minutes, from, except, look]);
 
+  // The form of a dialog that was closed meanwhile.
+  const gone = useRef(false);
+  useEffect(() => {
+    gone.current = false;
+    return () => {
+      gone.current = true;
+    };
+  }, []);
   const action = useAsyncAction(async (_, next: MuteValue) => {
     onBusy(true);
     try {
@@ -197,7 +207,7 @@ function Form({
     } finally {
       onBusy(false);
     }
-    close();
+    if (!gone.current) close();
   });
 
   function submit(event: FormEvent) {
@@ -410,10 +420,24 @@ export type MuteStripProps = MuteStripOwnProps &
 
 /** A window that runs or is planned, with End and more time. Once it has ended it is gone. */
 export const MuteStrip = forwardRef<HTMLElement, MuteStripProps>(function MuteStrip(
-  { from, to, by, reason, onEnd, onExtend, locale, timeZone, now, labels, className, ...props },
+  {
+    from,
+    to,
+    by,
+    reason,
+    onEnd,
+    onExtend,
+    locale: givenLocale,
+    timeZone: givenZone,
+    now,
+    labels,
+    className,
+    ...props
+  },
   ref,
 ) {
   const say = { ...muteStripWords, ...labels };
+  const { locale, timeZone } = useDateSettings({ locale: givenLocale, timeZone: givenZone });
   const clock = useNow({ every: "second", now });
   const begin = new Date(from).getTime();
   const end = new Date(to).getTime();

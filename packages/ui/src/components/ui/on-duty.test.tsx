@@ -1,8 +1,9 @@
 import { act, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef, useState } from "react";
+import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { passTime } from "../../../test/pass-time.js";
 import { type Duty, OnDuty, type OnDutyOwnProps } from "./on-duty.js";
@@ -92,5 +93,56 @@ describe("OnDuty", () => {
     await user.click(screen.getByRole("button", { name: /^Stand in for/ }));
     await user.click(screen.getByRole("button", { name: /^Stand in for Ana/ }));
     await waitFor(() => expect(container.firstElementChild).toHaveFocus());
+  });
+
+  it("hydrates for a German reader without a mismatch, and then writes as they do", async () => {
+    vi.useRealTimers();
+    const html = renderToString(<OnDuty duty={duty} now="2026-05-04T12:00:00Z" />);
+    expect(html).toContain("10:00 PM");
+    const container = document.createElement("div");
+    container.innerHTML = html;
+    document.body.append(container);
+    onTestFinished(() => container.remove());
+    // What is asked without a language comes out German, as in that reader's browser.
+    const Original = Intl.DateTimeFormat;
+    class German extends Original {
+      constructor(locales?: Intl.LocalesArgument, options?: Intl.DateTimeFormatOptions) {
+        super(locales ?? "de-DE", options);
+      }
+    }
+    vi.spyOn(Intl, "DateTimeFormat").mockImplementation(German);
+    const onRecoverableError = vi.fn();
+    await act(async () => {
+      hydrateRoot(container, <OnDuty duty={duty} now="2026-05-04T12:00:00Z" />, {
+        onRecoverableError,
+      });
+    });
+    expect(onRecoverableError).not.toHaveBeenCalled();
+    await act(async () => {});
+    expect(container.textContent).not.toMatch(/ [AP]M/);
+    vi.restoreAllMocks();
+  });
+
+  it("shows the picture, the role, whom they stand in for and where to write", () => {
+    const now = {
+      ...ana,
+      src: "ana.png",
+      role: "Nurse",
+      standsInFor: "Ben",
+      href: "mailto:a@example.com",
+    };
+    const { container, rerender } = render(view({ duty: { ...duty, now } }));
+    expect(screen.getByText("Nurse")).toBeInTheDocument();
+    expect(screen.getByText("Stands in for Ben")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Write to Ana Silva" })).toBeInTheDocument();
+    rerender(view({ duty: { label: "Night desk", now: ana } }));
+    expect(container).not.toHaveTextContent("Stands in");
+    expect(screen.queryByRole("link", { name: /^Write/ })).toBeNull();
+    expect(sentence()).toBe("On duty: Ana Silva");
+  });
+
+  it("takes no focus that it was not asked to keep", () => {
+    render(view({ self: "a", onStandIn: () => {} }));
+    expect(document.body).toHaveFocus();
   });
 });
