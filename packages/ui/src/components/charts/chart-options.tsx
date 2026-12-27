@@ -13,6 +13,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { useFocusHandover } from "../../hooks/use-focus-handover.js";
 import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { Button } from "../ui/button.js";
@@ -111,6 +112,7 @@ function Control({
   const name = `${id}name`;
   const choices = option.choices ?? [];
   const reasons = [...new Set(choices.flatMap((choice) => choice.disabled ?? []))];
+  const Name = option.kind === "toggle" ? "label" : "span";
   const segments = option.kind === "view" || (option.kind === "choice" && choices.length <= 3);
   const shown = (choice: ChartOptionChoice) => (
     <>
@@ -132,11 +134,17 @@ function Control({
       data-option={option.id}
       className="flex min-w-0 flex-wrap items-center gap-1.5"
     >
-      <span id={name} data-slot="chart-options-name" className="text-muted-foreground">
+      <Name
+        id={name}
+        htmlFor={option.kind === "toggle" ? `${id}switch` : undefined}
+        data-slot="chart-options-name"
+        className="text-muted-foreground"
+      >
         <bdi data-slot="chart-options-name-text">{option.label}</bdi>
-      </span>
+      </Name>
       {option.kind === "toggle" ? (
         <Switch
+          id={`${id}switch`}
           aria-labelledby={name}
           checked={value === true}
           disabled={disabled}
@@ -171,7 +179,7 @@ function Control({
             if (next !== null) onChange(next);
           }}
         >
-          <SelectTrigger size={size} aria-labelledby={name}>
+          <SelectTrigger size={size} aria-labelledby={name} className="w-auto">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -217,19 +225,31 @@ function Control({
   );
 }
 
-/** Gives the focus back to the row when what holds it goes with the popup. */
-function Held({ back, children }: { back: RefObject<HTMLElement | null>; children: ReactNode }) {
+/** What the popup holds. The focus stays in the popup when only its control goes, else it goes back to the row. */
+function Held({
+  back,
+  ids,
+  children,
+}: {
+  back: RefObject<HTMLElement | null>;
+  ids: string;
+  children: ReactNode;
+}) {
   const box = useRef<HTMLDivElement>(null);
-  useBrowserLayoutEffect(() => {
-    const element = box.current;
-    return () => {
-      if (!element?.contains(element.ownerDocument.activeElement)) return;
+  useFocusHandover(box, ids, () =>
+    box.current?.closest<HTMLElement>('[data-slot="popover-content"]'),
+  );
+  useBrowserLayoutEffect(
+    () => () => {
+      // Perhaps in the open list of a select, which stands outside of the popup.
+      const focused = document.activeElement;
       queueMicrotask(() => {
         const { activeElement, body } = document;
-        if (activeElement === body) back.current?.focus();
+        if (activeElement === body && !focused?.isConnected) back.current?.focus();
       });
-    };
-  }, [back]);
+    },
+    [back],
+  );
   return (
     <div ref={box} data-slot="chart-options-folded" className="flex flex-col items-start gap-3">
       {children}
@@ -264,7 +284,9 @@ const Options = forwardRef<HTMLElement, ChartOptionsProps>(function ChartOptions
   const changed = options.filter((option) => current[option.id] !== normal[option.id]).length;
   const written = new Intl.NumberFormat(locale).format(changed);
   const root = useRef<HTMLDivElement | null>(null);
-  const set = (next: ChartOptionsValue, id: string | null) => {
+  const set = (changes: ChartOptionsValue, id: string | null) => {
+    // With the values of options that aren't offered just now.
+    const next = { ...(value ?? kept), ...current, ...changes };
     if (value === undefined) setKept(next);
     onValueChange?.(next, { id });
   };
@@ -287,7 +309,7 @@ const Options = forwardRef<HTMLElement, ChartOptionsProps>(function ChartOptions
         size={size}
         disabled={disabled}
         onChange={(next) => {
-          if (next !== current[option.id]) set({ ...current, [option.id]: next }, option.id);
+          if (next !== current[option.id]) set({ [option.id]: next }, option.id);
         }}
       />
     );
@@ -317,7 +339,7 @@ const Options = forwardRef<HTMLElement, ChartOptionsProps>(function ChartOptions
                 </span>
               </PopoverTrigger>
               <PopoverContent align="end" aria-label={words.group(label)}>
-                <Held back={root}>
+                <Held back={root} ids={hidden.map((option) => option.id).join()}>
                   {hidden.map((option) => (
                     <div key={option.id} data-slot="chart-options-row">
                       {control(option)}

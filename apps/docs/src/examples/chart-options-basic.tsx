@@ -40,6 +40,7 @@ export default function ChartOptionsBasic() {
     data: rows,
     index: "day" as const,
     series,
+    indexScale: "time" as const,
     label: "Sales by day",
     size: "sm" as const,
   };

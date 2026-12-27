@@ -74,3 +74,33 @@ test.describe("on a touch screen", () => {
     expect(await range(page)).toEqual([60, 80]);
   });
 });
+
+test("a narrow window has a place to grasp between its ends, and moves by it", async ({ page }) => {
+  await open(page);
+  await page.getByRole("button", { name: "Narrow" }).click();
+  await expect.poll(() => range(page)).toEqual([49, 51]);
+  const all = await box(page, track);
+  const body = await box(page, '[data-slot="chart-brush-body"]');
+  expect(body.width).toBeGreaterThanOrEqual(23.9);
+  const [x, y] = [body.x + body.width / 2, body.y + body.height / 2];
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + 0.2 * all.width, y, { steps: 5 });
+  await page.mouse.up();
+  await expect.poll(() => range(page)).toEqual([69, 71]);
+});
+
+test("a press on an end gives it the focus, and the keys go on from there", async ({ page }) => {
+  await open(page);
+  const end = await box(page, handle(1));
+  const all = await box(page, track);
+  const [x, y] = [end.x + end.width / 2, end.y + end.height / 2];
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + 0.1 * all.width, y, { steps: 5 });
+  await page.mouse.up();
+  await expect.poll(() => range(page)).toEqual([40, 70]);
+  await expect(page.getByRole("slider", { name: "End" })).toBeFocused();
+  await page.keyboard.press("ArrowLeft");
+  await expect.poll(() => range(page)).toEqual([40, 69]);
+});

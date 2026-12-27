@@ -21,7 +21,8 @@ const ownProps: PropDocs<ChartOptionsOwnProps> = {
   },
   onValueChange: {
     type: "(value, { id }) => void",
-    description: 'Every value, and the id that changed, or null after "Back to normal".',
+    description:
+      'Every value, also of an option that isn\'t offered just now, and the id that changed, or null after "Back to normal".',
   },
   defaults: {
     type: "Record<string, string | boolean>",

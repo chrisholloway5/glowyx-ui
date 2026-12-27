@@ -1,5 +1,5 @@
 // The row at a width that a button can change.
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { ChartOptions } from "../../src/components/charts/chart-options.js";
 
@@ -19,6 +19,12 @@ const options = [
 
 function App() {
   const [width, setWidth] = useState(600);
+  // A test sets a width while a popup is open and the button out of reach.
+  useEffect(() => {
+    const take = (event: Event) => setWidth((event as CustomEvent<number>).detail);
+    addEventListener("width", take);
+    return () => removeEventListener("width", take);
+  }, []);
   return (
     <main style={{ padding: 16 }}>
       <div style={{ width }}>

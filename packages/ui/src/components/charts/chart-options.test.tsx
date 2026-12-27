@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef, type Ref } from "react";
 import { renderToString } from "react-dom/server";
@@ -165,6 +165,33 @@ describe("ChartOptions", () => {
     expect(document.activeElement).toBe(reset());
   });
 
+  it("turns a toggle by its name too", () => {
+    render(bar());
+    fireEvent.click(screen.getByText("Compare"));
+    expect(change.mock.lastCall?.[0]).toMatchObject({ compare: true });
+    expect(change).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps the values of options that it doesn't offer just now", () => {
+    render(bar({ value: { by: "day", region: "eu" }, defaults: {} }));
+    fireEvent.click(radio("Week"));
+    const next = { period: "7d", by: "week", compare: false, view: "bars", region: "eu" };
+    expect(change).toHaveBeenLastCalledWith(next, { id: "by" });
+    expect(screen.queryByText(/region/)).toBeNull();
+  });
+
+  it("keeps its own values while an option is away", () => {
+    const { rerender } = render(bar());
+    fireEvent.click(radio("Table"));
+    rerender(bar({ options: options.slice(0, 3) }));
+    fireEvent.click(radio("Week"));
+    rerender(bar());
+    expect(radio("Table")).toBeChecked();
+    expect(radio("Week")).toBeChecked();
+    fireEvent.click(reset());
+    expect(radio("Bars")).toBeChecked();
+  });
+
   it("is held by its owner, and begins with defaultValue", () => {
     const { rerender } = render(bar({ value: { by: "day" } }));
     fireEvent.click(radio("Week"));
@@ -214,6 +241,32 @@ describe("ChartOptions", () => {
     await act(() => Promise.resolve());
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(document.activeElement).not.toBe(document.body);
+    expect(root().contains(document.activeElement)).toBe(true);
+  });
+
+  it("keeps the focus in the open popup when only what had it goes back to the row", async () => {
+    render(bar());
+    await narrow(200);
+    expect(hidden()).toEqual(["by", "compare", "view", "reset"]);
+    await userEvent.click(screen.getByRole("button", { name: "Options" }));
+    const popup = await screen.findByRole("dialog");
+    act(() => popup.querySelector<HTMLElement>('[data-option="by"] [role="radio"]')?.focus());
+    await narrow(300);
+    expect(popup.querySelector('[data-option="by"]')).toBeNull();
+    expect(document.activeElement).toBe(popup);
+  });
+
+  it("keeps the focus when the button goes while a list of its popup is open", async () => {
+    render(bar({ options: options.map((option) => ({ ...option, priority: 0 })) }));
+    await narrow(60);
+    await userEvent.click(screen.getByRole("button", { name: "Options" }));
+    const popup = await screen.findByRole("dialog");
+    act(() => popup.querySelector<HTMLElement>('[role="combobox"]')?.focus());
+    await userEvent.keyboard("{ArrowDown}");
+    await waitFor(() => expect(document.activeElement).toHaveAttribute("role", "option"));
+    await narrow(900);
+    await act(() => Promise.resolve());
+    expect(screen.queryByRole("dialog")).toBeNull();
     expect(root().contains(document.activeElement)).toBe(true);
   });
 
