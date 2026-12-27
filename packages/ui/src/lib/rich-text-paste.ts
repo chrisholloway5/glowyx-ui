@@ -15,11 +15,12 @@ import {
   $isParagraphNode,
   $isRangeSelection,
 } from "lexical";
-import { $setLink } from "./rich-text-commands.js";
+import { $beginInside, $setLink } from "./rich-text-commands.js";
 import { $readHtml, isInlineHtml, pastedAddress, type ReadOptions } from "./rich-text-format.js";
 
 /** Puts it in at the caret. `false` for a picture that may not come along, and nothing beside it. */
 export function $paste(html: string, text: string, options: ReadOptions): boolean {
+  $beginInside();
   const selection = $getSelection();
   if (!selection) return true;
   if ($isRangeSelection(selection)) {

@@ -77,6 +77,7 @@ import { type FieldVariant, fieldVariants } from "../../lib/field-variants.js";
 import { isApple } from "../../lib/hotkey.js";
 import {
   $atCaret,
+  $beginInside,
   $clickBeside,
   $enterInCode,
   $insertObject,
@@ -611,6 +612,7 @@ function useLexical(options: Options) {
         editor.registerCommand(
           CONTROLLED_TEXT_INSERTION_COMMAND,
           (given) => {
+            $beginInside();
             const data = typeof given === "string" ? null : given.dataTransfer;
             if (!data || typeof given === "string") return false;
             const text = data.getData("text/plain");
@@ -809,6 +811,8 @@ function listenForKeys(
       KEY_DOWN_COMMAND,
       (event) => {
         if (!/^(Tab|Escape|Shift)$/.test(event.key)) letGo();
+        // Firefox loses the caret beside a divider that is alone.
+        if (!$getSelection()) $getRoot().selectEnd();
         const mod = isApple() ? event.metaKey && !event.ctrlKey : event.ctrlKey && !event.metaKey;
         if (!mod || event.altKey || event.shiftKey || event.key.toLowerCase() !== "k") return false;
         const { allowed, askLink } = latest();
@@ -1107,7 +1111,8 @@ const boxClasses =
   "w-full min-w-0 text-(length:--field-text)/relaxed whitespace-pre-wrap wrap-break-word [unicode-bidi:plaintext]";
 
 const contentClasses = [
-  "relative block overflow-y-auto focus-visible:outline-hidden",
+  // The frame shows the focus, in forced colours too.
+  "relative block overflow-y-auto outline-none",
   "selection:bg-primary selection:text-primary-foreground",
   // The room between blocks. Before a heading there is more, and before the first there is none.
   "[&>*]:mx-0 [&>*]:mb-0 [&>*]:mt-(--glowyx-rich-text-gap,0.75em) [&>:first-child]:[--glowyx-rich-text-gap:0px]",
@@ -1125,7 +1130,7 @@ const contentClasses = [
   "[&_code]:bg-(--glowyx-rich-text-code) [&_code]:font-mono [&_code]:text-[0.9em]",
   "[&>*_code]:rounded-sm [&>*_code]:px-[0.3em] [&>*_code]:py-[0.1em]",
   "[&>code]:block [&>code]:rounded-md [&>code]:px-3 [&>code]:py-2.5 [&>code]:[tab-size:2]",
-  "forced-colors:[&_code]:outline-1",
+  "forced-colors:[&_code]:outline-1 forced-colors:[&_code]:-outline-offset-1",
   "[&_hr]:my-0 [&_hr]:h-0 [&_hr]:border-0 [&_hr]:border-t [&_hr]:border-border",
   "[&>[data-slot=rich-text-divider]]:rounded-sm [&>[data-slot=rich-text-divider]]:py-2",
   "[&>[data-slot=rich-text-picture]]:w-fit [&>[data-slot=rich-text-picture]]:max-w-full [&>[data-slot=rich-text-picture]]:rounded-md",

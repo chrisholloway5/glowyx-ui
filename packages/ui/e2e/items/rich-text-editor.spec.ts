@@ -6,15 +6,33 @@ const everywhere = { tag: "@engines" };
 
 const textIn = (page: Page) => page.getByRole("textbox", { name: "Article" });
 const value = (page: Page) => page.locator("output");
-/** Writes something to the clipboard and lets the browser paste it, as another program would have. */
-const paste = (page: Page, data: Record<string, string>) =>
-  textIn(page).evaluate((element, data) => {
-    const transfer = new DataTransfer();
-    for (const [type, text] of Object.entries(data)) transfer.setData(type, text);
-    element.dispatchEvent(
-      new ClipboardEvent("paste", { clipboardData: transfer, bubbles: true, cancelable: true }),
-    );
-  }, data);
+type Data = Record<string, string>;
+/**
+ * An event that brings something along: a paste, a drop, or what a browser sends before it puts something in,
+ * as with a word of its spell checker. Not every browser takes that from a script, so it is laid into the event.
+ */
+const send = (page: Page, type: string, data: Data, how: Data = {}, picture?: string) =>
+  textIn(page).evaluate(
+    (element, { type, data, how, picture }) => {
+      const brought = new DataTransfer();
+      for (const [kind, text] of Object.entries(data)) brought.setData(kind, text);
+      if (picture) brought.items.add(new File(["x"], picture, { type: "image/gif" }));
+      const { left, top } = element.getBoundingClientRect();
+      const at = { clientX: left + 20, clientY: top + 20, bubbles: true, cancelable: true };
+      const [name, Kind] = (
+        {
+          paste: ["clipboardData", ClipboardEvent],
+          drop: ["dataTransfer", DragEvent],
+          beforeinput: ["dataTransfer", InputEvent],
+        } as const
+      )[type as "paste"] as [string, typeof Event];
+      const event = new Kind(type, { ...at, ...how });
+      Object.defineProperty(event, name, { value: brought });
+      element.dispatchEvent(event);
+    },
+    { type, data, how, picture },
+  );
+const paste = (page: Page, data: Data, picture?: string) => send(page, "paste", data, {}, picture);
 
 /** Where the caret is: the number of its block, and of the letters before it there. */
 const caret = (page: Page) =>
@@ -36,17 +54,8 @@ const putCaret = async (page: Page, words: string, letters: number) => {
 };
 const give = (page: Page, value: string) =>
   page.evaluate((detail) => window.dispatchEvent(new CustomEvent("value", { detail })), value);
-/** What a browser sends before it puts something in: a word of its spell checker, a drop. */
-const beforeInput = (page: Page, inputType: string, data: Record<string, string>) =>
-  textIn(page).evaluate(
-    (element, { inputType, data }) => {
-      const dataTransfer = new DataTransfer();
-      for (const [type, text] of Object.entries(data)) dataTransfer.setData(type, text);
-      const how = { inputType, dataTransfer, bubbles: true, cancelable: true };
-      element.dispatchEvent(new InputEvent("beforeinput", how));
-    },
-    { inputType, data },
-  );
+const beforeInput = (page: Page, inputType: string, data: Data) =>
+  send(page, "beforeinput", data, { inputType });
 /** Writes as an input method does: a word that changes until it is chosen. */
 const inputMethod = async (page: Page) => {
   const session = await page.context().newCDPSession(page);
@@ -58,6 +67,22 @@ const inputMethod = async (page: Page) => {
     });
   return {
     compose,
+    /** Changes the first letters of a line, as a phone does with the word at the caret. */
+    replace: (text: string, letters: number) =>
+      session.send("Input.imeSetComposition", {
+        text,
+        selectionStart: text.length,
+        selectionEnd: text.length,
+        replacementStart: 0,
+        replacementEnd: letters,
+      }),
+    /** Deletes a letter without saying which key it was. */
+    async remove() {
+      const key = { key: "Unidentified", windowsVirtualKeyCode: 229 };
+      const commands = ["DeleteBackward"];
+      await session.send("Input.dispatchKeyEvent", { type: "rawKeyDown", ...key, commands });
+      await session.send("Input.dispatchKeyEvent", { type: "keyUp", ...key });
+    },
     async write(steps: string[], word: string) {
       for (const step of steps) await compose(step);
       await session.send("Input.insertText", { text: word });
@@ -254,13 +279,7 @@ test("a picture stays through Undo and Redo", async ({ page }) => {
   await open(page, "Pictures");
   await textIn(page).click();
   await page.keyboard.type("Rose");
-  await textIn(page).evaluate((element) => {
-    const transfer = new DataTransfer();
-    transfer.items.add(new File(["x"], "rose.gif", { type: "image/gif" }));
-    element.dispatchEvent(
-      new ClipboardEvent("paste", { clipboardData: transfer, bubbles: true, cancelable: true }),
-    );
-  });
+  await paste(page, {}, "rose.gif");
   await expect(page.getByRole("img", { name: "A rose" })).toHaveCount(1);
   await page.keyboard.type("It smells.");
   await expect(value(page)).toContainText('alt="A rose"><p>It smells.</p>');
@@ -383,6 +402,22 @@ test("a value from elsewhere doesn't break into a word of an input method", asyn
   await expect(textIn(page).locator("p")).toHaveText(["First!", "Second line"]);
 });
 
+test("a phone's keyboard changes the word at the caret, and deletes", async ({ page }) => {
+  await open(page, "Words");
+  await putCaret(page, "Dig out", 3);
+  const phone = await inputMethod(page);
+  await phone.replace("Dig", 3);
+  await phone.write(["Digs", "Dig", "Di", "D", "Dr", "Dra"], "Drag");
+  await page.keyboard.type("!");
+  await expect(value(page)).toHaveText("<p>Drag! out the roots</p>");
+  for (let i = 0; i < 2; i += 1) await phone.remove();
+  await expect(value(page)).toHaveText("<p>Dra out the roots</p>");
+  await page.keyboard.press("Enter");
+  await phone.remove();
+  await phone.write(["に", "日"], "日");
+  await expect(value(page)).toHaveText("<p>Dra日 out the roots</p>");
+});
+
 test("a corrected word keeps its format", everywhere, async ({ page }) => {
   await open(page, "Misspelt");
   await putCaret(page, "teh", 4);
@@ -392,6 +427,19 @@ test("a corrected word keeps its format", everywhere, async ({ page }) => {
     "text/html": "<span>the</span>",
   });
   await expect(value(page)).toHaveText("<p>Dig <strong>the</strong> roots</p>");
+  // As one that is typed over it, whichever way it was selected.
+  for (const back of [false, true]) {
+    await putCaret(page, "Dig", back ? 7 : 4);
+    for (let i = 0; i < 3; i += 1) {
+      await page.keyboard.press(back ? "Shift+ArrowLeft" : "Shift+ArrowRight");
+    }
+    await expect(page.getByRole("button", { name: "Bold" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    await page.keyboard.type("all");
+    await expect(value(page)).toHaveText("<p>Dig <strong>all</strong> roots</p>");
+  }
 });
 
 test("a drop is read as a paste is", everywhere, async ({ page }) => {
@@ -409,19 +457,12 @@ test("a drop is read as a paste is", everywhere, async ({ page }) => {
   await expect(value(page)).toHaveText("<h2>Plan</h2><p>Now</p>");
 
   // A page can say that a drag began in an editor.
-  await textIn(page).evaluate((element) => {
-    const dataTransfer = new DataTransfer();
-    dataTransfer.setData("application/x-lexical-drag", JSON.stringify({ editorKey: "x" }));
-    dataTransfer.setData(
-      "application/x-lexical-editor",
-      JSON.stringify({
-        namespace: "glowyx-rich-text",
-        nodes: [{ type: "picture", version: 1, src: "https://example.com/seen.png", alt: "" }],
-      }),
-    );
-    const { left, top } = element.getBoundingClientRect();
-    const at = { clientX: left + 20, clientY: top + 20, bubbles: true, cancelable: true };
-    element.dispatchEvent(new DragEvent("drop", { dataTransfer, ...at }));
+  await send(page, "drop", {
+    "application/x-lexical-drag": JSON.stringify({ editorKey: "x" }),
+    "application/x-lexical-editor": JSON.stringify({
+      namespace: "glowyx-rich-text",
+      nodes: [{ type: "picture", version: 1, src: "https://example.com/seen.png", alt: "" }],
+    }),
   });
   await page.keyboard.type("!");
   await expect(value(page)).toContainText("!");
@@ -451,13 +492,7 @@ test("a picture on its way stays when the owner changes the text", async ({ page
   await open(page, "SlowPicture");
   await textIn(page).getByText("AB").click();
   await page.keyboard.press("End");
-  await textIn(page).evaluate((element) => {
-    const transfer = new DataTransfer();
-    transfer.items.add(new File(["x"], "rose.gif", { type: "image/gif" }));
-    element.dispatchEvent(
-      new ClipboardEvent("paste", { clipboardData: transfer, bubbles: true, cancelable: true }),
-    );
-  });
+  await paste(page, {}, "rose.gif");
   await page.keyboard.type("cd");
   await expect(value(page)).toHaveText("<p>AB</p><p>CD</p>");
   await expect(page.locator("[data-pending]")).toHaveCount(1);
@@ -465,12 +500,42 @@ test("a picture on its way stays when the owner changes the text", async ({ page
   await expect(value(page)).toHaveText(/^<p>AB<\/p><img [^>]*alt="A rose"><p>CD<\/p>$/);
 });
 
+test("one writes on after a picture that was put into a list", everywhere, async ({ page }) => {
+  await open(page, "Pictures");
+  await textIn(page).click();
+  await page.keyboard.type("- One");
+  await page.keyboard.press("Enter");
+  await page.keyboard.type("Two");
+  await page.keyboard.press("ArrowUp");
+  await page.keyboard.press("End");
+  await paste(page, {}, "rose.gif");
+  await expect(page.getByRole("img", { name: "A rose" })).toHaveCount(1);
+  await page.keyboard.type("It smells.");
+  await expect(value(page)).toHaveText(
+    /^<ul><li>One<\/li><\/ul><img [^>]*><(p|ul)>(<li>)?It smells\..*Two<\/li><\/ul>$/,
+  );
+});
+
+test("forced colours show the focus once, at the frame", async ({ page }) => {
+  await page.emulateMedia({ forcedColors: "active" });
+  await open(page, "Words");
+  await textIn(page).focus();
+  const outline = (slot: string) =>
+    page.locator(`[data-slot=${slot}]`).evaluate((element) => {
+      const { outlineStyle, outlineWidth } = getComputedStyle(element);
+      return outlineStyle === "none" || outlineWidth === "0px" ? "none" : outlineStyle;
+    });
+  expect(await outline("rich-text-editor")).toBe("solid");
+  expect(await outline("rich-text-content")).toBe("none");
+});
+
 test("a dialog for a link gives the caret back", everywhere, async ({ page }) => {
   await open(page, "Asks");
   await putCaret(page, "Dig out", 4);
   for (let i = 0; i < 3; i += 1) await page.keyboard.press("Shift+ArrowRight");
   await page.keyboard.press("ControlOrMeta+k");
-  await page.getByLabel("Address").fill("example.com/dig");
+  const address = page.getByRole("textbox", { name: "Address" });
+  await address.fill("example.com/dig");
   await page.keyboard.press("Enter");
   await expect(value(page)).toHaveText(
     '<p>Dig <a href="https://example.com/dig">out</a> the roots</p><p>End</p>',
@@ -483,13 +548,13 @@ test("a dialog for a link gives the caret back", everywhere, async ({ page }) =>
 
   // Cancelled, nothing has changed. What isn't an address is said.
   await page.keyboard.press("ControlOrMeta+k");
-  await page.getByLabel("Address").press("Escape");
+  await address.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect(textIn(page)).toBeFocused();
   await page.keyboard.type("?");
   await expect(value(page)).toContainText(/out.{0,4}!.{0,4}\?/);
   await page.keyboard.press("ControlOrMeta+k");
-  await page.getByLabel("Address").fill("javascript:alert(1)");
+  await address.fill("javascript:alert(1)");
   await page.keyboard.press("Enter");
   await expect(page.locator("[data-slot=rich-text-notice]")).toHaveText(
     "That isn't an address for a link.",

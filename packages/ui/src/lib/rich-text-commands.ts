@@ -126,6 +126,21 @@ export function $atCaret(): AtCaret {
   return { active, link: links.find((link) => link !== null)?.getURL() ?? null, bare };
 }
 
+/**
+ * Where a selection begins at the end of a text, it moves to the start of the next one. What is put over
+ * it takes the marks and the link of its first letter then. Browsers differ in where they begin.
+ */
+export function $beginInside(): void {
+  const selection = $getSelection();
+  if (!$isRangeSelection(selection) || selection.isCollapsed()) return;
+  const start = selection.isBackward() ? selection.focus : selection.anchor;
+  const node = start.getNode();
+  if (!$isTextNode(node) || start.offset < node.getTextContentSize()) return;
+  const next = node.getNextSibling();
+  const text = $isElementNode(next) ? next.getFirstDescendant() : next;
+  if ($isTextNode(text)) start.set(text.getKey(), 0, "text");
+}
+
 /** The blocks that are selected: children of the root, or items of a list. */
 function $selectedBlocks(selection: RangeSelection): ElementNode[] {
   const found = new Set<ElementNode>();

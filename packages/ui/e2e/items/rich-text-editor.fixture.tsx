@@ -55,6 +55,7 @@ function Editor({
   );
 }
 
+const dot = "data:image/gif;base64,R0lGODlhAQABAAAAACw=";
 export const Empty = () => <Editor placeholder="Write the article" />;
 export const Words = () => <Editor defaultValue="<p>Dig out the roots</p>" />;
 export const List = () => <Editor defaultValue="<ul><li>Spade</li><li>Seeds</li></ul><p>End</p>" />;
@@ -65,14 +66,13 @@ export const Fixed = () => (
 );
 export const Pictures = () => (
   <Editor
-    onImagePaste={async () => ({
-      src: "data:image/gif;base64,R0lGODlhAQABAAAAACw=",
-      alt: "A rose",
-    })}
+    // After a moment, as from a server.
+    onImagePaste={() =>
+      new Promise((resolve) => setTimeout(resolve, 100, { src: dot, alt: "A rose" }))
+    }
   />
 );
 
-const dot = "data:image/gif;base64,R0lGODlhAQABAAAAACw=";
 export const Lines = () => (
   <Editor defaultValue="<p>First line</p><p>Second line</p><p>Third line</p>" />
 );
