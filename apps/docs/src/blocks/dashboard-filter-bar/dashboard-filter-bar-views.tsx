@@ -120,7 +120,8 @@ export function Views({
   return (
     // biome-ignore lint/a11y/noStaticElementInteractions: it only notes where the focus is.
     <div
-      className="flex min-w-0 flex-wrap items-center gap-2"
+      // Its parts stand in the row of the bar, and wrap with it.
+      className="contents"
       onFocus={() => {
         isInside.current = true;
       }}
@@ -130,25 +131,27 @@ export function Views({
         if (!event.currentTarget.contains(event.relatedTarget)) isInside.current = false;
       }}
     >
-      <NativeSelect
-        ref={select}
-        size="sm"
-        aria-label={labels.view}
-        value={current?.id ?? ""}
-        onChange={(event) => {
-          const view = views.find((one) => one.id === event.target.value);
-          setChosen(view && { id: view.id, before: state.query });
-          setProblem("");
-          state.apply(view?.query ?? "");
-        }}
-      >
-        <NativeSelectOption value="">{labels.noView}</NativeSelectOption>
-        {views.map((view) => (
-          <NativeSelectOption key={view.id} value={view.id}>
-            {view.label}
-          </NativeSelectOption>
-        ))}
-      </NativeSelect>
+      <div className="min-w-0 max-w-full">
+        <NativeSelect
+          ref={select}
+          size="sm"
+          aria-label={labels.view}
+          value={current?.id ?? ""}
+          onChange={(event) => {
+            const view = views.find((one) => one.id === event.target.value);
+            setChosen(view && { id: view.id, before: state.query });
+            setProblem("");
+            state.apply(view?.query ?? "");
+          }}
+        >
+          <NativeSelectOption value="">{labels.noView}</NativeSelectOption>
+          {views.map((view) => (
+            <NativeSelectOption key={view.id} value={view.id}>
+              {view.label}
+            </NativeSelectOption>
+          ))}
+        </NativeSelect>
+      </div>
       {current && changed && (
         <>
           <span className="rounded-md border border-border px-2 py-0.5 text-xs">

@@ -20,7 +20,7 @@ export interface PeriodControlProps {
 export default function PeriodControl({ label, ...props }: PeriodControlProps) {
   return (
     <PeriodPicker {...props} defaultOpen>
-      <PeriodPickerTrigger aria-label={label} />
+      <PeriodPickerTrigger aria-label={label} size="sm" />
       <PeriodPickerContent />
     </PeriodPicker>
   );
