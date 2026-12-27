@@ -5,7 +5,6 @@ import {
   type ComponentPropsWithoutRef,
   type FormEvent,
   forwardRef,
-  type MutableRefObject,
   type ReactElement,
   type ReactNode,
   type RefObject,
@@ -13,6 +12,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { Alert, AlertDescription } from "./alert.js";
 import { Button } from "./button.js";
 import {
@@ -159,6 +159,10 @@ export const ChangeReasonDialog = forwardRef<HTMLDivElement, ChangeReasonDialogP
     const form = useRef<HTMLFormElement>(null);
     /** Set while the answer is on its way. */
     const busy = useRef(false);
+    const hold = useStableCallback((next: boolean) => {
+      busy.current = next;
+    });
+    const isBusy = useStableCallback(() => busy.current);
     // Each opening starts anew, also one that comes while the last is still fading.
     const [opening, setOpening] = useState({ open, count: 0 });
     if (opening.open !== open) setOpening({ open, count: opening.count + (open ? 1 : 0) });
@@ -189,7 +193,7 @@ export const ChangeReasonDialog = forwardRef<HTMLDivElement, ChangeReasonDialogP
           <ReasonForm
             key={opening.count}
             {...{ changes, reasons, minLength, lastReason, title, description, labels }}
-            {...{ onConfirm, busy, form }}
+            {...{ onConfirm, hold, isBusy, form }}
             close={() => actions.current?.close()}
           />
         </DialogContent>
@@ -200,7 +204,8 @@ export const ChangeReasonDialog = forwardRef<HTMLDivElement, ChangeReasonDialogP
 
 interface ReasonFormProps extends QuestionOptions {
   onConfirm: ((reason: ChangeReason) => unknown) | undefined;
-  busy: MutableRefObject<boolean>;
+  hold: (busy: boolean) => void;
+  isBusy: () => boolean;
   form: RefObject<HTMLFormElement | null>;
   close: () => void;
 }
@@ -223,7 +228,8 @@ function ReasonForm({
   description,
   labels,
   onConfirm,
-  busy,
+  hold,
+  isBusy,
   form,
   close,
 }: ReasonFormProps) {
@@ -250,7 +256,7 @@ function ReasonForm({
     event.preventDefault();
     // React hands it on to a form around the trigger, although the dialog isn't in it.
     event.stopPropagation();
-    if (busy.current) return;
+    if (isBusy()) return;
     const wrong = problem();
     setMissing(wrong);
     if (wrong) {
@@ -262,13 +268,13 @@ function ReasonForm({
     setFailure(null);
     try {
       const result = onConfirm?.({ ...(chosen ? { reason: chosen.id } : {}), text: text.trim() });
-      busy.current = true;
+      hold(true);
       setPending(true);
       await result;
-      busy.current = false;
+      hold(false);
       close();
     } catch (error) {
-      busy.current = false;
+      hold(false);
       failures.current += 1;
       const message = error instanceof Error ? error.message : error;
       setFailure({
