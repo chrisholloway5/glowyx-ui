@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->680 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->119 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->685 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->119 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->7,085 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -10,7 +10,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 <!-- sync:contents -->
 
-[Forms and inputs](#forms-and-inputs) (89) ·
+[Forms and inputs](#forms-and-inputs) (94) ·
 [Dates and times](#dates-and-times) (45) ·
 [Data display](#data-display) (69) ·
 [Media](#media) (36) ·
@@ -57,6 +57,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Color Picker](https://glowyx-ui.com/docs/components/color-picker/) | Chooses any colour by area, sliders, number, swatch or from the screen. |
 | [Color Swatch Picker](https://glowyx-ui.com/docs/components/color-swatch-picker/) | Picks one colour, or several, from a set of swatches with names. |
 | [Combobox](https://glowyx-ui.com/docs/components/combobox/) | A select you can type in to filter the options. |
+| [Company Lookup](https://glowyx-ui.com/docs/components/company-lookup/) | Finds a firm in a register and fills in its legal name, address and state. |
 | [Conditional Fields](https://glowyx-ui.com/docs/components/conditional-fields/) | Shows further questions when an answer asks for them, and forgets them otherwise. |
 | [Copy Button](https://glowyx-ui.com/docs/components/copy-button/) | Copies text to the clipboard and says that it did. |
 | [Copy Field](https://glowyx-ui.com/docs/components/copy-field/) | Shows a link, a key or a command to take away, with a button that copies it. |
@@ -78,6 +79,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Inline Edit](https://glowyx-ui.com/docs/components/inline-edit/) | Text that turns into a field where it stands, and saves or takes back the change. |
 | [Input](https://glowyx-ui.com/docs/components/input/) | A text field with a visible focus ring and an invalid state. |
 | [Input Group](https://glowyx-ui.com/docs/components/input-group/) | One frame around an input with icons, text, buttons or a select at its sides. |
+| [Institution Picker](https://glowyx-ui.com/docs/components/institution-picker/) | Finds a school, clinic or firm among thousands and goes on to its sign-in. |
 | [Key Value Editor](https://glowyx-ui.com/docs/components/key-value-editor/) | Pairs of a name and a value, for variables, headers and labels, pasted as a whole. |
 | [Label](https://glowyx-ui.com/docs/components/label/) | A form label that dims when its control is disabled. |
 | [Like Button](https://glowyx-ui.com/docs/components/like-button/) | A like with its count, that answers at once and can be taken back. |
@@ -94,6 +96,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Opinion Scale](https://glowyx-ui.com/docs/components/opinion-scale/) | Asks for an opinion from 0 to 10, or in words from never to always. |
 | [OTP Field](https://glowyx-ui.com/docs/components/otp-field/) | Boxes for a one-time code that fills from a text message, a paste or typing. |
 | [Password Field](https://glowyx-ui.com/docs/components/password-field/) | A password input with a button that shows or hides what was typed. |
+| [People Picker](https://glowyx-ui.com/docs/components/people-picker/) | Finds colleagues by name, team or role, shows who is away, and adds you in one press. |
 | [Phone Input](https://glowyx-ui.com/docs/components/phone-input/) | A phone number in any form people write it, stored as one international number. |
 | [Preference Matrix](https://glowyx-ui.com/docs/components/preference-matrix/) | A table of switches or ticks: what against where, or who against what. |
 | [Query Builder](https://glowyx-ui.com/docs/components/query-builder/) | Builds conditions with all, any and nested groups, for segments and rules. |
@@ -103,6 +106,8 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Range Filter](https://glowyx-ui.com/docs/components/range-filter/) | From and to: two fields, a slider and bars that show how many results lie where. |
 | [Ranking List](https://glowyx-ui.com/docs/components/ranking-list/) | Puts options in order of importance by dragging, buttons or typed numbers. |
 | [Rating](https://glowyx-ui.com/docs/components/rating/) | Gives or shows a rating with stars, or with any icon of your own. |
+| [Recipients Field](https://glowyx-ui.com/docs/components/recipients-field/) | To, Copy and Hidden copy of a mail, with addresses as chips and outsiders marked. |
+| [Record Picker](https://glowyx-ui.com/docs/components/record-picker/) | Joins records from another list: search, choose, see them as chips or make one. |
 | [Repeater](https://glowyx-ui.com/docs/components/repeater/) | A group of fields people can add, remove and put in order, as often as needed. |
 | [Request Builder](https://glowyx-ui.com/docs/components/request-builder/) | Puts an API call together: method, address, parameters, headers and body, then sends it. |
 | [Resizable Textarea](https://glowyx-ui.com/docs/components/resizable-textarea/) | A text area with a handle that also works by finger and by keys, and row limits. |

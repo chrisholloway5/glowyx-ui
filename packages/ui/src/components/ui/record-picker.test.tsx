@@ -139,7 +139,8 @@ describe("RecordPicker", () => {
     await userEvent.keyboard("{ArrowDown}");
     await screen.findByRole("listbox");
     await act(async () => done({ id: "9", name: "Dune", town: "Oslo" }));
-    expect(screen.getByRole("listbox")).toBeInTheDocument();
+    // Not whether the list is in the page: a closed one stays there for a moment.
+    expect(input()).toHaveAttribute("aria-expanded", "true");
   });
 
   it("joins a new one as a chip, and leaves the list open", async () => {
@@ -365,5 +366,169 @@ describe("RecordPicker", () => {
     await type("o");
     await createRow("Create “o”");
     await expectNoA11yViolations(document.body);
+  });
+
+  it("counts what it found in the app's own words", async () => {
+    const { unmount } = render(<RecordPicker<Customer> {...shared} />);
+    await userEvent.click(input());
+    expect(await screen.findByText("3 customers")).toBeInTheDocument();
+    await userEvent.keyboard("acm");
+    expect(await screen.findByText("1 customer")).toBeInTheDocument();
+    unmount();
+    const load = async () => ({ items: all, cursor: "2" });
+    render(<RecordPicker<Customer> {...shared} load={load} />);
+    await userEvent.click(input());
+    expect(await screen.findByText("3 customers, more below")).toBeInTheDocument();
+  });
+
+  it("hands over the ids and records of all that are joined", async () => {
+    const onValueChange = vi.fn();
+    render(
+      <RecordPicker<Customer, true>
+        {...shared}
+        multiple
+        knownRecords={[acme]}
+        defaultValue={["1"]}
+        onValueChange={onValueChange}
+        onCreate={async (name) => ({ id: "9", name, town: "Oslo" })}
+      />,
+    );
+    await type("Bolt");
+    await userEvent.click(await screen.findByRole("option", { name: /Bolt/ }));
+    expect(onValueChange.mock.calls[0]?.[0]).toEqual(["1", "2"]);
+    expect(onValueChange.mock.calls[0]?.[1]).toMatchObject({
+      records: [acme, bolt],
+      reason: "choose",
+    });
+    await userEvent.clear(input());
+    await userEvent.keyboard("Dune");
+    await userEvent.click(await createRow());
+    await waitFor(() => expect(onValueChange).toHaveBeenCalledTimes(2));
+    expect(onValueChange.mock.calls[1]?.[0]).toEqual(["1", "2", "9"]);
+  });
+
+  it("changes nothing when the app says no, to one that is there and to a new one", async () => {
+    const onValueChange = vi.fn((_: string | null, details: { cancel: () => void }) =>
+      details.cancel(),
+    );
+    render(
+      <form>
+        <RecordPicker<Customer>
+          {...shared}
+          name="customer"
+          onValueChange={onValueChange}
+          onCreate={async (name) => ({ id: "9", name, town: "Oslo" })}
+        />
+      </form>,
+    );
+    const posted = () => new FormData(document.forms[0]).get("customer") || null;
+    await type("Acme");
+    await userEvent.click(await screen.findByRole("option", { name: /Acme/ }));
+    expect(onValueChange).toHaveBeenCalledTimes(1);
+    expect(posted()).toBeNull();
+    await userEvent.click(input());
+    await userEvent.clear(input());
+    await userEvent.keyboard("Dune");
+    await userEvent.click(await createRow());
+    await waitFor(() => expect(onValueChange).toHaveBeenCalledTimes(2));
+    expect(posted()).toBeNull();
+    expect(input()).toHaveAttribute("aria-expanded", "true");
+  });
+
+  it("creates once for two presses at the same moment, in Strict Mode too", async () => {
+    const onCreate = vi.fn(async (name: string) => ({ id: "9", name, town: "Oslo" }));
+    render(
+      <StrictMode>
+        <RecordPicker<Customer> {...shared} onCreate={onCreate} />
+      </StrictMode>,
+    );
+    await type("Dune");
+    const row = await createRow();
+    // Before anything is drawn again.
+    act(() => {
+      row.click();
+      row.click();
+    });
+    await waitFor(() => expect(input()).toHaveValue("Dune"));
+    expect(onCreate).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(screen.queryByRole("listbox")).toBeNull());
+  });
+
+  it("goes back to the field when the focus fell to the page while it was creating", async () => {
+    let done: (value: Customer) => void = () => {};
+    const onCreate = () => new Promise<Customer>((resolve) => (done = resolve));
+    render(<RecordPicker<Customer> {...shared} onCreate={onCreate} />);
+    await type("Dune");
+    await userEvent.click(await createRow());
+    act(() => input().blur());
+    expect(document.body).toHaveFocus();
+    await act(async () => done({ id: "9", name: "Dune", town: "Oslo" }));
+    expect(input()).toHaveFocus();
+  });
+
+  it("joins a late record to what was chosen meanwhile, once, and only while there is room", async () => {
+    let done: (value: Customer) => void = () => {};
+    const onCreate = vi.fn(() => new Promise<Customer>((resolve) => (done = resolve)));
+    const onValueChange = vi.fn();
+    const tree = (value: string[]) => (
+      <RecordPicker<Customer, true>
+        {...shared}
+        multiple
+        max={2}
+        labels={{ full: (max) => `No more than ${max}.` }}
+        value={value}
+        onCreate={onCreate}
+        onValueChange={onValueChange}
+      />
+    );
+    const dune = { id: "9", name: "Dune", town: "Oslo" };
+    // "gone" is one that nobody knows a record of.
+    const { rerender } = render(tree([]));
+    await type("Dune");
+    await userEvent.click(await createRow());
+    rerender(tree(["gone"]));
+    await act(async () => done(dune));
+    expect(onValueChange).toHaveBeenLastCalledWith(
+      ["gone", "9"],
+      expect.objectContaining({ records: [dune], reason: "create" }),
+    );
+    await userEvent.clear(input());
+    await userEvent.keyboard("Elm");
+    await userEvent.click(await createRow("Create “Elm”"));
+    expect(onCreate).toHaveBeenCalledTimes(2);
+    // The server knows it, and gives the one that is there.
+    rerender(tree(["9"]));
+    await act(async () => done(dune));
+    expect(onValueChange).toHaveBeenLastCalledWith(["9"], expect.anything());
+    await userEvent.click(await createRow("Create “Elm”"));
+    rerender(tree(["1", "2"]));
+    onValueChange.mockClear();
+    await act(async () => done({ id: "8", name: "Elm", town: "Oslo" }));
+    expect(onValueChange).not.toHaveBeenCalled();
+    await waitFor(() => expect(document.body).toHaveTextContent("No more than 2."));
+  });
+
+  it("tells the app and the reader of a refusal, and can be asked again", async () => {
+    const error = new Error("offline");
+    const onCreate = vi
+      .fn(async (name: string) => ({ id: "9", name, town: "Oslo" }))
+      .mockRejectedValueOnce(error)
+      .mockRejectedValueOnce(error);
+    const onError = vi.fn();
+    const onOpenChange = vi.fn();
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    const props = { ...shared, onCreate, onOpenChange };
+    const { rerender } = render(<RecordPicker<Customer> {...props} />);
+    await type("Dune");
+    await userEvent.click(await createRow());
+    await waitFor(() => expect(log).toHaveBeenCalledWith(error));
+    log.mockRestore();
+    rerender(<RecordPicker<Customer> {...props} onError={onError} />);
+    await userEvent.click(await screen.findByRole("option", { name: /^Create “Dune”/ }));
+    await waitFor(() => expect(onError).toHaveBeenCalledWith(error));
+    await userEvent.click(await screen.findByRole("option", { name: /^Create “Dune”/ }));
+    await waitFor(() => expect(input()).toHaveValue("Dune"));
+    expect(onCreate).toHaveBeenCalledTimes(3);
+    await waitFor(() => expect(onOpenChange).toHaveBeenLastCalledWith(false));
   });
 });

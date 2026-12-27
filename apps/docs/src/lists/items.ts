@@ -271,6 +271,7 @@ import commandSnippetItem from "../content/items/command-snippet.ts";
 import commentItem from "../content/items/comment.ts";
 import commitGraphItem from "../content/items/commit-graph.ts";
 import commitGraphLanesItem from "../content/items/commit-graph-lanes.ts";
+import companyLookupItem from "../content/items/company-lookup.ts";
 import completeMarkdownItem from "../content/items/complete-markdown.ts";
 import conditionalFieldsItem from "../content/items/conditional-fields.ts";
 import confettiItem from "../content/items/confetti.ts";
@@ -1181,6 +1182,7 @@ import inlineMessageItem from "../content/items/inline-message.ts";
 import inputItem from "../content/items/input.ts";
 import inputGroupItem from "../content/items/input-group.ts";
 import inputGroupContextItem from "../content/items/input-group-context.ts";
+import institutionPickerItem from "../content/items/institution-picker.ts";
 import intervalPlanItem from "../content/items/interval-plan.ts";
 import intervalTimerItem from "../content/items/interval-timer.ts";
 import inviteAcceptItem from "../content/items/invite-accept.ts";
@@ -1400,6 +1402,9 @@ import paymentMethodPickerItem from "../content/items/payment-method-picker.ts";
 import paymentScheduleItem from "../content/items/payment-schedule.ts";
 import pdfSourceItem from "../content/items/pdf-source.ts";
 import pendingValueItem from "../content/items/pending-value.ts";
+import peoplePickerItem from "../content/items/people-picker.ts";
+import peoplePickerListItem from "../content/items/people-picker-list.ts";
+import peoplePickerStatusItem from "../content/items/people-picker-status.ts";
 import periodPickerItem from "../content/items/period-picker.ts";
 import periodStepperItem from "../content/items/period-stepper.ts";
 import periodStepperPickerItem from "../content/items/period-stepper-picker.ts";
@@ -1513,8 +1518,15 @@ import ratingSummaryItem from "../content/items/rating-summary.ts";
 import reactionsItem from "../content/items/reactions.ts";
 import readSpamTrapItem from "../content/items/read-spam-trap.ts";
 import reasoningItem from "../content/items/reasoning.ts";
+import recipientsFieldItem from "../content/items/recipients-field.ts";
+import recipientsFieldChipsItem from "../content/items/recipients-field-chips.ts";
+import recipientsFieldLineItem from "../content/items/recipients-field-line.ts";
+import recipientsFieldRestItem from "../content/items/recipients-field-rest.ts";
+import recipientsFieldSuggestionsItem from "../content/items/recipients-field-suggestions.ts";
+import recipientsFieldTextItem from "../content/items/recipients-field-text.ts";
 import recordPageItem from "../content/items/record-page.ts";
 import recordPanelItem from "../content/items/record-panel.ts";
+import recordPickerItem from "../content/items/record-picker.ts";
 import recordStepsItem from "../content/items/record-steps.ts";
 import recurrenceItem from "../content/items/recurrence.ts";
 import recurrenceChoicesItem from "../content/items/recurrence-choices.ts";
@@ -2106,6 +2118,7 @@ export const items = listOf(
   colorPickerItem,
   colorSwatchPickerItem,
   comboboxItem,
+  companyLookupItem,
   conditionalFieldsItem,
   copyButtonItem,
   copyFieldItem,
@@ -2127,6 +2140,7 @@ export const items = listOf(
   inlineEditItem,
   inputItem,
   inputGroupItem,
+  institutionPickerItem,
   keyValueEditorItem,
   labelItem,
   likeButtonItem,
@@ -2143,6 +2157,7 @@ export const items = listOf(
   opinionScaleItem,
   otpFieldItem,
   passwordFieldItem,
+  peoplePickerItem,
   phoneInputItem,
   preferenceMatrixItem,
   queryBuilderItem,
@@ -2152,6 +2167,8 @@ export const items = listOf(
   rangeFilterItem,
   rankingListItem,
   ratingItem,
+  recipientsFieldItem,
+  recordPickerItem,
   repeaterItem,
   requestBuilderItem,
   resizableTextareaItem,
@@ -3959,6 +3976,8 @@ export const items = listOf(
   usePasswordStrengthInputItem,
   pathPulseItem,
   pdfSourceItem,
+  peoplePickerListItem,
+  peoplePickerStatusItem,
   periodStepperPickerItem,
   periodStepperStateItem,
   phoneEntryItem,
@@ -3986,6 +4005,11 @@ export const items = listOf(
   radialBarRingsItem,
   rangeBarMathItem,
   readSpamTrapItem,
+  recipientsFieldChipsItem,
+  recipientsFieldLineItem,
+  recipientsFieldRestItem,
+  recipientsFieldSuggestionsItem,
+  recipientsFieldTextItem,
   recordStepsItem,
   recurrenceItem,
   recurrenceChoicesItem,

@@ -728,6 +728,10 @@
       "types": "./dist/lib/commit-graph-lanes.d.ts",
       "default": "./dist/lib/commit-graph-lanes.js"
     },
+    "./company-lookup": {
+      "types": "./dist/components/ui/company-lookup.d.ts",
+      "default": "./dist/components/ui/company-lookup.js"
+    },
     "./complete-markdown": {
       "types": "./dist/lib/complete-markdown.d.ts",
       "default": "./dist/lib/complete-markdown.js"
@@ -1584,6 +1588,10 @@
       "types": "./dist/components/ui/input-group.d.ts",
       "default": "./dist/components/ui/input-group.js"
     },
+    "./institution-picker": {
+      "types": "./dist/components/ui/institution-picker.d.ts",
+      "default": "./dist/components/ui/institution-picker.js"
+    },
     "./interval-timer": {
       "types": "./dist/components/ui/interval-timer.d.ts",
       "default": "./dist/components/ui/interval-timer.js"
@@ -2136,6 +2144,10 @@
       "types": "./dist/components/ui/pending-value.d.ts",
       "default": "./dist/components/ui/pending-value.js"
     },
+    "./people-picker": {
+      "types": "./dist/components/ui/people-picker.d.ts",
+      "default": "./dist/components/ui/people-picker.js"
+    },
     "./period-picker": {
       "types": "./dist/components/ui/period-picker.d.ts",
       "default": "./dist/components/ui/period-picker.js"
@@ -2432,9 +2444,17 @@
       "types": "./dist/components/ui/reasoning.d.ts",
       "default": "./dist/components/ui/reasoning.js"
     },
+    "./recipients-field": {
+      "types": "./dist/components/ui/recipients-field.d.ts",
+      "default": "./dist/components/ui/recipients-field.js"
+    },
     "./record-panel": {
       "types": "./dist/components/ui/record-panel.d.ts",
       "default": "./dist/components/ui/record-panel.js"
+    },
+    "./record-picker": {
+      "types": "./dist/components/ui/record-picker.d.ts",
+      "default": "./dist/components/ui/record-picker.js"
     },
     "./recurrence": {
       "types": "./dist/lib/recurrence.d.ts",

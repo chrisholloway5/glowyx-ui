@@ -1,7 +1,7 @@
 {
   "version": "0.3.1",
   "counts": {
-    "components": 831,
+    "components": 836,
     "templates": 8,
     "icons": 7085,
     "fonts": 532,
@@ -12,7 +12,12 @@
   },
   "pieces": {
     "forms": {
+      "company-lookup": "Company Lookup | Finds a firm in a register and fills in its legal name, address and state.",
       "decision-box": "Decision Box | Approves, refuses or sends back, with a reason where needed, or hands it over.",
+      "institution-picker": "Institution Picker | Finds a school, clinic or firm among thousands and goes on to its sign-in.",
+      "people-picker": "People Picker | Finds colleagues by name, team or role, shows who is away, and adds you in one press.",
+      "recipients-field": "Recipients Field | To, Copy and Hidden copy of a mail, with addresses as chips and outsiders marked.",
+      "record-picker": "Record Picker | Joins records from another list: search, choose, see them as chips or make one.",
       "scope-picker": "Scope Picker | Choose parts of an organisation, with or without what is below, and except some."
     },
     "data-display": {

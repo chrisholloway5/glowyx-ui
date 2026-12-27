@@ -2593,6 +2593,14 @@ export {
   type CommentThreadProps,
 } from "./components/ui/comment.js";
 export {
+  type Company,
+  CompanyLookup,
+  type CompanyLookupDetails,
+  type CompanyLookupLabels,
+  type CompanyLookupOwnProps,
+  type CompanyLookupProps,
+} from "./components/ui/company-lookup.js";
+export {
   ConditionalFields,
   type ConditionalFieldsOwnProps,
   type ConditionalFieldsProps,
@@ -4126,6 +4134,13 @@ export {
   type InputGroupTextProps,
 } from "./components/ui/input-group.js";
 export {
+  type Institution,
+  InstitutionPicker,
+  type InstitutionPickerLabels,
+  type InstitutionPickerOwnProps,
+  type InstitutionPickerProps,
+} from "./components/ui/institution-picker.js";
+export {
   IntervalTimer,
   type IntervalTimerCues,
   type IntervalTimerLabels,
@@ -5382,6 +5397,14 @@ export {
   pendingValueLabels,
 } from "./components/ui/pending-value.js";
 export {
+  PeoplePicker,
+  type PeoplePickerDetails,
+  type PeoplePickerLabels,
+  type PeoplePickerOwnProps,
+  type PeoplePickerProps,
+  type PickerPerson,
+} from "./components/ui/people-picker.js";
+export {
   type PeriodCompareOption,
   PeriodPicker,
   PeriodPickerContent,
@@ -6083,6 +6106,16 @@ export {
   type ReasoningTriggerProps,
 } from "./components/ui/reasoning.js";
 export {
+  type Recipient,
+  type Recipients,
+  RecipientsField,
+  type RecipientsFieldDetails,
+  type RecipientsFieldLabels,
+  type RecipientsFieldOwnProps,
+  type RecipientsFieldProps,
+  type RecipientsLine,
+} from "./components/ui/recipients-field.js";
+export {
   RecordPanel,
   RecordPanelBody,
   type RecordPanelBodyProps,
@@ -6097,6 +6130,15 @@ export {
   type RecordPanelOwnProps,
   type RecordPanelProps,
 } from "./components/ui/record-panel.js";
+export {
+  type RecordField,
+  type RecordKind,
+  RecordPicker,
+  type RecordPickerDetails,
+  type RecordPickerLabels,
+  type RecordPickerOwnProps,
+  type RecordPickerProps,
+} from "./components/ui/record-picker.js";
 export {
   RecurrenceEditor,
   type RecurrenceEditorLabels,

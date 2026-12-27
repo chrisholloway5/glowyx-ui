@@ -184,6 +184,18 @@
       ]
     },
     {
+      "name": "company-lookup",
+      "type": "registry:ui",
+      "title": "Company Lookup",
+      "description": "Finds a firm in a register and fills in its legal name, address and state.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/company-lookup.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "conditional-fields",
       "type": "registry:ui",
       "title": "Conditional Fields",
@@ -436,6 +448,18 @@
       ]
     },
     {
+      "name": "institution-picker",
+      "type": "registry:ui",
+      "title": "Institution Picker",
+      "description": "Finds a school, clinic or firm among thousands and goes on to its sign-in.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/institution-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "key-value-editor",
       "type": "registry:ui",
       "title": "Key Value Editor",
@@ -628,6 +652,18 @@
       ]
     },
     {
+      "name": "people-picker",
+      "type": "registry:ui",
+      "title": "People Picker",
+      "description": "Finds colleagues by name, team or role, shows who is away, and adds you in one press.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/people-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "phone-input",
       "type": "registry:ui",
       "title": "Phone Input",
@@ -731,6 +767,30 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/rating.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "recipients-field",
+      "type": "registry:ui",
+      "title": "Recipients Field",
+      "description": "To, Copy and Hidden copy of a mail, with addresses as chips and outsiders marked.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/recipients-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "record-picker",
+      "type": "registry:ui",
+      "title": "Record Picker",
+      "description": "Joins records from another list: search, choose, see them as chips or make one.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/record-picker.tsx",
           "type": "registry:ui"
         }
       ]
@@ -26738,6 +26798,30 @@
       ]
     },
     {
+      "name": "people-picker-list",
+      "type": "registry:lib",
+      "title": "People Picker List",
+      "description": "The field and list that pickers of people and records share, with their states.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/people-picker-list.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "people-picker-status",
+      "type": "registry:lib",
+      "title": "People Picker Status",
+      "description": "The line below a picker's rows that says what goes on, and offers another try.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/people-picker-status.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "period-stepper-picker",
       "type": "registry:component",
       "title": "Period Stepper Picker",
@@ -27057,6 +27141,66 @@
       "files": [
         {
           "path": "packages/ui/src/lib/read-spam-trap.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "recipients-field-chips",
+      "type": "registry:lib",
+      "title": "Recipients Field Chips",
+      "description": "The addresses on a line of the Recipients Field, with their marks and keys.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/recipients-field-chips.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "recipients-field-line",
+      "type": "registry:lib",
+      "title": "Recipients Field Line",
+      "description": "One line of the Recipients Field: its box, its suggestions and the menu of a chip.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/recipients-field-line.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "recipients-field-rest",
+      "type": "registry:lib",
+      "title": "Recipients Field Rest",
+      "description": "Takes the text that is left in a box of the Recipients Field, at the right moment.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/recipients-field-rest.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "recipients-field-suggestions",
+      "type": "registry:lib",
+      "title": "Recipients Field Suggestions",
+      "description": "The list of people and groups that a line of the Recipients Field suggests.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/recipients-field-suggestions.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "recipients-field-text",
+      "type": "registry:lib",
+      "title": "Recipients Field Text",
+      "description": "The words of the Recipients Field, and how typed and pasted addresses are read.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/recipients-field-text.ts",
           "type": "registry:lib"
         }
       ]
