@@ -25,6 +25,14 @@ function seen(el: Element): Edges {
   const { left, top, right, bottom } = el.getBoundingClientRect();
   const edges: Edges = [left, top, right, bottom];
   if (getComputedStyle(el).position === "fixed") return edges;
+  // A drawing cuts its parts to a shape inside it, such as a glass with a wave in it.
+  const drawing = el.closest("svg [clip-path]") && el.closest("svg")?.getBoundingClientRect();
+  if (drawing) {
+    edges[0] = Math.max(edges[0], drawing.left);
+    edges[1] = Math.max(edges[1], drawing.top);
+    edges[2] = Math.min(edges[2], drawing.right);
+    edges[3] = Math.min(edges[3], drawing.bottom);
+  }
   for (let up = el.parentElement; up && up !== document.body; up = up.parentElement) {
     const { overflowX, overflowY, position } = getComputedStyle(up);
     const box = up.getBoundingClientRect();
