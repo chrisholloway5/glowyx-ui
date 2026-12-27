@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { itemPage } from "./page.js";
+import { brokenWords, itemPage } from "./page.js";
 
 const { open } = itemPage("people-picker");
 const everywhere = { tag: "@engines" };
@@ -40,6 +40,23 @@ test("keeps long names inside a screen of 320 px", everywhere, async ({ page }) 
   await page.getByRole("combobox", { name: "Reviewers" }).click();
   await page.getByRole("option", { name: /Konstantinopoulos/ }).click();
   await expect(page.locator("[data-slot=multi-select-chip]")).toHaveCount(1);
+  const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  expect(over).toBeLessThanOrEqual(0);
+});
+
+test("can be read in a narrow field on a phone with large text", everywhere, async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 1000 });
+  await open(page, "Several");
+  await page.locator("html[data-hydrated]").waitFor({ state: "attached" });
+  // The font is one with the same widths everywhere.
+  await page.addStyleTag({
+    content:
+      "html{font-size:200%}body *{font-family:Arial,sans-serif}[data-testid=form]{width:130px}",
+  });
+  await page.getByRole("combobox", { name: "Reviewers" }).click();
+  const ben = page.getByRole("option", { name: /Ben/ }).locator("[data-slot=people-picker-text]");
+  await expect(ben).toBeVisible();
+  expect(await brokenWords(ben)).toEqual([]);
   const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(over).toBeLessThanOrEqual(0);
 });

@@ -155,6 +155,8 @@ export interface PickerListProps<Item> extends InputProps {
 
 const ADD = "+add";
 const none: readonly string[] = [];
+/** A field may be narrower than what can be read, as in a card on a phone with large text. */
+const popupWidth = "min-w-[min(12rem,var(--available-width))]";
 type BaseKeyboardEvent = KeyboardEvent<HTMLInputElement> & { preventBaseUIHandler: () => void };
 
 function PickerListInner(
@@ -466,7 +468,7 @@ function PickerListInner(
               return <MultiSelectChip media={own?.media}>{own?.text}</MultiSelectChip>;
             }}
           </MultiSelectField>
-          <MultiSelectContent container={container}>
+          <MultiSelectContent container={container} className={popupWidth}>
             <MultiSelectList {...listProps} />
             {rest}
           </MultiSelectContent>
@@ -482,7 +484,7 @@ function PickerListInner(
           onOpenChange={(open, details) => changeOpen(open, details.reason)}
         >
           <ComboboxInput {...field} clearLabel={words.clear} triggerLabel={words.open} />
-          <ComboboxContent container={container}>
+          <ComboboxContent container={container} className={popupWidth}>
             <ComboboxList {...listProps} />
             {rest}
           </ComboboxContent>

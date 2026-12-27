@@ -359,9 +359,16 @@ const Root = forwardRef(function PeoplePicker(
       awayOf(person),
     ].filter((note) => note !== undefined);
     return (
-      <span data-slot="people-picker-option" className="flex min-w-0 items-center gap-2">
+      <span
+        data-slot="people-picker-option"
+        // With large text on a phone the words go below the picture.
+        className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1"
+      >
         <Face person={person} size="sm" />
-        <span data-slot="people-picker-text" className="flex min-w-0 flex-1 flex-col wrap-anywhere">
+        <span
+          data-slot="people-picker-text"
+          className="flex min-w-0 max-w-full flex-[1_1_5rem] flex-col wrap-anywhere"
+        >
           <span data-slot="people-picker-name">
             {row.me && (
               <span data-slot="people-picker-me" className="me-1 font-medium">
