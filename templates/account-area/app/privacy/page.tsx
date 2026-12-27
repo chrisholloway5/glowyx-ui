@@ -17,8 +17,9 @@ export default function PrivacyPage() {
         <Part id="cookies" title="In your browser">
           <ul>
             <li>
-              A cookie that says that you are signed in. It goes when you close the browser, or
-              after 30 days if you have ticked “Stay signed in”.
+              A cookie that says that you are signed in. It ends when you close the browser and
+              after half an hour without a sign of you, or after 30 days if you have ticked “Stay
+              signed in”.
             </li>
             <li>
               A cookie that knows this browser again after a second step, for 30 days, and one for
@@ -43,9 +44,11 @@ export default function PrivacyPage() {
         </Part>
         <Part id="others" title="Who else sees it">
           <p>
-            The people of your place see your name, your picture and which keys you have. Whoever
-            takes care of our mails and of the payments gets what that needs, and no more. We never
-            see the number of a card.
+            The people of your place see your name, your picture, your address, what you may do,
+            when you were last here and which keys you have. Guests see that of the owners alone.
+            Whether you use a second step is seen by those who look after the members. Whoever takes
+            care of our mails and of the payments gets what that needs, and no more. We never see
+            the number of a card.
           </p>
         </Part>
         <Part id="rights" title="What you can ask for">
