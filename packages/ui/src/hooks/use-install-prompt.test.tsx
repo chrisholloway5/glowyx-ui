@@ -74,11 +74,18 @@ describe("useInstallPrompt", () => {
     await expect(result.current.install()).resolves.toBe(false);
   });
 
-  it("is ready when the offer came before the component, and holds back the browser's bar", () => {
-    const event = offer(accepted());
+  it("is ready when the offer came before the component", () => {
+    offer(accepted());
     const { result } = renderHook(() => useInstallPrompt(), { wrapper: StrictMode });
     expect(result.current.status).toBe("ready");
-    expect(event.defaultPrevented).toBe(true);
+  });
+
+  it("holds the browser's own bar back only while a component uses it", () => {
+    expect(offer(accepted()).defaultPrevented).toBe(false);
+    const { unmount } = renderHook(() => useInstallPrompt(), { wrapper: StrictMode });
+    expect(offer(accepted()).defaultPrevented).toBe(true);
+    unmount();
+    expect(offer(accepted()).defaultPrevented).toBe(false);
   });
 
   it("asks, and says whether the person accepted", async () => {

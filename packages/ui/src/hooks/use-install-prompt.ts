@@ -78,12 +78,14 @@ function install() {
 
 /**
  * The browser makes its offer once, often before the component that shows it is there. So this
- * listens as soon as the module is loaded, and all components share what it heard.
+ * listens as soon as the module is loaded, and all components share what it heard. Listening alone
+ * changes nothing that people see.
  */
 if (typeof window !== "undefined") {
   window.addEventListener("beforeinstallprompt", (event) => {
-    // Or some browsers show a bar of their own at once.
-    event.preventDefault();
+    // Holds back the bar that some browsers show by themselves, but only for a component that is
+    // there to offer it instead. The offer can be used in both cases.
+    if (listeners.size > 0) event.preventDefault();
     answer = null;
     set("ready", event as InstallOffer);
   });

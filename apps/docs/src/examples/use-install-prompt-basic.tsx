@@ -2,6 +2,7 @@
 
 import { Button, useInstallPrompt } from "glowyx-ui";
 import { DownloadIcon } from "lucide-react";
+import { useState } from "react";
 
 const words = {
   unavailable:
@@ -13,6 +14,8 @@ const words = {
 
 export default function UseInstallPromptBasic() {
   const { status, install } = useInstallPrompt();
+  // Once pressed it stays, or the focus would fall on the page.
+  const [isPressed, setPressed] = useState(false);
 
   return (
     <div className="flex w-full max-w-md flex-col items-start gap-4 rounded-xl border border-border bg-card p-6 text-card-foreground">
@@ -22,8 +25,16 @@ export default function UseInstallPromptBasic() {
           See your loans without a signal, and open them from your home screen.
         </p>
       </div>
-      {(status === "ready" || status === "asking") && (
-        <Button loading={status === "asking"} onClick={install}>
+      {(status === "ready" || isPressed) && (
+        <Button
+          loading={status === "asking"}
+          disabled={status === "unavailable" || status === "installed"}
+          focusableWhenDisabled
+          onClick={() => {
+            setPressed(true);
+            install();
+          }}
+        >
           <DownloadIcon />
           Install the app
         </Button>

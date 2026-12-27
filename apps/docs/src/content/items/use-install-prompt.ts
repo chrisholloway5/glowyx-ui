@@ -33,8 +33,12 @@ export default {
   usage: `export function Install() {
   const { status, install } = useInstallPrompt();
 
-  if (status !== "ready") return null;
-  return <Button onClick={install}>Install the app</Button>;
+  if (status !== "ready" && status !== "asking") return null;
+  return (
+    <Button loading={status === "asking"} onClick={install}>
+      Install the app
+    </Button>
+  );
 }`,
   clientUsage: true,
   examples: ["use-install-prompt-basic", "use-install-prompt-menu"],
@@ -46,7 +50,7 @@ export default {
     {
       id: "early",
       title: "Load it early",
-      text: "The browser makes its offer once, soon after the page has loaded, and the hook listens from the moment its module is there. When only a page further on uses it, such as the settings, import a component with the hook in your root layout as well, or the offer is missed.",
+      text: "The browser makes its offer once, soon after the page has loaded, and the hook listens from the moment its module is there. When only a page further on uses it, such as the settings, and its code is loaded with that page, the offer is missed. Use the hook in your root layout as well then.",
     },
     {
       id: "no-offer",
@@ -61,7 +65,7 @@ export default {
     {
       id: "own-bar",
       title: "The browser's own bar",
-      text: "While your app uses the hook, browsers that would show an install bar by themselves don't. So show your own offer somewhere.",
+      text: "Some browsers show an install bar by themselves. While a component with the hook is on the page they don't, so show your own offer somewhere. Without such a component the browser does what it always does: loading the hook alone changes nothing.",
     },
   ],
   signature: "useInstallPrompt(): UseInstallPromptReturn",
