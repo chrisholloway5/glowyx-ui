@@ -675,6 +675,25 @@ export function serverTests(): void {
     expect((await browser.get<Me>("me")).name).toBe("Odile Varnham");
   });
 
+  test("keeps on what nobody can turn off, and takes no choice that would break a page", async () => {
+    const browser = await as("holder");
+    const locked = { row: "sign-in", way: "mail", isOn: false };
+    const free = { row: "bill", way: "app", isOn: false };
+    const before = await browser.get("notifications");
+    for (const ticks of [[locked], [free, locked], [{ ...locked, row: "nothing" }], []]) {
+      await browser.refused("saveTicks", { ticks });
+    }
+    expect(await browser.get("notifications")).toEqual(before);
+
+    for (const change of [{ timeZone: "Nowhere/Never" }, { language: "?" }, { text: 7 }]) {
+      await browser.refused("saveAppearance", { isEverywhere: true, change });
+    }
+    expect(await browser.get("appearance")).toBeNull();
+    const change = { timeZone: "Asia/Tokyo", mode: "dark" };
+    await browser.get("saveAppearance", { isEverywhere: true, change });
+    expect(await browser.get("appearance")).toMatchObject(change);
+  });
+
   test("leads only to a page of its own after signing in", () => {
     expect(goOnTo(`${inside.billing.href}#card`)).toBe(`${inside.billing.href}#card`);
     expect(goOnTo(`${inside.bills.href}?number=SNK-0031`)).toBe(

@@ -54,8 +54,13 @@
   --color-ink-soft: oklch(0.4 0.03 60);
 }
 
-/* A page with a sheet on it, such as a bill, prints the sheet alone. */
 @media print {
+  /* A panel goes to the next sheet in one piece. */
+  [data-slot="settings-panel"] {
+    break-inside: avoid;
+  }
+
+  /* A page with a sheet on it, such as a bill, prints the sheet alone. */
   body:has([data-sheet]) :not(:has([data-sheet]), [data-sheet], [data-sheet] *) {
     display: none;
   }

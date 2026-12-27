@@ -17,7 +17,20 @@ const rows = groups.flatMap((group) => group.rows);
 const isTick = (row: string, way: string) =>
   rows.some(({ id, without = [] }) => id === row && !without.includes(way)) &&
   ways.some(({ id }) => id === way) &&
-  !(`${row}:${way}` in locks);
+  !locks.some((lock) => lock.row === row && lock.way === way);
+
+/** Whether every choice is of its kind. Each page writes its days with them, and would break at a zone that isn't one. */
+function isLook(look: Appearance): boolean {
+  try {
+    new Intl.DateTimeFormat(look.language, { timeZone: look.timeZone });
+  } catch {
+    return false;
+  }
+  return Object.entries(firstAppearance).every(([name, first]) => {
+    const value = look[name as keyof Appearance];
+    return value === null ? first === null : typeof value === typeof (first ?? "");
+  });
+}
 
 /** Nine o'clock on a day that comes, on the clock of the site. */
 function nineOn(isIt: (weekday: string) => boolean): Date {
@@ -53,10 +66,12 @@ export const choiceService = served<ChoiceService>({
     }
     const known = Object.keys(firstAppearance);
     const change = Object.entries(input.change ?? {}).filter(([name]) => known.includes(name));
-    person.appearance = {
+    const next = {
       ...(person.appearance ?? firstAppearance),
       ...(Object.fromEntries(change) as Partial<Appearance>),
     };
+    if (!isLook(next)) throw new Refused({ message: "That can’t be chosen." });
+    person.appearance = next;
     return undefined;
   },
 
