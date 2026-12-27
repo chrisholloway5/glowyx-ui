@@ -12,7 +12,7 @@ How to use Glowyx UI is at [glowyx-ui.com](https://glowyx-ui.com/), and how it i
 | [Releasing](releasing.md) | How a version gets from `main` to npm |
 | [The site's addresses](addresses.md) | Which part of the docs site stands where, and how a second address gets online |
 | [The Figma kit](figma-kit.md) | How the kit gets from the code into a Figma file and to Figma's Community |
-| [The pieces to come](roadmap/0.3.0.md) | A page for each version of the [Roadmap](../ROADMAP.md), with every planned piece by name. `npm run sync` writes them |
+| [The pieces to come](roadmap/0.4.0.md) | A page for each version of the [Roadmap](../ROADMAP.md), with every planned piece by name. `npm run sync` writes them |
 | [Getting Glowyx UI seen](visibility-plan.md) | Where the library is listed, and where it could be |
 
 [`.bestpractices.json`](../.bestpractices.json) has our answers to the questions of the [OpenSSF Best Practices badge](https://www.bestpractices.dev/en/criteria). The badge's site, where we are [project 18728](https://www.bestpractices.dev/en/projects/18728), reads the file when the maintainer opens a level there for the first time, and with "Save (and continue)". It fills in only what is still empty, so an answer that changes has to be put right in both places.
