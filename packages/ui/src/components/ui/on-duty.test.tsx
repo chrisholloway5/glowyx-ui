@@ -176,6 +176,8 @@ describe("OnDuty", () => {
     expect(actions()).toBeNull();
     rerender(only({ href: "mailto:c@example.com" }));
     expect(actions()).toHaveTextContent(/^Write to Cem$/);
+    rerender(only({ href: " java\nscript:alert(1)" }));
+    expect(actions()).toBeNull();
     rerender(only({ phone: "+351 21 000 0000" }));
     expect(actions()).toHaveTextContent(/^Call Cem$/);
     rerender(only({}, { onStandIn: () => {} }));

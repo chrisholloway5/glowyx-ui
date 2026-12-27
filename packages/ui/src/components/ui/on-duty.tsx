@@ -10,6 +10,7 @@ import { useNow } from "../../hooks/use-now.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { initialsOf } from "../../lib/avatar-initials.js";
 import { phoneHref } from "../../lib/place-facts.js";
+import { runsScript } from "../../lib/script-address.js";
 import { timeWithDay } from "../../lib/time-with-day.js";
 import { Avatar, AvatarFallback, AvatarImage } from "./avatar.js";
 import { Button } from "./button.js";
@@ -195,6 +196,7 @@ export const OnDuty = forwardRef<HTMLElement, OnDutyProps>(function OnDuty(
   const stale = old > staleAfter;
   const bad = !person || isOver;
   const phone = callHref(person?.phone);
+  const href = runsScript(person?.href) ? undefined : person?.href;
 
   useFocusHandover(root, `${person?.id} ${you} ${phone}`, () => root.current);
   // The question before standing in stands elsewhere on the page. What it is confirmed for can take
@@ -268,7 +270,7 @@ export const OnDuty = forwardRef<HTMLElement, OnDutyProps>(function OnDuty(
               {say.stale(count.format(Math.floor(old / 60_000)))}
             </p>
           )}
-          {person && !you && (phone || person.href || onStandIn) && (
+          {person && !you && (phone || href || onStandIn) && (
             <div
               data-slot="on-duty-actions"
               className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2"
@@ -283,8 +285,8 @@ export const OnDuty = forwardRef<HTMLElement, OnDutyProps>(function OnDuty(
                   {say.call(person.name)}
                 </a>
               )}
-              {person.href && (
-                <a data-slot="on-duty-write" className={link} href={person.href}>
+              {href && (
+                <a data-slot="on-duty-write" className={link} href={href}>
                   <SendIcon
                     data-slot="on-duty-icon"
                     aria-hidden="true"

@@ -25,6 +25,7 @@ import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { useNow } from "../../hooks/use-now.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
+import { runsScript } from "../../lib/script-address.js";
 import { Button } from "./button.js";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./collapsible.js";
 import { RelativeTime } from "./relative-time.js";
@@ -246,15 +247,16 @@ export const AlarmStrip = forwardRef<HTMLElement, AlarmStripProps>(function Alar
 
   const title = (alarm: Alarm) => {
     const text = <bdi>{alarm.title}</bdi>;
-    if (!alarm.href && !onOpen) return text;
+    const href = runsScript(alarm.href) ? undefined : alarm.href;
+    if (!href && !onOpen) return text;
     const same = {
       "data-slot": "alarm-strip-title",
       className:
         "rounded-sm text-start underline underline-offset-4 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
       onClick: () => onOpen?.(alarm.id),
     };
-    return alarm.href ? (
-      <a {...same} href={alarm.href}>
+    return href ? (
+      <a {...same} href={href}>
         {text}
       </a>
     ) : (

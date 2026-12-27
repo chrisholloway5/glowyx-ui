@@ -219,6 +219,14 @@ describe("QueueStatus", () => {
     expect(names()).toEqual(["Queue c", "Queue b"]);
   });
 
+  it("makes no link of an address that runs a script", () => {
+    const getHref = (id: string) => (id === "a" ? " java\nscript:alert(1)" : `#${id}`);
+    render(view([queue("a"), queue("b")], { getHref }));
+    expect(names()).toHaveLength(2);
+    expect(screen.getAllByRole("link")).toHaveLength(1);
+    expect(screen.getByRole("link")).toHaveAttribute("href", "#b");
+  });
+
   it("keeps the order of the data when asked to, and links each queue", () => {
     const getHref = (id: string) => `#${id}`;
     const { container, rerender } = render(

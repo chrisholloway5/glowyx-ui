@@ -14,6 +14,7 @@ import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { useNow } from "../../hooks/use-now.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
+import { runsScript } from "../../lib/script-address.js";
 
 export interface QueueState {
   id: string;
@@ -212,7 +213,8 @@ export const QueueStatus = forwardRef<HTMLElement, QueueStatusProps>(function Qu
           >
             {rows.map(({ queue, minutes, level }) => {
               const Icon = icons[level];
-              const href = getHref?.(queue.id);
+              const address = getHref?.(queue.id);
+              const href = runsScript(address) ? undefined : address;
               const Tag = href !== undefined ? "a" : onQueueClick ? "button" : "div";
               return (
                 <li

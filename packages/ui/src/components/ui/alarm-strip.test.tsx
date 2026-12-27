@@ -234,6 +234,17 @@ describe("AlarmStrip", () => {
     expect(screen.getByRole("link", { name: "Pump 2" })).toHaveAttribute("href", "#pump");
   });
 
+  it("makes no link of an address that runs a script", () => {
+    const list = [alarm("1", { href: " java\nscript:alert(1)" })];
+    const onOpen = vi.fn();
+    const { rerender } = render(view(list));
+    expect(document.querySelector("a")).toBeNull();
+    expect(screen.getByText("Pump 1")).toBeInTheDocument();
+    rerender(view(list, { onOpen }));
+    fireEvent.click(screen.getByRole("button", { name: "Pump 1" }));
+    expect(onOpen).toHaveBeenCalledWith("1");
+  });
+
   it("names the source, and says when its news are old", () => {
     const { container, rerender } = render(view([alarm("1", { source: "Hall 2" })]));
     // The dot stands outside: inside, a page from right to left puts it at the wrong end.
