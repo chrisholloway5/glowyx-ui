@@ -21,8 +21,8 @@ A tick means finished and checked. There are no dates: a version comes out when 
 | Version | Where it stands | Its pieces by name |
 |:---|:---|:---|
 | [0.3.1: two more whole templates](#031-two-more-whole-templates) | planned | 5 to come |
-| [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 1 being made, 1,083 to come |
-| [0.5.0: maps, networks and 4,000 React components](#050-maps-networks-and-4000-react-components) | planned | 778 to come |
+| [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 1 being made, 1,074 to come |
+| [0.5.0: maps, networks and 4,000 React components](#050-maps-networks-and-4000-react-components) | planned | 777 to come |
 | [0.6.0: 6,000 React components](#060-6000-react-components) | planned | 643 to come |
 | [0.3.0: from 416 components to 669](#030-from-416-components-to-669) | **out, the newest** |  |
 | [0.2.2: fixes](#022-fixes) | out |  |
@@ -77,9 +77,9 @@ The React components by group, each with a goal of its own for 0.6.0:
 | Interactive effects | 35 | 0 | 96 | 134 | 265 | 13 % `■□□□□□□□□□` |
 | Animated icons | 38 | 0 | 124 | 148 | 310 | 12 % `■□□□□□□□□□` |
 | Sections and pages for websites | 86 | 0 | 442 | 482 | 1,010 | 8 % `□□□□□□□□□□` |
-| Sections and pages for apps | 42 | 0 | 431 | 547 | 1,020 | 4 % `□□□□□□□□□□` |
+| Sections and pages for apps | 42 | 0 | 430 | 548 | 1,020 | 4 % `□□□□□□□□□□` |
 | Sections and pages for shops and bookings | 20 | 0 | 121 | 119 | 260 | 7 % `□□□□□□□□□□` |
-| **Together** | 817 | 0 | 2,346 | 3,197 | 6,360 | 12 % `■□□□□□□□□□` |
+| **Together** | 817 | 0 | 2,345 | 3,198 | 6,360 | 12 % `■□□□□□□□□□` |
 
 - **Released** is what the newest version has.
 - **Finished for 0.4.0** is new and checked, and waits for that version. You can't install it yet.
@@ -460,7 +460,7 @@ Accounts and Billing, Online Shop
 - [ ] **About 270 more fonts,** first for scripts that have only a few so far. Only fonts that everybody may use for free in any work.
 - [ ] **About 145 more hooks,** each for a job that people otherwise solve by hand.
 
-**By name:** 1 being made, 1,083 to come. [The page on 0.4.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,831 React components.
+**By name:** 1 being made, 1,074 to come. [The page on 0.4.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,830 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
@@ -469,11 +469,11 @@ Accounts and Billing, Online Shop
 | Effects | 0 | 0 | 53 |
 | Animated icons | 0 | 0 | 19 |
 | Sections and pages for websites | 0 | 0 | 216 |
-| Sections and pages for apps | 0 | 0 | 145 |
+| Sections and pages for apps | 0 | 0 | 144 |
 | Sections and pages for shops and bookings | 0 | 0 | 64 |
 | Whole templates | 0 | 0 | 8 |
-| For developers | 0 | 0 | 50 |
-| Themes and styles | 0 | 0 | 15 |
+| For developers | 0 | 0 | 44 |
+| Themes and styles | 0 | 0 | 13 |
 
 Still to come in 0.4.0:
 
@@ -534,12 +534,12 @@ Allergen Icons, Animated Clinic Icons, Animated Data Icons, Animated Home Device
 </details>
 
 <details>
-<summary>Sections and pages for apps: 145</summary>
+<summary>Sections and pages for apps: 144</summary>
 
 - **Dashboards:** Dashboard: campaigns, Dashboard: company money, Dashboard: filter bar, Dashboard: first run, Dashboard: help desk, Dashboard: my courses, Dashboard: pages under one filter, Dashboard: people, Dashboard: project portfolio, Dashboard: sales pipeline, Dashboard: service health, Dashboard: shop today, Dashboard: subscriptions, Dashboard: the whole company, Dashboard: website visitors, Expiry Watch, Figures: tabs over a chart, Panel: busy hours, Panel: latest records, Panel: parts of a whole, Panel: ranked lists, Panel: scorecard, Panel: targets and pace, Panel: tell me when, Staff Portal Home
 - **Sign-in and first steps:** Access Request, Account Administration, Elevated Access, First Steps, Getting Started List, Link Landing, Organisation Sign-in, Passwordless Sign-in, Sign-in in Steps, Split Sign-in
 - **Settings:** Access Review Rounds, API Keys, Approval Rules, Assistant Rules, Audit Log, Backups and Restore, Confirm Identity, Custom Fields, Deputy Setup, Directory Sync, Domains, Duty Rules, Field Rights, Group Mapping, Key Rotation, Leave or Delete, Licence Status, Machine Accounts, Notice Planner, Number Series, Roles and Rights, Seat Use, Security Policy, Setting by Unit, Settings Transfer, Sign-in Log, Sign-in Rules, Single Sign-on and Directory, State Editor, Workspace Settings
-- **Work screens:** Access Review, Alert Inbox, Approval Queue, Attendance List, Benefits Choice, Calendar Screen, Card List, Corrective Action, Customer Tenants, Deals Board, Dispatch Board, Edit Form, Failed Messages, File Browser, Focus Shell, Forecast by Team, Import Report, Import Wizard, Incident Room, Interface Monitor, Joiner and Leaver Plan, Legal Hold, List and Detail Screen, Log Search, Maintenance Window, Managed Devices, Merge Duplicates, On-Call Rota, Organisation Editor, Pay Review, Payroll Run, People Directory, Position Plan, Project List, Project Overview, Project Plan, Rail Shell, Request Catalogue, Rule Editor, Saved Views Screen, Search Results, Stacked List, Step Wizard, Task Board, Task List Screen, Task Page, Timetable Builder, Top Bar Shell, Training Matrix, Update Rollout, Workload
+- **Work screens:** Access Review, Alert Inbox, Approval Queue, Attendance List, Benefits Choice, Calendar Screen, Card List, Corrective Action, Customer Tenants, Deals Board, Dispatch Board, Edit Form, Failed Messages, File Browser, Focus Shell, Forecast by Team, Import Report, Import Wizard, Incident Room, Interface Monitor, Joiner and Leaver Plan, Legal Hold, Log Search, Maintenance Window, Managed Devices, Merge Duplicates, On-Call Rota, Organisation Editor, Pay Review, Payroll Run, People Directory, Position Plan, Project List, Project Overview, Project Plan, Rail Shell, Request Catalogue, Rule Editor, Saved Views Screen, Search Results, Stacked List, Step Wizard, Task Board, Task List Screen, Task Page, Timetable Builder, Top Bar Shell, Training Matrix, Update Rollout, Workload
 - **AI:** AI: agent console, AI: chat with a canvas
 - **Messages and media:** Call: meeting room, Chat: groups, Chat: messages, Chat: team channels, Comments: under an article, Feed: home, Feed: one post, Mail: three panes, Music: library and player, Notifications: page, Profile: social, Support: help pages, Support: help window, Support: my requests, Support: ticket desk, Video: course, Video: watch
 - **Phone screens:** Phone: detail, Phone: home, Phone: messenger, Phone: search
@@ -563,18 +563,18 @@ Course, Customer Management, Event, Help Desk, Identity and Access, Project Tool
 </details>
 
 <details>
-<summary>For developers: 50</summary>
+<summary>For developers: 44</summary>
 
-- **Hooks:** useCamera, useCodeScanner, useComposing, useDashboardState, useDeviceTilt, useDoublePress, useDownload, useEffectBudget, useGamepad, useHover, useItemList, useListKeys, useLoad, useLoadPages, useLocalDatabase, useLocalFile, useMediaDevices, useOutbox, usePosition, usePreload, usePushMessages, useRevealInvalid with tabs, useScreenShare, useSearchList, useSendOnLeave, useServerClock, useServerEvents, useSpeech, useSteadyValue, useTabLeader, useTabTalk, useTaskQueue, useTogether, useTurnGesture, useTween, useTwoFingers, useUpload, useVariant, useViewTime
-- **Helpers without a page of their own:** Component variables, Layer tokens, Layout tokens, Motion tokens, Pattern Tiles, Shader Parts, Theme file, Tile Math, useCanvasLayer, useShaderLayer, useThemeInks
+- **Hooks:** useCodeScanner, useComposing, useDashboardState, useDeviceTilt, useDoublePress, useDownload, useEffectBudget, useGamepad, useHover, useItemList, useListKeys, useLoad, useLoadPages, useLocalDatabase, useLocalFile, useMediaDevices, useOutbox, usePosition, usePreload, usePushMessages, useRevealInvalid with tabs, useScreenShare, useSearchList, useSendOnLeave, useServerClock, useServerEvents, useSpeech, useSteadyValue, useTabLeader, useTabTalk, useTaskQueue, useTogether, useTurnGesture, useTween, useTwoFingers, useUpload, useVariant, useViewTime
+- **Helpers without a page of their own:** Pattern Tiles, Shader Parts, Tile Math, useCanvasLayer, useShaderLayer, useThemeInks
 
 </details>
 
 <details>
-<summary>Themes and styles: 15</summary>
+<summary>Themes and styles: 13</summary>
 
-- **Colour themes:** Blue, Emerald, High Contrast, Ink, Orange, Pocket, Red, Rose, Slate, Stone, Teal, Violet
-- **Modes:** System mode, Wireframe mode
+- **Colour themes:** Blue, Emerald, Ink, Orange, Pocket, Red, Rose, Slate, Stone, Teal, Violet
+- **Modes:** System mode
 - **Ready-made styles:** Glows
 
 </details>
@@ -630,7 +630,7 @@ Course, Customer Management, Event, Help Desk, Identity and Access, Project Tool
 - [ ] **About 70 more themes,** and a builder that makes one from a few choices.
 - [ ] **About 350 more fonts and 180 more hooks.**
 
-**By name:** 778 to come. [The page on 0.5.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.5.0.md) names all of them and says of each what it is. With all of these, there are 2,553 React components.
+**By name:** 777 to come. [The page on 0.5.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.5.0.md) names all of them and says of each what it is. With all of these, there are 2,552 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
@@ -643,7 +643,7 @@ Course, Customer Management, Event, Help Desk, Identity and Access, Project Tool
 | Sections and pages for shops and bookings | 0 | 0 | 1 |
 | Whole templates | 0 | 0 | 7 |
 | For developers | 0 | 0 | 9 |
-| Themes and styles | 0 | 0 | 37 |
+| Themes and styles | 0 | 0 | 36 |
 
 Still to come in 0.5.0:
 
@@ -738,9 +738,9 @@ Charity, Insurance Claims, Podcast, Public Services, Purchasing, Trip Companion,
 </details>
 
 <details>
-<summary>Themes and styles: 37</summary>
+<summary>Themes and styles: 36</summary>
 
-- **Colour themes:** Blossom, Blueprint, Candlelight, Candy, Citrus, Civic, Clay, Clear Signals, Clinic, Concrete, Desert, Eclipse, Forest, Glacier, Glasshouse, Graphite, Lagoon, Manuscript, Matcha, Midnight, Neon, Newsprint, Polar Lights, Porcelain, Poster, Sketchbook, Sky, Terminal Green, Two Inks, Volcano, Volt
+- **Colour themes:** Blossom, Blueprint, Candlelight, Candy, Citrus, Civic, Clay, Clinic, Concrete, Desert, Eclipse, Forest, Glacier, Glasshouse, Graphite, Lagoon, Manuscript, Matcha, Midnight, Neon, Newsprint, Polar Lights, Porcelain, Poster, Sketchbook, Sky, Terminal Green, Two Inks, Volcano, Volt
 - **Modes:** Brand section, Print mode
 - **Ready-made styles:** Chart palettes, Entrances and exits, Moulded surfaces, Theme gradients
 
@@ -772,7 +772,7 @@ Charity, Insurance Claims, Podcast, Public Services, Purchasing, Trip Companion,
 - [ ] **Six more whole templates:** Health Care, Banking, Hotel, Marketplace, Community and Smart Home.
 - [ ] **About 8,000 more icons, 350 more fonts, 170 more hooks and 70 more themes.**
 
-**By name:** 643 to come. [The page on 0.6.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.6.0.md) names all of them and says of each what it is. With all of these, there are 3,163 React components.
+**By name:** 643 to come. [The page on 0.6.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.6.0.md) names all of them and says of each what it is. With all of these, there are 3,162 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
