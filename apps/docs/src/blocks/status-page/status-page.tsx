@@ -126,7 +126,7 @@ export function StatusPage({
   // A page with services of its own gets none of the sample's incidents: they would be read as its own.
   const isMadeUp = ownGroups === undefined && !refresh;
   const givenGroups = ownGroups ?? (isMadeUp ? ourGroups : []);
-  const givenIncidents = ownIncidents ?? (isMadeUp ? ourIncidents : []);
+  const givenIncidents = ownIncidents ?? (isMadeUp ? ourIncidents : undefined);
   const planned = ownPlanned ?? (isMadeUp ? ourPlanned : []);
   // The sample stands still at its moment.
   const isSample = isMadeUp && ownUpdated === undefined;
@@ -144,7 +144,9 @@ export function StatusPage({
       ? news
       : undefined;
   const groups = fetched?.groups ?? givenGroups;
-  const incidents = fetched?.incidents ?? givenIncidents;
+  // Not handed over is not the same as none: then the page says nothing about them.
+  const known = fetched?.incidents ?? givenIncidents;
+  const incidents = known ?? [];
   const updatedAt = fetched ? fetched.updatedAt : givenUpdated;
   const age = useAge(updatedAt, reader, refresh !== undefined);
   // What nobody can read is no sign that it is fresh.
@@ -352,27 +354,29 @@ export function StatusPage({
           </div>
         ))}
 
-        {/* biome-ignore lint/a11y/noStaticElementInteractions: it only notes where the focus is. */}
-        <div
-          className="min-w-0"
-          onFocus={() => {
-            inside.current = true;
-          }}
-          onBlur={(event: FocusEvent<HTMLElement>) => {
-            // The window was left, and not what is in it.
-            if (document.activeElement === event.target) return;
-            inside.current = event.currentTarget.contains(event.relatedTarget);
-          }}
-        >
-          <SectionItemTitle ref={history} tabIndex={-1} className="mb-3">
-            {labels.incidents}
-          </SectionItemTitle>
-          {incidents.length === 0 ? (
-            <p className="text-muted-foreground">{labels.noIncidents}</p>
-          ) : (
-            <ul className="flex min-w-0 flex-col gap-3">{[...open, ...over].map(incident)}</ul>
-          )}
-        </div>
+        {known && (
+          // biome-ignore lint/a11y/noStaticElementInteractions: it only notes where the focus is.
+          <div
+            className="min-w-0"
+            onFocus={() => {
+              inside.current = true;
+            }}
+            onBlur={(event: FocusEvent<HTMLElement>) => {
+              // The window was left, and not what is in it.
+              if (document.activeElement === event.target) return;
+              inside.current = event.currentTarget.contains(event.relatedTarget);
+            }}
+          >
+            <SectionItemTitle ref={history} tabIndex={-1} className="mb-3">
+              {labels.incidents}
+            </SectionItemTitle>
+            {incidents.length === 0 ? (
+              <p className="text-muted-foreground">{labels.noIncidents}</p>
+            ) : (
+              <ul className="flex min-w-0 flex-col gap-3">{[...open, ...over].map(incident)}</ul>
+            )}
+          </div>
+        )}
 
         {works.length > 0 && (
           <div className="min-w-0">

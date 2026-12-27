@@ -210,11 +210,14 @@ describe("the page", () => {
     expect(screen.getByText("All systems work")).toBeTruthy();
     expect(screen.queryByText("Checkout takes longer than usual")).toBeNull();
     expect(screen.queryByText("We move the mail to a new home")).toBeNull();
+    // Nobody said that there were none.
+    expect(screen.queryByText(data.labels.noIncidents)).toBeNull();
     cleanup();
     // Before the first answer nobody knows anything.
     render(<StatusPage refresh={() => new Promise(() => {})} />);
     expect(screen.getByText(data.labels.overall.none)).toBeTruthy();
     expect(screen.queryByText("Web shop")).toBeNull();
+    expect(screen.queryByText(data.labels.noIncidents)).toBeNull();
   });
 
   it("marks planned work that is going on, says so at the top, and drops what is over", () => {
