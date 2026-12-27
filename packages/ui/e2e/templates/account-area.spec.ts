@@ -774,7 +774,7 @@ test.describe("states", () => {
     });
   }
 
-  test("has the sixteen mails, each with a subject, a text and no address that is broken", async ({
+  test("has the seventeen mails, each with a subject, a text and no address that is broken", async ({
     page,
   }) => {
     await open(page, "/sample");

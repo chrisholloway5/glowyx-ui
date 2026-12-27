@@ -9,6 +9,7 @@ export type MailKind =
   | "password-changed"
   | "confirm-address"
   | "address-changes"
+  | "address-changed"
   | "second-step-on"
   | "second-step-off"
   | "recovery-codes"
@@ -172,6 +173,18 @@ export function letterOf({ kind, to, name, secret, facts = {} }: Mail, origin: s
         words: [
           hello,
           "somebody who is signed in to your account wants to use another address from now on. This one counts until the new one is confirmed.",
+        ],
+        button: secure,
+        note: notYou,
+      };
+    case "address-changed":
+      return {
+        subject: `Your address at ${site.name} has changed`,
+        preview: "Your mails go to another address from now on.",
+        title: "Your address has changed",
+        words: [
+          hello,
+          "your account has another address now, and that is where our mails go. You can still ask for a new password with this one, as long as it stands in your account.",
         ],
         button: secure,
         note: notYou,

@@ -26,7 +26,7 @@ Snecklow is an invented product that knows who has which key. `/keys` is its onl
 
 `lib/acts.ts` describes every function: what it gets, what it gives back, and what a refusal can say. The pages know nothing else, so none of them changes when you put your own in place of the stand-in, one service after the other. A function that you have not written yet can go on being answered by the stand-in while you build, but never for true accounts.
 
-The sixteen mails are in `mails/letters.ts`. `renderMail` in `mails/render.tsx` makes HTML and plain text of each.
+The seventeen mails are in `mails/letters.ts`. `renderMail` in `mails/render.tsx` makes HTML and plain text of each.
 
 Then take the stand-in out:
 
@@ -68,7 +68,7 @@ No password, code or link is kept in the browser. What stands after the `#` in t
 ## What it can't do yet
 
 - Passkeys, codes by text message, and signing in with another provider. The sections have places for them: `settings-security`, `two-step-challenge`, `sign-in-card`.
-- Telling people what they have ticked. The page for notifications keeps each choice, and only the sixteen mails are ever sent. Before your server sends anything else, it has to look at what `choices` holds.
+- Telling people what they have ticked. The page for notifications keeps each choice, and only the seventeen mails are ever sent. Before your server sends anything else, it has to look at what `choices` holds.
 - Notes in the browser or on a phone. The page for notifications leaves the first out while `hasBrowser` is `false`, and another way is one more line in `ways`, in the same file.
 - One person belongs to one place. A list to change between several is yours to add.
 

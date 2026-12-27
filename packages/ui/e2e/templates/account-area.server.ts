@@ -614,6 +614,32 @@ export function serverTests(): void {
     ).toMatchObject({ lastDay: "2027-06-28" });
   });
 
+  test("a mail about another address says what is so", async () => {
+    const odile = await as("owner+proven");
+    await odile.get("makeMainEmail", { address: `yard@${at}` });
+    const old = `odile@${at}`;
+    expect(await odile.mailTo(old, "address-changed")).toBeTruthy();
+    // And once more when a new one was confirmed, to the one that counted until then.
+    await odile.get("changeEmail", { address: "odile@people.example" });
+    expect(await odile.mailTo(`yard@${at}`, "address-changes")).toBeTruthy();
+    const { secret } = await odile.mailTo("odile@people.example", "confirm-address");
+    await odile.get("openLink", { kind: "confirm", secret });
+    await odile.get("confirm", {});
+    expect(await odile.mailTo(`yard@${at}`, "address-changed")).toBeTruthy();
+  });
+
+  test("a link that was replaced isn’t sent again", async () => {
+    const odile = await as("owner+proven");
+    const address = "odile@people.example";
+    await odile.get("changeEmail", { address });
+    const { secret } = await odile.mailTo(address, "confirm-address");
+    await odile.get("openLink", { kind: "confirm", secret });
+    await odile.get("sendEmailLink", { address });
+    const newer = await odile.mailTo(address, "confirm-address");
+    expect((await odile.refused("sendLinkAgain", { kind: "confirm" })).message).toContain("Begin");
+    expect((await odile.mailTo(address, "confirm-address")).secret).toBe(newer.secret);
+  });
+
   test("an invitation to their own place takes nothing from its only owner", async () => {
     const odile = await as("owner+proven");
     const address = `yard@${at}`;

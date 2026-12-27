@@ -27,6 +27,7 @@ const kinds: readonly MailKind[] = [
   "password-changed",
   "confirm-address",
   "address-changes",
+  "address-changed",
   "second-step-on",
   "second-step-off",
   "recovery-codes",

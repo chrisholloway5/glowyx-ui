@@ -182,7 +182,7 @@ export default {
     {
       path: "/sample",
       title: "All states",
-      does: "A link to every state of every page, and all sixteen mails, for whoever builds with it.",
+      does: "A link to every state of every page, and all seventeen mails, for whoever builds with it.",
       sections: [],
     },
     {
@@ -216,7 +216,7 @@ export default {
       text: "The readme lists what a server has to decide, and never the browser: who may do what, how often somebody may try, the last owner, and every sum.",
     },
     {
-      text: "The name, the web address, every page and the shortest password stand in `content/site.ts`, the plans in `content/plans.ts`, the roles in `lib/rights.ts` and the sixteen mails in `mails/letters.ts`.",
+      text: "The name, the web address, every page and the shortest password stand in `content/site.ts`, the plans in `content/plans.ts`, the roles in `lib/rights.ts` and the seventeen mails in `mails/letters.ts`.",
     },
     {
       text: "The look stands in `content/look.ts` and `app/look.css`, and brick, stone and brass in `app/globals.css`, for day and for night. `colour` in `content/site.ts` and `app/icon.svg` don't follow a new colour by themselves.",

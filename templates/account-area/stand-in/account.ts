@@ -148,7 +148,7 @@ export const accountService = served<AccountService>({
     if (personAt(data, other.address))
       throw new Refused({ message: "This address can’t be used." });
     proven(now);
-    tell(data, person, "address-changes");
+    tell(data, person, "address-changed");
     person.others = [
       { address: person.email, isConfirmed: true },
       ...person.others.filter((each) => each !== other),

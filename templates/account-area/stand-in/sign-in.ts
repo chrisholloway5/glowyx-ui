@@ -436,6 +436,8 @@ export const signInService = served<SignInService>({
   sendLinkAgain: async (data, input, caller) => {
     const errand = errandIn(data, await idIn(caller, cookieOf[input.kind] ?? "link-password"));
     if (!errand) return nothing();
+    // A newer one is on its way already, and a mail with this one would lead nowhere.
+    if (errand.isReplaced && errand.kind !== "password") return nothing();
     await sparing(data, `again ${errand.email}`);
     const person = personIn(data, errand.person);
     if (errand.kind === "password" && person) sendPasswordLink(data, person, errand.to);
@@ -490,6 +492,9 @@ export const signInService = served<SignInService>({
         throw new Refused({ message: "This address can’t be used. Take another one." });
       }
       if (person.waiting && isSame(person.waiting, errand.email)) {
+        // To the old one: whoever has it hears of it, also when it was somebody else who did this.
+        const { email: to, profile } = person;
+        post(data, { kind: "address-changed", to, name: profile.nickname });
         person.others = [
           { address: person.email, isConfirmed: true },
           ...person.others.filter(({ address }) => !isSame(address, errand.email)),
