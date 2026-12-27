@@ -309,7 +309,11 @@ export const AlarmStrip = forwardRef<HTMLElement, AlarmStripProps>(function Alar
                   </>
                 )}
                 <span data-slot="alarm-strip-detail" className="block text-muted-foreground">
-                  {top.source && <bdi>{top.source} · </bdi>}
+                  {top.source && (
+                    <>
+                      <bdi>{top.source}</bdi> ·{" "}
+                    </>
+                  )}
                   <RelativeTime value={top.since} locale={locale} timeZone={timeZone} now={now} />
                   {top.seenBy && ` · ${say.seenBy(top.seenBy)}`}
                   {times > 1 && ` · ${say.again(count.format(times))}`}

@@ -169,6 +169,10 @@ describe("AlarmStrip", () => {
 
   it("names the source, and says when its news are old", () => {
     const { container, rerender } = render(view([alarm("1", { source: "Hall 2" })]));
+    // The dot stands outside: inside, a page from right to left puts it at the wrong end.
+    expect(container.querySelector("[data-slot=alarm-strip-detail] bdi")?.textContent).toBe(
+      "Hall 2",
+    );
     expect(container).toHaveTextContent("Hall 2 · ");
     expect(container).not.toHaveTextContent("No news");
     rerender(view([alarm("1")], { updatedAt: "2000-01-01T00:00:00Z" }));
