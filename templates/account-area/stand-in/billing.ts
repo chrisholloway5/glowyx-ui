@@ -65,7 +65,6 @@ const isFree = (plan: KeptPlan) => priceOf(plan) === 0;
  */
 function writeBill(place: Place, lines: KeptBill["lines"]): void {
   const amount = lines.reduce((sum, line) => sum + line.amount, 0);
-  if (amount === 0) return;
   const isPaid = place.payment?.kind !== "bill";
   const last = Number(place.bills[0]?.number.split("-")[1] ?? 0);
   place.bills.unshift({
@@ -230,12 +229,11 @@ function carryOut(
   // Somebody may have come while the bank was thinking.
   const seats = Math.max(sum.after.seats, place.members.length);
   place.plan = { ...sum.after, seats };
-  if (sum.dueNow > 0 || hadMissing) {
-    writeBill(
-      place,
-      sum.lines.flatMap(({ text, amount, isMissing }) => (isMissing ? [] : [{ text, amount }])),
-    );
-  }
+  // Also when nothing is due because enough was left over: something was bought all the same.
+  const lines = sum.lines.flatMap(({ text, amount, isMissing }) =>
+    isMissing ? [] : [{ text, amount }],
+  );
+  if (lines.length > 0) writeBill(place, lines);
   const { coming } = sum.after;
   const plan = planOf(coming?.plan ?? sum.after.plan)?.name ?? "";
   const day = coming ? dayIn(coming.date) : dayIn(dayOf(Date.now()));

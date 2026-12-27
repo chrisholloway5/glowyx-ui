@@ -959,12 +959,19 @@ export function serverTests(): void {
       setClock(noon);
       const odile = await as("owner+proven");
       // 200 people for a month, and then two for a year: more is unused than the year costs.
+      const before = await billsOf(odile);
       const change = async (choice: object, key: string) => {
         const { dueNow } = await odile.get<Quote>("quotePlan", choice);
         await odile.get("changePlan", { ...choice, dueNow, key });
+        return Math.round(Number(dueNow) * 100);
       };
-      await change({ plan: "terrace", period: "month", seats: 200 }, "one");
-      await change({ plan: "terrace", period: "year", seats: 10 }, "two");
+      const paid = await change({ plan: "terrace", period: "month", seats: 200 }, "one");
+      expect(await change({ plan: "terrace", period: "year", seats: 10 }, "two")).toBe(0);
+      // The year was bought, so there is a bill for it, and all of them come to what was paid.
+      const both = await billsOf(odile);
+      expect(both).toHaveLength(before.length + 2);
+      expect(both[0]).toMatchObject({ amount: "0.00", status: "paid" });
+      expect(sumOf(both) - sumOf(before)).toBe(paid);
       const { bills } = await odile.get<Billing>("billing");
       const next = bills?.subscription.next as { amount: string; date: string };
       expect(Number(next.amount)).toBeLessThan(300);
@@ -979,6 +986,17 @@ export function serverTests(): void {
       expect((await odile.get<Billing>("billing")).bills?.subscription.next).toMatchObject({
         amount: "300.00",
       });
+    });
+
+    test("whoever takes an end back by choosing the same again buys nothing", async () => {
+      setClock(noon);
+      const odile = await as("owner+proven");
+      const before = await billsOf(odile);
+      await odile.get("endPlan");
+      expect(await odile.get("quotePlan", ten)).toMatchObject({ dueNow: "0.00", lines: [] });
+      await odile.get("changePlan", { ...ten, dueNow: "0.00", key: "one" });
+      expect((await odile.get<Billing>("billing")).bills?.subscription.status).toBe("active");
+      expect(await billsOf(odile)).toEqual(before);
     });
 
     test("whoever may not see the bills isn't told that one is missing", async () => {

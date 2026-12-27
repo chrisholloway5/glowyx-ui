@@ -84,6 +84,8 @@ export const isSameChoice = (one: PlanChoice, other: PlanChoice) =>
   // What costs nothing is paid neither by the month nor by the year.
   (one.period === other.period || priceOf(one) + priceOf(other) === 0);
 
+const totalOf = (lines: Sum["lines"]) => lines.reduce((sum, { amount }) => sum + amount, 0);
+
 const people = (count: number) => (count === 1 ? "1 person" : `${count} people`);
 const nameOf = (choice: PlanChoice) => planOf(choice.plan)?.name ?? choice.plan;
 
@@ -154,29 +156,33 @@ export function sumOf(now: KeptPlan, wanted: PlanChoice, there: number, today: s
     const unused = before === 0 ? 0 : Math.round((before * left) / length);
     const price = isNewPeriod ? full : Math.round((full * left) / length);
     const days = isNewPeriod ? `for a ${choice.period}` : `for ${left} of ${length} days`;
-    lines = [{ text: `${name} for ${people(choice.seats)}, ${days}`, amount: price }];
-    if (unused > 0) {
-      const old = `${nameOf(now)} for ${people(now.seats)}, ${left} unused days`;
-      lines.push({ text: old, amount: -unused });
+    // Whoever takes back an end, or a change that was to come, buys nothing.
+    if (!isSameChoice(now, choice)) {
+      lines = [{ text: `${name} for ${people(choice.seats)}, ${days}`, amount: price }];
+      if (unused > 0) {
+        const old = `${nameOf(now)} for ${people(now.seats)}, ${left} unused days`;
+        lines.push({ text: old, amount: -unused });
+      }
     }
     if (now.missing) {
       const { amount } = now.missing;
       lines.push({ text: "The payment that is still missing", amount, isMissing: true });
     }
-    if (now.credit > 0) lines.push({ text: "Left over from before", amount: -now.credit });
-    const total = lines.reduce((sum, { amount }) => sum + amount, 0);
+    const credit = Math.max(0, now.credit - totalOf(lines));
+    // So each bill comes to what was paid with it, and what is left over stands on two of them: where it stays, and
+    // where it is used.
+    if (lines.length > 0) {
+      if (now.credit > 0) lines.push({ text: "Left over from before", amount: -now.credit });
+      if (credit > 0) lines.push({ text: "Stays for the next bills", amount: credit });
+    }
     const from = isNewPeriod ? today : now.from;
     const anchor = isNewPeriod ? Number(today.slice(8)) : now.anchor;
     const to = isNewPeriod ? periodAfter(today, choice.period, anchor) : now.to;
-    const credit = Math.max(0, -total);
     after = { ...kept, ...choice, status: "active", missing: null, from, to, anchor, credit };
     next = { amount: Math.max(0, full - credit), date: to };
   }
 
-  const dueNow = Math.max(
-    0,
-    lines.reduce((sum, { amount }) => sum + amount, 0),
-  );
+  const dueNow = totalOf(lines);
   return {
     dueNow,
     lines,
