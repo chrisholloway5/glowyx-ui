@@ -9634,6 +9634,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "hooks/use-reveal-invalid",
     "hooks/use-scroll-state",
     "hooks/use-stable-callback",
+    "hooks/use-steady-pending",
     "hooks/use-theme-scope",
     "lib/above-keyboard",
     "lib/button-variants",
