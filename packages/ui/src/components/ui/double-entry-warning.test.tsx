@@ -42,8 +42,26 @@ describe("DoubleEntryWarning", () => {
     expect(container.querySelector("[data-slot^=double]")).toBeNull();
     rerender(view({ matches: [ana, ben], max: 1 }));
     expect(screen.getByText("and 1 more")).toBeInTheDocument();
+    const region = screen.getByRole("region");
+    expect(region).toHaveTextContent(/^This may be here already/);
+    expect(region).toHaveAttribute("data-tone", "info");
+    expect(region).not.toHaveAttribute("data-sure");
     rerender(view({ matches: [{ ...ana, sure: true }] }));
-    expect(screen.getByText("This is here already")).toBeInTheDocument();
+    expect(region).toHaveTextContent(/^This is here already/);
+    expect(region).toHaveAttribute("data-tone", "warning");
+    expect(region).toHaveAttribute("data-sure");
+  });
+
+  it("shows what the page knows of an entry, and makes a button of none by itself", () => {
+    const { container } = render(view({ matches: [{ ...ana, detail: "Customer 14" }, ben] }));
+    const under = [...container.querySelectorAll("[data-slot=item-description]")];
+    expect(under.map((text) => [...text.children].map((line) => line.textContent))).toEqual([
+      ["Customer 14", "same phone number"],
+      ["same name"],
+    ]);
+    expect(screen.getAllByRole("button").map((button) => button.textContent)).toEqual([
+      "It is a new one",
+    ]);
   });
 
   it("keeps dismissed ones away and brings back for a new one", async () => {
@@ -153,6 +171,25 @@ describe("DoubleEntryWarning", () => {
       expect(find).toHaveBeenCalledTimes(2);
     });
 
+    it("seeks once for what is typed in one go, and nothing where the page has matches", async () => {
+      const find = vi.fn(async () => [ben]);
+      const at = (watch: string | null, matches?: DoubleEntry[]) => (
+        <DoubleEntryWarning find={find} watch={watch} matches={matches} />
+      );
+      const { rerender } = render(at(null));
+      for (const watch of ["a", "an", "ana"]) rerender(at(watch));
+      await passTime(500);
+      expect(find).toHaveBeenCalledTimes(1);
+      rerender(at("anas", [ana]));
+      await passTime(500);
+      expect(find).toHaveBeenCalledTimes(1);
+      expect(screen.getByRole("region")).toHaveTextContent("Ana Silva");
+      rerender(at(null));
+      await passTime(500);
+      expect(find).toHaveBeenCalledTimes(1);
+      expect(screen.queryByRole("region")).toBeNull();
+    });
+
     it.each(["rejects", "throws"])("shows nothing of the text before when find %s", async (how) => {
       let find = async (): Promise<DoubleEntry[]> => [ana];
       const at = (watch: string) => <DoubleEntryWarning find={() => find()} watch={watch} />;
@@ -192,8 +229,14 @@ describe("DoubleEntryWarning", () => {
       expect(said()).toBe("This is here already");
     });
 
-    it("announces a set once", async () => {
-      const { rerender } = render(view({}));
+    it("announces a set once, and nothing where nothing is", async () => {
+      const { rerender } = render(view({ matches: [] }));
+      await passTime(200);
+      expect(said()).toBe("");
+      rerender(view({ matches: [ana, ben] }));
+      await passTime(200);
+      expect(said()).toBe("2 entries look like this one");
+      rerender(view({}));
       await passTime(200);
       expect(said()).toBe("1 entry looks like this one");
       await passTime(6000);
@@ -212,6 +255,17 @@ describe("DoubleEntryWarning", () => {
       const room = () =>
         container.querySelector<HTMLElement>("[data-slot=double-entry-warning-room]");
       expect(room()?.style.minHeight).toBe("120px");
+      await passTime(999);
+      expect(room()).not.toBeNull();
+      await passTime(1);
+      expect(room()).toBeNull();
+      // Gone, back, and gone again: a whole second once more.
+      rerender(view({}));
+      rerender(view({ matches: [] }));
+      await passTime(500);
+      rerender(view({}));
+      await passTime(100);
+      rerender(view({ matches: [] }));
       await passTime(999);
       expect(room()).not.toBeNull();
       await passTime(1);
