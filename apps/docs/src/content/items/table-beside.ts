@@ -28,7 +28,7 @@ export default {
 };`,
     },
     {
-      text: "`save` gets the `version` that somebody has seen. When another person has changed the same field since, save nothing and answer `{ record, isSaved: false }` with the record as it is now: the field then opens again with what was written and says what stands there by now. An `Error` with a message is shown word for word.",
+      text: "`save` gets the `version` that somebody has seen. When another person has changed the same field since, save nothing and answer `{ record, isSaved: false }` with the record as it is now: the field then opens again with what was written and says what stands there by now. The message of `{ ok: false, message }` or of an `Error` is shown word for word.",
     },
     {
       text: "The search, the filters, the sorting, the page and the open record stand in the address, so a link leads to the record beside its list. Pass the query your server has as `address`, and its rows as `first`.",

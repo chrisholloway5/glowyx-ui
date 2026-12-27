@@ -34,7 +34,7 @@ export default {
       text: "The facts at the side are a list in `record-page-data.tsx`: `factGroups`. Each group is changed and saved by itself, and `save` gets only what was changed.",
     },
     {
-      text: "`save` also gets the `version` that somebody has seen. When another person has changed one of the same facts since, save nothing and answer `{ record, isSaved: false }`: the form stays open, and says what stands there by now. An `Error` with a message is shown word for word.",
+      text: "`save` also gets the `version` that somebody has seen. When another person has changed one of the same facts since, save nothing and answer `{ record, isSaved: false }`: the form stays open, and says what stands there by now. The message of `{ ok: false, message }` or of an `Error` is shown word for word.",
     },
     {
       text: "The open tab stands in the address, so a link and Back lead to it. Pass the query your server has as `address`, and the record as `first`, then the page is complete before its script runs.",

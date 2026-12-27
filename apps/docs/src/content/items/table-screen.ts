@@ -39,7 +39,7 @@ export default {
 };`,
     },
     {
-      text: "`change` gets the ids of the rows with the `versions` that people have seen, or for all that match the query and the `count` they agreed to. Refuse a row whose version is a newer one, and the whole change when more match by then. An `Error` with a message is shown word for word, so say in it that nothing was changed. After any other failure the section says that it isn't known, and loads the list again.",
+      text: "`change` gets the ids of the rows with the `versions` that people have seen, or for all that match the query and the `count` they agreed to. Refuse a row whose version is a newer one, and the whole change when more match by then. The message of `{ ok: false, message }` or of an `Error` is shown word for word, so say in it that nothing was changed. After any other failure the section says that it isn't known, and loads the list again.",
     },
     {
       text: "The search, the filters, the sorting, the page, the columns and the view stand in the address. Pass what your server has of it as `address`, with the rows for it as `first`, and they are there without the script. A router that keeps the address itself gets it through `navigate`.",
