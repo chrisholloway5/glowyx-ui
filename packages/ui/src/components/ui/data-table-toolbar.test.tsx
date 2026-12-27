@@ -1,8 +1,9 @@
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { useState } from "react";
+import { StrictMode, useState } from "react";
+import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { defaultClasses } from "../../../test/default-classes.js";
 import { useDataTable } from "../../hooks/use-data-table.js";
@@ -156,6 +157,23 @@ describe("DataTableSearch", () => {
     await wait(150);
     expect(field()).toHaveValue(text);
     expect(onSearch).toHaveBeenLastCalledWith(text);
+  });
+
+  it("keeps what was typed before React woke a server's page, and looks for it", async () => {
+    const root = document.createElement("div");
+    const page = (
+      <StrictMode>
+        <Rooms delay={80} />
+      </StrictMode>
+    );
+    root.innerHTML = renderToString(page);
+    document.body.append(root);
+    onTestFinished(() => root.remove());
+    (field() as HTMLInputElement).value = "wil";
+    act(() => void hydrateRoot(root, page));
+    expect(field()).toHaveValue("wil");
+    await waitFor(() => expect(rows()).toEqual(["Willow"]));
+    expect(field()).toHaveValue("wil");
   });
 
   it("sends once people stop typing, and at once on Enter", () => {

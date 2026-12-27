@@ -222,7 +222,11 @@ export const DataTableSearch = forwardRef<HTMLInputElement, DataTableSearchProps
     const [text, setText] = useState(value);
     /** What was sent and hasn't come back yet. An owner that takes its time, such as an address, brings old ones late. */
     const sent = useRef<string[]>([]);
+    const known = useRef(value);
     useEffect(() => {
+      // At the start nothing has changed, and somebody may have typed before a server's page woke up.
+      if (known.current === value) return;
+      known.current = value;
       const place = sent.current.indexOf(value);
       sent.current = place < 0 ? [] : sent.current.slice(place + 1);
       // Nobody typed this here. The owner wants it, such as nothing after "Clear all".
