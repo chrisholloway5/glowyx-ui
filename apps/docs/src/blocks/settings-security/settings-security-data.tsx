@@ -2,16 +2,16 @@
 export interface Protection {
   /** `null` for somebody without a password. `changedAt` is left out if nobody knows. */
   password: { changedAt?: string } | null;
-  /** How many passkeys there are. */
-  passkeys: number;
+  /** How many passkeys there are. `null` where nobody can have one: it then has no row. */
+  passkeys: number | null;
   /** What the second step is, in words: "An app on your phone". `null` for none. */
   secondStep: string | null;
   /** How many recovery codes are left. `null` for somebody who never had any. */
   recoveryCodes: number | null;
   /** Everything that is signed in, this device too. */
   devices: number;
-  /** With whom somebody signs in, such as "Northpass". */
-  providers: readonly string[];
+  /** With whom somebody signs in, such as "Northpass". `null` where that isn't offered: it then has no row. */
+  providers: readonly string[] | null;
 }
 
 export type RowName = keyof Protection;
@@ -160,7 +160,7 @@ export const labels = {
   oddYes: "Yes, that was me",
   oddNo: "No, secure my account",
   oddThanks: "Good. We won’t ask about it again.",
-  /** What follows after "No": three steps, the most urgent first. */
+  /** What follows after "No": two or three steps, the most urgent first. */
   secure: "Secure your account",
   secureText: "Do these in turn. The first one throws out whoever is in there.",
   signOutOthers: "Sign out everywhere else",
@@ -173,7 +173,7 @@ export const labels = {
   newPasswordText: "One that you use nowhere else.",
   checkProviders: "Look at the other services",
   checkProvidersText: "Take away each one that you don’t know.",
-  secured: "I have done all three",
+  secured: "I have done all of this",
   /** What a screen reader hears before an error, since it can't see the sign. */
   error: "Error:",
   offline: "No answer came, so it may not have changed. Try again.",

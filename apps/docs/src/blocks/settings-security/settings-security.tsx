@@ -156,13 +156,19 @@ export function SettingsSecurity({
         labels.noPassword
       ),
     },
-    {
+  ];
+  if (passkeys !== null) {
+    rows.push({
       row: "passkeys",
       has: passkeys > 0,
       says: passkeys > 0 ? labels.passkeyCount(passkeys) : labels.noPasskeys,
-    },
-    { row: "secondStep", has: secondStep !== null, says: secondStep ?? labels.noSecondStep },
-  ];
+    });
+  }
+  rows.push({
+    row: "secondStep",
+    has: secondStep !== null,
+    says: secondStep ?? labels.noSecondStep,
+  });
   // They get somebody in without the second step, so there is no use for them without one.
   if (secondStep) {
     rows.push({
@@ -171,14 +177,14 @@ export function SettingsSecurity({
       says: recoveryCodes === null ? labels.noCodes : labels.codesLeft(recoveryCodes),
     });
   }
-  rows.push(
-    { row: "devices", has: true, says: labels.deviceCount(devices) },
-    {
+  rows.push({ row: "devices", has: true, says: labels.deviceCount(devices) });
+  if (providers !== null) {
+    rows.push({
       row: "providers",
       has: providers.length > 0,
       says: providers.length > 0 ? providers.join(", ") : labels.noProviders,
-    },
-  );
+    });
+  }
   const actionOf = (row: RowName, has: boolean) =>
     has || row === "devices" ? labels.action[row] : labels.addAction[row];
 
@@ -215,6 +221,7 @@ export function SettingsSecurity({
           }}
           remembers={onThatWasMe !== undefined}
           signsOut={onSignOutOthers !== undefined}
+          hasProviders={providers !== null}
           {...{ hrefs, labels, Heading, locale, timeZone }}
         />
       )}

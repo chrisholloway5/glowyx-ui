@@ -119,6 +119,21 @@ it("names in every button what it is about, and adds what isn't there", () => {
   expect(names()).toEqual([password, passkeys, secondStep, labels.action.devices, providers]);
 });
 
+it("has no row and no step for ways in that aren't offered", async () => {
+  const offered = { ...bare, passkeys: null, providers: null };
+  render(<SettingsSecurity protection={offered} events={[odd]} onSignOutOthers={fine} />);
+  const rows = within(screen.getByRole("region", { name: labels.rows })).getAllByRole("link");
+  const { password, secondStep } = labels.addAction;
+  expect(rows.map(({ textContent }) => textContent)).toEqual([
+    password,
+    secondStep,
+    labels.action.devices,
+  ]);
+  await userEvent.setup().click(button(labels.oddNo));
+  expect(screen.getByText(labels.newPassword)).toBeInTheDocument();
+  expect(screen.queryByText(labels.checkProviders)).not.toBeInTheDocument();
+});
+
 describe("an odd event", () => {
   it("goes when it was their own, and isn't asked about again", async () => {
     const onThatWasMe = vi.fn(fine);

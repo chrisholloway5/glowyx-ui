@@ -37,7 +37,7 @@ export default {
       text: "`oddEvent` is what wasn't theirs. Hand it in without `isOdd` from then on, or it is asked about at the next visit too. The three steps stay on the page until somebody has done them, whatever `events` says meanwhile.",
     },
     {
-      text: "`managed` is for rows that the company looks after. They say so in place of their button.",
+      text: "`managed` is for rows that the company looks after. They say so in place of their button. Where your service has no passkeys or no other services at all, pass `passkeys: null` or `providers: null`, and the row isn’t there.",
       code: '<SettingsSecurity managed={{ by: "Harbour Studio", rows: ["password", "secondStep"] }} />',
     },
   ],

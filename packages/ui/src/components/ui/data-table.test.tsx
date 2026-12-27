@@ -784,6 +784,25 @@ describe("DataTable: drawing", () => {
     expect(screen.getByRole("table")).toHaveAttribute("aria-rowcount", "41");
   });
 
+  it("lets a feature say where a row leads and what a press does, after its own props", async () => {
+    const rowAction = vi.fn();
+    const onRowAction = vi.fn();
+    const feature = { id: "test", rowAction };
+    const { rerender } = render(<Invoices features={[feature]} />);
+    await userEvent.click(screen.getByRole("button", { name: "INV-2" }));
+    expect(rowAction).toHaveBeenCalledWith(invoices[1], expect.anything());
+    rerender(<Invoices features={[feature]} onRowAction={onRowAction} />);
+    await userEvent.click(screen.getByText("Tom"));
+    expect(rowAction).toHaveBeenCalledTimes(1);
+    expect(onRowAction).toHaveBeenCalledWith(invoices[4], expect.anything());
+
+    const linked = { id: "test", rowHref: ({ id }: Invoice) => `#${id}` };
+    rerender(<Invoices features={[linked]} />);
+    expect(screen.getByRole("link", { name: "INV-2" })).toHaveAttribute("href", "#INV-2");
+    rerender(<Invoices features={[linked]} rowHref={({ customer }) => `#${customer}`} />);
+    expect(screen.getByRole("link", { name: "INV-2" })).toHaveAttribute("href", "#Ada");
+  });
+
   it("speaks another language", () => {
     render(
       <Invoices

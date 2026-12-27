@@ -1560,6 +1560,10 @@
       "types": "./dist/components/charts/journey-map.d.ts",
       "default": "./dist/components/charts/journey-map.js"
     },
+    "./json-viewer": {
+      "types": "./dist/components/ui/json-viewer.d.ts",
+      "default": "./dist/components/ui/json-viewer.js"
+    },
     "./kanban": {
       "types": "./dist/components/ui/kanban.d.ts",
       "default": "./dist/components/ui/kanban.js"
@@ -1667,6 +1671,10 @@
     "./live-chart": {
       "types": "./dist/components/charts/live-chart.d.ts",
       "default": "./dist/components/charts/live-chart.js"
+    },
+    "./live-value": {
+      "types": "./dist/components/ui/live-value.d.ts",
+      "default": "./dist/components/ui/live-value.js"
     },
     "./load-more": {
       "types": "./dist/components/ui/load-more.d.ts",
@@ -1995,6 +2003,10 @@
     "./pan-zoom": {
       "types": "./dist/components/ui/pan-zoom.d.ts",
       "default": "./dist/components/ui/pan-zoom.js"
+    },
+    "./parameter-list": {
+      "types": "./dist/components/ui/parameter-list.d.ts",
+      "default": "./dist/components/ui/parameter-list.js"
     },
     "./parcel-state-icon": {
       "types": "./dist/components/icons/parcel-state-icon.d.ts",
@@ -2355,6 +2367,10 @@
     "./reasoning": {
       "types": "./dist/components/ui/reasoning.d.ts",
       "default": "./dist/components/ui/reasoning.js"
+    },
+    "./record-panel": {
+      "types": "./dist/components/ui/record-panel.d.ts",
+      "default": "./dist/components/ui/record-panel.js"
     },
     "./recurrence": {
       "types": "./dist/lib/recurrence.d.ts",
@@ -2867,6 +2883,10 @@
     "./sunburst-chart": {
       "types": "./dist/components/charts/sunburst-chart.d.ts",
       "default": "./dist/components/charts/sunburst-chart.js"
+    },
+    "./support-table": {
+      "types": "./dist/components/ui/support-table.d.ts",
+      "default": "./dist/components/ui/support-table.js"
     },
     "./swipe-actions": {
       "types": "./dist/components/ui/swipe-actions.d.ts",
@@ -3503,6 +3523,10 @@
     "./use-print": {
       "types": "./dist/hooks/use-print.d.ts",
       "default": "./dist/hooks/use-print.js"
+    },
+    "./use-record-panel": {
+      "types": "./dist/hooks/use-record-panel.d.ts",
+      "default": "./dist/hooks/use-record-panel.js"
     },
     "./use-records": {
       "types": "./dist/hooks/use-records.d.ts",
