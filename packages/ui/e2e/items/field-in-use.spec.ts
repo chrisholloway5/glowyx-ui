@@ -42,18 +42,21 @@ for (const scene of ["Kinds", "KindsTold"]) {
     await page.getByTestId("arrive").hover();
     await expect(page.getByTestId("Text").getByRole("textbox")).toHaveAttribute("readonly");
     const stops = page.locator(
-      "[data-slot=field-in-use] :is(input:not([aria-hidden=true]),textarea,button,[tabindex='0'],[role=spinbutton])",
+      "[data-slot=field-in-use] :is(input:not([type=hidden],[aria-hidden=true]),textarea,button,[tabindex='0'],[role=spinbutton])",
     );
+    const isInText = () =>
+      page.evaluate(() =>
+        document.activeElement?.matches("textarea,input:not([type=range],[type=checkbox])"),
+      );
     const opened: string[] = [];
     for (let at = 0; at < (await stops.count()); at += 1) {
       const stop = stops.nth(at);
       await stop.dispatchEvent("click");
       await stop.click({ force: true, timeout: 500 }).catch(() => {});
       await stop.evaluate((element: HTMLElement) => element.focus());
-      const isButton = await stop.evaluate((element) => element.matches("button"));
       for (const key of keys) {
-        // On any button of any page this goes back a page in this WebKit.
-        if (key === "Backspace" && isButton && scene === "KindsTold") continue;
+        // Outside a text this goes back a page in this WebKit, on any page.
+        if (key === "Backspace" && scene === "KindsTold" && !(await isInText())) continue;
         await page.keyboard.press(key);
       }
       await stop.evaluate((element) => {
