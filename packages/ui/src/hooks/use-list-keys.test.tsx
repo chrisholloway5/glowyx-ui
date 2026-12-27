@@ -238,7 +238,8 @@ describe("useListKeys", () => {
     press("e");
     expect(at()).toBe(note);
     expect(archive).not.toHaveBeenCalled();
-    press("Escape");
+    // Taken, or a dialog round the list would close.
+    expect(press("Escape")).toBe(false);
     expect(place()).toBe("a tools");
     expect(at().tagName).toBe("TD");
   });
@@ -680,6 +681,19 @@ describe("useListKeys", () => {
     expect(chosen()).toBe("");
     expect(press(" ", { shiftKey })).toBe(false);
     expect(chosen()).toBe("b");
+  });
+
+  it("leaves Escape to a cell that is written in, and to a button beside the cells", () => {
+    draw(<Mail selectionMode="none" />);
+    go("b");
+    at().setAttribute("contenteditable", "true");
+    expect(press("Escape")).toBe(true);
+    const handle = document.createElement("button");
+    document.querySelector('[data-list-row="b"]')?.append(handle);
+    act(() => handle.focus());
+    expect(press("Escape")).toBe(true);
+    expect(at()).toBe(handle);
+    handle.remove();
   });
 
   it("keeps its keys from what is round it, and lets the others through", () => {
