@@ -3,13 +3,16 @@
 import { Button, Field, FieldDescription, FieldError, FieldLabel, Form, Input } from "glowyx-ui";
 import { useRef, useState } from "react";
 import type { labels as ourLabels, TrackedAnswer, TrackedOrder } from "./order-tracking-data";
-import { findSample } from "./order-tracking-sample";
 
 /** What people type to find their order. */
 export interface TrackedQuestion {
   number: string;
   email: string;
 }
+
+/** Stands in until you hand in `onFind`. It is loaded when it is asked, so with yours the samples are never sent. */
+const findSample = async (question: TrackedQuestion): Promise<TrackedAnswer> =>
+  (await import("./order-tracking-sample")).findSample(question);
 
 const isEmail = (text: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text);
 const textOf = (value: unknown) => String(value ?? "").trim();
