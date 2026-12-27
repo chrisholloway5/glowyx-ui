@@ -105,6 +105,64 @@ describe("useShrinkImages", () => {
     expect(exportImage).toHaveBeenCalledTimes(1);
   });
 
+  it("leaves a picture that moves as it is, whatever its type", async () => {
+    const text = (...parts: (string | number[])[]) =>
+      new Uint8Array(
+        parts.flatMap((part) =>
+          typeof part === "string" ? [...part].map((letter) => letter.charCodeAt(0)) : part,
+        ),
+      );
+    const size = [9, 9, 9, 9];
+    const webp = (flags: number) => text("RIFF", size, "WEBPVP8X", size, [flags], "and the rest");
+    const file = (name: string, bytes: Uint8Array<ArrayBuffer>, type: string) =>
+      new File([bytes, new Uint8Array(900)], name, { type });
+    const png = text([137], "PNG");
+    const moving = [
+      file("a.webp", webp(0x12), "image/webp"),
+      file("b.png", text([...png], "IHDR", size, "acTL", size, "IDAT"), "image/png"),
+      file("c.avif", text(size, "ftypavis", size), "image/avif"),
+      file("d.png", text([...png], "IHDR", size, "acTL"), "image/apng"),
+    ];
+    const still = [
+      file("e.webp", webp(0x10), "image/webp"),
+      file("f.png", text([...png], "IHDR", size, "IDAT", size, "acTL"), "image/png"),
+      file("g.avif", text(size, "ftypavif", size), "image/avif"),
+      // A letter of its name says nothing.
+      file("h.jpg", text("acTL"), "image/jpeg"),
+    ];
+    const { result } = start();
+    const out = await act(() => shrinkNow(result, [...moving, ...still]));
+    expect(out.map(({ changed }) => changed)).toEqual([
+      ...[false, false, false, false],
+      ...[true, true, true, true],
+    ]);
+  });
+
+  it("tries a HEIC photo that Windows gives no type, and says when it can't be read", async () => {
+    const broken = new Error("The picture couldn't be loaded.");
+    vi.mocked(exportImage).mockRejectedValueOnce(broken);
+    const { result } = start();
+    const out = await act(() => shrinkNow(result, [photo("IMG_1.HEIC", ""), photo("notes", "")]));
+    expect(out[0]).toMatchObject({ changed: false, error: broken });
+    expect(out[1]).toMatchObject({ changed: false });
+    expect(out[1]?.error).toBeUndefined();
+  });
+
+  it("writes what may be clear as WebP, and only a photo as JPEG", async () => {
+    const { result } = start();
+    const types = ["jpeg", "heic", "bmp", "png", "x-icon", "tiff", "jxl"];
+    await act(() =>
+      shrinkNow(
+        result,
+        types.map((type) => photo(type, `image/${type}`)),
+      ),
+    );
+    expect(vi.mocked(exportImage).mock.calls.map(([, options]) => options?.type)).toEqual([
+      ...["image/jpeg", "image/jpeg", "image/jpeg"],
+      ...["image/webp", "image/webp", "image/webp", "image/webp"],
+    ]);
+  });
+
   it("hands back one that can't be read with its error, and the others go on", async () => {
     const broken = new Error("The picture couldn't be loaded.");
     vi.mocked(exportImage).mockRejectedValueOnce(broken).mockResolvedValue(blob(400));
@@ -176,6 +234,44 @@ describe("useShrinkImages", () => {
     await act(async () => gate.settle(blob(400)));
     await rejected;
     expect(exportImage).toHaveBeenCalledTimes(1);
+  });
+
+  it("rejects when it is called off at the last picture", async () => {
+    const gate = deferred<Blob>();
+    vi.mocked(exportImage).mockReturnValueOnce(gate.promise);
+    const { result } = start();
+    const controller = new AbortController();
+    const answer = shrinkNow(result, [photo("a.jpg")], { signal: controller.signal });
+    const rejected = expect(answer).rejects.toThrow("Stopped");
+    await flush();
+    controller.abort(new Error("Stopped"));
+    await act(async () => gate.settle(blob(400)));
+    await rejected;
+  });
+
+  it("rejects without waiting for the picture it is at, for which the next call waits", async () => {
+    const gate = deferred<Blob>();
+    vi.mocked(exportImage).mockReturnValueOnce(gate.promise);
+    const { result } = start();
+    const controller = new AbortController();
+    const { signal } = controller;
+    const first = shrinkNow(result, [photo("a.jpg"), photo("b.jpg")], { signal });
+    const waiting = shrinkNow(result, [photo("c.jpg")], { signal });
+    const ends = Promise.allSettled([first, waiting]);
+    await flush();
+    await act(async () => controller.abort(new Error("Stopped")));
+    expect((await ends).map(({ status }) => status)).toEqual(["rejected", "rejected"]);
+    // What was called off won't come, and isn't counted.
+    expect(result.current).toMatchObject({ pending: true, done: 0, total: 0 });
+
+    const next = shrinkNow(result, [photo("d.jpg")]);
+    await flush();
+    expect(exportImage).toHaveBeenCalledTimes(1);
+    expect(result.current).toMatchObject({ pending: true, done: 0, total: 1 });
+    await act(async () => gate.settle(blob(400)));
+    expect(await next).toHaveLength(1);
+    expect(exportImage).toHaveBeenCalledTimes(2);
+    expect(result.current).toMatchObject({ pending: false, done: 0, total: 0 });
   });
 
   it("rejects at once when the signal is already aborted", async () => {

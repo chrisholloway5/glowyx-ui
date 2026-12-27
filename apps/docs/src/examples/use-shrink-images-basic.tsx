@@ -36,7 +36,10 @@ export default function UseShrinkImagesBasic() {
   const { shrink, pending, done, total } = useShrinkImages();
   const [images, setImages] = useState<ShrunkImage[]>([]);
 
-  const add = async (files: File[]) => setImages(await shrink(files));
+  const add = async (files: File[]) => {
+    // None when somebody closes the window for files: then the list stays.
+    if (files.length > 0) setImages(await shrink(files));
+  };
 
   return (
     <div className="flex w-full max-w-sm flex-col gap-4">

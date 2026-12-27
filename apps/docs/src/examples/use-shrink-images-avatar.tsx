@@ -38,7 +38,7 @@ export default function UseShrinkImagesAvatar() {
         <AvatarFallback>JD</AvatarFallback>
       </Avatar>
       <div className="flex flex-col items-start gap-2">
-        <Button variant="outline" disabled={pending} onClick={choose}>
+        <Button variant="outline" disabled={pending} focusableWhenDisabled onClick={choose}>
           Change picture
         </Button>
         <p role="status" className="text-muted-foreground text-sm">

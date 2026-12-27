@@ -16,7 +16,8 @@ const options: PropDocs<UseShrinkImagesOptions> = {
   type: {
     type: '"image/jpeg" | "image/webp"',
     default: '"image/jpeg"',
-    description: "What to write. A PNG, a WebP or an AVIF may be transparent and becomes WebP.",
+    description:
+      "What to write for a photo. Whatever may be transparent, such as a PNG, becomes WebP.",
   },
 };
 
@@ -24,7 +25,7 @@ const rows: PropDocs<UseShrinkImagesReturn> = {
   shrink: {
     type: "(files: Iterable<File>, options?: { signal?: AbortSignal }) => Promise<ShrunkImage[]>",
     description:
-      "Makes the pictures among the files smaller and gives all files back in the same order, each as { file, original, changed, error }. Rejects only when its signal is aborted. The same function in every render.",
+      "Makes the pictures among the files smaller and gives all files back in the same order, each as { file, original, changed, error }. Rejects only when its signal is aborted, and then at once. The same function in every render.",
   },
   pending: {
     type: "boolean",
@@ -62,6 +63,7 @@ export default {
   return (
     <Button
       disabled={pending}
+      focusableWhenDisabled
       onClick={async () => {
         const images = await shrink(await open());
         onAdd(images.map(({ file }) => file));
@@ -81,12 +83,12 @@ export default {
     {
       id: "left-as-they-are",
       title: "Files that are left as they are",
-      text: "Everything that isn't a picture, a GIF, an SVG and a picture whose new file wouldn't be smaller come back with `changed: false`. So does one that the browser can't read, such as a HEIC photo in Chrome, with the reason in `error`: the others go on. Your server therefore still has to check the size and the type of what it gets.",
+      text: "Everything that isn't a picture, a GIF, an SVG, a WebP, PNG or AVIF that moves, and a picture whose new file wouldn't be smaller come back with `changed: false`. So does one that the browser can't read, such as a HEIC photo in Chrome, with the reason in `error`: the others go on. Your server therefore still has to check the size and the type of what it gets.",
     },
     {
       id: "what-is-lost",
       title: "What a new file doesn't have",
-      text: "The picture stands upright, but what the camera wrote beside it is gone: the place, the date it was taken, the lens. That is mostly welcome for a picture on the web, and wrong for an archive of photos, which should keep the `original`. An animated WebP or AVIF keeps its first picture only. A transparent picture stays transparent, as it becomes WebP; Safari can't write that and makes a PNG of it, which is taken only when it is smaller.",
+      text: "The picture stands upright, but what the camera wrote beside it is gone: the place, the date it was taken, the lens. That is mostly welcome for a picture on the web, and wrong for an archive of photos, which should keep the `original`. A transparent picture stays transparent, as it becomes WebP; Safari can't write that and makes a PNG of it, which is taken only when it is smaller.",
     },
     {
       id: "one-at-a-time",

@@ -10,7 +10,7 @@ export interface UseShrinkImagesOptions {
   /** How well a new picture is kept, from 0 to 1. Default `0.8`. */
   quality?: number | undefined;
   /**
-   * What to write. JPEG has no transparency, so a PNG, a WebP or an AVIF becomes WebP instead.
+   * What to write for a photo. Whatever may be transparent, such as a PNG, becomes WebP: JPEG can't be.
    * Default `"image/jpeg"`.
    */
   type?: "image/jpeg" | "image/webp" | undefined;
@@ -50,20 +50,36 @@ const endings: Readonly<Record<string, string>> = {
   "image/webp": "webp",
 };
 
+/** Whether it moves. A canvas would keep its first picture alone. */
+async function isMoving(file: File, type: string) {
+  if (/gif/.test(type)) return true;
+  if (!/png|webp|avif/.test(type)) return false;
+  // What says so stands before the first picture.
+  const head = new TextDecoder("latin1").decode(await file.slice(0, 65_536).arrayBuffer());
+  return (
+    (head.startsWith("WEBPVP8X", 8) && (head.charCodeAt(20) & 2) > 0) ||
+    head.startsWith("ftypavis", 4) ||
+    (/png/.test(type) && head.slice(0, head.indexOf("IDAT")).includes("acTL"))
+  );
+}
+
 /** One picture. Written again at the same size, too: the quality alone makes most photos much smaller. */
 async function shrinkOne(
   original: File,
-  { maxSide = 2048, quality = 0.8, type = "image/jpeg" }: UseShrinkImagesOptions,
+  { maxSide = 2048, quality = 0.8, type: photoType = "image/jpeg" }: UseShrinkImagesOptions,
 ): Promise<ShrunkImage> {
   const asItIs = { file: original, original, changed: false };
-  // A GIF would stop moving, and an SVG would be no drawing any more.
-  if (!/^image\/(?!gif|svg)/.test(original.type)) return asItIs;
+  // Windows often doesn't know the photos of an iPhone.
+  const type = original.type || (/\.hei[cf]$/i.test(original.name) ? "image/heic" : "");
+  // An SVG would be no drawing any more.
+  if (!/^image\/(?!svg)/.test(type)) return asItIs;
   try {
-    const mayBeClear = /png|webp|avif/.test(original.type);
+    if (await isMoving(original, type)) return asItIs;
+    const isPhoto = /jpe?g|hei[cf]|bmp/.test(type);
     const blob = await exportImage(original, {
       maxSide,
       quality,
-      type: mayBeClear ? "image/webp" : type,
+      type: isPhoto ? photoType : "image/webp",
     });
     if (blob.size >= original.size) return asItIs;
     // The type of what came back: a browser that can't write WebP has written something else.
@@ -108,36 +124,46 @@ export function useShrinkImages(options: UseShrinkImagesOptions = {}): UseShrink
     signal?.throwIfAborted();
     const all = Array.from(files);
     const before = last.current;
-    let settle = () => {};
-    const mine = new Promise<void>((resolve) => {
-      settle = resolve;
-    });
-    last.current = mine;
-    add(0, all.length);
-
     const results: ShrunkImage[] = [];
-    try {
+
+    const work = (async () => {
       await before;
       for (const file of all) {
         signal?.throwIfAborted();
         // Nobody waits for the rest any more, and the phone has better things to do.
-        results.push(
-          isGone.current
-            ? { file, original: file, changed: false }
-            : await shrinkOne(file, options),
-        );
+        const image = isGone.current
+          ? { file, original: file, changed: false }
+          : await shrinkOne(file, options);
+        signal?.throwIfAborted();
+        results.push(image);
         add(1, 0);
       }
-      return results;
+    })();
+    const end = () => {
+      if (last.current !== mine) return;
+      last.current = undefined;
+      setCount(null);
+    };
+    // The next call waits until the picture is let go of, also when this one was called off.
+    const mine = work.then(end, end);
+    last.current = mine;
+    add(0, all.length);
+
+    let callOff = () => {};
+    const calledOff = new Promise<never>((_, reject) => {
+      callOff = () => {
+        // What was called off won't come.
+        add(0, results.length - all.length);
+        reject(signal?.reason);
+      };
+    });
+    signal?.addEventListener("abort", callOff);
+    try {
+      await Promise.race([mine, calledOff]);
     } finally {
-      // What was called off won't come.
-      add(0, results.length - all.length);
-      settle();
-      if (last.current === mine) {
-        last.current = undefined;
-        setCount(null);
-      }
+      signal?.removeEventListener("abort", callOff);
     }
+    return results;
   });
 
   return { shrink, pending: count !== null, ...(count ?? rest) };
