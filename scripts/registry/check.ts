@@ -450,11 +450,11 @@ async function together(steps: readonly (() => Promise<void>)[], atOnce = 4): Pr
   expectNone(failures.flatMap((failure) => (failure as Problems).lines));
 }
 
-/** The packages of the fixture and all that our items may bring. */
+/** The packages of the fixture and all that our items may bring, also those that only one of them needs. */
 function allPackages(): object {
   const app = JSON.parse(readFileSync(join(fixture, "package.json"), "utf8"));
-  const { dependencies } = JSON.parse(read("packages/ui/package.json"));
-  return { ...app, dependencies: { ...app.dependencies, ...dependencies } };
+  const { peerDependencies, dependencies } = JSON.parse(read("packages/ui/package.json"));
+  return { ...app, dependencies: { ...peerDependencies, ...app.dependencies, ...dependencies } };
 }
 
 /** The items called for by name. */
