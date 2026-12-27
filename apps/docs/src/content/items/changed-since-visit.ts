@@ -56,6 +56,7 @@ export default {
   category: "data-display",
   keywords: ["what changed", "new since last visit", "unread changes", "change markers", "review"],
   imports: ["ChangedSinceVisit", "ChangedBar", "ChangedPart"],
+  usageImports: [{ from: "./api", names: ["order"] }],
   usage:
     '<ChangedSinceVisit rememberKey="order-4211">\n  <ChangedBar sticky />\n  <ChangedPart id="address" label="Address" changedAt={order.addressChangedAt} by="Ana">\n    <p>{order.address}</p>\n  </ChangedPart>\n</ChangedSinceVisit>',
   examples: [

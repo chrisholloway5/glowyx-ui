@@ -271,7 +271,7 @@ export const ChangedPart = forwardRef<HTMLDivElement, ChangedPartProps>(function
                   seen && "opacity-30",
                 )}
               />
-              <span data-slot="changed-changed-text" className="sr-only">
+              <span data-slot="changed-changed-text" className="sr-only" suppressHydrationWarning>
                 {around?.words.changed(around.day(at), by)}
               </span>
             </>
@@ -337,7 +337,11 @@ export const ChangedBar = forwardRef<HTMLDivElement, ChangedBarProps>(function C
       ...props,
       children: (
         <>
-          <span data-slot="changed-bar-text" className="wrap-anywhere min-w-0 flex-auto">
+          <span
+            data-slot="changed-bar-text"
+            className="wrap-anywhere min-w-0 flex-auto"
+            suppressHydrationWarning
+          >
             {entries.length > 0 ? words.count(entries.length, day) : words.none(day)}
             {place >= 0 && (
               <span data-slot="changed-bar-at" className="block text-muted-foreground">
@@ -369,7 +373,8 @@ export const ChangedBar = forwardRef<HTMLDivElement, ChangedBarProps>(function C
       ),
     },
     ref as ForwardedRef<HTMLElement>,
-    { role: "group", "aria-label": words.group(day), tabIndex: -1 },
+    // The server may write the day in another way.
+    { role: "group", "aria-label": words.group(day), tabIndex: -1, suppressHydrationWarning: true },
   );
   // Nothing on the first visit, nor while the device's memory is read.
   return typeof since === "number" ? element : null;

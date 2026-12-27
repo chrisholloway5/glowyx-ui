@@ -310,6 +310,8 @@ export const DraftNotice = forwardRef<HTMLElement, DraftNoticeProps>(function Dr
   const action = (label: string) => ({
     size: "sm" as const,
     "aria-label": `${label}, ${about}`,
+    // The server may write the time in another way.
+    suppressHydrationWarning: true,
     className: "h-auto min-h-8 whitespace-normal py-1",
   });
   const tone = shown?.outdated && view === "draft" ? "warning" : "info";
@@ -362,6 +364,7 @@ export const DraftNotice = forwardRef<HTMLElement, DraftNoticeProps>(function Dr
               <span
                 data-slot="draft-notice-sentence"
                 data-words=""
+                suppressHydrationWarning
                 tabIndex={-1}
                 className="wrap-anywhere rounded-sm focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
               >

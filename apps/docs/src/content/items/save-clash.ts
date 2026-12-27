@@ -69,6 +69,8 @@ export default {
   category: "overlays",
   keywords: ["merge conflict", "edit conflict", "three way merge", "concurrent save", "resolve"],
   imports: ["SaveClash", "joinFields"],
+  usageImports: [{ from: "./api", names: ["save"] }],
+  clientUsage: true,
   usage:
     '<SaveClash\n  their={{ name: "Ben" }}\n  fields={[\n    { name: "due", label: "Due", base: "10 May", mine: "12 May", theirs: "14 May" },\n  ]}\n  onResolve={(values) => save(values)}\n/>',
   examples: [

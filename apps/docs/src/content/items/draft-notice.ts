@@ -49,6 +49,7 @@ export default {
   category: "feedback",
   keywords: ["unsaved draft", "restore draft", "autosave", "resume editing", "discard draft"],
   imports: ["DraftNotice"],
+  usageImports: [{ from: "./api", names: ["draft", "restore", "remove"] }],
   usage:
     "<DraftNotice\n  draft={draft}\n  onContinue={() => restore()}\n  onDiscard={() => remove()}\n/>",
   examples: ["draft-notice-basic", "draft-notice-older-version", "draft-notice-several"],

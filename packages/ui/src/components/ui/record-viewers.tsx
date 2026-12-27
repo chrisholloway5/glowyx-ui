@@ -428,6 +428,7 @@ export const RecordViewers = forwardRef<HTMLElement, RecordViewersProps>(functio
                 <PopoverTrigger
                   ref={button}
                   data-slot="record-viewers-trigger"
+                  suppressHydrationWarning
                   aria-label={
                     people.length > 0 ? sentence(people, words.open, around) : words.nobody
                   }
@@ -503,7 +504,7 @@ export const RecordViewersHere = forwardRef<HTMLSpanElement, RecordViewersHerePr
         children: (
           <>
             <Faces people={people} max={3} size={size} />
-            <span data-slot="record-viewers-here-text" className="sr-only">
+            <span data-slot="record-viewers-here-text" className="sr-only" suppressHydrationWarning>
               {people.length > 0 &&
                 sentence(people, words.here, {
                   locale: ownLocale ? locale : (around?.locale ?? locale),
