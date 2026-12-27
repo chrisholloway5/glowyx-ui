@@ -472,6 +472,27 @@ test.describe("asking", () => {
     await expect(words(page)).toHaveText(text, { useInnerText: true });
   });
 
+  for (const dir of ["ltr", "rtl"] as const)
+    test(`shows no gap where a tab meets its card, ${dir}`, async ({ page }) => {
+      for (const width of [320, 393, 1280]) {
+        await page.setViewportSize({ width, height: 850 });
+        await open(page, "/", { dir });
+        const buttons = page.getByRole("list", { name: "Questions to begin with" });
+        const gaps = await buttons.getByRole("button").evaluateAll((all) =>
+          all.flatMap((button) => {
+            const [tab, card] = [...button.children].map((part) => part.getBoundingClientRect());
+            if (!tab || !card) return ["a tab or a card is missing"];
+            if (card.top < 0 || card.top + 2 > innerHeight) return [];
+            // Just under both ends of the tab. Where a round corner leaves it open, the button itself is hit.
+            return [tab.left + 1, tab.right - 1]
+              .filter((x) => document.elementFromPoint(x, card.top + 2) === button)
+              .map((x) => `${button.textContent} at ${Math.round(x)}`);
+          }),
+        );
+        expect(gaps, `${width} wide`).toEqual([]);
+      }
+    });
+
   test("keeps what somebody wrote before the page woke up, and the cursor in it", async ({
     page,
   }) => {

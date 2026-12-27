@@ -51,19 +51,22 @@ function Box() {
         </Heading>
         <ul aria-label="Questions to begin with" className="flex list-none flex-col p-0">
           {starters.map(({ tab, question }, place) => (
-            <li key={tab} style={paint(place)} className="isolate -mb-8 flex flex-col">
+            <li key={tab} style={paint(place)} className="group/card isolate -mb-8 flex flex-col">
               <button
                 type="button"
                 onClick={() => ask(question)}
                 className="group flex scroll-mb-40 flex-col items-stretch text-start text-ink outline-none transition-transform duration-200 ease-out hover:-translate-y-1.5 focus-visible:-translate-y-1.5 motion-reduce:transition-none"
               >
                 <span
-                  style={{ marginInlineStart: `calc(${place} * 19%)` }}
-                  className="-mb-px w-fit min-w-[22%] rounded-t-lg bg-(--paint) px-3 pt-1 pb-0.5 font-bold text-[0.8125rem]"
+                  style={{
+                    marginInlineStart: place < starters.length - 1 ? `${place * 19}%` : "auto",
+                  }}
+                  className="-mb-px w-fit min-w-[22%] rounded-t-lg bg-(--paint) px-3 pt-1 pb-0.5 font-bold text-[0.8125rem] group-first/card:ps-4 group-last/card:pe-4"
                 >
                   {tab}
                 </span>
-                <span className="block rounded-t-lg bg-(--paint) px-4 pt-2.5 pb-12 font-semibold leading-snug group-focus-visible:underline group-focus-visible:decoration-2 group-focus-visible:underline-offset-4">
+                {/* The first and the last tab stand at the very edge: a round corner under them would leave a gap. */}
+                <span className="block rounded-t-lg bg-(--paint) px-4 pt-2.5 pb-12 font-semibold leading-snug group-first/card:rounded-ss-none group-last/card:rounded-se-none group-focus-visible:underline group-focus-visible:decoration-2 group-focus-visible:underline-offset-4">
                   {question}
                 </span>
               </button>
