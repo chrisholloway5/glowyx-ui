@@ -450,6 +450,20 @@ test.describe("while somebody is in", () => {
     await asked.getByLabel("Password", { exact: true }).fill(password);
     await asked.getByRole("button", { name: "Go on" }).click();
     await expect(title(page)).toHaveText("Your account is closed");
+    // The other window hears of it at once, and this one asks nobody to sign in to an account that is gone.
+    await expect(other.getByRole("alertdialog")).toBeVisible();
+    await page.evaluate(() => {
+      window.dispatchEvent(new Event("blur"));
+      const { now } = Date;
+      Date.now = () => now() + 60_000;
+      window.dispatchEvent(new Event("focus"));
+    });
+    // So long an answer of the sample takes at most.
+    await page.waitForTimeout(1500);
+    await expect(page.getByRole("alertdialog")).toHaveCount(0);
+    await expect(button(page, /Nour/)).toHaveCount(0);
+    await page.getByRole("link", { name: "Keys" }).click();
+    await isAt(page, "");
     await go(other, "/settings");
     await isAt(other, "/sign-in", `?next=${encodeURIComponent(`${root}/settings/`)}`);
   });

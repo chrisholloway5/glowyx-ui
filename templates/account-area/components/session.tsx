@@ -15,6 +15,7 @@ import {
   useStableCallback,
   useStepUp,
 } from "glowyx-ui";
+import { usePathname } from "next/navigation";
 import {
   createContext,
   type ReactNode,
@@ -53,6 +54,10 @@ interface SessionValue {
   again: () => void;
   send: Send;
   signOut: () => Promise<void>;
+  /** Whether the account was closed on this page. Then nobody is asked to sign in again. */
+  isClosed: boolean;
+  /** Says so, also to the other tabs. */
+  close: () => void;
 }
 
 const SessionContext = createContext<SessionValue | null>(null);
@@ -61,6 +66,13 @@ export function useSession(): SessionValue {
   const session = useContext(SessionContext);
   if (!session) throw new Error("useSession needs the layout of app/(inside) around it.");
   return session;
+}
+
+/** Every other tab of this browser hears that nobody is signed in any more. */
+function tellOthers() {
+  const channel = new BroadcastChannel(CHANNEL);
+  channel.postMessage({ type: "out" });
+  channel.close();
 }
 
 /** Where somebody comes back to after signing in: this page, and the place on it. */
@@ -82,6 +94,11 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   /** Who has signed in with this browser since. */
   const [other, setOther] = useState<string>();
   const [isLeaving, setIsLeaving] = useState(false);
+  /** The page on which the account was closed. */
+  const [closedOn, setClosedOn] = useState<string>();
+  const path = usePathname();
+  const isClosed = closedOn !== undefined;
+  const isElsewhere = isClosed && closedOn !== path;
   const whose = useRef<string | null>(null);
   const waiting = useRef(new Set<(isIn: boolean) => void>());
 
@@ -91,6 +108,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   });
 
   const load = useStableCallback(async () => {
+    if (isClosed) return;
     setProblem(undefined);
     try {
       const answer = await ask("me", null, { isReading: true });
@@ -138,10 +156,13 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const signOut = useStableCallback(async () => {
     const answer = await ask("signOut", null);
     if (!answer.ok) throw new Error(answer.message);
-    const channel = new BroadcastChannel(CHANNEL);
-    channel.postMessage({ type: "out" });
-    channel.close();
+    tellOthers();
     leave(front.signIn.href);
+  });
+
+  const close = useStableCallback(() => {
+    setClosedOn(path);
+    tellOthers();
   });
 
   /** Loads anew, so that nothing of theirs stays in the memory of the page. It is empty before that. */
@@ -186,6 +207,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 
   // Typing is a sign of life too, which the server would know nothing of.
   const stay = useStableCallback(async () => {
+    if (isClosed) return;
     const answer = await ask("stay", null, { as: whose.current });
     if (answer.ok) setEndsAt(answer.data.endsAt);
     else if (answer.signedOut) setEndsAt(new Date(0).toISOString());
@@ -218,8 +240,13 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     return () => channel.close();
   }, [settle]);
 
-  const value = { me, problem, again: load, send, signOut };
-  if (isLeaving) return null;
+  // Also by the Back button: the pages before still hold what was theirs.
+  useEffect(() => {
+    if (isElsewhere) window.location.replace(front.start.href);
+  }, [isElsewhere]);
+
+  const value = { me, problem, again: load, send, signOut, isClosed, close };
+  if (isLeaving || isElsewhere) return null;
   return (
     <SessionContext.Provider value={value}>
       <StepUpProvider
@@ -230,27 +257,29 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       >
         {children}
       </StepUpProvider>
-      <SessionTimeout
-        expiresAt={endsAt}
-        onExtend={async () => {
-          const next = await stay();
-          if (!next) throw new Error(silent);
-          return next;
-        }}
-        onSignOut={signOut}
-        locale={site.locale}
-        expired={(renew) => (
-          <SignInAgain
-            email={me?.email ?? ""}
-            onIn={(next) => {
-              setEndsAt(next);
-              renew(next);
-              settle(true);
-            }}
-            onLeave={() => leave(signInHref())}
-          />
-        )}
-      />
+      {!isClosed && (
+        <SessionTimeout
+          expiresAt={endsAt}
+          onExtend={async () => {
+            const next = await stay();
+            if (!next) throw new Error(silent);
+            return next;
+          }}
+          onSignOut={signOut}
+          locale={site.locale}
+          expired={(renew) => (
+            <SignInAgain
+              email={me?.email ?? ""}
+              onIn={(next) => {
+                setEndsAt(next);
+                renew(next);
+                settle(true);
+              }}
+              onLeave={() => leave(signInHref())}
+            />
+          )}
+        />
+      )}
       <AlertDialog open={other !== undefined} onOpenChange={(open) => !open && setOther(undefined)}>
         <AlertDialogContent>
           <AlertDialogHeader>

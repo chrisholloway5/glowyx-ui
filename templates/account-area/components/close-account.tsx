@@ -10,13 +10,12 @@ import { useAnswer, useChange, useSession } from "./session";
 
 /** The last page of an account. What can't be taken back is said before, and the server asks who it is. */
 export function CloseAccount() {
-  const { me } = useSession();
+  const { me, isClosed, close: isGone } = useSession();
   const answer = useAnswer("profile");
   const change = useChange();
   const [isSure, setIsSure] = useState(false);
   const [problem, setProblem] = useState<string>();
   const [isBusy, setIsBusy] = useState(false);
-  const [isClosed, setIsClosed] = useState(false);
   const { title } = inside.closeAccount;
   const back = { label: `Back to ${inside.profile.title}`, href: inside.profile.href };
 
@@ -58,12 +57,12 @@ export function CloseAccount() {
         action: "close your account",
         isQuiet: true,
       });
-      if (said.ok) setIsClosed(true);
+      if (said.ok) isGone();
       else if (!said.canceled) setProblem(wordsOf(said));
     } catch {
       // It may be closed all the same. Then nobody is signed in any more.
       const now = await ask("me", null, { isReading: true }).catch(() => null);
-      if (now && !now.ok && now.signedOut) setIsClosed(true);
+      if (now && !now.ok && now.signedOut) isGone();
       else setProblem(silent);
     }
     setIsBusy(false);

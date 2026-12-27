@@ -73,8 +73,9 @@ export function Hall({ children }: { children: ReactNode }) {
 }
 
 function Plate() {
-  const { me, signOut } = useSession();
+  const { me, signOut, isClosed } = useSession();
   const { mode, setMode } = useTheme();
+  if (isClosed) return null;
   return (
     <UserMenu name={me?.name} email={me?.email} image={me?.picture} loading={!me}>
       <UserMenuTrigger size="sm" />
