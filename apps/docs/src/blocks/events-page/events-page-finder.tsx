@@ -72,28 +72,28 @@ const fields = {
 
 export interface EventsPageFinderProps {
   headingLevel: number;
-  events?: readonly EventEntry[];
-  featured?: typeof ourFeatured;
-  kinds?: typeof ourKinds;
-  access?: typeof ourAccess;
+  events?: readonly EventEntry[] | undefined;
+  featured?: typeof ourFeatured | undefined;
+  kinds?: typeof ourKinds | undefined;
+  access?: typeof ourAccess | undefined;
   /** `loading` has grey lines in place of the list, and `failed` says so, with a button if there is an `onRetry`. */
-  state?: "ready" | "loading" | "failed";
-  onRetry?: () => void;
+  state?: "ready" | "loading" | "failed" | undefined;
+  onRetry?: (() => void) | undefined;
   /** How many days the list has at first, and how many the button adds. Days without an event don't count. */
-  days?: number;
+  days?: number | undefined;
   /** How far ahead the calendar goes, and how far back the past, in days. */
-  ahead?: number;
-  back?: number;
-  timeZone?: string;
-  locale?: string;
-  currency?: string;
+  ahead?: number | undefined;
+  back?: number | undefined;
+  timeZone?: string | undefined;
+  locale?: string | undefined;
+  currency?: string | undefined;
   /** A moment that stands still, for a sample. */
-  at?: InstantLike | null;
+  at?: InstantLike | null | undefined;
   /** The time on your server, so that its page has the list already. */
-  now?: InstantLike;
+  now?: InstantLike | undefined;
   /** The query of the address as your server has it. */
-  search?: AddressSearch;
-  labels?: Partial<typeof ourLabels>;
+  search?: AddressSearch | undefined;
+  labels?: Partial<typeof ourLabels> | undefined;
 }
 
 /** What is on, from today on, and the ways to jump and to narrow it down. */
