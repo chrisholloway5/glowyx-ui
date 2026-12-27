@@ -152,7 +152,7 @@ async function cutOut(browser: Browser, model: Model): Promise<Buffer> {
   const shape = await draw(browser, photograph(model, portrait, width, height, true), "light", 48);
   const whole = await sharp(colours).median(3).ensureAlpha().raw().toBuffer();
   const white = await sharp(shape).extractChannel(0).raw().toBuffer();
-  let [left, top, right, bottom] = [width, height, 0, 0];
+  let [left, top, right, bottom]: [number, number, number, number] = [width, height, 0, 0];
   for (let at = 0; at < width * height; at++) {
     // An edge that is half paper goes, or everybody would have a grey line around them.
     const alpha = Math.max(0, Math.min(255, ((white[at] ?? 0) - 90) * 1.7));

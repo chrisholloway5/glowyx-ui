@@ -418,6 +418,8 @@ test.describe("an application", () => {
     await expect(page.getByLabel("Email", { exact: true })).toHaveAccessibleDescription(
       /doesn't reach/,
     );
+    // The list of faults holds the focus for a moment, until a key or the pointer says where it goes.
+    await page.getByLabel("Email", { exact: true }).click();
     await page.getByLabel("Email", { exact: true }).fill("gone@example.com");
     await send(page).click();
     await expect(page.getByText(/This job was given away a moment ago/).first()).toBeVisible();
