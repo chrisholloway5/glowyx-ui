@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  ConfirmDialog,
   Field,
   FieldError,
   FieldLabel,
@@ -92,6 +91,7 @@ export function LimitsPanel({
 
   const [question, setQuestion] = useState({ title: "", description: "" });
   const [isAsking, setIsAsking] = useState(false);
+  const [dialog, setDialog] = useState<typeof import("./settings-usage-ask")>();
   const decide = useRef<(yes: boolean) => void>(() => {});
   const settle = (yes: boolean) => {
     decide.current(yes);
@@ -110,6 +110,8 @@ export function LimitsPanel({
       title: labels.askTitle(money(next.stopAt)),
       description: holdsNow ? labels.askNowText(unit, money(spent)) : labels.askText(unit),
     });
+    // Without it nothing is asked, so nothing is saved: the form says that it failed.
+    setDialog(await import("./settings-usage-ask"));
     setIsAsking(true);
     return new Promise<boolean>((resolve) => {
       decide.current = resolve;
@@ -219,14 +221,16 @@ export function LimitsPanel({
         </SettingsPanelBody>
         <SettingsPanelFooter />
       </SettingsForm>
-      <ConfirmDialog
-        {...question}
-        action={labels.ask}
-        cancel={labels.cancel}
-        open={isAsking}
-        onOpenChange={(open) => !open && settle(false)}
-        onConfirm={() => settle(true)}
-      />
+      {dialog && (
+        <dialog.ConfirmDialog
+          {...question}
+          action={labels.ask}
+          cancel={labels.cancel}
+          open={isAsking}
+          onOpenChange={(open) => !open && settle(false)}
+          onConfirm={() => settle(true)}
+        />
+      )}
     </>
   );
 }
