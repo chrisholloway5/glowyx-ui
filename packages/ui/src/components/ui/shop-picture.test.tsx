@@ -1,5 +1,7 @@
+import { PassThrough } from "node:stream";
+import { text } from "node:stream/consumers";
 import { render, screen, waitFor } from "@testing-library/react";
-import { prerender } from "react-dom/static";
+import { renderToPipeableStream } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { ShopPicture } from "./shop-picture.js";
 
@@ -91,13 +93,16 @@ describe("ShopPicture", () => {
   });
 
   it("comes from a server with its drawing, without a script that puts it there", async () => {
-    const { prelude } = await prerender(
-      Array.from({ length: 40 }, (_, at) => (
-        // biome-ignore lint/suspicious/noArrayIndexKey: forty that never move
-        <ShopPicture key={at} picture={{ good: "coat", view: "in-use", alt: "Coat" }} />
-      )),
-    );
-    const html = await new Response(prelude).text();
+    const html = await new Promise<string>((done, fail) => {
+      // React 18 has it too, and nothing in react-dom/static.
+      const { pipe } = renderToPipeableStream(
+        Array.from({ length: 40 }, (_, at) => (
+          // biome-ignore lint/suspicious/noArrayIndexKey: forty that never move
+          <ShopPicture key={at} picture={{ good: "coat", view: "in-use", alt: "Coat" }} />
+        )),
+        { onAllReady: () => text(pipe(new PassThrough())).then(done, fail), onError: fail },
+      );
+    });
     expect(html.match(/data-good="coat"/g)).toHaveLength(40);
     expect(html).not.toMatch(/<script|<div hidden/);
   });
