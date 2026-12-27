@@ -114,14 +114,11 @@ function createDownload(setState: (state: DownloadState) => void) {
       const response = await (typeof request === "function"
         ? request({ signal })
         : fetch(request, { signal }));
-      if (signal.aborted) {
-        // A function of the app needn't heed the signal: what it brings is let go.
-        void quietly(() => response.body?.cancel());
-        signal.throwIfAborted();
-      }
+      // A function of the app needn't heed the signal: what it brings is let go.
+      if (signal.aborted) void quietly(() => response.body?.cancel());
       if (!response.ok) throw await refusalOf(response);
 
-      const length = Number(response.headers.get("content-length") ?? "");
+      const length = Number(response.headers.get("content-length"));
       // Packed, the length is that of the packet, and not of what is counted.
       const packed = response.headers.get("content-encoding");
       let total = length > 0 && (!packed || packed === "identity") ? length : undefined;
@@ -151,7 +148,6 @@ function createDownload(setState: (state: DownloadState) => void) {
         if (done) break;
         if (file) await file.write(value);
         else chunks.push(value);
-        signal.throwIfAborted();
         loaded += value.byteLength;
         // Ten times a second is as much as anybody reads.
         if (Date.now() - shown >= 100) {
