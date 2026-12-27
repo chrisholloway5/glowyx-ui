@@ -12,6 +12,7 @@ import type {
   AccessRight,
   AccessSize,
 } from "./access-list-rules.js";
+import { runsScript } from "./script-address.js";
 
 export interface AccessRightSelectProps {
   /** What a screen reader calls it. */
@@ -101,7 +102,7 @@ export function AccessRightFixed({ label, inherited, words }: AccessRightFixedPr
       {inherited && (
         <span data-slot="access-list-from" className="block text-muted-foreground text-xs">
           {words.from(
-            inherited.href ? (
+            inherited.href && !runsScript(inherited.href) ? (
               <a
                 data-slot="access-list-link"
                 href={inherited.href}

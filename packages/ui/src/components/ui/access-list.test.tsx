@@ -80,6 +80,14 @@ describe("AccessList", () => {
     expect(screen.getByRole("link", { name: "Company" })).toHaveAttribute("href", "/company");
   });
 
+  it("draws no link to an address that runs a script, and keeps its words", () => {
+    const [, , , group] = entries as [AccessEntry, AccessEntry, AccessEntry, AccessEntry];
+    const inherited = { from: "Company", href: " java\tscript:alert(1)" };
+    render(list({ entries: [{ ...group, inherited }] }));
+    expect(document.querySelector("a")).toBeNull();
+    expect(screen.getByText("Company")).toBeInTheDocument();
+  });
+
   it("shows of each what it is, and offers each right with its hint", async () => {
     const rows: AccessEntry[] = [
       {
