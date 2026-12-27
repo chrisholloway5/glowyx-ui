@@ -224,7 +224,7 @@ export const MergeDuplicates = forwardRef<HTMLElement, MergeDuplicatesProps>(
       result && !result.ok ? (result.message ?? labels.failed) : "";
 
     const send = useStableCallback(async (pair: DoublePair, seq: number, job: () => unknown) => {
-      let why = "";
+      let why: string;
       try {
         why = failedMessage((await job()) as { ok: boolean; message?: string } | undefined);
         if (!why && !actions) setSampled(true);
@@ -261,10 +261,7 @@ export const MergeDuplicates = forwardRef<HTMLElement, MergeDuplicatesProps>(
       );
       change((ids) => ids.add(pair.id));
       setDone({ pair: pair.id, kind, label: kept.label, seq, status: "sending" });
-      setRefused((all) => {
-        const { [pair.id]: _, ...rest } = all;
-        return rest;
-      });
+      setRefused((all) => Object.fromEntries(Object.entries(all).filter(([id]) => id !== pair.id)));
       setNotice("");
       toNext.current = true;
       const left = written.format(queue.length - 1);
@@ -283,7 +280,7 @@ export const MergeDuplicates = forwardRef<HTMLElement, MergeDuplicatesProps>(
       setDone({ ...last, status: "undoing" });
       // It can't be taken back before it has arrived.
       if (!(await sending.current.get(last.pair))) return;
-      let why = "";
+      let why: string;
       try {
         why = failedMessage(await server.undo(last.pair));
       } catch {
@@ -309,10 +306,12 @@ export const MergeDuplicates = forwardRef<HTMLElement, MergeDuplicatesProps>(
     const inside = useRef(false);
     const shown = useRef<{ id: string; of: string } | null>(null);
 
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- it ends by itself: said once for each change
     useLayoutEffect(() => {
       const was = shown.current;
       shown.current = current ? { id: current.id, of } : null;
       if (was && (was.id !== current?.id || was.of !== of)) {
+        // eslint-disable-next-line react-hooks/purity -- in an effect, after the render
         changedAt.current = Date.now();
         const same = was.id === current?.id;
         const isOurs = goneNow.current.has(was.id) || toNext.current;

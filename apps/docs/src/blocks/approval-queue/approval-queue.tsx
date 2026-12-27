@@ -228,6 +228,7 @@ export const ApprovalQueue = forwardRef<HTMLElement, ApprovalQueueProps>(functio
   const shown = useRef<{ id: string; title: string } | null>(null);
   const { announce, region } = useAnnounce();
 
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- it ends by itself: said once for each record that goes
   useLayoutEffect(() => {
     const was = shown.current;
     shown.current = current ? { id: current.id, title: current.title } : null;
@@ -311,6 +312,7 @@ export const ApprovalQueue = forwardRef<HTMLElement, ApprovalQueueProps>(functio
   };
 
   // Somebody else was faster, or it is another thing by now: what waits is not sent for it.
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- it ends by itself: what it drops no longer waits
   useEffect(() => {
     const batch = waiting.current;
     if (!batch) return;

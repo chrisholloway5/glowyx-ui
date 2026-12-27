@@ -337,6 +337,7 @@ export const DealsBoard = forwardRef<HTMLElement, DealsBoardProps>(function Deal
   };
 
   // Somebody else changes a deal while its question is open: the question is about something that is gone.
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- it ends by itself: what it drops is gone at the next run
   useEffect(() => {
     for (const [dealId, change] of Object.entries(changesNow.current)) {
       const deal = deals.find((one) => one.id === dealId);
