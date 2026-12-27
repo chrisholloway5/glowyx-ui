@@ -27,7 +27,7 @@ export default function UseSmsCodeAgain() {
       </Button>
       <p role="status" className="min-h-5 text-muted-foreground text-sm">
         {attempt > 0 &&
-          `Message ${attempt} is on its way.${waiting ? " Its code fills itself." : ""}`}
+          `Message ${attempt} is on its way.${waiting ? " Its code may fill itself." : ""}`}
       </p>
     </div>
   );

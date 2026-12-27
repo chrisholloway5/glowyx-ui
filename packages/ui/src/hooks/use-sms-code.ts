@@ -16,9 +16,12 @@ export interface UseSmsCodeOptions {
 }
 
 export interface UseSmsCodeReturn {
-  /** Whether this browser can do it: Chrome on Android. `false` until the page is hydrated. */
+  /**
+   * Whether this browser can do it: Chrome, on Android and on a computer, where it also needs the phone.
+   * `false` until the page is hydrated.
+   */
   supported: boolean;
-  /** Whether it waits for a message now. */
+  /** Whether it waits for a message now. No promise: Chrome on a computer waits without a phone too. */
   waiting: boolean;
 }
 
@@ -29,9 +32,9 @@ const LONGEST = 2 ** 31 - 1;
 type SmsRequest = CredentialRequestOptions & { otp: { transport: ["sms"] } };
 
 /**
- * Takes the one-time code out of a text message, on Android in Chrome: the browser asks whether the page
- * may have it, and `onCode` gets it. Anywhere else nothing happens, and people type the code or let their
- * keyboard fill it, so the field stays.
+ * Takes the one-time code out of a text message in Chrome, on Android or on a computer with the same Google
+ * account as the phone: the browser asks whether the page may have it, and `onCode` gets it. Anywhere else
+ * nothing happens, and people type the code or let their keyboard fill it, so the field stays.
  *
  * The message's last line has to be `@example.com #123456`, with your own domain.
  */

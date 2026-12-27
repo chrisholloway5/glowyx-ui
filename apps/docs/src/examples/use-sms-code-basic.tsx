@@ -21,7 +21,9 @@ export default function UseSmsCodeBasic() {
         <FieldLabel>Code from the text message</FieldLabel>
         <OTPField value={code} onValueChange={setCode} />
         <FieldDescription>
-          {waiting ? "It fills itself when the message comes." : "Type it, or paste the message."}
+          {waiting
+            ? "Type it. With an Android phone it may fill itself."
+            : "Type it, or paste the message."}
         </FieldDescription>
       </Field>
       <p role="status" className="min-h-5 text-sm">

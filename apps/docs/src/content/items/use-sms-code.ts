@@ -26,11 +26,12 @@ const rows: PropDocs<UseSmsCodeReturn> = {
   supported: {
     type: "boolean",
     description:
-      "Whether this browser can do it: Chrome on Android. false until the page is hydrated.",
+      "Whether this browser can do it: Chrome, on Android and on a computer, where it also needs the phone. false until the page is hydrated.",
   },
   waiting: {
     type: "boolean",
-    description: "Whether it waits for a message now. false after a code, a refusal or the time.",
+    description:
+      "Whether it waits for a message now. false after a code, a refusal or the time. No promise that the code will come: Chrome on a computer waits without a phone too.",
   },
 };
 
@@ -38,7 +39,7 @@ export default {
   kind: "hook",
   id: "use-sms-code",
   title: "useSmsCode",
-  description: "Takes the one-time code out of a text message, on Android in Chrome.",
+  description: "Takes the one-time code out of a text message, in Chrome with an Android phone.",
   category: "hooks",
   keywords: [
     "web otp",
@@ -82,7 +83,7 @@ export default {
     {
       id: "elsewhere",
       title: "Everywhere else",
-      text: 'Only Chrome and its relatives on Android have this. An iPhone offers the code above its keyboard instead, for a field with `autocomplete="one-time-code"`, which OTP Field has, and the same last line keeps it from offering the code to a false page. So keep the field, and use the hook on top of it.',
+      text: 'Only Chrome has this: on Android, and on a computer when somebody is signed in to it with the same Google account as on their Android phone. No computer says whether there is such a phone, so never promise that the code fills itself. An iPhone offers the code above its keyboard instead, for a field with `autocomplete="one-time-code"`, which OTP Field has, and the same last line keeps it from offering the code to a false page. So keep the field, and use the hook on top of it.',
     },
     {
       id: "refused",
