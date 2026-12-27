@@ -345,3 +345,52 @@ test("a record opens from a card on a phone, and gives the focus back to it", {
   await expect(page.getByRole("heading", { name: "All of Tom 4" })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Tom 4", exact: true })).toBeFocused();
 });
+
+for (const [where, size] of [
+  ["beside the cards", { width: 1280, height: 720 }],
+  ["over them on a phone", { width: 360, height: 640 }],
+] as const) {
+  test(`a record ${where} asks before it closes, and the focus and the page stay at its card`, {
+    tag: "@engines",
+  }, async ({ page }) => {
+    await page.setViewportSize(size);
+    await open(page, "Asked");
+    const link = page.getByRole("article").nth(29).getByRole("link");
+    const question = page.getByRole("alertdialog", { name: "Leave without saving?" });
+    const query = () => new URL(page.url()).search;
+    await link.click();
+    await expect.poll(query).toBe("?guest=30");
+    // Beside a panel the cards are narrower and higher, so the place on the screen counts, not the page's.
+    // By its slot: under an open dialog the page has no roles.
+    const top = async () => (await box(page.locator("[data-row='30']"))).y;
+    const before = await top();
+    await page.getByRole("textbox", { name: "Town" }).fill("Faro");
+    await page.evaluate(() => history.back());
+    await expect(question).toBeVisible();
+    await expect.poll(query).toBe("?guest=30");
+    await page.waitForTimeout(400);
+    expect(Math.abs((await top()) - before)).toBeLessThan(5);
+    await page.getByRole("button", { name: "Leave" }).click();
+    await expect(question).toHaveCount(0);
+    await expect(page.getByRole("textbox", { name: "Town" })).toHaveCount(0);
+    await expect.poll(query).toBe("");
+    await expect(link).toBeFocused();
+    await expect.poll(() => page.evaluate(() => history.scrollRestoration)).toBe("auto");
+    await expect(link).toBeInViewport({ ratio: 1 });
+  });
+}
+
+test("a record that was opened from a card gives the focus to its row, if that is a table by then", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await open(page, "Records");
+  await page.getByRole("button", { name: "Tom 4", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "All of Tom 4" })).toBeFocused();
+  await page.setViewportSize({ width: 1000, height: 640 });
+  await expect(page.locator("[data-slot=table-container]")).toHaveCount(1);
+  await expect(page.getByRole("heading", { name: "All of Tom 4" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("heading", { name: "All of Tom 4" })).toHaveCount(0);
+  await expect(table(page).getByRole("button", { name: "Tom 4", exact: true })).toBeFocused();
+});

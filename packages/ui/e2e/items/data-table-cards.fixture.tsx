@@ -1,10 +1,13 @@
 import {
+  confirm,
   type DataColumn,
   DataTable,
   DataTableBulkBar,
   DataTableCards,
   DataTableLayout,
   DataTablePagination,
+  DialogHost,
+  Input,
   Menu,
   MenuContent,
   MenuItem,
@@ -228,5 +231,39 @@ export function Records() {
         {({ town }) => <RecordPanelBody>{town}</RecordPanelBody>}
       </RecordPanel>
     </div>
+  );
+}
+
+/** Many cards that are links to their records, and text in a record that isn't saved. */
+export function Asked() {
+  const [isDirty, setIsDirty] = useState(false);
+  const table = useDataTable({
+    rows: many,
+    columns,
+    getRowId: ({ id }) => id,
+    defaultState: { pageSize: "all" },
+  });
+  const panel = useRecordPanel({
+    table,
+    href: (id) => (id === null ? "?" : `?guest=${id}`),
+    canLeave: () =>
+      !isDirty ||
+      confirm({ title: "Leave without saving?", action: "Leave", cancel: "Keep editing" }),
+    onValueChange: () => setIsDirty(false),
+  });
+  return (
+    <>
+      <div style={{ display: "flex" }}>
+        <DataTableCards table={table} label="Guests" features={[panel.feature]} />
+        <RecordPanel panel={panel} title={({ name }) => `All of ${name}`}>
+          {({ town }) => (
+            <RecordPanelBody>
+              <Input aria-label="Town" defaultValue={town} onChange={() => setIsDirty(true)} />
+            </RecordPanelBody>
+          )}
+        </RecordPanel>
+      </div>
+      <DialogHost />
+    </>
   );
 }
