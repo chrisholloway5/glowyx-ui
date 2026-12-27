@@ -429,6 +429,7 @@ const unseen: Readonly<Record<string, string>> = {
   "components/ui/auth-parts.tsx href": byHand,
   "components/ui/auth-providers.tsx href": byHand,
   "components/ui/avatar-upload.tsx src": "A picture.",
+  "components/ui/data-grid-editor.tsx url": "A kind of keyboard on a phone.",
   "components/ui/error-boundary.tsx homeHref": byHand,
   "components/ui/image.tsx fallbackSrc": "A picture.",
   "components/ui/institution-picker.tsx getHref": "Tried in institution-picker.test.tsx.",
