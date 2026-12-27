@@ -68,7 +68,7 @@ The drawings in `public/pictures/` are yours to use. They are 3000 by 800, wider
 
 ## Letters wait for your server
 
-People choose letters, get a mail, and press a button in it. Until then nothing may be sent to them. All of that can be tried as it stands, but nothing leaves the browser. In `lib/server.ts` stand five functions, `subscribe`, `readerOf`, `confirm`, `forget` and `save`. Put a request to your server into each, and then delete `isPretend`.
+People choose letters, get a mail, and press a button in it. Until then nothing may be sent to them. All of that can be tried as it stands, but nothing leaves the browser. In `lib/server.ts` stand five functions, `subscribe`, `readerOf`, `confirm`, `forget` and `save`. Put a request to your server into each, and then set `isPretend` to `false`: the notices that nothing was sent go with it.
 
 - **The mail to confirm** is `confirmMail()` in `lib/mails.tsx`. It gives your server the HTML and the same as plain text. Send both.
 - **A letter** is a file in `content/letters/`. The build makes a page of it, and also `/mails/letter-41.html` and `/mails/letter-41.txt`, for whatever sends your letters.
@@ -76,6 +76,7 @@ People choose letters, get a mail, and press a button in it. Until then nothing 
 - The sign stands behind `#`, so it is in no log of a server. Many mail programs open every link by themselves, and so only the button on the page confirms, and never the visit.
 - Answer the same for an address that you know already. Else the form tells everybody who reads your letters.
 - When your server can't answer, let the function throw. The page says so then, and offers to try again.
+- `countSince()` in the same file may tell a reader who has left the front page open how many pieces have come out since. As it is it says none, and nothing is shown.
 
 Whoever types `slow@example.com` waits for five seconds, and `offline@example.com` gets no answer, so that you can see both.
 
@@ -84,7 +85,7 @@ Whoever types `slow@example.com` waits for five seconds, and `offline@example.co
 - [ ] `url` in `content/paper.ts` is your address. Until then every page tells search engines that it belongs to `varrowby.example`, and a shared link has no picture.
 - [ ] `isSample` there is `false`, and the name, the mail address and whoever answers for it are yours. Many countries ask a paper for a name and an address.
 - [ ] No article, brief, letter or writer of Varrowby is left, and no picture that belongs to them.
-- [ ] Letters reach your server, `isPretend` is gone, and you have had the mail to confirm in a mailbox of your own. Look at it in the programs that your readers use.
+- [ ] Letters reach your server, `isPretend` is `false`, and you have had the mail to confirm in a mailbox of your own. Look at it in the programs that your readers use.
 - [ ] What `content/about.md` promises is true: how you work, and what you do with a mistake.
 - [ ] Your own privacy notice is there, a lawyer has read it, and the notice above it is gone.
 - [ ] It names all that you have added. The site as it comes sets no cookies, counts nobody and loads nothing from other servers. Statistics, comments or advertisements change that.
