@@ -51,6 +51,11 @@ const ownProps: PropDocs<RichTextEditorOwnProps> = {
     description:
       'Asks for the address of a link, on Ctrl+K or Cmd+K and when run("link") is called without one. It gets the address at the caret. Give "" to take the link away, null to change nothing.',
   },
+  additions: {
+    type: "RichTextAddition[]",
+    description:
+      "Kinds of nodes that the editor doesn't have, such as a mention, each with its way from HTML and back. Those of the first render stay.",
+  },
   name: {
     type: "string",
     description: "The name in the form's data. The name of a Field around it comes first.",
@@ -176,6 +181,30 @@ export default {
       id: "pictures",
       title: "Pictures",
       text: "A picture is in the value once its address is there, so a form that is sent before goes without it. Give an `alt` with the address, or people who can't see the picture don't know of it. Pictures in a copied web page stay out: they are on somebody else's server.",
+    },
+    {
+      id: "a-value-from-elsewhere",
+      title: "A value from elsewhere",
+      text: "Change `value` while somebody writes, and the caret stays between the same letters. A value that says the same in other words changes nothing, and Undo goes on. While an input method is at a word, in Japanese for example, a value from elsewhere doesn't break into it: `onValueChange` tells you the text with the word then, for you to bring both together.",
+    },
+    {
+      id: "nodes-of-your-own",
+      title: "Mentions and other nodes",
+      text: "For something that the editor doesn't have, such as a mention, a comment or a place to fill in, write a node of Lexical and give it in `additions`. `$read` makes it of an element in HTML, also of a pasted one, so check what is in it. `$write` says which element it is, and the editor escapes it. A child of the editor puts it in, with the `editor` of `useRichText`.",
+      code: `const mention: RichTextAddition<MentionNode> = {
+  node: MentionNode,
+  $read: (element) => {
+    const { person } = element.dataset;
+    return person ? $createMention(person, element.textContent ?? "") : null;
+  },
+  $write: (node) => ({
+    tag: "span",
+    attributes: { "data-person": node.getPerson() },
+    text: node.getTextContent(),
+  }),
+};
+
+<RichTextEditor aria-label="Comment" additions={[mention]} />`,
     },
   ],
   props: [

@@ -100,11 +100,12 @@ import {
   keepAllowed,
   PictureNode,
   pictureAddress,
-  plainText,
+  type RichTextAddition,
   richTextNodes,
   textMarks,
   typedAddress,
 } from "../../lib/rich-text-format.js";
+import { plainText } from "../../lib/rich-text-letters.js";
 import { $paste, isPictureOfText } from "../../lib/rich-text-paste.js";
 import { $keepPlace, $putPlace } from "../../lib/rich-text-place.js";
 import { FormValue, type FormValueField } from "./form-value.js";
@@ -128,6 +129,8 @@ export const richTextFeatures = [
 ] as const;
 
 export type RichTextFeature = (typeof richTextFeatures)[number];
+
+export type { RichTextAddition, RichTextElement } from "../../lib/rich-text-format.js";
 
 /** What `run` does: a feature, `"paragraph"` for plain text, or a step back and forward. */
 export type RichTextCommand = Exclude<RichTextFeature, "image"> | "paragraph" | "undo" | "redo";
@@ -183,6 +186,11 @@ export interface RichTextEditorOwnProps {
    * It gets the address at the caret, or `null`. Give `""` to take the link away, `null` to change nothing.
    */
   onLinkRequest?: ((address: string | null) => string | null | Promise<string | null>) | undefined;
+  /**
+   * Kinds of nodes that the editor doesn't have, such as a mention or a place to fill in, each with its
+   * way from HTML and back. Those of the first render stay.
+   */
+  additions?: readonly RichTextAddition[] | undefined;
   /** The name in the form's data. The name of a Field around it comes first. */
   name?: string | undefined;
   required?: boolean | undefined;
@@ -356,6 +364,8 @@ let dragged = "";
 
 /* The editor */
 
+const none: readonly RichTextAddition[] = [];
+
 const onError = (error: Error) => {
   throw error;
 };
@@ -364,6 +374,7 @@ type Uploaded = { src: string; alt?: string } | null;
 
 interface Options {
   allowed: ReadonlySet<RichTextFeature>;
+  additions: readonly RichTextAddition[];
   format: "html" | "json";
   store: Store;
   labels: RichTextLabels;
@@ -380,11 +391,12 @@ interface Options {
 
 /** Lexical in React: an editor that lives as long as the component, and what it does here. */
 function useLexical(options: Options) {
-  const { allowed, format, store } = options;
+  const { allowed, additions, format, store } = options;
+  const nodes = [...richTextNodes, ...additions.map(({ node }) => node)];
   const [editor] = useState(() =>
     createEditor({
       namespace: "glowyx-rich-text",
-      nodes: richTextNodes,
+      nodes,
       theme: {
         // Lexical draws these as plain spans. "glowyx" marks them as ours for styles.css.
         text: {
@@ -409,7 +421,7 @@ function useLexical(options: Options) {
   const uploads = useRef(new Map<string, Uploaded | undefined>());
 
   const write = useStableCallback((from: LexicalEditor) =>
-    from.getEditorState().read(() => (format === "json" ? $writeJson() : $writeHtml()), {
+    from.getEditorState().read(() => (format === "json" ? $writeJson : $writeHtml)(additions), {
       editor: from,
     }),
   );
@@ -419,17 +431,15 @@ function useLexical(options: Options) {
    * where it says the same in other words, nothing is touched, neither the caret nor the way back.
    */
   const load = useStableCallback((value: string): string => {
-    const spare = createEditor({ nodes: richTextNodes, onError });
+    const spare = createEditor({ nodes, onError });
     keepAllowed(spare, allowed);
     registerList(spare);
     const discrete = { discrete: true } as const;
     spare.update(() => {
-      let nodes: LexicalNode[] = [];
-      if (value) {
-        nodes =
-          format === "json" ? $readJson(value) : $readHtml(value, { allowed, pictures: true });
-      }
-      $appendBlocks(nodes);
+      let blocks: LexicalNode[] = [];
+      if (value && format === "json") blocks = $readJson(value);
+      else if (value) blocks = $readHtml(value, { allowed, pictures: true, additions });
+      $appendBlocks(blocks);
     }, discrete);
     spare.update(() => {
       if ($getRoot().isEmpty()) $getRoot().append($createParagraphNode());
@@ -506,7 +516,8 @@ function useLexical(options: Options) {
 
   const $take = useStableCallback((html: string, text: string) => {
     const pictures = (src: string) => copied.has(src) || uploads.current.has(src);
-    if (!$paste(html, text, { allowed, pictures })) options.onNotice(options.labels.pictureRefused);
+    if (!$paste(html, text, { allowed, pictures, additions }))
+      options.onNotice(options.labels.pictureRefused);
   });
 
   const onUpdate = useStableCallback((tags: ReadonlySet<string>, changed: boolean) => {
@@ -869,6 +880,7 @@ export const RichTextEditor = forwardRef<HTMLElement, RichTextEditorProps>(funct
     maxHeight,
     onImagePaste,
     onLinkRequest,
+    additions: givenAdditions = none,
     name,
     required = false,
     disabled = false,
@@ -938,8 +950,11 @@ export const RichTextEditor = forwardRef<HTMLElement, RichTextEditorProps>(funct
     }
   };
 
+  // Lexical knows its kinds of nodes from the beginning.
+  const [additions] = useState(givenAdditions);
   const { editor, load, run } = useLexical({
     allowed,
+    additions,
     format,
     store,
     labels,

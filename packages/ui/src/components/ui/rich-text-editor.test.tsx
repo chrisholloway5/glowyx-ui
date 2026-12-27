@@ -3,12 +3,14 @@ import { join } from "node:path";
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import {
+  $create,
   $getRoot,
   $getSelection,
   $isRangeSelection,
   $isTextNode,
   $selectAll,
   type LexicalEditor,
+  TextNode,
 } from "lexical";
 import { StrictMode, useState } from "react";
 import { renderToString } from "react-dom/server";
@@ -16,6 +18,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { Field, FieldError, FieldLabel } from "./field.js";
 import { Form } from "./form.js";
 import {
+  type RichTextAddition,
   RichTextContent,
   RichTextEditor,
   type RichTextEditorProps,
@@ -270,6 +273,47 @@ describe("pictures", () => {
     expect(last()).toBeUndefined();
     expect(screen.getByText("That picture couldn't be added. Try again.")).toBeVisible();
   });
+});
+
+describe("nodes of its owner", () => {
+  class MentionNode extends TextNode {
+    $config() {
+      return this.config("mention", { extends: TextNode });
+    }
+  }
+  const mention: RichTextAddition<MentionNode> = {
+    node: MentionNode,
+    $read: (element) =>
+      element.hasAttribute("data-mention")
+        ? $create(MentionNode)
+            .setTextContent(element.textContent ?? "")
+            .setMode("token")
+        : null,
+    $write: (node) => ({
+      tag: "span",
+      attributes: { "data-mention": "" },
+      text: node.getTextContent(),
+    }),
+  };
+
+  it.each(["html", "json"] as const)("are in the value, as %s", async (format) => {
+    const { last, unmount } = draw({ additions: [mention], format });
+    await selectAll();
+    await edit(() => $getSelection()?.insertNodes([mention.$read(chip()) as MentionNode]));
+    const value = last();
+    if (format === "html") expect(value).toBe('<p><span data-mention="">@Ines</span></p>');
+    unmount();
+    draw({ additions: [mention], format, defaultValue: value });
+    expect(text()).toHaveTextContent("@Ines");
+    expect(editor.read(() => $getRoot().getAllTextNodes()[0])).toBeInstanceOf(MentionNode);
+  });
+
+  function chip() {
+    const element = document.createElement("span");
+    element.dataset.mention = "";
+    element.textContent = "@Ines";
+    return element;
+  }
 });
 
 describe("commands", () => {

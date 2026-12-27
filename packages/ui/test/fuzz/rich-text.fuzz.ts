@@ -38,12 +38,12 @@ import {
   $writeJson,
   DividerNode,
   keepAllowed,
-  plainText,
   type RichTextFeature,
   richTextNodes,
   textMarks,
   typedAddress,
 } from "../../src/lib/rich-text-format.js";
+import { plainText } from "../../src/lib/rich-text-letters.js";
 import { $paste } from "../../src/lib/rich-text-paste.js";
 import { $keepPlace, $putPlace } from "../../src/lib/rich-text-place.js";
 import { holds, reads, textOf } from "./fuzz.js";
