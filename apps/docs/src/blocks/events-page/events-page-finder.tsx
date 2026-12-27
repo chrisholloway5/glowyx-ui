@@ -308,7 +308,11 @@ export function EventsPageFinder({
                 labels={labels.days}
               />
               <div className="flex min-w-0 flex-wrap items-center justify-between gap-x-6 gap-y-3">
-                <p role="status" className="m-0 text-muted-foreground text-sm">
+                <p
+                  role="status"
+                  className="m-0 text-muted-foreground text-sm"
+                  suppressHydrationWarning
+                >
                   {counted > 0 &&
                     (isByEvent || !lastShown
                       ? labels.countOn(counted)
@@ -338,7 +342,7 @@ export function EventsPageFinder({
             </div>
           )}
           {isMissed && !isByEvent && (
-            <p role="status" className="m-0 mb-6 text-pretty">
+            <p role="status" className="m-0 mb-6 text-pretty" suppressHydrationWarning>
               {labels.nothingOn(sayDay(missed, locale, today), sayDay(shown[0]?.day ?? "", locale))}
             </p>
           )}

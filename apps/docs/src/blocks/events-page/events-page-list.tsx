@@ -131,7 +131,7 @@ function State({ date, words }: { date: EventDate; words: EventWords }) {
         <Badge variant="warning">{labels.left(left)}</Badge>
       )}
       {canCome && !full && onSale && onSale > today && (
-        <span>{labels.onSale(sayDay(onSale, locale))}</span>
+        <span suppressHydrationWarning>{labels.onSale(sayDay(onSale, locale))}</span>
       )}
       {note && <span className="wrap-anywhere min-w-0 text-muted-foreground">{note}</span>}
     </>
@@ -157,6 +157,7 @@ export function BookLink({
     <a
       href={href}
       aria-label={labels.linkFor(action, title, sayWhen(date, words))}
+      suppressHydrationWarning
       className={buttonVariants({
         variant: large ? "default" : "outline",
         size: large ? "lg" : "sm",
@@ -176,7 +177,11 @@ function EventTitle({ event, when }: { event: EventDate["event"]; when?: string 
   return (
     <Link href={event.href} variant="quiet" tone="default" className={titleClasses}>
       {event.title}
-      {when && <span className="sr-only">, {when}</span>}
+      {when && (
+        <span className="sr-only" suppressHydrationWarning>
+          , {when}
+        </span>
+      )}
     </Link>
   );
 }
@@ -192,10 +197,14 @@ function EventRow({ date, words }: { date: EventDate; words: EventWords }) {
       data-event={event.id}
       className="grid min-w-0 grid-cols-1 gap-x-6 gap-y-1 border-border border-t py-4 first:border-t-0 @2xl/section:grid-cols-[8.5rem_minmax(0,1fr)_auto]"
     >
-      <p className="m-0 font-medium text-sm/6 tabular-nums">
+      {/* A browser writes a date or a price with words of its own, which may be newer than those of your server. */}
+      <p className="m-0 font-medium text-sm/6 tabular-nums" suppressHydrationWarning>
         {sayTime(date, words)}
         {isNight && (
-          <span className="block font-normal text-muted-foreground text-xs/5">
+          <span
+            className="block font-normal text-muted-foreground text-xs/5"
+            suppressHydrationWarning
+          >
             {labels.night(formatDate(start.slice(0, 10), { locale, parts: { weekday: "long" } }))}
           </span>
         )}
@@ -214,7 +223,11 @@ function EventRow({ date, words }: { date: EventDate; words: EventWords }) {
       <div className="flex min-w-0 items-center justify-between gap-4 empty:hidden @2xl/section:has-[a]:-mt-1 @2xl/section:justify-end @2xl/section:self-start">
         {(price || (event.priceNote && !event.cancelled)) && (
           <p className="wrap-anywhere m-0 min-w-0 text-sm/6 @2xl/section:max-w-40 @2xl/section:text-end">
-            {price && <span className="font-medium tabular-nums">{price}</span>}
+            {price && (
+              <span className="font-medium tabular-nums" suppressHydrationWarning>
+                {price}
+              </span>
+            )}
             {event.priceNote && (
               <span className="block text-muted-foreground text-xs/5">{event.priceNote}</span>
             )}
@@ -253,18 +266,21 @@ export function EventsDay({
         data-day={day}
         className="sticky top-[var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))] z-1 m-0 flex items-center gap-3 self-start bg-(--glowyx-section-ground,var(--background)) py-2 font-normal text-sm/5 outline-none focus-visible:underline @2xl/section:block @2xl/section:py-3"
       >
-        <span className="sr-only">
+        <span className="sr-only" suppressHydrationWarning>
           {[near, sayDay(day, locale, today)].filter(Boolean).join(", ")}
         </span>
         <span
           aria-hidden="true"
           className="min-w-11 font-light text-4xl tabular-nums tracking-tight @2xl/section:block @2xl/section:text-6xl"
+          suppressHydrationWarning
         >
           {part({ day: "numeric" })}
         </span>
         <span aria-hidden="true" className="block @2xl/section:mt-1">
-          <span className="block font-semibold">{near ?? part({ weekday: "long" })}</span>
-          <span className="block text-muted-foreground">
+          <span className="block font-semibold" suppressHydrationWarning>
+            {near ?? part({ weekday: "long" })}
+          </span>
+          <span className="block text-muted-foreground" suppressHydrationWarning>
             {part(
               near
                 ? { weekday: "long" }
@@ -295,7 +311,10 @@ export function EventsDay({
                     event.title
                   )}
                   {lastDay > day && (
-                    <span className="block text-muted-foreground text-xs/5">
+                    <span
+                      className="block text-muted-foreground text-xs/5"
+                      suppressHydrationWarning
+                    >
                       {labels.until(sayDay(lastDay, locale))}
                     </span>
                   )}
@@ -337,7 +356,11 @@ export function EventPiece({ dates, words }: { dates: readonly EventDate[]; word
         </p>
         <p className="m-0 flex flex-wrap gap-x-4 gap-y-0.5 text-muted-foreground text-sm/5">
           <EventFacts date={first} words={words} />
-          {price && <span className="tabular-nums">{price}</span>}
+          {price && (
+            <span className="tabular-nums" suppressHydrationWarning>
+              {price}
+            </span>
+          )}
           {count > 1 && <span>{labels.dates(count)}</span>}
         </p>
       </div>
@@ -350,7 +373,9 @@ export function EventPiece({ dates, words }: { dates: readonly EventDate[]; word
               className="flex min-h-9 min-w-0 flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm/5 outline-none focus-visible:underline"
             >
               <span className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
-                <span className="tabular-nums">{sayWhen(date, words)}</span>
+                <span className="tabular-nums" suppressHydrationWarning>
+                  {sayWhen(date, words)}
+                </span>
                 <State date={date} words={words} />
               </span>
               <BookLink date={date} words={words} />

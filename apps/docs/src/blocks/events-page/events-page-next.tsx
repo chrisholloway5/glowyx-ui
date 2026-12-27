@@ -42,14 +42,16 @@ export function EventsPageNext({
         <Heading className="wrap-anywhere m-0 text-balance font-semibold text-3xl tracking-tight @3xl/section:text-4xl">
           {event.title}
         </Heading>
-        <p className="m-0 font-medium">{sayWhen(date, words)}</p>
+        <p className="m-0 font-medium" suppressHydrationWarning>
+          {sayWhen(date, words)}
+        </p>
         {/* On a phone the list below is what counts, and the sentence stands on the event's own page. */}
         {description && (
           <p className="m-0 max-w-prose text-pretty @max-lg/section:hidden">{description}</p>
         )}
         <p className="m-0 flex flex-wrap gap-x-4 gap-y-0.5 text-muted-foreground text-sm">
           <EventFacts date={date} words={words} />
-          {price && <span>{price}</span>}
+          {price && <span suppressHydrationWarning>{price}</span>}
         </p>
         <div className="mt-3 flex flex-wrap gap-3 self-stretch empty:hidden">
           <BookLink date={date} words={words} large />
