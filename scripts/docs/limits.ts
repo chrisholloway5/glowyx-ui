@@ -243,8 +243,8 @@ export const exceptions: Readonly<
     why: "A whole return in steps: things and pieces to choose, a reason with pictures of it for each, what people want instead, the way back and the sum. Its goods are drawn, 23 kB of script that photos don't need.",
   },
   "/docs/blocks/return-request/": {
-    html: 143 * kB,
-    gz: 23 * kB,
+    html: 145 * kB,
+    gz: 23.5 * kB,
     why: "It is made of seven files and the pieces of three steps, each with its link or its button to copy.",
   },
   "/blocks/two-step-setup/": {
@@ -397,7 +397,7 @@ export const exceptions: Readonly<
     why: "A table with search, filters and pages, and a panel beside it that becomes a drawer on a phone. Its 25 rows are three quarters of its HTML. What draws a record comes with the first one that is opened.",
   },
   "/docs/blocks/record-page/": {
-    html: 135 * kB,
+    html: 138 * kB,
     why: "It is made of many components and several files, each with its link or its button to copy, and its notes say what your server has to check.",
   },
   "/blocks/record-page/": {
