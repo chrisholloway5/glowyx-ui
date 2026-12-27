@@ -1,7 +1,7 @@
 {
   "version": "0.3.1",
   "counts": {
-    "components": 825,
+    "components": 831,
     "templates": 8,
     "icons": 7085,
     "fonts": 532,
@@ -12,16 +12,22 @@
   },
   "pieces": {
     "forms": {
-      "decision-box": "Decision Box | Approves, refuses or sends back, with a reason where needed, or hands it over."
+      "decision-box": "Decision Box | Approves, refuses or sends back, with a reason where needed, or hands it over.",
+      "scope-picker": "Scope Picker | Choose parts of an organisation, with or without what is below, and except some."
     },
     "data-display": {
       "approval-chain": "Approval Chain | Who has to agree, in which order, who did, and whose turn it is.",
-      "pending-value": "Pending Value | The value in force beside the one that waits for a yes, and who changed it."
+      "escalation-policy": "Escalation Policy | Who is told after how many minutes when nobody answers, and where it stands now.",
+      "on-duty": "On Duty | Who is on duty now, until when, who comes next, and how to reach them.",
+      "pending-value": "Pending Value | The value in force beside the one that waits for a yes, and who changed it.",
+      "queue-status": "Queue Status | How many wait in each queue, for how long, and who is free, the worst first."
     },
     "overlays": {
+      "mute-window": "Mute Window | Keep alarms quiet for a set time, with a reason, and say so while it lasts.",
       "change-reason": "Reason for Change | Asks why a value is changed before the change counts, from a list or in words."
     },
     "feedback": {
+      "alarm-strip": "Alarm Strip | The alarms that are on, the gravest unseen one first, until somebody has seen them.",
       "two-person-release": "Two Person Release | A change by one person waits until a second one releases it, in plain sight."
     },
     "hooks": {

@@ -796,6 +796,18 @@
       ]
     },
     {
+      "name": "scope-picker",
+      "type": "registry:ui",
+      "title": "Scope Picker",
+      "description": "Choose parts of an organisation, with or without what is below, and except some.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/scope-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "search-field",
       "type": "registry:ui",
       "title": "Search Field",
@@ -1928,6 +1940,18 @@
       ]
     },
     {
+      "name": "escalation-policy",
+      "type": "registry:ui",
+      "title": "Escalation Policy",
+      "description": "Who is told after how many minutes when nobody answers, and where it stands now.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/escalation-policy.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "feed",
       "type": "registry:ui",
       "title": "Feed",
@@ -2084,6 +2108,18 @@
       ]
     },
     {
+      "name": "on-duty",
+      "type": "registry:ui",
+      "title": "On Duty",
+      "description": "Who is on duty now, until when, who comes next, and how to reach them.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/on-duty.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "org-chart",
       "type": "registry:ui",
       "title": "Org Chart",
@@ -2175,6 +2211,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/question-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "queue-status",
+      "type": "registry:ui",
+      "title": "Queue Status",
+      "description": "How many wait in each queue, for how long, and who is free, the worst first.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/queue-status.tsx",
           "type": "registry:ui"
         }
       ]
@@ -3834,6 +3882,18 @@
       ]
     },
     {
+      "name": "mute-window",
+      "type": "registry:ui",
+      "title": "Mute Window",
+      "description": "Keep alarms quiet for a set time, with a reason, and say so while it lasts.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/mute-window.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "popover",
       "type": "registry:ui",
       "title": "Popover",
@@ -3961,6 +4021,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/tour.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alarm-strip",
+      "type": "registry:ui",
+      "title": "Alarm Strip",
+      "description": "The alarms that are on, the gravest unseen one first, until somebody has seen them.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/alarm-strip.tsx",
           "type": "registry:ui"
         }
       ]
@@ -26318,6 +26390,42 @@
       ]
     },
     {
+      "name": "mute-window-preview",
+      "type": "registry:lib",
+      "title": "Mute Window Preview",
+      "description": "Asks what Mute Window would have kept quiet, once its fields rest.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/mute-window-preview.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "mute-window-value",
+      "type": "registry:lib",
+      "title": "Mute Window Value",
+      "description": "What the fields of Mute Window hold, and the window that comes of them.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/mute-window-value.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "mute-window-words",
+      "type": "registry:lib",
+      "title": "Mute Window Words",
+      "description": "The English words of Mute Window.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/mute-window-words.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "nav-collapsed",
       "type": "registry:lib",
       "title": "Nav Collapsed",
@@ -27350,6 +27458,30 @@
       ]
     },
     {
+      "name": "scope-picker-rules",
+      "type": "registry:lib",
+      "title": "Scope Picker Rules",
+      "description": "Whether a unit is in a scope of Scope Picker, for the page and the server.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/scope-picker-rules.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "scope-picker-words",
+      "type": "registry:lib",
+      "title": "Scope Picker Words",
+      "description": "The English words of Scope Picker.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/scope-picker-words.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "screen-parts",
       "type": "registry:component",
       "title": "Screen Parts",
@@ -28233,6 +28365,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/time-range-text.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "time-with-day",
+      "type": "registry:lib",
+      "title": "Time with Day",
+      "description": "A time of day, with its day where the hour alone could be another day's.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/time-with-day.ts",
           "type": "registry:lib"
         }
       ]

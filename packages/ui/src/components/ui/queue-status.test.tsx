@@ -138,7 +138,10 @@ describe("QueueStatus", () => {
     expect(names()).toEqual(["Queue a", "Queue b"]);
     await passTime(11_000, 1000);
     expect(names()).toEqual(["Queue b", "Queue a"]);
-    fireEvent.click(screen.getAllByRole("button")[0] as Element);
+    const [first] = screen.getAllByRole("button");
+    // Else it would send a form around it.
+    expect(first).toHaveAttribute("type", "button");
+    fireEvent.click(first as Element);
     expect(onQueueClick).toHaveBeenCalledWith("b");
   });
 
@@ -243,8 +246,9 @@ describe("QueueStatus", () => {
     expect(names()).toEqual(["Queue a", "Queue b", "Queue c"]);
     act(() => first?.focus());
     fireEvent.pointerLeave(root);
+    act(() => second?.focus());
     expect(names()).toEqual(["Queue a", "Queue b", "Queue c"]);
-    act(() => first?.blur());
+    act(() => second?.blur());
     expect(names()).toEqual(["Queue a", "Queue c", "Queue b"]);
   });
 

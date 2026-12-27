@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->674 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->119 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->680 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->119 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->7,085 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -10,14 +10,14 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 <!-- sync:contents -->
 
-[Forms and inputs](#forms-and-inputs) (88) ·
+[Forms and inputs](#forms-and-inputs) (89) ·
 [Dates and times](#dates-and-times) (45) ·
-[Data display](#data-display) (66) ·
+[Data display](#data-display) (69) ·
 [Media](#media) (36) ·
 [Navigation](#navigation) (45) ·
 [Layout](#layout) (23) ·
-[Overlays](#overlays) (26) ·
-[Feedback](#feedback) (45) ·
+[Overlays](#overlays) (27) ·
+[Feedback](#feedback) (46) ·
 [Charts](#charts) (71) ·
 [Text effects](#text-effects) (16) ·
 [Background effects](#background-effects) (9) ·
@@ -108,6 +108,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Resizable Textarea](https://glowyx-ui.com/docs/components/resizable-textarea/) | A text area with a handle that also works by finger and by keys, and row limits. |
 | [Save Status](https://glowyx-ui.com/docs/components/save-status/) | Says that a field or page saves itself: saving, saved, or not saved with a retry. |
 | [Schema Form](https://glowyx-ui.com/docs/components/schema-form/) | Draws a whole form from a list of its fields, with your own controls where needed. |
+| [Scope Picker](https://glowyx-ui.com/docs/components/scope-picker/) | Choose parts of an organisation, with or without what is below, and except some. |
 | [Search Field](https://glowyx-ui.com/docs/components/search-field/) | A search input with a clear button, a loading state and a shortcut to reach it. |
 | [Searchable Select](https://glowyx-ui.com/docs/components/searchable-select/) | A select whose popup has a search field: looks like a button, finds like a combobox. |
 | [Segmented Control](https://glowyx-ui.com/docs/components/segmented-control/) | One choice out of a few, all visible, that takes effect at once. |
@@ -212,6 +213,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Email Code](https://glowyx-ui.com/docs/components/email-code/) | A code in a mail that is easy to read, and is copied without spaces. |
 | [Empty Illustrations](https://glowyx-ui.com/docs/components/empty-illustrations/) | Pictures for lists, searches, inboxes and carts with nothing in them. |
 | [Error Illustrations](https://glowyx-ui.com/docs/components/error-illustrations/) | Pictures for pages not found, broken, offline, closed or forbidden. |
+| [Escalation Policy](https://glowyx-ui.com/docs/components/escalation-policy/) | Who is told after how many minutes when nobody answers, and where it stands now. |
 | [Feed](https://glowyx-ui.com/docs/components/feed/) | A stream of posts or news that grows as people read, with a notice of new ones. |
 | [File Item](https://glowyx-ui.com/docs/components/file-item/) | A file with its kind, name, size and state, as a row, a tile or a chip. |
 | [File Type Icon](https://glowyx-ui.com/docs/components/file-type-icon/) | A sheet that shows what kind of file something is. |
@@ -225,6 +227,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Link Preview](https://glowyx-ui.com/docs/components/link-preview/) | Shows what a web address leads to: site, title, a line of text and a picture. |
 | [Live Value](https://glowyx-ui.com/docs/components/live-value/) | Marks a value for a moment when it rises or falls, and shows when it is old. |
 | [Meter](https://glowyx-ui.com/docs/components/meter/) | A thin bar for a level within known limits: disk space, a quota, a score. |
+| [On Duty](https://glowyx-ui.com/docs/components/on-duty/) | Who is on duty now, until when, who comes next, and how to reach them. |
 | [Org Chart](https://glowyx-ui.com/docs/components/org-chart/) | People and their teams as a tree of cards that opens level by level. |
 | [Parameter List](https://glowyx-ui.com/docs/components/parameter-list/) | Documents props, settings or an API's fields with type, default and meaning. |
 | [Pending Value](https://glowyx-ui.com/docs/components/pending-value/) | The value in force beside the one that waits for a yes, and who changed it. |
@@ -233,6 +236,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Product Illustrations](https://glowyx-ui.com/docs/components/product-illustrations/) | Pictures that explain a feature: safety, teams, speed, reports and more. |
 | [QR Code](https://glowyx-ui.com/docs/components/qr-code/) | A crisp QR code for a link, a ticket or a login, with room for a logo. |
 | [Question List](https://glowyx-ui.com/docs/components/question-list/) | Questions that open to their answers, with an address for each one. |
+| [Queue Status](https://glowyx-ui.com/docs/components/queue-status/) | How many wait in each queue, for how long, and who is free, the worst first. |
 | [Quote Parts](https://glowyx-ui.com/docs/components/quote-parts/) | A customer's words with who said them, where and when, and a mark on sample text. |
 | [Reactions](https://glowyx-ui.com/docs/components/reactions/) | Small reactions with counts below a message, a comment or a post. |
 | [Record Panel](https://glowyx-ui.com/docs/components/record-panel/) | Opens one row of a table beside the list, with the next and the previous one a press away. |
@@ -390,6 +394,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Help Panel](https://glowyx-ui.com/docs/components/help-panel/) | Help beside the work: a panel that any label or heading can open at its own topic. |
 | [Hover Card](https://glowyx-ui.com/docs/components/hover-card/) | Details of a person or thing, on hover, by keyboard and by touch. |
 | [Menu](https://glowyx-ui.com/docs/components/menu/) | A list of actions that opens from a button. |
+| [Mute Window](https://glowyx-ui.com/docs/components/mute-window/) | Keep alarms quiet for a set time, with a reason, and say so while it lasts. |
 | [Popover](https://glowyx-ui.com/docs/components/popover/) | Extra content or controls in a panel that opens from a button. |
 | [Popover Layout](https://glowyx-ui.com/docs/components/popover-layout/) | An arrow, five widths, and a body that scrolls between a fixed head and foot. |
 | [Preview Card](https://glowyx-ui.com/docs/components/preview-card/) | A preview of a link's destination that appears on hover. |
@@ -406,6 +411,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 | Name | What it is |
 |---|---|
+| [Alarm Strip](https://glowyx-ui.com/docs/components/alarm-strip/) | The alarms that are on, the gravest unseen one first, until somebody has seen them. |
 | [Alert](https://glowyx-ui.com/docs/components/alert/) | A message that stands out from the page, with an optional status. |
 | [Alert Actions](https://glowyx-ui.com/docs/components/alert-actions/) | Buttons, a close button and three looks for Alert. |
 | [Anchored Toast](https://glowyx-ui.com/docs/components/anchored-toast/) | A short word such as Copied, right at the button that was pressed. |

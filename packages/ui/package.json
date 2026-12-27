@@ -92,6 +92,10 @@
       "types": "./dist/components/ui/agent-screen.d.ts",
       "default": "./dist/components/ui/agent-screen.js"
     },
+    "./alarm-strip": {
+      "types": "./dist/components/ui/alarm-strip.d.ts",
+      "default": "./dist/components/ui/alarm-strip.js"
+    },
     "./alert": {
       "types": "./dist/components/ui/alert.d.ts",
       "default": "./dist/components/ui/alert.js"
@@ -1164,6 +1168,10 @@
       "types": "./dist/components/ui/error-summary.d.ts",
       "default": "./dist/components/ui/error-summary.js"
     },
+    "./escalation-policy": {
+      "types": "./dist/components/ui/escalation-policy.d.ts",
+      "default": "./dist/components/ui/escalation-policy.js"
+    },
     "./event-calendar": {
       "types": "./dist/components/ui/event-calendar.d.ts",
       "default": "./dist/components/ui/event-calendar.js"
@@ -1900,6 +1908,10 @@
       "types": "./dist/components/ui/multi-select.d.ts",
       "default": "./dist/components/ui/multi-select.js"
     },
+    "./mute-window": {
+      "types": "./dist/components/ui/mute-window.d.ts",
+      "default": "./dist/components/ui/mute-window.js"
+    },
     "./native-select": {
       "types": "./dist/components/ui/native-select.d.ts",
       "default": "./dist/components/ui/native-select.js"
@@ -1967,6 +1979,10 @@
     "./observe-size": {
       "types": "./dist/lib/observe-size.d.ts",
       "default": "./dist/lib/observe-size.js"
+    },
+    "./on-duty": {
+      "types": "./dist/components/ui/on-duty.d.ts",
+      "default": "./dist/components/ui/on-duty.js"
     },
     "./open-close-icons": {
       "types": "./dist/components/icons/open-close-icons.d.ts",
@@ -2348,6 +2364,10 @@
       "types": "./dist/components/ui/question-matrix.d.ts",
       "default": "./dist/components/ui/question-matrix.js"
     },
+    "./queue-status": {
+      "types": "./dist/components/ui/queue-status.d.ts",
+      "default": "./dist/components/ui/queue-status.js"
+    },
     "./quick-exit": {
       "types": "./dist/components/ui/quick-exit.d.ts",
       "default": "./dist/components/ui/quick-exit.js"
@@ -2591,6 +2611,14 @@
     "./schema-form-fields": {
       "types": "./dist/lib/schema-form-fields.d.ts",
       "default": "./dist/lib/schema-form-fields.js"
+    },
+    "./scope-picker": {
+      "types": "./dist/components/ui/scope-picker.d.ts",
+      "default": "./dist/components/ui/scope-picker.js"
+    },
+    "./scope-picker-rules": {
+      "types": "./dist/lib/scope-picker-rules.d.ts",
+      "default": "./dist/lib/scope-picker-rules.js"
     },
     "./scramble-text": {
       "types": "./dist/components/effects/scramble-text.d.ts",

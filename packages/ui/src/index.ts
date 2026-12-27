@@ -1439,6 +1439,14 @@ export {
   type AgentScreenViewProps,
 } from "./components/ui/agent-screen.js";
 export {
+  type Alarm,
+  AlarmStrip,
+  type AlarmStripLabels,
+  type AlarmStripOwnProps,
+  type AlarmStripProps,
+  orderAlarms,
+} from "./components/ui/alarm-strip.js";
+export {
   Alert,
   AlertDescription,
   type AlertDescriptionProps,
@@ -3424,6 +3432,17 @@ export {
   type ErrorSummaryTitleProps,
 } from "./components/ui/error-summary.js";
 export {
+  type EscalationFault,
+  EscalationPolicy,
+  type EscalationPolicyLabels,
+  type EscalationPolicyOwnProps,
+  type EscalationPolicyProps,
+  type EscalationStep,
+  type EscalationTarget,
+  type EscalationWay,
+  policyFaults,
+} from "./components/ui/escalation-policy.js";
+export {
   EventCalendar,
   EventCalendarContent,
   type EventCalendarContentOwnProps,
@@ -4833,6 +4852,17 @@ export {
   type MultiSelectStatusProps,
 } from "./components/ui/multi-select.js";
 export {
+  type MutePreview,
+  MuteStrip,
+  type MuteStripLabels,
+  type MuteStripOwnProps,
+  type MuteStripProps,
+  MuteWindowDialog,
+  type MuteWindowDialogOwnProps,
+  type MuteWindowDialogProps,
+  type MuteWindowLabels,
+} from "./components/ui/mute-window.js";
+export {
   NativeSelect,
   NativeSelectGroup,
   type NativeSelectGroupProps,
@@ -5057,6 +5087,14 @@ export {
   type NutritionTableProps,
   type NutritionValues,
 } from "./components/ui/nutrition-table.js";
+export {
+  type Duty,
+  type DutyPerson,
+  OnDuty,
+  type OnDutyLabels,
+  type OnDutyOwnProps,
+  type OnDutyProps,
+} from "./components/ui/on-duty.js";
 export {
   OpeningHours,
   type OpeningHoursLabels,
@@ -5919,6 +5957,14 @@ export {
   type QuestionMatrixTextProps,
 } from "./components/ui/question-matrix.js";
 export {
+  type QueueLevel,
+  type QueueState,
+  QueueStatus,
+  type QueueStatusLabels,
+  type QueueStatusOwnProps,
+  type QueueStatusProps,
+} from "./components/ui/queue-status.js";
+export {
   QuickExit,
   type QuickExitOwnProps,
   type QuickExitProps,
@@ -6393,6 +6439,12 @@ export {
   type SchemaFormOwnProps,
   type SchemaFormProps,
 } from "./components/ui/schema-form.js";
+export {
+  ScopePicker,
+  type ScopePickerLabels,
+  type ScopePickerOwnProps,
+  type ScopePickerProps,
+} from "./components/ui/scope-picker.js";
 export { ScrollArea, type ScrollAreaProps } from "./components/ui/scroll-area.js";
 export { ScrollBox, type ScrollBoxProps } from "./components/ui/scroll-box.js";
 export {
@@ -9171,6 +9223,7 @@ export {
   taxIn,
   toMinor,
 } from "./lib/money.js";
+export type { MuteValue } from "./lib/mute-window-value.js";
 export { isCurrentPath, navItemClasses } from "./lib/nav-item-classes.js";
 export { nearControl, nearControlHover } from "./lib/near-control.js";
 export { observeSize, type SizeEntry } from "./lib/observe-size.js";
@@ -9390,6 +9443,7 @@ export {
   type SchemaFormValues,
   shownFormFields,
 } from "./lib/schema-form-fields.js";
+export { inScope, type Scope, type ScopeEntry, tidyScope } from "./lib/scope-picker-rules.js";
 export { findScroller, rangeProgress, type ScrollEdge } from "./lib/scroll-range.js";
 export { type ScrollToElementOptions, scrollToElement } from "./lib/scroll-to.js";
 export type {

@@ -32,6 +32,7 @@ import aiChatAppItem from "../content/items/ai-chat-app.ts";
 import aiDocumentsItem from "../content/items/ai-documents.ts";
 import aiProjectsItem from "../content/items/ai-projects.ts";
 import aiStartItem from "../content/items/ai-start.ts";
+import alarmStripItem from "../content/items/alarm-strip.ts";
 import alertItem from "../content/items/alert.ts";
 import alertActionsItem from "../content/items/alert-actions.ts";
 import alertDialogItem from "../content/items/alert-dialog.ts";
@@ -435,6 +436,7 @@ import enterExitItem from "../content/items/enter-exit.ts";
 import errorBoundaryItem from "../content/items/error-boundary.ts";
 import errorIllustrationsItem from "../content/items/error-illustrations.ts";
 import errorSummaryItem from "../content/items/error-summary.ts";
+import escalationPolicyItem from "../content/items/escalation-policy.ts";
 import eventCalendarItem from "../content/items/event-calendar.ts";
 import eventCalendarAgendaItem from "../content/items/event-calendar-agenda.ts";
 import eventCalendarMonthItem from "../content/items/event-calendar-month.ts";
@@ -1310,6 +1312,10 @@ import monthPickerItem from "../content/items/month-picker.ts";
 import moodFaceIconItem from "../content/items/mood-face-icon.ts";
 import multiSelectItem from "../content/items/multi-select.ts";
 import multiSelectItemsItem from "../content/items/multi-select-items.ts";
+import muteWindowItem from "../content/items/mute-window.ts";
+import muteWindowPreviewItem from "../content/items/mute-window-preview.ts";
+import muteWindowValueItem from "../content/items/mute-window-value.ts";
+import muteWindowWordsItem from "../content/items/mute-window-words.ts";
 import nativeSelectItem from "../content/items/native-select.ts";
 import navCollapsedItem from "../content/items/nav-collapsed.ts";
 import navItemClassesItem from "../content/items/nav-item-classes.ts";
@@ -1338,6 +1344,7 @@ import nutritionTableItem from "../content/items/nutrition-table.ts";
 import nutritionTableValuesItem from "../content/items/nutrition-table-values.ts";
 import observeSizeItem from "../content/items/observe-size.ts";
 import offsetBoxItem from "../content/items/offset-box.ts";
+import onDutyItem from "../content/items/on-duty.ts";
 import openCloseIconsItem from "../content/items/open-close-icons.ts";
 import openingHoursItem from "../content/items/opening-hours.ts";
 import opinionScaleItem from "../content/items/opinion-scale.ts";
@@ -1486,6 +1493,7 @@ import questionListTextItem from "../content/items/question-list-text.ts";
 import questionMatrixItem from "../content/items/question-matrix.ts";
 import questionsAccordionItem from "../content/items/questions-accordion.ts";
 import questionsSplitItem from "../content/items/questions-split.ts";
+import queueStatusItem from "../content/items/queue-status.ts";
 import quickExitItem from "../content/items/quick-exit.ts";
 import quotePartsItem from "../content/items/quote-parts.ts";
 import radarChartItem from "../content/items/radar-chart.ts";
@@ -1567,6 +1575,9 @@ import saveBarItem from "../content/items/save-bar.ts";
 import saveStatusItem from "../content/items/save-status.ts";
 import schemaFormItem from "../content/items/schema-form.ts";
 import schemaFormFieldsItem from "../content/items/schema-form-fields.ts";
+import scopePickerItem from "../content/items/scope-picker.ts";
+import scopePickerRulesItem from "../content/items/scope-picker-rules.ts";
+import scopePickerWordsItem from "../content/items/scope-picker-words.ts";
 import scrambleTextItem from "../content/items/scramble-text.ts";
 import screenPartsItem from "../content/items/screen-parts.ts";
 import scriptAddressItem from "../content/items/script-address.ts";
@@ -1805,6 +1816,7 @@ import timePickerItem from "../content/items/time-picker.ts";
 import timeRangeFieldItem from "../content/items/time-range-field.ts";
 import timeRangeTextItem from "../content/items/time-range-text.ts";
 import timeSlotsItem from "../content/items/time-slots.ts";
+import timeWithDayItem from "../content/items/time-with-day.ts";
 import timeZoneItem from "../content/items/time-zone.ts";
 import timeZoneSelectItem from "../content/items/time-zone-select.ts";
 import timeZoneSelectDataItem from "../content/items/time-zone-select-data.ts";
@@ -2145,6 +2157,7 @@ export const items = listOf(
   resizableTextareaItem,
   saveStatusItem,
   schemaFormItem,
+  scopePickerItem,
   searchFieldItem,
   searchableSelectItem,
   segmentedControlItem,
@@ -2239,6 +2252,7 @@ export const items = listOf(
   emailCodeItem,
   emptyIllustrationsItem,
   errorIllustrationsItem,
+  escalationPolicyItem,
   feedItem,
   fileItemItem,
   fileTypeIconItem,
@@ -2252,6 +2266,7 @@ export const items = listOf(
   linkPreviewItem,
   liveValueItem,
   meterItem,
+  onDutyItem,
   orgChartItem,
   parameterListItem,
   pendingValueItem,
@@ -2260,6 +2275,7 @@ export const items = listOf(
   productIllustrationsItem,
   qrCodeItem,
   questionListItem,
+  queueStatusItem,
   quotePartsItem,
   reactionsItem,
   recordPanelItem,
@@ -2397,6 +2413,7 @@ export const items = listOf(
   helpPanelItem,
   hoverCardItem,
   menuItem,
+  muteWindowItem,
   popoverItem,
   popoverLayoutItem,
   previewCardItem,
@@ -2408,6 +2425,7 @@ export const items = listOf(
   tooltipItem,
   tooltipExtrasItem,
   tourItem,
+  alarmStripItem,
   alertItem,
   alertActionsItem,
   anchoredToastItem,
@@ -3912,6 +3930,9 @@ export const items = listOf(
   messageFormSentItem,
   moneyItem,
   multiSelectItemsItem,
+  muteWindowPreviewItem,
+  muteWindowValueItem,
+  muteWindowWordsItem,
   navCollapsedItem,
   navItemClassesItem,
   nearControlItem,
@@ -3998,6 +4019,8 @@ export const items = listOf(
   sandboxPageItem,
   sankeyLayoutItem,
   schemaFormFieldsItem,
+  scopePickerRulesItem,
+  scopePickerWordsItem,
   screenPartsItem,
   scriptAddressItem,
   scrollBoxItem,
@@ -4072,6 +4095,7 @@ export const items = listOf(
   tileMapTilesItem,
   timeGridRowsItem,
   timeRangeTextItem,
+  timeWithDayItem,
   timeZoneItem,
   timeZoneSelectDataItem,
   timelineSpansItem,
