@@ -18,7 +18,7 @@ const ownProps: PropDocs<StagePathOwnProps> = {
   since: {
     type: "string | number | Date",
     description:
-      "Since when it is in this stage: a moment, or a day. Longer than `usualDays` is said.",
+      "Since when it is in this stage: a moment, or a day. Longer than `usualDays` is said. With `value`, give the new one along with it.",
   },
   ends: {
     type: '{ id, label, kind: "won" | "lost" }[]',

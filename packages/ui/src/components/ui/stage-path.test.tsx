@@ -506,6 +506,25 @@ describe("StagePath, while something else happens", () => {
     expect(reason()).toHaveFocus();
   });
 
+  it("counts anew once it has moved itself, and for another record from its own day", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true, now: new Date("2026-05-10T12:00:00Z") });
+    onTestFinished(() => void vi.useRealTimers());
+    const own = (key: string) => (
+      <StagePath
+        stages={done(true)}
+        defaultValue="talk"
+        since="2026-05-01T00:00:00Z"
+        resetKey={key}
+      />
+    );
+    const view = render(own("a"));
+    expect(screen.getByText("9 days, usually 7")).toBeInTheDocument();
+    await userEvent.click(to("Offer"));
+    expect(await screen.findByText("0 days in this stage")).toBeInTheDocument();
+    view.rerender(own("b"));
+    expect(screen.getByText("9 days, usually 7")).toBeInTheDocument();
+  });
+
   it("counts from a plain day in the zone of the page", () => {
     vi.useFakeTimers({ now: new Date("2026-05-10T06:00:00Z") });
     onTestFinished(() => void vi.useRealTimers());

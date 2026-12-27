@@ -149,6 +149,8 @@ export const StagePath = forwardRef<HTMLElement, StagePathProps>(function StageP
   const locale = useFormatLocale(ownLocale);
   const [own, setOwn] = useState(defaultValue ?? stages[0]?.id ?? "");
   const [ownEnded, setOwnEnded] = useState<StagePathEnded>();
+  /** When it has moved itself: `since` was about the stage before. */
+  const [came, setCame] = useState<number>();
   const current = value ?? own;
   const ended = givenEnded ?? ownEnded;
   const [asking, setAsking] = useState<Asking | null>(null);
@@ -172,6 +174,7 @@ export const StagePath = forwardRef<HTMLElement, StagePathProps>(function StageP
     setKey(resetKey);
     setOwn(defaultValue ?? stages[0]?.id ?? "");
     setOwnEnded(undefined);
+    setCame(undefined);
     setAsking(null);
     setTold(null);
     setHeading(null);
@@ -196,8 +199,10 @@ export const StagePath = forwardRef<HTMLElement, StagePathProps>(function StageP
         setHeading(null);
         setAsking(null);
         // Where the app holds the stage it says how it ended, too.
-        if (!isEnd(to)) setOwn(to);
-        else if (value === undefined) setOwnEnded({ id: to, reason: text });
+        if (!isEnd(to)) {
+          setOwn(to);
+          if (value === undefined) setCame(Date.now());
+        } else if (value === undefined) setOwnEnded({ id: to, reason: text });
         onValueChange?.(to, { from, note: text });
       },
       onError: (error, to) => {
@@ -285,7 +290,7 @@ export const StagePath = forwardRef<HTMLElement, StagePathProps>(function StageP
   }, [question]);
 
   const clock = useNow({ every: "hour", now: ownNow ?? settingsNow });
-  const start = timeOf(since, timeZone);
+  const start = came ?? timeOf(since, timeZone);
   const days =
     start === undefined || clock === null || ended || shown !== current
       ? undefined
