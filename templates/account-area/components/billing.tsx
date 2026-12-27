@@ -1,8 +1,10 @@
 "use client";
 
-import { formatMoney, InlineMessage } from "glowyx-ui";
+import { formatDate, formatMoney, InlineMessage } from "glowyx-ui";
 import { SettingsBilling } from "@/components/settings-billing/settings-billing";
 import { hrefs } from "@/components/settings-billing/settings-billing-data";
+import { labels } from "@/components/settings-plans/settings-plans-data";
+import { planOf } from "@/content/plans";
 import { inside } from "@/content/site";
 import type { DataOf } from "@/lib/acts";
 import { useFormats } from "@/lib/formats";
@@ -14,7 +16,8 @@ export function Billing({ data: { bills } }: { data: DataOf<"billing"> }) {
   const { me } = useSession();
   // The frame round the page says whom to ask.
   if (!bills) return null;
-  const { subscription, payment, billTo, usage, last, isUnderWay } = bills;
+  const { subscription, payment, billTo, usage, last, coming, credit, isUnderWay } = bills;
+  const { next, currency } = subscription;
   // The plan has ended or ends, and says so. The bill is still to be paid.
   const missing = subscription.status !== "failed" && !isUnderWay && me?.missing;
   return (
@@ -32,6 +35,30 @@ export function Billing({ data: { bills } }: { data: DataOf<"billing"> }) {
           <a href={inside.payBill.href} className="font-medium underline underline-offset-4">
             Pay it
           </a>
+        </InlineMessage>
+      )}
+      {coming && (
+        <InlineMessage tone="info">
+          {labels.coming(
+            planOf(coming.plan)?.name ?? "",
+            coming.seats,
+            coming.period,
+            formatDate(coming.date as `${number}-${number}-${number}`, {
+              locale,
+              dateStyle: "long",
+            }),
+          )}{" "}
+          {me?.rights.includes("plan") && (
+            <a href={inside.plan.href} className="font-medium underline underline-offset-4">
+              Look at it again
+            </a>
+          )}
+        </InlineMessage>
+      )}
+      {next && Number(credit) > 0 && (
+        <InlineMessage tone="info">
+          {formatMoney(credit, { currency, locale })} is left over from before, and is taken off
+          what comes next.
         </InlineMessage>
       )}
       <SettingsBilling

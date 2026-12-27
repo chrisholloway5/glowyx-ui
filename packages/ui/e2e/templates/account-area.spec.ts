@@ -781,6 +781,23 @@ test.describe("money", () => {
     await expect(title(page)).toHaveText(pages.bills.title);
   });
 
+  test("says why the next payment isn't what the plan costs now", async ({ page }) => {
+    await open(page, "/settings/billing", "owner+coming");
+    await expect(page.locator("main")).toContainText("£300.00");
+    await expect(page.locator("main")).toContainText(
+      /From \d+ \w+ \d{4} you have Terrace for 10 people, paid by the year\./,
+    );
+    await open(page, "/settings/billing", "owner");
+    await page.evaluate(() => {
+      const data = JSON.parse(localStorage.getItem("sample-database") ?? "");
+      for (const { plan } of data.places) if (plan.status === "active") plan.credit = 800;
+      localStorage.setItem("sample-database", JSON.stringify(data));
+    });
+    await page.reload();
+    await expect(page.locator("main")).toContainText("£22.00");
+    await expect(page.locator("main")).toContainText("£8.00 is left over from before");
+  });
+
   test("a bill is one sheet of paper", async ({ page, browserName }) => {
     await open(page, "/settings/billing/bills", "owner");
     await page.getByRole("link", { name: "SNK-0031" }).click();

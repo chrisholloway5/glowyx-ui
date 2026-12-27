@@ -323,6 +323,7 @@ export const billingService = served<BillingService>({
         last: place.bills.slice(0, 3).map(billOf),
         choice: { plan: place.plan.plan, period, seats: Math.max(seats, members.length) },
         coming,
+        credit: amountOf(place.plan.credit),
         people: members.length,
         isUnderWay: isUnderWay(place),
       },

@@ -319,6 +319,8 @@ export interface Bills {
   choice: PlanChoice;
   /** What was chosen and begins later. */
   coming: ComingChange | null;
+  /** What is left over from before, and is taken off the next payments: a decimal. */
+  credit: string;
   people: number;
   /** The bank hasn't said yet what came of a payment. */
   isUnderWay: boolean;
