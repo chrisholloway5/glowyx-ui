@@ -7,25 +7,17 @@ export const text = {
   description: "Search by time and words, and narrow by what an entry says.",
 };
 
-/** What entries can be narrowed by, with the values that are most common. */
+/** What entries can be narrowed by. Yours may say how many each value has, as `count`. */
 export const fields = [
   {
     id: "level",
     label: "Level",
-    values: [
-      { value: "error", count: 42 },
-      { value: "warn", count: 118 },
-      { value: "info", count: 2310 },
-    ],
+    values: [{ value: "error" }, { value: "warn" }, { value: "info" }],
   },
   {
     id: "service",
     label: "Service",
-    values: [
-      { value: "checkout", count: 1204 },
-      { value: "search", count: 803 },
-      { value: "mail", count: 463 },
-    ],
+    values: [{ value: "checkout" }, { value: "search" }, { value: "mail" }],
   },
 ];
 
@@ -35,6 +27,10 @@ export const saved: readonly { label: string; query: string }[] = [
   { label: "Slow requests", query: '"slow request"' },
 ];
 
+const entries = (count: number, written: string) =>
+  count === 1 ? "1 entry" : `${written} entries`;
+
+/** Where a word depends on a number, it gets the number and how that is written in `locale`. */
 export const labels = {
   search: "Search logs",
   run: "Search",
@@ -57,22 +53,33 @@ export const labels = {
   withoutOf: (field: string, value: string) => `Without ${field}: ${value}`,
   copyEntry: "Copy entry",
   bars: "Entries over time",
-  barsSummary: (total: string, errors: string) => `${total} entries, ${errors} of them errors.`,
-  bar: (time: string, count: string, errors: string) =>
-    `${time}: ${count} entries, ${errors} errors`,
+  /** What the entries and the errors of a stretch come to. */
+  counted: (count: number, written: string, errors: number, writtenErrors: string) =>
+    `${entries(count, written)}, ${errors === 1 ? "1 error" : `${writtenErrors} errors`}`,
+  bar: (time: string, counted: string) => `${time}: ${counted}`,
+  count: "Entries",
+  errors: "Errors",
   searching: "Searching…",
-  found: (count: string) => `${count} entries`,
-  one: "1 entry",
+  found: entries,
   tooMany: (shown: string, total: string) => `${shown} of ${total} shown. Narrow the search.`,
+  /** Where nobody knows how many there are. */
+  andMore: (shown: string) => `${shown} shown, and there are more. Narrow the search.`,
+  /** Live entries have pushed out all that was there. */
+  newest: (shown: string) => `Only the newest ${shown} are shown.`,
+  again: "Search again",
   more: "Load more",
   nothing: "Nothing matches in this time.",
   wider: "Search a wider time",
   failed: "The search failed.",
+  late: "No answer yet. Try again.",
   countsFailed: "The bars could not be counted.",
   retry: "Try again",
-  held: (count: string) => `${count} new`,
-  came: (count: string) => `${count} new entries`,
+  held: (_count: number, written: string) => `${written} new`,
+  came: (count: number, written: string) =>
+    count === 1 ? "1 new entry" : `${written} new entries`,
+  liveFailed: "Live didn't start.",
   period: "Time shown",
+  periodFailed: "Load the times again",
   /** The words of the time window. */
   window: {
     group: "Time shown",
