@@ -177,6 +177,8 @@ test.describe("a live log", () => {
     });
     await settled(page);
     await line(page, 2).click({ position: { x: 1, y: 8 } });
+    // The browser tells of the mark a moment later. Nobody scrolls that fast.
+    await settled(page);
     await box(page).evaluate((element) => {
       element.scrollTop = 12_000;
     });
