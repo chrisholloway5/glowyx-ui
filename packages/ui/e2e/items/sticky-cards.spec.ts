@@ -167,9 +167,13 @@ for (const scene of ["Equal", "Mixed", "High"]) {
       .evaluateAll((all) => all.map((button) => button.textContent ?? ""));
     const visited: string[] = [];
     const look = async () => {
-      // The page scrolls a frame later.
-      await jump(page);
-      visited.push(await focusSeen(page));
+      // The page scrolls a frame later, and on a busy computer some more.
+      let seen = "";
+      for (let turn = 0; turn < 10 && !names.includes(seen); turn++) {
+        await jump(page);
+        seen = await focusSeen(page);
+      }
+      visited.push(seen);
     };
     await page.getByRole("button", { name: "First 1" }).focus();
     for (const [i] of names.entries()) {

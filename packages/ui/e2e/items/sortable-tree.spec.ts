@@ -147,14 +147,20 @@ test.describe("with a finger", () => {
         return (await top()) - before;
       })
       .toBe(0);
-    const [start, end] = [await middleOf("m3"), await middleOf("m2")];
+    // Two rows in the middle of the box: within 48 px of its edges it would scroll on under the finger.
+    const { y: edge } = await boxOf(scroller);
+    let upper = 2;
+    while ((await middleOf(`m${upper}`)) - 10 < edge + 50) upper++;
+    const lower = `m${upper + 1}`;
+    const [start, end] = [await middleOf(lower), await middleOf(`m${upper}`)];
     await finger("touchStart", start);
-    await expect(long.locator("[data-dragging]")).toHaveText("m3");
+    await expect(long.locator("[data-dragging]")).toHaveText(lower);
     for (const part of [0.25, 0.5, 0.75, 1]) {
       await finger("touchMove", start + (end - 10 - start) * part);
     }
     await finger("touchEnd");
-    // Near the edge the list may scroll on under the finger, by a row.
-    await expect.poll(async () => (await treesOf(page)).at(-1)).toMatch(/ m3 (m1 )?m2 m4 /);
+    await expect
+      .poll(async () => (await treesOf(page)).at(-1))
+      .toContain(` m${upper - 1} ${lower} m${upper} m${upper + 2} `);
   });
 });

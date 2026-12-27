@@ -289,6 +289,8 @@ test("a page that opens behind it stays there", { tag: "@engines" }, async ({ pa
 test("it finds its way when it is shown later", { tag: "@engines" }, async ({ page }) => {
   await open(page, "Opened");
   await page.getByRole("button", { name: "Open" }).click();
+  // It measures itself in the next frame. Scrolled before that, it would stay as the server drew it.
+  await expect(moved(page)).toHaveCount(1);
   await jump(page, 200);
   await jump(page, 500);
   await expect(moved(page)).toHaveCount(1);
