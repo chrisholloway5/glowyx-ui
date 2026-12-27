@@ -91,10 +91,13 @@ declare global {
   interface Window {
     /** The grids on the page, by their names. */
     grids: Record<string, DataGridHandle<Row> | null>;
+    /** Sorts the first column of one from its end, as an app might by itself. */
+    turn: Record<string, () => void>;
     changes: GridChange[][];
   }
 }
 window.grids = {};
+window.turn = {};
 window.changes = [];
 
 function Sheet({ name, ...props }: SheetProps) {
@@ -108,6 +111,7 @@ function Sheet({ name, ...props }: SheetProps) {
     getRowId: ({ id }) => id,
     defaultState: { pageSize: "all", pinned: shape.pinned },
   });
+  window.turn[name] = () => table.setSort([{ column: "A", direction: "descending" }]);
   return (
     <DataGrid
       table={table}

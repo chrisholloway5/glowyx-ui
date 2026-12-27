@@ -225,6 +225,26 @@ test(
   },
 );
 
+test("brings back the cell that somebody writes in, from far away and when the rows are sorted", async ({
+  page,
+}) => {
+  await open(page);
+  const field = page.locator("[data-slot=data-grid-editor]");
+  await cell(page, "Sheet", "2:2").click();
+  await grid(page, "Sheet")
+    .locator("..")
+    .evaluate((box) => box.scrollTo({ top: 9000 }));
+  await expect(cell(page, "Sheet", "250:2")).toBeVisible();
+  await page.keyboard.type("Far");
+  await expect(field).toBeInViewport({ ratio: 1 });
+  await expect(field).toHaveValue("Far");
+  await page.evaluate(() => window.turn.Sheet?.());
+  await expect(cell(page, "Sheet", "997:2").locator(field)).toBeInViewport({ ratio: 1 });
+  await page.keyboard.type(" away");
+  await page.keyboard.press("Enter");
+  await expect(cell(page, "Sheet", "997:2")).toHaveText("Far away");
+});
+
 test(
   "shows a very long text from its start, and lets people scroll to its end",
   everywhere,
