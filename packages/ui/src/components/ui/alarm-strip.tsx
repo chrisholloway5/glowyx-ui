@@ -1,0 +1,365 @@
+"use client";
+
+import { cn } from "cn";
+import {
+  CircleAlertIcon,
+  CircleCheckIcon,
+  OctagonAlertIcon,
+  TriangleAlertIcon,
+} from "lucide-react";
+import { type ForwardedRef, forwardRef, useEffect, useRef, useState } from "react";
+import { useAnnounce } from "../../hooks/use-announce.js";
+import { useAsyncAction } from "../../hooks/use-async-action.js";
+import { useFocusHandover } from "../../hooks/use-focus-handover.js";
+import { useMergedRefs } from "../../hooks/use-merged-refs.js";
+import { useNow } from "../../hooks/use-now.js";
+import { type PartProps, usePart } from "../../hooks/use-part.js";
+import { useStableCallback } from "../../hooks/use-stable-callback.js";
+import { Button } from "./button.js";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./collapsible.js";
+import { RelativeTime } from "./relative-time.js";
+
+export interface Alarm {
+  id: string;
+  title: string;
+  severity: "critical" | "high" | "low";
+  since: string | number | Date;
+  /** What raised it. */
+  source?: string | undefined;
+  /** Who has seen it. */
+  seenBy?: string | undefined;
+  /** When its cause ended. */
+  endedAt?: string | number | Date | undefined;
+  href?: string | undefined;
+}
+
+const grave = { critical: 0, high: 1, low: 2 };
+const at = (value: string | number | Date) => new Date(value).getTime();
+
+/** Unseen before seen, graver first, then older first. */
+export function orderAlarms<A extends Alarm>(alarms: readonly A[]): A[] {
+  return [...alarms].sort(
+    (a, b) =>
+      Number(a.seenBy !== undefined) - Number(b.seenBy !== undefined) ||
+      grave[a.severity] - grave[b.severity] ||
+      at(a.since) - at(b.since),
+  );
+}
+
+export interface AlarmStripLabels {
+  /** Names the region. Default "Alarms". */
+  region: string;
+  /** The words of the severities. Default "Critical", "High" and "Low". */
+  severity: (severity: Alarm["severity"]) => string;
+  /** Default "and 3 more". */
+  more: (count: string) => string;
+  /** Default "Seen". */
+  seen: string;
+  /** Default "Seen by Ana". */
+  seenBy: (name: string) => string;
+  /** Default "Pump 2 is fine again". */
+  fine: (title: string) => string;
+  /** Default "Critical: Pump 2 stopped". */
+  said: (severity: string, title: string) => string;
+  /** Several at once. Default "12 new alarms". */
+  news: (count: string) => string;
+  /** One that comes and goes. Default "5 times in 10 min". */
+  again: (count: string) => string;
+  /** Default "No alarms". */
+  calm: string;
+  /** Default "No news for 4 min". */
+  stale: (minutes: string) => string;
+  /** Default "That didn't work. Try again.". */
+  failed: string;
+}
+
+export interface AlarmStripOwnProps {
+  alarms: readonly Alarm[];
+  /** Says "seen". A promise makes the button load. Without it there is no button. */
+  onSeen?: ((ids: string[]) => unknown) | undefined;
+  /** Opens an alarm from its title. */
+  onOpen?: ((id: string) => void) | undefined;
+  /** Milliseconds for which an ended alarm still shows. Default `10000`. */
+  keepEnded?: number | undefined;
+  /** Stays at the top while the page scrolls. Default `true`. */
+  sticky?: boolean | undefined;
+  /** Called once for each new unseen alarm, such as to play a sound. */
+  onAlarm?: ((alarm: Alarm) => void) | undefined;
+  /** Shows a calm line when there is none. Default `false`. */
+  showCalm?: boolean | undefined;
+  /** When the data came. */
+  updatedAt?: string | number | Date | undefined;
+  /** Milliseconds after which the data look old. Default `120000`. */
+  staleAfter?: number | undefined;
+  /** Default `"md"`. */
+  size?: "md" | "lg" | undefined;
+  /** The language of times and numbers. Default: the visitor's. */
+  locale?: Intl.LocalesArgument | undefined;
+  /** The time zone of the times. Default: the visitor's. */
+  timeZone?: string | undefined;
+  /** The time now. Default: the clock. */
+  now?: string | number | Date | undefined;
+  /** Its words, for another language. */
+  labels?: Partial<AlarmStripLabels> | undefined;
+}
+
+export type AlarmStripProps = AlarmStripOwnProps &
+  Omit<PartProps<"div">, keyof AlarmStripOwnProps | "children">;
+
+const words = { critical: "Critical", high: "High", low: "Low" };
+const defaults: AlarmStripLabels = {
+  region: "Alarms",
+  severity: (severity) => words[severity],
+  more: (count) => `and ${count} more`,
+  seen: "Seen",
+  seenBy: (name) => `Seen by ${name}`,
+  fine: (title) => `${title} is fine again`,
+  said: (severity, title) => `${severity}: ${title}`,
+  news: (count) => `${count} new alarms`,
+  again: (count) => `${count} times in 10 min`,
+  calm: "No alarms",
+  stale: (minutes) => `No news for ${minutes} min`,
+  failed: "That didn’t work. Try again.",
+};
+
+const icons = { critical: OctagonAlertIcon, high: TriangleAlertIcon, low: CircleAlertIcon };
+const colors = { critical: "text-destructive", high: "text-warning", low: "text-info" };
+const edges = { critical: "border-destructive", high: "border-warning", low: "border-info" };
+
+/**
+ * The gravest open alarm, always in sight until somebody says "seen", with how many more there are.
+ * It can't be closed while the cause lasts.
+ */
+export const AlarmStrip = forwardRef<HTMLElement, AlarmStripProps>(function AlarmStrip(
+  {
+    alarms,
+    onSeen,
+    onOpen,
+    keepEnded = 10_000,
+    sticky = true,
+    onAlarm,
+    showCalm = false,
+    updatedAt,
+    staleAfter = 120_000,
+    size = "md",
+    locale,
+    timeZone,
+    now,
+    labels,
+    className,
+    ...props
+  },
+  forwardedRef,
+) {
+  const say = { ...defaults, ...labels };
+  const count = new Intl.NumberFormat(locale);
+  const root = useRef<HTMLElement>(null);
+  const ref = useMergedRefs(root, forwardedRef);
+  const clock = useNow({ every: "second", now });
+
+  const active = alarms.filter((alarm) => alarm.endedAt === undefined);
+  const ended = alarms.filter(
+    ({ endedAt }) => endedAt !== undefined && clock !== null && clock - at(endedAt) < keepEnded,
+  );
+  // The order is held while somebody points at it or is in it.
+  const [held, setHeld] = useState<readonly string[] | null>(null);
+  let ordered = orderAlarms(active);
+  if (held) {
+    const place = (id: string) => (held.indexOf(id) + 1 || held.length + 1) - 1;
+    ordered = ordered.sort((a, b) => place(a.id) - place(b.id));
+  }
+  const top = ordered[0] ?? ended[0];
+  const hold = () => setHeld((last) => last ?? ordered.map(({ id }) => id));
+
+  const { announce, region } = useAnnounce({ delay: 100 });
+  const { announce: interrupt, region: alert } = useAnnounce({
+    delay: 100,
+    politeness: "assertive",
+  });
+  const known = useRef(new Set<string>());
+  const open = useRef(new Set<string>());
+  const comings = useRef(new Map<string, number[]>());
+  const raised = useStableCallback((alarm: Alarm) => onAlarm?.(alarm));
+  useEffect(() => {
+    const time = clock ?? Date.now();
+    const fresh: Alarm[] = [];
+    for (const alarm of active) {
+      if (open.current.has(alarm.id)) continue;
+      const list = comings.current.get(alarm.id) ?? [];
+      comings.current.set(alarm.id, [...list.filter((one) => time - one < 600_000), time]);
+      if (!known.current.has(alarm.id) && alarm.seenBy === undefined) fresh.push(alarm);
+      known.current.add(alarm.id);
+    }
+    const before = open.current;
+    open.current = new Set(active.map(({ id }) => id));
+    for (const alarm of ended) if (before.has(alarm.id)) announce(say.fine(alarm.title));
+    for (const alarm of fresh) raised(alarm);
+    const first = orderAlarms(fresh)[0];
+    if (!first) return;
+    interrupt(
+      fresh.length > 1
+        ? say.news(count.format(fresh.length))
+        : say.said(say.severity(first.severity), first.title),
+    );
+  });
+
+  const action = useAsyncAction(async (_, id: string) => {
+    setHeld(null);
+    await onSeen?.([id]);
+  });
+  useFocusHandover(
+    root,
+    `${top?.id} ${top?.seenBy}`,
+    () => root.current?.querySelector<HTMLElement>("[data-seen]") ?? root.current,
+  );
+
+  const times = top ? (comings.current.get(top.id)?.length ?? 0) : 0;
+  const old = clock !== null && updatedAt !== undefined ? clock - at(updatedAt) : 0;
+  const stale = old > staleAfter;
+  const calm = top === undefined || top.endedAt !== undefined || top.seenBy !== undefined;
+  const Icon = top ? (top.endedAt !== undefined ? CircleCheckIcon : icons[top.severity]) : null;
+
+  const title = (alarm: Alarm) =>
+    alarm.href || onOpen ? (
+      <a
+        data-slot="alarm-strip-title"
+        className="underline underline-offset-4"
+        href={alarm.href ?? "#"}
+        onClick={(event) => {
+          if (!alarm.href) event.preventDefault();
+          onOpen?.(alarm.id);
+        }}
+      >
+        <bdi>{alarm.title}</bdi>
+      </a>
+    ) : (
+      <bdi>{alarm.title}</bdi>
+    );
+
+  const shown = top !== undefined || showCalm || stale;
+  return usePart(
+    "div",
+    "alarm-strip",
+    cn(
+      "wrap-anywhere min-w-0 text-foreground focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
+      shown && "flex w-full flex-col gap-2 rounded-lg border-2 bg-card",
+      shown && (size === "lg" ? "p-4 text-base" : "px-3 py-2 text-sm"),
+      shown && (top && top.endedAt === undefined ? edges[top.severity] : "border-border"),
+      shown && sticky && "sticky top-[var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))] z-30",
+      className,
+    ),
+    {
+      ...props,
+      role: "region",
+      "aria-label": say.region,
+      tabIndex: -1,
+      onPointerEnter: hold,
+      onPointerLeave: () => !root.current?.contains(document.activeElement) && setHeld(null),
+      onFocus: hold,
+      onBlur: (event) => !event.currentTarget.contains(event.relatedTarget) && setHeld(null),
+      children: (
+        <>
+          {region}
+          {alert}
+          {!top && showCalm && <span data-slot="alarm-strip-calm">{say.calm}</span>}
+          {top && Icon && (
+            <div
+              data-slot="alarm-strip-top"
+              className={cn(
+                "flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2",
+                stale && "opacity-60",
+              )}
+            >
+              <Icon
+                data-slot="alarm-strip-mark"
+                aria-hidden="true"
+                className={cn(
+                  "size-5 shrink-0",
+                  top.endedAt === undefined ? colors[top.severity] : "text-success",
+                  !calm &&
+                    top.severity === "critical" &&
+                    "animate-pulse motion-reduce:animate-none",
+                )}
+              />
+              <span data-slot="alarm-strip-text" className="min-w-0 flex-1 basis-40">
+                {top.endedAt !== undefined ? (
+                  say.fine(top.title)
+                ) : (
+                  <>
+                    <strong data-slot="alarm-strip-severity">{say.severity(top.severity)}: </strong>
+                    {title(top)}
+                  </>
+                )}
+                <span data-slot="alarm-strip-detail" className="block text-muted-foreground">
+                  {top.source && <bdi>{top.source} · </bdi>}
+                  <RelativeTime value={top.since} locale={locale} timeZone={timeZone} now={now} />
+                  {top.seenBy && ` · ${say.seenBy(top.seenBy)}`}
+                  {times > 1 && ` · ${say.again(count.format(times))}`}
+                </span>
+              </span>
+              {onSeen && !calm && (
+                <Button
+                  size="sm"
+                  data-seen=""
+                  loading={action.pending}
+                  onClick={() => action.run(top.id)}
+                >
+                  {say.seen}
+                </Button>
+              )}
+            </div>
+          )}
+          {action.error != null && (
+            <p data-slot="alarm-strip-failed" role="alert" className="m-0 text-destructive">
+              {(action.error instanceof Error && action.error.message) || say.failed}
+            </p>
+          )}
+          {stale && (
+            <span data-slot="alarm-strip-stale" suppressHydrationWarning>
+              {say.stale(count.format(Math.floor(old / 60_000)))}
+            </span>
+          )}
+          {ordered.length > 1 && (
+            <Collapsible>
+              <CollapsibleTrigger
+                className="inline-flex min-h-6 items-center rounded-sm underline underline-offset-4"
+                suppressHydrationWarning
+              >
+                {say.more(count.format(ordered.length - 1))}
+              </CollapsibleTrigger>
+              <CollapsibleContent>
+                <ul
+                  data-slot="alarm-strip-list"
+                  className="m-0 flex max-h-64 list-none flex-col gap-1 overflow-y-auto p-0"
+                >
+                  {ordered.slice(1).map((alarm) => {
+                    const Mark = icons[alarm.severity];
+                    return (
+                      <li
+                        data-slot="alarm-strip-item"
+                        key={alarm.id}
+                        className="flex min-h-6 min-w-0 items-center gap-2"
+                      >
+                        <Mark
+                          data-slot="alarm-strip-mark"
+                          aria-hidden="true"
+                          className={cn("size-4 shrink-0", colors[alarm.severity])}
+                        />
+                        <span data-slot="alarm-strip-text" className="min-w-0">
+                          {say.severity(alarm.severity)}: {title(alarm)}
+                          {alarm.seenBy && ` · ${say.seenBy(alarm.seenBy)}`}
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </CollapsibleContent>
+            </Collapsible>
+          )}
+        </>
+      ),
+    },
+    ref as ForwardedRef<HTMLElement>,
+    { "data-size": size, "data-state": !top ? "calm" : calm ? "seen" : "unseen" },
+  );
+});
