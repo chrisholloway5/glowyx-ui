@@ -113,6 +113,8 @@ const marked = () =>
     each.getAttribute("data-grid-cell"),
   );
 const goTo = (row: number, column: number) => act(() => cell(row, column).focus());
+/** Until all that is to be said has been said. */
+const quiet = () => act(() => new Promise((done) => setTimeout(done, 600)));
 
 beforeEach(() => {
   asked.mockReset();
@@ -338,6 +340,10 @@ describe("DataGrid's edits", () => {
     await user.keyboard("{ArrowUp}");
     await user.keyboard("c{Shift>}{Enter}{/Shift}");
     expect(cell(0, 3)).toHaveFocus();
+    // Up it goes in its own column, also after a run.
+    goTo(1, 1);
+    await user.keyboard("1{Tab}2{Shift>}{Enter}{/Shift}");
+    expect(cell(0, 2)).toHaveFocus();
   });
 
   it("leaves a cell of a run as it is with another Tab, until Escape or an arrow key ends the run", async () => {
@@ -357,7 +363,7 @@ describe("DataGrid's edits", () => {
     await user.keyboard("{Tab}");
     expect(isLeft()).toBe(true);
 
-    for (const key of ["{Escape}", "{ArrowUp}{ArrowDown}"]) {
+    for (const key of ["{Escape}", "{ArrowUp}{ArrowDown}", "{ArrowLeft}{ArrowRight}"]) {
       goTo(1, 1);
       await user.keyboard(`2{Tab}${key}`);
       expect(cell(1, 2)).toHaveFocus();
@@ -368,6 +374,15 @@ describe("DataGrid's edits", () => {
     goTo(3, 2);
     await user.keyboard("3{Tab}");
     expect(cell(3, 3)).toHaveFocus();
+    await user.keyboard("{Tab}");
+    expect(isLeft()).toBe(true);
+    goTo(3, 3);
+    await user.keyboard("x{Tab}");
+    expect(cell(3, 3)).toHaveFocus();
+    // There is no row below: Enter stays, and ends the run.
+    goTo(3, 1);
+    await user.keyboard("4{Tab}5{Enter}");
+    expect(cell(3, 2)).toHaveFocus();
     await user.keyboard("{Tab}");
     expect(isLeft()).toBe(true);
   });
@@ -512,6 +527,29 @@ describe("DataGrid's edits", () => {
     await user.click(cell(1, 0));
     await user.keyboard("{Escape}{Delete}");
     await waitFor(() => expect(said()).toBe("This cell can't be changed"));
+    goTo(0, 2);
+    await user.keyboard("{Delete}");
+    await waitFor(() => expect(said()).toBe("1 cell emptied"));
+  });
+
+  it("says nothing where all is well", async () => {
+    const user = userEvent.setup();
+    render(<Sheet />);
+    goTo(0, 3);
+    // It is empty already.
+    await user.keyboard("{Delete}");
+    await quiet();
+    expect(said()).toBe("");
+    await user.keyboard("New{Enter}");
+    // Somebody else had the same thought.
+    await user.keyboard("Both");
+    act(() =>
+      put((rows) => rows.map((row) => (row.id === "elm" ? { ...row, note: "Both" } : row))),
+    );
+    await user.keyboard("{Enter}");
+    expect(cell(1, 3)).not.toHaveAccessibleDescription();
+    await quiet();
+    expect(said()).toBe("");
   });
 
   it("leaves Delete to the field while somebody writes", async () => {
@@ -606,6 +644,19 @@ describe("DataGrid while a change is saved", () => {
     expect(text(0, 1)).toBe("9");
   });
 
+  it("says that it wasn't saved also when nobody says why", async () => {
+    const user = userEvent.setup();
+    render(<Sheet />);
+    goTo(0, 3);
+    for (const reason of [undefined, "No", new Error("")]) {
+      asked.mockImplementationOnce(() => Promise.reject(reason));
+      await user.keyboard("x{Enter}{ArrowUp}");
+      await waitFor(() => expect(cell(0, 3)).toHaveAccessibleDescription("Not saved"));
+      await user.keyboard("{F2}{Escape}");
+      expect(cell(0, 3)).not.toHaveAccessibleDescription();
+    }
+  });
+
   it("says once that a whole block was refused, without a name for each cell", async () => {
     asked.mockImplementationOnce(() => Promise.reject(new Error("Closed.")));
     render(<Sheet />);
@@ -667,6 +718,8 @@ describe("DataGrid while a change is saved", () => {
     goTo(0, 1);
     await user.keyboard("9{Enter}");
     await act(async () => ends[0]?.refuse(new Error("Late.")));
+    await quiet();
+    expect(said()).toBe("");
     expect(text(0, 1)).toContain("9");
     expect(cell(0, 1)).toHaveAccessibleDescription("Being saved");
     await act(async () => ends[1]?.save());
@@ -820,6 +873,10 @@ describe("DataGrid when a cell goes from under somebody who writes in it", () =>
     expect(field()).toHaveFocus();
     await user.keyboard("{Escape}{ArrowUp}n{Enter}");
     expect(asked.mock.lastCall?.[0][0]).toMatchObject({ id: "oak", value: "n" });
+    await user.keyboard("T");
+    act(() => put((rows) => rows.filter(({ id }) => id !== "ash")));
+    await user.keyboard("{ArrowLeft}5{Enter}");
+    expect(asked.mock.lastCall?.[0][0]).toMatchObject({ id: "fir", column: "stock", value: 5 });
   });
 
   it("ends the edit of a cell that is locked, and leaves the keys to the others", async () => {
@@ -961,14 +1018,23 @@ describe("DataGrid's handle and features", () => {
         { id: "elm", column: "stock", value: 1 },
         { id: "elm", column: "name", value: "Other" },
         { id: "gone", column: "stock", value: 5 },
+        { id: "elm", column: "gone", value: 5 },
       ]);
     });
-    // One is new, one is what it was, and two can't be changed.
+    // One is new, one is what it was, and three can't be changed.
     expect(answer).toEqual({
       changes: [{ id: "oak", column: "stock", value: 5, before: 4 }],
-      skipped: 2,
+      skipped: 3,
     });
     expect(grid.current).toBe(current);
+  });
+
+  it("takes any answer that is no promise for done", async () => {
+    const lists: GridChange[][] = [];
+    render(<Sheet onCellsChange={(changes) => lists.push(changes) as unknown as undefined} />);
+    act(() => void grid.current?.change([{ id: "oak", column: "stock", value: 5 }]));
+    expect(lists).toHaveLength(1);
+    expect(cell(0, 2)).not.toHaveAttribute("data-busy");
   });
 
   it("runs a feature's parts: once on the page, for its keys, and for each change", async () => {

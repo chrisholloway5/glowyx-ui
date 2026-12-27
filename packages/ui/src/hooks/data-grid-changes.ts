@@ -94,7 +94,7 @@ export function useGridChanges<Row>(options: GridChangesOptions<Row>) {
       const { id, column: name } = each;
       const row = rows.get(id);
       const column = columns.get(name);
-      if (!onCellsChange || row === undefined || !column || !canEdit(row, column)) {
+      if (row === undefined || !column || !canEdit(row, column)) {
         skipped += 1;
         continue;
       }

@@ -196,7 +196,6 @@ export function useGridEdit<Row>(options: GridEditOptions<Row>) {
     },
     /** Empties the cells of a rectangle in one go. */
     empty({ start: { row: top, column: left }, end }: CellRange) {
-      if (top < 0) return;
       const wanted = rows
         .slice(top, end.row + 1)
         .flatMap((row) =>
