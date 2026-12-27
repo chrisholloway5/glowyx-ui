@@ -1,0 +1,81 @@
+import { act, render, screen } from "@testing-library/react";
+import { createRef } from "react";
+import { renderToString } from "react-dom/server";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { passTime } from "../../../test/pass-time.js";
+import { type Duty, OnDuty, type OnDutyOwnProps } from "./on-duty.js";
+
+const ana = { id: "a", name: "Ana Silva", phone: "+44 20 7946 0000" };
+const duty: Duty = {
+  label: "Night desk",
+  now: ana,
+  until: "2026-05-04T22:00:00Z",
+  next: { person: { id: "b", name: "Ben" }, from: "2026-05-04T22:00:00Z" },
+};
+const view = (props: Partial<OnDutyOwnProps>) => (
+  <OnDuty
+    duty={duty}
+    locale="en-GB"
+    timeZone={Intl.DateTimeFormat().resolvedOptions().timeZone}
+    {...props}
+  />
+);
+const sentence = () => document.querySelector("[data-slot=on-duty-sentence]")?.textContent ?? "";
+
+describe("OnDuty", () => {
+  beforeEach(() => void vi.useFakeTimers({ now: new Date("2026-05-04T12:00:00Z") }));
+  afterEach(() => void vi.useRealTimers());
+
+  it("merges className last and forwards ref", () => {
+    const ref = createRef<never>();
+    const { container } = render(<OnDuty ref={ref} className="opacity-50" duty={duty} />);
+    expect(ref.current).toBe(container.firstElementChild);
+    expect(container.firstElementChild).toHaveClass("opacity-50");
+  });
+
+  it("renders on a server", () => {
+    expect(renderToString(view({}))).toContain("Ana Silva");
+  });
+
+  it("has no axe violations", async () => {
+    vi.useRealTimers();
+    render(view({ onStandIn: () => {} }));
+    await expectNoA11yViolations(document.body);
+  });
+
+  it("says it in a sentence, with a tel: link without blanks", () => {
+    render(view({}));
+    expect(sentence()).toContain("On duty: Ana Silva, until ");
+    expect(sentence()).toContain(", then Ben");
+    expect(screen.getByRole("link", { name: "Call Ana Silva" })).toHaveAttribute(
+      "href",
+      "tel:+442079460000",
+    );
+  });
+
+  it("turns by itself at the change, without claiming that the next one came", async () => {
+    vi.setSystemTime(new Date("2026-05-04T21:40:00Z"));
+    render(view({}));
+    await act(async () => {});
+    expect(screen.getByText("Changes in 20 min")).toBeInTheDocument();
+    await passTime(21 * 60_000, 60_000);
+    expect(sentence()).toMatch(/^Ben should be on duty since \d\d:00/);
+  });
+
+  it("tells both times in another zone", () => {
+    render(view({ timeZone: "Asia/Kolkata" }));
+    expect(sentence()).toContain("3:30 (");
+    expect(sentence()).toContain("your time)");
+  });
+
+  it("says when nobody is, when it is you, and when the news is old", () => {
+    const { rerender } = render(view({ duty: { ...duty, now: null } }));
+    expect(sentence()).toMatch(/^Nobody until \d\d:00$/);
+    rerender(view({ self: "a" }));
+    expect(sentence()).toContain("You are on duty");
+    expect(screen.queryByRole("link")).toBeNull();
+    rerender(view({ updatedAt: "2026-05-04T11:56:00Z" }));
+    expect(screen.getByText("No news for 4 min")).toBeInTheDocument();
+  });
+});
