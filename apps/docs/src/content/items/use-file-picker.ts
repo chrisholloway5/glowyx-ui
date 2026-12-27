@@ -77,18 +77,18 @@ export default {
       id: "in-the-press",
       title: "Open it in the press itself",
       text: "Browsers open the dialog only as the answer to a press, and after an `await` they refuse it without a word. Call `open()` in the handler itself; in development the hook warns when there was no press.",
-      code: "// Wrong: Safari and Chrome stay quiet\nonClick={async () => open(await token())}\n\n// Right\nonClick={() => open()}",
+      code: "// Wrong: the press is over by then, and no dialog opens\nonClick={async () => {\n  await save();\n  open();\n}}\n\n// Right\nonClick={() => open()}",
     },
     {
       id: "accept-is-a-hint",
       title: "accept only filters the dialog",
-      text: "People can still choose “All files”, and a dropped folder ignores it. `checkFiles` from file-rules says what doesn't fit, so check the answer before you use it.",
+      text: "People can still choose “All files”, and a folder ignores it. `checkFiles` from file-rules says what doesn't fit, so check the answer before you use it.",
       code: 'const [file] = await open();\nif (!file) return;\nconst { refused } = checkFiles([file], { accept: "image/*", maxSize: 5_000_000 });\nif (refused.length > 0) say(refused[0].problem);',
     },
     {
       id: "several",
       title: "Several presses",
-      text: "A second press drops the first: its `open` resolves to an empty list and says nothing. The rules of a pick are read when it opens, so changing the options meanwhile does not change a dialog that is already open.",
+      text: "A second press drops the first: its `open` resolves to an empty list and says nothing. What the dialog may show is read when it opens, so changing the options meanwhile does not change it. `onFiles` and `onCancel` are always those of the last render.",
     },
     {
       id: "when-an-input-is-better",
@@ -111,5 +111,5 @@ export default {
     rows,
   },
   accessibility:
-    'Give the button a name that says what it is for, such as "Choose a photo". The focus comes back to it by itself when the dialog is closed.',
+    'Give the button a name that says what it is for, such as "Choose a photo". The browser brings the focus back to it when the dialog is closed.',
 } as const satisfies Item;

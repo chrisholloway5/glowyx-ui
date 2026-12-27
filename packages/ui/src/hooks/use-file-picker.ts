@@ -38,7 +38,7 @@ interface Pick {
   end: (files: File[], cancelled: boolean, silent: boolean) => void;
 }
 
-/** How long a browser waits after the focus comes back before it says the dialog was closed. */
+/** How long after the focus is back a dialog counts as closed, in a browser that doesn't say so. */
 const AFTER_FOCUS = 1000;
 
 /** Browsers open the dialog only as the answer to a press, and say nothing when it is not. */
@@ -69,6 +69,12 @@ export function useFilePicker(options: UseFilePickerOptions = {}): UseFilePicker
     [],
   );
 
+  // The handlers of the newest render: people may look for a file for minutes.
+  const tell = useStableCallback((files: File[] | null, own?: Partial<UseFilePickerOptions>) => {
+    if (files) (own?.onFiles ?? options.onFiles)?.(files);
+    else (own?.onCancel ?? options.onCancel)?.();
+  });
+
   const open = useStableCallback(async (overrides?: Partial<UseFilePickerOptions>) => {
     if (typeof document === "undefined") return [];
     warnOutsideAPress();
@@ -88,8 +94,6 @@ export function useFilePicker(options: UseFilePickerOptions = {}): UseFilePicker
     input.style.cssText =
       "position:fixed;inset-block-start:0;inset-inline-start:0;inline-size:1px;block-size:1px;opacity:0;pointer-events:none;";
 
-    const back = document.activeElement;
-
     return new Promise<File[]>((resolve) => {
       let answered = false;
       let fallback: ReturnType<typeof setTimeout> | undefined;
@@ -103,12 +107,7 @@ export function useFilePicker(options: UseFilePickerOptions = {}): UseFilePicker
         window.removeEventListener("focus", onFocus);
         input.remove();
         if (going.current === pick) going.current = undefined;
-        // The focus goes back to the button that was pressed, so a screen reader lands on it again.
-        if (back instanceof HTMLElement && back.isConnected) back.focus();
-        if (!silent) {
-          if (cancelled) rules.onCancel?.();
-          else rules.onFiles?.(files);
-        }
+        if (!silent) tell(cancelled ? null : files, overrides);
         resolve(files);
       };
 
@@ -117,9 +116,9 @@ export function useFilePicker(options: UseFilePickerOptions = {}): UseFilePicker
         finish(chosen ? Array.from(chosen) : [], false, false);
       };
       const onCancel = () => finish([], true, false);
-      // Older browsers say nothing when the dialog is closed: the focus coming back settles it.
+      // Older browsers say nothing when the dialog is closed: there the focus coming back settles it. Not in
+      // the others, where a large folder may take longer to arrive than the focus.
       const onFocus = () => {
-        if (answered) return;
         clearTimeout(fallback);
         fallback = setTimeout(() => finish([], true, false), AFTER_FOCUS);
       };
@@ -129,7 +128,7 @@ export function useFilePicker(options: UseFilePickerOptions = {}): UseFilePicker
 
       input.addEventListener("change", onChange);
       input.addEventListener("cancel", onCancel);
-      window.addEventListener("focus", onFocus);
+      if (!("oncancel" in input)) window.addEventListener("focus", onFocus);
       document.body.append(input);
       input.click();
     });

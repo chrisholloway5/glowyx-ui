@@ -102,7 +102,28 @@ describe("useFilePicker", () => {
     expect(onFiles).not.toHaveBeenCalled();
   });
 
+  it("doesn't take the focus coming back for an answer where the browser gives one", async () => {
+    const onCancel = vi.fn();
+    const { result } = start({ onCancel });
+    let answer: Promise<File[]> | undefined;
+    act(() => {
+      answer = result.current.open();
+    });
+    act(() => {
+      window.dispatchEvent(new Event("focus"));
+      vi.advanceTimersByTime(60_000);
+    });
+    expect(onCancel).not.toHaveBeenCalled();
+    // A folder with many files comes long after the focus.
+    const chosen = [file("a.txt")];
+    choose(openInput(), chosen);
+    await act(async () => expect(await answer).toEqual(chosen));
+  });
+
   it("settles on the focus coming back in a browser that says nothing", async () => {
+    const said = Object.getOwnPropertyDescriptor(HTMLElement.prototype, "oncancel");
+    if (!said) throw new Error("This browser doesn't know oncancel.");
+    Reflect.deleteProperty(HTMLElement.prototype, "oncancel");
     const onCancel = vi.fn();
     const { result } = start({ onCancel });
     let answer: Promise<File[]> | undefined;
@@ -117,6 +138,19 @@ describe("useFilePicker", () => {
     vi.advanceTimersByTime(1);
     await act(async () => expect(await answer).toEqual([]));
     expect(onCancel).toHaveBeenCalledOnce();
+    Object.defineProperty(HTMLElement.prototype, "oncancel", said);
+  });
+
+  it("calls the handler of the newest render", () => {
+    const [old, now] = [vi.fn(), vi.fn()];
+    const { result, rerender } = start({ onFiles: old });
+    act(() => {
+      void result.current.open();
+    });
+    rerender({ onFiles: now });
+    choose(openInput(), [file("a.txt")]);
+    expect(old).not.toHaveBeenCalled();
+    expect(now).toHaveBeenCalledOnce();
   });
 
   it("leaves no input in the page, be it chosen or closed", async () => {
@@ -206,18 +240,19 @@ describe("useFilePicker", () => {
     expect(firstInput.isConnected).toBe(false);
   });
 
-  it("returns the focus to the button that was pressed", async () => {
-    const button = document.createElement("button");
-    document.body.append(button);
+  it("leaves the focus where it is", async () => {
+    const [button, field] = [document.createElement("button"), document.createElement("input")];
+    document.body.append(button, field);
     button.focus();
     const { result } = start();
     let answer: Promise<File[]> | undefined;
     act(() => {
       answer = result.current.open();
     });
+    field.focus();
     close(openInput());
     await act(async () => expect(await answer).toEqual([]));
-    expect(document.activeElement).toBe(button);
+    expect(document.activeElement).toBe(field);
   });
 
   it("keeps open the same in every render", () => {

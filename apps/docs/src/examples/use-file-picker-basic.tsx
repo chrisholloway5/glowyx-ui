@@ -1,6 +1,14 @@
 "use client";
 
-import { Button, checkFiles, useFilePicker } from "glowyx-ui";
+import {
+  Button,
+  checkFiles,
+  Menu,
+  MenuContent,
+  MenuItem,
+  MenuTrigger,
+  useFilePicker,
+} from "glowyx-ui";
 import { useState } from "react";
 
 export default function UseFilePickerBasic() {
@@ -19,15 +27,15 @@ export default function UseFilePickerBasic() {
   }
 
   return (
-    <div
-      role="menu"
-      aria-label="Import"
-      className="flex w-64 flex-col gap-1 rounded-lg border border-border p-1"
-    >
-      <Button role="menuitem" variant="ghost" className="justify-start" onClick={pick}>
-        Import a photo or a PDF…
-      </Button>
-      <p role="status" className="px-2 pb-1 text-muted-foreground text-sm">
+    <div className="flex flex-col items-start gap-3">
+      <Menu>
+        <MenuTrigger render={<Button variant="outline" />}>Add to the order</MenuTrigger>
+        <MenuContent>
+          <MenuItem onClick={pick}>A photo or a PDF…</MenuItem>
+          <MenuItem onClick={() => setNote("An empty note is there.")}>An empty note</MenuItem>
+        </MenuContent>
+      </Menu>
+      <p role="status" className="text-muted-foreground text-sm">
         {note}
       </p>
     </div>
