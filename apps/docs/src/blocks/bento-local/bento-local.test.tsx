@@ -3,9 +3,12 @@ import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, expect, it } from "vitest";
 import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
 import { BentoLocal } from "./bento-local";
-import * as data from "./bento-local-data";
+import * as facts from "./bento-local-data";
+import { pictures } from "./bento-local-pictures";
 
 afterEach(cleanup);
+
+const data = { ...facts, pictures };
 
 const { labels, offers, place, plan } = data;
 const { hours: _, ...withoutHours } = place;

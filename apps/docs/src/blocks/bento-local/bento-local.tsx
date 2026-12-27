@@ -21,14 +21,15 @@ import {
   labels as ourLabels,
   locale as ourLocale,
   offers as ourOffers,
-  pictures as ourPictures,
   place as ourPlace,
   plan as ourPlan,
   type SmallPlan,
   text,
 } from "./bento-local-data";
 import { callHref, wayTo } from "./bento-local-links";
-import { BentoLocalHours, BentoLocalOffer, BentoLocalPlan } from "./bento-local-parts";
+import { BentoLocalHours, BentoLocalOffer } from "./bento-local-parts";
+import { pictures as ourPictures } from "./bento-local-pictures";
+import { BentoLocalPlan } from "./bento-local-plan";
 
 export interface BentoLocalProps extends Omit<SectionProps, "title" | "children"> {
   title?: ReactNode;
@@ -162,7 +163,7 @@ export function BentoLocal({
                 placement="side"
                 className={hours ? "@max-[64rem]/section:hidden" : "@max-[40rem]/section:hidden"}
               >
-                <BentoLocalPlan plan={plan} name={place.name} />
+                <BentoLocalPlan plan={plan} />
               </BentoTileMedia>
             )}
           </BentoTile>
