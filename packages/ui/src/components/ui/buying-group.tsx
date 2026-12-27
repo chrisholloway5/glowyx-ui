@@ -25,6 +25,7 @@ import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { initialsOf } from "../../lib/avatar-initials.js";
+import { buyingGroupWords } from "../../lib/buying-group-words.js";
 import { safeUrl } from "../../lib/safe-url.js";
 import type { InstantLike, TimeZoneId } from "../../lib/time-zone.js";
 import { Avatar, AvatarFallback, AvatarImage } from "./avatar.js";
@@ -91,28 +92,6 @@ export interface BuyingGroupLabels {
   failed: string;
 }
 
-const inSentence = (name: string) =>
-  /^\p{Lu}\p{Lu}/u.test(name) ? name : name.charAt(0).toLowerCase() + name.slice(1);
-
-const english: BuyingGroupLabels = {
-  for: "For",
-  neutral: "Neutral",
-  against: "Against",
-  unknown: "Unknown",
-  stanceOf: (name) => `Stance of ${name}`,
-  partOf: (name) => `Part of ${name}`,
-  nobody: (part) => `Nobody known who ${inSentence(part)}`,
-  add: (part) => `Add somebody who ${inSentence(part)}`,
-  missing: "Missing",
-  other: "Other",
-  strong: (name) => `Knows ${name} well`,
-  some: (name) => `Knows ${name} a little`,
-  none: "Nobody of us knows them",
-  last: "last",
-  found: (part) => `Somebody who ${inSentence(part)} is known now`,
-  failed: "The change could not be saved.",
-};
-
 const stances: readonly BuyingStance[] = ["for", "neutral", "against", "unknown"];
 const stanceIcons = {
   for: ThumbsUpIcon,
@@ -152,10 +131,19 @@ export type BuyingGroupProps = BuyingGroupOwnProps &
   Omit<PartProps<"div">, keyof BuyingGroupOwnProps | "children">;
 
 type Field = "part" | "stance";
+/** Where the focus is: which control, of whom, and how far down. */
+interface Place {
+  row?: string;
+  person?: string;
+  part: string;
+  index: number;
+  /** On the button to add somebody: for which part. */
+  added?: string;
+}
 /** What is on its way, by row and field. */
 type Waiting = Record<string, { value: string; turn: number }>;
 
-const rowOf = (person: BuyingPerson) => JSON.stringify([person.id, person.part]);
+const rowOf = (person: BuyingPerson, part = person.part) => JSON.stringify([person.id, part]);
 const ring =
   "rounded-sm focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring";
 
@@ -181,7 +169,7 @@ export const BuyingGroup = forwardRef<HTMLElement, BuyingGroupProps>(function Bu
   },
   ref,
 ) {
-  const labels = { ...english, ...words };
+  const labels = { ...buyingGroupWords, ...words };
   const locale = useFormatLocale(ownLocale);
   const id = useId();
   const root = useRef<HTMLElement>(null);
@@ -211,6 +199,7 @@ export const BuyingGroup = forwardRef<HTMLElement, BuyingGroupProps>(function Bu
     turns.current += 1;
     const turn = turns.current;
     latest.current[at] = turn;
+    if (field === "part") moved.current[person.id] = rowOf(person, value);
     setWaiting((all) => ({ ...all, [at]: { value, turn } }));
     setRefused((all) => without(all, at));
     // An older answer says nothing about a newer choice, or about another customer.
@@ -230,7 +219,9 @@ export const BuyingGroup = forwardRef<HTMLElement, BuyingGroupProps>(function Bu
   }
 
   // Where the focus is, so that it can be given to what takes its place.
-  const at = useRef<{ person: string; part: string; index: number } | null>(null);
+  const at = useRef<Place | null>(null);
+  /** The row that somebody's part was changed to last. */
+  const moved = useRef<Record<string, string>>({});
   const known = new Set(parts.map((part) => part.id));
   const groups = [
     ...parts.map((part) => ({
@@ -252,7 +243,13 @@ export const BuyingGroup = forwardRef<HTMLElement, BuyingGroupProps>(function Bu
     const last = at.current;
     if (!element || !last) return null;
     const rows = [...element.querySelectorAll<HTMLElement>("[data-slot=buying-group-person]")];
-    const same = rows.find((row) => row.dataset.person === last.person);
+    // Somebody may stand here twice, once for each part.
+    const came = people.find((person) => person.part === last.added);
+    const find = (key: string | undefined) => rows.find((row) => row.dataset.row === key);
+    const same =
+      find(came ? rowOf(came) : last.row) ??
+      find(moved.current[last.person ?? ""]) ??
+      rows.find((row) => row.dataset.person === last.person);
     const row = same ?? rows[Math.min(last.index, rows.length - 1)];
     return (
       (same && row?.querySelector<HTMLElement>(`[data-part="${last.part}"]`)) ||
@@ -261,8 +258,13 @@ export const BuyingGroup = forwardRef<HTMLElement, BuyingGroupProps>(function Bu
     );
   });
 
-  // A needed part that lost its last person, or got its first, is said; what is drawn first isn't.
-  const gone = JSON.stringify(missing.map((group) => group.id));
+  // A needed part that lost its last person, or got its first, is said; what is drawn first isn't, nor
+  // what is still on its way.
+  const gone = JSON.stringify(
+    parts
+      .filter((part) => part.needed && !people.some((person) => person.part === part.id))
+      .map((part) => part.id),
+  );
   const before = useRef({ gone, resetKey });
   const tell = useStableCallback(() => {
     const last = JSON.parse(before.current.gone) as string[];
@@ -287,7 +289,7 @@ export const BuyingGroup = forwardRef<HTMLElement, BuyingGroupProps>(function Bu
     const Icon = stanceIcons[stance] ?? HelpCircleIcon;
     const about = `${id}-${index}`;
     const focus = (part: string) => () => {
-      at.current = { person: person.id, part, index };
+      at.current = { row: key, person: person.id, part, index };
     };
     const tie = person.tie;
     const said = [refused[`${key}part`], refused[`${key}stance`]].filter(Boolean);
@@ -295,6 +297,7 @@ export const BuyingGroup = forwardRef<HTMLElement, BuyingGroupProps>(function Bu
       <li
         key={key}
         data-slot="buying-group-person"
+        data-row={key}
         data-person={person.id}
         data-stance={stance}
         className="flex min-w-0 flex-col gap-2 rounded-lg border border-border p-3"
@@ -426,7 +429,14 @@ export const BuyingGroup = forwardRef<HTMLElement, BuyingGroupProps>(function Bu
         {labels.nobody(part.label)}
       </span>
       {onAdd && (
-        <Button size="sm" variant="outline" onClick={() => onAdd(part.id)}>
+        <Button
+          size="sm"
+          variant="outline"
+          onFocus={() => {
+            at.current = { part: "name", index: 0, added: part.id };
+          }}
+          onClick={() => onAdd(part.id)}
+        >
           <PlusIcon aria-hidden="true" />
           {labels.add(part.label)}
         </Button>
@@ -459,11 +469,11 @@ export const BuyingGroup = forwardRef<HTMLElement, BuyingGroupProps>(function Bu
           ) : (
             groups
               .filter((group) => group.needed || group.people.length > 0)
-              .map((group) => (
+              .map((group, place) => (
                 <div key={group.id} data-slot="buying-group-part" className="flex flex-col gap-2">
                   <Heading
                     data-slot="buying-group-heading"
-                    id={`${id}-part-${group.id}`}
+                    id={`${id}-part-${place}`}
                     className="font-medium wrap-anywhere"
                   >
                     {group.label}
@@ -473,7 +483,7 @@ export const BuyingGroup = forwardRef<HTMLElement, BuyingGroupProps>(function Bu
                   ) : (
                     <ul
                       data-slot="buying-group-list"
-                      aria-labelledby={`${id}-part-${group.id}`}
+                      aria-labelledby={`${id}-part-${place}`}
                       className="flex flex-col gap-2"
                     >
                       {group.people.map(row)}

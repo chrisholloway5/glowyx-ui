@@ -23,12 +23,21 @@ function App() {
       locale="en-US"
       parts={parts}
       people={people}
-      onAdd={() => {}}
-      onChange={(id, patch) =>
-        setPeople((all) =>
-          all.map((one) => (one.id === id ? ({ ...one, ...patch } as BuyingPerson) : one)),
-        )
+      onAdd={(part) =>
+        setPeople((all) => [
+          ...all,
+          { id: String(all.length + 1), name: "Noor Aziz", part, stance: "unknown" },
+        ])
       }
+      onChange={async (id, patch, row) => {
+        await new Promise((done) => setTimeout(done, 100));
+        if (patch.stance === "against") throw new Error("Somebody else has it open.");
+        setPeople((all) =>
+          all.map((one) =>
+            one.id === id && one.part === row.part ? ({ ...one, ...patch } as BuyingPerson) : one,
+          ),
+        );
+      }}
     />
   );
 }

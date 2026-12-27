@@ -276,3 +276,67 @@ describe("BuyingGroup", () => {
     expect(within(container).getByRole("list", { name: "Uses" })).toBeInTheDocument();
   });
 });
+
+describe("BuyingGroup, while something else happens", () => {
+  const twice = [{ ...lin, part: "decides" }, lin, mo];
+  const nth = (kind: "Stance" | "Part", at: number) =>
+    screen.getAllByRole("combobox", { name: `${kind} of Lin Berg` })[at] as HTMLSelectElement;
+
+  it("stays with the same one of two parts of a person", async () => {
+    const onChange = () => {};
+    const view = render(group({ onChange, people: twice }));
+    act(() => nth("Part", 1).focus());
+    // Lin's other part is under Decides, before this one.
+    await userEvent.selectOptions(nth("Part", 1), "pays");
+    view.rerender(
+      group({ onChange, people: [{ ...lin, part: "decides" }, { ...lin, part: "pays" }, mo] }),
+    );
+    expect(nth("Part", 1)).toHaveFocus();
+    expect(nth("Part", 1).value).toBe("pays");
+  });
+
+  it("goes to whoever has come when the button to add them goes", () => {
+    const onAdd = () => {};
+    const view = render(group({ onAdd, onChange: () => {} }));
+    act(() => screen.getByRole("button", { name: "Add somebody who pays" }).focus());
+    const noor = { id: "noor", name: "Noor Aziz", part: "pays", stance: "unknown" } as const;
+    view.rerender(group({ onAdd, onChange: () => {}, people: [lin, mo, noor] }));
+    expect(screen.getByText("Noor Aziz").closest("[data-part=name]")).toHaveFocus();
+  });
+
+  it("says why a change of part was refused, and not that somebody is known now", async () => {
+    const answer = later();
+    render(group({ onChange: () => answer.promise }));
+    await userEvent.selectOptions(part("Mo Hart"), "uses");
+    await act(() => new Promise((done) => setTimeout(done, 700)));
+    // It isn't so yet.
+    expect(said()).not.toContain("Nobody known who decides");
+    await act(async () => answer.no(new Error("Locked.")));
+    expect(part("Mo Hart")).toHaveFocus();
+    await waitFor(() => expect(said()).toContain("Mo Hart: Locked."));
+  });
+
+  it("keeps the focus on a part that the app takes over later", async () => {
+    const onChange = () => Promise.resolve();
+    const view = render(group({ onChange, people: twice }));
+    act(() => nth("Part", 1).focus());
+    await userEvent.selectOptions(nth("Part", 1), "pays");
+    // Saved, and not yet in what the app gives.
+    await waitFor(() => expect(nth("Part", 1).value).toBe("uses"));
+    expect(nth("Part", 1)).toHaveFocus();
+    act(() => nth("Stance", 0).focus());
+    view.rerender(group({ onChange, people: [{ ...lin, part: "pays" }, mo] }));
+    // The one with the focus has gone: Lin's other one takes it.
+    expect(stance()).toHaveFocus();
+  });
+
+  it("names its lists though the id of a part has a space in it", () => {
+    render(
+      group({
+        parts: [{ id: "signs off", label: "Signs off" }],
+        people: [{ ...mo, part: "signs off" }],
+      }),
+    );
+    expect(screen.getByRole("list", { name: "Signs off" })).toHaveTextContent("Mo Hart");
+  });
+});
