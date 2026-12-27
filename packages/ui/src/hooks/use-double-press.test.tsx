@@ -1,5 +1,6 @@
 import { act, createEvent, fireEvent, render, screen } from "@testing-library/react";
 import { StrictMode } from "react";
+import { createPortal } from "react-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { type UseDoublePressOptions, useDoublePress } from "./use-double-press.js";
 
@@ -23,6 +24,38 @@ function Row({
     <Tag data-testid="row" tabIndex={0} {...props}>
       Report <input aria-label="Name" />
     </Tag>
+  );
+}
+
+/** A row with a checkbox, a button and what it has opened elsewhere on the page. */
+function Full() {
+  const props = useDoublePress({ onPress: single, onDouble: double });
+  return (
+    <div data-testid="row" {...props}>
+      <span>Report</span>
+      <label>
+        <input type="checkbox" /> <span>Choose</span>
+      </label>
+      <button type="button">
+        <span>Delete</span>
+      </button>
+      {createPortal(<p>Really?</p>, document.body)}
+    </div>
+  );
+}
+
+/** One call for two rows. */
+function Two() {
+  const props = useDoublePress({ onPress: single, onDouble: double });
+  return (
+    <>
+      <button type="button" {...props}>
+        One
+      </button>
+      <button type="button" {...props}>
+        Two
+      </button>
+    </>
   );
 }
 
@@ -90,6 +123,56 @@ describe("useDoublePress", () => {
     expect(calls()).toEqual([2, 0]);
   });
 
+  it("doesn't take presses on two elements for one double press", () => {
+    draw(<Two />);
+    fireEvent.click(screen.getByText("One"), { detail: 1 });
+    fireEvent.click(screen.getByText("Two"), { detail: 2 });
+    expect(calls()).toEqual([2, 0]);
+  });
+
+  it("leaves a press to the control inside that it is on", () => {
+    draw(<Full />);
+    // A press on a label clicks its checkbox as well: two clicks at one place.
+    fireEvent.click(screen.getByText("Choose"), { detail: 1 });
+    expect(screen.getByRole("checkbox")).toHaveProperty("checked", true);
+    const inner = screen.getByText("Delete");
+    fireEvent.click(inner, { detail: 1 });
+    fireEvent.click(inner, { detail: 2 });
+    // Enter on it.
+    fireEvent.click(inner, { detail: 0 });
+    fireEvent.keyDown(inner.closest("button") as Element, { key: "Enter", shiftKey: true });
+    expect(calls()).toEqual([0, 0]);
+    fireEvent.click(screen.getByText("Report"), { detail: 1 });
+    expect(calls()).toEqual([1, 0]);
+  });
+
+  it("hears nothing of a dialog that was opened from inside", () => {
+    draw(<Full />);
+    fireEvent.click(screen.getByText("Really?"), { detail: 1 });
+    fireEvent.click(screen.getByText("Really?"), { detail: 2 });
+    fireEvent.keyDown(screen.getByText("Really?"), { key: "Enter", shiftKey: true });
+    expect(calls()).toEqual([0, 0]);
+  });
+
+  it("leaves alone what somebody else has taken", () => {
+    draw();
+    const take = (event: Event) => event.preventDefault();
+    row().addEventListener("click", take);
+    row().addEventListener("keydown", take);
+    press();
+    press();
+    key({ shiftKey: true });
+    expect(calls()).toEqual([0, 0]);
+  });
+
+  it("with wait still says which element was pressed", () => {
+    const names: string[] = [];
+    draw(<Row wait onPress={(event) => names.push(event.currentTarget.dataset.testid ?? "")} />);
+    press();
+    wait(300);
+    expect(names).toEqual(["row"]);
+  });
+
   it("doesn't count a drag", () => {
     draw();
     press(100, { moved: 60 });
@@ -112,6 +195,9 @@ describe("useDoublePress", () => {
   it("calls onDouble for Shift+Enter, and stops the click that would follow", () => {
     draw();
     expect(key({ shiftKey: true })).toBe(false);
+    expect(calls()).toEqual([0, 1]);
+    // Held, it isn't two presses again, and the button isn't clicked either.
+    expect(key({ shiftKey: true, repeat: true })).toBe(false);
     expect(calls()).toEqual([0, 1]);
     // A button clicks by itself for Enter.
     expect(key()).toBe(true);

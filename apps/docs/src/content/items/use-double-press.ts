@@ -82,7 +82,7 @@ export default {
     {
       id: "one-each",
       title: "In a list",
-      text: "One call can serve several elements, as two presses count only on the same one. A press with Ctrl, Shift, Alt or Command is left to the browser, and so is a drag.",
+      text: "One call can serve several elements, as two presses count only on the same one. A press with Ctrl, Shift, Alt or Command is left to the browser, and so is a drag. A press on a button, a link, a field or a label inside the element is theirs alone, and one in a dialog that was opened from it doesn't count either.",
     },
   ],
   signature: "useDoublePress(options: UseDoublePressOptions): UseDoublePressReturn",

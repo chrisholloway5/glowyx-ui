@@ -15,6 +15,11 @@ function Page() {
       <button type="button" {...press} style={{ ...press.style, padding: 30 }}>
         Report
       </button>
+      <div {...press} style={{ ...press.style, padding: 30 }}>
+        <label>
+          <input type="checkbox" /> Print it
+        </label>
+      </div>
       <output data-testid="single">{single}</output>
       <output data-testid="double">{double}</output>
     </>

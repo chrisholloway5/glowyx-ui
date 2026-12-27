@@ -41,6 +41,15 @@ const DRAG = 10;
 
 /** Elements that send a click for Enter by themselves. */
 const CLICKS = "button,a[href],area[href],summary,input,select,textarea";
+/** What a press inside the element belongs to. A label clicks its field as well. */
+const OWN = `${CLICKS},label,[role=button],[role=link],[role=checkbox],[role=switch],[contenteditable]`;
+
+/** Whether a press is on the element itself, and not on a control inside it or in a dialog opened from it. */
+function isOurs({ target, currentTarget }: DoublePressEvent): boolean {
+  if (!currentTarget.contains(target as Node)) return false;
+  const control = (target as Element).closest(OWN);
+  return !control || control === currentTarget || !currentTarget.contains(control);
+}
 
 const STYLE: CSSProperties = {
   touchAction: "manipulation",
@@ -91,7 +100,7 @@ export function useDoublePress(options: UseDoublePressOptions): UseDoublePressRe
         const { disabled, wait, within = 300, distance = 24, onPress } = latest.current;
         const start = down.current;
         down.current = null;
-        if (disabled || event.defaultPrevented) return;
+        if (disabled || event.defaultPrevented || !isOurs(event)) return;
         // With these a link opens elsewhere and a list marks more.
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         // A click without a count comes from the keyboard or a screen reader.
@@ -117,22 +126,23 @@ export function useDoublePress(options: UseDoublePressOptions): UseDoublePressRe
           onPress?.(event);
           return;
         }
-        const run = () => latest.current.onPress?.(event);
+        const run = () => {
+          // React takes it away as soon as the click is over.
+          event.currentTarget = element;
+          latest.current.onPress?.(event);
+        };
         held.current = { run, timer: setTimeout(flush, within) };
       },
       onKeyDown(event) {
         const { disabled, onPress } = latest.current;
         if (disabled || event.defaultPrevented || event.key !== "Enter") return;
-        if (event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
+        if (event.ctrlKey || event.metaKey || event.altKey || !isOurs(event)) return;
         if (event.nativeEvent.isComposing || event.keyCode === 229) return;
-        // Enter in a button or a field further inside is theirs.
-        const target = event.target as Element;
-        if (target !== event.currentTarget && target.closest(CLICKS)) return;
         if (event.shiftKey) {
-          // Or the button would be clicked as well.
+          // Or the button would be clicked as well, and again while the keys are held.
           event.preventDefault();
-          double(event);
-        } else if (!target.matches(CLICKS)) {
+          if (!event.repeat) double(event);
+        } else if (!event.repeat && !event.currentTarget.matches(CLICKS)) {
           flush();
           onPress?.(event);
         }
