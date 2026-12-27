@@ -20,7 +20,7 @@ export function StagePathMenu({ title, stages, shown, blocked, onPick }: StagePa
       <Menu>
         <MenuTrigger
           render={
-            <Button variant="outline" size="sm">
+            <Button variant="outline" size="sm" suppressHydrationWarning>
               {title}
             </Button>
           }
