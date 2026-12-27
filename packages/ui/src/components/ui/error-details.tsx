@@ -295,7 +295,6 @@ export const ErrorDetails = forwardRef<HTMLElement, ErrorDetailsProps>(function 
   useEffect(() => {
     cancel();
     reset();
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- another fault is what forgets the sending
   }, [fault, cancel, reset]);
 
   const sentWords = code ? labels.sentNumber(code) : labels.sent;
