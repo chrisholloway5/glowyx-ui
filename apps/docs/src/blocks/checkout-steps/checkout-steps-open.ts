@@ -27,18 +27,29 @@ function write(key: string | undefined, id: string | undefined) {
  */
 export function useOpenOrder(key: string | undefined) {
   const id = useRef<string | undefined>(undefined);
+  /** Whether it was sent from this page, and under which name it is kept. */
+  const isSent = useRef(false);
+  const keptAs = useRef(key);
   /** One that was open when the page was loaded. */
   const [found, setFound] = useState<string>();
   useEffect(() => {
-    id.current = read(key);
-    // Only an effect can read the browser's store.
-    setFound(id.current);
+    if (isSent.current) {
+      // The page learns only now who is ordering, such as by a sign-in. It is still the same order.
+      write(keptAs.current, undefined);
+      write(key, id.current);
+    } else {
+      id.current = read(key);
+      // Only an effect can read the browser's store.
+      setFound(id.current);
+    }
+    keptAs.current = key;
   }, [key]);
 
   /** Written before anything is sent, since the page may be gone a moment later. */
   const begin = useCallback(
     (fresh: string) => {
       id.current ??= fresh;
+      isSent.current = true;
       write(key, id.current);
       return id.current;
     },
@@ -47,6 +58,7 @@ export function useOpenOrder(key: string | undefined) {
   /** Your server has answered: the next order is another one. */
   const end = useCallback(() => {
     id.current = undefined;
+    isSent.current = false;
     write(key, undefined);
     setFound(undefined);
   }, [key]);

@@ -648,6 +648,29 @@ describe("an order in doubt", () => {
     expect(onCheckOrder.mock.calls[0]?.[0]).toBe(onPlaceOrder.mock.calls[0]?.[0].id);
   });
 
+  it("keeps its id also when the page learns only then who is ordering", async () => {
+    quiet();
+    const answers = [{ status: "unclear" as const }, { number: "81" }];
+    const onCheckOrder = vi.fn(async (_: string) => answers.shift());
+    const onPlaceOrder = vi.fn((_: CheckoutStepsOrder) => lost());
+    const user = userEvent.setup();
+    const { rerender } = render(<CheckoutSteps {...{ known, onPlaceOrder, onCheckOrder }} />);
+    await user.click(await toTheButton(user));
+    await screen.findByText(new RegExp(labels.place.unclear));
+    const account = { ...known, email: "ida@work.example" };
+    rerender(<CheckoutSteps {...{ known: account, onPlaceOrder, onCheckOrder }} />);
+    const check = () => screen.getByRole("button", { name: labels.place.check, hidden: true });
+    await act(async () => check().click());
+    // It is kept for a reload under the new name, and not left behind for the next buyer.
+    const { id } = onPlaceOrder.mock.calls[0]?.[0] ?? {};
+    expect({ ...sessionStorage }).toEqual({ "checkout-ida@work.example-open-order": id });
+    await act(async () => check().click());
+    expect(await screen.findByText(/Its number is 81/)).toBeDefined();
+    expect(onCheckOrder.mock.calls).toEqual([[id], [id]]);
+    expect(onPlaceOrder).toHaveBeenCalledOnce();
+    expect(sessionStorage).toHaveLength(0);
+  });
+
   it("is sent once, however often and wherever people press while it is on its way", async () => {
     let answer: (value: { error: string }) => void = () => {};
     const onPlaceOrder = vi.fn(
