@@ -54,8 +54,10 @@ interface GridRowProps {
   columns: readonly Column[];
   row: unknown;
   id: string;
-  /** Its place among all rows, from 0. */
+  /** Its place among the rows that are shown, from 0. */
   at: number;
+  /** How many rows there are on the pages before. */
+  ahead: number;
   /** Written at its start. */
   number: string | undefined;
   canEdit: (row: unknown, column: Column) => boolean;
@@ -73,6 +75,7 @@ const GridRow = memo(function GridRow({
   row,
   id,
   at,
+  ahead,
   number,
   canEdit,
   isLast,
@@ -85,7 +88,7 @@ const GridRow = memo(function GridRow({
   const { range } = store.getState();
   const isMarked = range !== null && at >= range.start.row && at <= range.end.row;
   return (
-    <tr ref={measure} data-slot="data-grid-row" data-row={id} aria-rowindex={at + 2}>
+    <tr ref={measure} data-slot="data-grid-row" data-row={id} aria-rowindex={ahead + at + 2}>
       {number !== undefined && (
         // For the eye alone: a screen reader says the row's number itself. Shift+Space marks a row, too.
         <td
@@ -262,6 +265,7 @@ export const DataGridSheet = memo(function DataGridSheet({
         row={rows[index]}
         id={String(id)}
         at={index}
+        ahead={ahead}
         number={hasNumbers ? count(ahead + index + 1) : undefined}
         canEdit={canEdit}
         isLast={index > 0 && index === rows.length - 1}

@@ -403,8 +403,10 @@ function DataGridRender<Row>(props: DataGridProps<Row>, ref: ForwardedRef<HTMLEl
     useGridPresses({ writing, grid, features }),
     { "aria-readonly": isFixed || undefined },
   ]);
-  const { rowCount } = table;
-  const isPart = table.mode === "server" && state.pageSize === "all";
+  // Of all pages, so that a row has the number that is written at its start.
+  const { page, pageSize } = state;
+  const before = pageSize === "all" ? 0 : (page - 1) * pageSize;
+  const total = pageSize === "all" && table.mode !== "server" ? 0 : table.rowCount;
   const all = grid as unknown as DataGridHandle<unknown>;
 
   return (
@@ -432,7 +434,7 @@ function DataGridRender<Row>(props: DataGridProps<Row>, ref: ForwardedRef<HTMLEl
             {...own}
             data-slot="data-grid-table"
             aria-label={label}
-            aria-rowcount={isPart ? (rowCount === undefined ? -1 : rowCount + 1) : rows.length + 1}
+            aria-rowcount={total === undefined ? -1 : Math.max(total, before + rows.length) + 1}
             aria-colcount={columns.length}
             data-loading={loading ? "" : undefined}
             className={cn(
@@ -453,7 +455,7 @@ function DataGridRender<Row>(props: DataGridProps<Row>, ref: ForwardedRef<HTMLEl
               table={table as unknown as DataTableModel<unknown>}
               columns={columns as readonly DataColumn<unknown>[]}
               rows={rows}
-              before={state.pageSize === "all" ? 0 : (state.page - 1) * state.pageSize}
+              before={before}
               canEdit={canEdit as never}
               scroller={scroller}
               unit={box.unit}

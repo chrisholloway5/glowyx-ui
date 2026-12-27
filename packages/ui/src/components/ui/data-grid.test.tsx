@@ -887,6 +887,19 @@ describe("DataGrid's other states", () => {
     expect(screen.getByRole("grid")).toHaveAttribute("aria-rowcount", "901");
   });
 
+  it("counts the rows of all pages, as the numbers at their start do", () => {
+    const state = { pageSize: 3, page: 2 };
+    const { unmount } = render(<Sheet rowNumbers state={state} />);
+    expect(screen.getByRole("grid")).toHaveAttribute("aria-rowcount", "5");
+    const last = cell(0, 0).closest("tr");
+    expect(last).toHaveAttribute("aria-rowindex", "5");
+    expect(last?.firstElementChild).toHaveTextContent("4");
+    unmount();
+    // A server may not know how many there are.
+    render(<Sheet state={state} options={{ mode: "server" }} />);
+    expect(screen.getByRole("grid")).toHaveAttribute("aria-rowcount", "-1");
+  });
+
   it("warns once of an editor that nobody gave, and leaves its cells fixed", () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     render(<Sheet cols={[{ id: "name", header: "Product", edit: "colour" }]} />);
