@@ -394,6 +394,7 @@ export const TimeSlot = forwardRef<HTMLElement, TimeSlotProps>(function TimeSlot
           <span
             data-slot="time-slot-note"
             dir="auto"
+            suppressHydrationWarning
             className={cn(
               "wrap-anywhere font-normal text-muted-foreground [:is([data-pressed],[data-checked])>&]:text-inherit forced-colors:text-inherit",
               sizes[size].note,
