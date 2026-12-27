@@ -36,6 +36,11 @@ const rows0: PropDocs<MuteWindowDialogOwnProps> = {
     default: "the visitor's",
     description: "The language of the numbers.",
   },
+  timeZone: {
+    type: "string",
+    default: "the visitor's",
+    description: "The time zone in which From is meant.",
+  },
   now: { type: "number | Date", description: "The time it is until the page is hydrated." },
   labels: {
     type: "Partial<MuteWindowLabels>",

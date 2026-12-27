@@ -19,13 +19,12 @@ import { useAnnounce } from "../../hooks/use-announce.js";
 import { useAsyncAction } from "../../hooks/use-async-action.js";
 import { useControllableState } from "../../hooks/use-controllable-state.js";
 import { useDateSettings } from "../../hooks/use-date-settings.js";
-import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import { useNow } from "../../hooks/use-now.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useMutePreview } from "../../lib/mute-window-preview.js";
 import {
+  fieldTime,
   firstLength,
-  localTime,
   type MuteFault,
   type MuteValue,
   muteFault,
@@ -108,6 +107,8 @@ export interface MuteWindowDialogOwnProps {
   onMute: (value: MuteValue) => unknown;
   /** The language of numbers. Default: the visitor's. */
   locale?: Intl.LocalesArgument | undefined;
+  /** The zone in which "From" is meant. Default: the visitor's. */
+  timeZone?: string | undefined;
   /** The time now. Default: the clock. */
   now?: number | Date | undefined;
   /** Its words, for another language. */
@@ -135,7 +136,8 @@ function Form({
   preview,
   maxHours = 72,
   onMute,
-  locale,
+  locale: givenLocale,
+  timeZone,
   now,
   labels,
   open,
@@ -143,12 +145,13 @@ function Form({
   close,
 }: FormProps) {
   const say = { ...muteWindowWords, ...labels };
-  const count = new Intl.NumberFormat(useFormatLocale(locale));
+  const { locale, timeZone: zone } = useDateSettings({ locale: givenLocale, timeZone });
+  const count = new Intl.NumberFormat(locale);
   const id = useId();
   const clock = () => (now === undefined ? Date.now() : new Date(now).getTime());
   const start = value ?? defaultValue;
   const [minutes, setMinutes] = useState(() => firstLength(start, lengths, clock()));
-  const [from, setFrom] = useState(() => localTime(start?.from));
+  const [from, setFrom] = useState(() => fieldTime(start?.from, zone));
   const [reason, setReason] = useState(start?.reason ?? "");
   const [except, setExcept] = useState(start?.exceptCritical ?? true);
   const [wrong, setWrong] = useState<MuteFault | null>(null);
@@ -156,7 +159,7 @@ function Form({
   const reasonField = useRef<HTMLTextAreaElement>(null);
   const { announce, region } = useAnnounce({ delay: 100 });
 
-  const asked = () => muteFrom({ from, minutes, reason, exceptCritical: except }, clock());
+  const asked = () => muteFrom({ from, minutes, reason, exceptCritical: except }, clock(), zone);
   const seen = useMutePreview(
     preview && ((signal) => preview(asked(), signal)),
     `${minutes} ${from} ${except}`,
@@ -303,6 +306,7 @@ export const MuteWindowDialog = forwardRef<HTMLDivElement, MuteWindowDialogProps
       maxHours,
       onMute,
       locale,
+      timeZone,
       now,
       labels,
       ...props
@@ -354,6 +358,7 @@ export const MuteWindowDialog = forwardRef<HTMLDivElement, MuteWindowDialogProps
                 maxHours,
                 onMute,
                 locale,
+                timeZone,
                 now,
                 labels,
               }}

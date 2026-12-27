@@ -5,6 +5,7 @@ import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { passTime } from "../../../test/pass-time.js";
+import { DateSettingsProvider } from "../../hooks/use-date-settings.js";
 import { MuteStrip, MuteWindowDialog, type MuteWindowDialogOwnProps } from "./mute-window.js";
 
 const start = new Date("2026-05-04T10:00:00Z").getTime();
@@ -183,6 +184,26 @@ describe("MuteWindow", () => {
     await press("Mute");
     expect(screen.getByRole("alert")).toHaveTextContent("still to come");
     expect(onMute).not.toHaveBeenCalled();
+  });
+
+  it("reads and writes its beginning on the clock of the zone that holds there", async () => {
+    const onMute = vi.fn();
+    const planned = { from: start + 7_200_000, to: start + 10_800_000 };
+    const defaultValue = { ...planned, reason: "Works", exceptCritical: true };
+    const { unmount } = render(
+      <DateSettingsProvider timeZone="Asia/Tokyo">
+        {view({ onMute, defaultValue })}
+      </DateSettingsProvider>,
+    );
+    const field = screen.getByLabelText("From (empty for now)");
+    expect(field).toHaveValue("2026-05-04T21:00");
+    fireEvent.change(field, { target: { value: "2026-05-04T22:30" } });
+    await press("Mute");
+    const from = Date.parse("2026-05-04T13:30:00Z");
+    expect(onMute).toHaveBeenCalledWith(expect.objectContaining({ from, to: from + 3_600_000 }));
+    unmount();
+    render(view({ defaultValue, timeZone: "America/New_York" }));
+    expect(screen.getByLabelText("From (empty for now)")).toHaveValue("2026-05-04T08:00");
   });
 
   it("stays while it mutes, and a late answer does not close what was opened again", async () => {
