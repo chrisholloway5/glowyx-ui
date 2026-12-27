@@ -44,7 +44,12 @@ export default {
 
   return (
     <>
-      <Input aria-label="Find a town" value={search} onChange={(e) => setSearch(e.target.value)} />
+      <Input
+        type="search"
+        aria-label="Find a town"
+        value={search}
+        onChange={(event) => setSearch(event.target.value)}
+      />
       <ul>
         {hits.map(({ item, index }) => (
           <li key={index}>{item}</li>
@@ -58,13 +63,13 @@ export default {
   examples: ["use-search-list-basic", "use-search-list-marks"],
   exampleTitles: {
     "use-search-list-basic": "Find a town",
-    "use-search-list-marks": "Show what fits in bold",
+    "use-search-list-marks": "Mark the letters that fit",
   },
   notes: [
     {
       id: "fits",
       title: "What fits",
-      text: "Capitals, accents and the order of the words don't count. A word of four letters or more may have one slip: a letter too many, too few, another one, or two in the wrong order. Such hits come last and have no `marks`.",
+      text: "Capitals, accents and the order of the words don't count. A word of four letters or more may have one slip: a letter too many, too few, another one, or two in the wrong order. Such hits come last and have no `marks`. A number has to be right: 1043 is no slip of 1042.",
     },
     {
       id: "marks",
