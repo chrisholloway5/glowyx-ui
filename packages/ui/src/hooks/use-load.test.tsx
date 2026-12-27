@@ -1,4 +1,4 @@
-import { act, renderHook } from "@testing-library/react";
+import { act, render, renderHook } from "@testing-library/react";
 import { createElement, StrictMode } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -209,6 +209,28 @@ describe("useLoad", () => {
     two.unmount();
     await passTime(2000);
     renderHook(() => useLoad("fresh", load, options));
+    expect(load).toHaveBeenCalledTimes(2);
+  });
+
+  it("stays with a part that comes back, though two had left it together", async () => {
+    vi.useFakeTimers();
+    const load = vi.fn(async () => "kept");
+    const options = { freshFor: 1000 };
+    const Two = () => {
+      useLoad("both", load, options);
+      useLoad("both", load, options);
+      return null;
+    };
+    const both = render(createElement(Two));
+    await passTime(0);
+    both.unmount();
+    await passTime(500);
+    const back = renderHook(() => useLoad("both", load, options));
+    expect(back.result.current).toMatchObject({ data: "kept", status: "success" });
+    await passTime(2000);
+    back.rerender();
+    expect(back.result.current).toMatchObject({ data: "kept", status: "success" });
+    await act(() => back.result.current.reload());
     expect(load).toHaveBeenCalledTimes(2);
   });
 

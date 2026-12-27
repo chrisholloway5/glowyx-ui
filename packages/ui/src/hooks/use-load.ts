@@ -138,6 +138,8 @@ function hold(key: string, freshFor: number) {
     queueMicrotask(() => {
       if (mine.users > 0 || entries.get(key) !== mine) return;
       rest(key, mine);
+      // Two that go together come here twice, and a forgotten timer would take the entry of the next.
+      clearTimeout(mine.drop);
       const left = "data" in mine.state ? mine.at + freshFor - Date.now() : 0;
       if (left <= 0) entries.delete(key);
       // A longer time, such as for ever, would make the timer run at once.
