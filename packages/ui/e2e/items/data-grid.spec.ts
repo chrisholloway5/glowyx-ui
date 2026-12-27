@@ -225,6 +225,30 @@ test(
   },
 );
 
+test(
+  "shows a very long text from its start, and lets people scroll to its end",
+  everywhere,
+  async ({ page }) => {
+    await open(page);
+    const long = cell(page, "Parts", "1:1");
+    await long.click();
+    await page.keyboard.press("F2");
+    await page
+      .locator("[data-slot=data-grid-editor]")
+      .fill(`Begins here. ${"Holds a door. ".repeat(60)}`);
+    await page.keyboard.press("Enter");
+    await page.keyboard.press("ArrowUp");
+    await expect(long).toBeFocused();
+    const above = await long.locator("[data-slot=data-grid-text]").evaluate((box) => {
+      const text = document.createRange();
+      text.selectNodeContents(box);
+      const isLong = box.scrollHeight > box.clientHeight;
+      return isLong && box.getBoundingClientRect().top - text.getBoundingClientRect().top;
+    });
+    expect(above).toBeLessThanOrEqual(0);
+  },
+);
+
 test("draws a line at the columns that stay, on the side where the others go under them", async ({
   page,
 }) => {
