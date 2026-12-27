@@ -53,6 +53,8 @@ export interface NewPiece {
   category?: string | undefined;
   /** For a theme: the values it begins with. */
   values?: ThemeValues;
+  /** For a whole template: the version that it comes with. */
+  since?: string;
 }
 
 type Files = Record<string, string>;
@@ -675,7 +677,7 @@ describe("${name}", () => {
 }
 
 /** A site of one page that starts and builds as it is. `npm run sync` puts the files of its sections beside it. */
-function template({ id, title }: NewPiece): Files {
+function template({ id, title, since }: NewPiece): Files {
   const folder = `templates/${id}`;
   return {
     [`${folder}/README.md`]: `# ${title}
@@ -826,8 +828,8 @@ export default {
   ${words.description}
   category: "templates",
   ${words.keywords}
-  // TODO: the version of the package that it comes with, which is the next one.
-  since: "0.3.0",
+  // TODO: check the version of the package that it comes with: this is the one that is being built.
+  since: "${since}",
   pages: [
     {
       path: "/",
