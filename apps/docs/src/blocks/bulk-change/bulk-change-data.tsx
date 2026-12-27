@@ -194,7 +194,9 @@ export const labels = {
     `You stopped it. ${articles(count, written)} ${count === 1 ? "is" : "are"} as before.`,
   /** Your server has said nothing of them, though nobody has pressed Stop. */
   notReached: (count: number, written: string) =>
-    `${articles(count, written)} ${count === 1 ? "was" : "were"} not reached.`,
+    `Nothing was heard of ${articles(count, written)}.`,
+  /** Your server names some that may be changed, and none that surely are. */
+  unclear: "It isn't clear whether an article was changed",
   notDone: (count: number, written: string) => `${articles(count, written)} could not be changed`,
   retry: (count: string) => `Try the ${count} again`,
   goOn: (count: string) => `Go on with the ${count}`,
@@ -203,5 +205,7 @@ export const labels = {
     count === 0 ? "No article was put back" : `${articles(count, written)} as before again`,
   later: (count: number, written: string) =>
     `${articles(count, written)} changed by somebody else since, and left alone.`,
+  /** Beside what Undo has done, where one of several tries got no answer. */
+  unsure: "One try got no answer. What it may have changed was not put back.",
   undoFailed: "The old values may not be back yet. Try again.",
 };

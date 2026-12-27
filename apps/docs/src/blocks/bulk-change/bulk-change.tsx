@@ -40,7 +40,10 @@ export interface BulkOptions {
 export interface BulkAnswer {
   /** The ids of those that are changed. */
   done: readonly string[];
-  /** Those that could not be, with why. What is in neither list was not reached. */
+  /**
+   * Those that could not be, with why. What is in neither list was not reached. Name one in both when it may be
+   * changed: it is tried again, and Undo asks for it too.
+   */
   failed: readonly { id: string; reason: string }[];
 }
 
@@ -61,7 +64,10 @@ export interface MatchingAnswer {
   done: number;
   /** Those that could not be, with why. */
   failed: readonly { id: string; name: string; reason: string }[];
-  /** Puts the old values back, and answers with how many. Without it there is no Undo. */
+  /**
+   * Puts the old values back where the new ones still stand, and answers with how many have them again, also when it
+   * is asked twice. Without it there is no Undo.
+   */
   undo?: () => Promise<number | Refused>;
 }
 
@@ -103,8 +109,8 @@ export interface BulkChangeProps
     options: BulkOptions,
   ) => Promise<BulkAnswer | Refused>;
   /**
-   * Puts the old values back where the new ones still stand, and answers with the ids of those records.
-   * Without it there is no Undo.
+   * Puts the old values back where the new ones still stand, and answers with the ids of all that have them again,
+   * also when it is asked twice. Without it there is no Undo.
    */
   onUndo?: ((done: readonly Done[]) => Promise<readonly string[] | Refused>) | null;
   /** With it your page has a button of its own, and this draws the dialog alone. */

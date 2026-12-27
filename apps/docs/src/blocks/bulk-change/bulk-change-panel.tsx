@@ -46,8 +46,10 @@ interface Result extends Outcome {
   /** Those that are changed. Nobody has them where all that match were. */
   changed: readonly Entry[];
   rest: readonly Entry[];
-  /** What your server gave to undo it with, one for each try. */
+  /** What your server gave to undo it with, one for each try that isn't taken back yet. */
   undos: readonly NonNullable<MatchingAnswer["undo"]>[];
+  /** How many these tries have put back already. */
+  back: number;
 }
 
 const noRecords: readonly BulkRecord[] = [];
@@ -93,6 +95,8 @@ export function ChangePanel({
     fields.some(({ id }) => id === row.field) ? row : { ...empty, key: row.key },
   );
   const [phase, setPhase] = useState<Phase>({ is: "choosing" });
+  /** All that match were changed without an answer: nobody has a way back from that. */
+  const [isUnsure, setUnsure] = useState(false);
   const [tallied, setTallied] = useState<{ asked: string; tally: Tally | null } | null>(null);
   const isRunning = phase.is === "running";
   const isUnderWay = isRunning || (phase.is === "finished" && phase.busy === true);
@@ -106,6 +110,7 @@ export function ChangePanel({
       setTaken(records);
       setName(title);
       setAll(matching);
+      setUnsure(false);
       setTallied(null);
       setRows([{ ...empty, key: 0 }]);
       setPhase({ is: "choosing" });
@@ -213,8 +218,14 @@ export function ChangePanel({
       },
     };
     const ids = entries.map(({ record }) => record.id);
-    const result = await heard<MatchingAnswer | Told>(async () => {
-      if (all) return all.onChange(changes, options);
+    const result = await heard<Told>(async () => {
+      if (all) {
+        const answer = await all.onChange(changes, options);
+        // Your server's words are looked at in here: what is no answer at all counts as none.
+        return "ok" in answer
+          ? answer
+          : { ...answer, failed: [...answer.failed], changed: [], maybe: [] };
+      }
       const answer = await onChange(ids, changes, options);
       return "ok" in answer ? answer : toldOf(answer, entries);
     }, labels.failed);
@@ -222,22 +233,30 @@ export function ChangePanel({
     wants.current = result.ok || last ? "heading" : "main";
     if (!result.ok) {
       const { note } = result;
-      setPhase(last ? { is: "finished", outcome: { ...last, note } } : { is: "choosing", note });
-      return;
+      // Nobody has said that nothing was changed.
+      const isLost = note === labels.failed;
+      if (isLost && all) setUnsure(true);
+      if (!last) return setPhase({ is: "choosing", note });
+      const maybe = isLost && !all ? entries : last.maybe;
+      return setPhase({ is: "finished", outcome: { ...last, maybe, note } });
     }
-    const { answer } = result;
-    const now = "changed" in answer ? answer.changed : [];
-    const undo = "undo" in answer && answer.undo;
+    const { done, failed, changed, maybe, undo } = result.answer;
+    const isChanged = new Set(changed);
+    const rest = entries.filter((entry) => !isChanged.has(entry));
     setPhase({
       is: "finished",
       outcome: {
-        done: (last?.done ?? 0) + answer.done,
-        failed: answer.failed,
-        left: Math.max(0, count - answer.done - answer.failed.length),
+        done: (last?.done ?? 0) + done,
+        failed,
+        maybe: [...new Set([...(last?.maybe ?? []), ...maybe])].filter(
+          (entry) => !isChanged.has(entry),
+        ),
+        left: Math.max(0, count - done - failed.length),
         isStopped: signal.aborted,
-        changed: [...(last?.changed ?? []), ...now],
-        rest: entries.filter((entry) => !now.includes(entry)),
+        changed: [...(last?.changed ?? []), ...changed],
+        rest,
         undos: [...(undo ? [undo] : []), ...(last?.undos ?? [])],
+        back: 0,
       },
     });
   }
@@ -268,34 +287,42 @@ export function ChangePanel({
 
   /** For all that match your server gave a way back with each try, the last one first here. */
   const canUndo = ({ undos }: Result) => (isAll ? undos.length > 0 : onUndo !== null);
-  async function putBack({ undos, changed }: Result): Promise<number | Refused> {
-    if (!isAll) {
-      const answer = await onUndo?.(
-        changed.map(({ record, after }) => ({ id: record.id, before: record.values, after })),
-      );
-      if (!answer || "ok" in answer) return answer ?? 0;
-      const ids = new Set(answer);
-      return changed.filter(({ record }) => ids.has(record.id)).length;
-    }
-    let back = 0;
-    for (const one of undos) {
-      const answer = await one();
-      if (typeof answer !== "number") return answer;
-      back += answer;
-    }
-    return back;
+  async function putBack({
+    changed,
+    maybe,
+  }: Result): Promise<NonNullable<Outcome["undone"]> | Refused> {
+    const answer = await onUndo?.(
+      [...changed, ...maybe].map(({ record, after }) => ({
+        id: record.id,
+        before: record.values,
+        after,
+      })),
+    );
+    if (!answer) throw new TypeError("No answer");
+    if ("ok" in answer) return answer;
+    const ids = new Set(answer);
+    const isBack = ({ record }: Entry) => ids.has(record.id);
+    const surely = changed.filter(isBack).length;
+    // Of those that were perhaps never changed nobody can say that somebody else has changed them since.
+    return { back: surely + maybe.filter(isBack).length, later: changed.length - surely };
   }
   async function undo(outcome: Result) {
     setPhase({ is: "finished", outcome: { ...outcome, note: null }, busy: true });
-    const result = await heard(() => putBack(outcome), labels.undoFailed);
-    if (!result.ok) {
-      setPhase({ is: "finished", outcome: { ...outcome, note: result.note } });
-      return;
-    }
+    // A try that is taken back isn't asked again when the next one can't be.
+    let now = outcome;
+    const result = await heard(async () => {
+      if (!isAll) return putBack(outcome);
+      for (const one of outcome.undos) {
+        const answer = await one();
+        if (typeof answer !== "number") return answer;
+        now = { ...now, undos: now.undos.slice(1), back: now.back + answer };
+      }
+      return { back: now.back, later: Math.max(0, outcome.done - now.back) };
+    }, labels.undoFailed);
+    if (!result.ok) return setPhase({ is: "finished", outcome: { ...now, note: result.note } });
     wants.current = "heading";
-    const back = result.answer;
-    const undone = { back, later: Math.max(0, outcome.done - back) };
-    setPhase({ is: "finished", outcome: { ...outcome, note: null, undone } });
+    const note = isUnsure ? labels.unsure : null;
+    setPhase({ is: "finished", outcome: { ...now, note, undone: result.answer } });
   }
 
   const isFinished = phase.is === "finished";
@@ -320,11 +347,16 @@ export function ChangePanel({
         {phase.is === "finished" ? (
           <ChangeDone
             outcome={phase.outcome}
+            unclear={isUnsure || phase.outcome.maybe.length > 0}
             busy={phase.busy ?? false}
-            onRest={() => {
-              const { rest, failed, left } = phase.outcome;
-              void run(rest, failed.length + left, phase.outcome);
-            }}
+            onRest={
+              phase.outcome.back > 0
+                ? null
+                : () => {
+                    const { rest, failed, left } = phase.outcome;
+                    void run(rest, failed.length + left, phase.outcome);
+                  }
+            }
             onUndo={canUndo(phase.outcome) ? () => void undo(phase.outcome) : null}
             onClose={() => change(false)}
             heading={heading}
@@ -452,16 +484,18 @@ export function ChangePanel({
   );
 }
 
-interface Told extends Pick<Outcome, "done" | "failed"> {
+interface Told extends Pick<Outcome, "done" | "failed" | "maybe"> {
   changed: readonly Entry[];
+  undo?: MatchingAnswer["undo"];
 }
 
 /** What your server said of the picked records, with their names. What it was not asked for is left out. */
 function toldOf({ done, failed }: BulkAnswer, entries: readonly Entry[]): Told {
   const reasons = new Map(failed.map(({ id, reason }) => [id, reason]));
   const isDone = new Set(done);
-  // One that is in both lists isn't changed as it should be, and counts once.
-  const changed = entries.filter(({ record: { id } }) => isDone.has(id) && !reasons.has(id));
+  const touched = entries.filter(({ record: { id } }) => isDone.has(id));
+  // One that is in both lists isn't changed as it should be, and counts once. Undo asks for it all the same.
+  const changed = touched.filter(({ record: { id } }) => !reasons.has(id));
   return {
     done: changed.length,
     failed: entries.flatMap(({ record: { id, name } }) => {
@@ -469,5 +503,6 @@ function toldOf({ done, failed }: BulkAnswer, entries: readonly Entry[]): Told {
       return reason === undefined ? [] : [{ id, name, reason }];
     }),
     changed,
+    maybe: touched.filter(({ record: { id } }) => reasons.has(id)),
   };
 }

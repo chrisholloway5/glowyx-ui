@@ -29,6 +29,8 @@ export interface Outcome {
   done: number;
   /** Those that your server has refused, with why. */
   failed: readonly { id: string; name: string; reason: string }[];
+  /** Those that may be changed, at least in part, and aren't among `done`. */
+  maybe: readonly Entry[];
   /** How many weren't reached. */
   left: number;
   /** Whether that is because somebody has pressed Stop. */
@@ -41,9 +43,11 @@ export interface Outcome {
 
 export interface ChangeDoneProps {
   outcome: Outcome;
+  /** Whether more may be changed than `done` says, because an answer was lost. */
+  unclear: boolean;
   busy: boolean;
-  /** Goes on with those that aren't changed yet. */
-  onRest: () => void;
+  /** Goes on with those that aren't changed yet. Null once some of the others are as before again. */
+  onRest: (() => void) | null;
   /** Without it nothing can be undone. */
   onUndo: (() => void) | null;
   onClose: () => void;
@@ -55,8 +59,9 @@ export interface ChangeDoneProps {
 
 /** What has become of it: how many are changed, which aren't and why, and the ways on from here. */
 export function ChangeDone(props: ChangeDoneProps) {
-  const { outcome, busy, onRest, onUndo, onClose, heading, labels, locale, sampleNote } = props;
-  const { done, failed, left, isStopped, undone, note } = outcome;
+  const { outcome, unclear, busy, onRest, onUndo, onClose, heading, labels, locale, sampleNote } =
+    props;
+  const { done, failed, maybe, left, isStopped, undone, note } = outcome;
   const written = (count: number) => new Intl.NumberFormat(locale).format(count);
   const rest = failed.length + left;
   const isWhole = rest === 0;
@@ -76,7 +81,9 @@ export function ChangeDone(props: ChangeDoneProps) {
             {undone
               ? labels.undone(undone.back, written(undone.back))
               : done === 0
-                ? labels.noneDone
+                ? unclear
+                  ? labels.unclear
+                  : labels.noneDone
                 : isWhole
                   ? labels.done(done, written(done))
                   : labels.partly(written(done), written(done + rest))}
@@ -111,12 +118,12 @@ export function ChangeDone(props: ChangeDoneProps) {
         >
           {note}
         </InlineMessage>
-        {!undone && done > 0 && onUndo && (
+        {!undone && done + maybe.length > 0 && onUndo && (
           <Button variant="outline" loading={busy} onClick={onUndo}>
             {labels.undo}
           </Button>
         )}
-        {!undone && !isWhole && (
+        {!undone && !isWhole && onRest && (
           <Button variant="outline" disabled={busy} onClick={onRest}>
             {failed.length > 0 ? labels.retry(written(rest)) : labels.goOn(written(rest))}
           </Button>

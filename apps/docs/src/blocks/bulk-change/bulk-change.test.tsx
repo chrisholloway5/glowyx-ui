@@ -486,6 +486,48 @@ describe("BulkChange", () => {
     expect(screen.getByRole("dialog", { name: "Change 4 articles" })).toBeTruthy();
   });
 
+  it("asks Undo for those that are perhaps changed as well", async () => {
+    const onChange = vi
+      .fn()
+      // Of the second nobody knows: it is in both lists.
+      .mockResolvedValueOnce({ done: ["1", "3"], failed: [{ id: "3", reason: "No answer." }] })
+      .mockRejectedValueOnce(new TypeError("Failed to fetch"));
+    const onUndo = vi.fn(async (done: readonly { id: string }[]) => done.map(({ id }) => id));
+    await reduced({ onChange, onUndo });
+    await press(labels.submit);
+    expect(screen.getByText("1 of 2 articles changed")).toBeTruthy();
+    await press("Try the 1 again");
+    expect(screen.getByText(labels.failed)).toBeTruthy();
+    await press(labels.undo);
+    expect(onUndo.mock.calls[0]?.[0].map(({ id }) => id)).toEqual(["1", "3"]);
+    expect(screen.getByText("2 articles as before again")).toBeTruthy();
+  });
+
+  it("asks Undo for those of a second try that got no answer", async () => {
+    const onChange = vi
+      .fn()
+      .mockResolvedValueOnce({ done: ["1"], failed: [{ id: "3", reason: "Open elsewhere." }] })
+      .mockRejectedValueOnce(new TypeError("Failed to fetch"));
+    const onUndo = vi.fn(async (_done: readonly { id: string }[]) => ["1"]);
+    await reduced({ onChange, onUndo });
+    await press(labels.submit);
+    await press("Try the 1 again");
+    await press(labels.undo);
+    expect(onUndo.mock.calls[0]?.[0].map(({ id }) => id)).toEqual(["1", "3"]);
+    // Nobody has changed the other one since: it never was.
+    expect(screen.getByText("1 article as before again")).toBeTruthy();
+    expect(screen.queryByText(/changed by somebody else/)).toBeNull();
+  });
+
+  it("doesn't say that nothing was changed when nobody knows, and offers Undo", async () => {
+    const failed = ["1", "3"].map((id) => ({ id, reason: "No answer came." }));
+    await reduced({ onChange: async () => ({ done: ["1", "3"], failed }), onUndo: async () => [] });
+    await press(labels.submit);
+    expect(screen.queryByText(labels.noneDone)).toBeNull();
+    expect(screen.getByText(labels.unclear)).toBeTruthy();
+    expect(screen.getByRole("button", { name: labels.undo })).toBeTruthy();
+  });
+
   it("changes nothing in a field that is gone", async () => {
     const page = (fields: data.BulkField[]) => <BulkChange records={four} fields={fields} />;
     const { rerender } = render(page([field("tax"), field("group")]));
@@ -641,6 +683,73 @@ describe("BulkChange", () => {
       );
       expect(screen.getByText("8,990 articles as before again")).toBeTruthy();
       expect(screen.getByText(labels.later(9, "9"))).toBeTruthy();
+    });
+  });
+
+  describe("all that match, when an answer is lost", () => {
+    const count = async () => ({ all: 9_140, changed: 9_000 });
+    const lost = () => Promise.reject(new TypeError("Failed to fetch"));
+
+    it("takes no try back twice when a later one can't be taken back", async () => {
+      const undo = [
+        vi.fn<() => Promise<number>>().mockImplementationOnce(lost).mockResolvedValue(5_000),
+        vi.fn(async () => 4_000),
+      ] as const;
+      const onChange = vi
+        .fn<Matching["onChange"]>()
+        .mockResolvedValueOnce({ done: 5_000, failed: [], undo: undo[0] })
+        .mockResolvedValueOnce({ done: 4_000, failed: [], undo: undo[1] });
+      await reduced({ matching: { count: 9_140, onCount: count, onChange } });
+      await press(labels.submit);
+      await press(labels.goOn("4,000"));
+      await press(labels.undo);
+      expect(screen.getByText(labels.undoFailed)).toBeTruthy();
+      await press(labels.undo);
+      expect(undo[1]).toHaveBeenCalledTimes(1);
+      expect(undo[0]).toHaveBeenCalledTimes(2);
+      expect(screen.getByText("9,000 articles as before again")).toBeTruthy();
+      expect(screen.queryByText(/changed by somebody else/)).toBeNull();
+    });
+
+    it("says after Undo that a try without an answer isn't taken back", async () => {
+      const onChange = vi
+        .fn<Matching["onChange"]>()
+        .mockImplementationOnce(lost)
+        .mockResolvedValueOnce({ done: 4_000, failed: [], undo: async () => 4_000 });
+      const onCount = vi
+        .fn<Matching["onCount"]>(async () => ({ all: 9_140, changed: 4_000 }))
+        .mockImplementationOnce(count)
+        .mockImplementationOnce(count);
+      await reduced({ matching: { count: 9_140, onCount, onChange } });
+      await press(labels.submit);
+      expect(screen.getByText(labels.failed)).toBeTruthy();
+      await press(labels.submit);
+      expect(screen.getByText("4,000 articles changed")).toBeTruthy();
+      await press(labels.undo);
+      expect(screen.getByText("4,000 articles as before again")).toBeTruthy();
+      expect(screen.getByText(labels.unsure)).toBeTruthy();
+    });
+
+    it("doesn't say that nothing was changed when the second try got no answer", async () => {
+      const failed = [{ id: "77", name: "Top", reason: "Open elsewhere." }];
+      const onChange = vi
+        .fn<Matching["onChange"]>()
+        .mockResolvedValueOnce({ done: 0, failed })
+        .mockImplementationOnce(lost);
+      await reduced({ matching: { count: 9_140, onCount: count, onChange } });
+      await press(labels.submit);
+      expect(screen.getByText(labels.noneDone)).toBeTruthy();
+      await press(labels.retry("9,000"));
+      expect(screen.queryByText(labels.noneDone)).toBeNull();
+      expect(screen.getByText(labels.unclear)).toBeTruthy();
+    });
+
+    it("doesn't hang when the answer isn't one", async () => {
+      const onChange = async () => ({}) as MatchingAnswer;
+      await reduced({ matching: { count: 9_140, onCount: count, onChange } });
+      await press(labels.submit);
+      expect(screen.getByText(labels.failed)).toBeTruthy();
+      expect(screen.queryByRole("button", { name: labels.stop })).toBeNull();
     });
   });
 
