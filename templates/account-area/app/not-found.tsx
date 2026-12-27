@@ -1,11 +1,6 @@
-import { Heading, Link } from "glowyx-ui";
-import { pages } from "@/content/site";
+import type { Metadata } from "next";
+import { NotFound } from "@/components/not-found";
 
-export default function NotFound() {
-  return (
-    <main className="grid justify-items-center gap-4 px-4 py-24">
-      <Heading level={1}>This page isn't here</Heading>
-      <Link href={pages.start.href}>Go to the first page</Link>
-    </main>
-  );
-}
+export const metadata: Metadata = { title: "Not here" };
+
+export default NotFound;

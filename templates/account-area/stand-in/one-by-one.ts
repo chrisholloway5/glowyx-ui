@@ -46,12 +46,14 @@ export function served<Acts>(doings: Doings<Acts>): Service<Acts> {
       });
     const act = async (input: unknown, caller: Caller) => {
       const { slow = 350, lost, broken, twice } = (await open()).pretending;
+      // It takes as long with a mail to send as without one, or the clock would tell whose address has an account.
+      const whole = wait(slow);
       await wait(slow / 2);
       if (fits(broken, name)) throw new Error("The stand-in was told to break off.");
       const answer = await once(input, caller);
       if (fits(twice, name)) await once(input, caller);
       await deliver();
-      await wait(slow / 2);
+      await whole;
       if (fits(lost, name)) throw new Error("The stand-in was told to lose its answer.");
       return answer;
     };

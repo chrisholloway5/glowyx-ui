@@ -179,6 +179,12 @@ export default {
       does: "A link to every state of every page, and all sixteen mails, for whoever builds with it.",
       sections: [],
     },
+    {
+      path: "/sample/card",
+      title: "The page of your payment service",
+      does: "Stands in for the page on which a payment service takes a card, so that no number of one ever comes through the site.",
+      sections: [],
+    },
   ],
   look: {
     pairing: "font-pairing-clear",
@@ -193,6 +199,31 @@ export default {
       contrast: "system",
     },
   },
-  makeItYours: [{ text: "The name, the address and every page stand in `content/site.ts`." }],
-  accessibility: "Each page has one h1.",
+  makeItYours: [
+    {
+      text: "Your sign-in, mail and payment services are connected in one file, `server/connect.ts`, which runs on the server alone. `lib/acts.ts` describes each function that they need, so no page has to change.",
+    },
+    {
+      text: "Until then a stand-in answers. It can be slow, refuse, forget and answer twice, and `/sample` has a link into each state. It lies in a folder of its own, `stand-in`, and the readme says what goes with it.",
+    },
+    {
+      text: "The readme lists what a server has to decide, and never the browser: who may do what, how often somebody may try, the last owner, and every sum.",
+    },
+    {
+      text: "The name, the web address, every page and the shortest password stand in `content/site.ts`, the plans in `content/plans.ts`, the roles in `lib/rights.ts` and the sixteen mails in `mails/letters.ts`.",
+    },
+    {
+      text: "The look stands in `content/look.ts` and `app/look.css`, and brick, stone and brass in `app/globals.css`, for day and for night. `colour` in `content/site.ts` and `app/icon.svg` don't follow a new colour by themselves.",
+    },
+    {
+      text: "Passkeys, codes by text message, signing in with another provider and more than one place for each person aren't connected. The terms and the privacy notice are samples and no legal advice.",
+    },
+  ],
+  size: {
+    limit: 360_000,
+    styles: 100_000,
+    why: "Its pages hold some forty kinds of form, from a QR code and the fields for a code to a table of members, plans to compare and bills to print, and they share one file of styles. The forms of a settings page come after the page itself.",
+  },
+  accessibility:
+    "Each page has one h1. What a server says is read out, and the focus goes to what somebody has to do next: the field that is wrong, the code, or the window that asks who is there. A session that ends keeps what was typed, and two minutes before its end the page asks whether somebody is still there.",
 } as const satisfies Item;

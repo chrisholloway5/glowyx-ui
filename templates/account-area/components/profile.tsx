@@ -3,17 +3,12 @@
 import { inside } from "@/content/site";
 import type { DataOf } from "@/lib/acts";
 import { smallPicture } from "@/lib/small-picture";
-import { Panels } from "./panels";
-import { useAnswer, useChange } from "./session";
+import { useChange } from "./session";
 import { SettingsAccount } from "./settings-account/settings-account";
 import { SettingsProfile } from "./settings-profile/settings-profile";
 
-export function Profile() {
-  const answer = useAnswer("profile");
-  return <Panels answer={answer}>{(data) => <Forms {...data} />}</Panels>;
-}
-
-function Forms({ profile, account, closeBlocked }: DataOf<"profile">) {
+export function Profile({ data }: { data: DataOf<"profile"> }) {
+  const { profile, account, closeBlocked } = data;
   const change = useChange();
   return (
     <>

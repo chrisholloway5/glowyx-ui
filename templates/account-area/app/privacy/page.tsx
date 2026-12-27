@@ -25,8 +25,9 @@ export default function PrivacyPage() {
               each errand under way: a sign-up, a new password, an invitation. They end with it.
             </li>
             <li>
-              How you want the pages to look: light or dark, and the size of the text. This lies in
-              the storage of the browser and goes nowhere.
+              How you want the pages to look, and how dates and times are written for you. This lies
+              in the storage of the browser. It is on our server too if you keep it for all your
+              devices.
             </li>
           </ul>
           <p>

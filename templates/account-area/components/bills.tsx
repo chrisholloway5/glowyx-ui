@@ -21,23 +21,16 @@ import { inside, site } from "@/content/site";
 import type { DataOf } from "@/lib/acts";
 import { useFormats } from "@/lib/formats";
 import { Brand } from "./brand";
-import { Panels } from "./panels";
-import { useAnswer } from "./session";
 
 type Of = DataOf<"bills">;
 type One = Of["bills"][number];
 
-export function Bills() {
-  const answer = useAnswer("bills");
+export function Bills({ data }: { data: Of }) {
   return (
-    <Panels answer={answer}>
-      {(data) => (
-        // The address says which bill, and a page that was made before knows no address.
-        <Suspense fallback={<List {...data} />}>
-          <Chosen {...data} />
-        </Suspense>
-      )}
-    </Panels>
+    // The address says which bill, and a page that was made before knows no address.
+    <Suspense fallback={<List {...data} />}>
+      <Chosen {...data} />
+    </Suspense>
   );
 }
 

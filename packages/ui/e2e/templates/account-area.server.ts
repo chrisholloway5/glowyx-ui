@@ -1,0 +1,705 @@
+import { expect, test } from "@playwright/test";
+import { goOnTo, inside, pages } from "../../../../templates/account-area/content/site.ts";
+import { samplePassword as password } from "../../../../templates/account-area/stand-in/words.ts";
+import { fileOf, Visitor } from "./account-area.visitor.ts";
+
+const MINUTE = 60_000;
+const DAY = 86_400_000;
+const at = "snecklow.example";
+const trueNow = Date.now;
+
+/** Sets the clock of the server, and lets it go on from there. */
+function setClock(moment: string | number) {
+  const start = trueNow();
+  const from = typeof moment === "number" ? moment : Date.parse(moment);
+  Date.now = () => from + trueNow() - start;
+}
+const later = (time: number) => setClock(Date.now() + time);
+
+/** Begins the sample anew, and comes as one of its people. `slow:1` in `pretend` has to come after "normal". */
+const as = async (words: string, address?: string) => {
+  const visitor = new Visitor(address);
+  await visitor.pretend("normal");
+  return visitor.pretend(words);
+};
+const signingIn = (username: string, word = password, next: string | null = null) => ({
+  username,
+  password: word,
+  remember: false,
+  next,
+});
+
+// Of what the server says, only what is looked at here.
+interface Me {
+  name: string;
+  email: string;
+  role: string;
+}
+interface Team {
+  members: { id: string; twoFactor: boolean }[];
+  invitations: { id: string; email: string }[];
+  requests: unknown[];
+}
+interface Quote {
+  startsAt: string;
+  dueNow: string;
+  next: { amount: string; date: string } | null;
+  lines?: { amount: string }[];
+}
+interface Billing {
+  bills: {
+    isUnderWay: boolean;
+    choice: { seats: number };
+    subscription: { next: unknown };
+  } | null;
+}
+type Outcome = { refused: Record<string, string> };
+
+/** The server's side, asked as somebody who means ill would ask it. No browser is needed for that. */
+export function serverTests(): void {
+  test.afterEach(() => {
+    Date.now = trueNow;
+  });
+
+  test("takes requests from its own pages alone, and sets cookies that no script can read", async () => {
+    const visitor = await as("out");
+    const input = signingIn(`nour@${at}`);
+    const statusWith = async (headers: Record<string, string>) =>
+      (await visitor.request("signIn", input, { headers })).status;
+    expect(await statusWith({ origin: "https://somewhere.example" })).toBe(403);
+    expect(await statusWith({ origin: "null" })).toBe(403);
+    expect(await statusWith({ "content-type": "text/plain" })).toBe(403);
+    expect((await visitor.request("signIn", 0, { body: "{" })).status).toBe(400);
+    expect((await visitor.request("signIn", 0, { body: "[]" })).status).toBe(400);
+    expect((await visitor.request("signIn", 0, { body: `"${"a".repeat(300_000)}"` })).status).toBe(
+      413,
+    );
+    for (const act of ["toString", "__proto__", "constructor", "nothing", ""]) {
+      expect((await visitor.request(act, null)).status, act).toBe(404);
+    }
+
+    const response = await visitor.request("signIn", input);
+    expect(response.headers.get("cache-control")).toBe("no-store");
+    expect(visitor.set.length).toBeGreaterThan(0);
+    for (const line of visitor.set) {
+      expect(line).toMatch(/^__Secure-.*; HttpOnly; SameSite=Lax; Secure/);
+    }
+  });
+
+  test("nothing behind the door answers whoever isn't signed in", async () => {
+    const visitor = await as("out");
+    const isOpen = new Set(
+      "signIn secondStep sendCode checkCode signUp inbox sendInboxAgain changeSignUp askNewPassword openLink openedLink sendLinkAgain setPassword confirm signOut signInAgain joinAsNew askInviter".split(
+        " ",
+      ),
+    );
+    const { connected } = await fileOf("server/connect.ts");
+    const closed = Object.keys(connected as object).filter((act) => !isOpen.has(act));
+    expect(closed.length).toBeGreaterThan(30);
+    for (const act of closed) {
+      const answer = await (await visitor.request(act, {})).json();
+      // Without the link of a mail nobody is asked to sign in for it.
+      if (act === "joinPlace") expect(answer.ok).toBe(false);
+      else expect(answer, act).toMatchObject({ ok: false, signedOut: true });
+    }
+    // A cookie that somebody has made up is none.
+    visitor.cookies.set("__Secure-session", "s1.AAAAAAAA");
+    expect(await visitor.ask("me")).toMatchObject({ signedOut: true });
+  });
+
+  test("never tells a stranger whether an address has an account", async () => {
+    const visitor = await as("out");
+    const known = `nour@${at}`;
+    const unknown = `nobody@${at}`;
+    for (let tries = 0; tries < 6; tries += 1) {
+      const [one, other] = [
+        await visitor.ask("signIn", signingIn(known, "wrong")),
+        await visitor.ask("signIn", signingIn(unknown, "wrong")),
+      ];
+      expect(one).toEqual(other);
+    }
+    for (const email of [known, unknown]) {
+      const person = new Visitor(email === known ? "203.0.113.20" : "203.0.113.21");
+      expect(await person.ask("askNewPassword", { email })).toEqual({ ok: true });
+      const input = { name: "Somebody", email, password: "seven grey geese", news: false };
+      expect(await person.ask("signUp", input)).toEqual({ ok: true });
+      expect(await person.get("inbox")).toMatchObject({ email, status: "sent" });
+    }
+    // The mails tell their owner. Nobody else reads them.
+    expect((await visitor.mailTo(known, "have-account")).kind).toBe("have-account");
+    expect((await visitor.mailTo(unknown, "confirm-account")).kind).toBe("confirm-account");
+    await expect(visitor.mailTo(unknown, "new-password")).rejects.toThrow();
+  });
+
+  test("answers after the same time with an account and without one", async () => {
+    const visitor = await as("out");
+    await visitor.pretend("slow:250");
+    const timeOf = async (email: string) => {
+      const start = performance.now();
+      await visitor.ask("askNewPassword", { email });
+      return performance.now() - start;
+    };
+    await timeOf(`li@${at}`);
+    const [one, other] = [await timeOf(`nour@${at}`), await timeOf(`nobody@${at}`)];
+    expect(one).toBeGreaterThan(240);
+    expect(other).toBeGreaterThan(240);
+  });
+
+  test("makes whoever guesses wait: one name, one computer, and codes", async () => {
+    const visitor = await as("out", "203.0.113.30");
+    const guess = (username: string, address: string) =>
+      new Visitor(address).ask("signIn", signingIn(username, "wrong"));
+    const last = async (count: number, ask: (at: number) => ReturnType<typeof guess>) => {
+      let answer = await ask(0);
+      for (let at = 1; at < count; at += 1) answer = await ask(at);
+      return answer;
+    };
+    // Five for one name from one place, and also the right one waits then.
+    expect(await last(5, () => guess(`nour@${at}`, "203.0.113.30"))).toEqual({ ok: false });
+    const answer = await visitor.refused("signIn", signingIn(`nour@${at}`));
+    expect(answer.retryAfter).toBeGreaterThan(20);
+    // Their owner gets in from somewhere else meanwhile.
+    expect((await new Visitor("203.0.113.31").ask("signIn", signingIn(`nour@${at}`))).ok).toBe(
+      true,
+    );
+    // One password for many names.
+    await as("out");
+    expect(
+      await last(41, (at) => guess(`somebody${at}@people.example`, "203.0.113.32")),
+    ).toMatchObject({ retryAfter: expect.any(Number) });
+    // One name from many computers.
+    await as("out");
+    expect(await last(101, (each) => guess(`li@${at}`, `198.51.100.${each}`))).toMatchObject({
+      retryAfter: expect.any(Number),
+    });
+    // A day later all of it is forgotten.
+    later(DAY + MINUTE);
+    expect(await guess(`li@${at}`, "198.51.100.1")).toEqual({ ok: false });
+  });
+
+  test("a second step holds against somebody who knows the password", async () => {
+    const thief = await as("out", "203.0.113.40");
+    const begin = () => thief.ask("signIn", signingIn(`odile@${at}`));
+    expect(await begin()).toEqual({ ok: true, data: { href: pages.secondStep.href } });
+    expect(await thief.ask("me")).toMatchObject({ signedOut: true });
+    const guess = (code: string) => thief.ask("checkCode", { way: "app", code, remember: true });
+    for (let left = 4; left >= 0; left -= 1) {
+      expect(await guess("000000")).toMatchObject({ ok: false, triesLeft: left });
+    }
+    // This sign-in is over, and a new one each time doesn't help for long.
+    expect(await guess("000000")).toMatchObject({ triesLeft: 0 });
+    expect(await thief.get("secondStep")).toBeNull();
+    await begin();
+    for (let at = 0; at < 5; at += 1) await guess("111111");
+    await begin();
+    expect((await guess("222222")) as object).toMatchObject({ retryAfter: expect.any(Number) });
+  });
+
+  test("lets in with the code of the app, and with each recovery code once", async () => {
+    const odile = await as("out", "203.0.113.41");
+    await odile.get(
+      "signIn",
+      signingIn(`odile@${at}`, password, `${inside.security.href}#devices`),
+    );
+    const shown = await odile.code();
+    const code = `${shown.slice(0, 3)} ${shown.slice(3)}`;
+    expect(await odile.get("checkCode", { way: "app", code, remember: false })).toEqual({
+      href: `${inside.security.href}#devices`,
+    });
+    expect((await odile.get<Me>("me")).name).toBe("Odile Varnham");
+
+    await odile.get("prove", { method: "password", value: password });
+    const { codes } = await odile.get<{ codes: string[] }>("makeRecoveryCodes");
+    expect(new Set(codes).size).toBe(10);
+    await odile.get("signOut");
+    const [first = ""] = codes;
+    await odile.get("signIn", signingIn(`odile@${at}`));
+    const recovery = { way: "recovery", code: first.toUpperCase(), remember: false } as const;
+    expect(await odile.get("checkCode", recovery)).toEqual({ href: inside.keys.href, left: 9 });
+    expect((await odile.mailTo(`odile@${at}`, "recovery-code-used")).facts?.left).toBe("9");
+    await odile.get("signOut");
+    await odile.get("signIn", signingIn(`odile@${at}`));
+    expect((await odile.refused("checkCode", recovery)).triesLeft).toBe(4);
+  });
+
+  test("a sign-in gets a new session, and the old one is worth nothing", async () => {
+    const nour = await as("holder", "203.0.113.42");
+    const before = nour.cookies.get("__Secure-session") ?? "";
+    await nour.pretend("proven");
+    await nour.get("signIn", signingIn(`nour@${at}`));
+    const { secret } = await nour.mailTo(`nour@${at}`, "sign-in-code");
+    await nour.get("checkCode", { way: "mail", code: secret, remember: false });
+    expect(nour.cookies.get("__Secure-session")).not.toBe(before);
+    const old = new Visitor();
+    old.cookies.set("__Secure-session", before);
+    expect(await old.ask("me")).toMatchObject({ signedOut: true });
+    // Neither does the cookie of somebody who has signed out let anybody in.
+    old.cookies.set("__Secure-session", nour.cookies.get("__Secure-session") ?? "");
+    expect((await old.ask("me")).ok).toBe(true);
+    await nour.get("signOut");
+    expect(await old.ask("me")).toMatchObject({ signedOut: true });
+  });
+
+  test("a link for a new password works once, not for long, and only the last one", async () => {
+    const visitor = await as("out", "203.0.113.50");
+    const email = `nour@${at}`;
+    const other = await new Visitor("203.0.113.51").pretend("holder");
+    await visitor.get("askNewPassword", { email });
+    const { secret: first } = await visitor.mailTo(email, "new-password");
+    await visitor.get("askNewPassword", { email });
+    const { secret } = await visitor.mailTo(email, "new-password");
+    expect(secret).not.toBe(first);
+    const open = (secret: string) => visitor.get("openLink", { kind: "password", secret });
+    expect(await open(first)).toEqual({ dead: "replaced" });
+    expect(await open(`${secret.slice(0, -1)}!`)).toEqual({ dead: "unknown" });
+    expect(await open("e101.AAAAAAAAAAAAAAAAAAAAAAAAAA")).toEqual({ dead: "unknown" });
+
+    // Programs that look through mails open each link, and nothing comes of it.
+    for (let times = 0; times < 3; times += 1) {
+      expect(await open(secret)).toMatchObject({ kind: "password", account: email });
+    }
+    expect((await other.ask("me")).ok).toBe(true);
+    // It is for a password, and not for anything else.
+    expect(await visitor.get("openLink", { kind: "confirm", secret })).toEqual({ dead: "unknown" });
+    await open(secret);
+    const weak = { password: "short", signOutOthers: true };
+    expect((await visitor.refused("setPassword", weak)).errors).toHaveProperty("password");
+    const chosen = { password: "nine loose floorboards", signOutOthers: true };
+    expect(await visitor.get("setPassword", chosen)).toEqual({ href: inside.keys.href });
+    expect((await visitor.get<Me>("me")).email).toBe(email);
+    expect(await other.ask("me")).toMatchObject({ signedOut: true });
+    expect(await visitor.mailTo(email, "password-changed")).toBeTruthy();
+    expect(await open(secret)).toEqual({ dead: "used" });
+    expect((await visitor.refused("setPassword", chosen)).ok).toBe(false);
+
+    await as("out");
+    const late = new Visitor("203.0.113.52");
+    await late.get("askNewPassword", { email });
+    const { secret: third } = await late.mailTo(email, "new-password");
+    later(31 * MINUTE);
+    expect(await late.get("openLink", { kind: "password", secret: third })).toEqual({
+      dead: "expired",
+    });
+  });
+
+  test("a new password doesn't get past the second step, and ends what the old one had begun", async () => {
+    const thief = await as("out", "203.0.113.55");
+    await thief.get("signIn", signingIn(`odile@${at}`));
+    const odile = new Visitor("203.0.113.56");
+    await odile.get("askNewPassword", { email: `odile@${at}` });
+    const { secret } = await odile.mailTo(`odile@${at}`, "new-password");
+    await odile.get("openLink", { kind: "password", secret });
+    const chosen = { password: "nine loose floorboards", signOutOthers: true };
+    expect(await odile.get("setPassword", chosen)).toEqual({ href: pages.secondStep.href });
+    expect(await odile.ask("me")).toMatchObject({ signedOut: true });
+    const code = await odile.code();
+    expect(await thief.refused("checkCode", { way: "app", code, remember: false })).toMatchObject({
+      triesLeft: 0,
+    });
+    expect((await odile.ask("checkCode", { way: "app", code, remember: false })).ok).toBe(true);
+  });
+
+  test("a new account needs whoever has typed its password, and not only its mail", async () => {
+    const visitor = await as("out", "203.0.113.60");
+    const email = "wilma@people.example";
+    // Somebody signs up with the address of somebody else, who then opens the mail.
+    const input = { name: "Not Wilma", email, password: "a trap for wilma", news: false };
+    await visitor.get("signUp", input);
+    const { secret } = await visitor.mailTo(email, "confirm-account");
+    const wilma = new Visitor("203.0.113.61");
+    expect(await wilma.get("openLink", { kind: "confirm", secret })).toMatchObject({
+      of: "account",
+      asksPassword: true,
+    });
+    expect((await wilma.refused("confirm", { password: null })).ok).toBe(false);
+    expect((await wilma.refused("confirm", { password: "wilma's own" })).errors).toBeTruthy();
+    expect(await visitor.ask("me")).toMatchObject({ signedOut: true });
+    // With the browser of the sign-up a press is enough.
+    await visitor.get("openLink", { kind: "confirm", secret });
+    expect(await visitor.get("confirm", { password: null })).toEqual({ href: inside.keys.href });
+    expect((await visitor.get<Me>("me")).role).toBe("owner");
+  });
+
+  test("asks who it is before something dangerous", async () => {
+    const odile = await as("owner");
+    const dangerous = [
+      odile.ask("changeEmail", { address: "new@people.example" }),
+      odile.ask("addEmail", { address: "new@people.example" }),
+      odile.ask("makeMainEmail", { address: `yard@${at}` }),
+      odile.ask("removeEmail", { address: `yard@${at}` }),
+      odile.ask("savePhone", { phone: null }),
+      odile.ask("thatWasMe", { id: "e4" }),
+      odile.ask("endSecondStep"),
+      odile.ask("makeRecoveryCodes"),
+      odile.ask("setRole", { ids: ["nour"], role: "admin" }),
+      odile.ask("removeMembers", { ids: ["nour"] }),
+      odile.ask("invite", { addresses: ["a@people.example"], role: "admin", note: "" }),
+      odile.ask("endPlan"),
+      odile.ask("startCard"),
+    ];
+    for (const answer of await Promise.all(dangerous)) {
+      expect(answer).toMatchObject({ ok: false, stepUp: true });
+    }
+    expect((await (await as("holder")).ask("closeAccount")) as object).toMatchObject({
+      stepUp: true,
+    });
+
+    const again = await as("owner");
+    for (let tries = 0; tries < 5; tries += 1) {
+      await again.refused("prove", { method: "password", value: "wrong" });
+    }
+    expect(
+      (await again.refused("prove", { method: "password", value: password })).retryAfter,
+    ).toBeTruthy();
+    later(2 * MINUTE);
+    await again.get("prove", { method: "password", value: password });
+    expect((await again.ask("endPlan")).ok).toBe(true);
+    // For ten minutes, and then once more.
+    later(11 * MINUTE);
+    expect(await again.ask("startCard")).toMatchObject({ stepUp: true });
+  });
+
+  test("looks what somebody may do with each request", async () => {
+    const may = async (words: string) => {
+      const person = await as(`${words}+proven`);
+      const isRefused = async (answer: Promise<object>) =>
+        !("ok" in (await answer) && ((await answer) as { ok: boolean }).ok);
+      const choice = { plan: "estate", period: "month", seats: 10 } as const;
+      return {
+        invites: !(await isRefused(
+          person.ask("invite", { addresses: ["a@people.example"], role: "guest", note: "" }),
+        )),
+        makesAdmins: !(await isRefused(
+          person.ask("invite", { addresses: ["b@people.example"], role: "admin", note: "" }),
+        )),
+        makesOwners: !(await isRefused(
+          person.ask("invite", { addresses: ["c@people.example"], role: "owner", note: "" }),
+        )),
+        removes: !(await isRefused(person.ask("removeMembers", { ids: ["maren"] }))),
+        seesBills: !(await isRefused(person.ask("bills"))),
+        changesCard: !(await isRefused(person.ask("startCard"))),
+        changesPlan: !(await isRefused(person.ask("quotePlan", choice))),
+        endsPlan: !(await isRefused(person.ask("endPlan"))),
+      };
+    };
+    const nothing = {
+      invites: false,
+      makesAdmins: false,
+      makesOwners: false,
+      removes: false,
+      seesBills: false,
+      changesCard: false,
+      changesPlan: false,
+      endsPlan: false,
+    };
+    const all = Object.fromEntries(Object.keys(nothing).map((key) => [key, true]));
+    expect(await may("owner")).toEqual({ ...all, makesOwners: false });
+    expect(await may("admin")).toEqual({
+      ...nothing,
+      invites: true,
+      makesAdmins: true,
+      removes: true,
+    });
+    expect(await may("bookkeeping")).toEqual({ ...nothing, seesBills: true, changesCard: true });
+    expect(await may("holder")).toEqual(nothing);
+    expect(await may("guest")).toEqual(nothing);
+
+    const guest = await as("guest");
+    expect((await guest.get<{ id: string }[]>("keys")).map(({ id }) => id)).toEqual([
+      "gate",
+      "bench",
+    ]);
+    const { members, invitations, requests } = await guest.get<Team>("team");
+    expect(members.map(({ id }) => id)).toEqual(["odile", "tobiah"]);
+    expect([invitations, requests]).toEqual([[], []]);
+    // Nobody hears of whoever they can't help that a second step is missing.
+    expect(members.every(({ twoFactor }) => twoFactor)).toBe(true);
+    expect((await guest.get<Billing>("billing")).bills).toBeNull();
+
+    const admin = await as("admin+proven");
+    const { refused } = await admin.get<Outcome>("setRole", {
+      ids: ["odile", "nour"],
+      role: "guest",
+    });
+    expect(Object.keys(refused)).toEqual(["odile"]);
+    expect((await admin.refused("setRole", { ids: ["bram"], role: "owner" })).ok).toBe(false);
+  });
+
+  test("a place always keeps an owner", async () => {
+    const odile = await as("owner+proven");
+    expect((await odile.refused("leavePlace")).message).toContain("only owner");
+    expect((await odile.refused("closeAccount")).message).toContain("only owner");
+    expect(
+      (await odile.get<Outcome>("setRole", { ids: ["odile"], role: "admin" })).refused,
+    ).toHaveProperty("odile");
+    expect((await odile.get<Outcome>("removeMembers", { ids: ["odile"] })).refused).toHaveProperty(
+      "odile",
+    );
+    expect(
+      (await odile.get<Outcome>("suspend", { ids: ["odile"], isSuspended: true })).refused,
+    ).toHaveProperty("odile");
+
+    // Two owners, who leave in the same moment.
+    await odile.get<Outcome>("setRole", { ids: ["bram"], role: "owner" });
+    const bram = await new Visitor("203.0.113.70").pretend("admin+proven");
+    const answers = await Promise.all([odile.ask("leavePlace"), bram.ask("leavePlace")]);
+    expect(answers.filter(({ ok }) => ok)).toHaveLength(1);
+
+    // A suspended owner looks after nothing.
+    const again = await as("owner+proven");
+    await again.get<Outcome>("setRole", { ids: ["bram"], role: "owner" });
+    await again.get<Outcome>("suspend", { ids: ["bram"], isSuspended: true });
+    expect((await again.refused("leavePlace")).message).toContain("only owner");
+  });
+
+  test("whoever is removed or paused is out at once", async () => {
+    const nour = await as("holder", "203.0.113.71");
+    const odile = await new Visitor().pretend("owner+proven");
+    await odile.get<Outcome>("suspend", { ids: ["nour"], isSuspended: true });
+    expect(await nour.ask("keys")).toMatchObject({ signedOut: true });
+    expect((await nour.refused("signInAgain", { password })).message).toContain("paused");
+    expect((await nour.refused("signIn", signingIn(`nour@${at}`))).message).toContain("paused");
+    await odile.get<Outcome>("suspend", { ids: ["nour"], isSuspended: false });
+    expect(await nour.ask("signInAgain", { password })).toMatchObject({ ok: true });
+    await odile.get<Outcome>("removeMembers", { ids: ["nour"] });
+    expect(await nour.ask("keys")).toMatchObject({ signedOut: true });
+    // Their account is still theirs, in a place of their own.
+    await nour.get("signInAgain", { password });
+    expect(await nour.get<{ id: string }[]>("keys")).toEqual([]);
+  });
+
+  test("an invitation is for one address, for seven days, and until it is withdrawn", async () => {
+    const odile = await as("owner+proven");
+    const email = "tilda@people.example";
+    await odile.get("invite", { addresses: [email, "x"], role: "holder", note: "" });
+    const { secret } = await odile.mailTo(email, "invitation");
+    const li = await new Visitor("203.0.113.80").pretend("guest");
+    expect(await li.get("openLink", { kind: "invite", secret })).toMatchObject({ state: "other" });
+    expect((await li.refused("joinPlace")).message).toContain(email);
+
+    const tilda = new Visitor("203.0.113.81");
+    expect(await tilda.get("openLink", { kind: "invite", secret })).toMatchObject({
+      state: "new",
+      email,
+    });
+    await tilda.get("joinAsNew", { name: "Tilda Brockhurst", password: "nine loose floorboards" });
+    expect(await tilda.get<Me>("me")).toMatchObject({ role: "holder", place: "Quillet Yard" });
+    // The second one with the same link finds that it is done.
+    const second = new Visitor("203.0.113.82");
+    expect(await second.get("openLink", { kind: "invite", secret })).toEqual({ dead: "unknown" });
+
+    const other = "bertram@people.example";
+    await odile.get("invite", { addresses: [other], role: "holder", note: "" });
+    const mail = await odile.mailTo(other, "invitation");
+    const { invitations } = await odile.get<Team>("team");
+    const id = invitations.find((each) => each.email === other)?.id ?? "";
+    const bertram = new Visitor("203.0.113.83");
+    await bertram.get("openLink", { kind: "invite", secret: mail.secret });
+    await odile.get("withdrawInvitation", { id });
+    const joining = { name: "Bertram", password: "nine loose floorboards" };
+    expect((await bertram.refused("joinAsNew", joining)).message).toContain("doesn’t work");
+    await odile.get("invite", { addresses: [other], role: "holder", note: "" });
+    const next = await odile.mailTo(other, "invitation");
+    await bertram.get("openLink", { kind: "invite", secret: next.secret });
+    later(7 * DAY + MINUTE);
+    expect((await bertram.refused("joinAsNew", joining)).message).toContain("doesn’t work");
+  });
+
+  test.describe("money", () => {
+    // Paid on 9 January for 31 days, of which 19 are left.
+    const noon = "2027-01-21T12:00:00Z";
+    const ten = { plan: "terrace", period: "month", seats: 10 } as const;
+
+    test("today's sum counts the days that are left, to the penny", async () => {
+      setClock(noon);
+      const odile = await as("owner");
+      const sum = async (
+        change: Partial<{ plan: string; period: "month" | "year"; seats: number }>,
+      ) => {
+        const {
+          startsAt,
+          dueNow,
+          next,
+          lines = [],
+        } = await odile.get<Quote>("quotePlan", { ...ten, ...change });
+        const total = lines.reduce((all, { amount }) => all + Math.round(Number(amount) * 100), 0);
+        expect(Math.max(0, total)).toBe(Math.round(Number(dueNow) * 100));
+        return { startsAt, dueNow, next };
+      };
+      // 36.00 and 30.00 for 19 of 31 days: 22.06 and 18.39.
+      expect(await sum({ seats: 12 })).toEqual({
+        startsAt: "now",
+        dueNow: "3.67",
+        next: { amount: "36.00", date: "2027-02-09" },
+      });
+      expect(await sum({ plan: "estate" })).toEqual({
+        startsAt: "now",
+        dueNow: "15.32",
+        next: { amount: "55.00", date: "2027-02-09" },
+      });
+      // A whole year from today, less what is unused.
+      expect(await sum({ period: "year" })).toEqual({
+        startsAt: "now",
+        dueNow: "281.61",
+        next: { amount: "300.00", date: "2028-01-21" },
+      });
+      // Less begins when what is paid is used up.
+      expect(await sum({ seats: 9 })).toEqual({
+        startsAt: "2027-02-09",
+        dueNow: "0.00",
+        next: { amount: "27.00", date: "2027-02-09" },
+      });
+      for (const seats of [0, -3, 1.5, 201, Number.NaN]) {
+        expect((await odile.refused("quotePlan", { ...ten, seats })).ok, String(seats)).toBe(false);
+      }
+      expect((await odile.refused("quotePlan", { ...ten, plan: "constructor" })).ok).toBe(false);
+    });
+
+    test("a plan that is paid on the 31st comes back to it after a February", async () => {
+      const plans = await fileOf("stand-in/plan-sum.ts");
+      const periodAfter = plans.periodAfter as (
+        day: string,
+        period: string,
+        anchor: number,
+      ) => string;
+      expect(periodAfter("2027-01-31", "month", 31)).toBe("2027-02-28");
+      expect(periodAfter("2027-02-28", "month", 31)).toBe("2027-03-31");
+      expect(periodAfter("2028-02-29", "year", 29)).toBe("2029-02-28");
+      expect(periodAfter("2026-12-31", "month", 31)).toBe("2027-01-31");
+    });
+
+    const billsOf = async (visitor: Visitor) =>
+      (await visitor.get<{ bills: object[] }>("bills")).bills;
+
+    test("nobody pays another sum than the one that was shown, or twice", async () => {
+      setClock(noon);
+      const odile = await as("owner+proven");
+      const count = (await billsOf(odile)).length;
+      const order = { ...ten, seats: 12, dueNow: "0.00", key: "one" };
+      expect((await odile.refused("changePlan", order)).message).toContain("£3.67");
+      expect((await odile.refused("changePlan", { ...order, dueNow: "3.67", key: "" })).ok).toBe(
+        false,
+      );
+      expect(await billsOf(odile)).toHaveLength(count);
+
+      // Pressed twice, sent twice, and once more after silence.
+      const paid = { ...order, dueNow: "3.67", key: "two" };
+      const answers = await Promise.all([1, 2, 3].map(() => odile.ask("changePlan", paid)));
+      expect(answers).toEqual([{ ok: true }, { ok: true }, { ok: true }]);
+      const [first, ...others] = await billsOf(odile);
+      expect(others).toHaveLength(count);
+      expect(first).toMatchObject({ amount: "3.67", status: "paid", date: "2027-01-21" });
+      // The same press on a page that was open before all that.
+      expect((await odile.refused("changePlan", { ...paid, key: "three" })).ok).toBe(false);
+      expect(await billsOf(odile)).toHaveLength(count + 1);
+    });
+
+    test("a refused card changes nothing, and another try is another payment", async () => {
+      setClock(noon);
+      const odile = await as("owner+proven+card-refused");
+      const before = await odile.get<Billing>("billing");
+      const order = { ...ten, seats: 12, dueNow: "3.67", key: "one" };
+      expect((await odile.refused("changePlan", order)).message).toContain("refused");
+      expect(await odile.get<Billing>("billing")).toEqual(before);
+      expect((await odile.refused("changePlan", order)).message).toContain("refused");
+    });
+
+    test("a bank that answers late is asked what came of it, and not for the money again", async () => {
+      setClock(noon);
+      const odile = await as("owner+proven+card-late");
+      const count = (await billsOf(odile)).length;
+      const order = { ...ten, seats: 12, dueNow: "3.67", key: "one" };
+      for (let tries = 0; tries < 3; tries += 1) {
+        expect(await odile.ask("changePlan", order)).toMatchObject({ ok: false, underWay: true });
+      }
+      expect((await odile.get<Billing>("billing")).bills?.isUnderWay).toBe(true);
+      // Meanwhile nobody begins another one.
+      const other = { ...ten, plan: "estate", dueNow: "15.32", key: "two" };
+      expect((await odile.refused("changePlan", other)).message).toContain("under way");
+      later(10_000);
+      expect(await odile.ask("changePlan", order)).toEqual({ ok: true });
+      expect(await billsOf(odile)).toHaveLength(count + 1);
+      expect((await odile.get<Billing>("billing")).bills?.choice.seats).toBe(12);
+    });
+
+    test("an answer that never comes back was paid once all the same", async () => {
+      setClock(noon);
+      const odile = await as("owner+proven+card-lost");
+      const count = (await billsOf(odile)).length;
+      const order = { ...ten, seats: 12, dueNow: "3.67", key: "one" };
+      expect((await odile.request("changePlan", order)).status).toBe(500);
+      expect(await odile.ask("changePlan", order)).toEqual({ ok: true });
+      expect(await billsOf(odile)).toHaveLength(count + 1);
+    });
+
+    test("a missing payment is paid with the new card, and a plan that ends isn't", async () => {
+      setClock(noon);
+      const odile = await as("owner+proven+failed");
+      const failed = (await odile.get<Billing>("billing")).bills?.subscription;
+      expect(failed).toMatchObject({ status: "failed", failed: { amount: "30.00" } });
+      expect(await odile.get("startCard")).toEqual({ href: pages.sampleCard.href });
+      const ending = await as("owner+proven");
+      expect(await ending.get("endPlan")).toEqual({ until: "2027-02-09" });
+      setClock("2027-02-10T12:00:00Z");
+      const { bills } = await ending.get<Billing>("billing");
+      expect(bills?.subscription).toMatchObject({ status: "free", next: null });
+    });
+
+    test("whoever joins is paid for from the next payment on", async () => {
+      setClock(noon);
+      const odile = await as("owner+proven");
+      const count = (await billsOf(odile)).length;
+      const addresses = ["one@people.example", "two@people.example"];
+      await odile.get("invite", { addresses, role: "guest", note: "" });
+      for (const [at, email] of addresses.entries()) {
+        const { secret } = await odile.mailTo(email, "invitation");
+        const visitor = new Visitor(`203.0.113.9${at}`);
+        await visitor.get("openLink", { kind: "invite", secret });
+        await visitor.get("joinAsNew", { name: "Somebody", password: "nine loose floorboards" });
+      }
+      expect(await billsOf(odile)).toHaveLength(count);
+      expect((await odile.get<Billing>("billing")).bills?.subscription.next).toEqual({
+        amount: "33.00",
+        date: "2027-02-09",
+      });
+    });
+  });
+
+  test("a page that was opened for somebody saves nothing for somebody else", async () => {
+    const browser = await as("owner");
+    const headers = { "x-as": "nour" };
+    expect(await browser.ask("saveProfile", { name: "Nour" }, headers)).toMatchObject({
+      ok: false,
+      isOther: true,
+    });
+    expect((await browser.get<Me>("me")).name).toBe("Odile Varnham");
+  });
+
+  test("leads only to a page of its own after signing in", () => {
+    expect(goOnTo(`${inside.billing.href}#card`)).toBe(`${inside.billing.href}#card`);
+    expect(goOnTo(`${inside.bills.href}?number=SNK-0031`)).toBe(
+      `${inside.bills.href}?number=SNK-0031`,
+    );
+    for (const next of [
+      "https://somewhere.example/settings",
+      "//somewhere.example/settings",
+      "/\\somewhere.example",
+      "javascript:alert(1)",
+      "/settings\n//somewhere.example",
+      "/settings/../../elsewhere",
+      "/nowhere",
+      "",
+      null,
+    ]) {
+      expect(goOnTo(next), String(next)).toBe(inside.keys.href);
+    }
+  });
+
+  test("has an address for every state, each of which is a page of its own", async () => {
+    const { states } = await fileOf("stand-in/states.ts");
+    const all = (states as { states: { href: string }[] }[]).flatMap((each) => each.states);
+    expect(new Set(all.map(({ href }) => href)).size).toBe(all.length);
+    const known = new Set(Object.values(pages).map(({ href }) => href));
+    for (const { href } of all) expect(known, href).toContain(href.split("?")[0]);
+  });
+}

@@ -1,20 +1,12 @@
 "use client";
 
-import { InlineMessage, useInterval } from "glowyx-ui";
+import { InlineMessage } from "glowyx-ui";
 import type { DataOf } from "@/lib/acts";
 import { useFormats } from "@/lib/formats";
-import { Panels } from "./panels";
-import { useAnswer, useChange } from "./session";
+import { useChange } from "./session";
 import { SettingsBilling } from "./settings-billing/settings-billing";
 
-export function Billing() {
-  const answer = useAnswer("billing");
-  const isUnderWay = answer.data?.bills?.isUnderWay ?? false;
-  useInterval(answer.again, isUnderWay ? 3000 : null);
-  return <Panels answer={answer}>{(data) => <Forms {...data} />}</Panels>;
-}
-
-function Forms({ bills }: DataOf<"billing">) {
+export function Billing({ data: { bills } }: { data: DataOf<"billing"> }) {
   const change = useChange();
   const { locale } = useFormats();
   // The frame round the page says whom to ask.

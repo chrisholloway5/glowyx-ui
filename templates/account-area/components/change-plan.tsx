@@ -1,26 +1,18 @@
 "use client";
 
-import { InlineMessage, useInterval } from "glowyx-ui";
+import { InlineMessage } from "glowyx-ui";
 import { mostPeople, plans } from "@/content/plans";
 import { inside } from "@/content/site";
 import type { DataOf, Refusal } from "@/lib/acts";
 import { useFormats } from "@/lib/formats";
 import { silent } from "@/lib/words";
-import { Panels } from "./panels";
-import { useAnswer, useChange, useSession } from "./session";
+import { useChange, useSession } from "./session";
 import { SettingsPlans } from "./settings-plans/settings-plans";
 
 /** So long it waits before it asks again what became of a payment, in milliseconds. */
 const AGAIN = 2000;
 
-export function ChangePlan() {
-  const answer = useAnswer("billing");
-  const isUnderWay = answer.data?.bills?.isUnderWay ?? false;
-  useInterval(answer.again, isUnderWay ? 3000 : null);
-  return <Panels answer={answer}>{(data) => <Forms {...data} />}</Panels>;
-}
-
-function Forms({ bills }: DataOf<"billing">) {
+export function ChangePlan({ data: { bills } }: { data: DataOf<"billing"> }) {
   const change = useChange();
   const { locale } = useFormats();
   const { send } = useSession();

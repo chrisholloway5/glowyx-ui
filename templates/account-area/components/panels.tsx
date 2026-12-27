@@ -11,25 +11,33 @@ import {
   Skeleton,
 } from "glowyx-ui";
 import { UnplugIcon } from "lucide-react";
-import type { ReactNode } from "react";
+import type { ComponentType, ReactNode } from "react";
 import type { Answered } from "@/lib/answers";
+import { usePart } from "@/lib/use-part";
+import { silent } from "@/lib/words";
 import { useSession } from "./session";
 
 interface PanelsProps<Data> {
   answer: Answered<Data> & { again: () => void };
+  /** What draws them, if it comes in a file of its own. */
+  part?: { isHere: boolean; isLost: boolean; again: () => void };
   children: (data: Data) => ReactNode;
 }
 
 /** The panels of a page as soon as their answer is there. What stood there before stays when a later one fails. */
-export function Panels<Data>({ answer: { data, problem, again }, children }: PanelsProps<Data>) {
+export function Panels<Data>({ answer, part, children }: PanelsProps<Data>) {
+  const { data, problem, again } = answer;
   const session = useSession();
   // Without a name on the plate the fault lies there, and one button has to ask for both.
-  const isLost = problem ?? (data === undefined ? session.problem : undefined);
+  // Who is there comes with another answer, and without it everything would look closed for a moment.
+  const isReady = data !== undefined && session.me !== undefined && (!part || part.isHere);
+  const isLost = problem ?? (isReady ? undefined : (session.problem ?? (part?.isLost && silent)));
   const retry = () => {
     if (session.problem) session.again();
+    if (part?.isLost) part.again();
     again();
   };
-  if (data !== undefined) {
+  if (isReady) {
     return (
       <>
         {isLost && (
@@ -71,5 +79,21 @@ export function Panels<Data>({ answer: { data, problem, again }, children }: Pan
         <Skeleton className="h-40 w-full" />
       </div>
     </>
+  );
+}
+
+interface PanelsOfProps<Data> {
+  answer: PanelsProps<Data>["answer"];
+  /** Fetches what draws them. It stands outside of the component. */
+  load: () => Promise<ComponentType<{ data: Data }>>;
+}
+
+/** The same for forms, which weigh more than the page round them: they come while the server is asked. */
+export function PanelsOf<Data>({ answer, load }: PanelsOfProps<Data>) {
+  const { part: Forms, isLost, again } = usePart(load);
+  return (
+    <Panels answer={answer} part={{ isHere: !!Forms, isLost, again }}>
+      {(data) => Forms && <Forms data={data} />}
+    </Panels>
   );
 }

@@ -20,7 +20,7 @@ import { isLastOwner } from "./places";
 import { post } from "./post";
 import { DAY } from "./sample";
 import { appCodeOf, appUri, markOf, recoveryCodesOf } from "./secrets";
-import { checkNewPassword, sendConfirm } from "./sign-in";
+import { checkNewPassword, endBegun, sendConfirm } from "./sign-in";
 
 function askToConfirm(data: Database, person: Person, address: string): void {
   for (const errand of data.errands) {
@@ -187,6 +187,7 @@ export const accountService = served<AccountService>({
     if (phone !== null && !/^\+\d{7,15}$/.test(phone)) {
       throw new Refused({ errors: { phone: "This isn’t a whole number." } });
     }
+    proven(now);
     now.person.phone = phone;
     return undefined;
   },
@@ -281,6 +282,7 @@ export const accountService = served<AccountService>({
     }
     limit.right();
     person.mark = await markOf(checkNewPassword(input.password));
+    endBegun(data, person);
     person.passwordChangedAt = Date.now();
     visit.provenAt = Date.now();
     const others = visitsOf(data, person.id).filter((each) => each !== visit);

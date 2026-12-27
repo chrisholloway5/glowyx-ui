@@ -58,7 +58,7 @@ export default function SamplePage() {
         ))}
       </Sheet>
       <section aria-labelledby="mails" className="mx-auto w-full max-w-5xl px-4 pb-16">
-        <h2 id="mails" className="mb-4 font-bold text-xl">
+        <h2 id="mails" className="wrap-anywhere mb-4 font-bold text-xl">
           All mails
         </h2>
         <Letters />

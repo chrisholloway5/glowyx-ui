@@ -41,6 +41,7 @@
 
 @theme inline {
   --color-brick: var(--brick);
+  --color-brick-light: var(--brick-light);
   --color-stone: var(--stone);
   --color-stone-edge: var(--stone-edge);
   --color-step: var(--step);

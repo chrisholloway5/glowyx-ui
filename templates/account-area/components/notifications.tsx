@@ -3,16 +3,10 @@
 import { inside } from "@/content/site";
 import type { DataOf } from "@/lib/acts";
 import { useFormats } from "@/lib/formats";
-import { Panels } from "./panels";
-import { useAnswer, useChange, useSession } from "./session";
+import { useChange, useSession } from "./session";
 import { SettingsNotifications } from "./settings-notifications/settings-notifications";
 
-export function Notifications() {
-  const answer = useAnswer("notifications");
-  return <Panels answer={answer}>{(data) => <Forms notifications={data} />}</Panels>;
-}
-
-function Forms({ notifications }: { notifications: DataOf<"notifications"> }) {
+export function Notifications({ data }: { data: DataOf<"notifications"> }) {
   const change = useChange();
   const { locale, timeZone } = useFormats();
   const { me } = useSession();
@@ -20,7 +14,7 @@ function Forms({ notifications }: { notifications: DataOf<"notifications"> }) {
     <SettingsNotifications
       locale={locale}
       timeZone={timeZone}
-      notifications={notifications}
+      notifications={data}
       address={me?.email ?? ""}
       addressHref={`${inside.profile.href}#email`}
       // Notes from a browser need a service of their own. See README.md.

@@ -25,7 +25,7 @@ export function Sheet({ page: { title, description }, lead = description, childr
 export function Part({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
     <section aria-labelledby={id} className="border-stone-edge border-t-2 pt-5">
-      <h2 id={id} className="scroll-mt-6 font-bold text-xl">
+      <h2 id={id} className="wrap-anywhere scroll-mt-6 font-bold text-xl">
         {title}
       </h2>
       <div className="mt-2 flex flex-col items-start gap-3 text-pretty leading-7 [&_a]:font-medium [&_a]:underline [&_a]:underline-offset-4 [&_li]:mt-1 [&_ul]:list-disc [&_ul]:ps-5">

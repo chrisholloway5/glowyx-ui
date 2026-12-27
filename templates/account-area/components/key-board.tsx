@@ -31,7 +31,9 @@ export function KeyBoard() {
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-4 py-6 sm:py-10">
       <header className="flex flex-col gap-2">
-        <h1 className="font-extrabold text-3xl tracking-tight sm:text-4xl">{inside.keys.title}</h1>
+        <h1 className="wrap-anywhere font-extrabold text-3xl tracking-tight sm:text-4xl">
+          {inside.keys.title}
+        </h1>
         <p className="min-h-6 text-pretty text-muted-foreground">
           {me ? `What hangs in ${me.place}, and who has the rest.` : "Who has which key."}
         </p>
@@ -98,7 +100,7 @@ function NoKeys() {
   return (
     <div className="flex flex-col items-center gap-4 rounded-xs border-8 border-wood-edge bg-wood px-4 py-10">
       <div className="flex max-w-md flex-col items-center gap-3 rounded-xs bg-paper px-6 py-5 text-center text-ink shadow-sm">
-        <h2 className="font-bold text-xl">The board is still empty</h2>
+        <h2 className="wrap-anywhere font-bold text-xl">The board is still empty</h2>
         <p className="text-pretty">
           {isManager
             ? "Bring in the people first. Then hang up a key for each door that you share."

@@ -5,17 +5,12 @@ import type { DataOf } from "@/lib/acts";
 import { useFormats } from "@/lib/formats";
 import { roles } from "@/lib/rights";
 import { InviteTeam } from "./invite-team/invite-team";
-import { Panels } from "./panels";
-import { useAnswer, useChange, useSession } from "./session";
+import { useChange, useSession } from "./session";
 import { SettingsMembers } from "./settings-members/settings-members";
 import { rolesFor } from "./settings-members/settings-members-rules";
 
-export function Members() {
-  const answer = useAnswer("team");
-  return <Panels answer={answer}>{(data) => <Forms {...data} />}</Panels>;
-}
-
-function Forms({ name, seats, seatPrice, members, invitations, requests }: DataOf<"team">) {
+export function Members({ data }: { data: DataOf<"team"> }) {
+  const { name, seats, seatPrice, members, invitations, requests } = data;
   const change = useChange();
   const { locale, timeZone } = useFormats();
   const { me } = useSession();

@@ -5,24 +5,29 @@ import { useState } from "react";
 import { inside } from "@/content/site";
 import { refresh } from "@/lib/answers";
 import { useGo } from "@/lib/use-go";
+import { usePart } from "@/lib/use-part";
 import { silent, wordsOf } from "@/lib/words";
 import { AtTheDoor, Waiting } from "./at-the-door";
 import { useAnswer, useChange, useSession } from "./session";
-import { TwoStepSetup } from "./two-step-setup/two-step-setup";
+
+const setup = () => import("./two-step-setup/two-step-setup").then((file) => file.TwoStepSetup);
 
 /** Whether there is a second step as the page opens. What is done on it then changes nothing about what it shows. */
 function useAtFirst() {
   const { me, problem, again } = useSession();
   const security = useAnswer("security");
+  const { part: TwoStepSetup, isLost, again: load } = usePart(setup);
   const [first, setFirst] = useState<boolean>();
   const isKnown = me !== undefined && security.data !== undefined;
   if (first === undefined && isKnown) setFirst(security.data?.protection.secondStep !== null);
   return {
     email: me?.email ?? "",
     has: first,
-    problem: problem ?? security.problem,
+    TwoStepSetup,
+    problem: problem ?? security.problem ?? (isLost ? silent : undefined),
     again: () => {
       if (problem) again();
+      if (isLost) load();
       security.again();
     },
   };
@@ -31,10 +36,10 @@ function useAtFirst() {
 const back = { label: "Back to Security", href: inside.security.href };
 
 export function SecondStepSetup() {
-  const { email, has, problem, again } = useAtFirst();
+  const { email, has, TwoStepSetup, problem, again } = useAtFirst();
   const change = useChange();
   const go = useGo();
-  if (has === undefined) {
+  if (has === undefined || !TwoStepSetup) {
     return <Waiting title={inside.secondStepSetup.title} problem={problem} onAgain={again} />;
   }
   if (has) return <TurnOff />;
@@ -107,10 +112,10 @@ function TurnOff() {
 }
 
 export function RecoveryCodes() {
-  const { email, has, problem, again } = useAtFirst();
+  const { email, has, TwoStepSetup, problem, again } = useAtFirst();
   const change = useChange();
   const go = useGo();
-  if (has === undefined) {
+  if (has === undefined || !TwoStepSetup) {
     return <Waiting title={inside.recoveryCodes.title} problem={problem} onAgain={again} />;
   }
   if (!has) {

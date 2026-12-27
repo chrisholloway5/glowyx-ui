@@ -1,7 +1,7 @@
-import { Security } from "@/components/security";
+import { SecurityPage } from "@/components/settings-pages";
 import { pages } from "@/content/site";
 import { metadataOf } from "@/lib/metadata";
 
 export const metadata = metadataOf(pages.security);
 
-export default Security;
+export default SecurityPage;

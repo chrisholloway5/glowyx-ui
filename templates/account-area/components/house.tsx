@@ -1,8 +1,9 @@
 import { cn } from "cn";
 import type { ReactNode } from "react";
 
-/** The wall. Each eighth brick was fired a little longer, or the wall would look printed. */
-export function Bricks() {
+/** The wall. Each eighth brick was fired a little longer, or the wall would look printed. `isNew` was laid later. */
+export function Bricks({ isNew = false }: { isNew?: boolean }) {
+  const name = isNew ? "new-bricks" : "bricks";
   const [w, h] = [64, 22];
   const at = (row: number, column: number) => ({
     x: column * w + (row % 2 ? w / 2 : 0),
@@ -14,10 +15,13 @@ export function Bricks() {
   return (
     <svg
       aria-hidden="true"
-      className="absolute inset-0 -z-10 size-full bg-brick print:hidden forced-colors:hidden"
+      className={cn(
+        "absolute inset-0 -z-10 size-full print:hidden forced-colors:hidden",
+        isNew ? "bg-brick-light" : "bg-brick",
+      )}
     >
       <defs>
-        <pattern id="bricks" width={wide} height={high} patternUnits="userSpaceOnUse">
+        <pattern id={name} width={wide} height={high} patternUnits="userSpaceOnUse">
           <g fill="var(--brick-dark)">
             <rect {...at(0, 1)} />
             <rect {...at(3, 2)} />
@@ -44,7 +48,7 @@ export function Bricks() {
           />
         </pattern>
       </defs>
-      <rect width="100%" height="100%" fill="url(#bricks)" />
+      <rect width="100%" height="100%" fill={`url(#${name})`} />
     </svg>
   );
 }
@@ -94,7 +98,7 @@ interface DoorwayProps {
 /** An open door, with what somebody has to do in it. The section inside loses its own card: the door is one. */
 export function Doorway({ beside, above, isWide, children }: DoorwayProps) {
   return (
-    <div className="relative isolate flex flex-1 flex-col justify-end pt-6 sm:pt-10">
+    <div className="relative isolate flex flex-1 flex-col overflow-x-clip pt-6 sm:pt-10 [@media(min-height:60rem)]:sm:pt-24">
       <Bricks />
       {above}
       <div
@@ -125,6 +129,11 @@ export function Doorway({ beside, above, isWide, children }: DoorwayProps) {
           </div>
         )}
       </div>
+      {/* The street. It takes what is left, so that a door that grows by a line moves nothing above it. */}
+      <div
+        aria-hidden="true"
+        className="min-h-4 flex-1 border-stone-edge border-t-2 bg-step print:hidden"
+      />
     </div>
   );
 }

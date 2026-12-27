@@ -1,5 +1,5 @@
 import { mostPeople, planOf, tax } from "@/content/plans";
-import { addressOf, inside, site } from "@/content/site";
+import { front, inside, site } from "@/content/site";
 import type { BillingService, PlanChoice } from "@/lib/acts";
 import { type Right, rightsOf } from "@/lib/rights";
 import { addressIn, type Present, personIn, present, proven, Refused, wordsIn } from "./common";
@@ -88,7 +88,9 @@ function carryOut(
   place: Place,
   { sum, by }: { sum: Pick<Sum, "after" | "lines" | "dueNow">; by: string },
 ): void {
-  place.plan = sum.after;
+  // Somebody may have come while the bank was thinking.
+  const seats = Math.max(sum.after.seats, place.members.length);
+  place.plan = { ...sum.after, seats };
   if (sum.dueNow > 0) writeBill(place, sum.lines);
   const { coming } = sum.after;
   const plan = planOf(coming?.plan ?? sum.after.plan)?.name ?? "";
@@ -275,7 +277,7 @@ export const billingService = served<BillingService>({
     const here = await present(data, caller);
     may(here, "bills", data);
     proven(here);
-    return { href: addressOf("/sample/card") };
+    return { href: front.sampleCard.href };
   },
 
   saveBillTo: async (data, input, caller) => {

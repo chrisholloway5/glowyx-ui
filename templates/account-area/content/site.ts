@@ -100,6 +100,12 @@ export const front = {
     "All states",
     "Every page in every state that it knows, all mails, and a way to begin the sample anew.",
   ),
+  /** Stands for the page of your payment service that takes a card. It goes too. */
+  sampleCard: page(
+    "/sample/card",
+    "The page of your payment service",
+    "It takes the number of a card on its own site, so that none ever comes through this one.",
+  ),
   privacy: page(
     "/privacy",
     "Privacy",

@@ -117,19 +117,24 @@ export function proven({ visit }: Present): void {
 
 /**
  * Counts wrong tries. After `most` of them it waits, and twice as long after each further one. It says the same
- * for a name that nobody has, or the wait would tell which ones exist.
+ * for a name that nobody has, or the wait would tell which ones exist. A day without a wrong one, and it begins anew.
  */
 export async function counted(data: Database, what: string, most = 5) {
+  const now = Date.now();
+  for (const [key, { at }] of Object.entries(data.tries)) {
+    if (at < now - DAY) delete data.tries[key];
+  }
   const key = await tallyOf(what.toLowerCase());
-  const tries = data.tries[key] ?? { count: 0, until: 0 };
-  data.tries[key] = tries;
-  const wait = Math.ceil((tries.until - Date.now()) / 1000);
+  const tries = data.tries[key] ?? { count: 0, until: 0, at: now };
+  const wait = Math.ceil((tries.until - now) / 1000);
   if (wait > 0) throw new Refused({ retryAfter: wait });
   return {
     wrong: () => {
+      data.tries[key] = tries;
       tries.count += 1;
+      tries.at = now;
       if (tries.count >= most) {
-        tries.until = Date.now() + Math.min(HOUR, 30_000 * 2 ** (tries.count - most));
+        tries.until = now + Math.min(HOUR, 30_000 * 2 ** (tries.count - most));
       }
     },
     right: () => {

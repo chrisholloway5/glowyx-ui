@@ -6,8 +6,7 @@ export interface State {
   href: string;
 }
 
-const to = ({ href }: { href: string }, words: string, hash = "") =>
-  `${href}?pretend=normal+${words}${hash}`;
+const to = ({ href }: { href: string }, words: string) => `${href}?pretend=normal+${words}`;
 
 /** Every page with each of its states. The words are those of pretend.ts. */
 export const states: readonly { title: string; states: readonly State[] }[] = [
@@ -95,7 +94,7 @@ export const states: readonly { title: string; states: readonly State[] }[] = [
       { label: "As it is", href: to(inside.profile, "owner") },
       {
         label: "Another address isn’t confirmed yet",
-        href: to(inside.profile, "owner+address", "#email"),
+        href: to(inside.profile, "owner+address"),
       },
       { label: "Saving fails", href: to(inside.profile, "owner+broken:saveProfile") },
       { label: "The only owner can’t close their account", href: to(inside.closeAccount, "owner") },
@@ -126,7 +125,7 @@ export const states: readonly { title: string; states: readonly State[] }[] = [
     states: [
       { label: "All is paid", href: to(inside.billing, "owner") },
       { label: "A trial", href: to(inside.billing, "owner+trial") },
-      { label: "A payment was refused", href: to(inside.billing, "owner+failed", "#card") },
+      { label: "A payment was refused", href: to(inside.billing, "owner+failed") },
       { label: "The plan ends", href: to(inside.billing, "owner+ending") },
       { label: "Nothing to pay", href: to(inside.billing, "owner+free") },
       { label: "Another plan begins later", href: to(inside.billing, "owner+coming") },

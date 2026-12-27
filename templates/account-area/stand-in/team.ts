@@ -143,6 +143,15 @@ function sendInvitation(data: Database, place: Place, invited: Invited, note = "
   post(data, { kind: "invitation", to: invited.email, errand: invited.id, facts });
 }
 
+/** For whoever hasn't come yet. Nobody is made an owner by a mail: another owner does that once they are in. */
+function guestRoleIn(data: Database, here: Present, value: unknown): string {
+  const role = roleIn(data, here, value);
+  if (role === "owner") {
+    throw new Refused({ message: "Invite them first, and make them an owner once they are in." });
+  }
+  return role;
+}
+
 /** A role that whoever asks may give to others. */
 function roleIn(data: Database, here: Present, value: unknown): string {
   const role = wordsIn(value, 40);
@@ -177,6 +186,11 @@ export const teamService = served<TeamService>({
     if (isNeeded && before !== place) {
       throw new Refused({
         message: `You are the only owner of ${before.name}. Make somebody else an owner there first.`,
+      });
+    }
+    if (before !== place && before.members.length === 1 && before.plan.status !== "free") {
+      throw new Refused({
+        message: `${before.name} still has a plan that is paid. End it before you leave.`,
       });
     }
     moveIn(data, place, person.id, invited);
@@ -314,7 +328,7 @@ export const teamService = served<TeamService>({
     const here = await present(data, caller);
     may(here, "manage", data);
     const { place, person } = here;
-    const role = roleIn(data, here, input.role);
+    const role = guestRoleIn(data, here, input.role);
     if (isRaised("", role, roles)) proven(here);
     const note = wordsIn(input.note, 500);
     const addresses = Array.isArray(input.addresses) ? input.addresses.slice(0, 100) : [];
@@ -371,7 +385,7 @@ export const teamService = served<TeamService>({
       place.asking = place.asking.filter((each) => each !== asking);
       return null;
     }
-    const role = roleIn(data, here, input.role);
+    const role = guestRoleIn(data, here, input.role);
     if (isRaised("", role, roles)) proven(here);
     if (isFull(place)) throw new Refused({ message: "There is no more room in this plan." });
     place.asking = place.asking.filter((each) => each !== asking);

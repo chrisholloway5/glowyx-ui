@@ -1,7 +1,7 @@
-import { ChangePlan } from "@/components/change-plan";
+import { PlanPage } from "@/components/settings-pages";
 import { pages } from "@/content/site";
 import { metadataOf } from "@/lib/metadata";
 
 export const metadata = metadataOf(pages.plan);
 
-export default ChangePlan;
+export default PlanPage;

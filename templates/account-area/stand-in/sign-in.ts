@@ -114,6 +114,22 @@ function sendCode(data: Database, person: Person, errand: Errand): void {
   });
 }
 
+/** Whether an owner has paused somebody. It is said only to whoever knows the password. */
+function checkWayIn(data: Database, person: Person): void {
+  if (placeOf(data, person.id)?.belonging.status !== "active") {
+    throw new Refused({ message: "Your way in is paused. Ask an owner of your place." });
+  }
+}
+
+/** After a new password nobody finishes what was begun with the old one. */
+export function endBegun(data: Database, person: Person): void {
+  for (const errand of data.errands) {
+    if (errand.person !== person.id) continue;
+    if (errand.kind === "sign-in") errand.isUsed = true;
+    if (errand.kind === "password" && !errand.isUsed) errand.isReplaced = true;
+  }
+}
+
 /** A password that is too short, or that everybody would try first. */
 export function checkNewPassword(password: unknown, field = "password"): string {
   if (typeof password !== "string" || [...password].length < passwordLength) {
@@ -239,17 +255,20 @@ export const signInService = served<SignInService>({
   signIn: async (data, input, caller) => {
     const username = wordsIn(input.username);
     const limit = await counted(data, `password ${username} ${caller.address}`);
+    // One password for a thousand names, and one name from a thousand computers.
+    const others = [
+      await counted(data, `passwords from ${caller.address}`, 40),
+      await counted(data, `password of ${username}`, 100),
+    ];
     const person = personAt(data, username);
     // Also for a name that nobody has, so that both take as long.
     const mark = await markOf(typeof input.password === "string" ? input.password : "");
     if (!person || person.mark !== mark) {
-      limit.wrong();
+      for (const each of [limit, ...others]) each.wrong();
       throw new Refused({});
     }
     limit.right();
-    if (placeOf(data, person.id)?.belonging.status !== "active") {
-      throw new Refused({ message: "Your way in is paused. Ask an owner of your place." });
-    }
+    checkWayIn(data, person);
     return goOn(data, caller, person, username, input.remember === true, goOnTo(input.next));
   },
 
@@ -410,6 +429,7 @@ export const signInService = served<SignInService>({
     person.mark = await markOf(checkNewPassword(input.password));
     person.passwordChangedAt = Date.now();
     errand.isUsed = true;
+    endBegun(data, person);
     caller.setCookie("link-password", null);
     if (input.signOutOthers !== false) {
       for (const visit of data.visits) if (visit.person === person.id) visit.isEnded = true;
@@ -525,6 +545,7 @@ export const signInService = served<SignInService>({
         throw new Refused({ errors: { password: "That isn’t your password." } });
       }
       limit.right();
+      checkWayIn(data, person);
       if (person.app !== null && !(await knownIn(caller)).includes(person.id)) {
         visit.isHalfway = true;
         return { asksCode: true as const };

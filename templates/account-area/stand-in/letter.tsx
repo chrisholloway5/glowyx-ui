@@ -21,6 +21,7 @@ export function LetterView({ mail }: { mail: Mail }) {
   return (
     <iframe
       title={shown.subject}
+      loading="lazy"
       srcDoc={shown.html.replace("<head>", '<head><base target="_top">')}
       sandbox="allow-top-navigation-by-user-activation"
       className="h-120 w-full border border-border bg-white"

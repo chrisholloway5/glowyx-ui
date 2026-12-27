@@ -153,8 +153,8 @@ export interface Database {
   visits: Visit[];
   errands: Errand[];
   places: Place[];
-  /** Wrong tries by what they were for: how many, and until when it waits. */
-  tries: Record<string, { count: number; until: number }>;
+  /** Wrong tries by what they were for: how many, when the last one was, and until when it waits. */
+  tries: Record<string, { count: number; at: number; until: number }>;
   /** The newest first, each without its secret. */
   post: Mail[];
   pretending: Pretending;

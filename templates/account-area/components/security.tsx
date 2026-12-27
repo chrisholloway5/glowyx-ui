@@ -4,18 +4,13 @@ import { passwordLength } from "@/content/site";
 import type { DataOf } from "@/lib/acts";
 import { ask } from "@/lib/ask";
 import { useFormats } from "@/lib/formats";
-import { Panels } from "./panels";
-import { useAnswer, useChange, useSession } from "./session";
+import { useChange, useSession } from "./session";
 import { SettingsPassword } from "./settings-password/settings-password";
 import { SettingsSecurity } from "./settings-security/settings-security";
 import { SettingsSessions } from "./settings-sessions/settings-sessions";
 
-export function Security() {
-  const answer = useAnswer("security");
-  return <Panels answer={answer}>{(data) => <Forms {...data} />}</Panels>;
-}
-
-function Forms({ protection, events, sessions, passwordChangedAt }: DataOf<"security">) {
+export function Security({ data }: { data: DataOf<"security"> }) {
+  const { protection, events, sessions, passwordChangedAt } = data;
   const change = useChange();
   const { locale, timeZone } = useFormats();
   const { me } = useSession();
