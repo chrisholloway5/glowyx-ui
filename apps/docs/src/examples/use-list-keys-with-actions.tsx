@@ -53,7 +53,8 @@ export default function UseListKeysWithActions() {
             <tr
               key={task.id}
               {...list.rowProps(task.id)}
-              className="border-border border-b aria-selected:bg-muted aria-selected:font-semibold"
+              // The letters act on this row from anywhere, so it has to be seen without the focus.
+              className="border-border border-b aria-selected:bg-muted aria-selected:font-semibold data-current:outline-1 data-current:outline-ring data-current:-outline-offset-1"
             >
               <td {...list.cellProps(task.id, "state")} className={`${CELL} w-10`}>
                 {done.includes(task.id) ? (

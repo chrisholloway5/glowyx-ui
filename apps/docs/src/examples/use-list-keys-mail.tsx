@@ -27,7 +27,10 @@ export default function UseListKeysMail() {
       {
         key: "e",
         label: "Archive",
-        run: (ids) => setRows((before) => before.filter((row) => !ids.includes(row.id))),
+        run: (ids) => {
+          setRows((before) => before.filter((row) => !ids.includes(row.id)));
+          setSelected((before) => before.filter((id) => !ids.includes(id)));
+        },
       },
     ],
     selected,
