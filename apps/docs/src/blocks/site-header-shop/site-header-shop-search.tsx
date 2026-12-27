@@ -12,6 +12,7 @@ import {
   useAsyncOptions,
 } from "glowyx-ui";
 import { SearchIcon } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import {
   labels as ourLabels,
   type Suggest,
@@ -45,7 +46,12 @@ export function ShopSearch({
 }: ShopSearchProps) {
   const labels = { ...ourLabels, ...ownLabels };
   const { items, status, query, setQuery, onOpenChange } = useAsyncOptions<SuggestionGroup>({
-    load: async (request) => ({ items: await suggest(request) }),
+    load: async (request) => {
+      const items = await suggest(request);
+      // A server in trouble may answer with a message in place of a list. That counts as no answer.
+      if (!Array.isArray(items)) throw new TypeError("The suggestions are not a list");
+      return { items };
+    },
     minLength: FROM,
     delay: 150,
   });
@@ -67,15 +73,32 @@ export function ShopSearch({
         ]
       : [];
 
+  // The header has one for a phone and one for a wide window. When a phone is turned to its side, the
+  // list of the one that goes must not stay behind.
+  const [open, setOpen] = useState(false);
+  const place = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const look = () => {
+      if (place.current?.getClientRects().length === 0) setOpen(false);
+    };
+    window.addEventListener("resize", look);
+    return () => window.removeEventListener("resize", look);
+  }, [open]);
+
   return (
-    <search className={cn("min-w-0", className)}>
+    <search ref={place} className={cn("min-w-0", className)}>
       <form action={action}>
         <Autocomplete
           items={groups}
           filter={null}
           value={query}
           onValueChange={setQuery}
-          onOpenChange={onOpenChange}
+          open={open}
+          onOpenChange={(next) => {
+            setOpen(next);
+            onOpenChange(next);
+          }}
           itemToStringValue={(item: Suggestion) => item.label}
         >
           <AutocompleteInput
