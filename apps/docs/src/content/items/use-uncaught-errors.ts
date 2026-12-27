@@ -5,8 +5,7 @@ import type { PropDocs } from "../types.ts";
 const options: PropDocs<UseUncaughtErrorsOptions> = {
   ignore: {
     type: "readonly (string | RegExp)[]",
-    description:
-      "Leaves out what has one of these in its message or in the address of its script.",
+    description: "Leaves out what has one of these in its message or in the address of its script.",
   },
   limit: {
     type: "number",
