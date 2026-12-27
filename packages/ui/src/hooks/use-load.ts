@@ -200,8 +200,6 @@ export function useLoad<T>(
     const { load, tries, freshFor } = latest.current;
     const fresh = entry.state.status === "success" && Date.now() - entry.at < freshFor;
     if (!entry.run && !fresh) start(key, load, tries);
-    // It was there before this part listened for it.
-    else put(key, entry, entry.state);
     return release;
   }, [key]);
 
