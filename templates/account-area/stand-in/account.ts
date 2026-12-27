@@ -19,7 +19,7 @@ import { served } from "./one-by-one";
 import { isLastOwner } from "./places";
 import { post } from "./post";
 import { DAY } from "./sample";
-import { appCodeOf, appUri, markOf, recoveryCodesOf } from "./secrets";
+import { appStepOf, appUri, markOf, recoveryCodesOf } from "./secrets";
 import { checkNewPassword, endBegun, sendConfirm } from "./sign-in";
 
 function askToConfirm(data: Database, person: Person, address: string): void {
@@ -274,15 +274,13 @@ export const accountService = served<AccountService>({
     if (person.app !== null) throw new Refused({ message: "You have a second step already." });
     const limit = await counted(data, `prove ${person.id}`);
     const typed = wordsIn(input.code, 20).replace(/\s/g, "");
-    const at = Date.now();
-    const shown = await Promise.all(
-      [0, -30_000, 30_000].map((by) => appCodeOf(person.id, person.apps + 1, at + by)),
-    );
-    if (!shown.includes(typed)) {
+    const step = await appStepOf(person.id, person.apps + 1, typed);
+    if (step === null) {
       limit.wrong();
       throw new Refused({ message: "That code isn’t right. Take the one that the app shows now." });
     }
     limit.right();
+    person.appStep = step;
     person.apps += 1;
     person.app = person.apps;
     person.codes = { batch: (person.codes?.batch ?? 0) + 1, used: [] };

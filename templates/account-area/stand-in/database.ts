@@ -24,6 +24,8 @@ export interface Person {
   app: number | null;
   /** How many keys they have ever had, so that an old phone is worth nothing after a new one. */
   apps: number;
+  /** The last code of an app that was used, by the number that secrets.ts gives it. */
+  appStep: number;
   /** Another number with each new set of recovery codes, and which of the ten are used. */
   codes: { batch: number; used: number[] } | null;
   events: SecurityEvent[];

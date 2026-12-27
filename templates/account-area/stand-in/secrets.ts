@@ -89,9 +89,25 @@ export async function appUri(person: string, batch: number, account: string, iss
   return `otpauth://totp/${name}:${encodeURIComponent(account)}?secret=${base32}&issuer=${name}`;
 }
 
+/** For so long an app shows one code, in milliseconds. */
+const STEP = 30_000;
+
 /** What the app shows at a moment: a true one, by RFC 6238, so an app that has read the QR code agrees. */
 export async function appCodeOf(person: string, batch: number, at: number): Promise<string> {
   const message = new Uint8Array(8);
-  new DataView(message.buffer).setUint32(4, Math.floor(at / 30_000));
+  new DataView(message.buffer).setUint32(4, Math.floor(at / STEP));
   return digitsOf(await sign("SHA-1", await appKey(person, batch), message));
+}
+
+/**
+ * Which of the codes of an app was typed, counted from 1970, or `null` for none of them. A clock that is a little
+ * behind or ahead counts as well. Keep the number, and take none that isn't higher: whoever has looked over a shoulder
+ * could else use the same code for another minute.
+ */
+export async function appStepOf(person: string, batch: number, typed: string) {
+  const now = Date.now();
+  for (const at of [now, now - STEP, now + STEP]) {
+    if ((await appCodeOf(person, batch, at)) === typed) return Math.floor(at / STEP);
+  }
+  return null;
 }

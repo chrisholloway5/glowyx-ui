@@ -230,6 +230,15 @@ export function serverTests(): void {
       href: `${inside.security.href}#devices`,
     });
     expect((await odile.get<Me>("me")).name).toBe("Odile Varnham");
+    // Whoever has looked over their shoulder comes too late with it, and so does everybody else.
+    const thief = new Visitor("203.0.113.43");
+    await thief.get("signIn", signingIn(`odile@${at}`));
+    for (const way of ["app", "recovery"]) {
+      expect((await thief.refused("checkCode", { way, code, remember: false })).ok).toBe(false);
+    }
+    expect((await odile.refused("prove", { method: "code", value: code })).message).toContain(
+      "used already",
+    );
 
     await odile.get("prove", { method: "password", value: password });
     const { codes } = await odile.get<{ codes: string[] }>("makeRecoveryCodes");

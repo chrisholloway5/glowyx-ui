@@ -31,7 +31,7 @@ import { served } from "./one-by-one";
 import { isFull, newPlace } from "./places";
 import { post } from "./post";
 import { DAY, MINUTE } from "./sample";
-import { appCodeOf, codeOf, markOf, recoveryCodesOf, secretOf } from "./secrets";
+import { appStepOf, codeOf, markOf, recoveryCodesOf, secretOf } from "./secrets";
 
 const over = "That was wrong too often, or took too long. Go back and sign in once more.";
 const CODE = 10 * MINUTE;
@@ -145,15 +145,22 @@ export function checkNewPassword(password: unknown, field = "password"): string 
   return password;
 }
 
+/** Each code of an app works once. It isn't counted as a wrong one: somebody may only have been too quick. */
+function spend(person: Person, step: number): void {
+  if (step <= person.appStep) {
+    const message = "This code was used already. Wait until your app shows the next one.";
+    throw new Refused({ message, errors: { code: message } });
+  }
+  person.appStep = step;
+}
+
 async function isRightCode(data: Database, person: Person, way: string, typed: string) {
   const code = typed.replace(/[\s-]/g, "").toLowerCase();
   if (way === "app" && person.app !== null) {
-    const now = Date.now();
-    // A clock that is a little behind counts as well.
-    for (const at of [now, now - 30_000, now + 30_000]) {
-      if ((await appCodeOf(person.id, person.app, at)) === code) return true;
-    }
-    return false;
+    const step = await appStepOf(person.id, person.app, code);
+    if (step === null) return false;
+    spend(person, step);
+    return true;
   }
   if (way !== "recovery" || !person.codes) return false;
   const all = await recoveryCodesOf(person.id, person.codes.batch);
@@ -612,6 +619,7 @@ export function newPerson(data: Database, name: string, email: string, mark: str
     passwordChangedAt: null,
     app: null,
     apps: 0,
+    appStep: 0,
     codes: null,
     events: [],
     appearance: null,

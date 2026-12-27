@@ -58,6 +58,7 @@ const personOf = (mark: string, now: number, [id, name]: Row): Person => ({
   passwordChangedAt: now - 200 * DAY,
   app: id === "odile" ? 1 : null,
   apps: id === "odile" ? 1 : 0,
+  appStep: 0,
   codes: id === "odile" ? { batch: 1, used: [0, 1] } : null,
   events: [],
   appearance: null,
