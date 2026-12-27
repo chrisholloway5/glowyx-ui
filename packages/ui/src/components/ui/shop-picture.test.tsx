@@ -1,9 +1,22 @@
 import { PassThrough } from "node:stream";
 import { text } from "node:stream/consumers";
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
+import { type ComponentType, useEffect, useState } from "react";
+import { hydrateRoot } from "react-dom/client";
 import { renderToPipeableStream } from "react-dom/server";
-import { describe, expect, it } from "vitest";
-import { ShopPicture } from "./shop-picture.js";
+import { describe, expect, it, vi } from "vitest";
+import { ShopPicture, type ShopPictureProps } from "./shop-picture.js";
+
+/** As sections do that ask the browser something. */
+function Shelf({ Picture }: { Picture: ComponentType<ShopPictureProps> }) {
+  const [place, setPlace] = useState("server");
+  useEffect(() => setPlace("browser"), []);
+  return (
+    <div data-place={place}>
+      <Picture picture={{ good: "bowl", alt: "A bowl" }} className="rounded-lg" />
+    </div>
+  );
+}
 
 describe("ShopPicture", () => {
   // First, since the drawings are only fetched once.
@@ -105,5 +118,28 @@ describe("ShopPicture", () => {
     });
     expect(html.match(/data-good="coat"/g)).toHaveLength(40);
     expect(html).not.toMatch(/<script|<div hidden/);
+  });
+
+  it("keeps the server's drawing where the part around it is drawn again at once", async () => {
+    const container = document.createElement("div");
+    container.innerHTML = await new Promise<string>((done) => {
+      const { pipe } = renderToPipeableStream(<Shelf Picture={ShopPicture} />, {
+        onAllReady: () => done(text(pipe(new PassThrough()))),
+      });
+    });
+    const drawing = container.querySelector("[data-good=bowl]");
+    expect(drawing).toBeTruthy();
+    // In the browser nothing is fetched yet.
+    vi.resetModules();
+    const { ShopPicture: InBrowser } = await import("./shop-picture.js");
+    const onRecoverableError = vi.fn();
+    const root = await act(async () =>
+      hydrateRoot(container, <Shelf Picture={InBrowser} />, { onRecoverableError }),
+    );
+    expect(container.querySelector("[data-place=browser]")).toBeTruthy();
+    await act(() => import("./sample-goods.js"));
+    expect(container.querySelector("[data-good=bowl]")).toBe(drawing);
+    expect(onRecoverableError).not.toHaveBeenCalled();
+    act(() => root.unmount());
   });
 });
