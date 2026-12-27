@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   asciiDigits,
   compareDecimals,
@@ -131,6 +131,22 @@ describe("parseDecimal", () => {
 });
 
 describe("formatDecimal", () => {
+  it("makes one formatter for a long column of numbers", () => {
+    const made = vi.spyOn(Intl, "NumberFormat");
+    const texts = Array.from({ length: 300 }, (_, at) =>
+      formatDecimal(`${at}.5`, { locale: "sv-SE" }),
+    );
+    expect(texts.slice(0, 2)).toEqual(["0,5", "1,5"]);
+    expect(made).toHaveBeenCalledTimes(1);
+    // Other languages and digits get their own, also when there are very many.
+    for (let digits = 0; digits < 101; digits++) {
+      formatDecimal("1", { locale: "de", minimumFractionDigits: digits });
+    }
+    expect(formatDecimal("1.5", { locale: "en" })).toBe("1.5");
+    expect(formatDecimal("1.5", { locale: "sv-SE" })).toBe("1,5");
+    made.mockRestore();
+  });
+
   it("keeps every digit", () => {
     expect(formatDecimal("12345678901234567890.123456", { locale: "en-US" })).toBe(
       "12,345,678,901,234,567,890.123456",

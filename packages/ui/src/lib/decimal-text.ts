@@ -85,6 +85,21 @@ export function roundDecimal(value: string, digits: number): string {
   });
 }
 
+const formatters = new Map<string, Intl.NumberFormat>();
+
+/** Making a formatter takes far longer than using it, and who copies a sheet asks for a million numbers. */
+function formatterOf(locale: Intl.LocalesArgument | undefined, format: Intl.NumberFormatOptions) {
+  const key = `${locale} ${JSON.stringify(format)}`;
+  let formatter = formatters.get(key);
+  if (!formatter) {
+    formatter = new Intl.NumberFormat(locale, format);
+    // A server goes on for weeks, with all the languages of its visitors.
+    if (formatters.size > 99) formatters.clear();
+    formatters.set(key, formatter);
+  }
+  return formatter;
+}
+
 /**
  * Writes a decimal such as "1234.50" the way a locale does, without going through a float. "" when
  * `value` isn't one. Without `maximumFractionDigits` all its digits are shown, up to the 100 after
@@ -103,7 +118,7 @@ export function formatDecimal(value: string, options: FormatDecimalOptions = {})
   const fraction = parts.fraction.slice(0, 100);
   let own = fraction.length;
   if (currency) {
-    const usual = new Intl.NumberFormat("en", format).resolvedOptions().maximumFractionDigits ?? 2;
+    const usual = formatterOf("en", format).resolvedOptions().maximumFractionDigits ?? 2;
     const needed = fraction.replace(/0+$/, "").length;
     // Nobody writes one digit of money: 12.5 forints are 12.50.
     own = needed > usual ? Math.max(needed, 2) : usual;
@@ -117,12 +132,12 @@ export function formatDecimal(value: string, options: FormatDecimalOptions = {})
   );
   // Rounded here, or Intl would write "-0.00" for a small negative amount.
   const exact = roundDecimal(value, most) as `${number}`;
-  return new Intl.NumberFormat(locale, format).format(exact as unknown as number);
+  return formatterOf(locale, format).format(exact as unknown as number);
 }
 
 // The Arabic decimal sign is what a point is on another keyboard.
 const pointOf = (locale: Intl.LocalesArgument | undefined) =>
-  new Intl.NumberFormat(locale)
+  formatterOf(locale, {})
     .formatToParts(1.5)
     .find(({ type }) => type === "decimal")
     ?.value.replace("٫", ".") ?? ".";
