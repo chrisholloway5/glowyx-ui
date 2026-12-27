@@ -171,6 +171,8 @@ import buttonItem from "../content/items/button.ts";
 import buttonGroupItem from "../content/items/button-group.ts";
 import buttonVariantsItem from "../content/items/button-variants.ts";
 import buyBoxItem from "../content/items/buy-box.ts";
+import buyingGroupItem from "../content/items/buying-group.ts";
+import buyingGroupWordsItem from "../content/items/buying-group-words.ts";
 import calendarItem from "../content/items/calendar.ts";
 import calendarControlItem from "../content/items/calendar-control.ts";
 import calendarHeatmapItem from "../content/items/calendar-heatmap.ts";
@@ -317,6 +319,9 @@ import connectionNoticeItem from "../content/items/connection-notice.ts";
 import consentRecordItem from "../content/items/consent-record.ts";
 import contactBookingItem from "../content/items/contact-booking.ts";
 import contactDetailsItem from "../content/items/contact-details.ts";
+import contactLogItem from "../content/items/contact-log.ts";
+import contactLogKindsItem from "../content/items/contact-log-kinds.ts";
+import contactLogNextItem from "../content/items/contact-log-next.ts";
 import contactMapItem from "../content/items/contact-map.ts";
 import contactProjectItem from "../content/items/contact-project.ts";
 import contactSplitItem from "../content/items/contact-split.ts";
@@ -354,6 +359,7 @@ import ctaLightItem from "../content/items/cta-light.ts";
 import currencyDigitsItem from "../content/items/currency-digits.ts";
 import currencyInputItem from "../content/items/currency-input.ts";
 import curtainRevealItem from "../content/items/curtain-reveal.ts";
+import customerCardItem from "../content/items/customer-card.ts";
 import cvPageItem from "../content/items/cv-page.ts";
 import dashboardFilterBarItem from "../content/items/dashboard-filter-bar.ts";
 import dashboardMathItem from "../content/items/dashboard-math.ts";
@@ -554,6 +560,7 @@ import feedItem from "../content/items/feed.ts";
 import feedXmlItem from "../content/items/feed-xml.ts";
 import feedbackPromptItem from "../content/items/feedback-prompt.ts";
 import fieldItem from "../content/items/field.ts";
+import fieldHistoryItem from "../content/items/field-history.ts";
 import fieldInUseItem from "../content/items/field-in-use.ts";
 import fieldInUseHoldItem from "../content/items/field-in-use-hold.ts";
 import fieldStylesItem from "../content/items/field-styles.ts";
@@ -1632,6 +1639,7 @@ import ratingSummaryItem from "../content/items/rating-summary.ts";
 import reactionsItem from "../content/items/reactions.ts";
 import readSpamTrapItem from "../content/items/read-spam-trap.ts";
 import reasoningItem from "../content/items/reasoning.ts";
+import recentRecordsItem from "../content/items/recent-records.ts";
 import recipientsFieldItem from "../content/items/recipients-field.ts";
 import recipientsFieldChipsItem from "../content/items/recipients-field-chips.ts";
 import recipientsFieldLineItem from "../content/items/recipients-field-line.ts";
@@ -1872,6 +1880,10 @@ import spotlightCardItem from "../content/items/spotlight-card.ts";
 import springItem from "../content/items/spring.ts";
 import stackItem from "../content/items/stack.ts";
 import stackedBarChartItem from "../content/items/stacked-bar-chart.ts";
+import stagePathItem from "../content/items/stage-path.ts";
+import stagePathMenuItem from "../content/items/stage-path-menu.ts";
+import stagePathQuestionItem from "../content/items/stage-path-question.ts";
+import stagePathStatusItem from "../content/items/stage-path-status.ts";
 import stampTextItem from "../content/items/stamp-text.ts";
 import statItem from "../content/items/stat.ts";
 import statFigureItem from "../content/items/stat-figure.ts";
@@ -2325,6 +2337,7 @@ export const items = listOf(
   comboboxItem,
   companyLookupItem,
   conditionalFieldsItem,
+  contactLogItem,
   copyButtonItem,
   copyFieldItem,
   countrySelectItem,
@@ -2465,6 +2478,7 @@ export const items = listOf(
   avatarGroupItem,
   badgeItem,
   barcodeItem,
+  buyingGroupItem,
   cardItem,
   changedSinceVisitItem,
   codeBlockItem,
@@ -2472,6 +2486,7 @@ export const items = listOf(
   commentItem,
   configMatrixItem,
   contactDetailsItem,
+  customerCardItem,
   objectDiffItem,
   dataGridItem,
   dataGridClipboardItem,
@@ -2494,6 +2509,7 @@ export const items = listOf(
   errorIllustrationsItem,
   escalationPolicyItem,
   feedItem,
+  fieldHistoryItem,
   fileItemItem,
   fileTypeIconItem,
   iconTileItem,
@@ -2526,6 +2542,7 @@ export const items = listOf(
   showMoreItem,
   sortableListItem,
   sortableTreeItem,
+  stagePathItem,
   statItem,
   statusItem,
   successIllustrationsItem,
@@ -2603,6 +2620,7 @@ export const items = listOf(
   paginationItem,
   previousNextItem,
   pullToRefreshItem,
+  recentRecordsItem,
   routeAnnouncerItem,
   scrollProgressItem,
   shortcutsHelpItem,
@@ -4034,6 +4052,7 @@ export const items = listOf(
   bumpChartPathsItem,
   bumpChartRanksItem,
   buttonVariantsItem,
+  buyingGroupWordsItem,
   calendarControlItem,
   calendarHeatmapDaysItem,
   calendarHeatmapGridItem,
@@ -4104,6 +4123,8 @@ export const items = listOf(
   completeMarkdownItem,
   configMatrixRowItem,
   consentRecordItem,
+  contactLogKindsItem,
+  contactLogNextItem,
   contrastCheckItem,
   controlChartSignalsItem,
   conversationKeeperItem,
@@ -4485,6 +4506,9 @@ export const items = listOf(
   sphereItem,
   splitInputMathItem,
   springItem,
+  stagePathMenuItem,
+  stagePathQuestionItem,
+  stagePathStatusItem,
   stampTextItem,
   statFigureItem,
   stateIconItem,

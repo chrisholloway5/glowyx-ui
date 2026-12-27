@@ -220,6 +220,18 @@
       ]
     },
     {
+      "name": "contact-log",
+      "type": "registry:ui",
+      "title": "Contact Log",
+      "description": "Writes down a call, visit or mail in seconds: with whom, the outcome, what is next.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/contact-log.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "copy-button",
       "type": "registry:ui",
       "title": "Copy Button",
@@ -1903,6 +1915,18 @@
       ]
     },
     {
+      "name": "buying-group",
+      "type": "registry:ui",
+      "title": "Buying Group",
+      "description": "The people at a customer who decide together, for or against, and who is missing.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/buying-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
@@ -1982,6 +2006,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/contact-details.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "customer-card",
+      "type": "registry:ui",
+      "title": "Customer Card",
+      "description": "Who is writing or calling: plan, orders, open cases and notes, beside the chat.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/customer-card.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2249,6 +2285,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/feed.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "field-history",
+      "type": "registry:ui",
+      "title": "Field History",
+      "description": "Every value one field has had, with who changed it, when and why.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/field-history.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2633,6 +2681,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/sortable-tree.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stage-path",
+      "type": "registry:ui",
+      "title": "Stage Path",
+      "description": "The stages of a sale or case in one row, with what is needed before the next.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/stage-path.tsx",
           "type": "registry:ui"
         }
       ]
@@ -3561,6 +3621,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/pull-to-refresh.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "recent-records",
+      "type": "registry:ui",
+      "title": "Recent Records",
+      "description": "The records one had open last, with the pinned ones on top and a search.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/recent-records.tsx",
           "type": "registry:ui"
         }
       ]
@@ -25168,6 +25240,18 @@
       ]
     },
     {
+      "name": "buying-group-words",
+      "type": "registry:lib",
+      "title": "Buying Group Words",
+      "description": "The English words of Buying Group.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/buying-group-words.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "calendar-control",
       "type": "registry:component",
       "title": "Calendar Control",
@@ -26003,6 +26087,30 @@
       "files": [
         {
           "path": "packages/ui/src/lib/consent-record.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "contact-log-kinds",
+      "type": "registry:lib",
+      "title": "Contact Log Kinds",
+      "description": "The kind of a contact in a Contact Log, as radios.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/contact-log-kinds.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "contact-log-next",
+      "type": "registry:lib",
+      "title": "Contact Log Next",
+      "description": "The next step of a Contact Log: what, when and who.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/contact-log-next.tsx",
           "type": "registry:lib"
         }
       ]
@@ -30563,6 +30671,42 @@
       "files": [
         {
           "path": "packages/ui/src/lib/spring.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "stage-path-menu",
+      "type": "registry:lib",
+      "title": "Stage Path Menu",
+      "description": "All stages of a Stage Path in a menu, for where there is little room.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/stage-path-menu.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "stage-path-question",
+      "type": "registry:lib",
+      "title": "Stage Path Question",
+      "description": "What a Stage Path asks before it moves or ends.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/stage-path-question.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "stage-path-status",
+      "type": "registry:lib",
+      "title": "Stage Path Status",
+      "description": "How a Stage Path ended, and how long it has been in its stage.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/stage-path-status.tsx",
           "type": "registry:lib"
         }
       ]

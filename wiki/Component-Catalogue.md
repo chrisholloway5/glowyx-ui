@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->727 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->173 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->733 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->173 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->7,085 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -10,11 +10,11 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 <!-- sync:contents -->
 
-[Forms and inputs](#forms-and-inputs) (100) ·
+[Forms and inputs](#forms-and-inputs) (101) ·
 [Dates and times](#dates-and-times) (46) ·
-[Data display](#data-display) (85) ·
+[Data display](#data-display) (89) ·
 [Media](#media) (36) ·
-[Navigation](#navigation) (45) ·
+[Navigation](#navigation) (46) ·
 [Layout](#layout) (23) ·
 [Overlays](#overlays) (30) ·
 [Feedback](#feedback) (52) ·
@@ -60,6 +60,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Combobox](https://glowyx-ui.com/docs/components/combobox/) | A select you can type in to filter the options. |
 | [Company Lookup](https://glowyx-ui.com/docs/components/company-lookup/) | Finds a firm in a register and fills in its legal name, address and state. |
 | [Conditional Fields](https://glowyx-ui.com/docs/components/conditional-fields/) | Shows further questions when an answer asks for them, and forgets them otherwise. |
+| [Contact Log](https://glowyx-ui.com/docs/components/contact-log/) | Writes down a call, visit or mail in seconds: with whom, the outcome, what is next. |
 | [Copy Button](https://glowyx-ui.com/docs/components/copy-button/) | Copies text to the clipboard and says that it did. |
 | [Copy Field](https://glowyx-ui.com/docs/components/copy-field/) | Shows a link, a key or a command to take away, with a button that copies it. |
 | [Country Select](https://glowyx-ui.com/docs/components/country-select/) | Picks a country by name in any language, by code or by an older name. |
@@ -210,6 +211,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Avatar Group](https://glowyx-ui.com/docs/components/avatar-group/) | The first few avatars of a group, a number for the rest, and a list of everybody. |
 | [Badge](https://glowyx-ui.com/docs/components/badge/) | A short label for a status, a count or a category. It stays on one line. |
 | [Barcode](https://glowyx-ui.com/docs/components/barcode/) | Draws a barcode for a product, a parcel or a ticket, with its check digit. |
+| [Buying Group](https://glowyx-ui.com/docs/components/buying-group/) | The people at a customer who decide together, for or against, and who is missing. |
 | [Card](https://glowyx-ui.com/docs/components/card/) | A surface for grouping related content, with header, title, description, action, content and footer parts. |
 | [Changed Since Last Visit](https://glowyx-ui.com/docs/components/changed-since-visit/) | Marks what is new on a page since you last saw it, and leads from change to change. |
 | [Code Block](https://glowyx-ui.com/docs/components/code-block/) | Shows code with colours, line numbers, marked lines and a copy button. |
@@ -217,6 +219,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Comment](https://glowyx-ui.com/docs/components/comment/) | One comment or a thread of them, with replies, editing and a box to answer. |
 | [Configuration Matrix](https://glowyx-ui.com/docs/components/config-matrix/) | The same settings in several places side by side, with what differs and what is missing. |
 | [Contact Details](https://glowyx-ui.com/docs/components/contact-details/) | Phone, email, address and hours as facts people can press, copy and read. |
+| [Customer Card](https://glowyx-ui.com/docs/components/customer-card/) | Who is writing or calling: plan, orders, open cases and notes, beside the chat. |
 | [Data Diff](https://glowyx-ui.com/docs/components/object-diff/) | What changed between two records or settings, path by path, with old and new value. |
 | [Data Grid](https://glowyx-ui.com/docs/components/data-grid/) | A sheet of cells to move through and fill in with the keyboard, as a spreadsheet. |
 | [Data Grid Clipboard](https://glowyx-ui.com/docs/components/data-grid-clipboard/) | Copy, cut, paste and fill for a data grid, to and from spreadsheets. |
@@ -239,6 +242,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Error Illustrations](https://glowyx-ui.com/docs/components/error-illustrations/) | Pictures for pages not found, broken, offline, closed or forbidden. |
 | [Escalation Policy](https://glowyx-ui.com/docs/components/escalation-policy/) | Who is told after how many minutes when nobody answers, and where it stands now. |
 | [Feed](https://glowyx-ui.com/docs/components/feed/) | A stream of posts or news that grows as people read, with a notice of new ones. |
+| [Field History](https://glowyx-ui.com/docs/components/field-history/) | Every value one field has had, with who changed it, when and why. |
 | [File Item](https://glowyx-ui.com/docs/components/file-item/) | A file with its kind, name, size and state, as a row, a tile or a chip. |
 | [File Type Icon](https://glowyx-ui.com/docs/components/file-type-icon/) | A sheet that shows what kind of file something is. |
 | [Icon Tile](https://glowyx-ui.com/docs/components/icon-tile/) | An icon on a tinted shape, for features, lists, cards and empty states. |
@@ -271,6 +275,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Show More](https://glowyx-ui.com/docs/components/show-more/) | Folds a long text or block after some lines and opens it with a button. |
 | [Sortable List](https://glowyx-ui.com/docs/components/sortable-list/) | A list people put in order by dragging, by a menu or with the keyboard. |
 | [Sortable Tree](https://glowyx-ui.com/docs/components/sortable-tree/) | A nested list people arrange by dragging, from a menu or with the keyboard. |
+| [Stage Path](https://glowyx-ui.com/docs/components/stage-path/) | The stages of a sale or case in one row, with what is needed before the next. |
 | [Stat](https://glowyx-ui.com/docs/components/stat/) | One figure with its name, its change and room for a small chart. |
 | [Status](https://glowyx-ui.com/docs/components/status/) | A dot or icon with a word: online, delayed, failed, or any state of your own. |
 | [Success Illustrations](https://glowyx-ui.com/docs/components/success-illustrations/) | Pictures for done, sent, paid, welcome and other good moments. |
@@ -358,6 +363,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Pagination](https://glowyx-ui.com/docs/components/pagination/) | Links to the pages of a long list, with the current page marked. |
 | [Previous and Next](https://glowyx-ui.com/docs/components/previous-next/) | Links at the end of an article to the one before and the one after. |
 | [Pull to Refresh](https://glowyx-ui.com/docs/components/pull-to-refresh/) | Pull a list down to fetch what is new, with a button that does the same. |
+| [Recent Records](https://glowyx-ui.com/docs/components/recent-records/) | The records one had open last, with the pinned ones on top and a search. |
 | [Route Announcer](https://glowyx-ui.com/docs/components/route-announcer/) | Tells screen readers that the page has changed, and moves the focus there. |
 | [Scroll Progress](https://glowyx-ui.com/docs/components/scroll-progress/) | A thin line or ring that shows how far one has read. |
 | [Shortcuts Help](https://glowyx-ui.com/docs/components/shortcuts-help/) | A dialog that lists an app's keyboard shortcuts, opened with the question mark. |

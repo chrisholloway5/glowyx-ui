@@ -464,6 +464,10 @@
       "types": "./dist/components/ui/buy-box.d.ts",
       "default": "./dist/components/ui/buy-box.js"
     },
+    "./buying-group": {
+      "types": "./dist/components/ui/buying-group.d.ts",
+      "default": "./dist/components/ui/buying-group.js"
+    },
     "./calendar": {
       "types": "./dist/components/ui/calendar.d.ts",
       "default": "./dist/components/ui/calendar.js"
@@ -824,6 +828,10 @@
       "types": "./dist/components/ui/contact-details.d.ts",
       "default": "./dist/components/ui/contact-details.js"
     },
+    "./contact-log": {
+      "types": "./dist/components/ui/contact-log.d.ts",
+      "default": "./dist/components/ui/contact-log.js"
+    },
     "./container": {
       "types": "./dist/components/ui/container.d.ts",
       "default": "./dist/components/ui/container.js"
@@ -927,6 +935,10 @@
     "./curtain-reveal": {
       "types": "./dist/components/effects/curtain-reveal.d.ts",
       "default": "./dist/components/effects/curtain-reveal.js"
+    },
+    "./customer-card": {
+      "types": "./dist/components/ui/customer-card.d.ts",
+      "default": "./dist/components/ui/customer-card.js"
     },
     "./dashboard-parts": {
       "types": "./dist/components/ui/dashboard-parts.d.ts",
@@ -1379,6 +1391,10 @@
     "./field": {
       "types": "./dist/components/ui/field.d.ts",
       "default": "./dist/components/ui/field.js"
+    },
+    "./field-history": {
+      "types": "./dist/components/ui/field-history.d.ts",
+      "default": "./dist/components/ui/field-history.js"
     },
     "./field-in-use": {
       "types": "./dist/components/ui/field-in-use.d.ts",
@@ -2640,6 +2656,10 @@
       "types": "./dist/components/ui/reasoning.d.ts",
       "default": "./dist/components/ui/reasoning.js"
     },
+    "./recent-records": {
+      "types": "./dist/components/ui/recent-records.d.ts",
+      "default": "./dist/components/ui/recent-records.js"
+    },
     "./recipients-field": {
       "types": "./dist/components/ui/recipients-field.d.ts",
       "default": "./dist/components/ui/recipients-field.js"
@@ -3175,6 +3195,10 @@
     "./stacked-bar-chart": {
       "types": "./dist/components/charts/stacked-bar-chart.d.ts",
       "default": "./dist/components/charts/stacked-bar-chart.js"
+    },
+    "./stage-path": {
+      "types": "./dist/components/ui/stage-path.d.ts",
+      "default": "./dist/components/ui/stage-path.js"
     },
     "./stat": {
       "types": "./dist/components/ui/stat.d.ts",

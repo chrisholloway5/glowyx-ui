@@ -563,6 +563,27 @@ describe("ContactLog, while something else happens", () => {
     expect(radio("Call")).toHaveFocus();
   });
 
+  it("takes neither a refusal nor the people it found along to the next customer", async () => {
+    const load = async () => ({ items: [{ id: "x7", name: "Cleo Vane" }] });
+    const onSave = () => Promise.reject(new Error("Server away."));
+    const view = render(log({ load, onSave, draftKey: "a" }));
+    await userEvent.click(screen.getByRole("combobox", { name: "With" }));
+    await userEvent.keyboard("cl");
+    await userEvent.click(await screen.findByRole("option", { name: /Cleo Vane/ }));
+    await userEvent.keyboard("{Escape}");
+    await userEvent.click(save());
+    expect(await screen.findByText("Server away.", { selector: "p" })).toBeInTheDocument();
+    view.rerender(log({ load, onSave, draftKey: "b" }));
+    expect(screen.queryByText("Server away.", { selector: "p" })).toBeNull();
+    const before = new Set(Object.keys(localStorage));
+    await userEvent.type(note(), "of b");
+    view.unmount();
+    const own = Object.keys(localStorage).filter((name) => !before.has(name));
+    expect(own).toHaveLength(1);
+    expect(localStorage.getItem(own[0] ?? "")).toContain("of b");
+    expect(localStorage.getItem(own[0] ?? "")).not.toContain("Cleo Vane");
+  });
+
   it("lets every word be changed", async () => {
     render(
       log({

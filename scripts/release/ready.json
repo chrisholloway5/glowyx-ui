@@ -1,7 +1,7 @@
 {
   "version": "0.3.1",
   "counts": {
-    "components": 887,
+    "components": 893,
     "templates": 10,
     "icons": 7085,
     "fonts": 532,
@@ -14,6 +14,7 @@
     "forms": {
       "certificate-field": "Certificate Field | Takes a certificate or key and says whose it is, until when it holds, and if both fit.",
       "company-lookup": "Company Lookup | Finds a firm in a register and fills in its legal name, address and state.",
+      "contact-log": "Contact Log | Writes down a call, visit or mail in seconds: with whom, the outcome, what is next.",
       "decision-box": "Decision Box | Approves, refuses or sends back, with a reason where needed, or hands it over.",
       "field-in-use": "Field in Use | Keeps a field for the person who types in it, and shows the others who that is.",
       "inherited-setting": "Inherited Setting | A setting that comes from above, with an own value for those who want one.",
@@ -36,21 +37,28 @@
       "access-list-link": "Access List Link | Who gets in with a link, and the address to copy.",
       "approval-chain": "Approval Chain | Who has to agree, in which order, who did, and whose turn it is.",
       "audit-entry": "Audit Entry | One line of a log in full: who, when, from where, and the values before and after.",
+      "buying-group": "Buying Group | The people at a customer who decide together, for or against, and who is missing.",
       "changed-since-visit": "Changed Since Last Visit | Marks what is new on a page since you last saw it, and leads from change to change.",
       "config-matrix": "Configuration Matrix | The same settings in several places side by side, with what differs and what is missing.",
+      "customer-card": "Customer Card | Who is writing or calling: plan, orders, open cases and notes, beside the chat.",
       "object-diff": "Data Diff | What changed between two records or settings, path by path, with old and new value.",
       "data-grid": "Data Grid | A sheet of cells to move through and fill in with the keyboard, as a spreadsheet.",
       "data-grid-clipboard": "Data Grid Clipboard | Copy, cut, paste and fill for a data grid, to and from spreadsheets.",
       "data-grid-editing": "Data Grid Editing | Editors for a data grid, a way back, and rows to add, copy and delete.",
       "domain-records": "Domain Records | The entries to set at a domain's provider, each to copy, with whether it was found.",
       "escalation-policy": "Escalation Policy | Who is told after how many minutes when nobody answers, and where it stands now.",
+      "field-history": "Field History | Every value one field has had, with who changed it, when and why.",
       "log-viewer": "Log Viewer | Reads long and live logs: follows the end, filters by level and searches.",
       "on-duty": "On Duty | Who is on duty now, until when, who comes next, and how to reach them.",
       "pending-value": "Pending Value | The value in force beside the one that waits for a yes, and who changed it.",
       "queue-status": "Queue Status | How many wait in each queue, for how long, and who is free, the worst first.",
       "record-viewers": "Record Viewers | Who has this record open now, in which part they are, and who is changing it.",
       "refresh-control": "Refresh Control | Says how old the figures are, fetches new ones and sets how often that happens.",
-      "selection-sums": "Selection Sums | Sum, average, count and more of the marked cells of a sheet, each to copy."
+      "selection-sums": "Selection Sums | Sum, average, count and more of the marked cells of a sheet, each to copy.",
+      "stage-path": "Stage Path | The stages of a sale or case in one row, with what is needed before the next."
+    },
+    "navigation": {
+      "recent-records": "Recent Records | The records one had open last, with the pinned ones on top and a search."
     },
     "overlays": {
       "change-summary": "Change Summary | Lists what will be different before one saves: each field with old and new value.",

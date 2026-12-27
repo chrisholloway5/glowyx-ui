@@ -2136,6 +2136,16 @@ export {
   useBuyBox,
 } from "./components/ui/buy-box.js";
 export {
+  BuyingGroup,
+  type BuyingGroupLabels,
+  type BuyingGroupOwnProps,
+  type BuyingGroupProps,
+  type BuyingPart,
+  type BuyingPatch,
+  type BuyingPerson,
+  type BuyingStance,
+} from "./components/ui/buying-group.js";
+export {
   Calendar,
   type CalendarLabels,
   type CalendarMultipleProps,
@@ -2814,6 +2824,16 @@ export {
   type PlaceKind,
 } from "./components/ui/contact-details.js";
 export {
+  type ContactEntry,
+  type ContactKind,
+  ContactLog,
+  type ContactLogLabels,
+  type ContactLogOwnProps,
+  type ContactLogProps,
+  type ContactLogValue,
+  type ContactNextStep,
+} from "./components/ui/contact-log.js";
+export {
   Container,
   ContainerBleed,
   type ContainerBleedOwnProps,
@@ -2964,6 +2984,19 @@ export {
   type CurrencyInputProblem,
   type CurrencyInputProps,
 } from "./components/ui/currency-input.js";
+export {
+  CustomerCard,
+  type CustomerCardFact,
+  CustomerCardFacts,
+  type CustomerCardFactsOwnProps,
+  type CustomerCardFactsProps,
+  type CustomerCardLabels,
+  type CustomerCardOwnProps,
+  type CustomerCardProps,
+  CustomerCardSection,
+  type CustomerCardSectionOwnProps,
+  type CustomerCardSectionProps,
+} from "./components/ui/customer-card.js";
 export {
   Dashboard,
   DashboardActions,
@@ -3858,6 +3891,14 @@ export {
   type FieldsetLegendProps,
   type FieldsetProps,
 } from "./components/ui/field.js";
+export {
+  FieldHistory,
+  type FieldHistoryEntry,
+  type FieldHistoryLabels,
+  type FieldHistoryOwnProps,
+  type FieldHistoryPage,
+  type FieldHistoryProps,
+} from "./components/ui/field-history.js";
 export {
   FieldInUse,
   type FieldInUseLabels,
@@ -6403,6 +6444,16 @@ export {
   type ReasoningTriggerProps,
 } from "./components/ui/reasoning.js";
 export {
+  type RecentRecord,
+  RecentRecords,
+  type RecentRecordsLabels,
+  type RecentRecordsOwnProps,
+  type RecentRecordsProps,
+  type UseRecentRecordsOptions,
+  type UseRecentRecordsReturn,
+  useRecentRecords,
+} from "./components/ui/recent-records.js";
+export {
   type Recipient,
   type Recipients,
   RecipientsField,
@@ -7368,6 +7419,17 @@ export {
   type SplitLayoutProps,
 } from "./components/ui/split-layout.js";
 export { Stack, type StackOwnProps, type StackProps } from "./components/ui/stack.js";
+export {
+  StagePath,
+  type StagePathEnd,
+  type StagePathEnded,
+  type StagePathLabels,
+  type StagePathMove,
+  type StagePathNeed,
+  type StagePathOwnProps,
+  type StagePathProps,
+  type StagePathStage,
+} from "./components/ui/stage-path.js";
 export {
   Stat,
   StatChange,
