@@ -237,7 +237,8 @@ describe("the list", () => {
     await user.keyboard("{Enter}");
     expect(last()).toBe("@Xu\n");
     await user.keyboard("@Xu ad");
-    expect(screen.queryByText("No match")).toBeNull();
+    // It goes with the page's next frame, which can be a moment away.
+    await waitFor(() => expect(screen.queryByText("No match")).toBeNull());
     await user.keyboard("{Backspace}{Backspace}{Backspace}{Backspace}{Backspace}Ad");
     expect(options()).toHaveLength(2);
   });

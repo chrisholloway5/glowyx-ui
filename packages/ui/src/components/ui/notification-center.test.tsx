@@ -319,7 +319,8 @@ describe("NotificationCenterTabs", () => {
     fireEvent.scroll(all);
     await userEvent.click(screen.getByRole("tab", { name: "Mentions" }));
     expect(onValueChange).toHaveBeenLastCalledWith("mentions");
-    expect(screen.queryByTestId("all")).toBeNull();
+    // The other list goes with the page's next frame, which can be a moment away.
+    await waitFor(() => expect(screen.queryByTestId("all")).toBeNull());
     expect(screen.getByRole("link", { name: /Cleo/ })).toBeVisible();
     expect(screen.getByTestId("mentions").scrollTop).toBe(0);
     await userEvent.click(screen.getByRole("tab", { name: /All/ }));
