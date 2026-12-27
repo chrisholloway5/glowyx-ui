@@ -1,5 +1,3 @@
-"use client";
-
 import { Combobox as BaseCombobox } from "@base-ui/react/combobox";
 import { cn } from "cn";
 import { CircleAlertIcon } from "lucide-react";

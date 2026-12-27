@@ -1,5 +1,3 @@
-"use client";
-
 import { cn } from "cn";
 import { CircleAlertIcon, ExternalLinkIcon, UsersIcon, XIcon } from "lucide-react";
 import { type KeyboardEvent, memo, type ReactElement } from "react";
@@ -96,8 +94,8 @@ export const RecipientsChips = memo(function RecipientsChips({
               isWrong && chipClasses.invalid,
               isFar && "border-warning",
               "data-flashing:ring-(length:--glowyx-ring-width,3px) data-flashing:ring-ring",
-              "has-[button:focus]:border-ring has-[button:focus]:ring-(length:--glowyx-ring-width,3px) has-[button:focus]:ring-ring",
-              "forced-colors:has-[button:focus]:outline-2 forced-colors:has-[button:focus]:outline-[Highlight]",
+              "has-[button:focus-visible]:border-ring has-[button:focus-visible]:ring-(length:--glowyx-ring-width,3px) has-[button:focus-visible]:ring-ring",
+              "forced-colors:has-[button:focus-visible]:outline-2 forced-colors:has-[button:focus-visible]:outline-[Highlight]",
             )}
           >
             {Icon && (

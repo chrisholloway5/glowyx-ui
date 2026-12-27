@@ -1,5 +1,3 @@
-"use client";
-
 import { Autocomplete as BaseAutocomplete } from "@base-ui/react/autocomplete";
 import { cn } from "cn";
 import {
