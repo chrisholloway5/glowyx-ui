@@ -291,7 +291,8 @@ export const RecipientsLineField = forwardRef<RecipientsLineHandle, RecipientsLi
               }
               // Escape on a closed list would throw away what was typed.
               if (details.reason !== "input-change") return;
-              if (isFinished(next)) add(next, false);
+              // Android's keyboard would write the word again that has become a chip.
+              if (isFinished(next) && !(details.event as InputEvent).isComposing) add(next, false);
               else {
                 write(next);
                 setOpen(next.trim() !== "");
@@ -315,7 +316,8 @@ export const RecipientsLineField = forwardRef<RecipientsLineHandle, RecipientsLi
               )}
               onPaste={onPaste}
               onKeyDown={(event) => {
-                if (event.nativeEvent.isComposing) return;
+                // The Enter that ends a composed word. Safari tells it by 229 only.
+                if (event.nativeEvent.isComposing || event.keyCode === 229) return;
                 const { key, currentTarget: box } = event;
                 if (key === "Enter" && text.trim() && !(isShown && highlighted.current)) {
                   event.preventDefault();

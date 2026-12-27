@@ -863,4 +863,93 @@ describe("RecipientsField", () => {
     fireEvent.change(box(), { target: { value: "ben@x.de،" } });
     expect(chips()).toEqual(["ana@x.de", "ben@x.de"]);
   });
+
+  it("makes no chip while an input method still writes the word", () => {
+    render(<RecipientsField />);
+    box().focus();
+    // Android's keyboard: it writes the text again when the word ends.
+    fireEvent.input(box(), { target: { value: "ana@x.de," } });
+    expect(chips()).toEqual(["ana@x.de"]);
+    fireEvent.input(box(), { target: { value: "ben," }, isComposing: true });
+    expect(chips()).toEqual(["ana@x.de"]);
+    expect(box()).toHaveValue("ben,");
+    fireEvent.keyDown(box(), { key: "Enter", isComposing: true });
+    // Safari tells it by the number of the key alone.
+    fireEvent.keyDown(box(), { key: "Enter", keyCode: 229 });
+    expect(chips()).toEqual(["ana@x.de"]);
+    fireEvent.keyDown(box(), { key: "Enter", keyCode: 13 });
+    expect(chips()).toEqual(["ana@x.de", "ben"]);
+  });
+
+  it("leaves the shortcuts of the browser alone on a chip, and stays at the first", async () => {
+    render(<RecipientsField defaultValue={{ to: [ana, ben] }} />);
+    const first = chip(/^Ana Silva/);
+    first.focus();
+    for (const held of ["ctrlKey", "metaKey", "altKey"]) {
+      for (const key of ["ArrowRight", "Backspace"]) {
+        expect(fireEvent.keyDown(first, { key, [held]: true })).toBe(true);
+      }
+    }
+    expect(first).toHaveFocus();
+    expect(chips()).toHaveLength(2);
+    await userEvent.keyboard("{ArrowLeft}");
+    expect(first).toHaveFocus();
+    // A key that writes nothing stays with the chip.
+    await userEvent.keyboard("{Shift}");
+    expect(first).toHaveFocus();
+  });
+
+  it("goes to the chips from the start of the box only", () => {
+    render(<RecipientsField defaultValue={{ to: [ana] }} />);
+    box().focus();
+    fireEvent.change(box(), { target: { value: "ben" } });
+    box().setSelectionRange(0, 3);
+    expect(fireEvent.keyDown(box(), { key: "Backspace" })).toBe(true);
+    box().setSelectionRange(2, 2);
+    expect(fireEvent.keyDown(box(), { key: "ArrowLeft" })).toBe(true);
+    box().setSelectionRange(0, 0);
+    // Held down to empty the box, it goes no further.
+    expect(fireEvent.keyDown(box(), { key: "Backspace", repeat: true })).toBe(true);
+    expect(box()).toHaveFocus();
+    expect(fireEvent.keyDown(box(), { key: "Backspace" })).toBe(false);
+    expect(chip(/^Ana Silva/)).toHaveFocus();
+  });
+
+  it("leaves a paste of a word to the browser, and takes one with a name and an address", async () => {
+    render(<RecipientsField />);
+    await paste("ana");
+    expect(box()).toHaveValue("ana");
+    expect(chips()).toEqual([]);
+    await userEvent.clear(box());
+    await paste("Ana Silva <ana@example.com>");
+    expect(chips()).toEqual(["ana@example.com"]);
+  });
+
+  it("keeps what was typed at Escape, and takes the option at Enter in place of the text", async () => {
+    render(<RecipientsField load={async () => ({ items: [ana] })} />);
+    await userEvent.type(box(), "an");
+    await screen.findByRole("option", { name: /Ana Silva/ });
+    await userEvent.keyboard("{Escape}{Escape}");
+    expect(box()).toHaveValue("an");
+    await userEvent.type(box(), "a");
+    await screen.findByRole("option", { name: /Ana Silva/ });
+    await userEvent.keyboard("{ArrowDown}{Enter}");
+    expect(chips()).toEqual(["ana@example.com"]);
+    expect(box()).toHaveValue("");
+  });
+
+  it("takes no chip that is dropped while it can't change", () => {
+    const onValueChange = vi.fn();
+    const props = { defaultValue: { to: [ana], cc: [ben] }, onValueChange };
+    const { rerender } = render(<RecipientsField {...props} />);
+    const dataTransfer = { setData: vi.fn(), getData: () => "" };
+    fireEvent.dragStart(document.querySelector("[data-address]") as Element, { dataTransfer });
+    rerender(<RecipientsField {...props} readOnly />);
+    const frame = document.querySelector("[data-line=cc] [data-slot=recipients-field-frame]");
+    expect(fireEvent.dragOver(frame as Element, { dataTransfer })).toBe(true);
+    fireEvent.drop(frame as Element, { dataTransfer });
+    expect(onValueChange).not.toHaveBeenCalled();
+    rerender(<RecipientsField {...props} />);
+    expect(fireEvent.dragOver(frame as Element, { dataTransfer })).toBe(false);
+  });
 });
