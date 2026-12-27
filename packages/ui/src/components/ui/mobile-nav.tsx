@@ -27,17 +27,18 @@ import {
   useCurrentLinks,
 } from "../../hooks/use-current-link.js";
 import { useEventListener } from "../../hooks/use-event-listener.js";
+import { useHydrated } from "../../hooks/use-hydrated.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { hasFocusGoneOn } from "../../lib/focus-after-menu.js";
+import type { LateParts } from "../../lib/late-parts.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { isCurrentPath, navItemClasses } from "../../lib/nav-item-classes.js";
 import { MenuCloseIcon } from "../icons/menu-close-icon.js";
 import { Button, type ButtonProps } from "./button.js";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./collapsible.js";
-import { Drawer, DrawerClose, DrawerContent, DrawerTitle } from "./drawer.js";
 import {
   NavLevels,
   NavLevelsBack,
@@ -53,7 +54,8 @@ import { ScrollFade } from "./scroll-fade.js";
 export interface MobileNavChangeDetails {
   /**
    * Why: "trigger-press", "close-press", "outside-press", "escape-key", "swipe", "focus-out",
-   * "link-press", "resize" when the trigger is no longer shown, or "history" for the browser's Back.
+   * "link-press", "resize" when the trigger is no longer shown, "history" for the browser's Back, or
+   * "load-error" when the script of the drawer didn't come. The next press tries again.
    */
   reason: string;
   event: Event;
@@ -397,62 +399,120 @@ const fullClasses = [
   "bg-[radial-gradient(30rem_24rem_at_top_right,color-mix(in_oklab,var(--glow-1,transparent)_calc(var(--glow-dark,0)*18%),transparent),transparent)] rtl:bg-[radial-gradient(30rem_24rem_at_top_left,color-mix(in_oklab,var(--glow-1,transparent)_calc(var(--glow-dark,0)*18%),transparent),transparent)]",
 ].join(" ");
 
-const DrawerPanel = forwardRef<HTMLDivElement, PanelProps & { full: boolean }>(function DrawerPanel(
-  { full, title = "Menu", closeLabel = "Close", header, container, className, children, ...props },
-  ref,
-) {
-  const { open, setOpen, onClosed, contentId, trigger, isJumping } = useNav("MobileNavContent");
-  const rtl = useDirection() === "rtl";
-  return (
-    <Drawer
-      side={rtl ? "left" : "right"}
-      open={open}
-      onOpenChange={(next, { reason, event }) => setOpen(next, { reason, event })}
-      onOpenChangeComplete={(next) => {
-        if (!next) onClosed();
-      }}
-    >
-      <DrawerContent
-        {...props}
-        {...(container === undefined ? {} : { container })}
-        id={contentId}
-        ref={ref}
-        data-slot="mobile-nav-content"
-        data-from={full ? "full" : "side"}
-        showCloseButton={false}
-        // An app may have put it into its new page by now.
-        finalFocus={() =>
-          !isJumping() &&
-          !hasFocusGoneOn("[data-slot=mobile-nav-content]") &&
-          (trigger.current ?? true)
-        }
-        className={cn(drawerClasses, full && fullClasses, className)}
-      >
-        {header === undefined ? (
-          <div
-            data-slot="mobile-nav-header"
-            className="flex shrink-0 items-center justify-between gap-2 border-border border-b py-2 ps-5 pe-3"
-          >
-            <DrawerTitle className="min-w-0 text-base">{title}</DrawerTitle>
-            <DrawerClose
-              render={<Button variant="ghost" size="icon-lg" />}
-              data-slot="mobile-nav-close"
-              aria-label={closeLabel}
-            >
-              <XIcon aria-hidden="true" data-slot="mobile-nav-close-icon" className="size-6" />
-            </DrawerClose>
-          </div>
-        ) : (
-          <>
-            <DrawerTitle className="sr-only">{title}</DrawerTitle>
-            {header}
-          </>
-        )}
-        {children}
-      </DrawerContent>
-    </Drawer>
+type DrawerParts = typeof import("./drawer.js");
+const drawer: LateParts<DrawerParts> = { load: () => import("./drawer.js") };
+
+/**
+ * The drawer comes after the page, so that a page that is only read doesn't wait for it: as soon as the
+ * button is in sight, or else when it is pressed.
+ */
+function useDrawer(): DrawerParts | undefined {
+  const { open, setOpen, trigger } = useNav("MobileNavContent");
+  const isHydrated = useHydrated();
+  const [parts, setParts] = useState(() => (isHydrated ? drawer.parts : undefined));
+  const close = useStableCallback((event: Event) =>
+    setOpen(false, { reason: "load-error", event }),
   );
+  useEffect(() => {
+    // Browsers before 2024 may not know the question, and then it is as if it were seen.
+    if (parts || (!open && trigger.current?.checkVisibility?.() === false)) return;
+    let isHere = true;
+    drawer.load().then(
+      (loaded) => {
+        drawer.parts = loaded;
+        if (isHere) setParts(() => loaded);
+      },
+      () => {
+        // Nothing would show, and the button would say that it is open.
+        if (isHere && open) close(new Event("error"));
+      },
+    );
+    return () => {
+      isHere = false;
+    };
+  }, [parts, open, close, trigger]);
+  return parts;
+}
+
+type DrawerPanelProps = PanelProps & { full: boolean };
+
+const DrawerPanel = forwardRef<HTMLDivElement, DrawerPanelProps>(function DrawerPanel(props, ref) {
+  const parts = useDrawer();
+  return parts ? <LoadedPanel {...props} parts={parts} ref={ref} /> : null;
 });
+
+const LoadedPanel = forwardRef<HTMLDivElement, DrawerPanelProps & { parts: DrawerParts }>(
+  function LoadedPanel(
+    {
+      parts,
+      full,
+      title = "Menu",
+      closeLabel = "Close",
+      header,
+      container,
+      className,
+      children,
+      ...props
+    },
+    ref,
+  ) {
+    const { Drawer, DrawerClose, DrawerContent, DrawerTitle } = parts;
+    const { open, setOpen, onClosed, contentId, trigger, isJumping } = useNav("MobileNavContent");
+    const rtl = useDirection() === "rtl";
+    // One that is awaited comes in closed, or it would be there without a movement.
+    const [isReady, setReady] = useState(false);
+    useEffect(() => setReady(true), []);
+    return (
+      <Drawer
+        side={rtl ? "left" : "right"}
+        open={open && isReady}
+        onOpenChange={(next, { reason, event }) => setOpen(next, { reason, event })}
+        onOpenChangeComplete={(next) => {
+          if (!next) onClosed();
+        }}
+      >
+        <DrawerContent
+          {...props}
+          {...(container === undefined ? {} : { container })}
+          id={contentId}
+          ref={ref}
+          data-slot="mobile-nav-content"
+          data-from={full ? "full" : "side"}
+          showCloseButton={false}
+          // An app may have put it into its new page by now.
+          finalFocus={() =>
+            !isJumping() &&
+            !hasFocusGoneOn("[data-slot=mobile-nav-content]") &&
+            (trigger.current ?? true)
+          }
+          className={cn(drawerClasses, full && fullClasses, className)}
+        >
+          {header === undefined ? (
+            <div
+              data-slot="mobile-nav-header"
+              className="flex shrink-0 items-center justify-between gap-2 border-border border-b py-2 ps-5 pe-3"
+            >
+              <DrawerTitle className="min-w-0 text-base">{title}</DrawerTitle>
+              <DrawerClose
+                render={<Button variant="ghost" size="icon-lg" />}
+                data-slot="mobile-nav-close"
+                aria-label={closeLabel}
+              >
+                <XIcon aria-hidden="true" data-slot="mobile-nav-close-icon" className="size-6" />
+              </DrawerClose>
+            </div>
+          ) : (
+            <>
+              <DrawerTitle className="sr-only">{title}</DrawerTitle>
+              {header}
+            </>
+          )}
+          {children}
+        </DrawerContent>
+      </Drawer>
+    );
+  },
+);
 
 const TopContent = forwardRef<HTMLDivElement, PanelProps>(function TopContent(
   { className, children, ...rest },

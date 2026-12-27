@@ -79,7 +79,7 @@ const parts: Record<string, (link: Given) => ReactElement> = {
   ),
   MobileNavLink: (link) => (
     <Ui.MobileNav defaultOpen>
-      <Ui.MobileNavContent>
+      <Ui.MobileNavContent from="top">
         <Ui.MobileNavList>
           <Ui.MobileNavLink {...link}>{name}</Ui.MobileNavLink>
         </Ui.MobileNavList>
@@ -373,7 +373,7 @@ const own: Record<string, ReactElement> = {
   ),
   MobileNavGroup: (
     <Ui.MobileNav defaultOpen>
-      <Ui.MobileNavContent>
+      <Ui.MobileNavContent from="top">
         <Ui.MobileNavList>
           <Ui.MobileNavGroup label={name} href={script}>
             <Ui.MobileNavLink href="/a">A</Ui.MobileNavLink>

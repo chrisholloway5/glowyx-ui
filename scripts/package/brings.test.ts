@@ -51,6 +51,7 @@ describe("the weight a piece brings", () => {
     ["shortcut-keys", "dialog", "it draws keys, and only the list of all of them opens"],
     ["shortcut-keys", "search-field", "that belongs to the list, too"],
     ["data-table-filters", "drawer", "only a narrow window opens it"],
+    ["mobile-nav", "drawer", "only a press on its button opens it"],
     ["money", "region-data", "an amount needs its digits, and not each country's calling code"],
   ])("%s brings no %s: %s", (id, other) => {
     const brought = broughtBy(library, id);
