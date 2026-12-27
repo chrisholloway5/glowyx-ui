@@ -1,5 +1,6 @@
 "use client";
 
+import { cn } from "cn";
 import {
   Button,
   buttonVariants,
@@ -161,7 +162,7 @@ export function Odd({
                 <a
                   ref={second}
                   href={hrefs.password}
-                  className={`${buttonVariants({ variant: "outline", size: "sm" })} ${breaks}`}
+                  className={cn(buttonVariants({ variant: "outline", size: "sm" }), breaks)}
                 >
                   {labels.newPassword}
                 </a>
@@ -170,7 +171,7 @@ export function Odd({
                 <Step number={3} text={labels.checkProvidersText}>
                   <a
                     href={hrefs.providers}
-                    className={`${buttonVariants({ variant: "outline", size: "sm" })} ${breaks}`}
+                    className={cn(buttonVariants({ variant: "outline", size: "sm" }), breaks)}
                   >
                     {labels.checkProviders}
                   </a>

@@ -39,3 +39,21 @@ test("gives each row's button a height that a thumb hits, and keeps it in the pa
     }
   }
 });
+
+test("breaks the words of the steps' links on a phone with large text", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  await openPiece(page, show, { props: { events: [odd] } });
+  await page.addStyleTag({ content: "html{font-size:200%}" });
+  await page.getByRole("button", { name: "No, secure my account" }).click();
+  const steps = page.getByRole("listitem").filter({ has: page.getByRole("link") });
+  for (const name of ["Choose a new password", "Look at the other services"]) {
+    const link = steps.getByRole("link", { name });
+    await expect(link).toBeVisible();
+    const over = await link.evaluate((element) => element.scrollWidth - element.clientWidth);
+    expect(over, name).toBeLessThanOrEqual(0);
+    const box = await link.boundingBox();
+    expect((box?.x ?? 0) + (box?.width ?? 999), name).toBeLessThanOrEqual(320);
+  }
+});
