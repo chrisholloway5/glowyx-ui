@@ -6,7 +6,7 @@ import { recipientsFieldLabels } from "./recipients-field-text.js";
 
 describe("RecipientsLineField", () => {
   it("hands on what was typed when Enter is pressed", async () => {
-    const onAdd = vi.fn();
+    const onAdd = vi.fn(() => "");
     render(
       <RecipientsLineField
         line="to"
@@ -17,6 +17,7 @@ describe("RecipientsLineField", () => {
         size="md"
         disabled={false}
         readOnly={false}
+        targets={["to", "cc", "bcc"]}
         onAdd={onAdd}
         onRemove={() => {}}
         onEdit={() => {}}

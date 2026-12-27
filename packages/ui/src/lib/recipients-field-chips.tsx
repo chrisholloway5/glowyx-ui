@@ -1,6 +1,7 @@
 import { cn } from "cn";
 import { CircleAlertIcon, ExternalLinkIcon, UsersIcon, XIcon } from "lucide-react";
 import { type KeyboardEvent, memo, type ReactElement } from "react";
+import { Menu, MenuContent, MenuItem } from "../components/ui/menu.js";
 import { chipClasses } from "./chip-styles.js";
 import { isEmail } from "./email-field-suggest.js";
 import type { FieldSize } from "./field-styles.js";
@@ -10,7 +11,9 @@ import type { Recipient, RecipientsFieldLabels, RecipientsLine } from "./recipie
  * The chip that is being dragged. Kept here, because Safari doesn't show a kind of data of our own
  * while something is over a drop target.
  */
-export const dragged: { current: [RecipientsLine, string] | undefined } = { current: undefined };
+export const dragged: {
+  current: { line: RecipientsLine; address: string; field: Element | null } | undefined;
+} = { current: undefined };
 
 export interface RecipientsChipsProps {
   line: RecipientsLine;
@@ -44,9 +47,13 @@ export const RecipientsChips = memo(function RecipientsChips({
   onRemove,
   hintId,
 }: RecipientsChipsProps): ReactElement {
+  const drawn = new Set<string>();
   return (
     <>
       {list.slice(0, shown).map((one, at) => {
+        // The app may give somebody twice.
+        const key = drawn.has(one.address) ? `${at} ${one.address}` : one.address;
+        drawn.add(key);
         const isGroup = one.members !== undefined;
         const isWrong = !isGroup && !isEmail(one.address);
         const isFar = !isWrong && isOutside(one);
@@ -67,7 +74,7 @@ export const RecipientsChips = memo(function RecipientsChips({
         return (
           // biome-ignore lint/a11y/noStaticElementInteractions: dragging and the context menu are extras; F2 does the same
           <span
-            key={one.address}
+            key={key}
             data-slot="recipients-field-chip"
             data-address={one.address}
             data-invalid={isWrong || undefined}
@@ -75,7 +82,8 @@ export const RecipientsChips = memo(function RecipientsChips({
             data-flashing={flashing.includes(one.address) || undefined}
             draggable={canChange}
             onDragStart={(event) => {
-              dragged.current = [line, one.address];
+              const field = event.currentTarget.closest("[data-slot=recipients-field]");
+              dragged.current = { line, address: one.address, field };
               // Firefox drags nothing without data.
               event.dataTransfer.setData("text/plain", one.address);
             }}
@@ -139,3 +147,66 @@ export const RecipientsChips = memo(function RecipientsChips({
     </>
   );
 });
+
+export interface RecipientsChipMenuProps {
+  line: RecipientsLine;
+  /** The chip it is for. Without one there is no menu. */
+  one: Recipient | undefined;
+  anchor: HTMLElement | undefined;
+  open: boolean;
+  /** Called once it has closed, with the focus back on the chip. */
+  onClosed: () => void;
+  onClose: () => void;
+  labels: RecipientsFieldLabels;
+  /** The lines that a chip can go to. */
+  targets: readonly RecipientsLine[];
+  onEdit: () => void;
+  onMove: (address: string, to: RecipientsLine) => void;
+  onExpand: () => void;
+  onRemove: () => void;
+}
+
+/** The menu of a chip, which does with a keyboard or a finger what a mouse does by dragging. */
+export function RecipientsChipMenu({
+  line,
+  one,
+  anchor,
+  open,
+  onClosed,
+  onClose,
+  labels,
+  targets,
+  onEdit,
+  onMove,
+  onExpand,
+  onRemove,
+}: RecipientsChipMenuProps): ReactElement {
+  return (
+    <Menu
+      open={open}
+      onOpenChange={(next) => !next && onClose()}
+      onOpenChangeComplete={(next) => !next && onClosed()}
+    >
+      {one && anchor && (
+        <MenuContent
+          anchor={anchor}
+          // A chip that has gone leaves the focus where the field has put it.
+          finalFocus={() =>
+            (anchor.isConnected && anchor.querySelector<HTMLElement>("[data-chip-stop]")) || false
+          }
+        >
+          {!one.members && <MenuItem onClick={onEdit}>{labels.edit}</MenuItem>}
+          {targets
+            .filter((other) => other !== line)
+            .map((other) => (
+              <MenuItem key={other} onClick={() => onMove(one.address, other)}>
+                {labels.move(labels[other])}
+              </MenuItem>
+            ))}
+          {one.members && <MenuItem onClick={onExpand}>{labels.expand}</MenuItem>}
+          <MenuItem onClick={onRemove}>{labels.removeItem}</MenuItem>
+        </MenuContent>
+      )}
+    </Menu>
+  );
+}

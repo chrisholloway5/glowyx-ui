@@ -17,19 +17,27 @@ const rows: PropDocs<RecipientsFieldOwnProps> = {
     type: "({ query, signal }) => Promise<{ items: Recipient[] }>",
     description: "Suggests people and groups for what is typed.",
   },
+  onError: {
+    type: "(error: unknown) => void",
+    description: "Called with what load threw. Without it, that goes to the console.",
+  },
   inside: {
     type: "readonly string[] | (recipient) => boolean",
     description: "Your own domains, or whether somebody is one of yours. Others are marked.",
   },
-  max: { type: "number", description: "How many chips there can be on all lines together." },
+  max: {
+    type: "number",
+    description:
+      "How many chips there can be on all lines together. What finds no room stays in the box.",
+  },
   showCc: {
     type: "boolean",
-    description: "Whether the line Copy shows. It shows of its own while it holds somebody.",
+    description: "Whether the line Copy shows. It always shows while it holds somebody.",
   },
   defaultShowCc: { type: "boolean", default: "false", description: "Whether it shows at first." },
   showBcc: {
     type: "boolean",
-    description: "Whether the line Hidden copy shows. It shows of its own while it holds somebody.",
+    description: "Whether the line Hidden copy shows. It always shows while it holds somebody.",
   },
   defaultShowBcc: { type: "boolean", default: "false", description: "Whether it shows at first." },
   name: {
@@ -67,7 +75,7 @@ export default {
     {
       id: "form",
       title: "In a form",
-      text: "A chip that isn't an address stays, so that it can be put right, but the form leaves it out. A group is sent with its own address.",
+      text: "A chip that isn't an address stays, so that it can be put right, but the form leaves it out. A group is sent with its own address. What still stands in the box is taken when the form is sent.",
     },
   ],
   props: [{ component: "RecipientsField", rows, inherits: renderNote("div") }],

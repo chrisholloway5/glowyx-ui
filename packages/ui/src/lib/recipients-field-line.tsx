@@ -10,15 +10,15 @@ import {
   useRef,
   useState,
 } from "react";
-import { Menu, MenuContent, MenuItem } from "../components/ui/menu.js";
-import { useAsyncOptions } from "../hooks/use-async-options.js";
 import { useStableCallback } from "../hooks/use-stable-callback.js";
 import { chipClasses } from "./chip-styles.js";
 import { type FieldSize, fieldClasses } from "./field-styles.js";
-import { popupClasses } from "./popup-styles.js";
-import { dragged, RecipientsChips } from "./recipients-field-chips.js";
+import { dragged, RecipientsChipMenu, RecipientsChips } from "./recipients-field-chips.js";
+import { useRecipientsRest } from "./recipients-field-rest.js";
+import { RecipientsSuggestions, useRecipientsSuggestions } from "./recipients-field-suggestions.js";
 import {
   hasSeparator,
+  isFinished,
   type Recipient,
   type RecipientsFieldLabels,
   type RecipientsLine,
@@ -40,9 +40,14 @@ export interface RecipientsLineProps {
   size: FieldSize;
   disabled: boolean;
   readOnly: boolean;
-  id?: string | undefined;
-  /** Adds what was typed or chosen. `false` when nothing was taken. */
-  onAdd: (line: RecipientsLine, from: string | Recipient, pasted: boolean) => void;
+  /** Called with what `load` threw. Default: it goes to the console. */
+  onError?: ((error: unknown) => void) | undefined;
+  /** The id of a form that isn't around it. */
+  form?: string | undefined;
+  /** The lines that a chip can go to. */
+  targets: readonly RecipientsLine[];
+  /** Adds what was typed or chosen, and returns the text of what found no room. */
+  onAdd: (line: RecipientsLine, from: string | Recipient, pasted: boolean) => string;
   /** `fromMenu` when the focus is in the chip's menu, which stands outside the line. */
   onRemove: (line: RecipientsLine, at: number, fromMenu?: boolean) => void;
   onEdit: (line: RecipientsLine, at: number) => void;
@@ -52,10 +57,16 @@ export interface RecipientsLineProps {
 
 /** What the field can tell the box of a line. */
 export interface RecipientsLineHandle {
+  /** Puts a text into the box, after what stands there. */
   write: (text: string) => void;
+  /** Gives the focus to a chip, or to the box if there is none. */
+  goTo: (address: string | undefined) => void;
 }
 
-const none = { items: [] as Recipient[] };
+/** What the arrow keys go to in a line: its chips. */
+const stopsOf = (frame: Element | null) => [
+  ...(frame?.querySelectorAll<HTMLElement>("[data-chip-stop]") ?? []),
+];
 
 /** One line of a Recipients Field: its chips, the menu of a chip and the box that suggests. */
 export const RecipientsLineField = forwardRef<RecipientsLineHandle, RecipientsLineProps>(
@@ -70,7 +81,9 @@ export const RecipientsLineField = forwardRef<RecipientsLineHandle, RecipientsLi
       size,
       disabled,
       readOnly,
-      id,
+      onError,
+      form,
+      targets,
       onAdd,
       onRemove,
       onEdit,
@@ -80,30 +93,33 @@ export const RecipientsLineField = forwardRef<RecipientsLineHandle, RecipientsLi
     ref,
   ) {
     const own = useId();
-    const inputId = id ?? `${own}input`;
+    const inputId = `${own}input`;
     const labelId = `${own}label`;
     const hintId = `${own}hint`;
     const frame = useRef<HTMLDivElement>(null);
     const input = useRef<HTMLInputElement>(null);
     const [text, setText] = useState("");
     const [focused, setFocused] = useState(false);
-    const [menu, setMenu] = useState<{ address: string; anchor: HTMLElement }>();
+    const [menu, setMenu] = useState<{ address: string; anchor: HTMLElement; open: boolean }>();
+    /** Who gets the focus once all chips are drawn. */
+    const [wanted, setWanted] = useState<{ address: string | undefined }>();
     const canChange = !disabled && !readOnly;
+    const more = useRef<HTMLButtonElement>(null);
+    /** A chip moves within its own field only. */
+    const canDrop = (element: Element) =>
+      canChange && dragged.current?.field?.contains(element) === true;
     const highlighted = useRef<Recipient>(undefined);
     const [open, setOpen] = useState(false);
 
     useImperativeHandle(ref, () => ({
       write: (next) => {
-        setText(next);
+        setText(text.trim() ? `${text}, ${next}` : next);
         input.current?.focus();
       },
+      goTo: (address) => setWanted({ address }),
     }));
 
-    const options = useAsyncOptions<Recipient>({
-      load: async (request) => (load ? load(request) : none),
-      minLength: 1,
-      keepPrevious: false,
-    });
+    const options = useRecipientsSuggestions(load, onError);
     const { setQuery, onOpenChange } = options;
     const isShown = open && load !== undefined && options.items.length > 0;
     useEffect(() => onOpenChange(open), [open, onOpenChange]);
@@ -113,18 +129,27 @@ export const RecipientsLineField = forwardRef<RecipientsLineHandle, RecipientsLi
       setQuery(next);
     };
     const add = (from: string | Recipient, pasted: boolean) => {
-      write("");
+      if (!canChange) return;
       setOpen(false);
-      onAdd(line, from, pasted);
+      write(onAdd(line, from, pasted));
     };
+    const rest = useRecipientsRest(input, () => {
+      if (text.trim()) add(text, false);
+    });
 
-    const stops = () => [
-      ...(frame.current?.querySelectorAll<HTMLElement>("[data-chip-stop]") ?? []),
-    ];
+    useEffect(() => {
+      if (!wanted) return;
+      setWanted(undefined);
+      const chip = stopsOf(frame.current).find(
+        (one) => one.parentElement?.dataset.address === wanted.address,
+      );
+      (chip ?? input.current)?.focus();
+    }, [wanted]);
     const isRtl = () => getComputedStyle(frame.current as Element).direction === "rtl";
 
     const onKeys = useStableCallback((event: KeyboardEvent<HTMLButtonElement>, at: number) => {
-      const all = stops();
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      const all = stopsOf(frame.current);
       const [back, on] = isRtl() ? ["ArrowRight", "ArrowLeft"] : ["ArrowLeft", "ArrowRight"];
       const { key } = event;
       if (key === back) all[Math.max(at - 1, 0)]?.focus();
@@ -135,34 +160,39 @@ export const RecipientsLineField = forwardRef<RecipientsLineHandle, RecipientsLi
       else if (key === "Delete" || key === "Backspace") onRemove(line, at);
       else if (key === "Enter") onEdit(line, at);
       else if (key === "F2" || key === "ContextMenu") {
-        const anchor = event.currentTarget.parentElement as HTMLElement;
-        setMenu({ address: list[at]?.address ?? "", anchor });
-      } else return;
+        openMenu(at, event.currentTarget.parentElement as HTMLElement);
+      } else {
+        // A letter goes on into the box.
+        if ([...key].length === 1 && key !== " ") input.current?.focus();
+        return;
+      }
       event.preventDefault();
     });
     const openMenu = useStableCallback((at: number, anchor: HTMLElement) =>
-      setMenu({ address: list[at]?.address ?? "", anchor }),
+      setMenu({ address: list[at]?.address ?? "", anchor, open: true }),
     );
     const edit = useStableCallback((at: number) => onEdit(line, at));
     const remove = useStableCallback((at: number) => onRemove(line, at));
 
     const onPaste = (event: ClipboardEvent<HTMLInputElement>) => {
       const pasted = event.clipboardData.getData("text");
-      if (!hasSeparator(pasted) && !pasted.includes("<")) return;
+      if (!canChange || (!hasSeparator(pasted) && !pasted.includes("<"))) return;
       event.preventDefault();
-      add(text + pasted, true);
+      const { value, selectionStart, selectionEnd } = event.currentTarget;
+      add(value.slice(0, selectionStart ?? 0) + pasted + value.slice(selectionEnd ?? 0), true);
     };
 
-    const shown = focused || menu ? list.length : Math.min(list.length, FOLD);
+    const shown = focused || menu || wanted ? list.length : Math.min(list.length, FOLD);
     const at = list.findIndex((one) => one.address === menu?.address);
     const chosen = canChange ? list[at] : undefined;
     // Somebody else took the chip, or the right to change it, while its menu was open.
     const isStranded = menu !== undefined && chosen === undefined;
+    const wasOpen = menu?.open;
     useEffect(() => {
       if (!isStranded) return;
       setMenu(undefined);
-      input.current?.focus();
-    }, [isStranded]);
+      if (wasOpen) input.current?.focus();
+    }, [isStranded, wasOpen]);
 
     return (
       <div
@@ -191,19 +221,24 @@ export const RecipientsLineField = forwardRef<RecipientsLineHandle, RecipientsLi
             fieldClasses.frameStates,
             "flex min-w-0 flex-1 basis-48 flex-wrap items-center gap-1 rounded-md p-1",
           )}
-          onFocus={() => setFocused(true)}
+          onFocus={(event) => {
+            rest.onFocus();
+            // The button that unfolds would go from under the focus.
+            if ((event.target as Element) !== more.current) setFocused(true);
+          }}
           onBlur={(event) => {
+            rest.onBlur(event);
             if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
           }}
           onDragOver={(event) => {
-            if (canChange && dragged.current) event.preventDefault();
+            if (canDrop(event.currentTarget)) event.preventDefault();
           }}
           onDrop={(event) => {
-            if (!canChange || !dragged.current) return;
+            const chip = dragged.current;
+            if (!chip || !canDrop(event.currentTarget)) return;
             event.preventDefault();
-            const [from, address] = dragged.current;
             dragged.current = undefined;
-            onMove(from, address, line);
+            onMove(chip.line, chip.address, line);
           }}
         >
           <RecipientsChips
@@ -223,15 +258,19 @@ export const RecipientsLineField = forwardRef<RecipientsLineHandle, RecipientsLi
           />
           {shown < list.length && (
             <button
+              ref={more}
               type="button"
               data-slot="recipients-field-more"
+              // The box unfolds the line as well. Out of use, it takes no focus.
+              tabIndex={disabled ? 0 : -1}
+              onMouseDown={(event) => event.preventDefault()}
               className={cn(
                 chipClasses.chip,
                 chipClasses.tone.default,
                 chipClasses.size[size],
                 "min-h-6",
               )}
-              onClick={() => input.current?.focus()}
+              onClick={() => setWanted({ address: disabled ? list[shown]?.address : undefined })}
             >
               {labels.more(list.length - shown)}
             </button>
@@ -254,7 +293,7 @@ export const RecipientsLineField = forwardRef<RecipientsLineHandle, RecipientsLi
               }
               // Escape on a closed list would throw away what was typed.
               if (details.reason !== "input-change") return;
-              if (/[,;]\s*$/.test(next) && hasSeparator(next)) add(next, false);
+              if (isFinished(next)) add(next, false);
               else {
                 write(next);
                 setOpen(next.trim() !== "");
@@ -264,6 +303,7 @@ export const RecipientsLineField = forwardRef<RecipientsLineHandle, RecipientsLi
             <BaseAutocomplete.Input
               ref={input}
               id={inputId}
+              form={form}
               data-slot="recipients-field-input"
               type="text"
               inputMode="email"
@@ -276,9 +316,6 @@ export const RecipientsLineField = forwardRef<RecipientsLineHandle, RecipientsLi
                 fieldClasses.text[size],
               )}
               onPaste={onPaste}
-              onBlur={() => {
-                if (text.trim() && canChange) add(text, false);
-              }}
               onKeyDown={(event) => {
                 if (event.nativeEvent.isComposing) return;
                 const { key, currentTarget: box } = event;
@@ -290,84 +327,34 @@ export const RecipientsLineField = forwardRef<RecipientsLineHandle, RecipientsLi
                 const back = isRtl() ? "ArrowRight" : "ArrowLeft";
                 const atStart = box.selectionStart === 0 && box.selectionEnd === 0;
                 if (atStart && (key === back || (key === "Backspace" && !event.repeat))) {
-                  const last = stops().at(-1);
+                  const last = stopsOf(frame.current).at(-1);
                   if (!last) return;
                   event.preventDefault();
                   last.focus();
                 }
               }}
             />
-            <BaseAutocomplete.Portal>
-              <BaseAutocomplete.Positioner
-                data-slot="recipients-field-positioner"
-                className={popupClasses.positioner}
-                sideOffset={6}
-              >
-                <BaseAutocomplete.Popup
-                  data-slot="recipients-field-suggestions"
-                  className={cn(
-                    popupClasses.surface,
-                    "max-h-72 w-(--anchor-width) min-w-60 overflow-y-auto",
-                  )}
-                >
-                  <BaseAutocomplete.List>
-                    {(one: Recipient) => (
-                      <BaseAutocomplete.Item
-                        key={one.address}
-                        value={one}
-                        className={popupClasses.item}
-                      >
-                        <span
-                          data-slot="recipients-field-suggestion"
-                          className="flex min-w-0 flex-col wrap-anywhere"
-                        >
-                          <bdi>{one.name || one.address}</bdi>
-                          {one.name && (
-                            <bdi
-                              data-slot="recipients-field-suggestion-address"
-                              className="text-muted-foreground text-xs"
-                            >
-                              {one.address}
-                            </bdi>
-                          )}
-                        </span>
-                      </BaseAutocomplete.Item>
-                    )}
-                  </BaseAutocomplete.List>
-                </BaseAutocomplete.Popup>
-              </BaseAutocomplete.Positioner>
-            </BaseAutocomplete.Portal>
+            <RecipientsSuggestions />
           </BaseAutocomplete.Root>
           <span id={hintId} hidden>
             {labels.hint}
           </span>
         </div>
-        <Menu open={menu !== undefined} onOpenChange={(next) => !next && setMenu(undefined)}>
-          {menu && chosen && (
-            <MenuContent
-              anchor={menu.anchor}
-              // A chip that has gone leaves the focus where the field has put it.
-              finalFocus={() =>
-                (menu.anchor.isConnected &&
-                  menu.anchor.querySelector<HTMLElement>("[data-chip-stop]")) ||
-                false
-              }
-            >
-              <MenuItem onClick={() => onEdit(line, at)}>{labels.edit}</MenuItem>
-              {(["to", "cc", "bcc"] as const)
-                .filter((other) => other !== line)
-                .map((other) => (
-                  <MenuItem key={other} onClick={() => onMove(line, chosen.address, other)}>
-                    {labels.move(labels[other])}
-                  </MenuItem>
-                ))}
-              {chosen.members && (
-                <MenuItem onClick={() => onExpand(line, at)}>{labels.expand}</MenuItem>
-              )}
-              <MenuItem onClick={() => onRemove(line, at, true)}>{labels.removeItem}</MenuItem>
-            </MenuContent>
-          )}
-        </Menu>
+        <RecipientsChipMenu
+          line={line}
+          one={chosen}
+          anchor={menu?.anchor}
+          open={menu?.open === true}
+          onClose={() => setMenu((last) => last && { ...last, open: false })}
+          // Later: folded at once, the line would lose the chip that gets the focus back.
+          onClosed={() => setTimeout(() => setMenu((last) => (last?.open ? last : undefined)), 0)}
+          labels={labels}
+          targets={targets}
+          onEdit={() => onEdit(line, at)}
+          onMove={(address, to) => onMove(line, address, to)}
+          onExpand={() => onExpand(line, at)}
+          onRemove={() => onRemove(line, at, true)}
+        />
       </div>
     );
   },

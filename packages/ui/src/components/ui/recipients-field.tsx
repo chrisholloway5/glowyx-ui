@@ -53,14 +53,16 @@ export interface RecipientsFieldOwnProps {
   inside?: readonly string[] | ((recipient: Recipient) => boolean) | undefined;
   /** How many chips there can be on all lines together. Default no limit. */
   max?: number | undefined;
-  /** Whether the line Copy shows. Default `false`, or while it holds somebody. */
+  /** Whether the line Copy shows. It always does while it holds somebody. Default `false`. */
   showCc?: boolean | undefined;
   /** Whether it shows to begin with. Default `false`. */
   defaultShowCc?: boolean | undefined;
-  /** Whether the line Hidden copy shows. Default `false`, or while it holds somebody. */
+  /** Whether the line Hidden copy shows. It always does while it holds somebody. Default `false`. */
   showBcc?: boolean | undefined;
   /** Whether it shows to begin with. Default `false`. */
   defaultShowBcc?: boolean | undefined;
+  /** Called with what `load` threw. Default: it goes to the console. */
+  onError?: ((error: unknown) => void) | undefined;
   /** The names in a form, which gets one entry for each address of a line. Default none. */
   name?: { to?: string; cc?: string; bcc?: string } | undefined;
   /** The id of a form that isn't around it. */
@@ -100,6 +102,7 @@ export const RecipientsField = forwardRef<HTMLDivElement, RecipientsFieldProps>(
       defaultValue = empty,
       onValueChange,
       load,
+      onError,
       inside,
       max,
       showCc,
@@ -118,7 +121,8 @@ export const RecipientsField = forwardRef<HTMLDivElement, RecipientsFieldProps>(
     },
     forwardedRef,
   ) {
-    const words = { ...recipientsFieldLabels, ...labels };
+    // The same as long as nothing changes, so that the chips aren't drawn again.
+    const words = useMemo(() => ({ ...recipientsFieldLabels, ...labels }), [labels]);
     const root = useRef<HTMLDivElement>(null);
     const ref = useMergedRefs(forwardedRef, root);
     const { key, ref: anchor } = useFormReset<HTMLInputElement>(undefined);
@@ -128,16 +132,21 @@ export const RecipientsField = forwardRef<HTMLDivElement, RecipientsFieldProps>(
       defaultValue,
       isSame,
     );
-    // The same lists as long as nothing changes, so that the chips aren't drawn again.
     const value = useMemo(() => whole(held), [held]);
     const [ownCc, setOwnCc] = useState(defaultShowCc);
     const [ownBcc, setOwnBcc] = useState(defaultShowBcc);
+    /** The line that somebody took the last chip of, to put it right. */
+    const [edited, setEdited] = useState<RecipientsLine>();
+    const holds = (line: RecipientsLine) => value[line].length > 0 || edited === line;
+    // Whoever gets the mail is never out of sight.
     const shows = {
       to: true,
-      cc: showCc ?? (ownCc || value.cc.length > 0),
-      bcc: showBcc ?? (ownBcc || value.bcc.length > 0),
+      cc: holds("cc") || (showCc ?? ownCc),
+      bcc: holds("bcc") || (showBcc ?? ownBcc),
     };
     const [flashing, setFlashing] = useState<readonly string[]>([]);
+    /** Whether the last ones found no room. */
+    const [isOver, setOver] = useState(false);
     const { announce, region } = useAnnounce();
     const boxes = useRef<Partial<Record<RecipientsLine, RecipientsLineHandle | null>>>({});
     const canChange = !disabled && !readOnly;
@@ -151,8 +160,10 @@ export const RecipientsField = forwardRef<HTMLDivElement, RecipientsFieldProps>(
       return () => clearTimeout(timer);
     }, [flashing]);
 
-    // A chip can go from outside too, while it has the focus. `goTo` below says better where to.
-    useFocusHandover(root, value, () =>
+    const drawn = useMemo(() => [value, key], [value, key]);
+    // A chip can go from outside too, while it has the focus, and a reset of the form draws the boxes
+    // anew. `goTo` below says better where to.
+    useFocusHandover(root, drawn, () =>
       root.current?.querySelector<HTMLElement>("[data-slot=recipients-field-input]"),
     );
 
@@ -160,13 +171,8 @@ export const RecipientsField = forwardRef<HTMLDivElement, RecipientsFieldProps>(
     const goTo = useRef<{ line: RecipientsLine; address: string | undefined }>(undefined);
     useEffect(() => {
       const target = goTo.current;
-      if (!target) return;
       goTo.current = undefined;
-      const line = root.current?.querySelector(`[data-line=${target.line}]`);
-      const chip = [...(line?.querySelectorAll<HTMLElement>("[data-address]") ?? [])].find(
-        (one) => one.dataset.address === target.address,
-      );
-      (chip ?? line)?.querySelector<HTMLElement>(chip ? "[data-chip-stop]" : "input")?.focus();
+      if (target) boxes.current[target.line]?.goTo(target.address);
     });
 
     const change = (next: Recipients, reason: RecipientsFieldDetails["reason"]) => {
@@ -176,7 +182,13 @@ export const RecipientsField = forwardRef<HTMLDivElement, RecipientsFieldProps>(
     const nameOf = (one: Recipient) => one.name || one.address;
     const lineOf = (all: Recipients, one: Recipient) =>
       lines.find((line) => all[line].some((other) => keyOf(other) === keyOf(one)));
-    const total = () => lines.reduce((sum, line) => sum + value[line].length, 0);
+    /** Goes on showing the line that somebody works in, though its last chip goes. */
+    const keep = (line: RecipientsLine) => {
+      if (line === "cc") setOwnCc(true);
+      if (line === "bcc") setOwnBcc(true);
+    };
+    const total = lines.reduce((sum, line) => sum + value[line].length, 0);
+    const room = max === undefined ? Number.POSITIVE_INFINITY : max - total;
 
     /** Puts them into a line at a place, leaving out who is there already. */
     const put = (
@@ -189,11 +201,11 @@ export const RecipientsField = forwardRef<HTMLDivElement, RecipientsFieldProps>(
       const next = { ...all, [line]: [...all[line]] };
       const added: Recipient[] = [];
       const twice: Recipient[] = [];
-      let over = 0;
+      const over: Recipient[] = [];
       for (const one of given) {
         if (!one.address) continue;
         if (lineOf(next, one)) twice.push(one);
-        else if (added.length >= room) over += 1;
+        else if (added.length >= room) over.push(one);
         else {
           next[line].splice(at + added.length, 0, one);
           added.push(one);
@@ -206,6 +218,7 @@ export const RecipientsField = forwardRef<HTMLDivElement, RecipientsFieldProps>(
       { next, added, twice, over }: ReturnType<typeof put>,
       start: string | undefined = undefined,
     ) => {
+      setOver(over.length > 0);
       const [first] = twice;
       const where = first && lineOf(next, first);
       if (first && where)
@@ -223,7 +236,7 @@ export const RecipientsField = forwardRef<HTMLDivElement, RecipientsFieldProps>(
         [
           start ?? (added.length > 0 && words.added(added.length, wrong)),
           first && where && words.duplicate(nameOf(first), words[where]),
-          over > 0 && max !== undefined && words.full(max),
+          over.length > 0 && max !== undefined && words.full(max),
         ]
           .filter(Boolean)
           .join(". "),
@@ -232,10 +245,10 @@ export const RecipientsField = forwardRef<HTMLDivElement, RecipientsFieldProps>(
 
     const onAdd = (line: RecipientsLine, from: string | Recipient, pasted: boolean) => {
       const given = typeof from === "string" ? parseRecipients(from) : [from];
-      const room = max === undefined ? Number.POSITIVE_INFINITY : max - total();
       const result = put(value, line, value[line].length, given, room);
       if (result.added.length > 0) change(result.next, pasted ? "paste" : "add");
       said(result);
+      return result.over.map(writeRecipient).join(", ");
     };
     const without = (line: RecipientsLine, at: number): Recipients => ({
       ...value,
@@ -250,6 +263,7 @@ export const RecipientsField = forwardRef<HTMLDivElement, RecipientsFieldProps>(
         ?.contains(document.activeElement);
       if (fromMenu || (hadFocus && document.activeElement?.tagName !== "INPUT")) {
         goTo.current = { line, address: near?.address };
+        keep(line);
       }
       change(without(line, at), "remove");
       announce(words.removed(nameOf(one)));
@@ -258,6 +272,7 @@ export const RecipientsField = forwardRef<HTMLDivElement, RecipientsFieldProps>(
       const one = value[line][at] as Recipient;
       // A group has no text of its own to put right.
       if (one.members) return;
+      setEdited(line);
       change(without(line, at), "remove");
       boxes.current[line]?.write(writeRecipient(one));
     };
@@ -265,8 +280,7 @@ export const RecipientsField = forwardRef<HTMLDivElement, RecipientsFieldProps>(
       const one = value[from].find((other) => other.address === address);
       // A chip can be dropped on its own line, or come from another field.
       if (!one || from === to) return;
-      if (to === "cc") setOwnCc(true);
-      if (to === "bcc") setOwnBcc(true);
+      keep(to);
       goTo.current = { line: to, address };
       change(
         {
@@ -279,21 +293,32 @@ export const RecipientsField = forwardRef<HTMLDivElement, RecipientsFieldProps>(
       announce(words.moved(nameOf(one), words[to]));
     };
     const onExpand = (line: RecipientsLine, at: number) => {
-      // The group makes room for one more than there is.
-      const room = max === undefined ? Number.POSITIVE_INFINITY : max - total() + 1;
       const members = (value[line][at] as Recipient).members ?? [];
-      const result = put(without(line, at), line, at, members, room);
+      // The group makes room for one more than there is.
+      const result = put(without(line, at), line, at, members, room + 1);
+      // Half a group would lose the others without a word.
+      if (result.over.length > 0) {
+        setOver(true);
+        return announce(words.full(max as number));
+      }
       goTo.current = { line, address: result.added[0]?.address };
       change(result.next, "expand");
       said(result);
     };
 
-    const domains = typeof inside === "function" ? undefined : inside?.map((d) => d.toLowerCase());
-    const isOutside = (one: Recipient): boolean => {
-      if (typeof inside === "function") return !inside(one);
-      if (!domains) return false;
-      return !domains.includes(one.address.slice(one.address.lastIndexOf("@") + 1).toLowerCase());
-    };
+    const asks = typeof inside === "function" ? inside : undefined;
+    const domains = typeof inside === "function" ? undefined : inside?.join(", ").toLowerCase();
+    const isOutside = useMemo(() => {
+      const isOut = (one: Recipient): boolean => {
+        // A group is outside if somebody in it is. Its own address may be a name.
+        if (one.members)
+          return one.members.some((member) => isEmail(member.address) && isOut(member));
+        if (asks) return !asks(one);
+        const domain = one.address.slice(one.address.lastIndexOf("@") + 1).toLowerCase();
+        return domains !== undefined && !domains.split(", ").includes(domain);
+      };
+      return isOut;
+    }, [asks, domains]);
     const outsiders = new Set(
       lines
         .flatMap((line) => value[line])
@@ -325,6 +350,9 @@ export const RecipientsField = forwardRef<HTMLDivElement, RecipientsFieldProps>(
                 isOutside={isOutside}
                 flashing={flashing}
                 load={load}
+                onError={onError}
+                form={form}
+                targets={lines.filter((to) => shows[to] || given[to] !== false)}
                 size={size}
                 disabled={disabled}
                 readOnly={readOnly}
@@ -344,7 +372,7 @@ export const RecipientsField = forwardRef<HTMLDivElement, RecipientsFieldProps>(
                 variant="ghost"
                 size="sm"
                 onClick={() => {
-                  (line === "cc" ? setOwnCc : setOwnBcc)(true);
+                  keep(line);
                   goTo.current = { line, address: undefined };
                 }}
               >
@@ -355,17 +383,23 @@ export const RecipientsField = forwardRef<HTMLDivElement, RecipientsFieldProps>(
         )}
         {outsiders > 0 && (
           <p data-slot="recipients-field-outsiders" className="text-muted-foreground text-sm">
-            <bdi>{words.outsiders(outsiders, domains?.join(", "))}</bdi>
+            <bdi>{words.outsiders(outsiders, domains)}</bdi>
+          </p>
+        )}
+        {isOver && max !== undefined && total >= max && (
+          <p data-slot="recipients-field-full" className="text-muted-foreground text-sm">
+            {words.full(max)}
           </p>
         )}
         <input ref={anchor as Ref<HTMLInputElement>} type="hidden" form={form} />
         {lines.map((line) =>
-          value[line].flatMap((one) => {
+          value[line].flatMap((one, at) => {
             const field = name?.[line];
             if (field === undefined || (!one.members && !isEmail(one.address))) return [];
             return (
               <input
-                key={`${line}:${one.address}`}
+                // biome-ignore lint/suspicious/noArrayIndexKey: the app may give an address twice, and these hold no state
+                key={`${line}:${at}`}
                 type="hidden"
                 name={field}
                 form={form}
