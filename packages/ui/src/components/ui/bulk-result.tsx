@@ -322,6 +322,7 @@ export const BulkResult = forwardRef<HTMLElement, BulkResultProps>(function Bulk
               id={headingId}
               tabIndex={-1}
               data-slot="bulk-result-summary"
+              suppressHydrationWarning
               className="m-0 min-w-0 wrap-anywhere rounded-sm font-semibold text-base focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
             >
               {summary}
@@ -348,7 +349,11 @@ export const BulkResult = forwardRef<HTMLElement, BulkResultProps>(function Bulk
                           aria-hidden="true"
                           className="size-4 shrink-0 group-data-panel-open/head:rotate-90 rtl:-scale-x-100"
                         />
-                        <span data-slot="bulk-result-text" className="min-w-0 wrap-anywhere">
+                        <span
+                          data-slot="bulk-result-text"
+                          className="min-w-0 wrap-anywhere"
+                          suppressHydrationWarning
+                        >
                           {say.group(group.cause, ids.length, text(ids.length))}
                         </span>
                       </CollapsibleTrigger>
@@ -358,6 +363,7 @@ export const BulkResult = forwardRef<HTMLElement, BulkResultProps>(function Bulk
                           size="sm"
                           loading={waits}
                           onClick={() => retry(group, place)}
+                          suppressHydrationWarning
                         >
                           {say.retry(ids.length, text(ids.length))}
                         </Button>

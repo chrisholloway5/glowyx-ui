@@ -339,7 +339,7 @@ export const DryRun = forwardRef<HTMLElement, DryRunProps>(function DryRun(
           )}
           {state !== "planning" && state !== "error" && plan && (
             <>
-              <p data-slot="dry-run-summary" className="m-0 font-medium">
+              <p data-slot="dry-run-summary" className="m-0 font-medium" suppressHydrationWarning>
                 {nothing && present.length === 0 ? say.nothing : summary}
               </p>
               {present.length > 1 && (
@@ -351,7 +351,7 @@ export const DryRun = forwardRef<HTMLElement, DryRunProps>(function DryRun(
                 >
                   <ChoiceChip value="all">{say.all}</ChoiceChip>
                   {present.map((kind) => (
-                    <ChoiceChip key={kind} value={kind}>
+                    <ChoiceChip key={kind} value={kind} suppressHydrationWarning>
                       {say.kind(kind)} {text(plan.counts[kind])}
                     </ChoiceChip>
                   ))}
@@ -412,10 +412,10 @@ export const DryRun = forwardRef<HTMLElement, DryRunProps>(function DryRun(
                 <>
                   <Alert variant="warning" size="sm" role="none">
                     <AlertTitle>{say.held}</AlertTitle>
-                    <AlertDescription>{held.reason}</AlertDescription>
+                    <AlertDescription suppressHydrationWarning>{held.reason}</AlertDescription>
                   </Alert>
                   <Field invalid={kept.wrong}>
-                    <FieldLabel>{say.type(text(held.number))}</FieldLabel>
+                    <FieldLabel suppressHydrationWarning>{say.type(text(held.number))}</FieldLabel>
                     <Input
                       ref={input}
                       value={kept.typed}
@@ -425,7 +425,7 @@ export const DryRun = forwardRef<HTMLElement, DryRunProps>(function DryRun(
                       onValueChange={(typed) => setKept({ ...kept, typed, wrong: false })}
                     />
                     {kept.wrong && (
-                      <FieldError match role="alert">
+                      <FieldError match role="alert" suppressHydrationWarning>
                         {say.missing(text(held.number))}
                       </FieldError>
                     )}
