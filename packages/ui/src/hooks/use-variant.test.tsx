@@ -135,12 +135,12 @@ describe("useVariant", () => {
     expect(result.current).toBe("a");
   });
 
-  it("calls onSeen once for each mounted component when its variant is known", () => {
-    const onSeen = vi.fn();
+  it("calls onVariantChange once for each mounted component when its variant is known", () => {
+    const onVariantChange = vi.fn();
     const name = nextName();
-    const { result } = use(name, ["a", "b"], { onSeen });
-    expect(onSeen).toHaveBeenCalledTimes(1);
-    expect(onSeen).toHaveBeenCalledWith(result.current);
+    const { result } = use(name, ["a", "b"], { onVariantChange });
+    expect(onVariantChange).toHaveBeenCalledTimes(1);
+    expect(onVariantChange).toHaveBeenCalledWith(result.current);
   });
 
   it("takes another tab's choice", () => {
@@ -180,23 +180,61 @@ describe("useVariant", () => {
 
   it("chooses for another name, and tells of it", () => {
     vi.spyOn(Math, "random").mockReturnValue(0);
-    const onSeen = vi.fn();
+    const onVariantChange = vi.fn();
     const [first, second] = [nextName(), nextName()];
     const { result, rerender } = renderHook(
       ({ name, weights }: { name: string; weights: number[] }) =>
-        useVariant(name, ["a", "b"], { weights, onSeen }),
+        useVariant(name, ["a", "b"], { weights, onVariantChange }),
       { initialProps: { name: first, weights: [1, 0] }, wrapper: StrictMode },
     );
     rerender({ name: second, weights: [0, 1] });
     expect(result.current).toBe("b");
     rerender({ name: first, weights: [0, 1] });
     expect(result.current).toBe("a");
-    expect(onSeen.mock.calls).toEqual([["a"], ["b"], ["a"]]);
+    expect(onVariantChange.mock.calls).toEqual([["a"], ["b"], ["a"]]);
   });
 
   it("chooses itself when the forced one isn't in the list", () => {
     vi.spyOn(Math, "random").mockReturnValue(0);
     expect(use(nextName(), ["a", "b"], { forced: "old" }).result.current).toBe("a");
+  });
+
+  it("leaves another list with the same name alone, as after a new version of the site", () => {
+    vi.spyOn(Math, "random").mockReturnValue(0);
+    const name = nextName();
+    const old = use(name, ["a", "b"]);
+    const next = use(name, ["c", "d"]);
+    // The two would else take the place from each other for ever, under everybody's eyes.
+    expect(old.result.current).toBe("a");
+    expect(next.result.current).toBe("c");
+    expect(storedOf(name)).toBe("c");
+    // Another tab of the old site writes its own.
+    act(() => {
+      localStorage.setItem(keyOf(name), encodeRemembered("b", undefined));
+      window.dispatchEvent(new StorageEvent("storage", { key: keyOf(name) }));
+    });
+    expect(next.result.current).toBe("c");
+    expect(storedOf(name)).toBe("b");
+  });
+
+  it("always finds one, also at the very end and with weights that are no numbers", () => {
+    vi.spyOn(Math, "random").mockReturnValue(1 - 2 ** -53);
+    expect(use(nextName(), ["a", "b", "c"], { weights: [0.1, 0.2, 0.7] }).result.current).toBe("c");
+    expect(use(nextName(), ["a", "b"], { weights: [1, 0] }).result.current).toBe("a");
+    expect(use(nextName(), ["a", "b"], { weights: [Number.NaN, 1] }).result.current).toBe("b");
+  });
+
+  it("keeps the page when the statistics throw", () => {
+    const report = vi.fn();
+    vi.stubGlobal("reportError", report);
+    const error = new Error("ours");
+    const onVariantChange = () => {
+      throw error;
+    };
+    const { result } = use(nextName(), ["a"], { onVariantChange });
+    expect(result.current).toBe("a");
+    expect(report.mock.calls).toEqual([[error]]);
+    vi.unstubAllGlobals();
   });
 
   it("gives the second to one in ten", () => {

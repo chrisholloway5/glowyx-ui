@@ -7,17 +7,17 @@ const options: PropDocs<UseVariantOptions> = {
     type: "readonly number[]",
     default: "1 each",
     description:
-      "How often each version is chosen, in the order of `variants`: `[9, 1]` gives the second to one in ten. One with a weight of 0 is never chosen.",
+      "How often each version is chosen, in the order of `variants`: `[9, 1]` gives the second to one in ten. One with a weight of 0 is never chosen, but whoever has it already keeps it.",
   },
   forced: {
     type: "string",
     description:
       "A version to show without choosing or storing one, such as what your server has chosen.",
   },
-  onSeen: {
+  onVariantChange: {
     type: "(variant: string) => void",
     description:
-      "Called once when the version is known, and again when it is another. For your statistics.",
+      "Called when the version is known, and again when it is another, once in each component that calls the hook. For your statistics.",
   },
 };
 
@@ -38,7 +38,7 @@ export default {
   ],
   imports: ["Button", "useVariant"],
   usage: `export function JoinButton({ count }: { count: (version: string) => void }) {
-  const words = useVariant("join-button", ["Join free", "Start now"], { onSeen: count });
+  const words = useVariant("join-button", ["Join free", "Start now"], { onVariantChange: count });
 
   return <Button className={words ? undefined : "invisible"}>{words ?? "Join free"}</Button>;
 }`,
@@ -67,7 +67,7 @@ export default {
     {
       id: "count",
       title: "Count what is seen and what is done",
-      text: "`onSeen` tells which version was drawn. Send it with an id, and with it what people did afterwards: the hook does no statistics. In many countries you need consent before you store a choice like this one.",
+      text: "`onVariantChange` tells which version was drawn, also far down the page: `useInView` knows when somebody has it on screen. Send it with an id, and with it what people did afterwards: the hook does no statistics. In many countries you need consent before you store a choice like this one.",
     },
   ],
   signature:
@@ -85,7 +85,7 @@ export default {
     },
     "options.weights": options.weights,
     "options.forced": options.forced,
-    "options.onSeen": options.onSeen,
+    "options.onVariantChange": options.onVariantChange,
   },
   returns: {
     type: "V | undefined",

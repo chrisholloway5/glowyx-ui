@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRemembered } from "./use-remembered.js";
 import { useStableCallback } from "./use-stable-callback.js";
 
@@ -9,20 +9,26 @@ export interface UseVariantOptions {
   weights?: readonly number[] | undefined;
   /** A version to show without choosing or storing one, such as what your server has chosen. */
   forced?: string | undefined;
-  /** Called once when the version is known, and again when it is another. For your statistics. */
-  onSeen?: ((variant: string) => void) | undefined;
+  /**
+   * Called when the version is known, and again when it is another, once in each component that calls
+   * the hook. For your statistics.
+   */
+  onVariantChange?: ((variant: string) => void) | undefined;
 }
 
 /** One of them by chance. One with a weight of 0 is never chosen, unless all have it. */
 function pick<V>(variants: readonly V[], weights: readonly number[] = []): V | undefined {
-  const shares = variants.map((_, at) => Math.max(0, weights[at] ?? 1));
-  const total = shares.reduce((sum, share) => sum + share, 0);
-  if (total === 0) return variants[Math.floor(Math.random() * variants.length)];
-  let left = Math.random() * total;
-  return variants.find((_, at) => {
-    left -= shares[at] as number;
-    return left < 0;
+  const given = variants.map((_, at) => Math.max(0, weights[at] ?? 1) || 0);
+  const shares = given.some((share) => share > 0) ? given : given.map(() => 1);
+  let left = Math.random() * shares.reduce((sum, share) => sum + share, 0);
+  let chosen: V | undefined;
+  // Goes on to the last with a share, for sums of fractions may come out a hair too small.
+  variants.forEach((variant, at) => {
+    const share = shares[at] as number;
+    if (share > 0 && left >= 0) chosen = variant;
+    left -= share;
   });
+  return chosen;
 }
 
 /**
@@ -35,13 +41,20 @@ function pick<V>(variants: readonly V[], weights: readonly number[] = []): V | u
 export function useVariant<V extends string>(
   name: string,
   variants: readonly V[],
-  { weights, forced, onSeen }: UseVariantOptions = {},
+  { weights, forced, onVariantChange }: UseVariantOptions = {},
 ): V | undefined {
   const { value, setValue, known } = useRemembered<string | undefined>(`glowyx-variant:${name}`, {
     defaultValue: undefined,
   });
   const find = (wanted: string | undefined) => variants.find((variant) => variant === wanted);
-  const variant = find(forced) ?? find(value);
+  const stored = find(value);
+  // Another list with the same name, as in a tab with an older version of the site, may store what isn't
+  // in this one. The two would take the place from each other for ever.
+  const [last, setLast] = useState<{ name: string; variant: V } | undefined>(undefined);
+  if (stored !== undefined && (last?.variant !== stored || last.name !== name)) {
+    setLast({ name, variant: stored });
+  }
+  const variant = find(forced) ?? stored ?? (last?.name === name ? find(last.variant) : undefined);
 
   // Another piece may have chosen a moment ago: `last` is what is stored now.
   const choose = useStableCallback(() => setValue((last) => find(last) ?? pick(variants, weights)));
@@ -51,12 +64,17 @@ export function useVariant<V extends string>(
     if (isMissing) choose();
   }, [isMissing, name, choose]);
 
-  const tell = useStableCallback(onSeen);
+  const tell = useStableCallback(onVariantChange);
   const told = useRef("");
   useEffect(() => {
     if (variant === undefined || told.current === `${name}:${variant}`) return;
     told.current = `${name}:${variant}`;
-    tell(variant);
+    try {
+      tell(variant);
+    } catch (error) {
+      // A blocker may have taken the statistics away. In an effect that would take the whole page along.
+      reportError(error);
+    }
   }, [name, variant, tell]);
 
   return variant;
