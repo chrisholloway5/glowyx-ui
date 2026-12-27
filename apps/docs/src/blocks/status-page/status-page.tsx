@@ -108,9 +108,9 @@ const colours: Record<OverallStatus, string> = {
 export function StatusPage({
   title = text.title,
   description = text.description,
-  groups: givenGroups = ourGroups,
-  incidents: givenIncidents = ourIncidents,
-  planned = ourPlanned,
+  groups: ownGroups,
+  incidents: ownIncidents,
+  planned: ownPlanned,
   updatedAt: ownUpdated,
   staleAfter = 300_000,
   refresh,
@@ -123,8 +123,13 @@ export function StatusPage({
   ...props
 }: StatusPageProps) {
   const labels = { ...ourLabels, ...given };
+  // A page with services of its own gets none of the sample's incidents: they would be read as its own.
+  const isMadeUp = ownGroups === undefined && !refresh;
+  const givenGroups = ownGroups ?? (isMadeUp ? ourGroups : []);
+  const givenIncidents = ownIncidents ?? (isMadeUp ? ourIncidents : []);
+  const planned = ownPlanned ?? (isMadeUp ? ourPlanned : []);
   // The sample stands still at its moment.
-  const isSample = givenGroups === ourGroups && ownUpdated === undefined && !refresh;
+  const isSample = isMadeUp && ownUpdated === undefined;
   const givenUpdated = isSample ? ourUpdated : ownUpdated;
   const reader = useNow({
     every: "minute",

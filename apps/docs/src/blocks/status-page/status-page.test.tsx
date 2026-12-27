@@ -11,6 +11,8 @@ import { daysWith } from "./status-page-sample";
 afterEach(cleanup);
 
 const updatedAt = "2026-12-27T09:00:00Z";
+/** What a page of one's own shows: the same as the sample, but its own. */
+const own = { groups: data.groups, incidents: data.incidents, planned: data.planned };
 
 /** The reader's clock goes on from there. */
 const present = Date.now();
@@ -194,12 +196,25 @@ describe("the page", () => {
             services: [{ id: "a", name: "New", status: "up", days, uptime: 100 }],
           },
         ]}
+        incidents={data.incidents}
       />,
     );
     expect(screen.getByText("Worked 100% of 10 days")).toBeTruthy();
     expect(screen.queryByText("90 days ago")).toBeNull();
     const late = screen.getByText("Receipts came late").closest("li") as HTMLElement;
     expect(late.textContent).toMatch(/1:00–1:40\sPM/);
+  });
+
+  it("lends none of the sample's incidents and services to a page with its own", () => {
+    render(<StatusPage groups={allUp} />);
+    expect(screen.getByText("All systems work")).toBeTruthy();
+    expect(screen.queryByText("Checkout takes longer than usual")).toBeNull();
+    expect(screen.queryByText("We move the mail to a new home")).toBeNull();
+    cleanup();
+    // Before the first answer nobody knows anything.
+    render(<StatusPage refresh={() => new Promise(() => {})} />);
+    expect(screen.getByText(data.labels.overall.none)).toBeTruthy();
+    expect(screen.queryByText("Web shop")).toBeNull();
   });
 
   it("marks planned work that is going on, says so at the top, and drops what is over", () => {
@@ -284,7 +299,7 @@ describe("refresh", () => {
           answer = resolve;
         }),
     );
-    render(<StatusPage updatedAt={updatedAt} refresh={refresh} />);
+    render(<StatusPage {...own} updatedAt={updatedAt} refresh={refresh} />);
     const summary = document.querySelector("summary") as HTMLElement;
     fireEvent.click(summary);
     act(() => summary.focus());
@@ -302,7 +317,7 @@ describe("refresh", () => {
 
   it("keeps the old figures when a question fails, and asks again", async () => {
     const refresh = vi.fn(() => Promise.reject(new Error("no")));
-    render(<StatusPage updatedAt={updatedAt} refresh={refresh} />);
+    render(<StatusPage {...own} updatedAt={updatedAt} refresh={refresh} />);
     await minute();
     await minute();
     expect(refresh).toHaveBeenCalledTimes(2);
@@ -319,7 +334,7 @@ describe("refresh", () => {
         answer = resolve;
       });
     });
-    render(<StatusPage updatedAt={updatedAt} refresh={refresh} />);
+    render(<StatusPage {...own} updatedAt={updatedAt} refresh={refresh} />);
     await minute();
     await minute();
     expect(signal?.aborted).toBe(true);
@@ -344,7 +359,7 @@ describe("refresh", () => {
       news("up", Date.now() - 1000),
     ];
     const refresh = async () => answers.shift() as StatusNews;
-    render(<StatusPage updatedAt={updatedAt} refresh={refresh} />);
+    render(<StatusPage {...own} updatedAt={updatedAt} refresh={refresh} />);
     await minute();
     await minute();
     expect(screen.getByRole("status").textContent).toBe("Something is slow or faulty");
@@ -370,7 +385,7 @@ describe("refresh", () => {
 
   it("hands the focus on when its incident goes with newer figures", async () => {
     const refresh = async (): Promise<StatusNews> => ({ ...news("up"), incidents: [] });
-    render(<StatusPage updatedAt={updatedAt} refresh={refresh} />);
+    render(<StatusPage {...own} updatedAt={updatedAt} refresh={refresh} />);
     act(() => (document.querySelector("summary") as HTMLElement).focus());
     await minute();
     expect(document.querySelector("summary")).toBeNull();
@@ -380,10 +395,12 @@ describe("refresh", () => {
   it("lets newer props win, and drops an answer after it is gone", async () => {
     let signal: AbortSignal | undefined;
     const refresh = vi.fn(async (_: AbortSignal) => news("down"));
-    const { rerender, unmount } = render(<StatusPage updatedAt={updatedAt} refresh={refresh} />);
+    const { rerender, unmount } = render(
+      <StatusPage {...own} updatedAt={updatedAt} refresh={refresh} />,
+    );
     await minute();
     expect(screen.getByRole("status").textContent).toBe("Everything is down");
-    rerender(<StatusPage updatedAt={Date.now() + 1000} refresh={refresh} />);
+    rerender(<StatusPage {...own} updatedAt={Date.now() + 1000} refresh={refresh} />);
     expect(screen.getByRole("status").textContent).toBe("Something is slow or faulty");
     refresh.mockImplementationOnce((given) => {
       signal = given;

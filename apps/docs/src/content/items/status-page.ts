@@ -10,7 +10,7 @@ export default {
   keywords: ["service status", "uptime page", "incident history", "outage", "maintenance"],
   makeItYours: [
     {
-      text: "Give it `groups`, `incidents`, `planned` and `updatedAt` from your server. The line at the top is worked out by `overallOf` in `status-page-rules.ts` and can't be set by hand: an open incident keeps it from saying that all works.",
+      text: "Give it `groups`, `incidents`, `planned` and `updatedAt` from your server. The line at the top is worked out by `overallOf` in `status-page-rules.ts` and can't be set by hand: an open incident keeps it from saying that all works. What you leave out beside your own `groups` stays empty.",
     },
     {
       text: "Pass `refresh` and it asks every minute while the page is looked at, and at once when somebody comes back to it. Answer with `groups`, `incidents`, `updatedAt` and, if you like, `planned`. After five minutes without news, or `staleAfter`, the line says that nobody knows how it is now, and when it last heard.",
