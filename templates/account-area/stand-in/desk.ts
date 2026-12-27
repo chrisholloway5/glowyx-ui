@@ -73,7 +73,7 @@ const doings: { [Name in DeskAct]: Doing<Name> } = {
   },
   card: async (data, { last4 }, caller) => {
     const here = await presentIn(data, caller);
-    if (here && /^\d{4}$/.test(last4)) takeCard(here.place, last4);
+    if (here && /^\d{4}$/.test(last4)) takeCard(data, here, last4);
     return null;
   },
 };

@@ -11,6 +11,7 @@ import {
   type FormResult,
   SessionTimeout,
   StepUpProvider,
+  useInterval,
   useStableCallback,
   useStepUp,
 } from "glowyx-ui";
@@ -302,6 +303,19 @@ export function useAnswer<Name extends Reading>(act: Name) {
     void get();
   }, [round, get]);
   return { ...answer, again: () => void get(true) };
+}
+
+/**
+ * While the bank thinks about a payment, the page looks again every three seconds. Once the bank has answered, it asks
+ * for all else as well: what waits for somebody stands in other places too.
+ */
+export function useUntilAnswered(again: () => void, isUnderWay = false) {
+  useInterval(again, isUnderWay ? 3000 : null);
+  const was = useRef(isUnderWay);
+  useEffect(() => {
+    if (was.current && !isUnderWay) refresh();
+    was.current = isUnderWay;
+  }, [isUnderWay]);
 }
 
 /**

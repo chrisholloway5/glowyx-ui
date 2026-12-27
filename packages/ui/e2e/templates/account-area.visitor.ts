@@ -97,6 +97,11 @@ export class Visitor {
     return this;
   }
 
+  /** Gives the page of the payment service a card with these last digits. */
+  async giveCard(last4: string): Promise<void> {
+    await this.desk("card", { last4 });
+  }
+
   /** The code that somebody's app shows now. */
   async code(): Promise<string> {
     const { app } = await this.desk<{ app: { code: string } | null }>("look");

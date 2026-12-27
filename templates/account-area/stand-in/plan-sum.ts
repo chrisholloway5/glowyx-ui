@@ -1,3 +1,4 @@
+import type { Reason } from "@/components/payment-failed/payment-failed-data";
 import { planOf, plans, tax } from "@/content/plans";
 import { inside, site } from "@/content/site";
 import type { PlanChoice, PlanQuote } from "@/lib/acts";
@@ -6,6 +7,21 @@ import type { PlanChoice, PlanQuote } from "@/lib/acts";
  * What a change of plan costs today. It counts in pence, since 0.1 + 0.2 isn't 0.3 for a computer, and in days on
  * the calendar of the site. A payment service does all of this for you: ask it, and show what it says.
  */
+
+export interface Missing {
+  /** The number of the bill, and the plan that it was for. */
+  bill: string;
+  plan: string;
+  /** In pence. */
+  amount: number;
+  reason: Reason;
+  /** The days on which it was tried, the first one first. */
+  tries: string[];
+  /** The day of the next try by itself, or `null` when there is none left. */
+  nextTry: string | null;
+  /** The last day on which everything goes on without it. */
+  until: string;
+}
 
 export interface KeptPlan extends PlanChoice {
   status: "trial" | "active" | "failed" | "ending" | "free";
@@ -16,8 +32,8 @@ export interface KeptPlan extends PlanChoice {
   anchor: number;
   /** What is over from an earlier payment, in pence. */
   credit: number;
-  /** `until`: how long everything goes on without it. */
-  missing: { amount: number; day: string; reason: string; until: string } | null;
+  /** The payment that a bill is waiting for. */
+  missing: Missing | null;
   coming: (PlanChoice & { date: string }) | null;
 }
 
@@ -52,6 +68,13 @@ export function monthsBefore(day: string, count: number): string {
 export const priceOf = ({ plan, period, seats }: PlanChoice) =>
   penceOf(planOf(plan)?.prices[period] ?? "0") * seats;
 
+/** How a plan stands that goes on: a payment may still be missing for it. */
+export const goingOn = ({ missing }: Pick<KeptPlan, "missing">) => (missing ? "failed" : "active");
+
+/** The last day of what is there: a missing payment may end it sooner. */
+export const lastDayOf = ({ missing, to }: Pick<KeptPlan, "missing" | "to">) =>
+  missing && missing.until < to ? missing.until : to;
+
 export const isSameChoice = (one: PlanChoice, other: PlanChoice) =>
   one.plan === other.plan &&
   one.seats === other.seats &&
@@ -78,7 +101,8 @@ export interface Sum {
   quote: PlanQuote;
   /** In pence. */
   dueNow: number;
-  lines: { text: string; amount: number }[];
+  /** `isMissing`: it is paid with the same payment, and has a bill of its own already. */
+  lines: { text: string; amount: number; isMissing?: true }[];
   /** What there is once it is paid. */
   after: KeptPlan;
 }
@@ -116,7 +140,7 @@ export function sumOf(now: KeptPlan, wanted: PlanChoice, there: number, today: s
       status: isTrial ? "trial" : now.status,
       coming: { ...choice, date: now.to },
     };
-    if (now.status === "ending") after.status = "active";
+    if (now.status === "ending") after.status = goingOn(now);
     next = full > 0 ? { amount: full, date: now.to } : null;
   } else if (isTrial) {
     after = { ...kept, ...choice };
@@ -134,7 +158,8 @@ export function sumOf(now: KeptPlan, wanted: PlanChoice, there: number, today: s
       lines.push({ text: old, amount: -unused });
     }
     if (now.missing) {
-      lines.push({ text: "The payment that is still missing", amount: now.missing.amount });
+      const { amount } = now.missing;
+      lines.push({ text: "The payment that is still missing", amount, isMissing: true });
     }
     if (now.credit > 0) lines.push({ text: "Left over from before", amount: -now.credit });
     const total = lines.reduce((sum, { amount }) => sum + amount, 0);

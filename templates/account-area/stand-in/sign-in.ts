@@ -3,6 +3,7 @@ import { goOnTo, inside, pages, passwordLength, site } from "@/content/site";
 import type { Dead, GoOn, Link, LinkKind, Me, SignInService } from "@/lib/acts";
 import { type Right, rightsOf, roleOf } from "@/lib/rights";
 import type { Caller, CookieName } from "@/server/caller";
+import { catchUp, lateBillOf } from "./billing";
 import {
   addressIn,
   begin,
@@ -240,14 +241,21 @@ export async function inviteOf(data: Database, caller: Caller, id: string) {
   };
 }
 
+/** The payment that is missing, for whoever can make it. */
+function missingOf(place: Place, rights: readonly Right[]): Me["missing"] {
+  const { bill, today } = lateBillOf(place);
+  if (!bill || bill.status === "paid" || !rights.includes("bills")) return null;
+  const { status, number, amount, currency, until } = bill;
+  return { status, number, amount, currency, until, today };
+}
+
 /** What waits for somebody on a page of the settings. */
 function marksOf({ events }: Person, { asking, plan }: Place, rights: readonly Right[]) {
   const waits = asking.length === 1 ? "1 person asks" : `${asking.length} people ask`;
   return {
     ...(events.some(({ isOdd }) => isOdd) && { [inside.security.href]: "Look at a sign-in" }),
     ...(rights.includes("manage") && asking.length > 0 && { [inside.members.href]: waits }),
-    ...(rights.includes("bills") &&
-      plan.status === "failed" && { [inside.billing.href]: "Not paid" }),
+    ...(rights.includes("bills") && plan.missing && { [inside.billing.href]: "Not paid" }),
   };
 }
 
@@ -498,6 +506,7 @@ export const signInService = served<SignInService>({
 
   me: async (data, _, caller): Promise<Me> => {
     const { person, place, belonging, visit } = await present(data, { ...caller, as: null });
+    catchUp(data, place);
     const { name, picture } = person.profile;
     const first = place.members.find(({ role, status }) => role === "owner" && status === "active");
     const owner = personIn(data, first?.person ?? null) ?? person;
@@ -515,6 +524,7 @@ export const signInService = served<SignInService>({
       proofs: person.app === null ? ["password"] : ["password", "code"],
       appearance: person.appearance,
       marks: marksOf(person, place, rightsOf(belonging.role)),
+      missing: missingOf(place, rightsOf(belonging.role)),
     };
   },
 

@@ -1,8 +1,7 @@
 "use client";
 
-import { useInterval } from "glowyx-ui";
 import { PanelsOf } from "./panels";
-import { useAnswer } from "./session";
+import { useAnswer, useUntilAnswered } from "./session";
 
 /*
  * The pages of the settings. Each asks the server and fetches its forms at the same time, and shows them as soon as
@@ -34,10 +33,9 @@ export function MembersPage() {
   return <PanelsOf answer={useAnswer("team")} load={members} />;
 }
 
-/** While the bank thinks about a payment, the page looks again every three seconds. */
 function useBilling() {
   const answer = useAnswer("billing");
-  useInterval(answer.again, answer.data?.bills?.isUnderWay ? 3000 : null);
+  useUntilAnswered(answer.again, answer.data?.bills?.isUnderWay);
   return answer;
 }
 

@@ -3,6 +3,7 @@
  * server/connect.ts says who answers.
  */
 
+import type { FailedBill } from "@/components/payment-failed/payment-failed-data";
 import type { Account } from "@/components/settings-account/settings-account-data";
 import type { Appearance } from "@/components/settings-appearance/settings-appearance-data";
 import type {
@@ -133,6 +134,12 @@ export interface InviteLink {
 }
 export type Link = PasswordLink | ConfirmLink | InviteLink;
 
+/** What the line on the first page says of a payment. */
+export type MissingPayment = Pick<
+  FailedBill,
+  "status" | "number" | "amount" | "currency" | "until"
+> & { today: string };
+
 /** Who is signed in, and what for. */
 export interface Me {
   id: string;
@@ -154,6 +161,8 @@ export interface Me {
   appearance: Appearance | null;
   /** What waits for them on a page of the settings, by its path: "/settings/billing". */
   marks: Record<string, string>;
+  /** The bill that a payment is missing for. `null` for whoever can't pay it: they needn't know. */
+  missing: MissingPayment | null;
 }
 
 type Change = Parameters<NonNullable<Parameters<typeof SettingsPassword>[0]["onSave"]>>[0];
@@ -315,6 +324,14 @@ export interface Bills {
   isUnderWay: boolean;
 }
 
+export interface LateBill {
+  bill: FailedBill | null;
+  /** On the calendar of the site: "2026-06-18". */
+  today: string;
+  /** Whether the days that it was for aren't over yet, so that a plan that has stopped goes on once it is paid. */
+  comesBack: boolean;
+}
+
 /** What is paid, and how. Every sum is worked out here and nowhere else. */
 export interface BillingService {
   /** `bills` is `null` for somebody who may not see them. */
@@ -332,8 +349,20 @@ export interface BillingService {
   /** At the end of what is paid. */
   endPlan(input: null): Answer<{ until: string }>;
   keepPlan(input: null): Answer<Pick<Subscription, "next">>;
-  /** The page of your payment service that takes a card. No number of one ever comes through this site. */
-  startCard(input: null): Answer<{ href: string }>;
+  /** The bill that a payment is missing for. Once that is paid it is still this one, and `null` when there was none. */
+  openBill(input: null): Answer<LateBill>;
+  /**
+   * Pays that bill with the card that is there. Let one payment at a time begin for it: while one is under way, from
+   * another window or by a try of your own, say `underWay`. `before`: it was paid already, and nothing was charged.
+   * `amount` is what the page has shown. Use it only to refuse when it isn't right any more.
+   */
+  payBill(input: { number: string; amount: string }): Answer<{ before: boolean }>;
+  /**
+   * The page of your payment service that takes a card. No number of one ever comes through this site. It leads to
+   * `back` afterwards: let only a page of your own through, as `goOnTo` does. When a payment is missing, charge the
+   * new card for it at once.
+   */
+  startCard(input: { back: string }): Answer<{ href: string }>;
   saveBillTo(input: BillTo): Answer<BillTo>;
 }
 

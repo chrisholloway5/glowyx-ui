@@ -136,6 +136,29 @@ export const states: readonly { title: string; states: readonly State[] }[] = [
     ],
   },
   {
+    title: inside.payBill.title,
+    states: [
+      { label: "The bank has refused the card", href: to(inside.payBill, "owner+failed") },
+      { label: "The card has run out", href: to(inside.payBill, "owner+failed:expired") },
+      {
+        label: "The plan has stopped meanwhile",
+        href: to(inside.payBill, "owner+failed:stopped"),
+      },
+      {
+        label: "The bank refuses once more",
+        href: to(inside.payBill, "owner+failed+card-refused"),
+      },
+      { label: "The bank answers late", href: to(inside.payBill, "owner+failed+card-late") },
+      {
+        label: "The answer gets lost, and it is paid",
+        href: to(inside.payBill, "owner+failed+card-lost"),
+      },
+      { label: "Nothing is missing", href: to(inside.payBill, "owner") },
+      { label: "For bookkeeping", href: to(inside.payBill, "bookkeeping+failed") },
+      { label: "For somebody who may not see it", href: to(inside.payBill, "holder+failed") },
+    ],
+  },
+  {
     title: inside.plan.title,
     states: [
       { label: "As it is", href: to(inside.plan, "owner") },

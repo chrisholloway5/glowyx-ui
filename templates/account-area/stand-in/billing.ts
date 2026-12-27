@@ -1,15 +1,27 @@
 import { mostPeople, planOf, tax } from "@/content/plans";
-import { front, inside, site } from "@/content/site";
-import type { BillingService, PlanChoice } from "@/lib/acts";
+import { front, goOnTo, inside, site } from "@/content/site";
+import type { BillingService, LateBill, PlanChoice } from "@/lib/acts";
 import { type Right, rightsOf } from "@/lib/rights";
-import { addressIn, type Present, personIn, present, proven, Refused, wordsIn } from "./common";
-import type { Database, KeptBill, Place } from "./database";
+import {
+  addressIn,
+  numberFor,
+  type Present,
+  personIn,
+  present,
+  proven,
+  Refused,
+  wordsIn,
+} from "./common";
+import type { Database, KeptBill, Payment, Place } from "./database";
 import { served } from "./one-by-one";
 import {
   amountOf,
   dayOf,
+  goingOn,
   isSameChoice,
   type KeptPlan,
+  lastDayOf,
+  type Missing,
   periodAfter,
   priceOf,
   type Sum,
@@ -19,6 +31,13 @@ import { post } from "./post";
 
 /** For so long the bank of the sample thinks about a payment that is to come late. */
 const LATE = 9000;
+/** Why a payment is missing, for Plan and bills. */
+const whys: Record<Missing["reason"], string> = {
+  declined: "The bank has refused the card.",
+  expired: "The card had run out.",
+  confirm: "The bank wanted a yes for it.",
+  unknown: "The bank gave no reason.",
+};
 const refusal = "Your bank has refused it. Ask your bank why, or take another card.";
 
 /** Asked with each request. The page hides what somebody may not do, but anybody can send a request. */
@@ -40,20 +59,104 @@ const dayIn = (day: string) =>
 
 const isFree = (plan: KeptPlan) => priceOf(plan) === 0;
 
-function writeBill(place: Place, lines: KeptBill["lines"], isPaid = true): void {
+/** What is less than nothing is paid back, and that has a bill as well. */
+function writeBill(place: Place, lines: KeptBill["lines"]): void {
   const amount = lines.reduce((sum, line) => sum + line.amount, 0);
-  if (amount <= 0) return;
+  if (amount === 0) return;
   const last = Number(place.bills[0]?.number.split("-")[1] ?? 0);
   place.bills.unshift({
     number: `SNK-${String(last + 1).padStart(4, "0")}`,
     date: dayOf(Date.now()),
     lines,
-    status: isPaid ? "paid" : "failed",
+    status: amount > 0 ? "paid" : "refunded",
   });
 }
 
+const isUnderWay = ({ payments }: Place) => payments.some(({ state }) => state === "open");
+
+/** What has happened since somebody looked last: the bank has answered, and days have gone by. */
+export function catchUp(data: Database, place: Place): void {
+  settle(data, place);
+  // The bank still has the word.
+  if (isUnderWay(place)) return;
+  tryAgain(data, place);
+  rollOver(place);
+}
+
+/** On the day of the next try the bank of the sample says no once more. After the last day the plan stops. */
+function tryAgain(data: Database, place: Place): void {
+  const today = dayOf(Date.now());
+  const { missing } = place.plan;
+  if (!missing) return;
+  if (missing.nextTry && missing.nextTry <= today) {
+    missing.tries.push(missing.nextTry);
+    missing.nextTry = null;
+    tellOfMissing(data, place);
+  }
+  if (missing.until < today && !isFree(place.plan)) {
+    place.plan = { ...place.plan, plan: "cottage", status: "free", coming: null };
+  }
+}
+
+/** Writes to everybody who can pay it. */
+export function tellOfMissing(data: Database, place: Place): void {
+  const { missing } = place.plan;
+  if (!missing) return;
+  const facts = {
+    place: place.name,
+    sum: sumIn(missing.amount),
+    day: dayIn(missing.until),
+    ...(missing.nextTry && { next: dayIn(missing.nextTry) }),
+  };
+  for (const { person, role } of place.members) {
+    const payer = rightsOf(role).includes("bills") && personIn(data, person);
+    if (payer) {
+      const { email, profile } = payer;
+      post(data, { kind: "payment-failed", to: email, name: profile.nickname, facts });
+    }
+  }
+}
+
+/**
+ * One payment for the bill that is missing, with the card that is there. Ask for it only while none is under way:
+ * another one may contain the same bill.
+ */
+function payMissing(data: Database, place: Place, missing: Missing, by: string): Payment["state"] {
+  const today = dayOf(Date.now());
+  const { card } = data.pretending;
+  const isOld = place.payment?.kind === "card" && place.payment.expires < today.slice(0, 7);
+  const state = card === "refused" || isOld ? "refused" : card === "late" ? "open" : "paid";
+  const key = numberFor(data, "p");
+  const settlesAt = state === "open" ? Date.now() + LATE : 0;
+  place.payments = [
+    ...place.payments.slice(-20),
+    { key, by, state, settlesAt, bill: missing.bill },
+  ];
+  if (state === "paid") billIsPaid(place);
+  if (state === "refused") {
+    missing.reason = isOld ? "expired" : "declined";
+    if (missing.tries.at(-1) !== today) missing.tries.push(today);
+  }
+  return state;
+}
+
+/** The bill that was missing is paid, and no other is written. A plan that has stopped goes on for its days. */
+function billIsPaid(place: Place): void {
+  const { missing, ...plan } = place.plan;
+  if (!missing) return;
+  const bill = place.bills.find(({ number }) => number === missing.bill);
+  if (bill) Object.assign(bill, { status: "paid", wasMissing: missing });
+  const comesBack = plan.status === "free" && plan.to > dayOf(Date.now());
+  place.plan = {
+    ...plan,
+    ...(comesBack && { plan: missing.plan }),
+    status: plan.status === "failed" || comesBack ? "active" : plan.status,
+    missing: null,
+  };
+}
+
 /** A period is over, and the next one begins: what your payment service does at night. */
-export function rollOver(place: Place): void {
+function rollOver(place: Place): void {
   const today = dayOf(Date.now());
   while (place.plan.to <= today && !isFree(place.plan)) {
     const { plan } = place;
@@ -70,7 +173,13 @@ export function rollOver(place: Place): void {
     next.to = periodAfter(next.from, next.period, next.anchor);
     place.plan = next;
     const text = `${planOf(next.plan)?.name} for ${next.seats} people`;
-    writeBill(place, [{ text, amount: priceOf(next) }]);
+    const price = priceOf(next);
+    const used = Math.min(next.credit, price);
+    next.credit -= used;
+    writeBill(place, [
+      { text, amount: price },
+      ...(used > 0 ? [{ text: "Left over from before", amount: -used }] : []),
+    ]);
   }
 }
 
@@ -79,7 +188,8 @@ function settle(data: Database, place: Place): void {
   for (const payment of place.payments) {
     if (payment.state !== "open" || payment.settlesAt > Date.now()) continue;
     payment.state = "paid";
-    carryOut(data, place, payment);
+    if ("sum" in payment) carryOut(data, place, payment);
+    else billIsPaid(place);
   }
 }
 
@@ -88,10 +198,18 @@ function carryOut(
   place: Place,
   { sum, by }: { sum: Pick<Sum, "after" | "lines" | "dueNow">; by: string },
 ): void {
+  // What was missing has a bill of its own, so the new one is for the rest.
+  const hadMissing = sum.lines.some(({ isMissing }) => isMissing);
+  if (hadMissing) billIsPaid(place);
   // Somebody may have come while the bank was thinking.
   const seats = Math.max(sum.after.seats, place.members.length);
   place.plan = { ...sum.after, seats };
-  if (sum.dueNow > 0) writeBill(place, sum.lines);
+  if (sum.dueNow > 0 || hadMissing) {
+    writeBill(
+      place,
+      sum.lines.flatMap(({ text, amount, isMissing }) => (isMissing ? [] : [{ text, amount }])),
+    );
+  }
   const { coming } = sum.after;
   const plan = planOf(coming?.plan ?? sum.after.plan)?.name ?? "";
   const day = coming ? dayIn(coming.date) : dayIn(dayOf(Date.now()));
@@ -122,8 +240,7 @@ export const billingService = served<BillingService>({
   billing: async (data, _, caller) => {
     const here = await present(data, caller);
     const { place } = here;
-    settle(data, place);
-    rollOver(place);
+    catchUp(data, place);
     const { members } = place;
     const { status, period, seats, to, missing, coming } = place.plan;
     const name = planOf(place.plan.plan)?.name ?? "";
@@ -145,14 +262,14 @@ export const billingService = served<BillingService>({
               ? null
               : { amount: amountOf(Math.max(0, price - place.plan.credit)), date: to },
           tax,
-          ...(status === "trial" || status === "ending" ? { until: to } : {}),
+          ...(status === "trial" || status === "ending" ? { until: lastDayOf(place.plan) } : {}),
           ...(status === "failed" && missing
             ? {
                 until: missing.until,
                 failed: {
                   amount: amountOf(missing.amount),
-                  date: missing.day,
-                  reason: missing.reason,
+                  date: missing.tries.at(-1) ?? "",
+                  reason: whys[missing.reason],
                 },
               }
             : {}),
@@ -164,7 +281,7 @@ export const billingService = served<BillingService>({
         choice: { plan: place.plan.plan, period, seats: Math.max(seats, members.length) },
         coming,
         people: members.length,
-        isUnderWay: place.payments.some((payment) => payment.state === "open"),
+        isUnderWay: isUnderWay(place),
       },
     };
   },
@@ -185,7 +302,7 @@ export const billingService = served<BillingService>({
   quotePlan: async (data, input, caller) => {
     const here = await present(data, caller);
     may(here, "plan", data);
-    rollOver(here.place);
+    catchUp(data, here.place);
     const { plan, members } = here.place;
     return sumOf(plan, choiceIn(input), members.length, dayOf(Date.now())).quote;
   },
@@ -194,7 +311,7 @@ export const billingService = served<BillingService>({
     const here = await present(data, caller);
     may(here, "plan", data);
     const { place, person } = here;
-    settle(data, place);
+    catchUp(data, place);
     const key = wordsIn(input.key, 80);
     if (!key) throw new Refused({ message: "That can’t be done without a key." });
 
@@ -203,13 +320,12 @@ export const billingService = served<BillingService>({
     if (before?.state === "paid") return undefined;
     if (before?.state === "open") throw new Refused({ underWay: true });
     if (before) throw new Refused({ message: refusal });
-    if (place.payments.some(({ state }) => state === "open")) {
+    if (isUnderWay(place)) {
       throw new Refused({
         message: "Another change is still under way. Wait until it is through.",
       });
     }
 
-    rollOver(place);
     const choice = choiceIn(input);
     const { plan, members } = place;
     const isNothing = isSameChoice(plan, choice) && !plan.coming && plan.status !== "ending";
@@ -255,29 +371,67 @@ export const billingService = served<BillingService>({
     const here = await present(data, caller);
     may(here, "plan", data);
     proven(here);
-    rollOver(here.place);
+    catchUp(data, here.place);
     const { plan } = here.place;
     if (plan.status === "free") throw new Refused({ message: "There is no plan to end." });
     here.place.plan = { ...plan, status: "ending", coming: null };
-    return { until: plan.to };
+    return { until: lastDayOf(plan) };
   },
 
   keepPlan: async (data, _, caller) => {
     const here = await present(data, caller);
     may(here, "plan", data);
     const { place } = here;
-    rollOver(place);
+    catchUp(data, place);
     if (place.plan.status !== "ending") throw new Refused({ message: "The plan isn’t ending." });
-    place.plan = { ...place.plan, status: "active" };
+    place.plan = { ...place.plan, status: goingOn(place.plan) };
     const { to, credit } = place.plan;
     return { next: { amount: amountOf(Math.max(0, priceOf(place.plan) - credit)), date: to } };
   },
 
-  startCard: async (data, _, caller) => {
+  openBill: async (data, _, caller) => {
+    const here = await present(data, caller);
+    may(here, "bills", data);
+    const { place } = here;
+    catchUp(data, place);
+    return lateBillOf(place);
+  },
+
+  payBill: async (data, input, caller) => {
+    const here = await present(data, caller);
+    may(here, "bills", data);
+    const { place, person } = here;
+    catchUp(data, place);
+    if (isUnderWay(place)) throw new Refused({ underWay: true });
+    const number = wordsIn(input.number, 40);
+    const { missing } = place.plan;
+    if (missing?.bill !== number) {
+      // In another window, with a new card, or with a change of plan.
+      const isPaid = place.bills.some((bill) => bill.number === number && bill.status === "paid");
+      if (isPaid) return { before: true };
+      throw new Refused({ message: "There is no such bill to pay." });
+    }
+    if (input.amount !== amountOf(missing.amount)) {
+      throw new Refused({ message: `The sum is ${sumIn(missing.amount)}. Load the page again.` });
+    }
+    if (place.payment?.kind !== "card") {
+      throw new Refused({ message: "There is no card yet. Take another card." });
+    }
+    const state = payMissing(data, place, missing, person.id);
+    if (state === "refused") throw new Refused({ message: refusal });
+    if (state === "open") throw new Refused({ underWay: true });
+    if (data.pretending.card === "lost") {
+      throw new Error("The stand-in was told to lose its answer.");
+    }
+    return { before: false };
+  },
+
+  startCard: async (data, input, caller) => {
     const here = await present(data, caller);
     may(here, "bills", data);
     proven(here);
-    return { href: front.sampleCard.href };
+    const to = goOnTo(wordsIn(input.back, 400));
+    return { href: `${front.sampleCard.href}?back=${encodeURIComponent(to)}` };
   },
 
   saveBillTo: async (data, input, caller) => {
@@ -294,14 +448,55 @@ export const billingService = served<BillingService>({
   },
 });
 
-/** The page of the provider has a new card for us. It is charged at once for what is missing. */
-export function takeCard(place: Place, last4: string): void {
+/**
+ * The page of the provider has a new card for us. It is charged at once for the bill that is missing. While the bank
+ * still thinks about a payment it is only kept.
+ */
+export function takeCard(data: Database, { place, person }: Present, last4: string): void {
+  catchUp(data, place);
   const year = new Date().getUTCFullYear() + 3;
   place.payment = { kind: "card", brand: "visa", last4, expires: `${year}-08` };
   const { missing } = place.plan;
-  if (!missing) return;
-  writeBill(place, [{ text: "The payment that was missing", amount: missing.amount }]);
-  place.plan = { ...place.plan, status: "active", missing: null };
+  if (missing && !isUnderWay(place)) payMissing(data, place, missing, person.id);
+}
+
+const cards: Record<string, string> = {
+  visa: "Visa",
+  mastercard: "Mastercard",
+  amex: "American Express",
+};
+const cardOf = ({ payment }: Place) =>
+  payment?.kind === "card"
+    ? {
+        brand: cards[payment.brand] ?? payment.brand,
+        last4: payment.last4,
+        expires: payment.expires,
+      }
+    : null;
+
+/** The bill that is missing, or the last one that was. */
+export function lateBillOf(place: Place): LateBill {
+  const { plan, bills } = place;
+  const today = dayOf(Date.now());
+  const { missing } = plan;
+  const late = bills.find((bill) =>
+    missing ? bill.number === missing.bill : bill.wasMissing !== undefined,
+  );
+  const about = missing ?? late?.wasMissing;
+  if (!late || !about) return { bill: null, today, comesBack: false };
+  const { number, date, amount, currency } = billOf(late);
+  const { reason, tries, nextTry, until } = about;
+  const open = plan.status === "free" ? "stopped" : "open";
+  return {
+    bill: {
+      status: !missing ? "paid" : isUnderWay(place) ? "checking" : open,
+      ...{ number, date, amount, currency, reason, tries, nextTry, until },
+      plan: planOf(about.plan)?.name ?? "",
+      card: cardOf(place),
+    },
+    today,
+    comesBack: plan.to > today,
+  };
 }
 
 const billOf = (bill: KeptBill) => ({

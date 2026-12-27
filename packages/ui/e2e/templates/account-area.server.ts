@@ -34,6 +34,7 @@ interface Me {
   name: string;
   email: string;
   role: string;
+  missing: object | null;
 }
 interface Team {
   seats: number | null;
@@ -51,8 +52,18 @@ interface Billing {
   bills: {
     isUnderWay: boolean;
     choice: { seats: number };
-    subscription: { next: unknown };
+    subscription: { status: string; next: unknown };
+    payment: { last4: string } | null;
   } | null;
+}
+interface LateBill {
+  bill: { status: string; number: string; amount: string } | null;
+  comesBack: boolean;
+}
+interface Bill {
+  number: string;
+  status: string;
+  amount: string;
 }
 type Outcome = { refused: Record<string, string> };
 
@@ -355,7 +366,7 @@ export function serverTests(): void {
       odile.ask("removeMembers", { ids: ["nour"] }),
       odile.ask("invite", { addresses: ["a@people.example"], role: "admin", note: "" }),
       odile.ask("endPlan"),
-      odile.ask("startCard"),
+      odile.ask("startCard", { back: inside.billing.href }),
     ];
     for (const answer of await Promise.all(dangerous)) {
       expect(answer).toMatchObject({ ok: false, stepUp: true });
@@ -376,7 +387,7 @@ export function serverTests(): void {
     expect((await again.ask("endPlan")).ok).toBe(true);
     // For ten minutes, and then once more.
     later(11 * MINUTE);
-    expect(await again.ask("startCard")).toMatchObject({ stepUp: true });
+    expect(await again.ask("startCard", { back: "" })).toMatchObject({ stepUp: true });
   });
 
   test("looks what somebody may do with each request", async () => {
@@ -397,7 +408,8 @@ export function serverTests(): void {
         )),
         removes: !(await isRefused(person.ask("removeMembers", { ids: ["maren"] }))),
         seesBills: !(await isRefused(person.ask("bills"))),
-        changesCard: !(await isRefused(person.ask("startCard"))),
+        paysBills: !(await isRefused(person.ask("openBill"))),
+        changesCard: !(await isRefused(person.ask("startCard", { back: "" }))),
         changesPlan: !(await isRefused(person.ask("quotePlan", choice))),
         endsPlan: !(await isRefused(person.ask("endPlan"))),
       };
@@ -408,6 +420,7 @@ export function serverTests(): void {
       makesOwners: false,
       removes: false,
       seesBills: false,
+      paysBills: false,
       changesCard: false,
       changesPlan: false,
       endsPlan: false,
@@ -420,7 +433,12 @@ export function serverTests(): void {
       makesAdmins: true,
       removes: true,
     });
-    expect(await may("bookkeeping")).toEqual({ ...nothing, seesBills: true, changesCard: true });
+    expect(await may("bookkeeping")).toEqual({
+      ...nothing,
+      seesBills: true,
+      paysBills: true,
+      changesCard: true,
+    });
     expect(await may("holder")).toEqual(nothing);
     expect(await may("guest")).toEqual(nothing);
 
@@ -590,7 +608,10 @@ export function serverTests(): void {
     });
 
     const billsOf = async (visitor: Visitor) =>
-      (await visitor.get<{ bills: object[] }>("bills")).bills;
+      (await visitor.get<{ bills: Bill[] }>("bills")).bills;
+    /** In pence. */
+    const sumOf = (bills: readonly Bill[]) =>
+      bills.reduce((sum, { amount }) => sum + Math.round(Number(amount) * 100), 0);
 
     test("nobody pays another sum than the one that was shown, or twice", async () => {
       setClock(noon);
@@ -658,12 +679,254 @@ export function serverTests(): void {
       const odile = await as("owner+proven+failed");
       const failed = (await odile.get<Billing>("billing")).bills?.subscription;
       expect(failed).toMatchObject({ status: "failed", failed: { amount: "30.00" } });
-      expect(await odile.get("startCard")).toEqual({ href: pages.sampleCard.href });
+      const cardFor = async (back: string) =>
+        (await odile.get<{ href: string }>("startCard", { back })).href;
+      const { href } = inside.payBill;
+      const page = `${pages.sampleCard.href}?back=`;
+      expect(await cardFor(href)).toBe(page + encodeURIComponent(href));
+      // It leads back to pages of our own alone.
+      expect(await cardFor("https://somewhere.example")).toBe(
+        page + encodeURIComponent(inside.keys.href),
+      );
       const ending = await as("owner+proven");
       expect(await ending.get("endPlan")).toEqual({ until: "2027-02-09" });
       setClock("2027-02-10T12:00:00Z");
       const { bills } = await ending.get<Billing>("billing");
       expect(bills?.subscription).toMatchObject({ status: "free", next: null });
+    });
+
+    test("a new card pays the bill that was refused, and writes no second one", async () => {
+      setClock(noon);
+      const odile = await as("owner+proven+failed");
+      const before = await billsOf(odile);
+      const paid = before.map((bill) =>
+        bill.status === "failed" ? { ...bill, status: "paid" } : bill,
+      );
+      expect(paid).not.toEqual(before);
+      await odile.giveCard("1881");
+      expect(await billsOf(odile)).toEqual(paid);
+      const { bills } = await odile.get<Billing>("billing");
+      expect(bills).toMatchObject({
+        subscription: { status: "active" },
+        payment: { last4: "1881" },
+      });
+    });
+
+    test("a change of plan pays the refused bill too, and each sum stands on one bill", async () => {
+      setClock(noon);
+      const odile = await as("owner+proven+failed");
+      const before = await billsOf(odile);
+      const wanted = { ...ten, seats: 12 };
+      const { dueNow } = await odile.get<Quote>("quotePlan", wanted);
+      await odile.get("changePlan", { ...wanted, dueNow, key: "one" });
+      const after = await billsOf(odile);
+      expect(after).toHaveLength(before.length + 1);
+      expect(after.map(({ status }) => status)).not.toContain("failed");
+      // The refused one was among them before, with 30.00 that nobody had paid.
+      expect(sumOf(after) - sumOf(before) + 3000).toBe(Math.round(Number(dueNow) * 100));
+    });
+
+    test("a new card in the middle of a payment is kept, and charged for nothing twice", async () => {
+      setClock(noon);
+      const odile = await as("owner+proven+failed+card-late");
+      const before = await billsOf(odile);
+      const wanted = { ...ten, seats: 12 };
+      const { dueNow } = await odile.get<Quote>("quotePlan", wanted);
+      const order = { ...wanted, dueNow, key: "one" };
+      expect(await odile.ask("changePlan", order)).toMatchObject({ underWay: true });
+      await odile.giveCard("1881");
+      later(10_000);
+      expect(await odile.ask("changePlan", order)).toEqual({ ok: true });
+      const { bills } = await odile.get<Billing>("billing");
+      expect(bills).toMatchObject({
+        subscription: { status: "active" },
+        payment: { last4: "1881" },
+      });
+      const after = await billsOf(odile);
+      expect(sumOf(after) - sumOf(before) + 3000).toBe(Math.round(Number(dueNow) * 100));
+    });
+
+    test("whoever ends a plan and keeps it after all still has the bill to pay", async () => {
+      setClock(noon);
+      const odile = await as("owner+proven+failed");
+      await odile.get("endPlan");
+      await odile.get("keepPlan");
+      expect((await odile.get<Billing>("billing")).bills?.subscription.status).toBe("failed");
+    });
+
+    const openBill = async (visitor: Visitor) => visitor.get<LateBill>("openBill");
+    /** What the page sends when somebody presses "Pay". */
+    const orderOf = async (visitor: Visitor) => {
+      const { number, amount } = (await openBill(visitor)).bill ?? { number: "", amount: "" };
+      return { number, amount };
+    };
+    /** Three presses at once: in two windows, or by a hand that shakes. */
+    const press = async (visitor: Visitor, order: object) =>
+      Promise.all([1, 2, 3].map(() => visitor.ask("payBill", order)));
+
+    test("a missing bill is paid once, however often it is asked for", async () => {
+      setClock(noon);
+      const odile = await as("owner+failed");
+      expect(await openBill(odile)).toMatchObject({
+        bill: { status: "open", amount: "30.00", tries: ["2027-01-19"], until: "2027-02-02" },
+        today: "2027-01-21",
+        comesBack: true,
+      });
+      const before = await billsOf(odile);
+      const order = await orderOf(odile);
+      expect((await odile.refused("payBill", { ...order, amount: "3.00" })).message).toContain(
+        "£30.00",
+      );
+      expect((await odile.refused("payBill", { ...order, number: "SNK-9999" })).ok).toBe(false);
+      expect(await billsOf(odile)).toEqual(before);
+
+      const answers = await press(odile, order);
+      expect(answers.map(({ data }) => data)).toEqual([
+        { before: false },
+        { before: true },
+        { before: true },
+      ]);
+      expect(await billsOf(odile)).toHaveLength(before.length);
+      // Whoever opens the page again, or the old mail, finds the same bill, and that it is paid.
+      expect((await openBill(odile)).bill).toMatchObject({ status: "paid", number: order.number });
+      expect(await odile.get<Me>("me")).toMatchObject({ missing: null, marks: {} });
+    });
+
+    test("a card that is refused again is another try, and nothing is charged", async () => {
+      setClock(noon);
+      const odile = await as("owner+failed+card-refused");
+      const order = await orderOf(odile);
+      const answers = await press(odile, order);
+      for (const { message } of answers) expect(message).toContain("refused");
+      expect((await openBill(odile)).bill).toMatchObject({
+        status: "open",
+        // The days on which it was tried, each once.
+        tries: ["2027-01-19", "2027-01-21"],
+      });
+      // Its turn comes by itself two days later, and after that nobody tries any more.
+      setClock("2027-01-24T12:00:00Z");
+      expect((await openBill(odile)).bill).toMatchObject({
+        tries: ["2027-01-19", "2027-01-21", "2027-01-24"],
+        nextTry: null,
+      });
+      const mail = await odile.mailTo(`odile@${at}`, "payment-failed");
+      expect(mail.facts).toMatchObject({ sum: "£30.00", day: "2 February 2027" });
+      expect(mail.facts).not.toHaveProperty("next");
+    });
+
+    test("a card that has run out isn't tried", async () => {
+      setClock(noon);
+      const odile = await as("owner+failed:expired");
+      expect((await openBill(odile)).bill).toMatchObject({
+        reason: "expired",
+        card: { brand: "Visa", expires: "2026-12" },
+      });
+      expect((await odile.refused("payBill", await orderOf(odile))).message).toContain("refused");
+      await odile.giveCard("1881");
+      expect((await openBill(odile)).bill?.status).toBe("paid");
+    });
+
+    test("while the bank thinks about it nobody pays it another way", async () => {
+      setClock(noon);
+      const odile = await as("owner+proven+failed+card-late");
+      const before = await billsOf(odile);
+      const order = await orderOf(odile);
+      for (const answer of await press(odile, order)) {
+        expect(answer).toMatchObject({ ok: false, underWay: true });
+      }
+      expect((await openBill(odile)).bill?.status).toBe("checking");
+      const wanted = { ...ten, seats: 12 };
+      const { dueNow } = await odile.get<Quote>("quotePlan", wanted);
+      const change = { ...wanted, dueNow, key: "one" };
+      expect((await odile.refused("changePlan", change)).message).toContain("under way");
+      await odile.giveCard("1881");
+      later(10_000);
+      expect((await openBill(odile)).bill?.status).toBe("paid");
+      expect(await billsOf(odile)).toHaveLength(before.length);
+      // The sum with the missing payment in it isn't right any more.
+      expect((await odile.refused("changePlan", change)).ok).toBe(false);
+    });
+
+    test("an answer that is lost was paid once, and the next try says so", async () => {
+      setClock(noon);
+      const odile = await as("owner+failed+card-lost");
+      const order = await orderOf(odile);
+      expect((await odile.request("payBill", order)).status).toBe(500);
+      expect((await openBill(odile)).bill?.status).toBe("paid");
+      expect(await odile.get("payBill", order)).toEqual({ before: true });
+    });
+
+    test("a plan that nobody has paid stops, and goes on once it is", async () => {
+      setClock(noon);
+      const odile = await as("owner+failed");
+      // The last day still counts.
+      setClock("2027-02-02T12:00:00Z");
+      expect((await odile.get<Billing>("billing")).bills?.subscription.status).toBe("failed");
+      setClock("2027-02-03T12:00:00Z");
+      expect(await odile.get("billing")).toMatchObject({
+        plan: "Cottage",
+        bills: { subscription: { status: "free" } },
+      });
+      expect(await openBill(odile)).toMatchObject({
+        bill: { status: "stopped", plan: "Terrace" },
+        comesBack: true,
+      });
+      await odile.get("payBill", await orderOf(odile));
+      expect(await odile.get("billing")).toMatchObject({
+        plan: "Terrace",
+        bills: { subscription: { status: "active", next: { date: "2027-02-19" } } },
+      });
+
+      // Once its days are over there is nothing left that could go on. The bill is paid all the same.
+      const late = await as("owner+failed");
+      setClock("2027-06-01T12:00:00Z");
+      // Nobody is signed in for so long.
+      await late.pretend("owner");
+      expect(await openBill(late)).toMatchObject({ bill: { status: "stopped" }, comesBack: false });
+      await late.get("payBill", await orderOf(late));
+      expect(await late.get("billing")).toMatchObject({ plan: "Cottage" });
+      expect((await openBill(late)).bill?.status).toBe("paid");
+    });
+
+    test("what is left over from a payment is taken off the next bills", async () => {
+      setClock(noon);
+      const odile = await as("owner+proven");
+      // 200 people for a month, and then two for a year: more is unused than the year costs.
+      const change = async (choice: object, key: string) => {
+        const { dueNow } = await odile.get<Quote>("quotePlan", choice);
+        await odile.get("changePlan", { ...choice, dueNow, key });
+      };
+      await change({ plan: "terrace", period: "month", seats: 200 }, "one");
+      await change({ plan: "terrace", period: "year", seats: 10 }, "two");
+      const { bills } = await odile.get<Billing>("billing");
+      const next = bills?.subscription.next as { amount: string; date: string };
+      expect(Number(next.amount)).toBeLessThan(300);
+      const count = (await billsOf(odile)).length;
+      setClock(`${next.date}T12:00:00Z`);
+      await odile.pretend("owner");
+      await odile.get("billing");
+      const [newest, ...others] = await billsOf(odile);
+      expect(others).toHaveLength(count);
+      expect(newest?.amount).toBe(next.amount);
+      // Only once.
+      expect((await odile.get<Billing>("billing")).bills?.subscription.next).toMatchObject({
+        amount: "300.00",
+      });
+    });
+
+    test("whoever may not see the bills isn't told that one is missing", async () => {
+      const nour = await as("holder+failed");
+      expect(await nour.get<Me>("me")).toMatchObject({ missing: null, marks: {} });
+      for (const act of ["openBill", "payBill"]) {
+        const answer = await nour.refused(act, { number: "SNK-0031", amount: "30.00" });
+        expect(answer.message).toContain("You may not do that");
+        expect(JSON.stringify(answer)).not.toContain("30.00");
+      }
+      // Bookkeeping can pay it, and has had the mail as well.
+      const imke = await as("bookkeeping+failed");
+      expect((await imke.get<Me>("me")).missing).toMatchObject({ amount: "30.00" });
+      await imke.mailTo(`imke@${at}`, "payment-failed");
+      expect(await imke.get("payBill", await orderOf(imke))).toEqual({ before: false });
     });
 
     test("whoever joins is paid for from the next payment on", async () => {

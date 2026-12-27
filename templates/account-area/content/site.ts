@@ -178,6 +178,11 @@ export const inside = {
     "All bills",
     "Every bill of the place, to read, to print and to keep as a file.",
   ),
+  payBill: page(
+    "/settings/billing/pay",
+    "Pay a missing bill",
+    "Why a payment didn’t go through, how long everything goes on, and the shortest way to pay it.",
+  ),
   billing: page(
     "/settings/billing",
     "Plan and bills",

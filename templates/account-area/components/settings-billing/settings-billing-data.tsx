@@ -79,11 +79,19 @@ export const usage: readonly Usage[] = [];
 export const bills: readonly Bill[] = [];
 
 /** Where one goes from here. `null` leaves a link out, for whoever that page is closed to. */
-export const hrefs: Record<"plan" | "seats" | "cancel", string | null> & { bills: string } = {
+export const hrefs: {
+  plan: string | null;
+  seats: string | null;
+  bills: string;
+  cancel: string | null;
+  /** Where a payment that failed is paid: the page of Payment Failed. Without it the notice only replaces the card. */
+  pay?: string | null;
+} = {
   plan: inside.plan.href,
   seats: `${inside.plan.href}#seats`,
   bills: inside.bills.href,
   cancel: inside.endPlan.href,
+  pay: inside.payBill.href,
 };
 
 /** The language of the dates and sums. */

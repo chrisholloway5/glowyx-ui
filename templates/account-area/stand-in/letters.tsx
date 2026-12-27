@@ -12,6 +12,7 @@ const facts = {
   by: "Odile Varnham",
   sum: "£12.40",
   day: "18 June 2027",
+  next: "12 June 2027",
   plan: "Estate",
   left: "7",
   note: "We kept a hook free for you.",

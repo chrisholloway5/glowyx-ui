@@ -1,9 +1,10 @@
 import type { LinkKind } from "@/lib/acts";
 import type { Caller } from "@/server/caller";
+import { tellOfMissing } from "./billing";
 import { begin, giveId, numberFor, personIn } from "./common";
 import type { Database, Errand, Person, Place, Visit } from "./database";
 import { newPlace } from "./places";
-import { dayOf, periodAfter } from "./plan-sum";
+import { dayOf, monthsBefore, periodAfter } from "./plan-sum";
 import { DAY, HOUR, MINUTE, sampleDatabase } from "./sample";
 import { markOf } from "./secrets";
 import { newPerson } from "./sign-in";
@@ -206,22 +207,37 @@ const settings: Record<string, Setting> = {
     yard.payment = null;
     yard.bills = [];
   },
-  failed: (data) => {
+  /** `expired`: the card had run out. `stopped`: nobody has paid it, and the plan has ended over it. */
+  failed: (data, _, state) => {
     const yard = yardOf(data);
     const now = Date.now();
-    const from = dayOf(now - 2 * DAY);
+    const [bill] = yard.bills;
+    if (!bill) return;
+    const day = (days: number) => dayOf(now + days * DAY);
+    const isStopped = state === "stopped";
+    const from = day(isStopped ? -20 : -2);
     const anchor = Number(from.slice(8));
-    const reason = "The bank has refused the card.";
+    Object.assign(bill, { status: "failed", date: from });
     yard.plan = {
       ...yard.plan,
       status: "failed",
       from,
       to: periodAfter(from, "month", anchor),
       anchor,
-      missing: { amount: 3000, day: from, reason, until: dayOf(now + 12 * DAY) },
+      missing: {
+        bill: bill.number,
+        plan: yard.plan.plan,
+        amount: bill.lines.reduce((sum, { amount }) => sum + amount, 0),
+        reason: state === "expired" ? "expired" : "declined",
+        tries: isStopped ? [from, day(-15)] : [from],
+        nextTry: isStopped ? null : day(3),
+        until: day(isStopped ? -6 : 12),
+      },
     };
-    const [bill] = yard.bills;
-    if (bill) Object.assign(bill, { status: "failed", date: from });
+    if (state === "expired" && yard.payment?.kind === "card") {
+      yard.payment.expires = monthsBefore(day(0), 1).slice(0, 7);
+    }
+    tellOfMissing(data, yard);
   },
   ending: (data) => {
     yardOf(data).plan.status = "ending";

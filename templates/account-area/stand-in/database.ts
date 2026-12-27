@@ -7,7 +7,7 @@ import type { SecurityEvent } from "@/components/settings-security/settings-secu
 import type { Session } from "@/components/settings-sessions/settings-sessions-data";
 import type { Key } from "@/lib/acts";
 import type { Mail } from "@/mails/letters";
-import type { KeptPlan, Sum } from "./plan-sum";
+import type { KeptPlan, Missing, Sum } from "./plan-sum";
 import { sampleDatabase } from "./sample";
 import { VERSION } from "./version";
 
@@ -101,17 +101,19 @@ export interface KeptBill {
   /** In pence. */
   lines: { text: string; amount: number }[];
   status: "paid" | "failed" | "open" | "refunded";
+  /** Of one that was refused first and is paid by now: how that was. */
+  wasMissing?: Missing;
 }
 
-export interface Payment {
-  /** Made by the page, the same for each try at the same change. */
+/** For a change of plan, or for the bill with this number. */
+export type Payment = {
+  /** Of a change it is made by the page, the same for each try at it. */
   key: string;
   by: string;
   state: "paid" | "refused" | "open";
   /** Of an open one: when the bank answers. */
   settlesAt: number;
-  sum: Pick<Sum, "after" | "lines" | "dueNow">;
-}
+} & ({ sum: Pick<Sum, "after" | "lines" | "dueNow"> } | { bill: string });
 
 export interface Place {
   id: string;
