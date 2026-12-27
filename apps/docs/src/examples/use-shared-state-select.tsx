@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, createSharedState, useSharedState } from "glowyx-ui";
+import { Checkbox, createSharedState, Label, useSharedState } from "glowyx-ui";
 
 const done = createSharedState<Record<string, boolean>>({
   "wrap-in-paper": false,
@@ -15,22 +15,18 @@ const steps = [
 ];
 
 function Step({ id, text }: { id: string; text: string }) {
-  // Each row reads only its own part, so the other rows aren't rendered again.
+  // Each row reads only its own part, so the other rows aren't drawn again.
   const [checked, setDone] = useSharedState(done, (now) => now[id] === true);
 
   return (
-    <li className="flex items-center gap-3">
-      <Button
-        variant="outline"
-        size="sm"
-        aria-pressed={checked}
-        onClick={() => setDone((now) => ({ ...now, [id]: !now[id] }))}
-      >
-        {checked ? "Done" : "Not yet"}
-      </Button>
-      <span className={checked ? "text-sm text-muted-foreground line-through" : "text-sm"}>
+    <li>
+      <Label>
+        <Checkbox
+          checked={checked}
+          onCheckedChange={(next) => setDone((now) => ({ ...now, [id]: next }))}
+        />
         {text}
-      </span>
+      </Label>
     </li>
   );
 }
