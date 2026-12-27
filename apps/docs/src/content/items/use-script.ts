@@ -5,7 +5,7 @@ import type { PropDocs } from "../types.ts";
 const optionRows: PropDocs<Required<UseScriptOptions>> = {
   id: {
     type: "string",
-    description: "The tag's id. Default: none, and the script is found by its address alone.",
+    description: "The tag's id. Some scripts look for their own tag by it.",
   },
   nonce: {
     type: "string",
@@ -19,15 +19,19 @@ const optionRows: PropDocs<Required<UseScriptOptions>> = {
     type: '"anonymous" | "use-credentials"',
     description: "How the tag asks for the file from another site.",
   },
+  module: {
+    type: "boolean",
+    default: "false",
+    description: 'Loads it as a module: `type="module"`.',
+  },
   attributes: {
     type: "Record<string, string>",
-    description:
-      'Other attributes for the tag, such as `type="module"`, `async` or `data-website-id`.',
+    description: "Other attributes for the tag, such as `data-website-id`.",
   },
   isReady: {
     type: "() => boolean",
     description:
-      "Asked after the script has loaded, for one that finishes later, such as a map that calls you back. Every 50 ms for ten seconds; an answer that never comes ends in `error`. Default: none, and loading is the end.",
+      "Asked after the script has loaded, for one that finishes later, such as a map that calls you back. It is asked every 50 ms, ten seconds long; if it never says yes, the status is `error`. Without it the script is ready when it has loaded.",
   },
 };
 
@@ -94,6 +98,7 @@ export default {
     "options.nonce": optionRows.nonce,
     "options.integrity": optionRows.integrity,
     "options.crossOrigin": optionRows.crossOrigin,
+    "options.module": optionRows.module,
     "options.attributes": optionRows.attributes,
     "options.isReady": optionRows.isReady,
   },

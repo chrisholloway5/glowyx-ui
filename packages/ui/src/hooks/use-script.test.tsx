@@ -68,6 +68,25 @@ describe("useScript", () => {
     expect(result.current).toBe("ready");
   });
 
+  it("takes a tag of the page for ready whose load event has passed", () => {
+    const src = nextSrc();
+    const tag = document.createElement("script");
+    tag.src = src;
+    document.head.append(tag);
+    const asked = vi
+      .spyOn(performance, "getEntriesByName")
+      .mockImplementation((name) => (name === tag.src ? [{} as PerformanceEntry] : []));
+    const { result } = renderHook(() => useScript(src));
+    expect(result.current).toBe("ready");
+    asked.mockRestore();
+  });
+
+  it("loads a module as one", () => {
+    const src = nextSrc();
+    renderHook(() => useScript(src, { module: true }));
+    expect(tags(src)[0]).toHaveAttribute("type", "module");
+  });
+
   it("tries again on the next mount after an error", () => {
     const src = nextSrc();
     const first = renderHook(() => useScript(src));
@@ -120,9 +139,17 @@ describe("useScript", () => {
     vi.useFakeTimers();
     const src = nextSrc();
     const { result } = renderHook(() => useScript(src, { isReady: () => false }));
+    // Slow to load: the ten seconds begin when it is there.
+    act(() => {
+      vi.advanceTimersByTime(30_000);
+    });
     fire(src, "load");
     act(() => {
-      vi.advanceTimersByTime(10_000);
+      vi.advanceTimersByTime(9_900);
+    });
+    expect(result.current).toBe("loading");
+    act(() => {
+      vi.advanceTimersByTime(200);
     });
     expect(result.current).toBe("error");
   });

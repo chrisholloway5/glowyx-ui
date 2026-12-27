@@ -7,7 +7,7 @@ import { useStableCallback } from "./use-stable-callback.js";
 export type ScriptStatus = "idle" | "loading" | "ready" | "error";
 
 export interface UseScriptOptions {
-  /** The tag's id. Default: none, and the script is found by its address alone. */
+  /** The tag's id. Some scripts look for their own tag by it. */
   id?: string | undefined;
   /** The tag's nonce, for a page under a content security policy. */
   nonce?: string | undefined;
@@ -15,12 +15,14 @@ export interface UseScriptOptions {
   integrity?: string | undefined;
   /** How the tag asks for the file from another site. */
   crossOrigin?: "anonymous" | "use-credentials" | undefined;
-  /** Other attributes for the tag, such as `type="module"`, `async` or `data-website-id`. */
+  /** Loads it as a module: `type="module"`. Default `false`. */
+  module?: boolean | undefined;
+  /** Other attributes for the tag, such as `data-website-id`. */
   attributes?: Record<string, string> | undefined;
   /**
    * Asked after the script has loaded, for one that finishes later, such as a map that calls you
-   * back. Every 50 ms for ten seconds; an answer that never comes ends in `"error"`.
-   * Default: none, and loading is the end.
+   * back: every 50 ms, ten seconds long. If it never says yes, the status is `"error"`. Without it
+   * the script is ready when it has loaded.
    */
   isReady?: (() => boolean) | undefined;
 }
@@ -41,12 +43,9 @@ interface Entry {
  */
 const entries = new Map<string, Entry>();
 
-function findTag(src: string): HTMLScriptElement | undefined {
-  return (
-    document.querySelector<HTMLScriptElement>(`script[src="${src.replace(/"/g, '\\"')}"]`) ??
-    undefined
-  );
-}
+/** Whether the browser has fetched a file already: a tag in the HTML may have had its load event long ago. */
+const wasFetched = (element: HTMLScriptElement) =>
+  performance.getEntriesByName(element.src, "resource").length > 0;
 
 function createTag(src: string, options: UseScriptOptions): HTMLScriptElement {
   const element = document.createElement("script");
@@ -54,6 +53,7 @@ function createTag(src: string, options: UseScriptOptions): HTMLScriptElement {
   if (options.id) element.setAttribute("id", options.id);
   if (options.nonce) element.setAttribute("nonce", options.nonce);
   if (options.integrity) element.setAttribute("integrity", options.integrity);
+  if (options.module) element.type = "module";
   if (options.crossOrigin) element.crossOrigin = options.crossOrigin;
   for (const [name, value] of Object.entries(options.attributes ?? {})) {
     element.setAttribute(name, value);
@@ -72,10 +72,10 @@ function ensure(src: string, options: UseScriptOptions): Entry {
   const known = entries.get(src);
   // A script that failed is taken away, so that mounting again tries again.
   if (known && known.status !== "error") return known;
-  if (known) entries.delete(src);
-  const existing = findTag(src);
+  const existing = [...document.scripts].find((script) => script.getAttribute("src") === src);
   const element = existing ?? createTag(src, options);
-  const entry: Entry = { status: "loading", element, listeners: new Set() };
+  const status = existing && wasFetched(existing) ? "ready" : "loading";
+  const entry: Entry = { status, element, listeners: new Set() };
   element.addEventListener("load", () => settle(entry, "ready"));
   element.addEventListener("error", () => {
     element.remove();
@@ -125,34 +125,23 @@ export function useScript(src: string | null, options: UseScriptOptions = {}): S
     };
   }, [src]);
 
+  const waits = seen.src === src && seen.load === "ready" && seen.outcome === "waiting" && !!ask;
+  // Only once the script has run: until then there is nobody to ask, and the ten seconds begin there.
   useEffect(() => {
-    if (!src || !ask) return;
-    let alive = true;
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    const deadline = Date.now() + 10_000;
+    if (!waits) return;
     const finish = (outcome: Outcome) =>
       setSeen((now) => (now.src === src ? { ...now, outcome } : now));
+    let asked = 0;
     const askNow = () => {
-      if (!alive) return;
-      const status = loadStatusOf(src);
-      if (status === "ready") {
-        if (ask()) {
-          finish("yes");
-          return;
-        }
-      } else if (status === "error") return;
-      if (Date.now() >= deadline) {
-        finish("no");
-        return;
-      }
-      timer = setTimeout(askNow, 50);
+      if (ask()) finish("yes");
+      else if (++asked > 200) finish("no");
+      else return;
+      clearInterval(timer);
     };
+    const timer = setInterval(askNow, 50);
     askNow();
-    return () => {
-      alive = false;
-      if (timer) clearTimeout(timer);
-    };
-  }, [src, ask]);
+    return () => clearInterval(timer);
+  }, [waits, src, ask]);
 
   const fresh = seen.src === src;
   const load = fresh ? seen.load : src ? loadStatusOf(src) : "loading";
