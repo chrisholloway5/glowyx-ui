@@ -26,7 +26,7 @@ export default function UptimeBarHours() {
         onValueChange={setPicked}
         locale="en-US"
       />
-      <p className="text-muted-foreground text-sm">
+      <p aria-live="polite" className="text-muted-foreground text-sm">
         {picked ? `Selected check: ${checks[Number(picked)]?.label}` : "No check selected"}
       </p>
     </div>

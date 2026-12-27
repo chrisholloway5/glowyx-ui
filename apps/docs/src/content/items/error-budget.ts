@@ -64,7 +64,7 @@ export default {
   description: "How much failure a month allows, how much is used, and when it will be gone.",
   category: "charts",
   keywords: ["slo", "service level", "burn rate", "reliability", "downtime allowance"],
-  imports: ["ErrorBudget", "errorBudget"],
+  imports: ["ErrorBudget"],
   usage:
     'export function Website() {\n  return (\n    <ErrorBudget\n      label="Website, May"\n      target={0.999}\n      window={{ from: "2026-05-01", to: "2026-05-31" }}\n      points={[{ at: "2026-05-12", bad: 29, total: 15840 }]}\n    />\n  );\n}',
   examples: ["error-budget-basic", "error-budget-burning", "error-budget-used-up"],
