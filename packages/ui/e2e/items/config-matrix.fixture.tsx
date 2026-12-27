@@ -10,6 +10,10 @@ const places = [
 const start: ConfigSetting[] = [
   { key: "TIMEOUT_SECONDS", values: { test: "30", staging: "30", live: "60" } },
   { key: "BANNER", values: { test: "", staging: null } },
+  ...Array.from({ length: 20 }, (_, at) => ({
+    key: `ROW_${at}`,
+    values: { test: "1", staging: "1", live: "1" },
+  })),
 ];
 
 function Matrix() {

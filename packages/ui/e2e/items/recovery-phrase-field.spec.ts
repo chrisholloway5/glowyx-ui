@@ -51,9 +51,10 @@ test("no word gets into the page's HTML, and none comes back with undo", {
   await page.evaluate(() => {
     const data = new DataTransfer();
     data.setData("text/plain", "1. bread 2. cabin 3. strangetwo 4. desk 5. echo");
-    document.activeElement?.dispatchEvent(
-      new ClipboardEvent("paste", { clipboardData: data, bubbles: true, cancelable: true }),
-    );
+    const event = new ClipboardEvent("paste", { bubbles: true, cancelable: true });
+    // Firefox takes no data that a script made.
+    Object.defineProperty(event, "clipboardData", { value: data });
+    document.activeElement?.dispatchEvent(event);
   });
   await expect(field(7)).toBeFocused();
   await expect(field(4)).toHaveValue("strangetwo");

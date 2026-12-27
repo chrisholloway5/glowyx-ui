@@ -28,3 +28,22 @@ test("needs no sideways scrolling at 320 px", async ({ page }) => {
   const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   expect(over).toBeLessThanOrEqual(0);
 });
+
+test("the head that stays at the top never lies over what has the focus", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 400 });
+  await open(page);
+  const button = page.getByRole("button", { name: "Copy ROW_9 of Test to another place" });
+  await button.evaluate((element) => {
+    scrollTo(0, element.getBoundingClientRect().top + scrollY - 8);
+    element.focus();
+  });
+  const head = page.locator("[data-slot=config-matrix-head]");
+  await expect(async () => {
+    const above = await head.boundingBox();
+    const box = await button.boundingBox();
+    expect(above?.y).toBeCloseTo(0, 0);
+    expect(box?.y).toBeGreaterThanOrEqual((above?.y ?? 0) + (above?.height ?? 0));
+  }).toPass({ timeout: 5000 });
+});
