@@ -278,6 +278,18 @@ describe("AlertInbox", () => {
     expect(screen.getByRole("button", { name: "Show 1 new alarm" })).toBeTruthy();
   });
 
+  it("shows at once what comes to a list with no rows, and still says it", () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(NOW);
+    const { rerender } = render(<AlertInbox alerts={[]} now={NOW} />);
+    rerender(<AlertInbox alerts={[one("Fire", { severity: "critical" })]} now={NOW} />);
+    expect(titles()).toEqual(["Fire"]);
+    act(() => vi.advanceTimersByTime(600));
+    expect(notice()).toContain("Critical: Fire");
+    rerender(<AlertInbox alerts={[one("Fire", { severity: "critical" }), one("x")]} now={NOW} />);
+    expect(titles()).toEqual(["Fire"]);
+  });
+
   it("says who took one over meanwhile", () => {
     vi.useFakeTimers();
     vi.setSystemTime(NOW);

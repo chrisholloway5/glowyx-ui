@@ -29,7 +29,7 @@ test("on a phone the alarm takes the list's place, and Back returns to its row",
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   await page.getByRole("button", { name: "All alarms" }).click();
   await expect(page.getByRole("grid")).toBeVisible();
-  await expect(page.locator("[data-current]:focus-within, [data-current] :focus")).toHaveCount(1);
+  await expect(page.getByRole("row", { name: /Payment errors/ }).locator(":focus")).toHaveCount(1);
 });
 
 test("choosing two brings the actions", async ({ page }) => {

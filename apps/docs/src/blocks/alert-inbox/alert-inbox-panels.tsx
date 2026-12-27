@@ -251,8 +251,8 @@ export function Detail({
       )}
       {form && act && (
         <Question
-          {...shared}
           key={`${form.kind}:${group.id}`}
+          {...shared}
           kind={form.kind}
           onSubmit={(extra) => act(form.kind, [group], extra)}
           onCancel={() => setAsk(undefined)}
@@ -309,8 +309,8 @@ export function Bar({
     <div className={cn("sticky bottom-0 flex min-w-0 flex-col gap-2 empty:hidden", form && "p-2")}>
       {form && about.length > 0 && (
         <Question
-          {...shared}
           key={`${form.kind}:${form.ids.join()}`}
+          {...shared}
           kind={form.kind}
           onSubmit={(extra) => act(form.kind, about, extra)}
           onCancel={() => setAsk(undefined)}

@@ -115,9 +115,12 @@ export function AlertInbox({
 
   // Those that come in later wait above the list until they are asked for.
   const [seen, setSeen] = useState(() => new Set(alerts.map((alert) => alert.id)));
-  const waiting = groups.filter(
-    (group) => group.status === "open" && !group.ids.some((id) => seen.has(id)),
-  );
+  const burning = groups.filter((group) => group.status === "open");
+  const unseen = burning.filter((group) => !group.ids.some((id) => seen.has(id)));
+  // Where no row is shown, none can move: a list that loads late, or a quiet one, shows them at once.
+  const quiet = unseen.length === burning.length;
+  if (quiet && unseen.length > 0) setSeen(new Set(alerts.map((alert) => alert.id)));
+  const waiting = quiet ? [] : unseen;
   const held = new Set(waiting.map((group) => group.id));
   const listed = groups.filter((group) => !held.has(group.id));
   const coming = waiting.length + fresh;
@@ -225,7 +228,7 @@ export function AlertInbox({
     onOpen: (id) => setOpenKey(rows.find((group) => group.id === id)?.key ?? null),
   });
 
-  useIncoming({ groups, waiting, fresh, me: me.id, now: read, labels, count }, incoming.announce);
+  useIncoming({ groups, fresh, me: me.id, now: read, labels, count }, incoming.announce);
 
   const Panels = useLater(() => import("./alert-inbox-panels"));
   // Where only one of the two shows, the focus goes with what is shown.
@@ -331,7 +334,7 @@ export function AlertInbox({
                             {...list.rowProps(group.id)}
                             className={cn(
                               "border-border border-b aria-selected:bg-muted",
-                              group.key === openKey && "bg-accent",
+                              group.key === openKey && "bg-muted",
                             )}
                           >
                             {actions && (
@@ -492,7 +495,6 @@ function exampleActions(
 function useIncoming(
   {
     groups,
-    waiting,
     fresh,
     me,
     now,
@@ -500,7 +502,6 @@ function useIncoming(
     count,
   }: {
     groups: readonly AlertGroup[];
-    waiting: readonly AlertGroup[];
     fresh: number;
     me: string;
     now: number | null;
@@ -510,7 +511,7 @@ function useIncoming(
   announce: (message: string) => void,
 ) {
   const before = useRef<{
-    waiting: Set<string>;
+    ids: Set<string>;
     fresh: number;
     owners: Map<string, string | undefined>;
     woken: Set<string>;
@@ -518,7 +519,7 @@ function useIncoming(
   useEffect(() => {
     if (now === null) return;
     const next = {
-      waiting: new Set(waiting.map((group) => group.id)),
+      ids: new Set(groups.flatMap((group) => group.ids)),
       fresh,
       owners: new Map(groups.map((group) => [group.id, group.owner?.id])),
       woken: new Set(groups.filter((group) => hasWoken(group, now)).map((group) => group.id)),
@@ -527,7 +528,9 @@ function useIncoming(
     before.current = next;
     if (!last) return;
     const messages: string[] = [];
-    const arrived = waiting.filter((group) => !last.waiting.has(group.id));
+    const arrived = groups.filter(
+      (group) => group.status === "open" && !group.ids.some((id) => last.ids.has(id)),
+    );
     const grave = arrived.filter((group) => group.severity === "critical").slice(0, 3);
     messages.push(...grave.map((group) => labels.grave(group.title)));
     const others = arrived.length - grave.length + Math.max(0, fresh - last.fresh);
