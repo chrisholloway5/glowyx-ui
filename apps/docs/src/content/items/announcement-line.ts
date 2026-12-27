@@ -37,7 +37,8 @@ export default {
       code: '<AnnouncementLine tone="default" />',
     },
     {
-      text: "A small script in the line looks up whether it was closed, before the page is painted. If your site has a Content Security Policy, pass its `nonce`.",
+      text: "A small script in the line looks up whether it was closed, before the page is painted, and notes it on `html`. In Next.js that element needs `suppressHydrationWarning`, or React warns while you develop. If your site has a Content Security Policy, pass its `nonce`.",
+      code: '<html lang="en" suppressHydrationWarning>',
     },
   ],
   keyboard: [
