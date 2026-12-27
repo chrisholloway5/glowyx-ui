@@ -1,6 +1,6 @@
 import { act, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { StrictMode, useRef, useState } from "react";
+import { type ComponentPropsWithoutRef, StrictMode, useRef, useState, version } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { useFormChanges } from "./use-form-changes.js";
@@ -50,9 +50,11 @@ function Controlled() {
   );
 }
 
-function Rows() {
+const Rows = () => <RowsThatSave sent={() => undefined} />;
+
+function RowsThatSave({ sent }: { sent: () => FormData | undefined }) {
   const form = useRef<HTMLFormElement>(null);
-  const { changed } = useFormChanges(form);
+  const { changed, keep } = useFormChanges(form);
   const [rows, setRows] = useState<number[]>([]);
   const next = useRef(0);
   return (
@@ -65,6 +67,9 @@ function Rows() {
       </button>
       <button type="button" onClick={() => setRows(rows.slice(0, -1))}>
         Remove
+      </button>
+      <button type="button" onClick={() => keep(sent())}>
+        It is saved
       </button>
       <p role="status">{changed.join(", ") || "saved"}</p>
     </form>
@@ -155,6 +160,49 @@ function Locked() {
   );
 }
 
+/** Saves with an action, after which React 19 resets the form. */
+function Action({ isKept }: { isKept: boolean }) {
+  const form = useRef<HTMLFormElement>(null);
+  const [saved, setSaved] = useState("Ada");
+  const { changed, keep } = useFormChanges(form);
+  const action = async (data: FormData) => {
+    await Promise.resolve();
+    keep(data);
+    if (isKept) setSaved(String(data.get("name")));
+  };
+  return (
+    // The types of React 18 know no function here.
+    <form ref={form} {...({ action } as unknown as ComponentPropsWithoutRef<"form">)}>
+      <input aria-label="Name" name="name" defaultValue={saved} />
+      <button type="submit" name="how" value="now">
+        Save
+      </button>
+      <p role="status">{changed.join(", ") || "saved"}</p>
+    </form>
+  );
+}
+
+/** A list whose button stands above the form. */
+function RowsFromOutside() {
+  const form = useRef<HTMLFormElement>(null);
+  const { changed } = useFormChanges(form);
+  const [rows, setRows] = useState(0);
+  return (
+    <>
+      <button type="button" onClick={() => setRows(rows + 1)}>
+        Add
+      </button>
+      <form ref={form}>
+        {Array.from({ length: rows }, (_, row) => (
+          // biome-ignore lint/suspicious/noArrayIndexKey: they only ever grow.
+          <input key={row} aria-label={`Row ${row}`} name="rows" defaultValue="" />
+        ))}
+      </form>
+      <p role="status">{changed.join(", ") || "saved"}</p>
+    </>
+  );
+}
+
 function Swap({
   which,
   onChange,
@@ -229,6 +277,59 @@ describe("useFormChanges", () => {
     await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("name"));
     await userEvent.type(name, "{Backspace}");
     await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("saved"));
+  });
+
+  it("takes no part of what was sent for a field that the form doesn't have", async () => {
+    let sent: FormData | undefined;
+    render(<Sending sent={() => sent} />);
+    const name = screen.getByLabelText<HTMLInputElement>("Name");
+    await userEvent.type(name, "Ada");
+    sent = new FormData(name.form as HTMLFormElement);
+    // What the pressed button adds, and what the app does.
+    sent.append("how", "now");
+    sent.append("id", "7");
+    await userEvent.click(screen.getByRole("button"));
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("saved"));
+  });
+
+  it("counts a row that was sent and taken out while it saved", async () => {
+    let sent: FormData | undefined;
+    render(<RowsThatSave sent={() => sent} />);
+    await userEvent.click(screen.getByRole("button", { name: "Add" }));
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("rows"));
+    sent = new FormData(screen.getByLabelText<HTMLInputElement>("Row 0").form ?? undefined);
+    await userEvent.click(screen.getByRole("button", { name: "Remove" }));
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("saved"));
+    await userEvent.click(screen.getByRole("button", { name: "It is saved" }));
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("rows"));
+  });
+
+  it("counts a row that a button outside of the form adds", async () => {
+    render(<RowsFromOutside />);
+    await act(() => new Promise((done) => setTimeout(done, 10)));
+    await userEvent.click(screen.getByRole("button", { name: "Add" }));
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("rows"));
+  });
+
+  describe.skipIf(Number(version.split(".")[0]) < 19)("with an action", () => {
+    it("has nothing to save once the form has its new values", async () => {
+      render(<Action isKept />);
+      await userEvent.type(screen.getByLabelText("Name"), " Lovelace");
+      await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("name"));
+      await userEvent.click(screen.getByRole("button"));
+      await act(() => new Promise((done) => setTimeout(done, 10)));
+      expect(screen.getByLabelText("Name")).toHaveValue("Ada Lovelace");
+      expect(screen.getByRole("status")).toHaveTextContent("saved");
+    });
+
+    it("says so when React puts back the value from before the save", async () => {
+      render(<Action isKept={false} />);
+      await userEvent.type(screen.getByLabelText("Name"), " Lovelace");
+      await userEvent.click(screen.getByRole("button"));
+      await act(() => new Promise((done) => setTimeout(done, 10)));
+      expect(screen.getByLabelText("Name")).toHaveValue("Ada");
+      expect(screen.getByRole("status")).toHaveTextContent(/^name$/);
+    });
   });
 
   it("keeps its names while the form is locked", async () => {

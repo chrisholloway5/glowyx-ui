@@ -40,8 +40,8 @@ export function changedIn(
   form: HTMLFormElement,
   saved: FormSnapshot,
   last: readonly string[] = [],
+  now: FormSnapshot = takeFormSnapshot(form),
 ): string[] {
-  const now = takeFormSnapshot(form);
   const resting = new Set(
     [...form.elements]
       .filter((element) => element.matches(":disabled"))

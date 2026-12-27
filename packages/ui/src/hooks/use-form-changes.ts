@@ -34,6 +34,8 @@ export interface UseFormChangesReturn {
 interface Followed {
   form: HTMLFormElement;
   saved: FormSnapshot;
+  /** Of all fields it has had. */
+  names: Set<string>;
   /** Whether anybody has used it since. */
   isTouched: boolean;
   changed: readonly string[];
@@ -69,12 +71,14 @@ export function useFormChanges(
   const look = useStableCallback(() => {
     const state = followed.current;
     if (!state) return;
+    const now = takeFormSnapshot(state.form);
+    for (const name of now.keys()) state.names.add(name);
     if (!state.isTouched) {
       // Some fields write their value only after the first paint, or were out of use.
-      const late = [...takeFormSnapshot(state.form)].filter(([name]) => !state.saved.has(name));
+      const late = [...now].filter(([name]) => !state.saved.has(name));
       if (late.length > 0) state.saved = new Map([...state.saved, ...late]);
     }
-    state.changed = changedIn(state.form, state.saved, state.changed);
+    state.changed = changedIn(state.form, state.saved, state.changed, now);
     tell(state.changed);
   });
 
@@ -94,6 +98,7 @@ export function useFormChanges(
         followed.current = {
           form,
           saved: takeFormSnapshot(form),
+          names: new Set(),
           isTouched: false,
           changed: none,
         };
@@ -107,11 +112,10 @@ export function useFormChanges(
       const onEvent = ({ target, type }: Event) => {
         const state = followed.current;
         const isOwn = form.contains(target as Node) || (target as HTMLInputElement).form === form;
-        if (state && isOwn) {
-          state.isTouched = true;
-          // A field that is out of use goes back as well.
-          if (type === "reset") state.changed = none;
-        }
+        // A button anywhere on the page may add a row.
+        if (state && (isOwn || type === "click")) state.isTouched = true;
+        // A field that is out of use goes back as well.
+        if (state && isOwn && type === "reset") state.changed = none;
         lookSoon();
       };
       // On the page: the popup of a Select isn't in the form, nor is a field that names it by its id.
@@ -142,8 +146,14 @@ export function useFormChanges(
     (sent?: FormData) => {
       const form = ref.current;
       if (!form) return;
-      const saved = sent instanceof FormData ? snapshotOf(sent) : takeFormSnapshot(form);
-      followed.current = { form, saved, isTouched: false, changed: none };
+      const now = takeFormSnapshot(form);
+      const names = new Set([...(followed.current?.names ?? []), ...now.keys()]);
+      // The pressed button sends its name too, and the app may add what it likes. No field has that.
+      const saved =
+        sent instanceof FormData
+          ? new Map([...snapshotOf(sent)].filter(([name]) => names.has(name)))
+          : now;
+      followed.current = { form, saved, names, isTouched: false, changed: none };
       look();
     },
     [ref, look],
