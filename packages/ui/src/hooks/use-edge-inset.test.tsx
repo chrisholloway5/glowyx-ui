@@ -209,6 +209,30 @@ describe("useEdgeInset", () => {
       expect(padding()).toBe("0px");
     });
 
+    it("puts the page back where it stood when Tab leads to a field in the bar", async () => {
+      render(page);
+      // jsdom scrolls nothing, and has no such function on an element.
+      const scrollTo = vi.fn();
+      Object.assign(html, { scrollTo });
+      html.scrollTop = 600;
+      const search = screen.getByLabelText("Search");
+      fireEvent.keyDown(document.body, { key: "Tab" });
+      html.scrollTop = 274;
+      fireEvent.focusIn(search);
+      expect(scrollTo).toHaveBeenCalledExactlyOnceWith({ top: 600, behavior: "instant" });
+      expect(padding()).toBe("0px");
+      await frames();
+      expect(padding()).toBe(full);
+      // A press, a field in the page, a button in the bar.
+      fireEvent.focusIn(search);
+      fireEvent.keyDown(document.body, { key: "Tab" });
+      fireEvent.focusIn(screen.getByLabelText("Name"));
+      fireEvent.focusIn(screen.getByRole("button"));
+      expect(scrollTo).toHaveBeenCalledOnce();
+      Reflect.deleteProperty(html, "scrollTo");
+      html.scrollTop = 0;
+    });
+
     it("changes nothing for a button in the bar, or a field in the page", () => {
       render(page);
       fireEvent.keyDown(screen.getByRole("button"), { key: " " });

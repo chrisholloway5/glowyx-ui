@@ -112,8 +112,8 @@ function isInPlace(root: HTMLElement, edge: Edge, element: HTMLElement): boolean
 /**
  * With each letter the browser scrolls the cursor into view, clear of the scroll-padding. A cursor in a bar that
  * sticks lies in the very room that the padding keeps for the bar, so Chrome and Safari would move the page each
- * time, and never get there. So the padding is off while a letter comes, and only then: a link that is followed
- * from the bar still ends below it.
+ * time, and never get there. So the padding is off while a letter or the focus comes, and only then: a link that
+ * is followed from the bar still ends below it.
  */
 function keepStill(root: HTMLElement, edge: Edge, side: Side, element: HTMLElement): () => void {
   let frame = 0;
@@ -138,11 +138,31 @@ function keepStill(root: HTMLElement, edge: Edge, side: Side, element: HTMLEleme
       frame = requestAnimationFrame(end);
     });
   }
+  // Chrome moves the page for the cursor before it tells that a field has the focus: where was it at the key?
+  let place: number | undefined;
+  function leave({ key }: KeyboardEvent) {
+    if (key !== "Tab" || !isInPlace(root, edge, element)) return;
+    place = root.scrollTop;
+    requestAnimationFrame(() => {
+      place = undefined;
+    });
+  }
+  function enter(event: Event) {
+    if (place !== undefined && isEditable(event.target)) {
+      // At once, which also ends a smooth way there. jsdom lacks it.
+      root.scrollTo?.({ top: place, behavior: "instant" });
+    }
+    type(event);
+  }
+  document.addEventListener("keydown", leave, true);
+  element.addEventListener("focusin", enter);
   // A key moves the cursor, too. What is pasted, dictated or comes from an input method has no key.
   element.addEventListener("keydown", type, true);
   element.addEventListener("beforeinput", type, true);
   element.addEventListener("focusout", end);
   return () => {
+    document.removeEventListener("keydown", leave, true);
+    element.removeEventListener("focusin", enter);
     element.removeEventListener("keydown", type, true);
     element.removeEventListener("beforeinput", type, true);
     element.removeEventListener("focusout", end);
