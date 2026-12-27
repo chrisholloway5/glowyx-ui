@@ -3,7 +3,7 @@ import {
   hasWords,
   type ListedCategory,
 } from "../../../apps/docs/src/content/category-words.ts";
-import { isHelper } from "../../../apps/docs/src/content/helpers.ts";
+import { functionsOf, isHelper } from "../../../apps/docs/src/content/helpers.ts";
 import type { Item, PageItem } from "../../../apps/docs/src/content/item.ts";
 import {
   categories,
@@ -76,7 +76,9 @@ export const navList: PageWriter = (all) => {
   const guides = ownPages
     .filter(({ group, soon }) => group === "guides" && !soon)
     .map(({ path, title }) => JSON.stringify([afterDocs(path), title]));
-  const doors = doorsOf(items, all.filter(isHelper).length).map((door) => JSON.stringify(door));
+  const doors = doorsOf(items, all.filter(isHelper).flatMap(functionsOf).length).map((door) =>
+    JSON.stringify(door),
+  );
   return new Map([
     [
       "generated/nav.ts",
