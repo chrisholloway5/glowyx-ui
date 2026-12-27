@@ -44,4 +44,12 @@ describe("effectiveRights", () => {
     expect(german.a?.see?.source.label).toBe("Nicht vergeben");
     expect(effectiveRights(circle, groups, { b: { see: "allow" } }).a?.see?.source.label).toBe("B");
   });
+
+  it("goes on to the role above where one says that it takes from there", () => {
+    const got = effectiveRights(roles, groups, {
+      member: { see: "allow" },
+      editor: { see: "inherit" },
+    });
+    expect(got.editor?.see).toEqual({ state: "allow", source: { kind: "role", label: "Member" } });
+  });
 });

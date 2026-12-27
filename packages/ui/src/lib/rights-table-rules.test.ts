@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { RightsItem, RightsRole } from "./right-source.js";
+import type { RightState, RightsItem, RightsRole } from "./right-source.js";
 import {
   changesOf,
   chooseRight,
@@ -51,5 +51,28 @@ describe("rights table rules", () => {
     expect(rightsTableLabels.unsaved(1)).toBe("1 change not saved");
     expect(rightsTableLabels.also(["See", "Change"])).toBe("Also on: See, Change");
     expect(rightsTableLabels.roleChanged("Editor", 2)).toBe("Editor (2 not saved)");
+  });
+
+  it("switches on what is needed as far as it can be given, and nothing for a no", () => {
+    const states = (...list: RightState[]) => list;
+    const needy: RightsItem = {
+      id: "write",
+      label: "Write",
+      needs: ["read", "sign", "gone", "no"],
+    };
+    const all = new Map<string, RightsItem>([
+      ["write", needy],
+      ["read", { id: "read", label: "Read", states: states("allow", "own", "deny") }],
+      ["sign", { id: "sign", label: "Sign" }],
+      ["no", { id: "no", label: "No", states: states("deny") }],
+    ]);
+    const choose = (state: RightState) => chooseRight(roles, all, {}, role, needy, state);
+    expect(choose("own").next.a).toEqual({ write: "own", read: "own", sign: "allow" });
+    expect(choose("own").also).toEqual(["read", "sign"]);
+    expect(choose("allow").next.a).toEqual({ write: "allow", read: "allow", sign: "allow" });
+    expect(choose("deny")).toEqual({ next: { a: { write: "deny" } }, also: [] });
+    // What is there already stays as it is.
+    const has = { a: { read: "own" } } as const;
+    expect(chooseRight(roles, all, has, role, needy, "allow").next.a?.read).toBe("own");
   });
 });
