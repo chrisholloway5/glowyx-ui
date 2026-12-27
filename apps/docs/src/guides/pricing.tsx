@@ -43,6 +43,12 @@ export const guide: Guide = {
       content: (
         <>
           <Plans />
+          {onSale && (
+            <P>
+              You pay on a page of Stripe, by card and in your own currency if you like. The receipt
+              comes by mail, and it is your licence: keep it.
+            </P>
+          )}
           {!onSale && (
             <P>
               You can't pay here yet. Until you can,{" "}

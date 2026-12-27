@@ -23,6 +23,7 @@ export const licencePlans: readonly LicencePlan[] = [
     price: 49,
     who: "For one person who writes the code.",
     action: "Buy for one developer",
+    buy: "https://buy.stripe.com/9B6aEXgxK8TE3CsfwEco000",
   },
   {
     id: "team",
@@ -30,6 +31,7 @@ export const licencePlans: readonly LicencePlan[] = [
     price: 149,
     who: "For up to 10 developers in one company.",
     action: "Buy for a team",
+    buy: "https://buy.stripe.com/5kQ8wP3KYfi2gpebgoco001",
   },
 ];
 
