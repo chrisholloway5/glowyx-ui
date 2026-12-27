@@ -297,8 +297,9 @@ test.describe("with a finger", () => {
       glass(type, type === "touchEnd" ? [] : [{ x, y }]);
     const list = column(page, "todo").locator("[data-slot=kanban-cards]");
     const from = await boxOf(item(page, "t3"));
-    await finger("touchStart", from.x + 30, from.y + 40);
-    for (let by = 10; by <= 100; by += 10) {
+    const [x, y] = [from.x + 30, from.y + 40];
+    await glass("touchStart", [{ x, y }], [{ x, y: y - 10 }]);
+    for (let by = 20; by <= 100; by += 10) {
       await finger("touchMove", from.x + 30, from.y + 40 - by);
     }
     await finger("touchEnd");

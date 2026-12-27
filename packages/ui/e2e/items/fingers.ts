@@ -9,11 +9,13 @@ export interface Finger {
 
 /**
  * `touchStart` and `touchMove` name every finger that is down. `touchEnd` lifts those that it names, and all
- * of them with an empty list.
+ * of them with an empty list. With `touchStart` a second list says where the fingers go at once: a swipe has begun
+ * long before a slow machine has answered, and what waits for a finger to rest would take the time in between for that.
  */
 export type Touch = (
   type: "touchStart" | "touchMove" | "touchEnd",
   fingers: Finger[],
+  next?: Finger[],
 ) => Promise<void>;
 
 /** What Playwright has of an engine inside. Its own tap goes this way too. */
@@ -55,8 +57,10 @@ export async function fingersOn(page: Page): Promise<Touch> {
   const engine = page.context().browser()?.browserType().name();
   if (engine === "chromium") {
     const session = await page.context().newCDPSession(page);
-    return async (type, fingers) => {
-      await session.send("Input.dispatchTouchEvent", { type, touchPoints: fingers });
+    const send = (type: string, touchPoints: Finger[]) =>
+      session.send("Input.dispatchTouchEvent", { type, touchPoints } as never);
+    return async (type, fingers, next) => {
+      await Promise.all([send(type, fingers), ...(next ? [send("touchMove", next)] : [])]);
     };
   }
 
@@ -90,7 +94,17 @@ export async function fingersOn(page: Page): Promise<Touch> {
   /** The browser has taken the touch for itself. */
   let taken = false;
   const idOf = (finger: Finger, at: number) => finger.id ?? at;
-  return async (type, fingers) => {
+  const move = async (fingers: Finger[], ...before: Promise<void>[]) => {
+    const last = down;
+    down = fingers;
+    if (!taken) {
+      await Promise.all([...before, send("touchMove", fingers)]);
+      taken = await page.evaluate(isTaken, { from, to: fingers });
+      if (taken) await send("touchCancel", fingers);
+    }
+    if (taken) await page.evaluate(goAlong, { from, before: last, to: fingers });
+  };
+  return async (type, fingers, next) => {
     if (type === "touchStart") {
       if (down.length === 0) taken = false;
       await page.evaluate(watch, fingers);
@@ -99,16 +113,11 @@ export async function fingersOn(page: Page): Promise<Touch> {
       const named = engine === "firefox" ? fingers : fingers.filter(isNew);
       down = fingers;
       from = fingers;
-      if (!taken) await send(type, named);
+      const began = taken ? undefined : send(type, named);
+      if (next) await move(next, ...(began ? [began] : []));
+      else await began;
     } else if (type === "touchMove") {
-      const before = down;
-      down = fingers;
-      if (!taken) {
-        await send(type, fingers);
-        taken = await page.evaluate(isTaken, { from, to: fingers });
-        if (taken) await send("touchCancel", fingers);
-      }
-      if (taken) await page.evaluate(goAlong, { from, before, to: fingers });
+      await move(fingers);
     } else {
       const lifted = fingers.length > 0 ? fingers.map(idOf) : down.map(idOf);
       const [up, stay] = [true, false].map((is) =>
