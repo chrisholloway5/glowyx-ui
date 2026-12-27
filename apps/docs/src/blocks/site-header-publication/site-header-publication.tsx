@@ -208,7 +208,11 @@ export function SiteHeaderPublication({
   );
   const small = (
     <NavbarBrand href={home} homeLabel={labels.home}>
-      <span className="min-w-0 truncate text-lg/tight tracking-tight [font-family:var(--glowyx-font-heading,var(--font-heading,inherit))] [font-weight:var(--glowyx-heading-weight,700)]">
+      <span
+        style={{ "--em": em } as object}
+        // Smaller where text is large and the window narrow, beside the menu.
+        className="min-w-0 truncate text-[length:clamp(0.875rem,(100cqi-5rem)/var(--em),1.125rem)] leading-tight tracking-tight [font-family:var(--glowyx-font-heading,var(--font-heading,inherit))] [font-weight:var(--glowyx-heading-weight,700)]"
+      >
         {name}
       </span>
     </NavbarBrand>
