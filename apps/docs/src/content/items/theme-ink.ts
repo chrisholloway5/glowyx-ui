@@ -6,6 +6,7 @@ export default {
   title: "Ink",
   description: "Black on white and nothing else; colour is left to the content.",
   category: "themes",
+  hueless: true,
   keywords: [
     "ink",
     "black and white",
