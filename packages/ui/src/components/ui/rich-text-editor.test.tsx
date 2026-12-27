@@ -409,6 +409,50 @@ describe("commands", () => {
     expect(last()).toBe('<p><a href="mailto:ines@example.com">Ines</a></p>');
   });
 
+  it("ask by the place of the key where the letters are others", async () => {
+    const onLinkRequest = vi.fn(async () => null);
+    draw({ defaultValue: "<p>Инес</p>", onLinkRequest });
+    await selectAll();
+    await does(() => fireEvent.keyDown(text(), { key: "л", code: "KeyK", ctrlKey: true }));
+    expect(onLinkRequest).toHaveBeenCalledOnce();
+  });
+
+  it("say so when the answer is no address, and nothing when it comes too late", async () => {
+    let answer: (address: string) => void = () => {};
+    const onLinkRequest = () => new Promise<string>((resolve) => (answer = resolve));
+    const notice = () => document.querySelector("[data-slot=rich-text-notice]");
+    const { rerender, onValueChange } = draw({ defaultValue: "<p>Ines</p>", onLinkRequest });
+    await selectAll();
+    await does(() => api.run("link"));
+    rerender(
+      <RichTextEditor aria-label="Article" readOnly onValueChange={onValueChange}>
+        <RichTextContent />
+        <Reach />
+      </RichTextEditor>,
+    );
+    await act(async () => answer("example.com"));
+    expect(notice()).toBeNull();
+    expect(onValueChange).not.toHaveBeenCalled();
+    rerender(
+      <RichTextEditor aria-label="Article" onLinkRequest={onLinkRequest}>
+        <RichTextContent />
+        <Reach />
+      </RichTextEditor>,
+    );
+    await does(() => api.run("link"));
+    await act(async () => answer("javascript:alert(1)"));
+    expect(notice()).toHaveTextContent("That isn't an address for a link.");
+  });
+
+  it("open a link once with Ctrl, also where the text can only be read", async () => {
+    const open = vi.spyOn(window, "open").mockReturnValue(null);
+    draw({ defaultValue: '<p><a href="https://example.com/">it</a></p>', readOnly: true });
+    // It is false when the browser's own way was prevented.
+    expect(fireEvent.click(screen.getByRole("link"), { ctrlKey: true })).toBe(false);
+    expect(open.mock.calls).toEqual([["https://example.com/", "_blank", "noopener"]]);
+    open.mockRestore();
+  });
+
   it("give the focus back when there is no address", async () => {
     const onLinkRequest = vi.fn(async () => {
       text().blur();

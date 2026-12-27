@@ -75,7 +75,7 @@ import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { type FieldSize, fieldClasses } from "../../lib/field-styles.js";
 import { type FieldVariant, fieldVariants } from "../../lib/field-variants.js";
-import { isApple } from "../../lib/hotkey.js";
+import { matchesHotkey } from "../../lib/hotkey.js";
 import {
   $atCaret,
   $beginInside,
@@ -829,8 +829,7 @@ function listenForKeys(
         if (!/^(Tab|Escape|Shift)$/.test(event.key)) letGo();
         // Firefox loses the caret beside a divider that is alone.
         if (!$getSelection()) $getRoot().selectEnd();
-        const mod = isApple() ? event.metaKey && !event.ctrlKey : event.ctrlKey && !event.metaKey;
-        if (!mod || event.altKey || event.shiftKey || event.key.toLowerCase() !== "k") return false;
+        if (!matchesHotkey(event, "mod+k")) return false;
         const { allowed, askLink } = latest();
         if (!askLink || !allowed.has("link")) return false;
         // Browsers have something of their own on it.
@@ -991,10 +990,9 @@ export const RichTextEditor = forwardRef<HTMLElement, RichTextEditorProps>(funct
 
   const askLink = async (ask: NonNullable<typeof onLinkRequest>) => {
     try {
-      const answer = await ask(store.get().link);
-      if (answer !== null && answer !== undefined && !run("link", answer.trim() || null)) {
-        notify(labels.linkRefused);
-      }
+      const address = (await ask(store.get().link))?.trim();
+      if (address && !typedAddress(address)) notify(labels.linkRefused);
+      else if (address !== undefined) run("link", address || null);
     } finally {
       editor.focus();
     }
