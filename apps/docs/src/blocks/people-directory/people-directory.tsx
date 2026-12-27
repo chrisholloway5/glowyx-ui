@@ -18,7 +18,6 @@ import {
   type LocalTimeLabels,
   matchScore,
   NativeSelect,
-  OrgChart,
   PersonLinks,
   Presence,
   SearchField,
@@ -46,6 +45,7 @@ import {
   useRef,
   useState,
 } from "react";
+import type { DirectoryChart } from "./people-directory-chart";
 import {
   type DirectoryGroup,
   type DirectoryLoad,
@@ -69,6 +69,8 @@ const PAGE = 100;
 const PAUSE = 250;
 /** After so long without an answer people can try again. */
 const PATIENCE = 30_000;
+/** So long after the chart couldn't be fetched it is tried again. */
+const RETRY = 2000;
 const DAY = 86_400_000;
 const views: readonly DirectoryView[] = ["cards", "list", "teams"];
 
@@ -168,18 +170,6 @@ function hourIn(time: number, timeZone: string) {
   } catch {
     return Number.NaN;
   }
-}
-
-/** Whether somebody comes back to themselves on the way up. */
-function isInCircle(person: DirectoryPerson, all: ReadonlyMap<string, DirectoryPerson>) {
-  const met = new Set<string>();
-  let boss = all.get(person.manager ?? "");
-  while (boss && !met.has(boss.id)) {
-    if (boss.id === person.id) return true;
-    met.add(boss.id);
-    boss = all.get(boss.manager ?? "");
-  }
-  return false;
 }
 
 /** Everybody by name, team or place, with who is in today and how to reach them. */
@@ -331,8 +321,28 @@ export const PeopleDirectory = forwardRef<HTMLElement, PeopleDirectoryProps>(
 
     const [limit, setLimit] = useState({ key, count: PAGE });
     if (limit.key !== key) setLimit({ key, count: PAGE });
-    // The chart needs everybody: it says how many are below each.
-    const isChart = view === "teams";
+    // The chart weighs something, so it comes along once it is asked for. Until then the cards stand here.
+    const [Chart, setChart] = useState<typeof DirectoryChart | null>(null);
+    const wantsChart = view === "teams";
+    useEffect(() => {
+      if (!wantsChart || Chart) return;
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      let isHere = true;
+      const get = () =>
+        import("./people-directory-chart").then(
+          (part) => isHere && setChart(() => part.DirectoryChart),
+          () => {
+            if (isHere) timer = setTimeout(get, RETRY);
+          },
+        );
+      void get();
+      return () => {
+        isHere = false;
+        clearTimeout(timer);
+      };
+    }, [wantsChart, Chart]);
+    // It needs everybody: it says how many are below each.
+    const isChart = wantsChart && Chart !== null;
     const drawn = isChart ? rows : rows.slice(0, limit.key === key ? limit.count : PAGE);
     const isWaiting = loaded.status === "loading" || loaded.status === "again";
     const isSearching = !!load && (isWaiting || loaded.key !== key);
@@ -542,33 +552,6 @@ export const PeopleDirectory = forwardRef<HTMLElement, PeopleDirectoryProps>(
       root.current?.querySelector<HTMLElement>(`[data-letter="${CSS.escape(letter)}"]`)?.focus();
     };
 
-    const chart = useMemo(() => {
-      if (!isChart) return [];
-      const all = new Map(rows.map(({ person }) => [person.id, person]));
-      // One that isn't among `teams` stands here by its id, or its people would be nowhere.
-      const known = new Map(teams.map((one) => [one.id, one.label]));
-      const own = new Set(rows.map(({ person }) => person.team));
-      const roots = [...known.keys(), ...[...own].filter((one) => !known.has(one))]
-        .filter((one) => own.has(one))
-        .map((one) => ({
-          ...{ id: `team:${one}`, label: known.get(one) ?? one },
-          ...{ parent: null, person: null },
-        }));
-      return [
-        ...roots,
-        ...[...all.values()].map((person) => {
-          const boss = all.get(person.manager ?? "");
-          const isBelow = boss?.team === person.team && !isInCircle(person, all);
-          return {
-            id: person.id,
-            label: person.name,
-            parent: isBelow ? boss.id : `team:${person.team}`,
-            person,
-          };
-        }),
-      ];
-    }, [isChart, rows, teams]);
-
     const focusIn = (event: FocusEvent<HTMLElement>) => {
       onFocus?.(event);
       focused.current = event.target;
@@ -580,6 +563,7 @@ export const PeopleDirectory = forwardRef<HTMLElement, PeopleDirectoryProps>(
       if (document.activeElement !== event.target) focused.current = null;
     };
     const titleId = `${id}title`;
+    const look = view === "list" ? "list" : "cards";
     return (
       <section
         aria-labelledby={titleId}
@@ -656,7 +640,7 @@ export const PeopleDirectory = forwardRef<HTMLElement, PeopleDirectoryProps>(
             <SegmentedControlItem value="teams">{labels.teamsView}</SegmentedControlItem>
           </SegmentedControl>
         </div>
-        {view !== "teams" && letters.length > 1 && (
+        {!isChart && letters.length > 1 && (
           <nav aria-label={labels.letters}>
             <ul className="flex flex-wrap gap-1">
               {letters.map((letter) => (
@@ -681,44 +665,19 @@ export const PeopleDirectory = forwardRef<HTMLElement, PeopleDirectoryProps>(
               <EmptyStateDescription>{labels.noneText}</EmptyStateDescription>
             </EmptyState>
           )
-        ) : isChart ? (
-          <OrgChart
-            label={labels.chart}
-            nodes={chart}
-            getId={(node) => node.id}
-            getParentId={(node) => node.parent}
-            getLabel={(node) => node.label}
-            // Of a large company only the teams show at first.
-            key={rows.length > PAGE ? "large" : "small"}
-            {...(rows.length > PAGE ? { defaultOpenDepth: 1 } : { defaultExpanded: true as const })}
-            layout="list"
-            labels={{ team: labels.under, empty: labels.nobody }}
-          >
-            {(node) =>
-              node.person ? (
-                <span className="flex min-w-0 flex-col text-start">
-                  <span className="font-medium">{nameView(node.person)}</span>
-                  <span className="text-muted-foreground text-xs">
-                    <bdi>{node.person.role}</bdi>
-                    {node.person.today && <> · {labels.today[node.person.today]}</>}
-                  </span>
-                </span>
-              ) : (
-                <span className="font-semibold">
-                  <bdi>{node.label}</bdi>
-                </span>
-              )
-            }
-          </OrgChart>
+        ) : isChart && Chart ? (
+          <Chart people={rows.map((row) => row.person)} teams={teams} labels={labels} large={PAGE}>
+            {nameView}
+          </Chart>
         ) : (
-          <div className={cn("flex gap-4", view === "cards" ? "flex-wrap" : "flex-col")}>
+          <div className={cn("flex gap-4", look === "cards" ? "flex-wrap" : "flex-col")}>
             {groups.map((group) => (
               <div
                 key={group.letter}
                 className="flex min-w-0 max-w-full flex-col gap-2"
                 // Letters with few names stand side by side.
                 style={
-                  view === "cards"
+                  look === "cards"
                     ? {
                         flex: `${group.people.length} 1 ${group.people.length * 15}rem`,
                         maxWidth: `min(100%, ${group.people.length * 24}rem)`,
@@ -737,7 +696,7 @@ export const PeopleDirectory = forwardRef<HTMLElement, PeopleDirectoryProps>(
                 <ul
                   className={cn(
                     "grid min-w-0 gap-3",
-                    view === "cards" && "grid-cols-[repeat(auto-fill,minmax(min(15rem,100%),1fr))]",
+                    look === "cards" && "grid-cols-[repeat(auto-fill,minmax(min(15rem,100%),1fr))]",
                   )}
                 >
                   {group.people.map((person) => (
@@ -745,11 +704,11 @@ export const PeopleDirectory = forwardRef<HTMLElement, PeopleDirectoryProps>(
                       key={person.id}
                       className={cn(
                         "min-w-0",
-                        view === "cards" && "rounded-lg border border-border bg-card p-4",
-                        view === "list" && "border-border border-b pb-3 last:border-0",
+                        look === "cards" && "rounded-lg border border-border bg-card p-4",
+                        look === "list" && "border-border border-b pb-3 last:border-0",
                       )}
                     >
-                      {personView(person, view === "list")}
+                      {personView(person, look === "list")}
                     </li>
                   ))}
                 </ul>

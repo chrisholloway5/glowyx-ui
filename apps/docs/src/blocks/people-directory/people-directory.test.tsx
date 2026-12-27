@@ -238,13 +238,16 @@ describe("PeopleDirectory", () => {
     expect(screen.getByRole("radio", { name: "Cards" }).getAttribute("aria-checked")).toBe("true");
   });
 
-  it("shows the teams with whom people report to", () => {
+  it("shows the teams with whom people report to", async () => {
     const people = [
       who("1", "Lead"),
       who("2", "Under", { manager: "1", today: "office" }),
       who("3", "Other", { team: "office", manager: "1" }),
     ];
     draw({ people, view: "teams" });
+    // The chart comes along by itself. Until then the cards are there.
+    expect(names()).toEqual(["Lead", "Other", "Under"]);
+    await screen.findByText("Workshop");
     const chart = document.querySelector("[data-slot=org-chart]") as HTMLElement;
     expect(chart.outerHTML).toContain("People by team");
     expect(chart.textContent).toContain("Workshop");
@@ -256,13 +259,13 @@ describe("PeopleDirectory", () => {
     expect(screen.queryByRole("navigation", { name: "Letters" })).toBeNull();
   });
 
-  it("counts everybody of a team, not only those that a list would draw", () => {
+  it("counts everybody of a team, not only those that a list would draw", async () => {
     draw({ people: many.slice(0, 150), view: "teams" });
-    expect(screen.getByRole("button", { name: "150 under Workshop" })).toBeTruthy();
+    expect(await screen.findByRole("button", { name: "150 under Workshop" })).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Show more" })).toBeNull();
   });
 
-  it("leaves nobody out of the chart: of an unknown team, or in a circle", () => {
+  it("leaves nobody out of the chart: of an unknown team, or in a circle", async () => {
     const people = [
       who("1", "Ada", { manager: "2" }),
       who("2", "Bo", { manager: "1" }),
@@ -272,6 +275,7 @@ describe("PeopleDirectory", () => {
     ];
     const said = vi.spyOn(console, "warn");
     draw({ people, view: "teams" });
+    await vi.waitFor(() => expect(document.querySelector("[data-slot=org-chart]")).toBeTruthy());
     for (const name of ["Ada", "Bo", "Cy", "Di", "Eve"])
       expect(screen.getByText(name)).toBeTruthy();
     expect(screen.getByText("gone")).toBeTruthy();
