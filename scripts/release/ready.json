@@ -2,7 +2,7 @@
   "version": "0.3.0",
   "counts": {
     "components": 817,
-    "templates": 6,
+    "templates": 7,
     "icons": 7085,
     "fonts": 532,
     "variables": 1269,
@@ -488,6 +488,7 @@
       "admin-panel": "Admin Panel | The inside of a shop or a product: lists to work through, records and figures.",
       "ai-chat-app": "AI Chat | An app to talk with an assistant of your own, which keeps long talks easy to find.",
       "docs-site": "Documentation | A handbook for a product: guides and reference from Markdown files, with a search.",
+      "magazine": "Magazine | A magazine for several writers, with articles as files, letters by mail and a feed.",
       "portfolio": "Portfolio | A website for one person who shows their work and wants to be asked for more.",
       "restaurant": "Restaurant | A website for a restaurant, with a menu, tables to book and dishes to take home.",
       "software-site": "Software Product | A website for a product that teams buy on the web, with prices and a page per feature."

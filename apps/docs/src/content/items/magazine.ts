@@ -16,7 +16,7 @@ export default {
     "several authors",
     "Markdown articles",
   ],
-  trades: ["media"],
+  trades: ["culture"],
   since: "0.3.0",
   pages: [
     {

@@ -1243,6 +1243,7 @@ import logosMarqueeItem from "../content/items/logos-marquee.ts";
 import logosRowItem from "../content/items/logos-row.ts";
 import lollipopChartItem from "../content/items/lollipop-chart.ts";
 import looseDateItem from "../content/items/loose-date.ts";
+import magazineItem from "../content/items/magazine.ts";
 import magneticItem from "../content/items/magnetic.ts";
 import mapFrameItem from "../content/items/map-frame.ts";
 import marimekkoChartItem from "../content/items/marimekko-chart.ts";
@@ -2694,6 +2695,7 @@ export const items = listOf(
   adminPanelItem,
   aiChatAppItem,
   docsSiteItem,
+  magazineItem,
   portfolioItem,
   restaurantItem,
   softwareSiteItem,

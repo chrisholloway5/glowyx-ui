@@ -53,6 +53,9 @@ const MANY = 400;
 const ring =
   "rounded-sm focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring";
 const top = "var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))";
+/** The same for a scroll margin, which needs no room where the page's scroll padding holds it. */
+const clear =
+  "max(0px,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))-var(--glowyx-kept-top,0px))";
 const idOf = (year: string) => `year-${year}`;
 const has = (text: string, word: string) => findText(text, word, { limit: 1 }).length > 0;
 
@@ -132,7 +135,7 @@ const Year = memo(function Year({
           : undefined
       }
       className={cn(
-        "scroll-mt-(--top) last:pb-0 @5xl:scroll-mt-[calc(var(--top)+1rem)]",
+        "scroll-mt-(--clear) last:pb-0 @5xl:scroll-mt-[calc(var(--clear)+1rem)]",
         brief ? "pb-8" : "pb-10 @5xl:pb-16",
         far && "[content-visibility:auto]",
       )}
@@ -309,7 +312,7 @@ export function BlogArchiveList({
   if (pieces.length === 0) return <p className="text-muted-foreground">{labels.empty}</p>;
   return (
     <div
-      style={{ "--top": top } as object}
+      style={{ "--top": top, "--clear": clear } as object}
       className="grid grid-cols-1 gap-y-6 @5xl:grid-cols-[13rem_minmax(0,1fr)] @5xl:gap-x-16"
     >
       <div className="flex min-w-0 flex-col gap-5 @5xl:sticky @5xl:top-[calc(var(--top)+1.5rem)] @5xl:col-start-1 @5xl:row-span-2 @5xl:row-start-1 @5xl:max-h-[calc(100dvh-var(--top)-3rem)] @5xl:self-start">
@@ -393,7 +396,7 @@ export function BlogArchiveList({
         </ChoiceChips>
       )}
 
-      <div ref={list} className="min-w-0 scroll-mt-[calc(var(--top)+2rem)] @5xl:col-start-2">
+      <div ref={list} className="min-w-0 scroll-mt-[calc(var(--clear)+2rem)] @5xl:col-start-2">
         <p role="status" className="text-muted-foreground text-sm not-empty:pb-4">
           {asked && (isOpening ? labels.opening : found)}
         </p>

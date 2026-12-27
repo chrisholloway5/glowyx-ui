@@ -25,7 +25,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Animated icons](#animated-icons) (38) ·
 [Chat and AI](#chat-and-ai) (45) ·
 [Commerce](#commerce) (62) ·
-[Templates](#templates) (6) ·
+[Templates](#templates) (7) ·
 [Website sections](#website-sections) (86) ·
 [App sections](#app-sections) (42) ·
 [Shop sections](#shop-sections) (20) ·
@@ -765,6 +765,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Admin Panel](https://glowyx-ui.com/docs/templates/admin-panel/) | The inside of a shop or a product: lists to work through, records and figures. |
 | [AI Chat](https://glowyx-ui.com/docs/templates/ai-chat-app/) | An app to talk with an assistant of your own, which keeps long talks easy to find. |
 | [Documentation](https://glowyx-ui.com/docs/templates/docs-site/) | A handbook for a product: guides and reference from Markdown files, with a search. |
+| [Magazine](https://glowyx-ui.com/docs/templates/magazine/) | A magazine for several writers, with articles as files, letters by mail and a feed. |
 | [Portfolio](https://glowyx-ui.com/docs/templates/portfolio/) | A website for one person who shows their work and wants to be asked for more. |
 | [Restaurant](https://glowyx-ui.com/docs/templates/restaurant/) | A website for a restaurant, with a menu, tables to book and dishes to take home. |
 | [Software Product](https://glowyx-ui.com/docs/templates/software-site/) | A website for a product that teams buy on the web, with prices and a page per feature. |
