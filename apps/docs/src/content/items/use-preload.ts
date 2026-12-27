@@ -38,7 +38,7 @@ export default {
   ],
   imports: ["Progress", "usePreload"],
   usage:
-    'const files = [\n  { src: "/harbour.jpg", as: "image" },\n  { src: "/gulls.ogg", as: "audio" },\n];\n\nexport function Gallery() {\n  const { status, loaded, total } = usePreload(files);\n\n  if (status === "loading")\n    return <Progress value={loaded} max={total} aria-label="Loading the gallery" />;\n  return <GalleryGrid files={files} />;\n}',
+    'const files = [\n  { src: "/harbour.jpg", as: "image" },\n  { src: "/gulls.ogg", as: "audio" },\n];\n\nexport function Gallery() {\n  const { status, loaded, total } = usePreload(files);\n\n  if (status === "loading")\n    return <Progress value={loaded} max={total} aria-label="Loading the gallery" />;\n  return <img src="/harbour.jpg" alt="The harbour at dawn" />;\n}',
   clientUsage: true,
   examples: ["use-preload-basic", "use-preload-game"],
   exampleTitles: {
