@@ -34,7 +34,8 @@ export default function UseTurnGestureBasic() {
       <p role="status" className="text-muted-foreground text-sm tabular-nums">
         Turned by {Math.round(angle) % 360}°
       </p>
-      <div className="flex gap-2">
+      {/* Left stays on the left, also where the writing begins on the right. */}
+      <div dir="ltr" className="flex gap-2">
         <Button variant="outline" size="sm" onClick={() => setAngle(angle - 15)}>
           15° left
         </Button>

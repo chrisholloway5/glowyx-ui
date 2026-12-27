@@ -51,17 +51,20 @@ export default function UseTwoFingersTurn() {
         </div>
       </div>
       <div className="flex flex-wrap gap-2">
-        {steps.map(({ name, Icon, by: { x = 0, y = 0, angle = 0 } }) => (
-          <Button
-            key={name}
-            variant="outline"
-            size="icon-sm"
-            aria-label={name}
-            onClick={() => setCard({ x: card.x + x, y: card.y + y, angle: card.angle + angle })}
-          >
-            <Icon />
-          </Button>
-        ))}
+        {/* Left stays on the left, also where the writing begins on the right. */}
+        <div dir="ltr" className="flex flex-wrap gap-2">
+          {steps.map(({ name, Icon, by: { x = 0, y = 0, angle = 0 } }) => (
+            <Button
+              key={name}
+              variant="outline"
+              size="icon-sm"
+              aria-label={name}
+              onClick={() => setCard({ x: card.x + x, y: card.y + y, angle: card.angle + angle })}
+            >
+              <Icon />
+            </Button>
+          ))}
+        </div>
         <Button variant="ghost" size="sm" onClick={() => setCard(start)}>
           Put it back
         </Button>
