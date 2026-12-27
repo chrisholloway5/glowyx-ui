@@ -22,10 +22,11 @@ import {
   type DraftNoticeLabels,
   draftNoticeWords,
   draftTime,
+  fieldToGoOnIn,
+  keyOf,
   messageOf,
   stampOf,
 } from "../../lib/draft-notice-words.js";
-import { tabbableIn } from "../../lib/tabbable.js";
 import type { InstantLike, TimeZoneId } from "../../lib/time-zone.js";
 import { toneSurfaces } from "../../lib/tone-styles.js";
 import { Button } from "./button.js";
@@ -81,12 +82,6 @@ export interface DraftNoticeOwnProps {
 
 export type DraftNoticeProps = DraftNoticeOwnProps &
   Omit<PartProps<"section">, keyof DraftNoticeOwnProps | "children">;
-
-const textual =
-  "textarea:not([readonly]),input:not([readonly],[type=hidden],[type=checkbox],[type=radio],[type=button],[type=submit],[type=reset],[type=file])";
-
-const keyOf = (draft: DraftNoticeDraft & { id?: string }) =>
-  `${draft.id ?? ""} ${String(draft.savedAt)}`;
 
 /** One that was pressed: the handler and what it acts on are those of that moment. */
 interface Thrown {
@@ -202,22 +197,27 @@ export const DraftNotice = forwardRef<HTMLElement, DraftNoticeProps>(function Dr
   const ref = useMergedRefs(root, forwardedRef);
   const hover = useRef(false);
   const focus = useRef(false);
+  /** A press brought the focus: some browsers show it all the same on a button that comes after. */
+  const pressed = useRef(false);
   const still = () => (hover.current || focus.current ? pause() : resume());
+
+  // A button that goes from under the pointer takes the leaving with it in some browsers.
+  useEffect(() => {
+    if (!thrown) return;
+    const over = (event: Event) => {
+      hover.current = event.composedPath().includes(root.current as EventTarget);
+      still();
+    };
+    document.addEventListener("pointerover", over);
+    return () => document.removeEventListener("pointerover", over);
+  });
 
   /** The place that stands when the notice is gone, and whether the focus is in it. */
   const place = useRef<Element | null>(null);
   const undid = useRef(false);
   const holds = useRef(false);
   const leave = useStableCallback(() => {
-    const target =
-      finalFocus?.current ??
-      (() => {
-        const box = place.current;
-        if (!box) return null;
-        const stops = tabbableIn(box);
-        const fields = stops.filter((stop) => stop.matches(textual)) as HTMLInputElement[];
-        return fields.find(({ value }) => value === "") ?? fields[0] ?? stops[0] ?? null;
-      })();
+    const target = finalFocus?.current ?? (place.current && fieldToGoOnIn(place.current));
     target?.focus();
   });
 
@@ -484,7 +484,18 @@ export const DraftNotice = forwardRef<HTMLElement, DraftNoticeProps>(function Dr
     ref as ForwardedRef<HTMLElement>,
     {
       // A held Enter would go on to whatever comes under the focus next.
+      onPointerDown: () => {
+        pressed.current = true;
+      },
+      onKeyUp: (event: KeyboardEvent<HTMLElement>) => {
+        // Tabbed back in: the key came down outside.
+        if (event.key !== "Tab") return;
+        pressed.current = false;
+        focus.current = true;
+        still();
+      },
       onKeyDown: (event: KeyboardEvent<HTMLElement>) => {
+        pressed.current = false;
         if (event.repeat && (event.key === "Enter" || event.key === " ")) event.preventDefault();
       },
       onPointerEnter: () => {
@@ -498,7 +509,9 @@ export const DraftNotice = forwardRef<HTMLElement, DraftNoticeProps>(function Dr
       onFocus: (event: FocusEvent<HTMLElement>) => {
         holds.current = true;
         // A press leaves a focus that doesn't show, and nobody reads there: the time goes on.
-        focus.current = event.target.matches(":focus-visible");
+        const from = event.relatedTarget;
+        if (from && !event.currentTarget.contains(from)) pressed.current = false;
+        focus.current = !pressed.current && event.target.matches(":focus-visible");
         still();
       },
       onBlur: (event: FocusEvent<HTMLElement>) => {

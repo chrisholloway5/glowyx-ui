@@ -1,4 +1,5 @@
 import { formatDate } from "./date-format.js";
+import { tabbableIn } from "./tabbable.js";
 import { epochOf, type InstantLike, type TimeZoneId, toWallTime } from "./time-zone.js";
 
 export interface DraftNoticeLabels {
@@ -91,3 +92,17 @@ export function messageOf(error: unknown, fallback: string): string {
   const message = error instanceof Error ? error.message : error;
   return typeof message === "string" && message ? message : fallback;
 }
+
+const textual =
+  "textarea:not([readonly]),input:not([readonly],[type=hidden],[type=checkbox],[type=radio],[type=button],[type=submit],[type=reset],[type=file])";
+
+/** Where to go on in a form: its first empty field, else its first field, else its first stop. */
+export function fieldToGoOnIn(box: Element): HTMLElement | null {
+  const stops = tabbableIn(box);
+  const fields = stops.filter((stop) => stop.matches(textual)) as HTMLInputElement[];
+  return fields.find(({ value }) => value === "") ?? fields[0] ?? stops[0] ?? null;
+}
+
+/** Tells one save of one draft from another. */
+export const keyOf = (draft: DraftNoticeDraft & { id?: string }) =>
+  `${draft.id ?? ""} ${String(draft.savedAt)}`;
