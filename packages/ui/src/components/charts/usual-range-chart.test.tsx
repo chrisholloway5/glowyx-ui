@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
@@ -303,6 +303,68 @@ describe("UsualRangeChart", () => {
     expect(cells("May 3").at(-1)).toBe("higher than in 4 of 10 years");
   });
 
+  it("compares with the side it is said to be on, also below a range of the upper years", () => {
+    const at = (value: number, band: [number, number]) => {
+      const data = years(2014, 2024, (year) => (year === 2024 ? value : year - 2000));
+      const { unmount } = render(chart({ data, band }));
+      const compared = cells("May 3").at(-1);
+      const sentence = standing()?.textContent;
+      unmount();
+      return [compared, sentence?.includes("Out of the ordinary")];
+    };
+    // Higher than six, and still below the range.
+    expect(at(19.5, [0.8, 0.9])).toEqual(["lower than in 4 of 10 years", true]);
+    expect(at(19.5, [0.1, 0.9])).toEqual(["higher than in 6 of 10 years", false]);
+    expect(at(16.5, [0.1, 0.9])).toEqual(["lower than in 7 of 10 years", false]);
+  });
+
+  it("names only what it draws, and gives the band its place on the axis", () => {
+    const { rerender } = render(chart({ data: may.filter(({ date }) => date > "2021") }));
+    const legend = () =>
+      [...document.querySelectorAll('[data-slot="chart-legend-row"]')].map(
+        (row) => row.textContent,
+      );
+    // Three years before: their lowest and highest, but no usual range.
+    expect(legend()).toEqual(["2024", "Lowest before", "Highest before"]);
+    rerender(chart({ data: may.filter(({ date }) => date > "2024") }));
+    expect(legend()).toEqual([]);
+    rerender(chart({ show: ["band"] }));
+    expect(legend()).toEqual(["2024", "Usual range"]);
+    const area = document.querySelector('[data-slot="usual-range-chart-path-area"]');
+    const heights = [...(area?.getAttribute("d") ?? "").matchAll(/[ML ][\d.-]+[ ,]([\d.-]+)/g)].map(
+      ([, y]) => Number(y),
+    );
+    expect(heights.length).toBeGreaterThan(10);
+    expect(Math.min(...heights)).toBeGreaterThanOrEqual(0);
+    expect(Math.max(...heights)).toBeLessThanOrEqual(100);
+  });
+
+  it("speaks of no usual range on a day that has none, in words and in the tooltip", () => {
+    const walk = () => {
+      const slider = screen.getByRole("slider");
+      act(() => slider.focus());
+      fireEvent.change(slider, { target: { value: "122" } });
+      return [
+        slider.getAttribute("aria-valuetext"),
+        document.querySelector('[data-slot="chart-tooltip"]')?.textContent ?? "",
+      ];
+    };
+    const { unmount } = render(chart({ data: may.filter(({ date }) => date > "2021") }));
+    const [few, fewTip] = walk();
+    expect(few).toBe("May 3: 24, higher than in 3 of 3 years");
+    expect(fewTip).toContain("higher than in 3 of 3 years");
+    expect(fewTip).not.toMatch(/usual/i);
+    unmount();
+    const alone = render(chart({ data: may.filter(({ date }) => date > "2024") }));
+    const [one, oneTip] = walk();
+    expect(one).toBe("May 3: 24");
+    expect(oneTip).toContain("24");
+    expect(oneTip).not.toContain("Compared");
+    alone.unmount();
+    render(chart());
+    expect(walk()[1]).toMatch(/Usual range.*14\.9.*Compared/);
+  });
+
   it("names a season after both its years", () => {
     render(chart({ yearStart: "03-01" }));
     expect(document.querySelector('[data-slot="chart-legend"]')).toHaveTextContent("2024–2025");
@@ -359,6 +421,43 @@ describe("UsualRangeChart", () => {
   it("leaves out days after now, on the clock of the chart", () => {
     render(chart({ now: "2024-05-04T23:00:00Z", timeZone: "Asia/Tokyo" }));
     expect(standing()).toHaveTextContent("on May 5.");
+  });
+
+  it("draws this year alone, and the years before alone", () => {
+    const { rerender } = render(chart({ data: may.filter(({ date }) => date > "2024") }));
+    expect(cells("May 3")[0]).toBe("24");
+    // Not "as in 0 of 0 years".
+    expect(cells("May 3").slice(1)).toEqual(Array(5).fill("No data"));
+    rerender(chart({ data: may, year: 2025 }));
+    expect(cells("May 3").slice(0, 2)).toEqual(["No data", "usual 15 to 23"]);
+    rerender(chart({ data: may, year: 1990 }));
+    expect(screen.queryByRole("slider")).toBeNull();
+  });
+
+  it("says one year as one, and doesn't draw the band where it has a gap", () => {
+    const { rerender } = render(chart({ data: may.filter(({ date }) => date > "2023") }));
+    expect(cells("May 3").at(-1)).toBe("higher than in 1 of 1 year");
+    rerender(
+      chart({
+        data: may.map((row) => (row.date.endsWith("-05-05") ? { ...row, value: null } : row)),
+      }),
+    );
+    const paths = [...document.querySelectorAll("path")].map((path) => path.getAttribute("d"));
+    expect(paths.length).toBeGreaterThan(3);
+    expect(paths.join()).not.toMatch(/NaN|undefined/);
+    const band = document.querySelector('[data-slot="usual-range-chart-path-area"]');
+    expect(band?.getAttribute("d")?.match(/M/g)).toHaveLength(2);
+  });
+
+  it("keeps the height that the app gives it, and else has the height of other charts", () => {
+    const { container, rerender } = render(chart({ size: "sm" }));
+    const own = () => container.querySelector("figure")?.className.split(" ") ?? [];
+    const usual = "min-h-(--glowyx-chart-frame-height,--spacing(40))";
+    expect(own()).toEqual(expect.arrayContaining(["h-auto", usual]));
+    rerender(chart({ size: "sm", className: "h-24 w-80" }));
+    expect(own()).toEqual(expect.arrayContaining(["h-24", "w-80", "min-h-min"]));
+    expect(own()).not.toContain(usual);
+    expect(own()).not.toContain("h-auto");
   });
 
   it("keeps the root's class and ref, and shows no data as no data", () => {
