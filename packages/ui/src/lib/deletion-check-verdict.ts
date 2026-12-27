@@ -6,7 +6,9 @@ import { dayBounds, epochOf, type TimeZoneId, toWallTime } from "./time-zone.js"
 /** Whether a day or a moment is still to come. A day begins where the reader is. */
 export function isAhead(from: string, now: number, timeZone: TimeZoneId): boolean {
   try {
-    return epochOf(isPlainDate(from) ? dayBounds(from, timeZone).start : from) > now;
+    const start = epochOf(isPlainDate(from) ? dayBounds(from, timeZone).start : from);
+    // Not `start > now`: that is no as well when `now` can't be read.
+    return !(start <= now);
   } catch {
     // Nobody can tell, and that is no leave to delete.
     return true;

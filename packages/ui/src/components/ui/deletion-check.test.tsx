@@ -140,7 +140,7 @@ describe("DeletionCheck", () => {
   });
 
   it("refuses a move without a target and focuses it", async () => {
-    const onDelete = vi.fn();
+    const onDelete = vi.fn(() => new Promise(() => {}));
     render(
       view({
         onDelete,
@@ -154,40 +154,110 @@ describe("DeletionCheck", () => {
     const user = userEvent.setup();
     await user.click(await del());
     expect(screen.getByRole("alert")).toHaveTextContent("Choose what happens to the invoices");
+    expect(screen.getByRole("radiogroup")).toHaveAccessibleName("234 invoices");
+    expect(screen.queryByRole("button", { name: "Pick" })).toBeNull();
     await user.click(screen.getByRole("radio", { name: "Move to another" }));
+    expect(screen.queryByRole("alert")).toBeNull();
     await user.click(await del());
     expect(screen.getByRole("alert")).toHaveTextContent("Choose where the invoices go");
     expect(screen.getByRole("button", { name: "Pick" })).toHaveFocus();
     expect(onDelete).not.toHaveBeenCalled();
     await user.click(screen.getByRole("button", { name: "Pick" }));
+    expect(screen.queryByRole("alert")).toBeNull();
     await user.click(await del());
     expect(onDelete).toHaveBeenCalledWith({ invoice: { way: "move", to: "c2" } });
+    for (const radio of screen.getAllByRole("radio")) {
+      expect(radio).toHaveAttribute("aria-disabled", "true");
+    }
   });
 
   it("asks for the name", async () => {
-    const onDelete = vi.fn();
+    const onDelete = vi.fn(() => new Promise(() => {}));
     render(view({ check: async () => empty, onDelete, confirmText: "Nordwind" }));
     const user = userEvent.setup();
+    expect(screen.queryByRole("alert")).toBeNull();
     await user.click(await del());
     expect(screen.getByRole("textbox")).toHaveFocus();
+    expect(screen.getByRole("alert")).toHaveTextContent("This doesn’t match Nordwind");
     expect(onDelete).not.toHaveBeenCalled();
     await user.type(screen.getByRole("textbox"), "Nordwind ");
+    expect(screen.queryByRole("alert")).toBeNull();
     await user.click(await del());
     expect(onDelete).toHaveBeenCalled();
+    // While it is being deleted nothing here can be changed or closed.
+    expect(screen.getByRole("textbox")).toHaveAttribute("readonly");
+    expect(screen.getByRole("button", { name: "Cancel" })).toHaveAttribute("aria-disabled", "true");
   });
 
   it("has no Delete when blocked, and offers to archive", async () => {
     const onArchive = vi.fn();
     render(
       view({
-        check: async () => ({ ...report, blockers: [{ id: "h", text: "A bill is open" }] }),
+        check: async () => ({
+          ...report,
+          blockers: [
+            { id: "h", text: "A bill is open" },
+            { id: "i", text: "A contract", href: "#contract" },
+          ],
+        }),
         onArchive,
+        confirmText: "Nordwind",
       }),
     );
     expect(await screen.findByText("A bill is open")).toBeInTheDocument();
+    expect(screen.getAllByRole("link").map((link) => link.textContent)).toEqual(["A contract"]);
     expect(screen.queryByRole("button", { name: "Delete" })).toBeNull();
+    expect(screen.queryByRole("textbox")).toBeNull();
     await userEvent.click(screen.getByRole("button", { name: "Archive instead" }));
     expect(onArchive).toHaveBeenCalled();
+  });
+
+  it("keeps its form from the one around it, and sends nothing that may not go", async () => {
+    const outer = vi.fn();
+    const onDelete = vi.fn();
+    const check = async () => ({ ...empty, blockers: [{ id: "a", text: "An open bill" }] });
+    render(<form onSubmit={outer}>{view({ check, onDelete })}</form>);
+    await screen.findByText("An open bill");
+    const form = screen.getByRole("alertdialog").querySelector("form") as HTMLFormElement;
+    // `false` says that the browser is kept from sending it.
+    expect(fireEvent.submit(form)).toBe(false);
+    expect(outer).not.toHaveBeenCalled();
+    expect(onDelete).not.toHaveBeenCalled();
+  });
+
+  it("is described by what was found, and shows nothing of the rest", async () => {
+    const texts = () => screen.getByRole("alertdialog").textContent;
+    const at = (name: string, found?: DeletionReport, onArchive?: () => void) =>
+      view({
+        thing: { name, kind: "list" },
+        check: async () => found as DeletionReport,
+        onArchive,
+      });
+    const archive = () => screen.queryByRole("button", { name: "Archive instead" });
+    const link = { kind: "a", label: "notes", count: 3, ways: ["keep"] as const };
+    const { rerender } = render(at("A", { ...empty, links: [link] }));
+    const dialog = screen.getByRole("alertdialog");
+    await waitFor(() => expect(dialog).toHaveAccessibleDescription("What belongs to it"));
+    expect(texts()).toBe("Delete A?What belongs to it3 notesKeepCancelDelete");
+    expect(screen.queryByRole("list")).toBeNull();
+    // With one way there is nothing to choose.
+    expect(screen.queryByRole("radio")).toBeNull();
+    rerender(at("B", empty, () => {}));
+    expect(archive()).toBeNull();
+    await waitFor(() =>
+      expect(dialog).toHaveAccessibleDescription("Nothing else hangs on this list."),
+    );
+    expect(archive()).toBeNull();
+    rerender(at("C", { ...empty, blockers: [{ id: "a", text: "An open bill" }] }));
+    await waitFor(() => expect(dialog).toHaveAccessibleDescription("It can’t be deleted yet"));
+    expect(screen.getAllByRole("listitem").map((item) => item.textContent)).toEqual([
+      "An open bill",
+    ]);
+    expect(archive()).toBeNull();
+    rerender(at("D", undefined, () => {}));
+    await screen.findByRole("button", { name: "Try again" });
+    expect(dialog).not.toHaveTextContent("Looking");
+    expect(archive()).toBeNull();
   });
 
   it("waits for the day it may go", async () => {
@@ -386,12 +456,14 @@ describe("DeletionCheck", () => {
     const first = render(at(true, empty));
     const button = await del();
     first.rerender(at(false, empty));
+    expect(button).toBeVisible();
     fireEvent.click(button);
     first.unmount();
     const blockers = [{ id: "a", text: "An open bill" }];
     const second = render(at(true, { ...empty, blockers }));
     const archive = await screen.findByRole("button", { name: "Archive instead" });
     second.rerender(at(false, { ...empty, blockers }));
+    expect(archive).toBeVisible();
     fireEvent.click(archive);
     expect(onDelete).not.toHaveBeenCalled();
     expect(onArchive).not.toHaveBeenCalled();
@@ -420,16 +492,32 @@ describe("DeletionCheck", () => {
     ]);
   });
 
+  it("doesn't speak of more examples when all are shown, nor of any when there are none", async () => {
+    const [link] = report.links as [DeletionReport["links"][number]];
+    const links = [
+      { ...link, count: 1 },
+      { ...link, kind: "b", examples: [] },
+    ];
+    render(view({ check: async () => ({ ...empty, links }) }));
+    await userEvent.click(await screen.findByRole("button", { name: "Show examples" }));
+    expect(screen.getAllByRole("listitem").map((item) => item.textContent)).toEqual(["R-1"]);
+  });
+
   it("can't be closed while it deletes, and not deleted twice", async () => {
-    const onDelete = vi.fn(() => new Promise(() => {}));
-    render(view({ check: async () => empty, onDelete, confirmText: "Nordwind" }));
+    let fail = (_: Error) => {};
+    const onDelete = vi.fn(() => new Promise((_, no) => (fail = no)));
+    const onOpenChange = vi.fn();
+    render(view({ check: async () => empty, onDelete, onOpenChange, confirmText: "Nordwind" }));
     await userEvent.type(await screen.findByRole("textbox"), "Nordwind{Enter}{Enter}{Escape}");
     expect(onDelete).toHaveBeenCalledTimes(1);
-    expect(screen.getByRole("alertdialog")).toBeInTheDocument();
+    expect(onOpenChange).not.toHaveBeenCalled();
+    await act(async () => fail(new Error("x")));
+    await userEvent.keyboard("{Escape}");
+    expect(onOpenChange).toHaveBeenCalledWith(false, expect.anything());
   });
 
   it("lets a late answer close nothing that was opened again", async () => {
-    let end = () => {};
+    const ends: (() => void)[] = [];
     const onOpenChange = vi.fn();
     const at = (open: boolean) => (
       <DeletionCheck
@@ -437,20 +525,19 @@ describe("DeletionCheck", () => {
         onOpenChange={onOpenChange}
         thing={{ name: "N", kind: "customer" }}
         check={async () => ({ blockers: [], links: [] })}
-        onDelete={() =>
-          new Promise<void>((done) => {
-            end = done;
-          })
-        }
+        onDelete={() => new Promise<void>((done) => ends.push(done))}
       />
     );
     const { rerender } = render(at(true));
     await userEvent.click(await screen.findByRole("button", { name: "Delete" }));
     rerender(at(false));
     rerender(at(true));
-    await act(async () => end());
+    await userEvent.click(await del());
+    await act(async () => ends[0]?.());
+    // The second is still being deleted, and holds the dialog.
+    await userEvent.keyboard("{Escape}");
     expect(onOpenChange).not.toHaveBeenCalled();
-    await userEvent.click(await screen.findByRole("button", { name: "Cancel" }));
-    expect(onOpenChange).toHaveBeenCalled();
+    await act(async () => ends[1]?.());
+    expect(onOpenChange).toHaveBeenCalledTimes(1);
   });
 });

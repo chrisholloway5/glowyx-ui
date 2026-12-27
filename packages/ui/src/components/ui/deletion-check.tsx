@@ -423,11 +423,9 @@ function Body({
                   ))}
                 </RadioGroup>
               ) : (
-                way && (
-                  <span data-slot="deletion-check-el" className="text-muted-foreground text-sm">
-                    {say.way(way)}
-                  </span>
-                )
+                <span data-slot="deletion-check-el" className="text-muted-foreground text-sm">
+                  {say.way(way as DeletionWay)}
+                </span>
               )}
               {way === "move" && movePicker && (
                 <div data-slot="deletion-check-el" data-target="" className="min-w-0">

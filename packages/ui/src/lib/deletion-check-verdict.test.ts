@@ -6,6 +6,11 @@ const zone = "America/New_York";
 const at = (iso: string) => Date.parse(iso);
 
 describe("isAhead", () => {
+  it("holds what nobody can compare", () => {
+    expect(isAhead("2031-05-03", Number.NaN, zone)).toBe(true);
+    expect(isAhead("soon", at("2040-01-01"), zone)).toBe(true);
+  });
+
   it("lets a day begin where the reader is", () => {
     expect(isAhead("2031-05-03", at("2031-05-03T03:59:59Z"), zone)).toBe(true);
     expect(isAhead("2031-05-03", at("2031-05-03T04:00:00Z"), zone)).toBe(false);
