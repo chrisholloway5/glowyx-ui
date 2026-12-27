@@ -81,6 +81,43 @@ test("keeps the sum in view beside long parts", { tag }, async ({ page }) => {
   await expect(last(page)).toBeInViewport({ ratio: 1 });
 });
 
+test("takes no press that was meant for the sum before the tip", { tag }, async ({ page }) => {
+  await open(page, 1280, 900);
+  const tip = part(page, "Tip for the rider");
+  await tip.getByRole("radio", { name: "Another sum" }).click();
+  await tip.getByRole("textbox", { name: "Your tip" }).click();
+  await page.keyboard.type("2");
+  // The press is what ends the typing: the button still said the sum without the tip as the hand went down.
+  await last(page).click();
+  await expect(last(page)).toHaveText("Order, €40.20");
+  await expect(page.getByText("It comes to €40.20 now.").filter({ visible: true })).toBeVisible();
+  await expect(page.getByText("One moment, we are asking the kitchen.")).toHaveCount(0);
+  await page.waitForTimeout(600);
+  await expect(last(page)).toHaveText("Order, €40.20");
+  await last(page).click();
+  await expect(page.getByRole("heading", { name: "The kitchen has your order" })).toBeVisible();
+});
+
+test("asks once more for the same order, and lets nothing be changed until then", { tag }, async ({
+  page,
+}) => {
+  await open(page, 1280, 900);
+  const where = part(page, "Where it goes");
+  await where.getByRole("textbox", { name: /A note for the rider/ }).fill("offline");
+  await last(page).click();
+  const again = page.getByRole("button", { name: "Ask once more" });
+  await expect(again).toBeVisible();
+  await expect(page.getByText(/the same order is never cooked twice/).first()).toBeVisible();
+  // Nothing in the parts takes a press or the focus.
+  await expect(page.locator("[inert] [data-part=where]")).toHaveCount(1);
+  await page.keyboard.press("Shift+Tab");
+  expect(await page.evaluate(() => document.activeElement?.closest("[data-part]") === null)).toBe(
+    true,
+  );
+  await again.click();
+  await expect(page.getByRole("heading", { name: "The kitchen has your order" })).toBeFocused();
+});
+
 test("puts the focus on what has run out, and then on what comes instead", { tag }, async ({
   page,
 }) => {

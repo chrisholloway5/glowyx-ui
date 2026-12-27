@@ -35,14 +35,15 @@ export function FoodDishes({
         {lines.map(({ id, name, changes, quantity, price }) => (
           <li key={id} className="flex min-w-0 flex-wrap justify-between gap-x-4">
             <div className="min-w-0 flex-[1_1_9rem]">
-              <p className="m-0 font-medium wrap-anywhere">
+              {/* A browser writes numbers and prices with rules of its own, which may be newer than your server's. */}
+              <p className="m-0 font-medium wrap-anywhere" suppressHydrationWarning>
                 {labels.line(new Intl.NumberFormat(locale).format(quantity), name)}
               </p>
               {changes && (
                 <p className="m-0 text-pretty text-muted-foreground wrap-anywhere">{changes}</p>
               )}
             </div>
-            <p className="m-0 ms-auto tabular-nums">
+            <p className="m-0 ms-auto tabular-nums" suppressHydrationWarning>
               {formatMoney(multiplyMoney(price, quantity, currency), { currency, locale })}
             </p>
           </li>
@@ -119,7 +120,7 @@ export function FoodSummary({
                 label={
                   <>
                     {name}
-                    <span className="block text-pretty text-xs">
+                    <span className="block text-pretty text-xs" suppressHydrationWarning>
                       {isFree && freeFrom
                         ? labels.freeFrom(formatMoney(freeFrom, { currency, locale }))
                         : reason}

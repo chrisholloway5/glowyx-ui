@@ -87,6 +87,7 @@ export function FoodMap({
     <div
       role="img"
       aria-label={label}
+      suppressHydrationWarning
       className={cn(
         "relative min-w-0 overflow-hidden rounded-xl border border-border bg-[color-mix(in_oklab,var(--foreground)_9%,var(--background))] [print-color-adjust:exact]",
         className,

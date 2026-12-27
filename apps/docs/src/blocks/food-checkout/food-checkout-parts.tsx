@@ -108,6 +108,8 @@ export function FoodPart({
             </span>{" "}
             <span
               className={`block font-medium wrap-anywhere ${isMissing ? "text-destructive" : ""}`}
+              // A browser writes times and prices with rules of its own, which may be newer than your server's.
+              suppressHydrationWarning
             >
               {value}
             </span>
@@ -362,12 +364,12 @@ export function TimeFields({
     <>
       {times?.opensAt && (
         <InlineMessage tone="info" size="md">
-          {labels.closed(timeText(times.opensAt))}
+          <span suppressHydrationWarning>{labels.closed(timeText(times.opensAt))}</span>
         </InlineMessage>
       )}
       {times?.closesAt && (
         <InlineMessage tone="warning" toneLabel={null} size="md">
-          {labels.closing(timeText(times.closesAt))}
+          <span suppressHydrationWarning>{labels.closing(timeText(times.closesAt))}</span>
         </InlineMessage>
       )}
       <RadioGroup
@@ -379,7 +381,7 @@ export function TimeFields({
         <RadioCard value="soon" className="only:col-span-full">
           <ChoiceCardTitle>{labels.soon}</ChoiceCardTitle>
           {/* A line high from the start, as the time comes with the script. */}
-          <ChoiceCardDescription className="min-h-[1lh] tabular-nums">
+          <ChoiceCardDescription className="min-h-[1lh] tabular-nums" suppressHydrationWarning>
             {times?.first ? labels.about(timeText(times.first)) : null}
           </ChoiceCardDescription>
         </RadioCard>
@@ -459,10 +461,12 @@ export function TipFields({
         <ChoiceChip value="0">{labels.noTip}</ChoiceChip>
         {tips.map((share) => (
           <ChoiceChip key={share} value={String(share)}>
-            {labels.percent(
-              percent.format(share / 100),
-              formatMoney(tipOf(dishes, share, currency), { currency, locale }),
-            )}
+            <span suppressHydrationWarning>
+              {labels.percent(
+                percent.format(share / 100),
+                formatMoney(tipOf(dishes, share, currency), { currency, locale }),
+              )}
+            </span>
           </ChoiceChip>
         ))}
         <ChoiceChip value="own">{labels.ownTip}</ChoiceChip>
@@ -543,7 +547,7 @@ export function PaymentFields({
                 <ChoiceChip value="exact">{labels.exact}</ChoiceChip>
                 {notes.map((note) => (
                   <ChoiceChip key={note} value={note}>
-                    {formatMoney(note, { currency, locale })}
+                    <span suppressHydrationWarning>{formatMoney(note, { currency, locale })}</span>
                   </ChoiceChip>
                 ))}
               </ChoiceChips>

@@ -329,21 +329,30 @@ export function FoodTrackingView({
           <Callout tone="warning" toneLabel={null}>
             <CalloutTitle>{labels.lateTitle}</CalloutTitle>
             <CalloutContent>
-              {late.reason} {labels.lateWas(timeText(steadyTime(null, Date.parse(late.was))))}
+              {late.reason}{" "}
+              <span suppressHydrationWarning>
+                {labels.lateWas(timeText(steadyTime(null, Date.parse(late.was))))}
+              </span>
             </CalloutContent>
           </Callout>
         )}
         <div className="grid min-w-0 grid-cols-1 gap-2">
-          <Heading className="m-0 text-balance font-semibold text-4xl/[1.1] tracking-tight wrap-anywhere tabular-nums @5xl/section:text-5xl/[1.1]">
+          <Heading
+            className="m-0 text-balance font-semibold text-4xl/[1.1] tracking-tight wrap-anywhere tabular-nums @5xl/section:text-5xl/[1.1]"
+            // A browser writes a time with rules of its own, which may be newer than your server's.
+            suppressHydrationWarning
+          >
             {title}
           </Heading>
           {sentence && (
-            <p className="m-0 text-pretty text-lg/7 text-muted-foreground">{sentence}</p>
+            <p className="m-0 text-pretty text-lg/7 text-muted-foreground" suppressHydrationWarning>
+              {sentence}
+            </p>
           )}
         </div>
         {hasNoNews && (
           <InlineMessage tone="warning" toneLabel={null} size="md">
-            {labels.heard(timeText(status.heardAt))}
+            <span suppressHydrationWarning>{labels.heard(timeText(status.heardAt))}</span>
           </InlineMessage>
         )}
         {stage === "refused" ? (
