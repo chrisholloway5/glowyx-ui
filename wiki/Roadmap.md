@@ -20,8 +20,8 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | Version | Where it stands | Its pieces by name |
 |:---|:---|:---|
-| [0.3.1: two more whole templates](#031-two-more-whole-templates) | planned | 77 finished |
-| [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 1,023 to come |
+| [0.3.1: two more whole templates](#031-two-more-whole-templates) | planned | 82 finished |
+| [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 1,018 to come |
 | [0.5.0: maps, networks and 4,000 React components](#050-maps-networks-and-4000-react-components) | planned | 769 to come |
 | [0.6.0: 6,000 React components](#060-6000-react-components) | planned | 641 to come |
 | [0.3.0: from 416 components to 669](#030-from-416-components-to-669) | **out, the newest** |  |
@@ -34,7 +34,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | | Released | Finished for 0.3.1 | Being made | Together | Goal | Version | Finished in all |
 |:---|---:|---:|---:|---:|---:|:---|:---|
-| **React components**, with sections and pages to copy | 817 | +35 | 0 | **852** | 6,000 or more | 0.6.0 | 14 % `■□□□□□□□□□` |
+| **React components**, with sections and pages to copy | 817 | +40 | 0 | **857** | 6,000 or more | 0.6.0 | 14 % `■□□□□□□□□□` |
 | **Whole templates**: a finished website or app to start from | 8 | +2 | 0 | **10** | 30 or more | 0.6.0 | 33 % `■■■□□□□□□□` |
 | **Icons**, each counted once, though every one comes in five styles | 7,085 | 0 | 0 | **7,085** | 30,000 or more | 0.6.0 | 23 % `■■□□□□□□□□` |
 | **Fonts**, without the pairings | 532 | 0 | 0 | **532** | 1,500 or more | 0.6.0 | 35 % `■■■□□□□□□□` |
@@ -59,9 +59,9 @@ The React components by group, each with a goal of its own for 0.6.0:
 
 | Group | Released | Finished for 0.3.1 | Planned by name | Still without a name | Goal | Finished in all |
 |:---|---:|---:|---:|---:|---:|:---|
-| Forms and inputs | 87 | +8 | 189 | 276 | 560 | 16 % `■□□□□□□□□□` |
+| Forms and inputs | 87 | +10 | 187 | 276 | 560 | 17 % `■□□□□□□□□□` |
 | Dates and times | 45 | +1 | 43 | 101 | 190 | 24 % `■■□□□□□□□□` |
-| Data display | 64 | +8 | 249 | 299 | 620 | 11 % `■□□□□□□□□□` |
+| Data display | 64 | +11 | 246 | 299 | 620 | 12 % `■□□□□□□□□□` |
 | Media | 36 | 0 | 89 | 115 | 240 | 15 % `■□□□□□□□□□` |
 | Navigation | 45 | 0 | 36 | 94 | 175 | 25 % `■■□□□□□□□□` |
 | Layout | 23 | 0 | 21 | 61 | 105 | 21 % `■■□□□□□□□□` |
@@ -79,7 +79,7 @@ The React components by group, each with a goal of its own for 0.6.0:
 | Sections and pages for websites | 86 | 0 | 442 | 482 | 1,010 | 8 % `□□□□□□□□□□` |
 | Sections and pages for apps | 42 | +3 | 427 | 548 | 1,020 | 4 % `□□□□□□□□□□` |
 | Sections and pages for shops and bookings | 20 | 0 | 121 | 119 | 260 | 7 % `□□□□□□□□□□` |
-| **Together** | 817 | +35 | 2,310 | 3,198 | 6,360 | 13 % `■□□□□□□□□□` |
+| **Together** | 817 | +40 | 2,305 | 3,198 | 6,360 | 13 % `■□□□□□□□□□` |
 
 - **Released** is what the newest version has.
 - **Finished for 0.3.1** is new and checked, and waits for that version. You can't install it yet.
@@ -227,14 +227,14 @@ The components work in Safari's engine and on a screen as small as a phone's, an
 
 Checked, and brought together on [a branch of its own](https://github.com/chrisholloway5/glowyx-ui/tree/pieces). `npm install glowyx-ui` doesn't have it yet.
 
-**77 pieces wait for 0.3.1.** [The page on 0.3.1](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.3.1.md) says of each what it is.
+**82 pieces wait for 0.3.1.** [The page on 0.3.1](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.3.1.md) says of each what it is.
 
 <details>
-<summary>Components: 27</summary>
+<summary>Components: 32</summary>
 
-- **Forms and inputs:** Company Lookup, Decision Box, Institution Picker, People Picker, Recipients Field, Record Picker, Rich Text Editor, Scope Picker
+- **Forms and inputs:** Certificate Field, Company Lookup, Decision Box, Institution Picker, People Picker, Recipients Field, Record Picker, Recovery Phrase Field, Rich Text Editor, Scope Picker
 - **Dates and times:** Live Time Window
-- **Data display:** Approval Chain, Audit Entry, Escalation Policy, Log Viewer, On Duty, Pending Value, Queue Status, Refresh Control
+- **Data display:** Approval Chain, Audit Entry, Configuration Matrix, Data Diff, Domain Records, Escalation Policy, Log Viewer, On Duty, Pending Value, Queue Status, Refresh Control
 - **Overlays:** Change Summary, Deletion Check, Mute Window, Reason for Change
 - **Feedback:** Alarm Strip, Bulk Result, Double Entry Warning, Dry Run, Error Details, Two Person Release
 
@@ -458,11 +458,11 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 - [ ] **The sections and pages that 0.3.0 still lacks,** by name below.
 - [ ] **Repairs:** the [faults that we know](#faults-that-we-know) that 0.3.0 leaves.
 
-**By name:** 77 finished. [The page on 0.3.1](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.3.1.md) names all of them and says of each what it is. With all of these, there are 852 React components.
+**By name:** 82 finished. [The page on 0.3.1](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.3.1.md) names all of them and says of each what it is. With all of these, there are 857 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
-| Components | 27 | 0 | 0 |
+| Components | 32 | 0 | 0 |
 | Charts | 5 | 0 | 0 |
 | Sections and pages for apps | 3 | 0 | 0 |
 | Whole templates | 2 | 0 | 0 |
@@ -480,12 +480,12 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 - [ ] Each of the templates tried from its first command to a running website.
 - [ ] All of it through GitHub's checks in three browser engines, the changelog, and npm.
 
-**Ready so far, and not released yet: 35 more React components, 2 more whole templates, 37 more hooks and 3 more themes.** Until it is out, `npm install glowyx-ui` gives you 0.3.0.
+**Ready so far, and not released yet: 40 more React components, 2 more whole templates, 37 more hooks and 3 more themes.** Until it is out, `npm install glowyx-ui` gives you 0.3.0.
 
 | In 0.3.1 | In all | New | What they are |
 |:---|---:|---:|:---|
-| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 701 | 32 | Each with a live preview, its code, its props and accessibility notes |
-| The same in every variant, size and state | 30,281 | 308 | Every combination that you can ask for with props |
+| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 706 | 37 | Each with a live preview, its code, its props and accessibility notes |
+| The same in every variant, size and state | 30,297 | 324 | Every combination that you can ask for with props |
 | [Whole templates](https://glowyx-ui.com/docs/templates/) | 10 | 2 | A finished website or app to start from |
 | [Hooks](https://glowyx-ui.com/docs/hooks/) | 142 | 37 | Among the new ones: useScript, useListKeys, useSelection, useFilePicker |
 | [Sections](https://glowyx-ui.com/docs/blocks/) | 151 | 3 | Parts of a page and whole pages, to copy |
@@ -496,9 +496,9 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 
 | Group | In all | New | Among the new ones |
 |:---|---:|---:|:---|
-| [Forms and inputs](https://glowyx-ui.com/docs/categories/forms/) | 95 | 8 | Rich Text Editor, People Picker, Record Picker, Decision Box, Scope Picker, Company Lookup |
+| [Forms and inputs](https://glowyx-ui.com/docs/categories/forms/) | 97 | 10 | Rich Text Editor, People Picker, Record Picker, Decision Box, Scope Picker, Company Lookup |
 | [Dates and times](https://glowyx-ui.com/docs/categories/dates/) | 46 | 1 | Live Time Window |
-| [Data display](https://glowyx-ui.com/docs/categories/data-display/) | 72 | 8 | Log Viewer, Approval Chain, On Duty, Audit Entry, Pending Value, Refresh Control |
+| [Data display](https://glowyx-ui.com/docs/categories/data-display/) | 75 | 11 | Log Viewer, Approval Chain, On Duty, Audit Entry, Pending Value, Refresh Control |
 | [Overlays](https://glowyx-ui.com/docs/categories/overlays/) | 29 | 4 | Deletion Check, Mute Window, Change Summary, Reason for Change |
 | [Feedback](https://glowyx-ui.com/docs/categories/feedback/) | 50 | 6 | Dry Run, Alarm Strip, Bulk Result, Error Details, Two Person Release, Double Entry Warning |
 | [Charts](https://glowyx-ui.com/docs/categories/charts/) | 76 | 5 | Gauge, Uptime Bar, Event Strip, Bullet Chart, Error Budget |
@@ -521,11 +521,11 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 - [ ] **About 270 more fonts,** first for scripts that have only a few so far. Only fonts that everybody may use for free in any work.
 - [ ] **About 145 more hooks,** each for a job that people otherwise solve by hand.
 
-**By name:** 1,023 to come. [The page on 0.4.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,830 React components.
+**By name:** 1,018 to come. [The page on 0.4.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,830 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
-| Components | 0 | 0 | 451 |
+| Components | 0 | 0 | 446 |
 | Charts | 0 | 0 | 31 |
 | Effects | 0 | 0 | 53 |
 | Animated icons | 0 | 0 | 19 |
@@ -539,11 +539,11 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 Still to come in 0.4.0:
 
 <details>
-<summary>Components: 451</summary>
+<summary>Components: 446</summary>
 
-- **Forms and inputs:** Account Number Field, Alt Text Field, Amount or Percent, Audience Picker, Avatar Maker, Band Editor, Bar over the Keyboard, Best and Worst, Block Editor, Blood Pressure Field, Campaign Link Builder, Cash Count, Certificate Field, Character Picker, Checklist Editor, Code Playground, Consent Choices, Contact Log, Contact Preference, Count List, Decision Matrix, Declaration, Dot Voting, Emergency Stop, Fan Control, Field in Use, Field Remarks, Fill in the Blanks, Filling In for Somebody, Follow Button, Fraction Field, Glasses Prescription, Group Maker, Guest Picker, Hand-in, Household Members, ID Card Scan, Ingredient Lines, Inherited Setting, IP Range Field, Join Builder, Leave Request, Letter Tracing, Link Editor, Linked Numbers, List Field, Listen and Type, Match Pairs, Meter Reading, Name Fields, Net or Gross Field, Opposites Scale, Option Editor, Outline Editor, Page Range Field, PIN Setup, Pivot Fields, Pixel Editor, Place Search, Poll Maker, Position Picker, Post Composer, Prefilled Answer, Quiz Question, Random Draw, Recovery Phrase Field, Reply Composer, Rights Table, Rotary Knob, Route Field, Rubric, Saved Searches, Scan Field, Search by Picture, Search Listing Editor, Second Signer, Self-test, Send from Phone, Sensitive Question, Skill Level Editor, Sort Builder, Sort into Groups, Sort Menu, Table Select, Tally Counter, Text with Placeholders, This or That, Three-point Estimate, Time Clock, Time Correction, Trip Search, Two-way Pad, Typing Test, Verified Contact Field, Watch Level, Week Programme
+- **Forms and inputs:** Account Number Field, Alt Text Field, Amount or Percent, Audience Picker, Avatar Maker, Band Editor, Bar over the Keyboard, Best and Worst, Block Editor, Blood Pressure Field, Campaign Link Builder, Cash Count, Character Picker, Checklist Editor, Code Playground, Consent Choices, Contact Log, Contact Preference, Count List, Decision Matrix, Declaration, Dot Voting, Emergency Stop, Fan Control, Field in Use, Field Remarks, Fill in the Blanks, Filling In for Somebody, Follow Button, Fraction Field, Glasses Prescription, Group Maker, Guest Picker, Hand-in, Household Members, ID Card Scan, Ingredient Lines, Inherited Setting, IP Range Field, Join Builder, Leave Request, Letter Tracing, Link Editor, Linked Numbers, List Field, Listen and Type, Match Pairs, Meter Reading, Name Fields, Net or Gross Field, Opposites Scale, Option Editor, Outline Editor, Page Range Field, PIN Setup, Pivot Fields, Pixel Editor, Place Search, Poll Maker, Position Picker, Post Composer, Prefilled Answer, Quiz Question, Random Draw, Reply Composer, Rights Table, Rotary Knob, Route Field, Rubric, Saved Searches, Scan Field, Search by Picture, Search Listing Editor, Second Signer, Self-test, Send from Phone, Sensitive Question, Skill Level Editor, Sort Builder, Sort into Groups, Sort Menu, Table Select, Tally Counter, Text with Placeholders, This or That, Three-point Estimate, Time Clock, Time Correction, Trip Search, Two-way Pad, Typing Test, Verified Contact Field, Watch Level, Week Programme
 - **Dates and times:** Alarm List, Birthday List, Clock Picker, Date Format Picker, Date Series Editor, Days Between, Flexible Dates, Flexitime Balance, Focus Timer, Leave Balance, Office Days, Prayer Times, Public Holidays, Relative Date Field, Reminder Editor, School Timetable, Season Calendar, Season Editor, Session Planner, Shift Pattern, Suggested Times, Time Clash, Time Log, Time Slider, Time Zone Switch, Working Calendar
-- **Data display:** Access Explainer, Access List, Advert Slot, Age Rating, Allergy List, Amenity List, Appointment Card, Batch List, Book Card, Buying Group, Cap Table, Career Ladder, Certificate, Changed Since Last Visit, Charging Station, Check Answers, Check Log, Code Walkthrough, Confidentiality Mark, Configuration Matrix, Contract Card, Cookie Table, Corner Ribbon, Course Card, Cover Summary, Customer Card, Data Check List, Data Diff, Data Grid, Data Grid Clipboard, Data Grid Editing, Data Grid Notes, Data Grid Server Rows, Data Table Cell Menu, Data Table Details, Data Table Filter Row, Data Table Folding Columns, Data Table Groups, Data Table Resize, Dated Versions, Decision Record, Device Tile, Dictionary Entry, Domain Records, Download Choices, Editable Details, Event Card, Exercise Guide, Exhibit Label, Fact Check, Field History, File Grid, File Tree, Financial Statement, Fixture List, Flash Cards, Gantt, Gantt Baseline, Gantt Critical Path, Gantt Editing, Glance Tile, Gradebook, Guest List, Hazard Label, Health Problem List, Hidden Value, Home Card, How Busy It Is, Info Box, Job Card, Lap Table, Leaderboard, List Edit Mode, Loan List, Milestone Track, Nearby List, Notice Board, Package Card, Person Banner, Picture Puzzle, Place Card, Player Card, Pros and Cons, Publish Check, Quiz Review, Quota Table, Read and Confirmed, Recipe Card, Recipe Ingredients, Record Link, Record Viewers, Recovery Codes, Release Notes, Requirement Check, Right and Wrong, Rights Compare, Room Sign, Salary Range, School Report, Score Reasons, Scoreboard, Selection Sums, Server Rack, Shift Card, Shift Handover, Similarity Report, Stage Path, Sticky Note, Study Plan, Supporter Wall, Survey Answers, Table Diff, Task Links, Taste Profile, Tide Table, Tile List, Trail Card, Tree Table, Trip Log, Vital Signs, Weather Forecast, Wi-Fi Card, Word Forms, Word Search, Work Instruction, Written Steps
+- **Data display:** Access Explainer, Access List, Advert Slot, Age Rating, Allergy List, Amenity List, Appointment Card, Batch List, Book Card, Buying Group, Cap Table, Career Ladder, Certificate, Changed Since Last Visit, Charging Station, Check Answers, Check Log, Code Walkthrough, Confidentiality Mark, Contract Card, Cookie Table, Corner Ribbon, Course Card, Cover Summary, Customer Card, Data Check List, Data Grid, Data Grid Clipboard, Data Grid Editing, Data Grid Notes, Data Grid Server Rows, Data Table Cell Menu, Data Table Details, Data Table Filter Row, Data Table Folding Columns, Data Table Groups, Data Table Resize, Dated Versions, Decision Record, Device Tile, Dictionary Entry, Download Choices, Editable Details, Event Card, Exercise Guide, Exhibit Label, Fact Check, Field History, File Grid, File Tree, Financial Statement, Fixture List, Flash Cards, Gantt, Gantt Baseline, Gantt Critical Path, Gantt Editing, Glance Tile, Gradebook, Guest List, Hazard Label, Health Problem List, Hidden Value, Home Card, How Busy It Is, Info Box, Job Card, Lap Table, Leaderboard, List Edit Mode, Loan List, Milestone Track, Nearby List, Notice Board, Package Card, Person Banner, Picture Puzzle, Place Card, Player Card, Pros and Cons, Publish Check, Quiz Review, Quota Table, Read and Confirmed, Recipe Card, Recipe Ingredients, Record Link, Record Viewers, Recovery Codes, Release Notes, Requirement Check, Right and Wrong, Rights Compare, Room Sign, Salary Range, School Report, Score Reasons, Scoreboard, Selection Sums, Server Rack, Shift Card, Shift Handover, Similarity Report, Stage Path, Sticky Note, Study Plan, Supporter Wall, Survey Answers, Table Diff, Task Links, Taste Profile, Tide Table, Tile List, Trail Card, Tree Table, Trip Log, Vital Signs, Weather Forecast, Wi-Fi Card, Word Forms, Word Search, Work Instruction, Written Steps
 - **Media:** Angle Switch, Animation File Player, Breakout Rooms, Call Background, Call Participants, Call Quality, Chapter Editor, Chord Sheet, Comic Reader, Country Flags, Cover Picker, Crop Set, Image Stack, Listen Links, Map Measure, Map Picture, Media Playlist, Music Staff, Now Playing, Photo Details, Programme Guide, Progress Photos, Questions in a Video, Recording Notice, Route Map, Scene Frame, Shared Screen, Sound Clip, Sound Mixer, Sound Pads, Storyboard, Street Map, Subtitle Editor, Text in a Picture, Timed Comments, Usage Rights, Where to Watch
 - **Navigation:** App Launcher, Call Guide, Contact Bar, Continue Reading, Date Scrubber, Folding Tabs, Form Contents, History Buttons, Jump Letters, Large Title Bar, Mini Map, Page Stack, Path Field, Pinned Pages, Pull-Down Search, Recent Records, Recent Switcher, Record Stepper, Ribbon, Site Map, Status Bar, Title Bar, Undo History, Version Picker
 - **Layout:** Aligned Cards, Area Select, Article Layout, Dock Layout, First That Fits, Layers, Panel Trail, Safe Area, Scroll Together, Sticky Side, Transform Box, Whiteboard

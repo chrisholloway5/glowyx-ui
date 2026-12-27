@@ -2244,6 +2244,15 @@ export {
   type CartLineTitleProps,
 } from "./components/ui/cart-line.js";
 export {
+  CertificateField,
+  type CertificateFieldDetails,
+  type CertificateFieldLabels,
+  type CertificateFieldOwnProps,
+  type CertificateFieldPart,
+  type CertificateFieldProps,
+  type CertificateFieldValue,
+} from "./components/ui/certificate-field.js";
+export {
   type AskReasonOptions,
   askReason,
   type ChangeReason,
@@ -2664,6 +2673,14 @@ export {
   type ConditionalFieldsOwnProps,
   type ConditionalFieldsProps,
 } from "./components/ui/conditional-fields.js";
+export {
+  ConfigMatrix,
+  type ConfigMatrixLabels,
+  type ConfigMatrixOwnProps,
+  type ConfigMatrixProps,
+  type ConfigPlace,
+  type ConfigSetting,
+} from "./components/ui/config-matrix.js";
 export {
   type ConfirmAnswer,
   type ConfirmContext,
@@ -3283,6 +3300,14 @@ export {
   type UseDocumentViewerReturn,
   useDocumentViewer,
 } from "./components/ui/document-viewer.js";
+export {
+  type DomainRecord,
+  type DomainRecordStatus,
+  DomainRecords,
+  type DomainRecordsLabels,
+  type DomainRecordsOwnProps,
+  type DomainRecordsProps,
+} from "./components/ui/domain-records.js";
 export {
   DotsLoader,
   type DotsLoaderOwnProps,
@@ -5214,6 +5239,12 @@ export {
   type NutritionValues,
 } from "./components/ui/nutrition-table.js";
 export {
+  ObjectDiff,
+  type ObjectDiffLabels,
+  type ObjectDiffOwnProps,
+  type ObjectDiffProps,
+} from "./components/ui/object-diff.js";
+export {
   type Duty,
   type DutyPerson,
   OnDuty,
@@ -6250,6 +6281,13 @@ export {
   type RecordPickerOwnProps,
   type RecordPickerProps,
 } from "./components/ui/record-picker.js";
+export {
+  RecoveryPhraseField,
+  type RecoveryPhraseFieldDetails,
+  type RecoveryPhraseFieldLabels,
+  type RecoveryPhraseFieldOwnProps,
+  type RecoveryPhraseFieldProps,
+} from "./components/ui/recovery-phrase-field.js";
 export {
   RecurrenceEditor,
   type RecurrenceEditorLabels,
@@ -8985,6 +9023,11 @@ export {
   calendarLinks,
 } from "./lib/calendar-links.js";
 export {
+  type CertificateInfo,
+  type CertificateProblem,
+  readCertificate,
+} from "./lib/certificate-field-read.js";
+export {
   type CanvasPoint,
   type CanvasPointStyle,
   type ChartCanvasView,
@@ -9506,6 +9549,14 @@ export {
 export type { MuteValue } from "./lib/mute-window-value.js";
 export { isCurrentPath, navItemClasses } from "./lib/nav-item-classes.js";
 export { nearControl, nearControlHover } from "./lib/near-control.js";
+export {
+  diffObjects,
+  listIds,
+  type ObjectDiffEntry,
+  type ObjectDiffKind,
+  type ObjectDiffOptions,
+  plainValue,
+} from "./lib/object-diff-math.js";
 export { observeSize, type SizeEntry } from "./lib/observe-size.js";
 export {
   type CheckState,

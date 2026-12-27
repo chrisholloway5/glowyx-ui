@@ -64,6 +64,18 @@
       ]
     },
     {
+      "name": "certificate-field",
+      "type": "registry:ui",
+      "title": "Certificate Field",
+      "description": "Takes a certificate or key and says whose it is, until when it holds, and if both fit.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/certificate-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "character-count",
       "type": "registry:ui",
       "title": "Character Count",
@@ -791,6 +803,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/record-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "recovery-phrase-field",
+      "type": "registry:ui",
+      "title": "Recovery Phrase Field",
+      "description": "Takes the twelve or twenty-four words that bring back a key, and checks the whole.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/recovery-phrase-field.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1843,6 +1867,18 @@
       ]
     },
     {
+      "name": "config-matrix",
+      "type": "registry:ui",
+      "title": "Configuration Matrix",
+      "description": "The same settings in several places side by side, with what differs and what is missing.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/config-matrix.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "contact-details",
       "type": "registry:ui",
       "title": "Contact Details",
@@ -1850,6 +1886,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/contact-details.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "object-diff",
+      "type": "registry:ui",
+      "title": "Data Diff",
+      "description": "What changed between two records or settings, path by path, with old and new value.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/object-diff.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1994,6 +2042,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/diff-viewer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "domain-records",
+      "type": "registry:ui",
+      "title": "Domain Records",
+      "description": "The entries to set at a domain's provider, each to copy, with whether it was found.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/domain-records.tsx",
           "type": "registry:ui"
         }
       ]
@@ -24306,6 +24366,42 @@
       ]
     },
     {
+      "name": "certificate-field-parts",
+      "type": "registry:lib",
+      "title": "Certificate Field Parts",
+      "description": "The field for one text, its notes and what a form sends.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/certificate-field-parts.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "certificate-field-words",
+      "type": "registry:lib",
+      "title": "Certificate Field Words",
+      "description": "The English words of Certificate Field and how it tells a key from a name.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/certificate-field-words.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "certificate-field-read",
+      "type": "registry:lib",
+      "title": "Certificate Reader",
+      "description": "Reads what a PEM certificate says, and whether a private key goes with it.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/certificate-field-read.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "change-details",
       "type": "registry:lib",
       "title": "Change Details",
@@ -24894,6 +24990,18 @@
       ]
     },
     {
+      "name": "config-matrix-row",
+      "type": "registry:lib",
+      "title": "Configuration Matrix Row",
+      "description": "One setting of Configuration Matrix in every place.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/config-matrix-row.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "consent-record",
       "type": "registry:lib",
       "title": "Consent record",
@@ -25094,6 +25202,18 @@
         {
           "path": "packages/ui/src/components/ui/dashboard-parts.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "object-diff-math",
+      "type": "registry:lib",
+      "title": "Data Diff Math",
+      "description": "What differs between two values, path by path, for a page or on a server.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/object-diff-math.ts",
+          "type": "registry:lib"
         }
       ]
     },
@@ -25506,6 +25626,18 @@
       ]
     },
     {
+      "name": "domain-records-words",
+      "type": "registry:lib",
+      "title": "Domain Records Words",
+      "description": "Writes an entry's name with and without its domain, and names the usual faults.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/domain-records-words.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "dot-map-drawing",
       "type": "registry:component",
       "title": "Dot Map Drawing",
@@ -25813,6 +25945,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/event-tray-time.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "exact-text",
+      "type": "registry:lib",
+      "title": "Exact Text",
+      "description": "Writes a text so that its blanks and the signs that can't be seen are not missed.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/exact-text.ts",
           "type": "registry:lib"
         }
       ]
@@ -27925,6 +28069,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/record-steps.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "recovery-phrase-field-words",
+      "type": "registry:lib",
+      "title": "Recovery Phrase Words",
+      "description": "Reads the words of a pasted text and finds those to offer.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/recovery-phrase-field-words.tsx",
           "type": "registry:lib"
         }
       ]

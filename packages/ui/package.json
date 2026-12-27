@@ -504,6 +504,14 @@
       "types": "./dist/components/charts/cause-diagram.d.ts",
       "default": "./dist/components/charts/cause-diagram.js"
     },
+    "./certificate-field": {
+      "types": "./dist/components/ui/certificate-field.d.ts",
+      "default": "./dist/components/ui/certificate-field.js"
+    },
+    "./certificate-field-read": {
+      "types": "./dist/lib/certificate-field-read.d.ts",
+      "default": "./dist/lib/certificate-field-read.js"
+    },
     "./change-reason": {
       "types": "./dist/components/ui/change-reason.d.ts",
       "default": "./dist/components/ui/change-reason.js"
@@ -759,6 +767,10 @@
     "./confetti": {
       "types": "./dist/components/effects/confetti.d.ts",
       "default": "./dist/components/effects/confetti.js"
+    },
+    "./config-matrix": {
+      "types": "./dist/components/ui/config-matrix.d.ts",
+      "default": "./dist/components/ui/config-matrix.js"
     },
     "./confirm": {
       "types": "./dist/components/ui/confirm.d.ts",
@@ -1067,6 +1079,10 @@
     "./document-viewer": {
       "types": "./dist/components/ui/document-viewer.d.ts",
       "default": "./dist/components/ui/document-viewer.js"
+    },
+    "./domain-records": {
+      "types": "./dist/components/ui/domain-records.d.ts",
+      "default": "./dist/components/ui/domain-records.js"
     },
     "./donut-chart": {
       "types": "./dist/components/charts/donut-chart.d.ts",
@@ -2052,6 +2068,14 @@
       "types": "./dist/components/ui/nutrition-table.d.ts",
       "default": "./dist/components/ui/nutrition-table.js"
     },
+    "./object-diff": {
+      "types": "./dist/components/ui/object-diff.d.ts",
+      "default": "./dist/components/ui/object-diff.js"
+    },
+    "./object-diff-math": {
+      "types": "./dist/lib/object-diff-math.d.ts",
+      "default": "./dist/lib/object-diff-math.js"
+    },
     "./observe-size": {
       "types": "./dist/lib/observe-size.d.ts",
       "default": "./dist/lib/observe-size.js"
@@ -2523,6 +2547,10 @@
     "./record-picker": {
       "types": "./dist/components/ui/record-picker.d.ts",
       "default": "./dist/components/ui/record-picker.js"
+    },
+    "./recovery-phrase-field": {
+      "types": "./dist/components/ui/recovery-phrase-field.d.ts",
+      "default": "./dist/components/ui/recovery-phrase-field.js"
     },
     "./recurrence": {
       "types": "./dist/lib/recurrence.d.ts",

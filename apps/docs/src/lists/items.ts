@@ -186,6 +186,10 @@ import cartPageItem from "../content/items/cart-page.ts";
 import caseStudyItem from "../content/items/case-study.ts";
 import categoryTilesItem from "../content/items/category-tiles.ts";
 import causeDiagramItem from "../content/items/cause-diagram.ts";
+import certificateFieldItem from "../content/items/certificate-field.ts";
+import certificateFieldPartsItem from "../content/items/certificate-field-parts.ts";
+import certificateFieldReadItem from "../content/items/certificate-field-read.ts";
+import certificateFieldWordsItem from "../content/items/certificate-field-words.ts";
 import changeDetailsItem from "../content/items/change-details.ts";
 import changeReasonItem from "../content/items/change-reason.ts";
 import changeReviewItem from "../content/items/change-review.ts";
@@ -284,6 +288,8 @@ import companyLookupItem from "../content/items/company-lookup.ts";
 import completeMarkdownItem from "../content/items/complete-markdown.ts";
 import conditionalFieldsItem from "../content/items/conditional-fields.ts";
 import confettiItem from "../content/items/confetti.ts";
+import configMatrixItem from "../content/items/config-matrix.ts";
+import configMatrixRowItem from "../content/items/config-matrix-row.ts";
 import confirmItem from "../content/items/confirm.ts";
 import confirmPopoverItem from "../content/items/confirm-popover.ts";
 import connectionNoticeItem from "../content/items/connection-notice.ts";
@@ -404,6 +410,8 @@ import docsSiteItem from "../content/items/docs-site.ts";
 import documentStateIconItem from "../content/items/document-state-icon.ts";
 import documentViewerItem from "../content/items/document-viewer.ts";
 import documentViewerLayoutItem from "../content/items/document-viewer-layout.ts";
+import domainRecordsItem from "../content/items/domain-records.ts";
+import domainRecordsWordsItem from "../content/items/domain-records-words.ts";
 import donutChartItem from "../content/items/donut-chart.ts";
 import dotMapItem from "../content/items/dot-map.ts";
 import dotMapDrawingItem from "../content/items/dot-map-drawing.ts";
@@ -475,6 +483,7 @@ import eventTimeTextItem from "../content/items/event-time-text.ts";
 import eventTrayItem from "../content/items/event-tray.ts";
 import eventTrayTimeItem from "../content/items/event-tray-time.ts";
 import eventsPageItem from "../content/items/events-page.ts";
+import exactTextItem from "../content/items/exact-text.ts";
 import examNavigatorItem from "../content/items/exam-navigator.ts";
 import expandingButtonItem from "../content/items/expanding-button.ts";
 import expandingCardItem from "../content/items/expanding-card.ts";
@@ -1379,6 +1388,8 @@ import numbersRowItem from "../content/items/numbers-row.ts";
 import numbersSplitItem from "../content/items/numbers-split.ts";
 import nutritionTableItem from "../content/items/nutrition-table.ts";
 import nutritionTableValuesItem from "../content/items/nutrition-table-values.ts";
+import objectDiffItem from "../content/items/object-diff.ts";
+import objectDiffMathItem from "../content/items/object-diff-math.ts";
 import observeSizeItem from "../content/items/observe-size.ts";
 import offsetBoxItem from "../content/items/offset-box.ts";
 import onDutyItem from "../content/items/on-duty.ts";
@@ -1562,6 +1573,8 @@ import recordPageItem from "../content/items/record-page.ts";
 import recordPanelItem from "../content/items/record-panel.ts";
 import recordPickerItem from "../content/items/record-picker.ts";
 import recordStepsItem from "../content/items/record-steps.ts";
+import recoveryPhraseFieldItem from "../content/items/recovery-phrase-field.ts";
+import recoveryPhraseFieldWordsItem from "../content/items/recovery-phrase-field-words.ts";
 import recurrenceItem from "../content/items/recurrence.ts";
 import recurrenceChoicesItem from "../content/items/recurrence-choices.ts";
 import recurrenceEditorItem from "../content/items/recurrence-editor.ts";
@@ -2177,6 +2190,7 @@ export const items = listOf(
   autocompleteItem,
   buttonItem,
   buttonGroupItem,
+  certificateFieldItem,
   characterCountItem,
   checkboxItem,
   checkboxListItem,
@@ -2238,6 +2252,7 @@ export const items = listOf(
   ratingItem,
   recipientsFieldItem,
   recordPickerItem,
+  recoveryPhraseFieldItem,
   repeaterItem,
   requestBuilderItem,
   resizableTextareaItem,
@@ -2325,7 +2340,9 @@ export const items = listOf(
   codeBlockItem,
   commandSnippetItem,
   commentItem,
+  configMatrixItem,
   contactDetailsItem,
+  objectDiffItem,
   dataTableItem,
   dataTableBulkBarItem,
   dataTableCardsItem,
@@ -2338,6 +2355,7 @@ export const items = listOf(
   dataTableViewsItem,
   descriptionListItem,
   diffViewerItem,
+  domainRecordsItem,
   emailCodeItem,
   emptyIllustrationsItem,
   errorIllustrationsItem,
@@ -3838,6 +3856,9 @@ export const items = listOf(
   useCarouselScrollItem,
   carouselStopsItem,
   cartLinesItem,
+  certificateFieldPartsItem,
+  certificateFieldWordsItem,
+  certificateFieldReadItem,
   changeDetailsItem,
   chartAxisMathItem,
   chartBarsItem,
@@ -3887,6 +3908,7 @@ export const items = listOf(
   columnMatchItem,
   commitGraphLanesItem,
   completeMarkdownItem,
+  configMatrixRowItem,
   consentRecordItem,
   contrastCheckItem,
   controlChartSignalsItem,
@@ -3904,6 +3926,7 @@ export const items = listOf(
   currencyDigitsItem,
   dashboardMathItem,
   dashboardPartsItem,
+  objectDiffMathItem,
   dataTableExportRowsItem,
   dataTableFilterValuesItem,
   dataTablePartsItem,
@@ -3939,6 +3962,7 @@ export const items = listOf(
   directionProviderItem,
   dockLensItem,
   documentViewerLayoutItem,
+  domainRecordsWordsItem,
   dotMapDrawingItem,
   dotMapMathItem,
   downloadFileItem,
@@ -3965,6 +3989,7 @@ export const items = listOf(
   eventStripMathItem,
   eventTimeTextItem,
   eventTrayTimeItem,
+  exactTextItem,
   expandingCardFlightItem,
   feedXmlItem,
   fieldStylesItem,
@@ -4141,6 +4166,7 @@ export const items = listOf(
   recipientsFieldSuggestionsItem,
   recipientsFieldTextItem,
   recordStepsItem,
+  recoveryPhraseFieldWordsItem,
   recurrenceItem,
   recurrenceChoicesItem,
   recurrenceSplitItem,

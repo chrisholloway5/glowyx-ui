@@ -91,7 +91,7 @@ export function momentOf(instant: InstantLike): number {
 
 /** A name as a browser writes it: "xn--" for other letters, and an address in its short form. */
 function hostOf(text: string): string {
-  const [, star = "", host = ""] = /^(\*\.)?\[?(.*?)[\].]?$/s.exec(text) ?? [];
+  const [, star = "", host = ""] = /^(\*\.)?\[?([\s\S]*?)[\].]?$/.exec(text) ?? [];
   if (/[^\p{L}\p{M}\p{N}.:_-]/u.test(host)) return text;
   try {
     return star + new URL(`https://${host.includes(":") ? `[${host}]` : host}`).hostname;

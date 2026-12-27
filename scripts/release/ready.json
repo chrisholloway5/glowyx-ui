@@ -1,7 +1,7 @@
 {
   "version": "0.3.1",
   "counts": {
-    "components": 852,
+    "components": 857,
     "templates": 10,
     "icons": 7085,
     "fonts": 532,
@@ -12,12 +12,14 @@
   },
   "pieces": {
     "forms": {
+      "certificate-field": "Certificate Field | Takes a certificate or key and says whose it is, until when it holds, and if both fit.",
       "company-lookup": "Company Lookup | Finds a firm in a register and fills in its legal name, address and state.",
       "decision-box": "Decision Box | Approves, refuses or sends back, with a reason where needed, or hands it over.",
       "institution-picker": "Institution Picker | Finds a school, clinic or firm among thousands and goes on to its sign-in.",
       "people-picker": "People Picker | Finds colleagues by name, team or role, shows who is away, and adds you in one press.",
       "recipients-field": "Recipients Field | To, Copy and Hidden copy of a mail, with addresses as chips and outsiders marked.",
       "record-picker": "Record Picker | Joins records from another list: search, choose, see them as chips or make one.",
+      "recovery-phrase-field": "Recovery Phrase Field | Takes the twelve or twenty-four words that bring back a key, and checks the whole.",
       "rich-text-editor": "Rich Text Editor | Formatted text with headings, lists and links, for comments, articles and mails.",
       "scope-picker": "Scope Picker | Choose parts of an organisation, with or without what is below, and except some."
     },
@@ -27,6 +29,9 @@
     "data-display": {
       "approval-chain": "Approval Chain | Who has to agree, in which order, who did, and whose turn it is.",
       "audit-entry": "Audit Entry | One line of a log in full: who, when, from where, and the values before and after.",
+      "config-matrix": "Configuration Matrix | The same settings in several places side by side, with what differs and what is missing.",
+      "object-diff": "Data Diff | What changed between two records or settings, path by path, with old and new value.",
+      "domain-records": "Domain Records | The entries to set at a domain's provider, each to copy, with whether it was found.",
       "escalation-policy": "Escalation Policy | Who is told after how many minutes when nobody answers, and where it stands now.",
       "log-viewer": "Log Viewer | Reads long and live logs: follows the end, filters by level and searches.",
       "on-duty": "On Duty | Who is on duty now, until when, who comes next, and how to reach them.",

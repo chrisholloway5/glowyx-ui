@@ -298,17 +298,15 @@ export const ObjectDiff = forwardRef<HTMLDivElement, ObjectDiffProps>(function O
 
   // Large records take a while, and the page around may be drawn at every letter.
   const { entries, circle } = useMemo(() => {
-    let circle = false;
+    const circles: Path[] = [];
     const entries = diffObjects(before, after, {
       listKey,
       ignore,
       hidden,
       same: !only.on,
-      onCircle: () => {
-        circle = true;
-      },
+      onCircle: (path) => circles.push(path),
     });
-    return { entries, circle };
+    return { entries, circle: circles.length > 0 };
   }, [before, after, listKey, ignore, hidden, only.on]);
   const shown = entries.slice(0, limit);
   const number = (count: number) => new Intl.NumberFormat(locale).format(count);

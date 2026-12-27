@@ -139,15 +139,10 @@ export const Row = memo(function Row({
         const cell = found[at] as (typeof found)[number];
         const phase = phases[at];
         // "30" and "30 " differ, and must not look the same.
-        const shown =
-          value &&
-          exactText(
-            value,
-            places.some(({ id: other }) => {
-              const text = valueAt(setting, other);
-              return typeof text === "string" && text !== value && looksLike(text, value);
-            }),
-          );
+        const alike = places.some(({ id: other }) => {
+          const text = valueAt(setting, other);
+          return !!text && !!value && text !== value && looksLike(text, value);
+        });
         const state = phase
           ? words[phase as "saving" | "refused"]
           : cell.missing
@@ -203,7 +198,11 @@ export const Row = memo(function Row({
                 ) : setting.secret ? (
                   words.set
                 ) : (
-                  <Value text={shown} describedBy={`${id} ${id}-${at}`} words={words} />
+                  <Value
+                    text={exactText(value, alike)}
+                    describedBy={`${id} ${id}-${at}`}
+                    words={words}
+                  />
                 )}
               </span>
               {copyable && !setting.secret && value !== undefined && others.length > 0 && (

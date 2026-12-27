@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->701 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->142 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->706 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->142 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->7,085 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -10,9 +10,9 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 <!-- sync:contents -->
 
-[Forms and inputs](#forms-and-inputs) (95) ·
+[Forms and inputs](#forms-and-inputs) (97) ·
 [Dates and times](#dates-and-times) (46) ·
-[Data display](#data-display) (72) ·
+[Data display](#data-display) (75) ·
 [Media](#media) (36) ·
 [Navigation](#navigation) (45) ·
 [Layout](#layout) (23) ·
@@ -47,6 +47,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Autocomplete](https://glowyx-ui.com/docs/components/autocomplete/) | A text input that suggests as you type, but accepts anything you write. |
 | [Button](https://glowyx-ui.com/docs/components/button/) | A button in six variants, three heights and four icon sizes, with a loading state that keeps focus and its name. |
 | [Button Group](https://glowyx-ui.com/docs/components/button-group/) | Joins buttons, inputs and selects that act together into one shape. |
+| [Certificate Field](https://glowyx-ui.com/docs/components/certificate-field/) | Takes a certificate or key and says whose it is, until when it holds, and if both fit. |
 | [Character Count](https://glowyx-ui.com/docs/components/character-count/) | Says how many characters or words are left in a field, and when it is too many. |
 | [Checkbox](https://glowyx-ui.com/docs/components/checkbox/) | A checkbox with an indeterminate state, and a group a parent checkbox can check all at once. |
 | [Checkbox List](https://glowyx-ui.com/docs/components/checkbox-list/) | Checkboxes with select all, none of these, a limit and more on demand. |
@@ -108,6 +109,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Rating](https://glowyx-ui.com/docs/components/rating/) | Gives or shows a rating with stars, or with any icon of your own. |
 | [Recipients Field](https://glowyx-ui.com/docs/components/recipients-field/) | To, Copy and Hidden copy of a mail, with addresses as chips and outsiders marked. |
 | [Record Picker](https://glowyx-ui.com/docs/components/record-picker/) | Joins records from another list: search, choose, see them as chips or make one. |
+| [Recovery Phrase Field](https://glowyx-ui.com/docs/components/recovery-phrase-field/) | Takes the twelve or twenty-four words that bring back a key, and checks the whole. |
 | [Repeater](https://glowyx-ui.com/docs/components/repeater/) | A group of fields people can add, remove and put in order, as often as needed. |
 | [Request Builder](https://glowyx-ui.com/docs/components/request-builder/) | Puts an API call together: method, address, parameters, headers and body, then sends it. |
 | [Resizable Textarea](https://glowyx-ui.com/docs/components/resizable-textarea/) | A text area with a handle that also works by finger and by keys, and row limits. |
@@ -205,7 +207,9 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Code Block](https://glowyx-ui.com/docs/components/code-block/) | Shows code with colours, line numbers, marked lines and a copy button. |
 | [Command Snippet](https://glowyx-ui.com/docs/components/command-snippet/) | One command to copy, with tabs for the ways to run it. |
 | [Comment](https://glowyx-ui.com/docs/components/comment/) | One comment or a thread of them, with replies, editing and a box to answer. |
+| [Configuration Matrix](https://glowyx-ui.com/docs/components/config-matrix/) | The same settings in several places side by side, with what differs and what is missing. |
 | [Contact Details](https://glowyx-ui.com/docs/components/contact-details/) | Phone, email, address and hours as facts people can press, copy and read. |
+| [Data Diff](https://glowyx-ui.com/docs/components/object-diff/) | What changed between two records or settings, path by path, with old and new value. |
 | [Data Table](https://glowyx-ui.com/docs/components/data-table/) | A table that sorts, selects, pins and pages your rows, from a list of columns. |
 | [Data Table Bulk Bar](https://glowyx-ui.com/docs/components/data-table-bulk-bar/) | Appears when table rows are ticked, says how many, and offers what to do with them. |
 | [Data Table Cards](https://glowyx-ui.com/docs/components/data-table-cards/) | Draws the rows of a data table as cards, for phones or as a second view. |
@@ -218,6 +222,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Data Table Views](https://glowyx-ui.com/docs/components/data-table-views/) | Named views of a table: a set of filters, sorting and columns to come back to. |
 | [Description List](https://glowyx-ui.com/docs/components/description-list/) | Names and values of one thing, such as an order's number, date and address. |
 | [Diff Viewer](https://glowyx-ui.com/docs/components/diff-viewer/) | Shows what changed between two texts, side by side or in one column. |
+| [Domain Records](https://glowyx-ui.com/docs/components/domain-records/) | The entries to set at a domain's provider, each to copy, with whether it was found. |
 | [Email Code](https://glowyx-ui.com/docs/components/email-code/) | A code in a mail that is easy to read, and is copied without spaces. |
 | [Empty Illustrations](https://glowyx-ui.com/docs/components/empty-illustrations/) | Pictures for lists, searches, inboxes and carts with nothing in them. |
 | [Error Illustrations](https://glowyx-ui.com/docs/components/error-illustrations/) | Pictures for pages not found, broken, offline, closed or forbidden. |
