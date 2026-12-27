@@ -52,7 +52,18 @@ export default {
       text: "`withheld` names the columns that somebody may not see. They are in no menu, filter, address, view or file. Your server has to leave them out of its answers too: what the browser gets, people can read.",
     },
     {
-      text: "For a change to several fields at once add Bulk Change: `renderChange` gets what is ticked and puts Change… into the bar.",
+      text: "For a change to several fields at once add Bulk Change: `renderChange` puts Change… into the bar and gets what is ticked, by ids or as all that match.",
+      code: `renderChange={({ target, count, rows }, done) => (
+  <BulkChange
+    open
+    onOpenChange={(open) => !open && done(true)}
+    title={\`Change \${count} deliveries\`}
+    records={rows.map(toRecord)}
+    fields={fields}
+    onChange={(ids, changes) => post("/api/deliveries/edit", { target, changes })}
+    matching={"query" in target ? matchingOf(target) : undefined}
+  />
+)}`,
     },
     {
       text: "The columns are in `table-screen-columns.tsx`, the views and all words in `table-screen-data.tsx`. The browser keeps the views that somebody adds; to have them on every device, give `useSavedViews` a `store` of yours.",
