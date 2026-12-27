@@ -62,11 +62,15 @@ const LONGEST = 4096;
 /** What ends the text in a code: a bell, ESC, and what breaks it off. */
 const stops = "\u0007\u0018\u001a\u001b\u009c\n\r";
 
+/** The signs of old terminals that stand for ESC and the one after it: a bracket, or what opens a text. */
+const isOldCode = (code: number) =>
+  code === 0x90 || code === 0x98 || code === 0x9b || (code > 0x9c && code < 0xa0);
+
 /** The end of a code that begins at `at`, and what it says. `null` while its end is missing. */
 function readCode(text: string, at: number) {
-  // One sign of old terminals stands for ESC and the bracket.
-  const opens = text.charCodeAt(at) === ESC ? at + 1 : at;
-  const kind = opens === at ? "[" : text.charAt(opens);
+  const code = text.charCodeAt(at);
+  const opens = code === ESC ? at + 1 : at;
+  const kind = code === ESC ? text.charAt(opens) : String.fromCharCode(code - 0x40);
   if (!kind) return null;
   let end = opens + 1;
   if (kind === "[") {
@@ -211,7 +215,8 @@ const isTurning = (code: number) =>
  * Output that arrives in parts is read part by part: hand on the `state` of the last one. The first line of
  * the answer is then the last one you have, with what has come to it, and takes its place. So a progress bar
  * that goes back to the start of its line 400 times is one line, and a code that is cut in two by the end of
- * a part is read as soon as the rest is there.
+ * a part is read as soon as the rest is there. A line that isn't finished is gone through again with each part,
+ * so gather what comes sign by sign and hand it on a few times a second.
  */
 export function parseAnsi(text: string, state?: AnsiState): ParsedAnsi {
   const all = (state?.rest ?? "") + text;
@@ -224,7 +229,7 @@ export function parseAnsi(text: string, state?: AnsiState): ParsedAnsi {
 
   for (let at = 0; at < all.length; ) {
     const code = all.codePointAt(at) ?? 0;
-    if (code === ESC || code === 0x9b) {
+    if (code === ESC || isOldCode(code)) {
       const read = readCode(all, at);
       if (!read) {
         rest = all.slice(at);
@@ -237,9 +242,11 @@ export function parseAnsi(text: string, state?: AnsiState): ParsedAnsi {
       const { kind, said } = read;
       if (kind === "m") look = restyled(look, said);
       else if (kind === "K") {
-        // Clears the line from here on, or all of it. Whoever clears all of it goes back to its start.
-        if (said === "2") column = 0;
-        if (said !== "1") signs.length = looks.length = Math.min(signs.length, column);
+        // Clears the line from here on, or all of it, which "up to here" is at its end. Whoever clears all of
+        // it goes back to its start.
+        const isAll = said === "2" || (said === "1" && column >= signs.length);
+        if (isAll) column = 0;
+        if (isAll || said !== "1") signs.length = looks.length = Math.min(signs.length, column);
       } else if (kind === "G") column = Math.min(Math.max(Number(said) || 1, 1) - 1, signs.length);
       else if (kind === "]" && said.startsWith("8;")) {
         const address = said.slice(said.indexOf(";", 2) + 1);

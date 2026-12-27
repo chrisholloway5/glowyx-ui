@@ -120,6 +120,8 @@ describe("parseAnsi", () => {
     expect(words(`loading${E}[2Kok`)).toEqual(["ok"]);
     expect(words(`loading${E}[5G${E}[0K!`)).toEqual(["load!"]);
     expect(words(`ab${E}[99999999G!`)).toEqual(["ab!"]);
+    // "Up to here", at the end of what is there.
+    expect(words(`loading, 90%${E}[1K\rok`)).toEqual(["ok"]);
   });
 
   it("leaves no trace of codes that move the cursor, set a title or draw a picture", () => {
@@ -130,6 +132,14 @@ describe("parseAnsi", () => {
     ])
       expect(words(`a${E}${code}b`), code).toEqual(["ab"]);
     expect(words("a\u009b31mb")).toEqual(["ab"]);
+    // The signs of old terminals that stand for ESC and the next one.
+    for (const code of [
+      "\u009d0;a title\u009c",
+      "\u0090q#1~\u009c",
+      "\u0098x\u009c",
+      "\u009fx\u0007",
+    ])
+      expect(words(`a${code}b`), JSON.stringify(code)).toEqual(["ab"]);
   });
 
   it("drops signs that can't be seen or that turn the order of the text round", () => {
@@ -153,6 +163,13 @@ describe("parseAnsi", () => {
         { text: "here", href: "https://example.com/a;b?c=1" },
         { text: " on" },
       ]);
+    });
+
+    it("reads one that an old terminal's sign opens, as carefully", () => {
+      expect(first("\u009d8;;https://a.b/\u009chere")).toEqual([
+        { text: "here", href: "https://a.b/" },
+      ]);
+      expect(first("\u009d8;;javascript:alert(1)\u009chere")).toEqual([{ text: "here" }]);
     });
 
     it("gives the text alone of any other", () => {
@@ -258,7 +275,15 @@ describe("parseAnsi", () => {
   it("stays quick for text that was made to be slow", () => {
     for (const piece of [
       ...[" ", "\r", "\b", ";", ":", E, `${E}[`, `${E}]`, `${E}]8;;`, `${E}P`, `${E}(`, `${E} `],
-      ...[`${E}[38;5;`, `${E}[1m`, `a\r${E}[K`, `a${E}[9G`, `${E}]8;;https://a.b\u0007x`, "\u009b"],
+      ...[
+        `${E}[38;5;`,
+        `${E}[1m`,
+        `a\r${E}[K`,
+        `a${E}[1K`,
+        `a${E}[9G`,
+        `${E}]8;;https://a.b\u0007x`,
+        "\u009b",
+      ],
     ]) {
       const text = piece.repeat(20_000);
       const time = quickest(500, () => {
