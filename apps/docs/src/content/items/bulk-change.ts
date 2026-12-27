@@ -20,7 +20,7 @@ export default {
   picture: { press: "Change…" },
   makeItYours: [
     {
-      text: "Pass the records that are picked in your table, and in `fields` what can be changed: one of some options, or tags. Only what somebody picks here is changed. An empty value is never taken for emptying a field: that is a choice of its own, for fields with `clearable`. The dialog is fetched when somebody is about to open it, so the page with your table doesn't carry it.",
+      text: "Pass the records picked in your table, and in `fields` what can be changed: one of some options, or tags. Only what somebody picks here is changed. An empty value never empties a field: that is a choice of its own, for fields with `clearable`. The dialog is fetched when somebody is about to open it.",
       code: `<BulkChange
   title={\`Change \${picked.length} articles\`}
   summary={\`\${picked.length} articles picked\`}
@@ -34,7 +34,7 @@ export default {
       text: "A record with `locked` is listed with its reason and left as it is.",
     },
     {
-      text: "`onChange` gets the ids and the changes. Send them in parts, tell `onProgress` how many are done, and begin no further part once `signal` is aborted. Answer with those that are changed and those that were refused. They can be tried again alone, and so can those that you name in neither list. When nothing went through, reject with an Error or answer `{ ok: false, message }`.",
+      text: "`onChange` gets the ids and the changes. Send them in parts, tell `onProgress` how many are done, and begin no further part once `signal` is aborted. Answer with those that are changed and those that were refused. These can be tried again alone, as can those that you name in neither list. When nothing went through, reject with an Error or answer `{ ok: false, message }`.",
       code: `async function change(ids, changes, { signal, onProgress }) {
   const done = [];
   const failed = [];
@@ -52,7 +52,7 @@ export default {
 }`,
     },
     {
-      text: "For all that match a search, which your page doesn't have, pass `matching` with their number. `records` are then a few to look at, such as those on the page. Your server counts what the choices would do, and once more after the press: when more would change by then, nothing happens until somebody presses again. `count` is the number they agreed to. Refuse the change when it is more by the time you begin.",
+      text: "For all that match a search pass `matching` with their number. `records` are then a few to look at, such as those on the page. Your server counts what the choices would do, and again after the press: when more would change by then, somebody has to press once more. `count` is the number they agreed to: refuse the change when it is more as you begin.",
       code: `<BulkChange
   open={open}
   onOpenChange={setOpen}
@@ -72,7 +72,7 @@ export default {
       text: "For the picked records `onCount` does the same: without it the number is that of the values your page has. With `open` the page has a button of its own, and only the dialog is drawn. So it stands behind Change… in Table Screen.",
     },
     {
-      text: "`onUndo` gets the values before and after. `undoTo` in `bulk-change-apply.ts` runs on your server too: it puts the old value back only where the new one still stands, so that what a colleague has changed since stays. The values before are those that the dialog was opened with: if your server keeps what it overwrites, let it put that back. Without `onUndo` there is no Undo.",
+      text: "`onUndo` gets the values before and after. `undoTo` in `bulk-change-apply.ts` runs on your server too: it puts the old value back only where the new one still stands, so a colleague's later change stays. The old values are those the dialog was opened with: if your server keeps what it overwrites, let it put that back. Without `onUndo` there is no Undo.",
     },
   ],
   keyboard: [
