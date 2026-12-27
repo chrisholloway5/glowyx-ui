@@ -90,13 +90,13 @@ export default {
     {
       id: "strangers",
       title: "A link is anybody's to write",
-      text: "It can choose periods, filters and marks, and nothing else. But it can ask for a thousand years by the hour, so let your server limit how long a period may be, and hold its bucket against bucketsFor. What dropped holds comes from the link: show it as text, and as what the link says, not as words of your own.",
+      text: "It can choose periods, filters and marks, and nothing else. But it can ask for a thousand years by the hour, so let your server limit how long a period may be, and hold its bucket against bucketsFor. What dropped and a text filter hold comes from the link: show it as what the link says, not as words of your own.",
     },
     {
       id: "tomorrow",
       title: "Tomorrow, and elsewhere",
       text: 'A preset stays a name in the address: "Last 7 days" are other days tomorrow, and whoever opens the link sees them by the time zone and the first day of the week that you give resolvePeriod. For a link that always shows the same days, write the days.',
-      code: "const days = resolvePeriod(state.period, today);\nconst link = state.queryFor({ period: days ? days.current : state.period });",
+      code: 'const days = resolvePeriod(state.period, today);\nconst period = days\n  ? { ...days.current, compare: days.previous ?? "none" }\n  : state.period;\nconst link = state.queryFor({ period });',
     },
     {
       id: "minutes",
@@ -168,7 +168,8 @@ export default {
       },
       toggleFilter: {
         type: "(field, value, options?) => void",
-        description: 'Adds a value to "is", or takes it out. Twice is back where it was.',
+        description:
+          'Adds a value to "is", or to "include" of a field with multiple, or takes it out. Twice is back where it was.',
       },
       setSelection: {
         type: "(name, value | null, options?) => void",

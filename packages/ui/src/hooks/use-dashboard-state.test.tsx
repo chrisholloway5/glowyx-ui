@@ -4,6 +4,7 @@ import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import type { QueryField } from "../lib/query-conditions.js";
+import { addressField, useAddressState } from "./use-address-state.js";
 import { type UseDashboardStateOptions, useDashboardState } from "./use-dashboard-state.js";
 
 const option = (value: string, label: string) => ({ value, label });
@@ -79,6 +80,7 @@ describe("useDashboardState", () => {
     expect(history.length).toBe(steps + 2);
     act(() => result.current.setPeriod({ preset: "today" }, { history: "replace" }));
     later();
+    expect(location.search).toContain("?period=today&");
     expect(history.length).toBe(steps + 2);
     expect(result.current.query).toBe(location.search);
   });
@@ -149,8 +151,8 @@ describe("useDashboardState", () => {
     act(() => result.current.set({ period: undefined, selection: { a: "1" } }));
     expect(location.search).toBe("?period=today&mark=a:1");
     expect(result.current.normalize("?mark=a:1&period=last-30-days&utm=2")).toBe("?mark=a:1");
-    act(() => result.current.apply("?country=it&utm=2"));
-    expect(location.search).toBe("?country=it");
+    act(() => result.current.apply("?period=last-30-days&country=it,de&utm=2"));
+    expect(location.search).toBe("?country=de,it");
     act(() => result.current.clear());
     expect(location.search).toBe("");
   });
@@ -176,6 +178,18 @@ describe("useDashboardState", () => {
       expect(result.current.dropped).toEqual([]);
       unmount();
     }
+  });
+
+  it("shares the address with other state of the page, such as a time window", () => {
+    const { result } = renderHook(() => ({
+      page: useDashboardState(hookOptions),
+      window: useAddressState({ last: addressField.integer(900) }),
+    }));
+    act(() => result.current.window[1]({ last: 3600 }));
+    act(() => result.current.page.toggleFilter("country", "de"));
+    expect(location.search).toBe("?last=3600&country=de");
+    act(() => result.current.page.clear());
+    expect(location.search).toBe("?last=3600");
   });
 
   it("adds no step to the history where a change asks for none", () => {
@@ -241,18 +255,28 @@ describe("useDashboardState", () => {
     expect(result.current.period).toEqual({ preset: "yesterday" });
   });
 
-  it("leaves the address alone in memory", () => {
-    const { result } = use({ store: "memory", initial: "?country=de&utm=1" });
+  it("leaves the address alone in memory, and isn't drawn again when it changes", () => {
+    let draws = 0;
+    const { result } = renderHook(() => {
+      draws += 1;
+      return useDashboardState({
+        ...hookOptions,
+        store: "memory",
+        initial: "?country=de&utm=1",
+      });
+    });
     expect(result.current.query).toBe("?country=de");
     act(() => result.current.toggleFilter("country", "it"));
     later();
     expect(result.current.query).toBe("?country=de,it");
     expect(location.search).toBe("");
+    const before = draws;
     act(() => {
       history.replaceState(null, "", "/page?country=fr");
       dispatchEvent(new PopStateEvent("popstate"));
     });
     expect(result.current.query).toBe("?country=de,it");
+    expect(draws).toBe(before);
   });
 
   it("shows a typed letter at once, wherever the state is kept", () => {

@@ -115,10 +115,11 @@ function inOrder({ kind, options }: QueryField, value: unknown): unknown {
 /** The filter of a field as a text. Of several that are whole the newest counts, which is the last. */
 const filterText = (filters: DashboardState["filters"] = [], field: QueryField) =>
   filters
-    .flatMap(({ field: id, operator, value }) => {
-      const whole = id === field.id && { operator, value: inOrder(field, value) };
-      return (whole && writeConditionText(whole, field)) || [];
-    })
+    .filter((each) => each.field === field.id)
+    .flatMap(
+      ({ operator, value }) =>
+        writeConditionText({ operator, value: inOrder(field, value) }, field) ?? [],
+    )
     .at(-1);
 
 /** "row:7,chart:north": one parameter, as some routers write a list of them in a way of their own. */
@@ -189,7 +190,7 @@ export function dashboardFromTexts(
       if (said.condition) return said;
       // Two words without quotes, as a hand or a form writes them, are a text or an option too.
       const { condition } = readConditionText(isNot, `"${text.replace(/["\\]/g, "\\$&")}"`, field);
-      return text && condition?.value ? { condition, lost: "" } : said;
+      return condition?.value ? { condition, lost: "" } : said;
     };
     const name = nameOf(id);
     const [is = [], not = []] = [texts[name], texts[`-${name}`]];
@@ -210,9 +211,7 @@ export function dashboardFromTexts(
     }
     if (!condition) return [];
     const { operator, value } = condition;
-    return [
-      { id, field: id, operator, ...("value" in condition && { value: inOrder(field, value) }) },
-    ];
+    return [{ id, field: id, operator, value: inOrder(field, value) }];
   });
 
   let selection = defaults.selection ?? {};

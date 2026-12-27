@@ -4,6 +4,7 @@ import {
   dashboardStateToQuery,
   parseDashboardState,
 } from "./dashboard-state.js";
+import { resolvePeriod } from "./date-periods.js";
 import type { QueryField } from "./query-conditions.js";
 
 const fields: QueryField[] = [
@@ -121,13 +122,32 @@ describe("there and back", () => {
     expect(there("?period=2026-02-01..2026-01-01").period).toEqual(right);
   });
 
+  it("can write the days of a preset, for a link that shows the same tomorrow", () => {
+    const period = { preset: "last-7-days", compare: "previous-period" } as const;
+    expect(dashboardStateToQuery({ period }, options)).toBe(
+      "?period=last-7-days&compare=previous-period",
+    );
+    // Over the night in which most of Europe changes its clocks.
+    const days = resolvePeriod(period, "2026-03-31");
+    const fixed = days && { ...days.current, compare: days.previous ?? "none" };
+    expect(dashboardStateToQuery({ period: fixed ?? period }, options)).toBe(
+      "?period=2026-03-25..2026-03-31&compare=2026-03-18..2026-03-24",
+    );
+  });
+
   it("gives one choice one address, whatever was pressed first", () => {
     const filters = [is("country", ["it", "de", "it"])];
     expect(dashboardStateToQuery({ filters }, options)).toBe("?country=de,it");
     expect(there("?country=it,de,it").filters).toEqual([is("country", ["de", "it"])]);
     // Without a list of options nobody knows an order.
     expect(there("?tags=b,a,b").filters).toEqual([is("tags", ["b", "a"], "include")]);
-    expect(dashboardStateToQuery({ selection: { b: "2", a: "1" } }, options)).toBe("?mark=a:1,b:2");
+    const selection = { b: "2", c: "3", a: "1" };
+    expect(dashboardStateToQuery({ selection }, options)).toBe("?mark=a:1,b:2,c:3");
+    // One value may stand without a list, and a range may begin where it ends.
+    expect(dashboardStateToQuery({ filters: [is("country", "de")] }, options)).toBe("?country=de");
+    const range = [is("total", [5, 5], "between")];
+    expect(dashboardStateToQuery({ filters: range }, options)).toBe("?total=5..5");
+    expect(there("?total=5..5").filters).toEqual(range);
   });
 
   it("knows a preset of the app, and a field that is called like a parameter", () => {
@@ -210,7 +230,7 @@ describe("the defaults", () => {
 describe("what a link says that nobody knows", () => {
   it("is left out and named, the rest stays", () => {
     const read = parseDashboardState(
-      "period=last-2-weeks&compare=x&bucket=year&country=de,xx&device=tv&total=abc&mark=a:1,nocolon,%:1,b:2:3&utm=1",
+      "period=last-2-weeks&compare=x&bucket=year&country=de,xx&device=tv&total=abc&mark=a:1,nocolon,%:1,b:2:3,:4&utm=1",
       options,
     );
     expect(read.period).toEqual({ preset: "last-30-days" });
@@ -223,12 +243,19 @@ describe("what a link says that nobody knows", () => {
       { name: "country", label: "Country", text: "xx" },
       { name: "device", label: "Device", text: "tv" },
       { name: "total", label: "Total", text: "abc" },
-      { name: "mark", label: "mark", text: "nocolon, %:1, b:2:3" },
+      { name: "mark", label: "mark", text: "nocolon, %:1, b:2:3, :4" },
     ]);
   });
 
   it("has no dates that no calendar has", () => {
-    for (const bad of ["2026-02-31..", "..", "a..b", "2026-01-01..x", "2026-01-01..2026-01-02.."]) {
+    for (const bad of [
+      "2026-02-31..",
+      "..",
+      "a..b",
+      "2026-01-01..x",
+      "2026-01-01",
+      "2026-01-01..2026-01-02..",
+    ]) {
       expect(dropped(`period=${bad}`)).toEqual([`period: ${bad}`]);
     }
   });
@@ -256,6 +283,17 @@ describe("what a link says that nobody knows", () => {
       filters: [is("country", ["it"], "is-not")],
       dropped: [{ text: "de" }],
     });
+  });
+
+  it("is found in every form that a server hands a query on in", () => {
+    const right = { filters: [is("country", ["de", "it"])], dropped: [{ text: "xx" }] };
+    for (const search of [
+      "?country=de&country=it&name=&total=xx",
+      new URLSearchParams("country=de&country=it&total=xx"),
+      { country: ["de", "it"], name: undefined, total: "xx" },
+    ]) {
+      expect(parseDashboardState(search, options)).toMatchObject(right);
+    }
   });
 
   it("isn't two words without quotes, as a hand or a form writes them", () => {
