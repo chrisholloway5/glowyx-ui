@@ -122,12 +122,13 @@ describe("drawPoints", () => {
       size: i / 2,
     }));
     drawPoints(context, points, { size, styles: [blue], pixelRatio: 2 });
-    const taken = new Map<HTMLCanvasElement, number[][]>();
+    type Box = readonly [left: number, top: number, across: number, down: number];
+    const taken = new Map<HTMLCanvasElement, Box[]>();
     for (const [sheet, left, top, across, down] of drawImage.mock.calls) {
       const others = taken.get(sheet) ?? [];
       expect(left + across).toBeLessThanOrEqual(sheet.width);
       expect(top + down).toBeLessThanOrEqual(sheet.height);
-      const isFree = ([x = 0, y = 0, w = 0, h = 0]) =>
+      const isFree = ([x, y, w, h]: Box) =>
         x + w <= left || left + across <= x || y + h <= top || top + down <= y;
       expect(others.every(isFree)).toBe(true);
       taken.set(sheet, [...others, [left, top, across, down]]);
