@@ -108,9 +108,11 @@ export const idleOf = ({ pretending }: Database) => pretending.idle ?? 30 * MINU
 /** For so long after a password or a code nobody is asked for it once more. */
 const TRUSTED = 10 * MINUTE;
 
+export const isProven = ({ visit }: Present) => Date.now() - visit.provenAt <= TRUSTED;
+
 /** For what can't be taken back, or what would lock somebody out: only for whoever has just shown who they are. */
-export function proven({ visit }: Present): void {
-  if (Date.now() - visit.provenAt > TRUSTED) {
+export function proven(here: Present): void {
+  if (!isProven(here)) {
     throw new Refused({ stepUp: true, message: "Show that it is you first." });
   }
 }

@@ -4,6 +4,7 @@ import {
   addressIn,
   begin,
   counted,
+  isProven,
   isSame,
   personAt,
   present,
@@ -243,11 +244,14 @@ export const accountService = served<AccountService>({
   },
 
   endOtherSessions: async (data, input, caller) => {
-    const { person, visit } = await present(data, caller);
+    const now = await present(data, caller);
+    const { person, visit } = now;
     const others = visitsOf(data, person.id).filter((each) => each !== visit);
     for (const other of others) other.isEnded = true;
+    // That goes without a password, as it may be urgent. The warning stays until somebody has given one: whoever sits
+    // at a computer that was left open could else throw its owner out and be asked about no more.
     const event = person.events.find(({ id }) => id === input.oddEvent);
-    if (event) event.isOdd = false;
+    if (event && isProven(now)) event.isOdd = false;
     return { signedOut: others.length };
   },
 
@@ -265,6 +269,8 @@ export const accountService = served<AccountService>({
     visit.provenAt = Date.now();
     const others = visitsOf(data, person.id).filter((each) => each !== visit);
     if (input.signOutOthers) for (const other of others) other.isEnded = true;
+    // Whoever it was knows only the old one.
+    if (input.signOutOthers) for (const event of person.events) event.isOdd = false;
     remember(person, "Password changed");
     tell(data, person, "password-changed");
     return { signedOut: input.signOutOthers ? others.length : 0 };

@@ -449,6 +449,19 @@ export function serverTests(): void {
     expect((await visitor.get<Me>("me")).role).toBe("owner");
   });
 
+  test("nobody quiets the warning about an odd sign-in without a password", async () => {
+    const isOdd = async (visitor: Visitor) => {
+      const { events } = await visitor.get<{ events: { isOdd?: boolean }[] }>("security");
+      return events.some((event) => event.isOdd);
+    };
+    const odile = await as("owner", "203.0.113.59");
+    expect(await odile.get("endOtherSessions", { oddEvent: "e4" })).toEqual({ signedOut: 2 });
+    expect(await isOdd(odile)).toBe(true);
+    const next = { current: password, password: "nine loose floorboards", signOutOthers: true };
+    await odile.get("changePassword", next);
+    expect(await isOdd(odile)).toBe(false);
+  });
+
   test("asks who it is before something dangerous", async () => {
     const odile = await as("owner");
     const dangerous = [
