@@ -18,7 +18,7 @@ test("forgets one thing from the keyboard, goes on to the next, and asks before 
   await expect(page.getByText(sample).first()).toBeVisible();
   await page.getByRole("button", { name: "Forget all 3" }).click();
   await page
-    .getByRole("alertdialog", { name: "Forget all 3 things?" })
+    .getByRole("dialog", { name: "Forget all 3 things?" })
     .getByRole("button", { name: "Forget all 3" })
     .click();
   await expect(page.getByText("It remembers nothing about you.")).toBeVisible();
