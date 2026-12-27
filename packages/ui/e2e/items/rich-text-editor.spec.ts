@@ -282,6 +282,23 @@ test("two editors on a page each keep their own caret", everywhere, async ({ pag
   await expect(value(page).last()).toHaveText("<p>Mine<strong>!</strong></p>");
 });
 
+test("a script may move the focus from one editor to another", everywhere, async ({ page }) => {
+  await open(page, "Two");
+  const copy = page.getByRole("textbox", { name: "Copy" });
+  await copy.click();
+  await page.keyboard.type("Mine");
+  await putCaret(page, "Spade", 2);
+  // All in one go, as a form does that looks for its first field with a mistake.
+  await page.evaluate(() => {
+    const [one, other] = document.querySelectorAll<HTMLElement>("[contenteditable=true]");
+    for (const editor of [other, one, other, one, other]) editor?.focus();
+  });
+  await expect(copy).toBeFocused();
+  await page.keyboard.type("!");
+  await expect(value(page).last()).toHaveText("<p>Mine!</p>");
+  await expect(value(page).first()).toContainText("Spade");
+});
+
 test("a picture stays through Undo and Redo", async ({ page }) => {
   await open(page, "Pictures");
   await textIn(page).click();

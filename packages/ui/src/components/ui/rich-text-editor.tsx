@@ -892,6 +892,10 @@ function listenForKeys(
       () => {
         letGo();
         pressed = false;
+        // A caret that isn't written yet stays unwritten: writing it would take the focus back, from another
+        // editor that does the same, for ever.
+        const selection = $getSelection();
+        if (selection) selection.dirty = false;
         return false;
       },
       COMMAND_PRIORITY_LOW,
