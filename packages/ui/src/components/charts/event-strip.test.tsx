@@ -334,8 +334,12 @@ describe("EventStrip", () => {
   });
 
   it("says the day once where a stretch lies in one, on a line of several", () => {
-    render(one([at("10:00"), "2026-05-06T10:00Z"]));
+    const { rerender } = render(one([at("10:00"), "2026-05-06T10:00Z"]));
     expect(first()).toBe("A, 1 event between May 4, 2026, 10:00 AM and 12:00 PM");
+    rerender(one([at("10:00"), "2027-05-04"]));
+    key("Home");
+    expect(says()).toBe("A, 1 event between May 2026 and June 2026");
+    expect(ticks()).toEqual(["May 42026", "Nov 2", "May 42027"]);
   });
 
   it("writes how many there are in the language of the reader", () => {
