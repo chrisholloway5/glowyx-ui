@@ -11,7 +11,8 @@ const ownProps: PropDocs<DoubleEntryWarningOwnProps> = {
   },
   find: {
     type: "({ signal }) => Promise<readonly DoubleEntry[]>",
-    description: "Looks for them, in place of matches. A late answer is dropped.",
+    description:
+      "Looks for them, in place of matches. A late answer is dropped, and one that fails shows nothing.",
   },
   watch: {
     type: "string | number | null",
@@ -54,7 +55,7 @@ const word = (description: string, value: string) => ({
 const labelRows: PropDocs<DoubleEntryWarningLabels> = {
   region: word("Names the region.", "Possible duplicates"),
   title: word("The heading.", "This may be here already"),
-  sure: word("The heading when one is sure.", "This is here already"),
+  sure: word("The heading when one is sure, read out too.", "This is here already"),
   more: {
     type: "(count: string) => string",
     default: "and 4 more",

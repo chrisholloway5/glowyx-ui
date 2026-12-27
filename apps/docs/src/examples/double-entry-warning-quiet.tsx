@@ -16,7 +16,7 @@ export default function DoubleEntryWarningQuiet() {
       <DoubleEntryWarning
         matches={matches}
         dismissed={dismissed}
-        onDismiss={setDismissed}
+        onDismiss={(ids) => setDismissed((last) => [...last, ...ids])}
         locale="en-US"
       />
       {dismissed.length > 0 && <Button onClick={() => setDismissed([])}>Show them again</Button>}

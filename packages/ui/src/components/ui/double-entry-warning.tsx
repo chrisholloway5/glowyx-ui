@@ -46,14 +46,14 @@ export interface DoubleEntryWarningLabels {
   more: (count: string) => string;
   /** Default "It is a new one". */
   dismiss: string;
-  /** Said once for a set of matches. Default "2 entries look like this one". */
+  /** Said once for a set of matches of which none is `sure`. Default "2 entries look like this one". */
   found: (count: number, text: string) => string;
 }
 
 export interface DoubleEntryWarningOwnProps {
   /** The entries that look like the one being typed, when your app holds them. */
   matches?: readonly DoubleEntry[] | undefined;
-  /** Looks for them, in place of `matches`. */
+  /** Looks for them, in place of `matches`. When it fails, nothing is shown. */
   find?: ((context: { signal: AbortSignal }) => Promise<readonly DoubleEntry[]>) | undefined;
   /** A text or number that starts `find` again, after `delay`. With `""` or `null` nothing is sought. */
   watch?: string | number | null | undefined;
@@ -148,29 +148,30 @@ export const DoubleEntryWarning = forwardRef<HTMLDivElement, DoubleEntryWarningP
       name: "dismissed",
     });
 
-    const seek = useStableCallback((signal: AbortSignal) => find?.({ signal }));
+    const seek = useStableCallback((signal: AbortSignal) => find?.({ signal }) ?? []);
     const seeks = find !== undefined && matches === undefined;
-    const first = useRef(true);
+    /** What is there from the start is looked for at once, and what is typed after a pause. */
+    const wait = useRef(0);
     useEffect(() => {
       if (!seeks) return;
+      const pause = wait.current;
+      wait.current = delay;
       if (watch === null || watch === "") {
         // eslint-disable-next-line -- an emptied field empties the list
         setFound([]);
         return;
       }
       const controller = new AbortController();
-      const timer = setTimeout(
-        () => {
-          first.current = false;
-          seek(controller.signal)?.then(
-            (entries) => {
-              if (!controller.signal.aborted) setFound(entries);
-            },
-            () => {},
-          );
-        },
-        first.current ? 0 : delay,
-      );
+      const { signal } = controller;
+      const show = (entries: readonly DoubleEntry[]) => {
+        if (!signal.aborted) setFound(entries);
+      };
+      const timer = setTimeout(() => {
+        // Those of the text before are none of this one, also when nobody knows any.
+        new Promise<readonly DoubleEntry[]>((done) => done(seek(signal))).then(show, () =>
+          show([]),
+        );
+      }, pause);
       return () => {
         clearTimeout(timer);
         controller.abort();
@@ -183,6 +184,8 @@ export const DoubleEntryWarning = forwardRef<HTMLDivElement, DoubleEntryWarningP
     const locale = useFormatLocale(givenLocale);
     const count = new Intl.NumberFormat(locale);
 
+    const listFormat = new Intl.ListFormat(locale, { type: "unit" });
+
     const set = entries
       .map(({ id }) => id)
       .sort()
@@ -190,9 +193,10 @@ export const DoubleEntryWarning = forwardRef<HTMLDivElement, DoubleEntryWarningP
     const { announce, region } = useAnnounce({ delay: 100 });
     const said = useRef(new Set<string>());
     useEffect(() => {
-      if (!set || said.current.has(set)) return;
-      said.current.add(set);
-      announce(say.found(entries.length, count.format(entries.length)));
+      const key = `${sure}\n${set}`;
+      if (!set || said.current.has(key)) return;
+      said.current.add(key);
+      announce(sure ? say.sure : say.found(entries.length, count.format(entries.length)));
     });
 
     // The room that was taken last, held for a moment once there is nothing to show.
@@ -221,18 +225,16 @@ export const DoubleEntryWarning = forwardRef<HTMLDivElement, DoubleEntryWarningP
     const field = () => {
       const element = place.current;
       if (!element) return null;
-      const scope = element.closest("form, [role=dialog]") ?? element.ownerDocument.body;
-      const before = tabbableIn(scope).filter(
-        (stop) =>
-          !element.contains(stop) &&
-          element.compareDocumentPosition(stop) & Node.DOCUMENT_POSITION_PRECEDING,
+      const scope = element.closest("form, [role$=dialog]") ?? element.ownerDocument.body;
+      const stops = tabbableIn(scope).filter((stop) => !element.contains(stop));
+      const before = stops.filter(
+        (stop) => element.compareDocumentPosition(stop) & Node.DOCUMENT_POSITION_PRECEDING,
       );
-      return before[before.length - 1];
+      return before[before.length - 1] ?? stops[0];
     };
 
     function dismiss() {
       const ids = entries.map(({ id }) => id);
-      field()?.focus();
       setDismissed([...dismissed, ...ids]);
       onDismiss?.(ids);
     }
@@ -246,6 +248,8 @@ export const DoubleEntryWarning = forwardRef<HTMLDivElement, DoubleEntryWarningP
               <Callout
                 ref={ref}
                 tone={sure ? "warning" : "info"}
+                // The title says it, in words that can be changed.
+                toneLabel={null}
                 size={size}
                 className={cn("wrap-break-word w-full min-w-0", className as string)}
                 role="region"
@@ -256,7 +260,7 @@ export const DoubleEntryWarning = forwardRef<HTMLDivElement, DoubleEntryWarningP
               >
                 <CalloutTitle>{sure ? say.sure : say.title}</CalloutTitle>
                 <CalloutContent className="flex min-w-0 flex-col gap-2">
-                  <ItemList size="sm" aria-label={say.region}>
+                  <ItemList size="sm" className="-mx-3 w-auto" aria-label={say.region}>
                     {shown.map((entry) => (
                       <Item
                         key={entry.id}
@@ -269,8 +273,8 @@ export const DoubleEntryWarning = forwardRef<HTMLDivElement, DoubleEntryWarningP
                           </ItemTitle>
                           <ItemDescription lines={3} className="line-clamp-none" render={<div />}>
                             {entry.detail != null && <div>{entry.detail}</div>}
-                            <div data-slot="double-entry-warning-alike">
-                              {entry.alike.join(", ")}
+                            <div data-slot="double-entry-warning-alike" suppressHydrationWarning>
+                              {listFormat.format(entry.alike)}
                             </div>
                           </ItemDescription>
                         </ItemContent>

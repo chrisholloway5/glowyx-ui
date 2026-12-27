@@ -1,4 +1,5 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
+import { userEvent } from "@testing-library/user-event";
 import { createRef } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
@@ -45,7 +46,7 @@ describe("DoubleEntryWarning", () => {
     expect(screen.getByText("This is here already")).toBeInTheDocument();
   });
 
-  it("keeps dismissed ones away and brings back for a new one", () => {
+  it("keeps dismissed ones away and brings back for a new one", async () => {
     const onDismiss = vi.fn();
     const form = (matches: DoubleEntry[]) => (
       <form>
@@ -54,7 +55,7 @@ describe("DoubleEntryWarning", () => {
       </form>
     );
     const { rerender } = render(form([ana]));
-    fireEvent.click(screen.getByRole("button", { name: "It is a new one" }));
+    await userEvent.click(screen.getByRole("button", { name: "It is a new one" }));
     expect(onDismiss).toHaveBeenCalledWith(["1"]);
     expect(screen.getByRole("textbox")).toHaveFocus();
     expect(screen.queryByRole("region")).toBeNull();
@@ -63,6 +64,61 @@ describe("DoubleEntryWarning", () => {
     rerender(form([ana, ben]));
     expect(screen.getByRole("region")).toHaveTextContent("Ben Okoro");
     expect(screen.getByRole("region")).not.toHaveTextContent("Ana Silva");
+  });
+
+  it("leaves the focus where it is when the page keeps the notice", async () => {
+    render(
+      <>
+        <input aria-label="Phone" />
+        {view({ dismissed: [] })}
+      </>,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "It is a new one" }));
+    expect(screen.getByRole("button", { name: "It is a new one" })).toHaveFocus();
+  });
+
+  it("goes to what comes after it when nothing stands before", async () => {
+    render(
+      <form>
+        {view({})}
+        <button type="submit">Save</button>
+      </form>,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "It is a new one" }));
+    expect(screen.getByRole("button", { name: "Save" })).toHaveFocus();
+  });
+
+  it("goes back to the field when the entry with the focus goes and others stay", () => {
+    const linked = { ...ben, href: "/b" };
+    const form = (matches: DoubleEntry[]) => (
+      <form>
+        <input aria-label="Phone" />
+        {view({ matches })}
+      </form>
+    );
+    const { rerender } = render(form([ana, linked]));
+    screen.getByRole("link", { name: "Ben Okoro" }).focus();
+    rerender(form([ana]));
+    expect(screen.getByRole("textbox")).toHaveFocus();
+  });
+
+  it("opens an entry, with a link or without", async () => {
+    const onOpen = vi.fn((_: DoubleEntry, event: { preventDefault: () => void }) =>
+      event.preventDefault(),
+    );
+    render(view({ matches: [ana, ben], onOpen }));
+    await userEvent.click(screen.getByRole("link", { name: "Ana Silva" }));
+    await userEvent.click(screen.getByRole("button", { name: "Ben Okoro" }));
+    expect(onOpen.mock.calls.map(([entry]) => entry)).toEqual([ana, ben]);
+  });
+
+  it("writes what is alike as a list of the reader's language, and no word that can't be changed", () => {
+    const alike = ["A", "B"];
+    const { rerender } = render(view({ matches: [{ ...ana, alike }] }));
+    expect(screen.getByText("A, B")).toBeInTheDocument();
+    const labels = { sure: "Schon da", region: "Doppelt", dismiss: "Neu" };
+    rerender(view({ matches: [{ ...ana, alike, sure: true }], locale: "ar", labels }));
+    expect(screen.getByRole("region")).toHaveTextContent(/^Schon daAna SilvaA،? و?BNeu$/);
   });
 
   describe("with a clock", () => {
@@ -82,6 +138,58 @@ describe("DoubleEntryWarning", () => {
       await act(async () => answers[1]?.([ben]));
       await act(async () => answers[0]?.([ana]));
       expect(screen.getByRole("region")).toHaveTextContent("Ben Okoro");
+    });
+
+    it("waits with the first letter too, and looks at once for what is there from the start", async () => {
+      const find = vi.fn(async () => []);
+      const { rerender } = render(<DoubleEntryWarning find={find} watch="" />);
+      rerender(<DoubleEntryWarning find={find} watch="a" />);
+      await passTime(399);
+      expect(find).not.toHaveBeenCalled();
+      await passTime(1);
+      expect(find).toHaveBeenCalledTimes(1);
+      render(<DoubleEntryWarning find={find} watch="Ana" />);
+      await passTime(1);
+      expect(find).toHaveBeenCalledTimes(2);
+    });
+
+    it.each(["rejects", "throws"])("shows nothing of the text before when find %s", async (how) => {
+      let find = async (): Promise<DoubleEntry[]> => [ana];
+      const at = (watch: string) => <DoubleEntryWarning find={() => find()} watch={watch} />;
+      const { rerender } = render(at("a"));
+      await passTime(1);
+      expect(screen.getByRole("region")).toHaveTextContent("Ana Silva");
+      find = () => {
+        if (how === "throws") throw new Error("x");
+        return Promise.reject(new Error("x"));
+      };
+      rerender(at("ab"));
+      await passTime(400);
+      expect(screen.queryByRole("region")).toBeNull();
+    });
+
+    it("shows nothing once the field is empty, also when an answer is on its way", async () => {
+      let answer: (entries: DoubleEntry[]) => void = () => {};
+      const find = () => new Promise<DoubleEntry[]>((done) => (answer = done));
+      const { rerender } = render(<DoubleEntryWarning find={find} watch="a" />);
+      await passTime(1);
+      await act(async () => answer([ana]));
+      expect(screen.getByRole("region")).toBeInTheDocument();
+      rerender(<DoubleEntryWarning find={find} watch="ab" />);
+      await passTime(400);
+      rerender(<DoubleEntryWarning find={find} watch="" />);
+      expect(screen.queryByRole("region")).toBeNull();
+      await act(async () => answer([ana]));
+      expect(screen.queryByRole("region")).toBeNull();
+    });
+
+    it("says that it surely is here, also when that comes later", async () => {
+      const { rerender } = render(view({}));
+      await passTime(200);
+      expect(said()).toBe("1 entry looks like this one");
+      rerender(view({ matches: [{ ...ana, sure: true }] }));
+      await passTime(200);
+      expect(said()).toBe("This is here already");
     });
 
     it("announces a set once", async () => {
