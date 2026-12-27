@@ -329,9 +329,19 @@ figcaption {
 [dir="rtl"] .somebody {
   --way: -1;
 }
+/* Below this the edge of the page would cut them. */
+@container (width < 88rem) {
+  .somebody-beside {
+    display: none;
+  }
+}
 .flight[data-side="start"] .somebody {
   inset-inline: calc(var(--side) + var(--at) * var(--cm)) auto;
   transform: translateX(calc(-50% * var(--way, 1))) scaleX(var(--turned, 1));
+}
+
+footer li {
+  text-wrap: balance;
 }
 
 body {
@@ -418,9 +428,11 @@ body {
 
 /* Everybody on a step as wide as they are, and the title in the air above those who stand low. */
 .people-stair {
-  --rise: calc(17 * var(--cm));
   position: relative;
   overflow: clip;
+}
+.people-stair > * {
+  --rise: calc(17 * var(--cm));
 }
 .people-stair-title {
   padding: clamp(1rem, 5vw, 4rem) var(--side) 1.5rem;
@@ -455,6 +467,9 @@ body {
 .people-stair-steps > div:last-child::after {
   width: calc(100% + var(--side));
 }
+.people-stair-steps > div:only-child::after {
+  width: calc(100% + 2 * var(--side));
+}
 /* Wider than their step on a phone: the last one leans inwards, so that the edge of the page cuts nobody. */
 @media (max-width: 47.999rem) {
   .people-stair-steps > div:last-child {
@@ -462,17 +477,23 @@ body {
   }
 }
 .people-stair-steps p {
+  display: none;
   grid-row: 2;
   grid-column: 1;
   z-index: 1;
   align-self: start;
   justify-self: stretch;
   padding: 0.75rem 0.5rem 0 0;
+  background: var(--lime);
   font-family: var(--font-heading);
 }
-@media (min-width: 64rem) {
-  .people-stair {
+/* As soon as there is room for the names, measured by the size of the letters. */
+@container (width >= 60rem) {
+  .people-stair > * {
     --rise: calc(34 * var(--cm));
+  }
+  .people-stair-steps p {
+    display: block;
   }
   .people-stair-steps > div::after {
     height: calc(var(--at) * var(--rise) + 7rem);

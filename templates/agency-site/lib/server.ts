@@ -23,6 +23,9 @@ import { server, timeZone } from "@/content/office";
  *        413  the files are too large
  *        422  as above
  *
+ * A server at another address than the site has to allow it ("access-control-allow-origin"), also when the browser asks
+ * first with OPTIONS.
+ *
  * Any other answer, and none, counts as "nobody knows": the page then offers to send it again, with the same `id`. So
  * answer an id that you know as you did the first time. Check everything on your server once more: the times, the last
  * day of a job, how large a file is and what it really is. Whoever sends something need not have used this page.

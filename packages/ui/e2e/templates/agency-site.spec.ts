@@ -170,15 +170,20 @@ test.describe("the first page", () => {
   });
 });
 
-test("the kinds of work stand in the address, and Back undoes them", async ({ page }) => {
+test("the kinds of work stand in the address, and a page that is loaded again keeps them", async ({
+  page,
+}) => {
   await open(page, "/work/");
   const shown = page.locator("main h3");
   await expect(shown).toHaveText(projects.map(({ facts }) => facts.text("name")));
   await page.getByRole("radio", { name: "Homes" }).check();
   await expect(page).toHaveURL(/\?kind=Homes$/);
   await expect(shown).toHaveCount(2);
-  await page.goBack();
+  await page.reload();
+  await expect(shown).toHaveCount(2);
+  await page.getByRole("radio", { name: "All" }).check();
   await expect(shown).toHaveCount(projects.length);
+  await expect(page).toHaveURL(/\/work\/$/);
 });
 
 test.describe("the page of a project", () => {

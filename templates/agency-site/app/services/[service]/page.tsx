@@ -1,3 +1,4 @@
+import { cn } from "cn";
 import {
   buttonVariants,
   Container,
@@ -20,12 +21,13 @@ import { board } from "@/content/board";
 import { url } from "@/content/office";
 import { pageOfService, pages, talkAbout } from "@/content/site";
 import { currency, locale, words } from "@/content/words";
+import { addressesOf } from "@/lib/addresses";
 import { metadataOf } from "@/lib/metadata";
 import { allServices, type Service } from "@/lib/services";
 import { breadcrumbSchema, StructuredData } from "@/lib/structured-data";
 
 export const dynamicParams = false;
-export const generateStaticParams = () => allServices().map(({ id }) => ({ service: id }));
+export const generateStaticParams = () => addressesOf("service", allServices());
 
 interface Props {
   params: Promise<{ service: string }>;
@@ -86,15 +88,17 @@ export default async function OneService(props: Props) {
                 ))}
               </div>
             )}
-            <div className="flex min-w-0 items-start gap-4">
-              <div className="aspect-4/5 w-20 shrink-0 overflow-hidden *:size-full *:object-cover">
+            <div className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] content-start gap-x-4">
+              <dt className={cn(term, "col-start-2")}>{words.service.ask}</dt>
+              <dd className="col-start-2">{ask.name}</dd>
+              <dd className="col-start-2 text-muted-foreground">{ask.role}</dd>
+              {/* It stands beside all three, and has nothing to say to whoever hears the page. */}
+              <dd
+                aria-hidden="true"
+                className="col-start-1 row-span-4 row-start-1 aspect-4/5 w-20 overflow-hidden *:size-full *:object-cover"
+              >
                 <Face person={ask} />
-              </div>
-              <div className="min-w-0">
-                <dt className={term}>{words.service.ask}</dt>
-                <dd>{ask.name}</dd>
-                <dd className="text-muted-foreground">{ask.role}</dd>
-              </div>
+              </dd>
             </div>
           </dl>
           <a

@@ -1,4 +1,3 @@
-import { cn } from "cn";
 import type { CSSProperties, ReactNode } from "react";
 import type { Person } from "@/lib/people";
 import { pictureOf } from "@/lib/pictures";
@@ -36,7 +35,7 @@ export function PeopleStair({
                 className="h-auto max-w-none"
                 style={{ width: `calc(${width / PER_CM} * var(--cm))` }}
               />
-              <p className={cn("max-lg:hidden", "wrap-anywhere text-sm/5")}>
+              <p className="wrap-anywhere text-sm/5">
                 <strong className="block font-semibold">{firstName}</strong>
                 {role}
               </p>

@@ -7,6 +7,7 @@ import { Words } from "@/components/text";
 import { email, isSample, phone, url } from "@/content/office";
 import { pageOfProject, pages, talkAbout } from "@/content/site";
 import { currency, locale, words } from "@/content/words";
+import { addressesOf } from "@/lib/addresses";
 import { chaptersOf } from "@/lib/chapters";
 import { metadataOf } from "@/lib/metadata";
 import { allProjects, projectsAfter } from "@/lib/projects";
@@ -14,7 +15,7 @@ import { allServices } from "@/lib/services";
 import { breadcrumbSchema, StructuredData } from "@/lib/structured-data";
 
 export const dynamicParams = false;
-export const generateStaticParams = () => allProjects().map(({ id }) => ({ project: id }));
+export const generateStaticParams = () => addressesOf("project", allProjects());
 
 interface Props {
   params: Promise<{ project: string }>;

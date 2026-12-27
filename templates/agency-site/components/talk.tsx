@@ -2,7 +2,7 @@
 
 import { Button, Link } from "glowyx-ui";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { Suspense } from "react";
+import { Suspense, useState } from "react";
 import { labels as ours } from "@/components/contact-booking/contact-booking-data";
 import {
   type Booking,
@@ -42,8 +42,14 @@ function Asked(props: TalkProps) {
 function Form({ about: _, along, ...props }: TalkProps & { along: readonly string[] }) {
   const router = useRouter();
   const path = usePathname();
-  const send = (booking: Booking, details: { signal: AbortSignal }) =>
-    book({ ...booking, message: [...along, booking.message].filter(Boolean).join("\n") }, details);
+  const [isBooked, setIsBooked] = useState(false);
+  async function send(booking: Booking, details: { signal: AbortSignal }) {
+    const message = [...along, booking.message].filter(Boolean).join("\n");
+    const answer = await book({ ...booking, message }, details);
+    if (!answer) setIsBooked(true);
+    else setIsBooked(!answer.taken && !answer.errors && answer.message === undefined);
+    return answer;
+  }
   return (
     <>
       {along.length > 0 && (
@@ -51,13 +57,15 @@ function Form({ about: _, along, ...props }: TalkProps & { along: readonly strin
           <p className="min-w-0 flex-1 basis-60 text-pretty">
             {words.along} <strong>{along.join(". ")}</strong>
           </p>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => router.replace(path, { scroll: false })}
-          >
-            {words.leaveOut}
-          </Button>
+          {!isBooked && (
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => router.replace(path, { scroll: false })}
+            >
+              {words.leaveOut}
+            </Button>
+          )}
         </div>
       )}
       <ContactBookingForm {...props} getTimes={freeTimes} book={send} labels={labels} />

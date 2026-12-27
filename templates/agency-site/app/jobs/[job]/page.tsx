@@ -9,12 +9,13 @@ import { application } from "@/content/forms";
 import { address, email, isSample, phone, timeZone, url } from "@/content/office";
 import { jobsHref, pageOfJob, site } from "@/content/site";
 import { currency, locale, words } from "@/content/words";
+import { addressesOf } from "@/lib/addresses";
 import { allJobs } from "@/lib/jobs";
 import { metadataOf } from "@/lib/metadata";
 import type { Person } from "@/lib/people";
 
 export const dynamicParams = false;
-export const generateStaticParams = () => allJobs().map(({ id }) => ({ job: id }));
+export const generateStaticParams = () => addressesOf("job", allJobs());
 
 interface Props {
   params: Promise<{ job: string }>;

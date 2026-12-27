@@ -13,10 +13,12 @@ export interface SomebodyProps {
   up?: number;
   /** They look the other way. */
   turned?: boolean;
+  /** They stand beside the steps, where a narrow page has no room for them. */
+  isBeside?: boolean;
 }
 
 /** One of the figures of card, as large as people are at a pixel to the centimetre. An ornament: nobody has to see it. */
-export function Somebody({ cut, at = 0, up = 0, turned = false }: SomebodyProps) {
+export function Somebody({ cut, at = 0, up = 0, turned = false, isBeside = false }: SomebodyProps) {
   const { src, width, height } = pictureOf(cut);
   return (
     // biome-ignore lint/performance/noImgElement: a site of files has no server that makes others from it
@@ -27,7 +29,7 @@ export function Somebody({ cut, at = 0, up = 0, turned = false }: SomebodyProps)
       height={height}
       loading="lazy"
       decoding="async"
-      className="somebody"
+      className={isBeside ? "somebody somebody-beside" : "somebody"}
       style={
         {
           "--wide": width / PER_CM,

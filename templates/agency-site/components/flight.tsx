@@ -12,7 +12,8 @@ export interface FlightProps {
   side?: "start" | "end";
   /**
    * Who is on it: a picture of theirs, and on which step they are, counted from the foot. Below 0 they are on the
-   * ground, so many steps away from it, and above the last step up where it begins. A person is as high as ten steps.
+   * ground, so many steps away from it, but only where the page is wide enough for them. Above the last step they are
+   * up where it begins. A person is as high as ten steps.
    */
   who?: readonly Walker[];
 }
@@ -59,7 +60,7 @@ export function Flight({ from, to, steps = 9, side = "end", who = [] }: FlightPr
           viewBox={`0 0 ${steps * 29} ${steps * 17}`}
           preserveAspectRatio="none"
           aria-hidden="true"
-          className={side === "end" ? "rtl:-scale-x-100" : "ltr:-scale-x-100"}
+          className={side === "end" ? "rtl:-scale-x-100" : "-scale-x-100 rtl:scale-x-100"}
         >
           <path d={`${path}H0z`} />
         </svg>
@@ -74,6 +75,7 @@ export function Flight({ from, to, steps = 9, side = "end", who = [] }: FlightPr
             at={(on - (walks || on < 0 ? 0 : 0.5)) * 29}
             up={upOf(each)}
             turned={turned !== (side === "start")}
+            isBeside={on < 0}
           />
         );
       })}
