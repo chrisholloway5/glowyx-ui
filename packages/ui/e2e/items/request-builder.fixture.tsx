@@ -42,7 +42,7 @@ export function Whole() {
 
 /** Sends with the browser's own fetch, which refuses both of them and says why in words of its own. */
 export function Refused() {
-  const variables = { password: { value: "hush-4", secret: true } };
+  const variables = { password: { value: "hush-4", secret: true } } as const;
   const send = async ({ method, url, headers }: ReadyRequest) => {
     await fetch(url, { method, headers });
   };
