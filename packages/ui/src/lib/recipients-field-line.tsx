@@ -153,7 +153,7 @@ export const RecipientsLineField = forwardRef<RecipientsLineHandle, RecipientsLi
     };
 
     const shown = focused || menu ? list.length : Math.min(list.length, FOLD);
-    const chosen = menu === undefined ? undefined : list[menu.at];
+    const chosen = menu === undefined || !canChange ? undefined : list[menu.at];
 
     return (
       <div

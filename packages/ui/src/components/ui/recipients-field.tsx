@@ -228,7 +228,6 @@ export const RecipientsField = forwardRef<HTMLDivElement, RecipientsFieldProps>(
     };
 
     const onAdd = (line: RecipientsLine, from: string | Recipient, pasted: boolean) => {
-      if (!canChange) return;
       const given = typeof from === "string" ? parseRecipients(from) : [from];
       const room = max === undefined ? Number.POSITIVE_INFINITY : max - total();
       const result = put(value, line, value[line].length, given, room);
@@ -240,8 +239,8 @@ export const RecipientsField = forwardRef<HTMLDivElement, RecipientsFieldProps>(
       [line]: value[line].filter((_, i) => i !== at),
     });
     const onRemove = (line: RecipientsLine, at: number, fromMenu = false) => {
-      const one = value[line][at];
-      if (!canChange || !one) return;
+      // Whoever calls these has found the chip, and offers nothing while it can't change.
+      const one = value[line][at] as Recipient;
       const near = value[line][at + 1] ?? value[line][at - 1];
       const hadFocus = root.current
         ?.querySelector(`[data-line=${line}] [data-slot=recipients-field-frame]`)
@@ -253,15 +252,16 @@ export const RecipientsField = forwardRef<HTMLDivElement, RecipientsFieldProps>(
       announce(words.removed(nameOf(one)));
     };
     const onEdit = (line: RecipientsLine, at: number) => {
-      const one = value[line][at];
+      const one = value[line][at] as Recipient;
       // A group has no text of its own to put right.
-      if (!canChange || !one || one.members) return;
+      if (one.members) return;
       change(without(line, at), "remove");
       boxes.current[line]?.write(writeRecipient(one));
     };
     const onMove = (from: RecipientsLine, address: string, to: RecipientsLine) => {
       const one = value[from].find((other) => other.address === address);
-      if (!canChange || !one || from === to) return;
+      // A chip can be dropped on its own line, or come from another field.
+      if (!one || from === to) return;
       if (to === "cc") setOwnCc(true);
       if (to === "bcc") setOwnBcc(true);
       goTo.current = { line: to, address };
@@ -276,10 +276,10 @@ export const RecipientsField = forwardRef<HTMLDivElement, RecipientsFieldProps>(
       announce(words.moved(nameOf(one), words[to]));
     };
     const onExpand = (line: RecipientsLine, at: number) => {
-      const group = value[line][at];
-      if (!canChange || !group?.members) return;
+      // The group makes room for one more than there is.
       const room = max === undefined ? Number.POSITIVE_INFINITY : max - total() + 1;
-      const result = put(without(line, at), line, at, group.members, room);
+      const members = (value[line][at] as Recipient).members ?? [];
+      const result = put(without(line, at), line, at, members, room);
       goTo.current = { line, address: result.added[0]?.address };
       change(result.next, "expand");
       said(result);

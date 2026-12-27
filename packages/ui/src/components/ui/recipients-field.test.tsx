@@ -107,6 +107,157 @@ describe("RecipientsField", () => {
     expect(chips()).toEqual(["ana@example.com", "ben@example.com"]);
   });
 
+  it("offers no change while disabled or read only", () => {
+    for (const fixed of [{ disabled: true }, { readOnly: true }]) {
+      const { unmount } = render(<RecipientsField defaultValue={{ to: [ana] }} {...fixed} />);
+      expect(screen.queryByRole("button", { name: /^Remove|^Copy$/ })).toBeNull();
+      chip(/^Ana Silva/).focus();
+      fireEvent.keyDown(chip(/^Ana Silva/), { key: "Delete" });
+      fireEvent.keyDown(chip(/^Ana Silva/), { key: "F2" });
+      expect(chips()).toEqual(["ana@example.com"]);
+      expect(screen.queryByRole("menu")).toBeNull();
+      unmount();
+    }
+  });
+
+  it("closes a chip's menu when the field can't change any more", async () => {
+    const tree = (readOnly: boolean) => (
+      <RecipientsField defaultValue={{ to: [ana] }} readOnly={readOnly} />
+    );
+    const { rerender } = render(tree(false));
+    chip(/^Ana Silva/).focus();
+    await userEvent.keyboard("{F2}");
+    await screen.findByRole("menu");
+    rerender(tree(true));
+    await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
+  });
+
+  it("flashes the one who is there already, and stops again", () => {
+    vi.useFakeTimers();
+    const { unmount } = render(<RecipientsField defaultValue={{ to: [ana] }} />);
+    fireEvent.change(box(), { target: { value: "ana@example.com" } });
+    fireEvent.keyDown(box(), { key: "Enter" });
+    expect(document.querySelectorAll("[data-flashing]")).toHaveLength(1);
+    act(() => vi.advanceTimersByTime(899));
+    expect(document.querySelectorAll("[data-flashing]")).toHaveLength(1);
+    act(() => vi.advanceTimersByTime(1));
+    expect(document.querySelectorAll("[data-flashing]")).toHaveLength(0);
+    unmount();
+    vi.useRealTimers();
+  });
+
+  it("says only what happened", async () => {
+    const onValueChange = vi.fn();
+    const said = () => document.querySelector("[aria-live]")?.textContent ?? "";
+    render(<RecipientsField max={2} defaultValue={{ to: [ana] }} onValueChange={onValueChange} />);
+    await userEvent.type(box(), "ana@example.com{Enter}");
+    await waitFor(() =>
+      expect(document.body).toHaveTextContent("ana@example.com is in To already"),
+    );
+    expect(onValueChange).not.toHaveBeenCalled();
+    expect(document.body).not.toHaveTextContent(/Added|at most/);
+    await userEvent.type(box(), "one@x.de{Enter}");
+    expect(onValueChange.mock.calls[0]?.[1]).toEqual({ reason: "add" });
+    await waitFor(() => expect(document.body).toHaveTextContent("Added 1 address"));
+    expect(document.body).not.toHaveTextContent(/at most|already|isn't/);
+    await userEvent.type(box(), "two@x.de{Enter}");
+    await waitFor(() => expect(document.body).toHaveTextContent(/at most/));
+    expect(said()).not.toMatch(/Added/);
+  });
+
+  it("counts a group as no wrong address", async () => {
+    render(<RecipientsField load={async () => ({ items: [{ ...design, address: "design" }] })} />);
+    await userEvent.type(box(), "des");
+    await userEvent.click(await screen.findByRole("option", { name: /Design/ }));
+    await waitFor(() => expect(document.body).toHaveTextContent("Added 1 address"));
+    expect(document.body).not.toHaveTextContent("isn't an address");
+  });
+
+  it("names a chip without a name by its address when it says that it went", async () => {
+    render(<RecipientsField defaultValue={{ to: [{ address: "solo@x.de" }] }} />);
+    chip(/^solo@x.de/).focus();
+    await userEvent.keyboard("{Delete}");
+    await waitFor(() => expect(document.body).toHaveTextContent("solo@x.de removed"));
+  });
+
+  it("goes to the chip before when the last one goes, and leaves a focus that is elsewhere", async () => {
+    render(
+      <>
+        <RecipientsField defaultValue={{ to: [ana, ben, cleo] }} />
+        <button type="button">Elsewhere</button>
+      </>,
+    );
+    chip(/^Cleo Marin/).focus();
+    await userEvent.keyboard("{Delete}");
+    await waitFor(() => expect(chip(/^Ben Okoro/)).toHaveFocus());
+    const elsewhere = screen.getByRole("button", { name: "Elsewhere" });
+    elsewhere.focus();
+    fireEvent.click(screen.getByRole("button", { name: "Remove Ana Silva", hidden: true }));
+    expect(chips()).toEqual(["ben@example.com"]);
+    expect(elsewhere).toHaveFocus();
+  });
+
+  it("leaves what is typed alone while a chip is pressed away", () => {
+    render(<RecipientsField defaultValue={{ to: [ana, ben] }} />);
+    box().focus();
+    fireEvent.click(screen.getByRole("button", { name: "Remove Ana Silva", hidden: true }));
+    expect(box()).toHaveFocus();
+  });
+
+  it("keeps a line that was moved to open when it is empty again", async () => {
+    render(<RecipientsField defaultValue={{ to: [ana, ben] }} />);
+    for (const [who, line, key] of [
+      [/^Ana Silva/, "Copy", "cc"],
+      [/^Ben Okoro/, "Hidden copy", "bcc"],
+    ] as const) {
+      chip(who).focus();
+      await userEvent.keyboard("{F2}");
+      await userEvent.click(await screen.findByRole("menuitem", { name: `Move to ${line}` }));
+      await waitFor(() => expect(chip(who)).toHaveFocus());
+      await userEvent.keyboard("{Delete}");
+      expect(chips(key)).toEqual([]);
+      expect(box(line)).toBeInTheDocument();
+    }
+  });
+
+  it("opens an empty line at its button and goes there", async () => {
+    render(<RecipientsField />);
+    await userEvent.click(screen.getByRole("button", { name: "Hidden copy" }));
+    expect(box("Hidden copy")).toHaveFocus();
+    expect(screen.queryByRole("combobox", { name: "Copy" })).toBeNull();
+  });
+
+  it("makes no change of a chip that is dropped on its own line", () => {
+    const onValueChange = vi.fn();
+    render(<RecipientsField defaultValue={{ to: [ana, ben] }} onValueChange={onValueChange} />);
+    const dataTransfer = { setData: vi.fn(), getData: () => "" };
+    const first = document.querySelector("[data-address]") as Element;
+    fireEvent.dragStart(first, { dataTransfer });
+    fireEvent.drop(document.querySelector("[data-slot=recipients-field-frame]") as Element, {
+      dataTransfer,
+    });
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+
+  it("can't take a group apart into its text", async () => {
+    const onValueChange = vi.fn();
+    render(<RecipientsField defaultValue={{ to: [design] }} onValueChange={onValueChange} />);
+    chip(/^Design/).focus();
+    await userEvent.keyboard("{Enter}");
+    expect(onValueChange).not.toHaveBeenCalled();
+    expect(box()).toHaveValue("");
+  });
+
+  it("takes a group apart within the most, and goes to the first of them", async () => {
+    render(<RecipientsField max={2} defaultValue={{ to: [design] }} />);
+    chip(/^Design/).focus();
+    await userEvent.keyboard("{F2}");
+    await userEvent.click(await screen.findByRole("menuitem", { name: "Take the group apart" }));
+    expect(chips()).toEqual(["ana@example.com", "ben@example.com"]);
+    await waitFor(() => expect(chip(/^Ana Silva/)).toHaveFocus());
+    await waitFor(() => expect(document.body).toHaveTextContent("Added 2 addresses"));
+  });
+
   it("moves a chip that is dropped on another line", () => {
     render(<RecipientsField defaultValue={{ to: [ana] }} defaultShowCc />);
     const data = new Map<string, string>();
