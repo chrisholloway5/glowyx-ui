@@ -509,7 +509,18 @@ test("words go from one editor to another", everywhere, async ({ page }) => {
   await open(page, "Drags");
   const copy = page.getByRole("textbox", { name: "Copy" });
   await drag(page, textIn(page).getByText("Second"), copy.getByText("Here"));
-  await expect(copy).toHaveText(/^(Second|line) ?Here$/);
+  await expect(copy).toHaveText(/^(Second|line) ?Here/);
+});
+
+// WebKit names the place before it, and the words come there.
+test("what is dropped on a divider comes after it", async ({ page }) => {
+  await open(page, "Drags");
+  const copy = page.getByRole("textbox", { name: "Copy" });
+  for (const i of [1, 0])
+    await drag(page, page.getByText("words").first(), copy.locator("hr").nth(i));
+  await expect(value(page).last()).toHaveText(
+    "<p>Here</p><hr><p><strong>words</strong>Below</p><p>End</p><hr><p><strong>words</strong></p>",
+  );
 });
 
 test("a picture can be cut and put elsewhere", async ({ page, context }) => {

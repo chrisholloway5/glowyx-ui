@@ -210,7 +210,7 @@ export const Drags = () => (
       Outside <b>words</b>
     </p>
     <Editor defaultValue="<p>First line here</p><p>Second line</p>" />
-    <Editor label="Copy" defaultValue="<p>Here</p>" />
+    <Editor label="Copy" defaultValue="<p>Here</p><hr><p>Below</p><p>End</p><hr>" />
   </>
 );
 

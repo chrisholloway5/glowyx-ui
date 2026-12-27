@@ -9,9 +9,11 @@ import {
   $createParagraphNode,
   $createTextNode,
   $findMatchingParent,
+  $getNearestNodeFromDOMNode,
   $getRoot,
   $getSelection,
   $insertNodes,
+  $isDecoratorNode,
   $isElementNode,
   $isParagraphNode,
   $isRangeSelection,
@@ -21,7 +23,7 @@ import { pastedAddress } from "./rich-text-format.js";
 import { plainText } from "./rich-text-letters.js";
 import { $readHtml, isInlineHtml, type ReadOptions } from "./rich-text-read.js";
 
-/** Puts the caret where something was dropped, or at the end where there is no text at that point. */
+/** Puts the caret where something was dropped: behind an object, or at the end where nothing is. */
 export function $selectPoint({ clientX, clientY }: DragEvent): void {
   const selection = $getRoot().selectEnd();
   // Firefox has the first alone, Safari until version 26 the second.
@@ -34,7 +36,10 @@ export function $selectPoint({ clientX, clientY }: DragEvent): void {
         endOffset: at.offset,
       })
     : document.caretRangeFromPoint?.(clientX, clientY);
-  if (range) selection.applyDOMRange(range);
+  if (!range) return;
+  const object = $getNearestNodeFromDOMNode(range.startContainer);
+  if ($isDecoratorNode(object)) object.selectNext(0, 0);
+  else selection.applyDOMRange(range);
 }
 
 /** Puts it in at the caret. `false` for a picture that may not come along, and nothing beside it. */
