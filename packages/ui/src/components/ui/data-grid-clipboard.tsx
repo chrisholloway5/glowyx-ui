@@ -276,6 +276,8 @@ export function useGridClipboard<Row>(
         if (!canFill || !(ctrlKey || metaKey) || altKey || shiftKey) return;
         const letter = key.toLowerCase();
         if (letter !== "d" && letter !== "r") return;
+        // Nothing can be filled in a sheet to read, and the keys stay the browser's.
+        if (event.currentTarget.getAttribute("aria-readonly") === "true") return;
         // In place of a bookmark, and of loading the page again.
         event.preventDefault();
         fill(letter === "d" ? "down" : "end");

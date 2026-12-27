@@ -463,6 +463,16 @@ describe("filling", () => {
     expect(rowsNow[1]?.due).toBeNull();
   });
 
+  it("leaves Ctrl and D or R to the browser in a sheet to read", () => {
+    const { rerender } = render(<Sheet readOnly />);
+    mark(["b", "price"]);
+    const isLeft = (key: string) =>
+      fireEvent.keyDown(document.activeElement as Element, { key, ctrlKey: true });
+    expect([isLeft("r"), isLeft("d")]).toEqual([true, true]);
+    rerender(<Sheet />);
+    expect([isLeft("r"), isLeft("d")]).toEqual([false, false]);
+  });
+
   it("writes a value of one kind of column into another as a text that is read there", async () => {
     const user = userEvent.setup();
     render(<Sheet locale="de-DE" />);
