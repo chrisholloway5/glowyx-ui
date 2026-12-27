@@ -37,7 +37,12 @@ export default defineConfig({
             ],
           },
           // In this order: React looks for AnimationEvent once, when setup.ts imports it.
-          setupFiles: ["./test/animation-event.ts", "./test/setup.ts", "./test/server-render.ts"],
+          setupFiles: [
+            "./test/animation-event.ts",
+            "./test/jsdom-frames.ts",
+            "./test/setup.ts",
+            "./test/server-render.ts",
+          ],
           include: only ? unitTestsOf(only) : ["src/**/*.test.{ts,tsx}", "test/**/*.test.{ts,tsx}"],
         },
       },
@@ -64,6 +69,8 @@ export default defineConfig({
           root: "apps/docs",
           environment: "node",
           include: ["src/**/*.test.{ts,tsx}"],
+          // It does nothing in a test without a page.
+          setupFiles: ["../../packages/ui/test/jsdom-frames.ts"],
           // Some of the site's files read lists that this writes.
           globalSetup: "../../scripts/docs/write-pages.ts",
         },
