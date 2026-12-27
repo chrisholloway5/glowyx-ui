@@ -1,5 +1,5 @@
 import { act, fireEvent, render, renderHook, screen } from "@testing-library/react";
-import { createRef } from "react";
+import { createRef, type FormEvent } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
@@ -138,6 +138,105 @@ describe("LiveTimeWindow", () => {
     await press("Back");
     expect(container.firstElementChild).not.toHaveAttribute("data-live");
     expect(dot()).toBeNull();
+  });
+
+  const back = () => screen.getByRole("button", { name: "Back" });
+
+  it("closes and is empty again once a length is chosen or typed, without saying it twice", async () => {
+    render(<Sample choices={[30, 300, 900, 7200]} max={3600} />);
+    await openIt();
+    // Shorter than the shortest and longer than the longest aren't offered.
+    const lengths = screen.getByRole("list", { name: "Lengths" });
+    expect(lengths).toHaveTextContent("Last 5 minutesLast 15 minutes");
+    expect(screen.getByRole("button", { name: "Last 15 minutes" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    expect(screen.getByRole("button", { name: "Last 5 minutes" })).toHaveAttribute(
+      "aria-pressed",
+      "false",
+    );
+    await press("Last 5 minutes");
+    await passTime(600);
+    expect(screen.queryByRole("textbox")).toBeNull();
+    // The focus is back on the button that says it.
+    const said = () =>
+      [...document.querySelectorAll("[role=status]")].map((node) => node.textContent).join("");
+    expect(said()).toBe("");
+    await openIt();
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "2 min" } });
+    await press("Show");
+    await passTime(600);
+    expect(screen.queryByRole("textbox")).toBeNull();
+    expect(said()).toBe("");
+    await openIt();
+    expect(screen.getByRole("textbox")).toHaveValue("");
+  });
+
+  it("forgets a mistake when it is opened again", async () => {
+    render(<Sample />);
+    await openIt();
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "soon" } });
+    await press("Show");
+    expect(screen.getByRole("alert")).toBeInTheDocument();
+    fireEvent.click(trigger());
+    await passTime(300);
+    await openIt();
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("sends no form around it", async () => {
+    const onSubmit = vi.fn((event: FormEvent) => event.preventDefault());
+    render(
+      <form onSubmit={onSubmit}>
+        <Sample />
+      </form>,
+    );
+    await openIt();
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "2h" } });
+    const form = screen.getByRole("textbox").closest("form") as HTMLFormElement;
+    expect(fireEvent.submit(form)).toBe(false);
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  it("can't get shorter than the shortest or longer than the longest", async () => {
+    render(<Sample defaultValue={{ last: 60 }} max={120} />);
+    await openIt();
+    const pressed = (name: string) => screen.getByRole("button", { name });
+    expect(pressed("Half as long")).toHaveAttribute("aria-disabled", "true");
+    expect(pressed("Twice as long")).not.toHaveAttribute("aria-disabled", "true");
+    await press("Twice as long");
+    expect(pressed("Twice as long")).toHaveAttribute("aria-disabled", "true");
+    expect(pressed("Half as long")).not.toHaveAttribute("aria-disabled", "true");
+  });
+
+  it("is out of use when it is disabled, also by keys", () => {
+    const onValueChange = vi.fn();
+    const value = held("2026-12-24T10:00Z", "2026-12-24T11:00Z");
+    render(<Sample value={value} onValueChange={onValueChange} disabled />);
+    for (const button of screen.getAllByRole("button")) expect(button).toBeDisabled();
+    const group = screen.getByRole("group", { name: "Time shown" });
+    fireEvent.keyDown(group, { key: "ArrowLeft", altKey: true });
+    fireEvent.keyDown(group, { key: "ArrowRight", altKey: true });
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+
+  it("leaves other keys with Alt alone, and what somebody else has taken", () => {
+    const onValueChange = vi.fn();
+    render(<Sample onValueChange={onValueChange} />);
+    const group = screen.getByRole("group", { name: "Time shown" });
+    for (const more of [{ ctrlKey: true }, { metaKey: true }]) {
+      expect(fireEvent.keyDown(group, { key: "ArrowLeft", altKey: true, ...more })).toBe(true);
+    }
+    back().addEventListener("keydown", (event) => event.preventDefault());
+    fireEvent.keyDown(back(), { key: "ArrowLeft", altKey: true });
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+
+  it("can be stepped back on a server that doesn't know the time", () => {
+    const html = renderToString(<Sample earliest={now - hour} />);
+    expect(html).not.toMatch(/live-time-window-back"[^>]*aria-disabled="true"/);
+    expect(html).not.toContain("NaN");
   });
 
   it("says what it understands when it can't read", async () => {

@@ -7,6 +7,7 @@ import {
   forwardRef,
   type KeyboardEvent,
   type ReactNode,
+  useCallback,
   useEffect,
   useMemo,
   useRef,
@@ -162,10 +163,8 @@ export const LogViewer = forwardRef<HTMLElement, LogViewerProps>(function LogVie
   });
 
   const entries = useEntries(given, dropped);
-  const all = levels.length === logLevels.length;
-  const isShown = ({ level }: LogEntry) => all || !level || levels.includes(level);
-  // biome-ignore lint/correctness/useExhaustiveDependencies: isShown reads nothing but the levels
-  const shown = useMemo(() => (all ? entries : entries.filter(isShown)), [entries, levels]);
+  const isShown = useCallback(({ level }: LogEntry) => !level || levels.includes(level), [levels]);
+  const shown = useMemo(() => entries.filter(isShown), [entries, isShown]);
   const count = shown.length;
   const hidden = entries.length - count;
   const { hits, current, rangesOf, standOn } = useHits(shown, query);

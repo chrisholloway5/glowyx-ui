@@ -157,6 +157,9 @@ export interface LiveTimeWindowOwnProps {
 export type LiveTimeWindowProps = LiveTimeWindowOwnProps &
   Omit<PartProps<"div">, keyof LiveTimeWindowOwnProps | "children" | "defaultValue">;
 
+/** The reader's clock, for a press. What is drawn goes by `useNow`. */
+const present = () => Date.now();
+
 const iconSizes = { sm: "icon-sm", md: "icon", lg: "icon-lg" } as const;
 
 /**
@@ -201,7 +204,7 @@ export const LiveTimeWindow = forwardRef<HTMLElement, LiveTimeWindowProps>(funct
   /** Where the window is at this moment, to the millisecond. */
   const bounds = () => {
     if (!("last" in value)) return value;
-    const end = Date.now();
+    const end = present();
     return { from: end - value.last * 1000, to: end };
   };
   const span = "last" in value ? value.last : Math.round((value.to - value.from) / 1000);
@@ -231,16 +234,16 @@ export const LiveTimeWindow = forwardRef<HTMLElement, LiveTimeWindowProps>(funct
     const shown = bounds();
     const length = shown.to - shown.from;
     // At the present it goes live again. Some seconds have passed since it was stepped back from there.
-    if (shown.to + length >= Date.now() - Math.min(60_000, length / 2)) set({ last: span }, "step");
+    if (shown.to + length >= present() - Math.min(60_000, length / 2)) set({ last: span }, "step");
     else set({ from: shown.to, to: shown.to + length }, "step");
   };
   const zoom = (factor: number) => {
     const length = fit(Math.round(span * factor));
     if ("last" in value) return set({ last: length }, "zoom");
     // Around the middle, and never into what is still to come.
-    const end = Math.min((value.from + value.to) / 2 + length * 500, Date.now());
+    const end = Math.min((value.from + value.to) / 2 + length * 500, present());
     const next = held(end, length * 1000);
-    set({ from: next.from, to: Math.min(next.to, Date.now()) }, "zoom");
+    set({ from: next.from, to: Math.min(next.to, present()) }, "zoom");
   };
 
   const submit = (event: FormEvent) => {
@@ -249,7 +252,7 @@ export const LiveTimeWindow = forwardRef<HTMLElement, LiveTimeWindowProps>(funct
     const text = typed.trim().toLocaleLowerCase(locale as string | undefined);
     const length = readLength(text, labels, locale);
     const times =
-      length === undefined ? readTimes(text, labels, Date.now(), zone, locale) : undefined;
+      length === undefined ? readTimes(text, labels, present(), zone, locale) : undefined;
     if (length !== undefined) set({ last: fit(length) }, "type");
     else if (times && times.to > first) {
       const start = Math.max(times.from, first);

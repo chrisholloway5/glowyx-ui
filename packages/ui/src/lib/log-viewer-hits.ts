@@ -16,29 +16,29 @@ export interface LogHit {
 
 const none: readonly TextRange[] = [];
 
-/** The hits of a query. Each line is gone through once for it, however many come after. */
+const known = new WeakMap<LogEntry, { query: string; ranges: readonly TextRange[] }>();
+
+/** Where a line has the query. Each is gone through once for it, however many lines come after. */
+function rangesIn(entry: LogEntry, query: string): readonly TextRange[] {
+  if (!query) return none;
+  const last = known.get(entry);
+  if (last?.query === query) return last.ranges;
+  const found = findText(lineText(entry).plain, query, { terms: "phrase", limit: 100 });
+  // The same for all without one, so that they aren't drawn again.
+  const ranges = found.length === 0 ? none : found;
+  known.set(entry, { query, ranges });
+  return ranges;
+}
+
+/** The hits of a query, and the one the reader stands on. */
 export function useHits(shown: readonly LogEntry[], query: string) {
-  const search = useMemo(() => {
-    const known = new WeakMap<LogEntry, readonly TextRange[]>();
-    return (entry: LogEntry): readonly TextRange[] => {
-      if (!query) return none;
-      let ranges = known.get(entry);
-      if (!ranges) {
-        ranges = findText(lineText(entry).plain, query, { terms: "phrase", limit: 100 });
-        // The same for all without one, so that they aren't drawn again.
-        if (ranges.length === 0) ranges = none;
-        known.set(entry, ranges);
-      }
-      return ranges;
-    };
-  }, [query]);
   const hits = useMemo(() => {
     const all: LogHit[] = [];
     shown.forEach((entry, row) => {
-      for (const n of search(entry).keys()) all.push({ id: entry.id, row, n });
+      for (const n of rangesIn(entry, query).keys()) all.push({ id: entry.id, row, n });
     });
     return all;
-  }, [shown, search]);
+  }, [shown, query]);
   const [stood, setStood] = useState<{ id: string; n: number; query: string }>();
   // By its line, which may have moved, and by its words, which may have changed.
   const current =
@@ -46,7 +46,7 @@ export function useHits(shown: readonly LogEntry[], query: string) {
   return {
     hits,
     current,
-    rangesOf: search,
+    rangesOf: (entry: LogEntry) => rangesIn(entry, query),
     standOn: ({ id, n }: LogHit) => setStood({ id, n, query }),
   };
 }
