@@ -1,13 +1,336 @@
-import { describe, it } from "vitest";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { userEvent } from "@testing-library/user-event";
+import { createRef } from "react";
+import { renderToString } from "react-dom/server";
+import { describe, expect, it, onTestFinished, vi } from "vitest";
+import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { StagePath, type StagePathProps, type StagePathStage } from "./stage-path.js";
+
+const stages: StagePathStage[] = [
+  { id: "new", label: "New", needs: [{ id: "n", label: "Contact named", done: true }] },
+  {
+    id: "talk",
+    label: "Talks",
+    usualDays: 7,
+    needs: [
+      { id: "b", label: "Budget known", done: false, href: "/budget" },
+      { id: "d", label: "Date set", done: true },
+    ],
+  },
+  { id: "offer", label: "Offer" },
+  { id: "sign", label: "Signing" },
+  { id: "live", label: "Live" },
+];
+const ends = [
+  { id: "won", label: "Won", kind: "won" },
+  { id: "lost", label: "Lost", kind: "lost" },
+] as const;
+const done = (on: boolean): StagePathStage[] =>
+  stages.map((stage) =>
+    stage.id === "talk"
+      ? { ...stage, needs: stage.needs?.map((need) => ({ ...need, done: on })) }
+      : stage,
+  );
+
+const said = () => screen.queryAllByRole("status").map((node) => node.textContent);
+const to = (name: string) => screen.getByRole("button", { name: `Move to ${name}` });
+const current = () => document.querySelector("[aria-current=step]");
+const later = () => {
+  let yes!: () => void;
+  let no!: (error?: unknown) => void;
+  const promise = new Promise<void>((resolve, reject) => {
+    yes = resolve;
+    no = reject;
+  });
+  return { promise, yes, no };
+};
+const path = (more: Partial<StagePathProps> = {}) => (
+  <StagePath stages={stages} value="talk" locale="en-US" onMove={() => {}} {...more} />
+);
 
 describe("StagePath", () => {
-  it.todo("marks the current stage and says which can be moved to");
-  it.todo("asks for what is missing in place, and moves once it is done from outside");
-  it.todo("refuses to skip with a reason");
-  it.todo("goes back to the old stage after a refusal");
-  it.todo("doesn't let a late answer move the next record");
-  it.todo("keeps the focus when somebody else moves the stage or ends it");
-  it.todo("ends as won or lost, lost with a reason");
-  it.todo("says how long it has been, and too long");
-  it.todo("shows the narrow form with all stages in a menu");
+  it("marks the current stage and says which can be moved to", () => {
+    render(path());
+    expect(screen.getByRole("list", { name: "Stages" }).children).toHaveLength(5);
+    expect(current()).toHaveTextContent("Current stage: Talks");
+    expect(screen.getAllByRole("button", { name: /^Move to/ })).toHaveLength(4);
+    expect(document.querySelector("[data-state=passed]")).toHaveTextContent("New");
+  });
+
+  it("has no buttons when read only, without a handler, or when it can't go back", () => {
+    const view = render(path({ readOnly: true, ends }));
+    expect(screen.queryByRole("button", { name: /Move to|End as/ })).toBeNull();
+    view.rerender(<StagePath stages={stages} value="talk" ends={ends} />);
+    expect(screen.queryByRole("button", { name: /Move to|End as/ })).toBeNull();
+    view.rerender(path({ allowBack: false }));
+    expect(screen.queryByRole("button", { name: "Move to New" })).toBeNull();
+    expect(screen.getByText("New").closest("[data-state]")).toHaveTextContent("Passed: New");
+  });
+
+  it("asks for what is missing in place, and moves once it is done from outside", async () => {
+    const onMove = vi.fn();
+    const view = render(path({ onMove }));
+    await userEvent.click(to("Offer"));
+    const question = screen.getByRole("group", { name: "Before Offer" });
+    expect(question).toHaveFocus();
+    expect(question).toHaveTextContent("Missing: Budget known");
+    expect(question).toHaveTextContent("Done: Date set");
+    expect(within(question).getByRole("link", { name: "Open: Budget known" })).toHaveAttribute(
+      "href",
+      "/budget",
+    );
+    const move = within(question).getByRole("button", { name: "Move" });
+    await userEvent.click(move);
+    expect(onMove).not.toHaveBeenCalled();
+    view.rerender(path({ onMove, stages: done(true) }));
+    expect(screen.getByText("Everything is done.")).toBeInTheDocument();
+    await userEvent.click(within(question).getByRole("button", { name: "Move" }));
+    expect(onMove).toHaveBeenCalledWith("offer", { from: "talk", note: undefined });
+    expect(screen.queryByRole("group")).toBeNull();
+  });
+
+  it("closes the question with Cancel or Escape, back on its button", async () => {
+    render(path());
+    await userEvent.click(to("Offer"));
+    await userEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(screen.queryByRole("group")).toBeNull();
+    expect(to("Offer")).toHaveFocus();
+    await userEvent.click(to("Offer"));
+    await userEvent.keyboard("{Escape}");
+    expect(to("Offer")).toHaveFocus();
+  });
+
+  it("refuses to skip with a reason, unless skipping is allowed", async () => {
+    const onMove = vi.fn();
+    const view = render(path({ onMove, stages: done(true) }));
+    await userEvent.click(to("Signing"));
+    expect(screen.getByText("Move to Offer first", { selector: "p" })).toBeInTheDocument();
+    await waitFor(() => expect(said()).toContain("Move to Offer first"));
+    expect(onMove).not.toHaveBeenCalled();
+    view.rerender(path({ onMove, stages, allowSkip: true }));
+    await userEvent.click(to("Signing"));
+    expect(screen.getByRole("group", { name: "Before Signing" })).toHaveTextContent("Budget");
+  });
+
+  it("goes back without a question", async () => {
+    const onMove = vi.fn();
+    render(path({ onMove }));
+    await userEvent.click(to("New"));
+    expect(onMove).toHaveBeenCalledWith("new", { from: "talk", note: undefined });
+  });
+
+  it("shows the new stage while it moves, and takes one press", async () => {
+    const answer = later();
+    const onMove = vi.fn(() => answer.promise);
+    render(path({ onMove, stages: done(true), since: "2026-01-01T00:00:00Z" }));
+    await userEvent.click(to("Offer"));
+    expect(current()).toHaveTextContent("Offer");
+    expect(current()).toHaveAttribute("aria-busy", "true");
+    expect(current()).toHaveFocus();
+    expect(screen.queryByText(/in this stage|usually/)).toBeNull();
+    expect(to("New")).toHaveAttribute("aria-disabled", "true");
+    await userEvent.click(to("New"));
+    expect(onMove).toHaveBeenCalledTimes(1);
+    await act(async () => answer.yes());
+    // The app keeps its own stage, so nothing has moved, and nothing says so.
+    expect(current()).toHaveTextContent("Talks");
+    await act(() => new Promise((wait) => setTimeout(wait, 700)));
+    expect(said()).not.toContain("Moved to Offer");
+  });
+
+  it("goes back to the old stage after a refusal, and says why once", async () => {
+    render(path({ stages: done(true), onMove: () => Promise.reject(new Error("Locked.")) }));
+    await userEvent.click(to("Offer"));
+    await waitFor(() => expect(current()).toHaveTextContent("Talks"));
+    expect(screen.getByText("Could not move to Offer. Locked.", { selector: "p" })).toBeVisible();
+    expect(current()).toHaveFocus();
+    await waitFor(() => expect(said()).toContain("Could not move to Offer. Locked."));
+  });
+
+  it("says a refusal without a reason in its own words", async () => {
+    render(path({ stages: done(true), onMove: () => Promise.reject() }));
+    await userEvent.click(to("Offer"));
+    expect(await screen.findByText(/^Could not move to Offer/, { selector: "p" })).toBeVisible();
+  });
+
+  it("moves itself when nobody else holds the stage, and says it once", async () => {
+    const changed = vi.fn();
+    render(<StagePath stages={done(true)} defaultValue="talk" onValueChange={changed} />);
+    await userEvent.click(to("Offer"));
+    await waitFor(() => expect(current()).toHaveTextContent("Offer"));
+    expect(changed).toHaveBeenCalledWith("offer", { from: "talk", note: undefined });
+    await waitFor(() => expect(said()).toContain("Moved to Offer"));
+  });
+
+  it("doesn't let a late answer move the next record", async () => {
+    const answer = later();
+    const changed = vi.fn();
+    const record = (key: string) => (
+      <StagePath
+        stages={done(true)}
+        defaultValue="talk"
+        resetKey={key}
+        onMove={() => answer.promise}
+        onValueChange={changed}
+      />
+    );
+    const view = render(record("a"));
+    await userEvent.click(to("Offer"));
+    view.rerender(record("b"));
+    expect(current()).toHaveTextContent("Talks");
+    await act(async () => answer.yes());
+    expect(current()).toHaveTextContent("Talks");
+    expect(changed).not.toHaveBeenCalled();
+    await act(() => new Promise((wait) => setTimeout(wait, 700)));
+    expect(said().join("")).not.toContain("Moved");
+  });
+
+  it("keeps the focus when somebody else moves the stage or ends it", async () => {
+    const view = render(path());
+    to("Offer").focus();
+    view.rerender(path({ value: "offer" }));
+    expect(current()).toHaveFocus();
+    await waitFor(() => expect(said()).toContain("Moved to Offer"));
+    to("Signing").focus();
+    view.rerender(path({ value: "offer", ends, ended: { id: "won" } }));
+    expect(document.querySelector("[data-slot=stage-path-ended]")).toHaveFocus();
+    await waitFor(() => expect(said()).toContain("Ended as Won"));
+  });
+
+  it("takes the question away when somebody else moves it", async () => {
+    const view = render(path());
+    await userEvent.click(to("Offer"));
+    view.rerender(path({ value: "offer" }));
+    expect(screen.queryByRole("group")).toBeNull();
+    expect(current()).toHaveFocus();
+    view.rerender(path());
+    expect(screen.queryByRole("group")).toBeNull();
+  });
+
+  it("forgets what was refused once the stage is another", async () => {
+    const view = render(path());
+    await userEvent.click(to("Signing"));
+    view.rerender(path({ value: "offer" }));
+    expect(screen.queryByText("Move to Offer first", { selector: "p" })).toBeNull();
+  });
+
+  it("ends as won after a yes, and as lost only with a reason", async () => {
+    const onMove = vi.fn();
+    render(path({ onMove, ends }));
+    await userEvent.click(screen.getByRole("button", { name: "End as Won" }));
+    const won = screen.getByRole("group", { name: "End as Won" });
+    await userEvent.click(within(won).getByRole("button", { name: "End as Won" }));
+    expect(onMove).toHaveBeenLastCalledWith("won", { from: "talk", note: undefined });
+    await userEvent.click(screen.getByRole("button", { name: "End as Lost" }));
+    const lost = screen.getByRole("group", { name: "End as Lost" });
+    await userEvent.click(within(lost).getByRole("button", { name: "End as Lost" }));
+    expect(onMove).toHaveBeenCalledTimes(1);
+    expect(screen.getByText("Say why first.", { selector: "p" })).toBeInTheDocument();
+    await userEvent.type(within(lost).getByRole("textbox", { name: "Reason" }), "  Too dear  ");
+    expect(screen.queryByText("Say why first.", { selector: "p" })).toBeNull();
+    await userEvent.click(within(lost).getByRole("button", { name: "End as Lost" }));
+    expect(onMove).toHaveBeenLastCalledWith("lost", { from: "talk", note: "Too dear" });
+  });
+
+  it("offers the reasons it is given, and sends none that is no longer offered", async () => {
+    const onMove = vi.fn();
+    const view = render(path({ onMove, ends, reasons: ["Price", "Time"] }));
+    await userEvent.click(screen.getByRole("button", { name: "End as Lost" }));
+    const confirm = () =>
+      userEvent.click(within(screen.getByRole("group")).getByRole("button", { name: /End as/ }));
+    await userEvent.click(screen.getByRole("radio", { name: "Price" }));
+    view.rerender(path({ onMove, ends, reasons: ["Time"] }));
+    await confirm();
+    expect(onMove).not.toHaveBeenCalled();
+    await userEvent.click(screen.getByRole("radio", { name: "Time" }));
+    await confirm();
+    expect(onMove).toHaveBeenLastCalledWith("lost", { from: "talk", note: "Time" });
+  });
+
+  it("ends by itself where nobody holds the end", async () => {
+    render(<StagePath stages={stages} ends={ends} />);
+    await userEvent.click(screen.getByRole("button", { name: "End as Won" }));
+    await userEvent.click(
+      within(screen.getByRole("group")).getByRole("button", { name: "End as Won" }),
+    );
+    expect(await screen.findByText("Ended as Won", { selector: "span" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Move to|End as/ })).toBeNull();
+  });
+
+  it("writes when and why it ended", () => {
+    const view = render(
+      <StagePath
+        stages={stages}
+        ends={ends}
+        ended={{ id: "lost", at: "2026-05-03T12:00:00Z", reason: "Too dear" }}
+        locale="en-US"
+      />,
+    );
+    const line = view.container.querySelector("[data-slot=stage-path-ended]");
+    expect(line).toHaveTextContent("Ended as LostMay 3, 2026Too dear");
+    expect(line).toHaveAttribute("data-kind", "lost");
+  });
+
+  it("says how long it has been, and too long", () => {
+    vi.useFakeTimers({ now: new Date("2026-05-02T12:00:00Z") });
+    onTestFinished(() => void vi.useRealTimers());
+    const view = render(path({ since: "2026-05-01T00:00:00Z" }));
+    expect(screen.getByText("1 day in this stage")).toBeInTheDocument();
+    view.rerender(path({ since: "2026-04-11T00:00:00Z" }));
+    expect(screen.getByText("21 days, usually 7")).toBeInTheDocument();
+    view.rerender(path({ since: "nonsense" }));
+    expect(screen.queryByText(/day/)).toBeNull();
+    view.rerender(path({ since: "2030-01-01T00:00:00Z" }));
+    expect(screen.getByText("0 days in this stage")).toBeInTheDocument();
+  });
+
+  it("shows the narrow form with all stages in a menu", async () => {
+    const onMove = vi.fn();
+    render(path({ onMove, value: "new" }));
+    const items = screen.getByRole("list", { name: "Stages" }).children;
+    expect(items[1]).not.toHaveClass("@max-xl:hidden");
+    expect(items[2]).toHaveClass("@max-xl:hidden");
+    await userEvent.click(screen.getByRole("button", { name: "5 stages" }));
+    await userEvent.click(await screen.findByRole("menuitem", { name: "Talks" }));
+    expect(onMove).toHaveBeenCalledWith("talk", { from: "new", note: undefined });
+  });
+
+  it("has no menu for three stages", () => {
+    render(path({ stages: stages.slice(0, 3) }));
+    expect(screen.queryByRole("button", { name: /stages/ })).toBeNull();
+  });
+
+  it("doesn't move on the second half of a double press", () => {
+    const onMove = vi.fn();
+    render(path({ onMove }));
+    fireEvent.click(to("New"), { detail: 2 });
+    expect(onMove).not.toHaveBeenCalled();
+  });
+
+  it("speaks another language and keeps the app's handlers and name", () => {
+    const onFocus = vi.fn();
+    const { container } = render(
+      path({ labels: { moveTo: (name) => `Zu ${name}` }, onFocus, "aria-label": "Mine" }),
+    );
+    fireEvent.focus(screen.getByRole("button", { name: "Zu Offer" }));
+    expect(onFocus).toHaveBeenCalled();
+    expect(container.firstElementChild).toHaveAttribute("aria-label", "Mine");
+  });
+
+  it("merges className last and forwards ref", () => {
+    const ref = createRef<HTMLElement>();
+    const { container } = render(<StagePath stages={stages} ref={ref} className="opacity-50" />);
+    expect(ref.current).toBe(container.firstElementChild);
+    expect(container.firstElementChild).toHaveClass("opacity-50");
+  });
+
+  it("renders on a server", () => {
+    expect(renderToString(<StagePath stages={stages} />)).toContain("Offer");
+  });
+
+  it("has no axe violations", async () => {
+    render(path({ ends, since: "2026-01-01T00:00:00Z" }));
+    await userEvent.click(to("Offer"));
+    await expectNoA11yViolations(document.body);
+  });
 });
