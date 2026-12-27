@@ -92,9 +92,11 @@ export function SiteFooterShop({
                   <span className={cn("block", quiet)}>{time}</span>
                 </span>{" "}
                 <span className="ms-auto text-end tabular-nums">
-                  <span className="block font-medium">{money(price)}</span>{" "}
+                  <span className="block font-medium" suppressHydrationWarning>
+                    {money(price)}
+                  </span>{" "}
                   {freeFrom !== undefined && (
-                    <span className={cn("block", quiet)}>
+                    <span className={cn("block", quiet)} suppressHydrationWarning>
                       {labels.freeFrom(
                         formatMoney(freeFrom, { currency, locale, trimZeros: true }),
                       )}
@@ -113,7 +115,7 @@ export function SiteFooterShop({
       link: returns.link,
       answer: (
         <>
-          <p className="font-semibold text-3xl/9 tracking-tight">
+          <p className="font-semibold text-3xl/9 tracking-tight" suppressHydrationWarning>
             {labels.returnDays(new Intl.NumberFormat(locale).format(returns.days))}
           </p>
           <p className={quiet}>{returns.text}</p>
