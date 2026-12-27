@@ -1,0 +1,69 @@
+import { registerList } from "@lexical/list";
+import { registerRichText } from "@lexical/rich-text";
+import { $create, $getRoot, createEditor, type LexicalEditor } from "lexical";
+import { describe, expect, it } from "vitest";
+import { richTextFeatures } from "../components/ui/rich-text-editor.js";
+import { $insertObject } from "./rich-text-commands.js";
+import {
+  $appendBlocks,
+  $readHtml,
+  $writeHtml,
+  DividerNode,
+  keepAllowed,
+  richTextNodes,
+} from "./rich-text-format.js";
+
+const allowed = new Set(richTextFeatures);
+
+/** What `run` makes of a text, with the caret where a "|" stands. */
+function after(html: string, run: (editor: LexicalEditor) => void): string {
+  const editor = createEditor({
+    nodes: richTextNodes,
+    onError: (error) => {
+      throw error;
+    },
+  });
+  registerRichText(editor);
+  registerList(editor);
+  keepAllowed(editor, allowed);
+  const discrete = { discrete: true } as const;
+  editor.update(() => {
+    $appendBlocks($readHtml(html, { allowed, pictures: true }));
+    for (const node of $getRoot().getAllTextNodes()) {
+      const at = node.getTextContent().indexOf("|");
+      if (at >= 0) node.spliceText(at, 1, "").select(at, at);
+    }
+  }, discrete);
+  editor.update(() => run(editor), discrete);
+  editor.update(() => $getRoot().getAllTextNodes(), discrete);
+  return editor.getEditorState().read($writeHtml);
+}
+
+describe("a divider or a picture", () => {
+  it.each([
+    ["<p>on|e</p>", "<p>on</p><hr><p>e</p>"],
+    ["<p>one|</p>", "<p>one</p><hr><p><br></p>"],
+    ["<p>|one</p>", "<hr><p>one</p>"],
+    ["<p>|</p>", "<hr><p><br></p>"],
+    ["<p>a</p><p>|</p><p>b</p>", "<p>a</p><hr><p>b</p>"],
+    ["<ul><li>a</li><li>|</li></ul>", "<ul><li>a</li></ul><hr><p><br></p>"],
+    ["<ul><li>a</li><li>|b</li></ul>", "<ul><li>a</li></ul><hr><ul><li>b</li></ul>"],
+    ["<h2>on|e</h2>", "<h2>on</h2><hr><h2>e</h2>"],
+    ["<blockquote>on|e</blockquote>", "<blockquote>on</blockquote><hr><blockquote>e</blockquote>"],
+    ["<pre>on|e\ntwo</pre>", "<pre><code>on</code></pre><hr><pre><code>e\ntwo</code></pre>"],
+    [
+      "<ul><li>on|e</li><li>two</li></ul>",
+      "<ul><li>on</li></ul><hr><ul><li>e</li><li>two</li></ul>",
+    ],
+    [
+      "<ul><li>a<ul><li>de|ep</li><li>x</li></ul></li><li>b</li></ul>",
+      "<ul><li>a<ul><li>de</li></ul></li></ul><hr><ul><li><ul><li>ep</li><li>x</li></ul></li><li>b</li></ul>",
+    ],
+    [
+      '<p>a <a href="https://example.com">on|e</a></p>',
+      '<p>a <a href="https://example.com">on</a></p><hr><p><a href="https://example.com">e</a></p>',
+    ],
+  ])("splits %s", (html, wanted) => {
+    expect(after(html, () => $insertObject($create(DividerNode)))).toBe(wanted);
+  });
+});

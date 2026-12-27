@@ -97,6 +97,7 @@ import {
   shortcutsFor,
 } from "../../lib/rich-text-commands.js";
 import {
+  $appendBlocks,
   $createPicture,
   $readHtml,
   $readJson,
@@ -437,8 +438,7 @@ function useLexical(options: Options) {
         nodes =
           format === "json" ? $readJson(value) : $readHtml(value, { allowed, pictures: true });
       }
-      const root = $getRoot();
-      root.append(...nodes.filter((node) => $isElementNode(node) || $isDecoratorNode(node)));
+      $appendBlocks(nodes);
     }, discrete);
     spare.update(() => {
       if ($getRoot().isEmpty()) $getRoot().append($createParagraphNode());

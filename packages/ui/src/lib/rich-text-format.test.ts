@@ -1,9 +1,11 @@
-import { $getRoot, $isDecoratorNode, $isElementNode, createEditor } from "lexical";
+import { createEditor } from "lexical";
 import { describe, expect, it } from "vitest";
 import { quickest } from "../../test/quickest.js";
 import { richTextFeatures } from "../components/ui/rich-text-editor.js";
 import {
+  $appendBlocks,
   $readHtml,
+  $readJson,
   $writeHtml,
   keepAllowed,
   plainText,
@@ -12,7 +14,13 @@ import {
 } from "./rich-text-format.js";
 
 /** What the editor makes of a text, without a page around it. */
-function through(html: string, features: readonly RichTextFeature[] = richTextFeatures): string {
+function through(
+  text: string,
+  {
+    features = richTextFeatures,
+    json = false,
+  }: { features?: readonly RichTextFeature[]; json?: boolean } = {},
+): string {
   const allowed = new Set(features);
   const editor = createEditor({
     nodes: richTextNodes,
@@ -23,8 +31,7 @@ function through(html: string, features: readonly RichTextFeature[] = richTextFe
   keepAllowed(editor, allowed);
   editor.update(
     () => {
-      const nodes = $readHtml(html, { allowed, pictures: true });
-      $getRoot().append(...nodes.filter((node) => $isElementNode(node) || $isDecoratorNode(node)));
+      $appendBlocks(json ? $readJson(text) : $readHtml(text, { allowed, pictures: true }));
     },
     { discrete: true },
   );
@@ -84,6 +91,35 @@ describe("a picture", () => {
     ]) {
       expect(image(src), src).toBe("");
     }
+  });
+
+  it("comes after the list that it stands in", () => {
+    const image = '<img src="https://example.com/a.jpg" alt="A">';
+    expect(through(`<ul><li>a${image}b</li><li>c<ol><li>d${image}</li></ol></li></ul>`)).toBe(
+      `<ul><li>a<br>b</li><li>c<ol><li>d</li></ol></li></ul>${image}${image}`,
+    );
+  });
+});
+
+describe("Lexical's JSON", () => {
+  const json = (...children: object[]) => JSON.stringify({ root: { type: "root", children } });
+  const letters = (text: string) => ({ type: "text", version: 1, text });
+
+  it("may have letters and links outside of a paragraph", () => {
+    const link = { type: "link", version: 1, url: "javascript:x", children: [letters("two")] };
+    const block = { type: "paragraph", version: 1, children: [letters("three")] };
+    expect(through(json(letters("one "), link, block), { json: true })).toBe(
+      "<p>one two</p><p>three</p>",
+    );
+  });
+
+  it("can't bring class names along as the language of code", () => {
+    const code = (language: string) =>
+      through(json({ type: "code", version: 1, language, children: [letters("x")] }), {
+        json: true,
+      });
+    expect(code("c++")).toBe('<pre><code class="language-c++">x</code></pre>');
+    expect(code("ts fixed inset-0")).toBe("<pre><code>x</code></pre>");
   });
 });
 

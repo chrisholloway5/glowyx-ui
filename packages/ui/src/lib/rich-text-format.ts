@@ -28,9 +28,12 @@ import {
   $createTextNode,
   $generateNodesFromRawText,
   $getRoot,
+  $getSiblingCaret,
+  $insertNodeToNearestRootAtCaret,
   $isDecoratorNode,
   $isElementNode,
   $isLineBreakNode,
+  $isRootNode,
   $isTextNode,
   $parseSerializedNode,
   DecoratorNode,
@@ -403,8 +406,8 @@ function $blocksIn(
         const start = Number.parseInt(element.getAttribute("start") ?? "", 10);
         // A browser counts no further, and begins at 1 then.
         const list = $createListNode(type, Math.abs(start) < 2 ** 31 ? start : 1);
-        $fillList(list, element, (item) => inside(item, run, $createListItemNode));
-        if (!list.isEmpty()) add([list]);
+        const pictures = $fillList(list, element, (item) => inside(item, run, $createListItemNode));
+        add(list.isEmpty() ? pictures : [list, ...pictures]);
         return;
       }
     }
@@ -450,12 +453,16 @@ function $blocksIn(
   return out;
 }
 
-/** Lexical keeps a list in a list as the only child of an item after the one it belongs to. */
+/**
+ * Lexical keeps a list in a list as the only child of an item after the one it belongs to. A picture
+ * stands in no list: those are given back, to come after it.
+ */
 function $fillList(
   list: ListNode,
   element: Element,
   $read: (item: Element) => LexicalNode[],
-): void {
+): LexicalNode[] {
+  const pictures: LexicalNode[] = [];
   for (const child of element.children) {
     const nested = /^[uo]l$/.test(child.localName);
     if (child.localName !== "li" && !nested) continue;
@@ -480,10 +487,11 @@ function $fillList(
         }
         item = $isListItemNode(each) ? each : $createListItemNode().append(...each.getChildren());
         list.append(item);
-      }
+      } else if (each instanceof PictureNode) pictures.push(each);
     }
     if (made.length === 0) list.append($createListItemNode());
   }
+  return pictures;
 }
 
 const linkExtras = (blank: boolean) =>
@@ -528,6 +536,21 @@ export function $readJson(json: string): LexicalNode[] {
     );
   }
   return children.map((node) => $parseSerializedNode(node));
+}
+
+/** Puts what was read into the root. Letters that stand there by themselves get a paragraph. */
+export function $appendBlocks(nodes: readonly LexicalNode[]): void {
+  let line: ElementNode | null = null;
+  for (const node of nodes) {
+    if (($isElementNode(node) || $isDecoratorNode(node)) && !node.isInline()) {
+      $getRoot().append(node);
+      line = null;
+    } else {
+      line ??= $createParagraphNode();
+      $getRoot().append(line.append(node));
+    }
+  }
+  if (nodes.length === 0) $getRoot().append($createParagraphNode());
 }
 
 /* Writing */
@@ -664,6 +687,13 @@ const $unwrap = (node: ElementNode) => {
   node.remove();
 };
 
+/** Puts a divider or a picture between the blocks: what it came into is split. */
+export function $lift(node: LexicalNode): void {
+  if ($isRootNode(node.getParent())) return;
+  const at = $getSiblingCaret(node, "next");
+  $insertNodeToNearestRootAtCaret(node, at, { removeEmptyDestination: true });
+}
+
 /** No alignment, indent or style of a block: nothing here writes them. */
 const $plain = (node: ElementNode) => {
   if (node.getFormatType()) node.setFormat("");
@@ -697,6 +727,8 @@ export function keepAllowed(editor: LexicalEditor, allowed: Allowed): () => void
     }),
     editor.registerNodeTransform(CodeNode, (node) => {
       if (!allowed.has("codeblock")) node.replace($createParagraphNode(), true);
+      // It becomes a class in HTML, and only this one.
+      else if (/[^\w+#.-]/.test(node.getLanguage() ?? "")) node.setLanguage(null);
     }),
     editor.registerNodeTransform(ListNode, (node) => {
       const type = node.getListType() === "number" ? "number" : "bullet";
@@ -727,12 +759,16 @@ export function keepAllowed(editor: LexicalEditor, allowed: Allowed): () => void
       if (node.getTitle()) node.setTitle(null);
     }),
     editor.registerNodeTransform(DividerNode, (node) => {
-      if (!allowed.has("divider")) node.remove();
+      if (allowed.has("divider")) $lift(node);
+      else node.remove();
     }),
     editor.registerNodeTransform(PictureNode, (node) => {
       const src = allowed.has("image") ? pictureAddress(node.getSrc()) : null;
       if (!src) node.remove();
-      else if (src !== node.getSrc()) node.setPicture(src, node.getAlt(), node.getUpload());
+      else {
+        if (src !== node.getSrc()) node.setPicture(src, node.getAlt(), node.getUpload());
+        $lift(node);
+      }
     }),
   );
 }

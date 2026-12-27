@@ -32,6 +32,7 @@ import {
   $isQuoteNode,
 } from "@lexical/rich-text";
 import {
+  $caretFromPoint,
   $create,
   $createLineBreakNode,
   $createParagraphNode,
@@ -40,11 +41,13 @@ import {
   $getRoot,
   $getSelection,
   $insertNodes,
+  $insertNodeToNearestRootAtCaret,
   $isDecoratorNode,
   $isElementNode,
   $isLineBreakNode,
   $isParagraphNode,
   $isRangeSelection,
+  $isRootNode,
   $isTextNode,
   type ElementNode,
   INDENT_CONTENT_COMMAND,
@@ -182,7 +185,19 @@ export function $setKind(editor: LexicalEditor, kind: Kind): void {
 /** A divider or a picture, with a line after it to go on in. */
 export function $insertObject(node: LexicalNode): void {
   if (!$getSelection()) $getRoot().selectEnd();
-  $insertNodes([node]);
+  const selection = $getSelection();
+  if ($isRangeSelection(selection)) {
+    if (!selection.isCollapsed()) selection.removeText();
+    // Both halves stay what the block was, which Lexical's own way makes a paragraph of.
+    const at = $caretFromPoint(selection.anchor, "next");
+    const line = $findMatchingParent(
+      selection.anchor.getNode(),
+      (each) => $isElementNode(each) && !each.isInline() && !$isRootNode(each),
+    );
+    $insertNodeToNearestRootAtCaret(node, at, { removeEmptyDestination: true });
+    // The caret stood at its start, so there is no first half.
+    if ($isElementNode(line) && line.isEmpty()) line.remove();
+  } else $insertNodes([node]);
   const next = node.getNextSibling();
   if ($isElementNode(next)) next.selectStart();
   else {
