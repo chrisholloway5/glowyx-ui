@@ -37,7 +37,7 @@ export default {
   keywords: ["sorting", "ascending", "descending", "sort arrow", "a to z", "column header"],
   imports: ["Button", "SortIcon"],
   usage:
-    'export function NameHeading() {\n  return (\n    <th aria-sort="ascending">\n      <Button variant="ghost" size="sm">\n        Name\n        <SortIcon />\n      </Button>\n    </th>\n  );\n}',
+    'export function NameHeading() {\n  return (\n    <table>\n      <thead>\n        <tr>\n          <th aria-sort="ascending">\n            <Button variant="ghost" size="sm">\n              Name\n              <SortIcon />\n            </Button>\n          </th>\n        </tr>\n      </thead>\n    </table>\n  );\n}',
   examples: ["sort-icon-basic", "sort-icon-table", "sort-icon-several-columns"],
   notes: [
     {
