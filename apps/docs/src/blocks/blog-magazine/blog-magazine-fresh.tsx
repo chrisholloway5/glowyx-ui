@@ -60,7 +60,7 @@ export function BlogMagazineFresh({
           <span className={buttonVariants({ size: "sm", variant: "outline" })}>{labels.show}</span>
         )}
       </div>
-      <div className={row}>
+      <div className={cn(row, "@2xl:justify-self-end")}>
         <p role="status" className="min-w-0 text-muted-foreground" suppressHydrationWarning>
           {count > 0 ? labels.fresh(count, time) : children}
         </p>
