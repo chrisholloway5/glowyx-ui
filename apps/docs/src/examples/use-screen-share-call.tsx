@@ -21,6 +21,7 @@ export default function UseScreenShareCall() {
       <div className="grid aspect-video place-items-center overflow-hidden rounded-lg border border-border bg-muted">
         {stream ? (
           <video
+            tabIndex={-1}
             ref={video}
             aria-label="Your screen, as the others see it"
             autoPlay

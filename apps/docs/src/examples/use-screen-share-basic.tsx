@@ -24,6 +24,7 @@ export default function UseScreenShareBasic() {
   return (
     <div className="flex w-full max-w-md flex-col items-start gap-4">
       <video
+        tabIndex={-1}
         ref={video}
         aria-label="Your screen"
         autoPlay
