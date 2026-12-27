@@ -89,7 +89,7 @@ describe("a dead link", () => {
     expect(screen.queryByRole("form")).toBeNull();
     expect(title()).toHaveTextContent(labels.checkingTitle);
     await waitFor(() => expect(title()).toHaveTextContent(labels.deadTitle));
-    expect(title()).toHaveFocus();
+    await waitFor(() => expect(title()).toHaveFocus());
     expect(screen.getByText(labels.dead.replaced)).toBeInTheDocument();
     expect(screen.queryByRole("form")).toBeNull();
     expect(screen.queryByRole("button")).toBeNull();
@@ -108,7 +108,7 @@ describe("a dead link", () => {
     render(<NewPassword onSave={answering({ ok: false, dead: "expired" })} />);
     await save();
     await waitFor(() => expect(title()).toHaveTextContent(labels.deadTitle));
-    expect(title()).toHaveFocus();
+    await waitFor(() => expect(title()).toHaveFocus());
   });
 });
 

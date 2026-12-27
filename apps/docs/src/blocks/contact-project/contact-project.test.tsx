@@ -229,7 +229,9 @@ it("sends what stands in the form once the last file is there, and not what stoo
   fireEvent.change(field(labels.email), { target: { value: "varga@kelpworth.example " } });
   await user.clear(field(labels.name));
   arrive("stored/wall.pdf");
-  expect((await screen.findAllByText(labels.noName)).length).toBeGreaterThan(0);
+  // The field says it as soon as it is empty. Here it is the answer that has to be there.
+  await waitFor(() => expect(screen.queryByText(labels.waiting)).toBeNull());
+  expect(screen.getAllByText(labels.noName).length).toBeGreaterThan(0);
   expect(onSend).not.toHaveBeenCalled();
   await user.type(field(labels.name), "Ines Varga");
   await press(user);
