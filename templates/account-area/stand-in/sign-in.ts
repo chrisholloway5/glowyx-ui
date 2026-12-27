@@ -137,6 +137,7 @@ export function endBegun(data: Database, person: Person): void {
     if (errand.kind === "sign-in") errand.isUsed = true;
     if (errand.kind === "password" && !errand.isUsed) errand.isReplaced = true;
   }
+  for (const visit of data.visits) if (visit.person === person.id) visit.isHalfway = false;
 }
 
 /** A password that is too short, or that everybody would try first. */

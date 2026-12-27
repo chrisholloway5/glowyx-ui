@@ -382,6 +382,18 @@ export function serverTests(): void {
     expect((await odile.ask("checkCode", { way: "app", code, remember: false })).ok).toBe(true);
   });
 
+  test("the same goes for whoever was signed out, and has given the old password again", async () => {
+    const thief = await as("owner", "203.0.113.57");
+    const odile = await new Visitor("203.0.113.58").pretend("owner+proven");
+    await odile.get("endOtherSessions", { oddEvent: null });
+    expect(await thief.get("signInAgain", { password })).toEqual({ asksCode: true });
+    const next = { current: password, password: "nine loose floorboards", signOutOthers: true };
+    await odile.get("changePassword", next);
+    const code = await odile.code();
+    expect((await thief.refused("signInAgain", { code })).ok).toBe(false);
+    expect(await thief.ask("me")).toMatchObject({ signedOut: true });
+  });
+
   test("a new account needs whoever has typed its password, and not only its mail", async () => {
     const visitor = await as("out", "203.0.113.60");
     const email = "wilma@people.example";
