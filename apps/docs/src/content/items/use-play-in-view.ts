@@ -17,7 +17,8 @@ const options: PropDocs<UsePlayInViewOptions> = {
   rewind: {
     type: "boolean",
     default: "false",
-    description: "Goes back to the start when it leaves the view.",
+    description:
+      "Goes back to the start when it leaves the view, though not when only the page is hidden.",
   },
 };
 
@@ -84,12 +85,12 @@ export default {
     {
       id: "muted",
       title: "What the video needs",
-      text: "Give it `muted` and `playsInline`: browsers let only a silent film begin by itself, and an iPhone opens others in full screen. Leave `autoPlay` out, as that begins before anybody has looked at the view, at the motion or at the data.",
+      text: "Give it `muted` and `playsInline`: browsers let only a silent film begin by itself, and an iPhone opens others in full screen. Leave `autoPlay` out: on a page from a server the film begins with it before the hook is there to look at the view, at the motion or at the data. After that the hook takes it away.",
     },
     {
       id: "people",
       title: "People have the last word",
-      text: "Paused with your button, the browser's own controls or a key of the keyboard, it stays paused when it comes back into view. Played by somebody it goes on doing so each time it is seen, also with reduced motion. In a picture-in-picture window it goes on when its place on the page is out of view.",
+      text: "Paused with your button, the browser's own controls or a key of the keyboard, it stays paused when it comes back into view. Played by somebody it goes on doing so each time it is seen, also with reduced motion. In a picture-in-picture window, or in the full screen of an iPhone, it goes on when its place on the page is out of view.",
     },
     {
       id: "end",

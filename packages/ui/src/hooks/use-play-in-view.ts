@@ -12,7 +12,7 @@ export interface UsePlayInViewOptions {
   amount?: number | undefined;
   /** `false` leaves the video alone, as it is. Default `true`. */
   enabled?: boolean | undefined;
-  /** Goes back to the start when it leaves the view. Default `false`. */
+  /** Goes back to the start when it leaves the view, though not when only the page is hidden. Default `false`. */
   rewind?: boolean | undefined;
 }
 
@@ -33,8 +33,9 @@ export interface UsePlayInViewReturn {
 
 interface Conditions {
   enabled: boolean;
-  /** In view, on a page that is shown. */
-  seen: boolean;
+  inView: boolean;
+  /** Whether the page is shown. */
+  visible: boolean;
   /** Reduced motion, or a scope that is paused. */
   still: boolean;
   rewind: boolean;
@@ -50,12 +51,24 @@ interface State {
 
 const nothing: State = { playing: false, choice: null, blocked: false, savesData: false };
 
-const EVENTS = ["play", "pause", "ended", "emptied", "leavepictureinpicture"];
+/** The film comes back to its place on the page. */
+const BACK = ["leavepictureinpicture", "webkitendfullscreen"];
+const EVENTS = ["play", "pause", "ended", "emptied", ...BACK];
+
+/** Whether it plays away from its place on the page: in a small window, or in an iPhone's full screen. */
+const isAway = (video: HTMLVideoElement & { webkitDisplayingFullscreen?: boolean }) =>
+  video.ownerDocument.pictureInPictureElement === video || video.webkitDisplayingFullscreen;
 
 /** Plays and pauses one video, and knows our own doing from that of people. */
 function createPlayer(onChange: (state: State) => void) {
   let video: HTMLVideoElement | null = null;
-  let now: Conditions = { enabled: false, seen: false, still: false, rewind: false };
+  let now: Conditions = {
+    enabled: false,
+    inView: false,
+    visible: false,
+    still: false,
+    rewind: false,
+  };
   let state = nothing;
   /** Whether it plays as far as we had a hand in it. An event that says otherwise is a person's. */
   let known = false;
@@ -76,7 +89,7 @@ function createPlayer(onChange: (state: State) => void) {
       // An AbortError says only that a pause came first.
       if (target !== video || (error as Partial<Error> | null)?.name === "AbortError") return;
       known = !target.paused;
-      set({ blocked: true });
+      set({ choice: null, blocked: true });
     });
   }
 
@@ -88,14 +101,16 @@ function createPlayer(onChange: (state: State) => void) {
   /** Has it play, or not, as things stand. */
   function settle() {
     if (!video || !now.enabled) return;
+    // Its start would look like a person's, and comes also where nothing is to move.
+    video.autoplay = false;
     const { choice, blocked, savesData } = state;
     const may = choice ? choice === "play" : !(now.still || blocked || savesData);
-    if (now.seen && may) {
+    if (now.inView && now.visible && may) {
       if (video.paused) start();
-    } else if (!video.paused && video.ownerDocument.pictureInPictureElement !== video) {
+    } else if (!video.paused && !isAway(video)) {
       stop();
     }
-    if (now.rewind && !now.seen && video.paused) video.currentTime = 0;
+    if (now.rewind && !now.inView && video.paused && video.currentTime) video.currentTime = 0;
   }
 
   function onEvent({ type }: Event) {
@@ -116,7 +131,7 @@ function createPlayer(onChange: (state: State) => void) {
     }
     known = plays;
     set({});
-    if (type === "leavepictureinpicture") settle();
+    if (BACK.includes(type)) settle();
   }
 
   return {
@@ -174,11 +189,10 @@ export function usePlayInView(
   const reduced = useReducedMotion();
   const scope = useMotionScope();
   const still = reduced || (scope?.paused ?? false);
-  const seen = inView && visible;
 
   useEffect(() => {
-    player.update({ enabled, seen, still, rewind });
-  }, [player, enabled, seen, still, rewind]);
+    player.update({ enabled, inView, visible, still, rewind });
+  }, [player, enabled, inView, visible, still, rewind]);
   useAttach(ref, player.attach);
 
   const { playing, choice, blocked, savesData } = state;

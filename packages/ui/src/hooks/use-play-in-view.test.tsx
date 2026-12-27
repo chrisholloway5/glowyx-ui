@@ -121,12 +121,18 @@ const status = () => screen.getByRole("status").textContent;
 
 const film = () => screen.getByTestId<HTMLVideoElement>("film");
 
-function Probe({ options, which = "a" }: { options?: UsePlayInViewOptions; which?: "a" | "b" }) {
+interface ProbeProps {
+  options?: UsePlayInViewOptions;
+  which?: "a" | "b";
+  autoPlay?: boolean;
+}
+
+function Probe({ options, which = "a", autoPlay = false }: ProbeProps) {
   const ref = useRef<HTMLVideoElement>(null);
   const state = usePlayInView(ref, options);
   return (
     <>
-      <video key={which} ref={ref} data-testid="film" muted />
+      <video key={which} ref={ref} data-testid="film" muted autoPlay={autoPlay} />
       <output>{`${state.playing}|${state.resting ?? "none"}`}</output>
       <button type="button" onClick={state.play}>
         Play
@@ -356,6 +362,45 @@ describe("usePlayInView", () => {
     expect(status()).toBe("true|none");
   });
 
+  it("says that the browser refused, also after somebody's press", async () => {
+    setReducedMotion(true);
+    refusal = new DOMException("The film can't be found", "NotSupportedError");
+    render(<Probe />);
+    act(() => triggerIntersection(film(), true));
+    await settle();
+    expect(status()).toBe("false|motion");
+    setReducedMotion(false);
+    fireEvent.click(screen.getByRole("button", { name: "Play" }));
+    await settle();
+    expect(status()).toBe("false|blocked");
+  });
+
+  it("doesn't take the start of autoplay for a person's", async () => {
+    setReducedMotion(true);
+    render(<Probe autoPlay />);
+    const el = film();
+    act(() => triggerIntersection(el, true));
+    // The browser asks the element once enough of the film is there.
+    if (el.autoplay) personPlay(el);
+    await settle();
+    expect(status()).toBe("false|motion");
+  });
+
+  it("goes on in the full screen of an iPhone, whatever turns below it", async () => {
+    render(<Probe />);
+    const el = film() as HTMLVideoElement & { webkitDisplayingFullscreen?: boolean };
+    act(() => triggerIntersection(el, true));
+    await settle();
+    el.webkitDisplayingFullscreen = true;
+    act(() => triggerIntersection(el, false));
+    await settle();
+    expect(status()).toBe("true|none");
+    el.webkitDisplayingFullscreen = false;
+    act(() => el.dispatchEvent(new Event("webkitendfullscreen")));
+    await settle();
+    expect(status()).toBe("false|none");
+  });
+
   it("takes an AbortError for nothing at all", async () => {
     refusal = new DOMException("Stopped before it began", "AbortError");
     render(<Probe />);
@@ -385,6 +430,26 @@ describe("usePlayInView", () => {
     act(() => triggerIntersection(el, false));
     await settle();
     expect(el.currentTime).toBe(0);
+  });
+
+  it("doesn't rewind for a page that is hidden, nor what stands at its start", async () => {
+    render(<Probe options={{ rewind: true }} />);
+    const el = film();
+    const set = vi.spyOn(el, "currentTime", "set");
+    act(() => triggerIntersection(el, false));
+    await settle();
+    expect(set).not.toHaveBeenCalled();
+    act(() => triggerIntersection(el, true));
+    await settle();
+    held(el).currentTime = 12;
+    hidePage();
+    await settle();
+    expect(el.paused).toBe(true);
+    expect(el.currentTime).toBe(12);
+    showPage();
+    await settle();
+    expect(status()).toBe("true|none");
+    expect(el.currentTime).toBe(12);
   });
 
   it("leaves the element alone when it is not enabled", async () => {
