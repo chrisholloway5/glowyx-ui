@@ -1,28 +1,8 @@
-import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
-import { compile } from "@tailwindcss/node";
-import { Scanner } from "@tailwindcss/oxide";
-import { computedColor, fixture } from "./support.js";
+import { computedColor, fixture, wear, withTailwind } from "./support.js";
 
-const ui = join(import.meta.dirname, "..");
 const open = fixture("both-stylesheets");
 const openOwn = fixture("own-lines");
-
-/** What an app with Tailwind of its own gets from glowyx-ui/theme.css, and for the classes it writes. */
-async function withTailwind(classes: string[] = []): Promise<string> {
-  const input = '@import "tailwindcss" source(none);@import "glowyx-ui/theme.css";';
-  const compiler = await compile(input, { base: ui, onDependency: () => {} });
-  return compiler.build([...new Scanner({ sources: compiler.sources }).scan(), ...classes]);
-}
-
-/** Takes styles.css from the page, and the app's own styles, for those of an app with Tailwind. */
-const wear = (page: Page, tailwind: string) =>
-  page.evaluate((css) => {
-    const [ours, apps] = document.querySelectorAll("style");
-    if (!ours || !apps) throw new Error("not the page of support.ts");
-    ours.textContent = css;
-    apps.textContent = "";
-  }, tailwind);
 
 /**
  * The margins, paddings and lines of each part of ours, by its name and its place among those, and of the
