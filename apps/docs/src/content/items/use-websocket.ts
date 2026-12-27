@@ -12,11 +12,12 @@ const options: PropDocs<UseWebSocketOptions> = {
   onOpen: {
     type: "(event: Event, isReturn: boolean) => void",
     description:
-      "Called when it is open. `isReturn` is true after a cut: something may have been missed, so ask the server for it.",
+      "Called when it is open. `isReturn` is true after a cut: something may have been missed, so ask the server for it. What you send here goes before what `queue` has kept.",
   },
   onClose: {
     type: "(event: CloseEvent) => void",
-    description: "Called when the server or the network has ended it.",
+    description:
+      "Called when the browser says that the server or the network has ended it. A missing heartbeat doesn't: then only `status` changes.",
   },
   protocols: { type: "string | string[]", description: "The subprotocols to ask for." },
   retry: {
@@ -42,15 +43,16 @@ const options: PropDocs<UseWebSocketOptions> = {
   create: {
     type: "(address: string) => WebSocket",
     default: "(address) => new WebSocket(address, protocols)",
-    description: "Makes the socket, for a test or one of another kind.",
+    description:
+      "Makes the socket: for a test, for one of another kind, or to set its `binaryType`.",
   },
 };
 
 const rows: PropDocs<UseWebSocketReturn> = {
   status: {
-    type: '"idle" | "connecting" | "open" | "waiting" | "closed"',
+    type: '"idle" | "connecting" | "open" | "waiting" | "reconnecting" | "closed"',
     description:
-      '"idle" without an address and on a server, "waiting" in the pause before the next try, and "closed" when no more is tried by itself.',
+      '"idle" without an address and on a server, "connecting" at the first try and "reconnecting" at each later one, "waiting" in the pause before it, and "closed" when no more is tried by itself.',
   },
   retryAt: {
     type: "number | null",
@@ -58,7 +60,8 @@ const rows: PropDocs<UseWebSocketReturn> = {
   },
   send: {
     type: "(data: SocketData) => boolean",
-    description: "Sends, or keeps it for later as `queue` allows. false when it did neither.",
+    description:
+      "Sends, or keeps it for later as `queue` allows. false when it did neither. true doesn't mean that it has arrived: let your server answer what matters.",
   },
   reconnect: {
     type: "() => void",
@@ -86,18 +89,27 @@ export default {
     "heartbeat",
     "backoff",
   ],
-  imports: ["Button", "useWebSocket"],
+  imports: ["ConnectionNotice", "useWebSocket"],
   usageImports: [{ from: "react", names: ["useState"] }],
-  usage: `export function Price() {
+  usage: `const notices = {
+  idle: "online",
+  connecting: "online",
+  open: "online",
+  waiting: "unreachable",
+  reconnecting: "reconnecting",
+  closed: "unreachable",
+} as const;
+
+export function Price() {
   const [price, setPrice] = useState("");
-  const { status, reconnect } = useWebSocket("wss://example.com/price", {
+  const { status, retryAt, reconnect } = useWebSocket("wss://example.com/price", {
     onMessage: (data) => setPrice(String(data)),
   });
 
   return (
     <>
+      <ConnectionNotice status={notices[status]} retryAt={retryAt} onRetry={reconnect} />
       <p>{price}</p>
-      {status === "closed" && <Button onClick={reconnect}>Connect again</Button>}
     </>
   );
 }`,
@@ -121,7 +133,7 @@ export default {
     {
       id: "try",
       title: "When it tries again",
-      text: "After growing pauses, and at once when the network is back or somebody looks at the page again. A page that the browser keeps for the way back lets go of its connection and opens a new one when it is shown.",
+      text: "After growing pauses, and at once when the network is back or somebody looks at the page again. A page that the browser keeps for the way back lets go of its connection and opens a new one when it is shown. A browser doesn't say why a server refused before the connection was open: let yours accept it and then close with 1008 or a code from 4000 to 4999, or it is tried for ever. An address that isn't one closes it at once, with the browser's error in the console.",
     },
     {
       id: "one-way",
@@ -154,5 +166,5 @@ export default {
     rows,
   },
   accessibility:
-    "Say that the connection is lost once, after a few seconds, and not at each try: `ConnectionNotice` does that with `status` and `retryAt`. Don't read each message aloud, only what somebody waits for.",
+    "Say that the connection is lost once, after a few seconds, and not at each try: `ConnectionNotice` does that, as in the usage. Don't read each message aloud, only what somebody waits for.",
 } as const satisfies Item;

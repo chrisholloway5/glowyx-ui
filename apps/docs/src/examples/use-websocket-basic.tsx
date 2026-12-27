@@ -25,6 +25,16 @@ function create() {
   return socket as unknown as WebSocket;
 }
 
+/** The first try is no news. */
+const notices = {
+  idle: "online",
+  connecting: "online",
+  open: "online",
+  waiting: "unreachable",
+  reconnecting: "reconnecting",
+  closed: "unreachable",
+} as const;
+
 export default function UseWebSocketBasic() {
   const [lines, setLines] = useState<string[]>([]);
   const add = (line: string) => setLines((all) => [...all, line].slice(-4));
@@ -40,13 +50,7 @@ export default function UseWebSocketBasic() {
   return (
     // Stands for a page: contain-layout keeps the notice in here instead of in the window.
     <div className="flex h-72 w-full flex-col items-center justify-end gap-4 overflow-hidden rounded-lg border border-border p-4 contain-layout">
-      <ConnectionNotice
-        status={
-          status === "open" ? "online" : status === "waiting" ? "unreachable" : "reconnecting"
-        }
-        retryAt={retryAt}
-        onRetry={reconnect}
-      />
+      <ConnectionNotice status={notices[status]} retryAt={retryAt} onRetry={reconnect} />
       <ul aria-label="Messages" className="text-sm">
         {lines.map((line, at) => (
           // biome-ignore lint/suspicious/noArrayIndexKey: the lines have nothing of their own to go by, and are only text.

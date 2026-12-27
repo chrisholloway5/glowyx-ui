@@ -25,6 +25,7 @@ const words = {
   connecting: "Connecting",
   open: "Connected",
   waiting: "Trying again in a moment",
+  reconnecting: "Connecting again",
   closed: "Closed",
 };
 
@@ -45,9 +46,8 @@ export default function UseWebSocketToken() {
 
   return (
     <div className="flex w-full max-w-sm flex-col items-start gap-4">
-      <p role="status" className="font-medium">
-        {words[status]}
-      </p>
+      {/* No status region: it would speak at each try. ConnectionNotice says it once. */}
+      <p className="font-medium">{words[status]}</p>
       <ol className="text-muted-foreground text-sm">
         {addresses.map((address) => (
           <li key={address}>{address}</li>
