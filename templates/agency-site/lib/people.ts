@@ -28,7 +28,7 @@ function readPerson(file: ContentFile): Person {
     firstName: file.maybe("called") ?? name.split(" ")[0] ?? name,
     role: file.text("role"),
     order: file.maybeNumber("order") ?? Number.POSITIVE_INFINITY,
-    leads: file.maybe("leads") === "yes",
+    leads: file.is("leads"),
     words: file.maybe("words"),
     picture: file.text("picture"),
     cut: file.maybe("cut"),
@@ -36,6 +36,9 @@ function readPerson(file: ContentFile): Person {
     file,
   };
   file.end();
+  const other = file.blocks.find(({ kind }) => kind !== "paragraph");
+  if (other)
+    throw file.wrongIn(other, "somebody has paragraphs, and no headings, lists or quotations");
   return person;
 }
 

@@ -2,6 +2,7 @@ import { Section } from "glowyx-ui";
 import { notFound } from "next/navigation";
 import { Flight } from "@/components/flight";
 import { groundOf } from "@/components/ground";
+import { OneLineEach } from "@/components/one-line-each";
 import { PeopleStair } from "@/components/people-stair";
 import { Picture } from "@/components/picture";
 import { TeamHiring } from "@/components/team-hiring/team-hiring";
@@ -51,10 +52,11 @@ export default function People() {
             role: person.role,
             picture: pictureOf(person),
             ...(person.words && { words: person.words, said: true }),
-            about: <Text blocks={person.file.blocks} />,
+            about: <Text file={person.file} />,
           }))}
         />
       )}
+      {others.length > 0 && <OneLineEach title={heads.people.others} people={others} />}
       <TeamHiring
         id="jobs"
         people={others.map((person) => ({

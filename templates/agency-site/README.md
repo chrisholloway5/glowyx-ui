@@ -31,14 +31,14 @@ The second one, with a [link](/services/repairs).
 ```
 
 - If a fact is missing, or has a slip in its name, the build stops and names the file and the line.
-- A text has paragraphs, headings with `##`, lists with `-`, **strong** and *slanted* words, and links. A quotation begins with `>`, and its last line says who said it: `> -- Name | What they do`.
+- A text has paragraphs, headings with `##`, lists with `-`, **strong** and *slanted* words, and links. A quotation begins with `>`, and its last line says who said it: `> -- Name | What they do`. Anything else, such as a table, HTML or a link to a page that isn't there, stops the build too. For a sign itself, such as a star, write `\` before it.
 - A file whose name begins with `_` is a draft, and nobody sees it.
 
 | Folder | What decides where it stands | What else it can do |
 |---|---|---|
 | `projects/` | `finished`, the last one first. Those with `home: yes` are on the first page | `steps`, `rise` and `going` draw its stair (below). `kind` is one of `content/kinds.ts`. Without `customer` nobody is named |
 | `services/` | `order` | `price` is a sum, with `from: yes` for the least, or `priceText` has words. `shown` names projects, and `ask` a person. `maker: yes` puts the drawing board on its page |
-| `people/` | `order` | `leads: yes` gives somebody a large picture and a text. `cut` is a picture without a background, to stand on the stairs of the page |
+| `people/` | `order` | `leads: yes` gives somebody a large picture. For everybody else, one line of text is best. `cut` is a picture without a background, to stand on the stairs of the page |
 | `jobs/` | `posted`, the newest first | `closes` is the last day to apply: after midnight at your office the form is gone, and the page says so and names the other jobs. `closed: yes` closes it at once. `readers` are those who read what comes |
 
 ## Make it yours

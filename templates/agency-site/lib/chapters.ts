@@ -1,5 +1,6 @@
 import { words } from "@/content/words";
 import type { ContentFile } from "./files";
+import { checkLinks } from "./links";
 import type { Inline } from "./text";
 
 export interface Chapter {
@@ -11,6 +12,7 @@ export interface Chapter {
 
 /** The text of a project, cut at its headings. A chapter has paragraphs, and one quotation at its end. */
 export function chaptersOf(file: ContentFile): Chapter[] {
+  checkLinks(file);
   const chapters: Chapter[] = [];
   let last: Chapter | undefined;
   for (const block of file.blocks) {

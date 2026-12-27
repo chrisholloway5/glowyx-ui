@@ -80,6 +80,38 @@ test.describe("a file of content", () => {
     );
   });
 
+  test("loses nothing in silence: what it can't show, it names", () => {
+    const text = (words: string) =>
+      said(() => read(`---\ntitle: A boat\n---\nWords.\n\n${words}\n`));
+    for (const strange of [
+      "A **boat without an end",
+      "A <b>boat</b>",
+      "A `boat`",
+      "A _boat_ of wood",
+      "Look: ![A boat](boat.webp)",
+      'A [boat](/work/boat "Ours")',
+      "* one",
+      "1. one",
+      "- one\n  - two",
+      "| a | b |",
+      "---",
+      "## A **boat**",
+      "> A **boat**\n> -- Robin",
+    ])
+      expect(text(strange), strange).toContain("boat.md:");
+    for (const fine of [
+      "3 \\* 4 is 12, and 2 < 3",
+      "In 1986. It was wet",
+      "A snake_case_name, 5 - 3, and a [boat](https://example.com/a_b_c)",
+      "**A [red *boat*](/work/boat)**, and more",
+      "- one\n  goes on\n- two",
+    ])
+      expect(text(fine), fine).toBe("nothing");
+    expect(said(() => read("---\nhome: true\n---\n").is("home"))).toContain(
+      "boat.md:2: home: yes or no",
+    );
+  });
+
   test("may come from another machine", () => {
     const file = read("\uFEFF---\r\ntitle: 11:30, a boat\r\n---\r\nWords.\r\nMore.\r\n");
     expect(file.text("title")).toBe("11:30, a boat");

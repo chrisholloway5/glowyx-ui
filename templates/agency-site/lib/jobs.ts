@@ -37,12 +37,13 @@ export interface Job {
 }
 
 function readJob(file: ContentFile): Job {
-  const [first = "", ...others] = file.blocks;
-  const about =
-    first && first.kind === "paragraph" && others.length === 0
-      ? first.inside.map((each) => (each.kind === "text" ? each.text : "")).join("")
-      : "";
-  if (!about) throw file.error(1, "below its facts stands one paragraph: what one does all day");
+  const [first, ...others] = file.blocks;
+  const [words, ...more] = first?.kind === "paragraph" ? first.inside : [];
+  if (words?.kind !== "text" || more.length > 0 || others.length > 0) {
+    const what = "below its facts stands one paragraph in plain words: what one does all day";
+    throw first ? file.wrongIn(others[0] ?? first, what) : file.error(1, what);
+  }
+  const about = words.text;
   const [low = "", ...rest] = (file.maybe("pay") ?? "").split("|").map((part) => part.trim());
   const per = spans.find((span) => span === rest.at(-1));
   const [min, max] = [Number(low), rest.length > 1 ? Number(rest[0]) : undefined];
@@ -62,8 +63,8 @@ function readJob(file: ContentFile): Job {
     contract: file.maybe("contract"),
     posted: file.day("posted"),
     closes: file.maybeDay("closes"),
-    closed: file.maybe("closed") === "yes",
-    beside: file.maybe("beside"),
+    closed: file.is("closed"),
+    beside: file.maybe("beside") && personIn(file, "beside").id,
     readers: file.text("readers"),
     ask: personIn(file, "ask"),
     colleagues: file.names("with").map((id) => personIn(file, "with", id)),

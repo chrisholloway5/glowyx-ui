@@ -7,6 +7,8 @@ import { headingId } from "glowyx-ui/heading-id";
  *   - words           a list
  *   > words           a quotation, and in its last line, after --, who says it: > -- Name | What they do
  *   **strong**, *slanted* and [words](/services/repairs)
+ *
+ * A \ before a sign means the sign itself: 3 \* 4.
  */
 
 export type Inline =
@@ -22,7 +24,7 @@ export type Block =
   | { kind: "quote"; line: number; text: string; by: string[] };
 
 const INLINE =
-  /\\([*[\]\\])|\*\*(?=\S)(.+?)\*\*|\*(?=\S)(.+?)\*|\[((?:\\.|[^\]\\])+)\]\(([^()\s]+)\)/g;
+  /\\([*[\]\\<`_|])|\*\*(?=\S)(.+?)\*\*|\*(?=\S)(.+?)\*|\[((?:\\.|[^\]\\])+)\]\(([^()\s]+)\)/g;
 
 export function readInline(text: string): Inline[] {
   const found: Inline[] = [];
@@ -45,15 +47,64 @@ export function readInline(text: string): Inline[] {
   return found;
 }
 
+/** What begins a line in other files of this kind, and means nothing here. */
+const STRANGE_LINE = /^\s*(?:<[a-z!/]|\||```|~~~|!\[|\d{1,2}[.)] |[*+-] |-{3,}\s*$|={3,}\s*$)/i;
+/** What is left of a text without its signs, and has some all the same: one without its end, or one unknown here. */
+const STRANGE = /\*|`|<\/?[a-z!][^>]*>|\]\(|!\[|(?<![\p{L}\p{N}])_\S(?:.*\S)?_(?![\p{L}\p{N}])/iu;
+
+/** Stands for what is read already. No keyboard writes it. */
+const HELD = "\uE000";
+
+function hasStrange(text: string): boolean {
+  let isStrange = false;
+  const rest = text.replace(INLINE, (_all, sign, strong, em, words) => {
+    if (!sign && hasStrange(strong ?? em ?? words)) isStrange = true;
+    return sign ? "" : HELD;
+  });
+  return isStrange || STRANGE.test(rest) || rest.includes(`!${HELD}`);
+}
+
+/** Every link in these, and the block in which it stands. */
+export function linksIn(blocks: readonly Block[]): { block: Block; href: string }[] {
+  const within = (all: readonly Inline[]): string[] =>
+    all.flatMap((each) =>
+      each.kind === "text"
+        ? []
+        : [...(each.kind === "link" ? [each.href] : []), ...within(each.inside)],
+    );
+  return blocks.flatMap((block) => {
+    const inside =
+      block.kind === "paragraph" ? block.inside : block.kind === "list" ? block.items.flat() : [];
+    return within(inside).map((href) => ({ block, href }));
+  });
+}
+
 /** `wrong` makes the error for a line, counted from the first one here. */
 export function readBlocks(
   lines: readonly string[],
   wrong: (line: number, what: string) => Error,
 ): Block[] {
   const blocks: Block[] = [];
-  const ids = new Set<string>();
+  // The pages have these already.
+  const ids = new Set(["main", "began", "jobs"]);
   const lineAt = (at: number) => lines[at] ?? "";
   const isOther = (line: string) => !line.trim() || /^(?:#|>|- )/.test(line);
+  /** Words that may hold what is strong, slanted or a link. */
+  const read = (text: string, line: number) => {
+    if (hasStrange(text))
+      throw wrong(
+        line,
+        "a sign here has no end or no meaning. For the sign itself write \\ before it",
+      );
+    return readInline(text);
+  };
+  const plain = (text: string, line: number) => {
+    if (hasStrange(text) || readInline(text).some(({ kind }) => kind !== "text"))
+      throw wrong(line, "headings and quotations have plain words, and nothing strong or slanted");
+    return readInline(text)
+      .map((each) => (each.kind === "text" ? each.text : ""))
+      .join("");
+  };
   let at = 0;
   while (at < lines.length) {
     const from = at;
@@ -65,19 +116,28 @@ export function readBlocks(
     if (line.startsWith("#")) {
       const [, words] = /^## +(.+?)\s*$/.exec(line) ?? [];
       if (!words) throw wrong(at, "a heading begins with ## and a space");
-      blocks.push({ kind: "heading", line: from, id: headingId(words, ids), text: words });
+      const text = plain(words, from);
+      blocks.push({ kind: "heading", line: from, id: headingId(text, ids), text });
       at++;
       continue;
     }
     if (line.startsWith("- ")) {
       const items: string[] = [];
-      while (lineAt(at).startsWith("- ") || (items.length > 0 && /^ +\S/.test(lineAt(at)))) {
+      const lineOf: number[] = [];
+      while (lineAt(at).startsWith("- ") || (items.length > 0 && /^\s+\S/.test(lineAt(at)))) {
         const own = lineAt(at);
-        if (own.startsWith("- ")) items.push(own.slice(2).trim());
-        else items[items.length - 1] += ` ${own.trim()}`;
+        if (/^\s+- /.test(own)) throw wrong(at, "a list here has no list in it");
+        if (own.startsWith("- ")) {
+          items.push(own.slice(2).trim());
+          lineOf.push(at);
+        } else items[items.length - 1] += ` ${own.trim()}`;
         at++;
       }
-      blocks.push({ kind: "list", line: from, items: items.map(readInline) });
+      blocks.push({
+        kind: "list",
+        line: from,
+        items: items.map((item, nth) => read(item, lineOf[nth] ?? from)),
+      });
       continue;
     }
     if (line.startsWith(">")) {
@@ -87,17 +147,18 @@ export function readBlocks(
       blocks.push({
         kind: "quote",
         line: from,
-        text: said.join(" ").trim(),
+        text: plain(said.join(" ").trim(), from),
         by: (by ?? []).map((part) => part.trim()),
       });
       continue;
     }
-    if (/^\s*(?:<[a-z!/]|\||```|!\[|\d+\. )/i.test(line))
-      throw wrong(at, "a text here has paragraphs, headings, lists and quotations, and no more");
-    do at++;
-    while (!isOther(lineAt(at)));
+    do {
+      if (STRANGE_LINE.test(lineAt(at)))
+        throw wrong(at, "a text here has paragraphs, headings, lists and quotations, and no more");
+      at++;
+    } while (!isOther(lineAt(at)));
     const words = lines.slice(from, at).map((each) => each.trim());
-    blocks.push({ kind: "paragraph", line: from, inside: readInline(words.join(" ")) });
+    blocks.push({ kind: "paragraph", line: from, inside: read(words.join(" "), from) });
   }
   return blocks;
 }

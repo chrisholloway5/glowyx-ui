@@ -90,6 +90,14 @@ export class ContentFile {
     return fact?.text || undefined;
   }
 
+  /** Whether a fact says "yes". "true" or "Yes!" would look right and do nothing, so they are wrong. */
+  is(key: string): boolean {
+    const text = this.maybe(key);
+    if (text !== undefined && text !== "yes" && text !== "no")
+      throw this.wrong(key, `yes or no, and not "${text}"`);
+    return text === "yes";
+  }
+
   text(key: string): string {
     const text = this.maybe(key);
     if (!text) throw this.wrong(key, "it is missing");

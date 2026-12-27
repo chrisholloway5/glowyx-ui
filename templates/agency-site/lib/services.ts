@@ -23,7 +23,7 @@ export interface Service {
 
 function readService(file: ContentFile): Service {
   const amount = file.maybeNumber("price");
-  const from = file.maybe("from") === "yes";
+  const from = file.is("from");
   const words = file.maybe("priceText");
   const service: Service = {
     id: file.id,
@@ -39,7 +39,7 @@ function readService(file: ContentFile): Service {
       if (!project) throw file.wrong("shown", `there is no content/projects/${id}.md`);
       return project;
     }),
-    hasBoard: file.maybe("maker") === "yes",
+    hasBoard: file.is("maker"),
     file,
   };
   file.end();

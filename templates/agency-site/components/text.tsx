@@ -1,7 +1,9 @@
 import { Link } from "glowyx-ui";
 import { Fragment, type ReactNode } from "react";
 import { addressOf } from "@/content/address";
-import type { Block, Inline } from "@/lib/text";
+import type { ContentFile } from "@/lib/files";
+import { checkLinks } from "@/lib/links";
+import type { Inline } from "@/lib/text";
 
 /** The words of a text from content/, with what is strong, slanted or a link in them. */
 export function Words({ of }: { of: readonly Inline[] }): ReactNode {
@@ -22,8 +24,9 @@ export function Words({ of }: { of: readonly Inline[] }): ReactNode {
 }
 
 /** The paragraphs, headings and lists of a file in content/. */
-export function Text({ blocks }: { blocks: readonly Block[] }) {
-  return blocks.map((block) => {
+export function Text({ file }: { file: ContentFile }) {
+  checkLinks(file);
+  return file.blocks.map((block) => {
     if (block.kind === "heading") {
       return (
         <h2
@@ -52,9 +55,14 @@ export function Text({ blocks }: { blocks: readonly Block[] }) {
     }
     if (block.kind === "quote") {
       return (
-        <blockquote key={block.line} className="mt-8 max-w-[40ch] text-pretty text-2xl/8 italic">
-          {block.text}
-        </blockquote>
+        <figure key={block.line} className="mt-8 max-w-[40ch]">
+          <blockquote className="text-pretty text-2xl/8 italic">{block.text}</blockquote>
+          {block.by.length > 0 && (
+            <figcaption className="mt-3 text-muted-foreground text-sm/6">
+              {block.by.join(", ")}
+            </figcaption>
+          )}
+        </figure>
       );
     }
     return (

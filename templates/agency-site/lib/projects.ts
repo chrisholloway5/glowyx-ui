@@ -64,7 +64,7 @@ function readProject(file: ContentFile): Project {
     year: Number(finished.slice(0, 4)),
     kind: file.oneOf("kind", kinds),
     place: file.text("place"),
-    onHome: file.maybe("home") === "yes",
+    onHome: file.is("home"),
     customer: file.maybe("customer"),
     about: file.text("about"),
     stair: {

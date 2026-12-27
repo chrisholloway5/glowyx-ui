@@ -112,7 +112,7 @@ export default async function OneService(props: Props) {
       </div>
       <Section spacing="sm" className="pt-16 pb-24">
         <div className="mx-auto max-w-3xl">
-          <Text blocks={file.blocks} />
+          <Text file={file} />
         </div>
       </Section>
       {hasBoard && (

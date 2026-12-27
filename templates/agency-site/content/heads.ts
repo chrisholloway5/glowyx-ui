@@ -10,6 +10,8 @@ export const heads = {
     title: "We all came by the stairs",
     description:
       "There are 61 of them from the harbour to our door. Whoever can't climb them comes from above, by Chapel Road, and that way was there first.",
+    /** Above those who don't lead. */
+    others: "One line each",
   },
 };
 
