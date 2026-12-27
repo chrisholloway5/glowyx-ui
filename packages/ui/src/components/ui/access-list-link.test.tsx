@@ -41,6 +41,13 @@ describe("AccessListLink", () => {
     });
   });
 
+  it("keeps the focus when the link is closed from outside", () => {
+    const { rerender } = render(<AccessListLink link={{ right: "view", url }} rights={rights} />);
+    screen.getByRole("switch").focus();
+    rerender(<AccessListLink link={{ right: null, url }} rights={rights} />);
+    expect(screen.getByRole("combobox")).toHaveFocus();
+  });
+
   it("says a refusal", async () => {
     render(
       <AccessListLink

@@ -1,6 +1,7 @@
 import { act, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef, useState } from "react";
+import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -40,6 +41,18 @@ function Removing() {
     <AccessList
       entries={shown}
       rights={rights}
+      onRemove={(id) => setShown((all) => all.filter((entry) => entry.id !== id))}
+    />
+  );
+}
+
+function Own() {
+  const [shown, setShown] = useState(entries.slice(0, 3));
+  return (
+    <AccessList
+      entries={shown}
+      rights={rights}
+      self="ben"
       onRemove={(id) => setShown((all) => all.filter((entry) => entry.id !== id))}
     />
   );
@@ -132,6 +145,29 @@ describe("AccessList", () => {
     await waitFor(() => expect(select("Ana Silva")).toHaveFocus());
   });
 
+  it("moves the focus when the app takes a row away, also with its list of rights open", async () => {
+    const { rerender } = render(list());
+    await userEvent.click(select("Ben Okoro"));
+    await screen.findByRole("listbox");
+    rerender(list({ entries: entries.filter((entry) => entry.id !== "ben") }));
+    await waitFor(() => expect(select("Lea Novak")).toHaveFocus());
+  });
+
+  it("leaves the focus alone when it has left the row that goes", async () => {
+    const { rerender } = render(list());
+    act(() => select("Ben Okoro").focus());
+    await act(async () => select("Ben Okoro").blur());
+    rerender(list({ entries: entries.filter((entry) => entry.id !== "ben") }));
+    expect(document.body).toHaveFocus();
+  });
+
+  it("moves the focus on after one removed their own entry through the question", async () => {
+    render(<Own />);
+    await userEvent.click(screen.getByRole("button", { name: "Remove Ben Okoro" }));
+    await userEvent.click(screen.getByRole("button", { name: "Change my access" }));
+    await waitFor(() => expect(select("Lea Novak")).toHaveFocus());
+  });
+
   it("draws one row of 300 for one change", async () => {
     const many: AccessEntry[] = Array.from({ length: 300 }, (_, at) => ({
       id: `p${at}`,
@@ -146,6 +182,25 @@ describe("AccessList", () => {
     await choose("Person 7", "Can edit");
     expect(new Set(drawn.mock.calls.map((call) => call[0]))).toEqual(new Set(["Person 7"]));
   }, 30_000);
+
+  it("writes days for a German reader without the server and the browser telling apart", async () => {
+    const Real = Intl.DateTimeFormat;
+    const page = <AccessList entries={entries} rights={rights} />;
+    const host = document.createElement("div");
+    document.body.append(host);
+    host.innerHTML = renderToString(page);
+    expect(host).toHaveTextContent("until May 3");
+    vi.spyOn(Intl, "DateTimeFormat").mockImplementation(function german(locale, options) {
+      return new Real(locale ?? "de-DE", options);
+    } as never);
+    const onRecoverableError = vi.fn();
+    const root = await act(async () => hydrateRoot(host, page, { onRecoverableError }));
+    expect(onRecoverableError).not.toHaveBeenCalled();
+    expect(host).toHaveTextContent("until 3. Mai");
+    act(() => root.unmount());
+    host.remove();
+    vi.restoreAllMocks();
+  });
 
   it("shows text in place of selects when read only", () => {
     render(list({ readOnly: true, onRemove: () => {} }));

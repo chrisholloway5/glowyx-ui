@@ -2,8 +2,11 @@
 
 import { cn } from "cn";
 import { LinkIcon } from "lucide-react";
-import { type ForwardedRef, forwardRef } from "react";
+import { type ForwardedRef, forwardRef, useRef } from "react";
 import { useAsyncAction } from "../../hooks/use-async-action.js";
+import { useFocusHandover } from "../../hooks/use-focus-handover.js";
+import { useFormatLocale } from "../../hooks/use-format-locale.js";
+import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import {
   type AccessLink,
@@ -43,14 +46,21 @@ export type AccessListLinkProps = Omit<
 /** The link to the thing: who gets in with it, and the address to copy. */
 export const AccessListLink = forwardRef<HTMLDivElement, AccessListLinkProps>(
   function AccessListLink(
-    { link, rights, onLinkChange, size = "md", locale, labels, className, ...props },
+    { link, rights, onLinkChange, size = "md", locale: given, labels, className, ...props },
     ref,
   ) {
     const words = { ...accessListLabels, ...labels };
+    const locale = useFormatLocale(given);
     const action = useAsyncAction(async (_, next: AccessLink) => {
       await onLinkChange?.(next);
     });
     const isOpen = link.right !== null;
+    const root = useRef<HTMLDivElement>(null);
+    const merged = useMergedRefs(root, ref);
+    // A link that is closed from outside takes the address and the switch with it.
+    useFocusHandover(root, isOpen, () =>
+      root.current?.querySelector<HTMLElement>("[role=combobox]"),
+    );
 
     return usePart(
       "div",
@@ -104,7 +114,7 @@ export const AccessListLink = forwardRef<HTMLDivElement, AccessListLinkProps>(
           </>
         ),
       },
-      ref as ForwardedRef<HTMLElement>,
+      merged as ForwardedRef<HTMLElement>,
       { "data-open": isOpen ? "" : undefined },
     );
   },
