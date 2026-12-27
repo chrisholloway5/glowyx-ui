@@ -1246,6 +1246,47 @@ test.describe("for everybody", () => {
     await expect(cards(page)).toHaveCount(1);
   });
 
+  test("keeps what somebody wrote about themselves before the page woke up, below what was there", async ({
+    page,
+  }) => {
+    const about = page.getByRole("textbox", { name: "What it should know about you" });
+    await open(page, "/settings/");
+    const kept: string[] = [];
+    for (const line of ["I look after the plums.", "Short sentences, please."]) {
+      let wake = () => {};
+      const awake = new Promise<void>((done) => {
+        wake = done;
+      });
+      await page.route("**/*.js", async (route) => {
+        await awake;
+        await route.fallback();
+      });
+      await page.goto(page.url(), { waitUntil: "commit" });
+      await about.pressSequentially(line.slice(0, 9));
+      wake();
+      const text = [...kept, line.slice(0, 9)].join("\n");
+      await expect
+        .poll(() =>
+          page.evaluate(
+            () => JSON.parse(localStorage.getItem("tabbershaw-settings") ?? "{}").manner,
+          ),
+        )
+        .toBe(text);
+      await expect(about).toHaveValue(text);
+      await expect(about).toBeFocused();
+      await page.keyboard.type(line.slice(9));
+      kept.push(line);
+      await page.unroute("**/*.js");
+      await page.reload();
+      await expect(about).toHaveValue(kept.join("\n"));
+    }
+    // Nothing is added when the page comes without a server.
+    await page.getByRole("link", { name: "All conversations", exact: true }).click();
+    await expect(about).toHaveCount(0);
+    await page.getByRole("link", { name: "Settings", exact: true }).click();
+    await expect(about).toHaveValue(kept.join("\n"));
+  });
+
   test("deletes all that the browser keeps, and brings the samples back", async ({ page }) => {
     await open(page, "/settings/");
     await page.getByRole("button", { name: "Delete all" }).click();

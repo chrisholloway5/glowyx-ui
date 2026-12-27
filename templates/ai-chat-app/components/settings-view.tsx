@@ -26,16 +26,17 @@ import {
   TableRow,
   Textarea,
   toast,
+  useIsomorphicLayoutEffect,
   useTheme,
 } from "glowyx-ui";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { keyList } from "@/content/keys";
 import { site } from "@/content/site";
 import { isWay, type WayId, ways } from "@/content/ways";
 import { allChats, bringSamples, dropAll, useHeads } from "@/lib/chats";
 import { mishaps } from "@/lib/pretend/mishaps";
 import { saveFile } from "@/lib/save-file";
-import { type Settings, set, useSettings } from "@/lib/settings";
+import { type Settings, set, settings, useSettings } from "@/lib/settings";
 import { asData } from "@/lib/take-along";
 
 const sends: { value: Settings["send"]; label: string }[] = [
@@ -87,6 +88,36 @@ function Choose<Value extends string>({ items, value, onChange }: ChooseProps<Va
   );
 }
 
+const mostOfManner = 1000;
+
+function Manner({ value }: { value: string }) {
+  const field = useRef<HTMLTextAreaElement>(null);
+  const isRead = useRef(false);
+
+  // What somebody typed before the page woke up goes below what this browser has kept: they hadn't seen that yet.
+  useIsomorphicLayoutEffect(() => {
+    if (isRead.current || !field.current) return;
+    isRead.current = true;
+    const { value: early, defaultValue } = field.current;
+    if (early === defaultValue) return;
+    const kept = settings().manner;
+    change({ manner: (kept ? `${kept}\n${early}` : early).slice(0, mostOfManner) });
+  }, []);
+
+  return (
+    <Textarea
+      ref={field}
+      value={value}
+      onValueChange={(text) => change({ manner: text })}
+      placeholder="I look after the plums. Short sentences, please, and no Latin names."
+      maxLength={mostOfManner}
+      rows={3}
+      // Or a browser puts the old text back after a reload, as if somebody had just typed it.
+      autoComplete="off"
+    />
+  );
+}
+
 export function SettingsView() {
   const { way, manner, send, aloud, pretend } = useSettings();
   const { mode, setMode } = useTheme();
@@ -131,13 +162,7 @@ export function SettingsView() {
             {site.isPretend && " The stand-in takes no notice of it."}
           </SettingsRowDescription>
           <SettingsRowControl side="bottom">
-            <Textarea
-              value={manner}
-              onValueChange={(text) => change({ manner: text })}
-              placeholder="I look after the plums. Short sentences, please, and no Latin names."
-              maxLength={1000}
-              rows={3}
-            />
+            <Manner value={manner} />
           </SettingsRowControl>
         </SettingsRow>
         <SettingsRow>
