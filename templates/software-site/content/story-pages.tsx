@@ -81,7 +81,7 @@ export const storyContent: Record<Story["id"], ReactNode> = {
     <>
       <p>
         Under most stages there is no signal. Cellars, old libraries and the back rooms of museums
-        are no better, and that is where people look at the list the most.
+        are no better, and there people need the list most.
       </p>
       <p>
         So the day now lies on the phone itself. Open the list once where there is a connection, and
