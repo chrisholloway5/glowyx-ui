@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef, type Ref, StrictMode, useState } from "react";
+import { createRef, StrictMode, useState } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -11,7 +11,7 @@ const draft = { savedAt: "2026-05-05T14:20:00Z" };
 const other = { savedAt: "2026-05-06T09:00:00Z" };
 const props = { locale: "en-GB", timeZone: "UTC", now: "2026-05-07T10:00:00Z" };
 
-function App(over: Partial<DraftNoticeProps> & { ref?: Ref<HTMLElement> }) {
+function App(over: Partial<DraftNoticeProps>) {
   return (
     <form>
       <input aria-label="Full" defaultValue="x" />
@@ -505,7 +505,15 @@ describe("DraftNotice", () => {
 
   it("merges className last and forwards ref", () => {
     const ref = createRef<HTMLElement>();
-    render(<App ref={ref} className="opacity-50" />);
+    render(
+      <DraftNotice
+        ref={ref}
+        className="opacity-50"
+        draft={draft}
+        onContinue={() => {}}
+        onDiscard={() => {}}
+      />,
+    );
     expect(ref.current).toBe(root());
     expect(root()).toHaveClass("opacity-50");
   });
