@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useState } from "react";
 import { useControllableState } from "./use-controllable-state.js";
 import { useStableCallback } from "./use-stable-callback.js";
 
@@ -93,8 +93,12 @@ export function useCrossFilter<Row>(
   });
 
   /** The last answer for each dimension, and under "" the one that every filter has a say in. */
-  const kept = useRef(
-    new Map<string, { from: readonly Row[]; steps: readonly Step<Row>[]; rows: readonly Row[] }>(),
+  const [kept] = useState(
+    () =>
+      new Map<
+        string,
+        { from: readonly Row[]; steps: readonly Step<Row>[]; rows: readonly Row[] }
+      >(),
   );
   const answer = (own: string, isTable: boolean): readonly Row[] => {
     const steps = Object.entries(filters).flatMap(([name, by]): Step<Row>[] => {
@@ -104,7 +108,7 @@ export function useCrossFilter<Row>(
       return [[dimension.value, by]];
     });
     const key = isTable ? "" : `=${own}`;
-    const last = kept.current.get(key);
+    const last = kept.get(key);
     if (
       last?.from === rows &&
       last.steps.length === steps.length &&
@@ -113,7 +117,7 @@ export function useCrossFilter<Row>(
       return last.rows;
     }
     const found = rowsThat(rows, steps);
-    kept.current.set(key, { from: rows, steps, rows: found });
+    kept.set(key, { from: rows, steps, rows: found });
     return found;
   };
 
@@ -121,8 +125,8 @@ export function useCrossFilter<Row>(
     setFilters((last) => {
       const next = filter && !isEmpty(filter) ? filter : undefined;
       if (isSame(last[name], next)) return last;
-      const { [name]: _, ...others } = last;
-      return next ? { ...others, [name]: next } : others;
+      if (next) return { ...last, [name]: next };
+      return Object.fromEntries(Object.entries(last).filter(([other]) => other !== name));
     });
   });
   const clear = useStableCallback(() => {
