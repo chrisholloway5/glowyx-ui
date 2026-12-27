@@ -476,6 +476,16 @@ describe("BulkChange", () => {
     expect(screen.getByText("2 of 3 articles changed")).toBeTruthy();
   });
 
+  it("keeps the title of the records it was opened with", async () => {
+    const { rerender } = render(<BulkChange records={four} title="Change 4 articles" />);
+    await fetched();
+    await act(async () => void fireEvent.click(screen.getByRole("button", { name: labels.open })));
+    expect(await screen.findByRole("dialog", { name: "Change 4 articles" })).toBeTruthy();
+    // A page that loads its list again after the change has nothing ticked any more.
+    rerender(<BulkChange records={[]} title="Change 0 articles" />);
+    expect(screen.getByRole("dialog", { name: "Change 4 articles" })).toBeTruthy();
+  });
+
   it("changes nothing in a field that is gone", async () => {
     const page = (fields: data.BulkField[]) => <BulkChange records={four} fields={fields} />;
     const { rerender } = render(page([field("tax"), field("group")]));

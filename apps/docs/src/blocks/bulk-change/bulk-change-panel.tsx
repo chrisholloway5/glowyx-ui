@@ -83,6 +83,8 @@ export function ChangePanel({
   const onUndo = givenUndo ?? (isSample && givenUndo !== null ? sampleUndo : null);
   /** The records as they were when the dialog opened: what is ticked meanwhile isn't meant. */
   const [taken, setTaken] = useState(records);
+  /** It names them, and often their number. */
+  const [name, setName] = useState(title);
   const [all, setAll] = useState(matching);
   const isAll = all !== undefined;
   const [given, setRows] = useState<readonly Row[]>([{ ...empty, key: 0 }]);
@@ -102,6 +104,7 @@ export function ChangePanel({
     // The page can close it while it runs. What has come of it since is still to be seen.
     else if (!isUnderWay && (closedAt === null || phase === closedAt)) {
       setTaken(records);
+      setName(title);
       setAll(matching);
       setTallied(null);
       setRows([{ ...empty, key: 0 }]);
@@ -312,7 +315,7 @@ export function ChangePanel({
         className={cn(!isFinished && "sm:max-w-[60rem]")}
       >
         <ResponsiveDialogHeader>
-          <ResponsiveDialogTitle>{title}</ResponsiveDialogTitle>
+          <ResponsiveDialogTitle>{name}</ResponsiveDialogTitle>
         </ResponsiveDialogHeader>
         {phase.is === "finished" ? (
           <ChangeDone
