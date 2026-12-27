@@ -146,8 +146,10 @@ describe("useFrameMessages", () => {
   });
 
   it("knows a frame that had loaded before it could listen, as on a server's page", () => {
-    // Nobody can look into a page of others.
-    vi.spyOn(HTMLIFrameElement.prototype, "contentDocument", "get").mockReturnValue(null);
+    // Nobody can look into a page of others: not at its document, nor at the prototype of its window.
+    const postMessage = vi.fn();
+    const inside: Window = Object.assign(Object.create(null), { postMessage });
+    vi.spyOn(HTMLIFrameElement.prototype, "contentWindow", "get").mockReturnValue(inside);
     render(<Page origin={pay} onMessage={() => {}} />);
     const { post } = frame();
     send("one");

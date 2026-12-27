@@ -3432,6 +3432,10 @@
       "types": "./dist/hooks/use-announce.d.ts",
       "default": "./dist/hooks/use-announce.js"
     },
+    "./use-app-update": {
+      "types": "./dist/hooks/use-app-update.d.ts",
+      "default": "./dist/hooks/use-app-update.js"
+    },
     "./use-async-action": {
       "types": "./dist/hooks/use-async-action.d.ts",
       "default": "./dist/hooks/use-async-action.js"
@@ -3447,6 +3451,10 @@
     "./use-auto-advance": {
       "types": "./dist/hooks/use-auto-advance.d.ts",
       "default": "./dist/hooks/use-auto-advance.js"
+    },
+    "./use-box-select": {
+      "types": "./dist/hooks/use-box-select.d.ts",
+      "default": "./dist/hooks/use-box-select.js"
     },
     "./use-breakpoint": {
       "types": "./dist/hooks/use-breakpoint.d.ts",
@@ -3568,6 +3576,10 @@
       "types": "./dist/hooks/use-event-listener.d.ts",
       "default": "./dist/hooks/use-event-listener.js"
     },
+    "./use-eye-dropper": {
+      "types": "./dist/hooks/use-eye-dropper.d.ts",
+      "default": "./dist/hooks/use-eye-dropper.js"
+    },
     "./use-favicon": {
       "types": "./dist/hooks/use-favicon.d.ts",
       "default": "./dist/hooks/use-favicon.js"
@@ -3599,6 +3611,10 @@
     "./use-form-submit": {
       "types": "./dist/hooks/use-form-submit.d.ts",
       "default": "./dist/hooks/use-form-submit.js"
+    },
+    "./use-frame-messages": {
+      "types": "./dist/hooks/use-frame-messages.d.ts",
+      "default": "./dist/hooks/use-frame-messages.js"
     },
     "./use-fullscreen": {
       "types": "./dist/hooks/use-fullscreen.d.ts",
@@ -3656,6 +3672,10 @@
       "types": "./dist/hooks/use-input-kind.d.ts",
       "default": "./dist/hooks/use-input-kind.js"
     },
+    "./use-install-prompt": {
+      "types": "./dist/hooks/use-install-prompt.d.ts",
+      "default": "./dist/hooks/use-install-prompt.js"
+    },
     "./use-interval": {
       "types": "./dist/hooks/use-interval.d.ts",
       "default": "./dist/hooks/use-interval.js"
@@ -3703,6 +3723,10 @@
     "./use-media-query": {
       "types": "./dist/hooks/use-media-query.d.ts",
       "default": "./dist/hooks/use-media-query.js"
+    },
+    "./use-media-session": {
+      "types": "./dist/hooks/use-media-session.d.ts",
+      "default": "./dist/hooks/use-media-session.js"
     },
     "./use-media-state": {
       "types": "./dist/hooks/use-media-state.d.ts",
@@ -3763,6 +3787,10 @@
     "./use-passkey": {
       "types": "./dist/hooks/use-passkey.d.ts",
       "default": "./dist/hooks/use-passkey.js"
+    },
+    "./use-picture-in-picture": {
+      "types": "./dist/hooks/use-picture-in-picture.d.ts",
+      "default": "./dist/hooks/use-picture-in-picture.js"
     },
     "./use-pointer-drag": {
       "types": "./dist/hooks/use-pointer-drag.d.ts",
@@ -3875,6 +3903,10 @@
     "./use-speech": {
       "types": "./dist/hooks/use-speech.d.ts",
       "default": "./dist/hooks/use-speech.js"
+    },
+    "./use-spring": {
+      "types": "./dist/hooks/use-spring.d.ts",
+      "default": "./dist/hooks/use-spring.js"
     },
     "./use-stable-callback": {
       "types": "./dist/hooks/use-stable-callback.d.ts",

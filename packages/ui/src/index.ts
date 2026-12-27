@@ -8236,6 +8236,12 @@ export {
   useAnnounce,
 } from "./hooks/use-announce.js";
 export {
+  type AppUpdateStatus,
+  type UseAppUpdateOptions,
+  type UseAppUpdateReturn,
+  useAppUpdate,
+} from "./hooks/use-app-update.js";
+export {
   type AsyncActionResult,
   type UseAsyncActionOptions,
   type UseAsyncActionReturn,
@@ -8261,6 +8267,12 @@ export {
   type UseAutoAdvanceReturn,
   useAutoAdvance,
 } from "./hooks/use-auto-advance.js";
+export {
+  type BoxSelectRect,
+  type UseBoxSelectOptions,
+  type UseBoxSelectReturn,
+  useBoxSelect,
+} from "./hooks/use-box-select.js";
 export {
   type Breakpoint,
   breakpoints,
@@ -8424,6 +8436,7 @@ export {
   useEventDrag,
 } from "./hooks/use-event-drag.js";
 export { type UseEventListenerOptions, useEventListener } from "./hooks/use-event-listener.js";
+export { type UseEyeDropperReturn, useEyeDropper } from "./hooks/use-eye-dropper.js";
 export { type UseFaviconOptions, useFavicon } from "./hooks/use-favicon.js";
 export {
   FieldGroupInput,
@@ -8457,6 +8470,7 @@ export {
   type UseFormSubmitReturn,
   useFormSubmit,
 } from "./hooks/use-form-submit.js";
+export { type UseFrameMessagesOptions, useFrameMessages } from "./hooks/use-frame-messages.js";
 export {
   type UseFullscreenOptions,
   type UseFullscreenReturn,
@@ -8503,6 +8517,11 @@ export {
 } from "./hooks/use-image-status.js";
 export { type UseInViewOptions, useInView } from "./hooks/use-in-view.js";
 export { getInputKind, type InputKind, useInputKind } from "./hooks/use-input-kind.js";
+export {
+  type InstallPromptStatus,
+  type UseInstallPromptReturn,
+  useInstallPrompt,
+} from "./hooks/use-install-prompt.js";
 export { type UseIntervalOptions, useInterval } from "./hooks/use-interval.js";
 export { type UseIsCutOptions, type UseIsCutReturn, useIsCut } from "./hooks/use-is-cut.js";
 export { useIsomorphicLayoutEffect } from "./hooks/use-isomorphic-layout-effect.js";
@@ -8546,6 +8565,11 @@ export {
   useLongPress,
 } from "./hooks/use-long-press.js";
 export { type UseMediaQueryOptions, useMediaQuery } from "./hooks/use-media-query.js";
+export {
+  type MediaSessionTrack,
+  type UseMediaSessionOptions,
+  useMediaSession,
+} from "./hooks/use-media-session.js";
 export {
   createMediaStore,
   type MediaRange,
@@ -8629,6 +8653,10 @@ export {
   type UsePasskeyReturn,
   usePasskey,
 } from "./hooks/use-passkey.js";
+export {
+  type UsePictureInPictureReturn,
+  usePictureInPicture,
+} from "./hooks/use-picture-in-picture.js";
 export {
   type PointerDragEnd,
   type PointerDragPoint,
@@ -8743,6 +8771,7 @@ export {
   type UseSpeechReturn,
   useSpeech,
 } from "./hooks/use-speech.js";
+export { type UseSpringOptions, useSpring } from "./hooks/use-spring.js";
 export { useStableCallback } from "./hooks/use-stable-callback.js";
 export { type UseSteadyPendingOptions, useSteadyPending } from "./hooks/use-steady-pending.js";
 export {

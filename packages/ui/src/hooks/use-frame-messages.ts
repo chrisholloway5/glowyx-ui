@@ -41,10 +41,13 @@ function originOf(address: string): string {
  * Whether the page in the frame stood before anybody could hear its load event, as on a page that a
  * server drew. A frame starts with an empty page of our own, and a page of others is hidden from us.
  */
-function hasLoaded({ contentDocument: inside }: HTMLIFrameElement): boolean {
-  return inside
-    ? inside.readyState === "complete" && inside.URL !== "about:blank"
-    : document.readyState === "complete";
+function hasLoaded({ contentWindow: inside }: HTMLIFrameElement): boolean {
+  if (!inside) return false;
+  // Another site's window hides even its prototype. Asked for its document, Safari would write an
+  // error into the console.
+  if (Object.getPrototypeOf(inside) === null) return document.readyState === "complete";
+  const { readyState, URL: address } = inside.document;
+  return readyState === "complete" && address !== "about:blank";
 }
 
 /**

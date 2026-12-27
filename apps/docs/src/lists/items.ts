@@ -1923,6 +1923,7 @@ import useActivePlaceItem from "../content/items/use-active-place.ts";
 import useAddressStateItem from "../content/items/use-address-state.ts";
 import useAfterPressItem from "../content/items/use-after-press.ts";
 import useAnnounceItem from "../content/items/use-announce.ts";
+import useAppUpdateItem from "../content/items/use-app-update.ts";
 import useAppointmentSlotsItem from "../content/items/use-appointment-slots.ts";
 import useAppointmentViewItem from "../content/items/use-appointment-view.ts";
 import useAsyncActionItem from "../content/items/use-async-action.ts";
@@ -1931,6 +1932,7 @@ import useAttachItem from "../content/items/use-attach.ts";
 import useAudioLevelItem from "../content/items/use-audio-level.ts";
 import useAutoAdvanceItem from "../content/items/use-auto-advance.ts";
 import useBackgroundItem from "../content/items/use-background.ts";
+import useBoxSelectItem from "../content/items/use-box-select.ts";
 import useBreakpointItem from "../content/items/use-breakpoint.ts";
 import useBrowserDictationItem from "../content/items/use-browser-dictation.ts";
 import useCarouselScrollItem from "../content/items/use-carousel-scroll.ts";
@@ -1971,6 +1973,7 @@ import useEventCalendarDragItem from "../content/items/use-event-calendar-drag.t
 import useEventCalendarOutletItem from "../content/items/use-event-calendar-outlet.ts";
 import useEventDragItem from "../content/items/use-event-drag.ts";
 import useEventListenerItem from "../content/items/use-event-listener.ts";
+import useEyeDropperItem from "../content/items/use-eye-dropper.ts";
 import useFaviconItem from "../content/items/use-favicon.ts";
 import useFieldGroupItem from "../content/items/use-field-group.ts";
 import useFileDropItem from "../content/items/use-file-drop.ts";
@@ -1984,6 +1987,7 @@ import useFormResetItem from "../content/items/use-form-reset.ts";
 import useFormSubmitItem from "../content/items/use-form-submit.ts";
 import useFormatLocaleItem from "../content/items/use-format-locale.ts";
 import useFrameItem from "../content/items/use-frame.ts";
+import useFrameMessagesItem from "../content/items/use-frame-messages.ts";
 import useFullscreenItem from "../content/items/use-fullscreen.ts";
 import useGamepadItem from "../content/items/use-gamepad.ts";
 import useGridCellsItem from "../content/items/use-grid-cells.ts";
@@ -2000,6 +2004,7 @@ import useImageColorsItem from "../content/items/use-image-colors.ts";
 import useImageStatusItem from "../content/items/use-image-status.ts";
 import useInViewItem from "../content/items/use-in-view.ts";
 import useInputKindItem from "../content/items/use-input-kind.ts";
+import useInstallPromptItem from "../content/items/use-install-prompt.ts";
 import useIntervalItem from "../content/items/use-interval.ts";
 import useIsCutItem from "../content/items/use-is-cut.ts";
 import useIsomorphicLayoutEffectItem from "../content/items/use-isomorphic-layout-effect.ts";
@@ -2015,6 +2020,7 @@ import useLoaderItem from "../content/items/use-loader.ts";
 import useLongPressItem from "../content/items/use-long-press.ts";
 import useMapFrameItem from "../content/items/use-map-frame.ts";
 import useMediaQueryItem from "../content/items/use-media-query.ts";
+import useMediaSessionItem from "../content/items/use-media-session.ts";
 import useMediaStateItem from "../content/items/use-media-state.ts";
 import useMergedRefsItem from "../content/items/use-merged-refs.ts";
 import useMessageFormItem from "../content/items/use-message-form.ts";
@@ -2033,6 +2039,7 @@ import usePanZoomItem from "../content/items/use-pan-zoom.ts";
 import usePartItem from "../content/items/use-part.ts";
 import usePasskeyItem from "../content/items/use-passkey.ts";
 import usePasswordStrengthInputItem from "../content/items/use-password-strength-input.ts";
+import usePictureInPictureItem from "../content/items/use-picture-in-picture.ts";
 import usePointerDragItem from "../content/items/use-pointer-drag.ts";
 import usePointerFollowItem from "../content/items/use-pointer-follow.ts";
 import usePositionItem from "../content/items/use-position.ts";
@@ -2070,6 +2077,7 @@ import useSmoothTextItem from "../content/items/use-smooth-text.ts";
 import useSortableTreeDragItem from "../content/items/use-sortable-tree-drag.ts";
 import useSoundItem from "../content/items/use-sound.ts";
 import useSpeechItem from "../content/items/use-speech.ts";
+import useSpringItem from "../content/items/use-spring.ts";
 import useStableCallbackItem from "../content/items/use-stable-callback.ts";
 import useSteadyPendingItem from "../content/items/use-steady-pending.ts";
 import useSteadyValueItem from "../content/items/use-steady-value.ts";
@@ -3623,10 +3631,12 @@ export const items = listOf(
   fontZillaSlabItem,
   useAddressStateItem,
   useAnnounceItem,
+  useAppUpdateItem,
   useAsyncActionItem,
   useAsyncOptionsItem,
   useAudioLevelItem,
   useAutoAdvanceItem,
+  useBoxSelectItem,
   useBreakpointItem,
   useClickOutsideItem,
   useComposingItem,
@@ -3655,6 +3665,7 @@ export const items = listOf(
   useEnterExitItem,
   useEventDragItem,
   useEventListenerItem,
+  useEyeDropperItem,
   useFaviconItem,
   useFieldGroupItem,
   useFileDropItem,
@@ -3663,6 +3674,7 @@ export const items = listOf(
   useFocusTrapItem,
   useFocusWithinItem,
   useFormSubmitItem,
+  useFrameMessagesItem,
   useFullscreenItem,
   useGamepadItem,
   useGridCellsItem,
@@ -3675,6 +3687,7 @@ export const items = listOf(
   useImageColorsItem,
   useImageStatusItem,
   useInputKindItem,
+  useInstallPromptItem,
   useIntervalItem,
   useInViewItem,
   useIsCutItem,
@@ -3686,6 +3699,7 @@ export const items = listOf(
   useListKeysItem,
   useLongPressItem,
   useMediaQueryItem,
+  useMediaSessionItem,
   useMediaStateItem,
   useMergedRefsItem,
   useMoneyItem,
@@ -3700,6 +3714,7 @@ export const items = listOf(
   usePageVisibleItem,
   usePanZoomItem,
   usePasskeyItem,
+  usePictureInPictureItem,
   usePointerDragItem,
   usePositionItem,
   usePreloadItem,
@@ -3726,6 +3741,7 @@ export const items = listOf(
   useSmoothTextItem,
   useSoundItem,
   useSpeechItem,
+  useSpringItem,
   useStableCallbackItem,
   useSteadyPendingItem,
   useSteadyValueItem,

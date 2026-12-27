@@ -20,7 +20,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | Version | Where it stands | Its pieces by name |
 |:---|:---|:---|
-| [0.3.1: two more whole templates](#031-two-more-whole-templates) | planned | 67 finished, 1 to come |
+| [0.3.1: two more whole templates](#031-two-more-whole-templates) | planned | 75 finished, 1 to come |
 | [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 1 being made, 1,023 to come |
 | [0.5.0: maps, networks and 4,000 React components](#050-maps-networks-and-4000-react-components) | planned | 769 to come |
 | [0.6.0: 6,000 React components](#060-6000-react-components) | planned | 641 to come |
@@ -41,7 +41,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 | **CSS variables**: settings for colours, sizes and corners | 1,269 | 0 | 0 | **1,269** | 6,000 or more | 0.6.0 | 21 % `■■□□□□□□□□` |
 | **A Figma kit** for designers | 0 | 0 | +1 | **1** | 1 | 0.3.1 | 0 % `▨▨▨▨▨▨▨▨▨▨` |
 | **Themes**: ready-made looks | 1 | +3 | 0 | **4** | 180 or more | 0.6.0 | 2 % `□□□□□□□□□□` |
-| **Hooks**: small helpers for developers | 105 | +29 | 0 | **134** | 600 or more | 0.6.0 | 22 % `■■□□□□□□□□` |
+| **Hooks**: small helpers for developers | 105 | +37 | 0 | **142** | 600 or more | 0.6.0 | 23 % `■■□□□□□□□□` |
 
 On 26 December 2026 every goal was made three times as high as before. The earlier ones, such as 2,000 React components, are now steps on the way:
 
@@ -227,7 +227,7 @@ The components work in Safari's engine and on a screen as small as a phone's, an
 
 Checked, and brought together on [a branch of its own](https://github.com/chrisholloway5/glowyx-ui/tree/pieces). `npm install glowyx-ui` doesn't have it yet.
 
-**67 pieces wait for 0.3.1.** [The page on 0.3.1](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.3.1.md) says of each what it is.
+**75 pieces wait for 0.3.1.** [The page on 0.3.1](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.3.1.md) says of each what it is.
 
 <details>
 <summary>Components: 26</summary>
@@ -262,9 +262,9 @@ Accounts and Billing
 </details>
 
 <details>
-<summary>For developers: 29</summary>
+<summary>For developers: 37</summary>
 
-- **Hooks:** useComposing, useCrossFilter, useDeviceTilt, useDoublePress, useFilePicker, useGamepad, useHover, useItemList, useListKeys, useMotionBudget, useMutationObserver, useNotification, usePosition, usePreload, useScreenShare, useScript, useSearchList, useSelection, useSharedState, useSpeech, useSteadyValue, useTextSelection, useTurnGesture, useTween, useTwoFingers, useVariant, useViewTime, useWebSocket, useWorker
+- **Hooks:** useAppUpdate, useBoxSelect, useComposing, useCrossFilter, useDeviceTilt, useDoublePress, useEyeDropper, useFilePicker, useFrameMessages, useGamepad, useHover, useInstallPrompt, useItemList, useListKeys, useMediaSession, useMotionBudget, useMutationObserver, useNotification, usePictureInPicture, usePosition, usePreload, useScreenShare, useScript, useSearchList, useSelection, useSharedState, useSpeech, useSpring, useSteadyValue, useTextSelection, useTurnGesture, useTween, useTwoFingers, useVariant, useViewTime, useWebSocket, useWorker
 
 </details>
 
@@ -458,7 +458,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 - [ ] **The sections and pages that 0.3.0 still lacks,** by name below.
 - [ ] **Repairs:** the [faults that we know](#faults-that-we-know) that 0.3.0 leaves.
 
-**By name:** 67 finished, 1 to come. [The page on 0.3.1](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.3.1.md) names all of them and says of each what it is. With all of these, there are 851 React components.
+**By name:** 75 finished, 1 to come. [The page on 0.3.1](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.3.1.md) names all of them and says of each what it is. With all of these, there are 851 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
@@ -466,7 +466,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 | Charts | 5 | 0 | 0 |
 | Sections and pages for apps | 3 | 0 | 0 |
 | Whole templates | 1 | 0 | 1 |
-| For developers | 29 | 0 | 0 |
+| For developers | 37 | 0 | 0 |
 | Themes and styles | 3 | 0 | 0 |
 
 Still to come in 0.3.1:
@@ -489,14 +489,14 @@ Online Shop
 - [ ] Each of the templates tried from its first command to a running website.
 - [ ] All of it through GitHub's checks in three browser engines, the changelog, and npm.
 
-**Ready so far, and not released yet: 34 more React components, 1 more whole template, 29 more hooks and 3 more themes.** Until it is out, `npm install glowyx-ui` gives you 0.3.0.
+**Ready so far, and not released yet: 34 more React components, 1 more whole template, 37 more hooks and 3 more themes.** Until it is out, `npm install glowyx-ui` gives you 0.3.0.
 
 | In 0.3.1 | In all | New | What they are |
 |:---|---:|---:|:---|
 | [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 700 | 31 | Each with a live preview, its code, its props and accessibility notes |
 | The same in every variant, size and state | 30,212 | 239 | Every combination that you can ask for with props |
 | [Whole templates](https://glowyx-ui.com/docs/templates/) | 9 | 1 | A finished website or app to start from |
-| [Hooks](https://glowyx-ui.com/docs/hooks/) | 134 | 29 | Among the new ones: useScript, useListKeys, useSelection, useFilePicker |
+| [Hooks](https://glowyx-ui.com/docs/hooks/) | 142 | 37 | Among the new ones: useScript, useListKeys, useSelection, useFilePicker |
 | [Sections](https://glowyx-ui.com/docs/blocks/) | 151 | 3 | Parts of a page and whole pages, to copy |
 | [Themes](https://glowyx-ui.com/docs/themes/) | 4 | 3 | Colours, corners and shadows, for light and dark mode |
 

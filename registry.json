@@ -21938,6 +21938,18 @@
       ]
     },
     {
+      "name": "use-app-update",
+      "type": "registry:hook",
+      "title": "useAppUpdate",
+      "description": "Tells when a new version of your app waits behind the one that is open.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-app-update.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-async-action",
       "type": "registry:hook",
       "title": "useAsyncAction",
@@ -21981,6 +21993,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-auto-advance.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-box-select",
+      "type": "registry:hook",
+      "title": "useBoxSelect",
+      "description": "Chooses many things by drawing a box around them with the mouse.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-box-select.ts",
           "type": "registry:hook"
         }
       ]
@@ -22322,6 +22346,18 @@
       ]
     },
     {
+      "name": "use-eye-dropper",
+      "type": "registry:hook",
+      "title": "useEyeDropper",
+      "description": "Picks a colour from anywhere on the screen with the browser's own dropper.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-eye-dropper.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-favicon",
       "type": "registry:hook",
       "title": "useFavicon",
@@ -22413,6 +22449,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-form-submit.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-frame-messages",
+      "type": "registry:hook",
+      "title": "useFrameMessages",
+      "description": "Talks with the page in an iframe, and hears no other page.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-frame-messages.ts",
           "type": "registry:hook"
         }
       ]
@@ -22562,6 +22610,18 @@
       ]
     },
     {
+      "name": "use-install-prompt",
+      "type": "registry:hook",
+      "title": "useInstallPrompt",
+      "description": "Offers to install a web app at a moment of your choice, not the browser's.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-install-prompt.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-interval",
       "type": "registry:hook",
       "title": "useInterval",
@@ -22689,6 +22749,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-media-query.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-media-session",
+      "type": "registry:hook",
+      "title": "useMediaSession",
+      "description": "Shows what plays on the lock screen, and lets its buttons drive your player.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-media-session.ts",
           "type": "registry:hook"
         }
       ]
@@ -22857,6 +22929,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-passkey.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-picture-in-picture",
+      "type": "registry:hook",
+      "title": "usePictureInPicture",
+      "description": "Shows a video in the small window that stays above all others.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-picture-in-picture.ts",
           "type": "registry:hook"
         }
       ]
@@ -23169,6 +23253,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-speech.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-spring",
+      "type": "registry:hook",
+      "title": "useSpring",
+      "description": "A number that goes to its target on a spring, and keeps its speed on the way.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-spring.ts",
           "type": "registry:hook"
         }
       ]
