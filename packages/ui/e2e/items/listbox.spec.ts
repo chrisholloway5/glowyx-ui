@@ -100,6 +100,18 @@ test("the arrows go through the list from the search, which keeps the focus", as
   await expect(box.locator("[data-highlighted]")).toHaveCount(0);
 });
 
+test("says that there is nothing only where there is nothing", async ({ page }) => {
+  await open(page);
+  const said = page.locator("[data-slot=listbox-nothing]:visible");
+  await expect(list(page, "Short").getByRole("option")).toHaveCount(2);
+  await expect(said).toHaveCount(0);
+  const search = page.getByLabel("Find an item");
+  await search.fill("nowhere");
+  await expect(said).toHaveCount(1);
+  await search.fill("");
+  await expect(said).toHaveCount(0);
+});
+
 test("a horizontal list scrolls sideways to its item", async ({ page }) => {
   await open(page);
   const box = list(page, "Across");

@@ -722,7 +722,8 @@ function ListboxRoot(
                 </div>
                 <div
                   data-slot="listbox-nothing"
-                  className="flex flex-col [display:var(--glowyx-listbox-nothing,flex)]"
+                  // Without `flex` beside it, which would win and show the message under every list.
+                  className="flex-col [display:var(--glowyx-listbox-nothing,flex)]"
                 >
                   {empty}
                 </div>
