@@ -11,6 +11,7 @@ import {
   useState,
 } from "react";
 import { useAnnounce } from "../../hooks/use-announce.js";
+import { useFocusHandover } from "../../hooks/use-focus-handover.js";
 import { useFormReset, useResetValue } from "../../hooks/use-form-reset.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { isEmail } from "../../lib/email-field-suggest.js";
@@ -146,6 +147,11 @@ export const RecipientsField = forwardRef<HTMLDivElement, RecipientsFieldProps>(
       const timer = setTimeout(() => setFlashing([]), 900);
       return () => clearTimeout(timer);
     }, [flashing]);
+
+    // A chip can go from outside too, while it has the focus. `goTo` below says better where to.
+    useFocusHandover(root, value, () =>
+      root.current?.querySelector<HTMLElement>("[data-slot=recipients-field-input]"),
+    );
 
     /** Where the focus goes once the chips are drawn: a chip, or the box of a line. */
     const goTo = useRef<{ line: RecipientsLine; address: string | undefined }>(undefined);

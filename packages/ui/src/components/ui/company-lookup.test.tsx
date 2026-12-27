@@ -153,6 +153,30 @@ describe("CompanyLookup", () => {
     error.mockRestore();
   });
 
+  it("writes the day for a German reader once the server's page has woken", async () => {
+    const closed = { ...bremen, state: "closed" as const, since: "2025-05-03" };
+    const tree = <CompanyLookup {...shared} defaultValue={closed} />;
+    const host = document.createElement("div");
+    host.innerHTML = renderToString(tree);
+    document.body.append(host);
+    expect(host).toHaveTextContent("Closed since May 3, 2025");
+    // A call with no locale writes German, as a visitor's browser might.
+    const Original = Intl.DateTimeFormat;
+    class German extends Original {
+      constructor(locales?: Intl.LocalesArgument, options?: Intl.DateTimeFormatOptions) {
+        super(locales ?? "de-DE", options);
+      }
+    }
+    vi.spyOn(Intl, "DateTimeFormat").mockImplementation(German);
+    const error = vi.spyOn(console, "error");
+    const root = await act(async () => hydrateRoot(host, <StrictMode>{tree}</StrictMode>));
+    expect(error).not.toHaveBeenCalled();
+    expect(host).toHaveTextContent("Closed since 3. Mai 2025");
+    act(() => root.unmount());
+    host.remove();
+    vi.restoreAllMocks();
+  });
+
   it("has no axe violations, open and chosen", async () => {
     render(<CompanyLookup {...shared} byHand={<input aria-label="Name" />} />);
     await search();

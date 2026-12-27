@@ -9,13 +9,14 @@ import {
   forwardRef,
   type ReactElement,
   type ReactNode,
-  useEffect,
   useId,
   useRef,
   useState,
 } from "react";
 import { flushSync } from "react-dom";
 import type { AsyncOptionsPage, AsyncOptionsRequest } from "../../hooks/use-async-options.js";
+import { useDateSettings } from "../../hooks/use-date-settings.js";
+import { useFocusHandover } from "../../hooks/use-focus-handover.js";
 import { useFormReset, useResetValue } from "../../hooks/use-form-reset.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import type { FieldSize } from "../../lib/field-styles.js";
@@ -115,13 +116,15 @@ export interface CompanyLookupOwnProps {
 export type CompanyLookupProps = CompanyLookupOwnProps &
   Omit<ComponentPropsWithoutRef<"input">, keyof CompanyLookupOwnProps | "children" | "multiple">;
 
+/** What can take the focus among your own fields. */
+const FIRST = "input:not([type=hidden]), select, textarea, button, a[href]";
 const sameId = (a: Company | null, b: Company | null) => a?.id === b?.id;
 const town = (company: Company) => company.address?.at(-1);
 const numberOf = ({ number, numberLabel }: Company) =>
   number && [numberLabel, number].filter(Boolean).join(" ");
 const plainName = (name: string) => name.trim().toLowerCase();
 
-function dayOf(since: string | undefined, locale: string | undefined): string | undefined {
+function dayOf(since: string | undefined, locale: Intl.LocalesArgument): string | undefined {
   // A year alone stays as it is.
   if (!since || !/^\d{4}-\d\d-\d\d/.test(since)) return since;
   const date = new Date(since);
@@ -177,6 +180,8 @@ export const CompanyLookup = forwardRef(function CompanyLookup(
   forwardedRef: ForwardedRef<HTMLInputElement>,
 ): ReactElement {
   const words = { ...english, ...labels };
+  // The server and the first paint write the same, then the reader's own language.
+  const { locale: language } = useDateSettings({ locale });
   const input = useRef<HTMLInputElement>(null);
   const ref = useMergedRefs(forwardedRef, input);
   // Stands there also while the card does, so that the form's reset is heard.
@@ -203,16 +208,15 @@ export const CompanyLookup = forwardRef(function CompanyLookup(
   const titleId = useId();
 
   /** Where the focus goes once what had it is gone. */
-  const next = useRef<"field" | "card" | null>(null);
+  const root = useRef<HTMLDivElement>(null);
   const change = useRef<HTMLButtonElement>(null);
   const shownCard = value !== null && !editing && !isByHand;
-  useEffect(() => {
-    if (next.current === "card" && shownCard) change.current?.focus();
-    else if (next.current === "field" && !shownCard) {
-      input.current?.focus();
-      input.current?.select();
-    } else return;
-    next.current = null;
+  // The card, the field and your own fields take each other's place.
+  useFocusHandover(root, isByHand ? "hand" : shownCard ? "card" : "field", () => {
+    if (shownCard) return change.current;
+    if (isByHand) return root.current?.querySelector<HTMLElement>(FIRST);
+    input.current?.select();
+    return input.current;
   });
 
   const choose = (company: Company | null, reason: CompanyLookupDetails["reason"]) => {
@@ -225,11 +229,6 @@ export const CompanyLookup = forwardRef(function CompanyLookup(
     });
     if (!isCancelled) setValue(company);
     return !isCancelled;
-  };
-
-  const settle = () => {
-    next.current = "card";
-    setEditing(false);
   };
 
   const fact = (id: string, text: string | undefined, bold: ReadonlySet<string>) =>
@@ -246,7 +245,7 @@ export const CompanyLookup = forwardRef(function CompanyLookup(
     );
 
   const stateWords = (company: Company) =>
-    company.state === "active" ? undefined : words[company.state](dayOf(company.since, locale));
+    company.state === "active" ? undefined : words[company.state](dayOf(company.since, language));
 
   const renderItem = (company: Company) => {
     const bold = differing(company, seen.current);
@@ -288,12 +287,13 @@ export const CompanyLookup = forwardRef(function CompanyLookup(
       <>
         {typeof byHand === "function" ? byHand(typed.current) : byHand}
         <Button
+          // Keys, or React keeps the pressed button and only renames it.
+          key="search"
           data-slot="company-lookup-search"
           variant="link"
           size="sm"
           className="self-start"
           onClick={() => {
-            next.current = "field";
             setByHand(false);
           }}
         >
@@ -348,7 +348,6 @@ export const CompanyLookup = forwardRef(function CompanyLookup(
             size="sm"
             disabled={disabled}
             onClick={() => {
-              next.current = "field";
               setEditing(true);
             }}
           >
@@ -390,13 +389,13 @@ export const CompanyLookup = forwardRef(function CompanyLookup(
             // While the card's company is being changed, an emptied field takes nothing away.
             if (company === null && editing) return;
             if (!choose(company, company ? "choose" : "clear")) details.cancel();
-            else if (company) settle();
+            else if (company) setEditing(false);
           }}
           open={open}
           onOpenChange={(isOpen, details) => {
             setOpen(isOpen);
             // The same one again, which changes nothing.
-            if (!isOpen && details.reason === "item-press" && editing) settle();
+            if (!isOpen && details.reason === "item-press" && editing) setEditing(false);
           }}
           onPaste={(event: ClipboardEvent<HTMLInputElement>) => {
             onPaste?.(event);
@@ -409,11 +408,12 @@ export const CompanyLookup = forwardRef(function CompanyLookup(
             event.preventDefault();
             event.stopPropagation();
             setOpen(false);
-            settle();
+            setEditing(false);
           }}
         />
         {byHand !== undefined && !readOnly && !disabled && (
           <Button
+            key="by-hand"
             data-slot="company-lookup-by-hand"
             variant="link"
             size="sm"
@@ -433,7 +433,11 @@ export const CompanyLookup = forwardRef(function CompanyLookup(
   }
 
   return (
-    <div data-slot="company-lookup" className={cn("flex min-w-0 flex-col gap-1", className)}>
+    <div
+      ref={root}
+      data-slot="company-lookup"
+      className={cn("flex min-w-0 flex-col gap-1", className)}
+    >
       {body}
       <input
         ref={anchor}

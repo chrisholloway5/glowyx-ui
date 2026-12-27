@@ -12,6 +12,7 @@ import {
 } from "react";
 import { useAnnounce } from "../../hooks/use-announce.js";
 import type { AsyncOptionsPage, AsyncOptionsRequest } from "../../hooks/use-async-options.js";
+import { useDateSettings } from "../../hooks/use-date-settings.js";
 import { useFormReset, useResetValue } from "../../hooks/use-form-reset.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { initialsOf } from "../../lib/avatar-initials.js";
@@ -189,7 +190,7 @@ const isSame = (a: Chosen, b: Chosen) => JSON.stringify(a) === JSON.stringify(b)
 const getId = ({ id }: PickerPerson) => id;
 const getText = ({ name }: PickerPerson) => name;
 
-function dayOf(until: string | undefined, locale: string | undefined): string | undefined {
+function dayOf(until: string | undefined, locale: Intl.LocalesArgument): string | undefined {
   const date = new Date(until ?? "");
   if (Number.isNaN(date.getTime())) return undefined;
   return new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", timeZone: "UTC" }).format(
@@ -224,6 +225,8 @@ const Root = forwardRef(function PeoplePicker(
   forwardedRef: ForwardedRef<HTMLInputElement>,
 ): ReactElement {
   const words = { ...english, ...labels };
+  // The server and the first paint write the same, then the reader's own language.
+  const { locale: language } = useDateSettings({ locale });
   const input = useRef<HTMLInputElement>(null);
   const { key, ref } = useFormReset(useMergedRefs(forwardedRef, input));
   const [chosen, setChosen] = useResetValue<Chosen>(key, valueProp, defaultValue ?? null, isSame);
@@ -288,7 +291,9 @@ const Root = forwardRef(function PeoplePicker(
   }, [hasGuest, announce, words.guestNote]);
 
   const awayOf = ({ away }: PickerPerson) =>
-    away ? words.away(dayOf(typeof away === "object" ? away.until : undefined, locale)) : undefined;
+    away
+      ? words.away(dayOf(typeof away === "object" ? away.until : undefined, language))
+      : undefined;
   const arrange = (people: readonly PickerPerson[], query: string): PickerGroup<PickerPerson>[] => {
     if (query !== "") return [{ rows: rowsOf(people) }];
     const me =

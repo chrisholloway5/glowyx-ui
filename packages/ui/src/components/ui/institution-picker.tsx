@@ -13,6 +13,7 @@ import {
   useState,
 } from "react";
 import type { AsyncOptionsPage, AsyncOptionsRequest } from "../../hooks/use-async-options.js";
+import { useFocusHandover } from "../../hooks/use-focus-handover.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { useRemembered } from "../../hooks/use-remembered.js";
 import { initialsOf } from "../../lib/avatar-initials.js";
@@ -146,7 +147,15 @@ export const InstitutionPicker = forwardRef(function InstitutionPicker(
   const [going, setGoing] = useState<Kept>();
   const [isEmpty, setEmpty] = useState(false);
   const query = useRef("");
-  const list = useRef<HTMLUListElement>(null);
+  const root = useRef<HTMLDivElement>(null);
+  const forgotten = useRef(0);
+  // A forgotten one takes its button with it: the next one stands in, or the field.
+  useFocusHandover(root, kept, () => {
+    const rows = root.current?.querySelectorAll<HTMLElement>(
+      "[data-slot=institution-picker-used-item]",
+    );
+    return rows?.[Math.min(forgotten.current, rows.length - 1)] ?? input.current;
+  });
 
   // Back from the sign-in, the browser shows the page as it was left.
   useEffect(() => {
@@ -175,11 +184,8 @@ export const InstitutionPicker = forwardRef(function InstitutionPicker(
   };
 
   const forget = (index: number) => {
-    const left = kept.filter((_, at) => at !== index);
-    setKept(left);
-    const items = list.current?.querySelectorAll<HTMLElement>("li");
-    const next = items?.[index + 1] ?? items?.[index - 1];
-    (next?.querySelector<HTMLElement>("a,button") ?? input.current)?.focus();
+    forgotten.current = index;
+    setKept(kept.filter((_, at) => at !== index));
   };
 
   const renderItem = (institution: Institution) => (
@@ -213,7 +219,11 @@ export const InstitutionPicker = forwardRef(function InstitutionPicker(
   );
 
   return (
-    <div data-slot="institution-picker" className={cn("flex min-w-0 flex-col gap-2", className)}>
+    <div
+      ref={root}
+      data-slot="institution-picker"
+      className={cn("flex min-w-0 flex-col gap-2", className)}
+    >
       <AsyncCombobox<Institution>
         {...props}
         ref={ref}
@@ -272,7 +282,6 @@ export const InstitutionPicker = forwardRef(function InstitutionPicker(
           </p>
           <ul
             data-slot="institution-picker-list"
-            ref={list}
             aria-label={words.used}
             className="flex flex-col gap-1"
           >
