@@ -159,6 +159,57 @@ describe("RecentRecords", () => {
     );
   });
 
+  it("leaves the browser alone for records it is given", async () => {
+    localStorage.setItem("mine", JSON.stringify({ at: Date.now(), value: three }));
+    const removed = vi.fn();
+    const pinned = vi.fn();
+    const given = [record("7", "Seven")];
+    render(
+      <RecentRecords
+        variant="list"
+        storageKey="mine"
+        records={given}
+        onRemove={removed}
+        onPinnedChange={pinned}
+      />,
+    );
+    expect(links()).toEqual(["Seven"]);
+    await userEvent.click(button("Pin Seven"));
+    await userEvent.click(cross("Seven"));
+    expect(pinned).toHaveBeenCalledWith("7", true);
+    expect(removed).toHaveBeenCalledWith("7");
+    expect(JSON.parse(localStorage.getItem("mine") ?? "{}").value).toEqual(three);
+    expect(
+      renderToString(<RecentRecords variant="list" storageKey="mine" records={given} />),
+    ).toContain("Seven");
+    expect(renderToString(<RecentRecords variant="list" />)).toContain("Nothing opened yet");
+  });
+
+  it("leaves out each stored record that lacks something", () => {
+    const whole = three[0] as RecentRecord;
+    const broken = [
+      null,
+      { ...whole, id: 4 },
+      { ...whole, id: "b", kind: undefined },
+      { ...whole, id: "c", title: 1 },
+      { ...whole, id: "d", href: undefined },
+      { ...whole, id: "e", at: "yesterday" },
+      { ...whole, id: "f", href: "javascript:alert(1)" },
+    ];
+    localStorage.setItem("broken", JSON.stringify({ at: Date.now(), value: [...broken, whole] }));
+    expect(renderHook(() => useRecentRecords("broken")).result.current.records).toEqual([whole]);
+  });
+
+  it("starts with an empty search every time it opens", async () => {
+    render(<RecentRecords records={three} />);
+    await userEvent.click(button("Recent"));
+    await userEvent.type(screen.getByRole("searchbox"), "harb");
+    await userEvent.keyboard("{Escape}{Escape}");
+    await waitFor(() => expect(screen.queryByRole("searchbox")).toBeNull());
+    await userEvent.click(button("Recent"));
+    expect(screen.getByRole("searchbox")).toHaveValue("");
+  });
+
   it("tells the app too when it keeps them itself", async () => {
     localStorage.setItem("recent", JSON.stringify({ at: Date.now(), value: three }));
     const pinned = vi.fn();

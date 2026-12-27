@@ -109,6 +109,17 @@ describe("BuyingGroup", () => {
     expect(screen.getByText("Nobody known who pays")).toBeInTheDocument();
   });
 
+  it("asks only for the parts that are needed, and marks a part that is on its way", async () => {
+    const answer = later();
+    render(group({ people: [mo], onChange: () => answer.promise }));
+    expect(screen.queryByText(/Uses/, { selector: "[data-slot*=missing] *" })).toBeNull();
+    await userEvent.selectOptions(part("Mo Hart"), "uses");
+    expect(part("Mo Hart")).toHaveAttribute("aria-busy", "true");
+    expect(stance("Mo Hart")).not.toHaveAttribute("aria-busy");
+    await act(async () => answer.yes());
+    expect(part("Mo Hart")).not.toHaveAttribute("aria-busy");
+  });
+
   it("tells unknown from neutral, by word and icon", () => {
     render(group({ people: [lin, { ...mo, stance: "neutral" }] }));
     const badges = [...document.querySelectorAll("[data-slot=buying-group-stance]")];
