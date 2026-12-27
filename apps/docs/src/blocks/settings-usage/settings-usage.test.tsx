@@ -292,6 +292,96 @@ describe("the stop", () => {
     );
   });
 
+  it("below what is spent already counts for the whole page once it is saved", async () => {
+    render(
+      <SettingsUsage
+        usage={over}
+        limits={{ tellAt: null, stopAt: "20.00" }}
+        actions={actionsWith()}
+      />,
+    );
+    expect(screen.getByText(/on the next bill: \$1\.28 so far/)).toBeVisible();
+    await userEvent.clear(sum());
+    await userEvent.type(sum(), "1");
+    await userEvent.click(save());
+    await userEvent.click(await screen.findByRole("button", { name: labels.ask }));
+    expect(await screen.findByText(/Your stop at \$1\.00 is reached/)).toBeVisible();
+    // Nothing goes on any more, so no bill and no pace may say so.
+    expect(screen.queryByText(/on the next bill: |At this pace/)).toBeNull();
+  });
+
+  it("that was raised is reached no more, and changes the forecast", async () => {
+    const stopped = withMetered({ used: 10640, extra: "1.28", isStopped: true });
+    const { rerender } = render(
+      <SettingsUsage
+        usage={stopped}
+        limits={{ tellAt: null, stopAt: "1.00" }}
+        actions={actionsWith()}
+      />,
+    );
+    await userEvent.clear(sum());
+    await userEvent.type(sum(), "5");
+    await userEvent.click(save());
+    expect(await screen.findByText(/your stop at \$5\.00 comes first/)).toBeVisible();
+    expect(screen.queryByText(/is reached|New requests are refused/)).toBeNull();
+    // Your server has the last word once the page hands in what it says.
+    rerender(<SettingsUsage usage={stopped} limits={{ tellAt: null, stopAt: "5.00" }} />);
+    expect(screen.getByText(/Your stop at \$5\.00 is reached/)).toBeVisible();
+  });
+
+  it("is the one that your server keeps, when that is another", async () => {
+    const saveLimits = async () => ({ ok: true as const, data: { stopAt: "15.00" } });
+    render(
+      <SettingsUsage
+        limits={{ tellAt: 80, stopAt: "20.00" }}
+        actions={actionsWith({ saveLimits })}
+      />,
+    );
+    await userEvent.clear(sum());
+    await userEvent.type(sum(), "500");
+    await userEvent.click(save());
+    expect(await screen.findByText(labels.form.saved)).toBeVisible();
+    await waitFor(() => expect(sum()).toHaveValue("$15.00"));
+    expect(screen.getByText(labels.form.saved)).toBeVisible();
+  });
+
+  it("stays on your server when the plan has no use for it, and isn't asked for once more", async () => {
+    const actions = actionsWith();
+    const share = () => screen.getByRole("textbox", { name: /At this share/ });
+    const page = (metered: Partial<Metered>) => (
+      <SettingsUsage
+        usage={withMetered(metered)}
+        limits={{ tellAt: 80, stopAt: "1" }}
+        actions={actions}
+      />
+    );
+    const { rerender } = render(page({ extra: null, forecast: null }));
+    await userEvent.clear(share());
+    await userEvent.type(share(), "70");
+    await userEvent.click(save());
+    const saved = { tellAt: 70, stopAt: "1" };
+    expect(actions.saveLimits).toHaveBeenLastCalledWith(saved, expect.anything());
+    // The same sum in other digits is no new stop, also where it is spent.
+    rerender(page({ used: 10640, extra: "1.28", isStopped: true }));
+    await userEvent.clear(share());
+    await userEvent.type(share(), "60");
+    await userEvent.click(save());
+    await waitFor(() => expect(actions.saveLimits).toHaveBeenCalledTimes(2));
+    expect(screen.queryByRole("alertdialog")).toBeNull();
+  });
+
+  it("isn't lost while it is typed and another tab saves a notice", async () => {
+    const page = (tellAt: number) => (
+      <SettingsUsage limits={{ tellAt, stopAt: "20.00" }} actions={actionsWith()} />
+    );
+    const { rerender } = render(page(80));
+    await userEvent.clear(sum());
+    await userEvent.type(sum(), "32.50");
+    rerender(page(60));
+    expect(sum()).toHaveValue("32.50");
+    expect(screen.getByRole("textbox", { name: /At this share/ })).toHaveValue("60%");
+  });
+
   it("needs a sum, and a notice needs a share", async () => {
     const actions = actionsWith();
     render(<SettingsUsage actions={actions} limits={{ tellAt: 80, stopAt: "20.00" }} />);

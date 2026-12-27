@@ -35,6 +35,10 @@ interface LimitsPanelProps {
   canStop: boolean;
   /** What this month has cost on top so far. */
   spent: string;
+  /** Whether a stop at this sum would refuse the next one already. */
+  isReached: (stopAt: string) => boolean;
+  /** What is saved from now on. */
+  onSaved: (limits: Limits) => void;
   isSample: boolean;
   currency: string;
   labels: typeof ourLabels;
@@ -56,28 +60,33 @@ const draftOf = ({ tellAt, stopAt }: Limits): Draft => ({
   stopAt: stopAt === null ? 20 : Number(stopAt),
 });
 
+/** What somebody has changed of `before`, and nothing else. */
+const changedOf = (now: Draft, before: Draft): Partial<Draft> =>
+  Object.fromEntries(
+    Object.entries(now).filter(([name, value]) => before[name as keyof Draft] !== value),
+  );
+
 /** When to hear of it, and where it ends. A stop breaks what others have built on it, so it asks first. */
 export function LimitsPanel({
-  limits: given,
+  limits,
   onSave,
   unit,
   canStop,
   spent,
+  isReached,
+  onSaved,
   isSample,
   currency,
   labels,
   locale,
   Heading,
 }: LimitsPanelProps) {
-  // What was saved here counts until the page hands in something else than before.
-  const key = JSON.stringify([given.tellAt, given.stopAt]);
-  const [known, setKnown] = useState(key);
-  const [limits, setLimits] = useState(given);
-  const [draft, setDraft] = useState(() => draftOf(given));
-  if (known !== key) {
-    setKnown(key);
-    setLimits(given);
-    setDraft(draftOf(given));
+  const [known, setKnown] = useState(limits);
+  const [draft, setDraft] = useState(() => draftOf(limits));
+  if (known.tellAt !== limits.tellAt || known.stopAt !== limits.stopAt) {
+    setKnown(limits);
+    // Another tab has saved something. What is being typed here stays.
+    setDraft({ ...draftOf(limits), ...changedOf(draft, draftOf(known)) });
   }
   const write = (change: Partial<Draft>) => setDraft((now) => ({ ...now, ...change }));
 
@@ -91,10 +100,11 @@ export function LimitsPanel({
   };
   /** Once, for a stop that is new or that would hold at once. Another sum further up needs no question. */
   const ask = async (next: Limits) => {
-    if (next.stopAt === null || next.stopAt === limits.stopAt) return true;
-    const isReached = toMinor(spent, currency) >= toMinor(next.stopAt, currency);
-    const holdsNow = isReached && toMinor(spent, currency) > 0;
-    if (limits.stopAt !== null && !holdsNow) return true;
+    if (!canStop || next.stopAt === null) return true;
+    const isSame =
+      limits.stopAt !== null && toMinor(next.stopAt, currency) === toMinor(limits.stopAt, currency);
+    const holdsNow = isReached(next.stopAt);
+    if (isSame || (limits.stopAt !== null && !holdsNow)) return true;
     const money = (sum: string) => formatMoney(sum, { currency, locale });
     setQuestion({
       title: labels.askTitle(money(next.stopAt)),
@@ -119,16 +129,23 @@ export function LimitsPanel({
         action={async (_, options) => {
           const next: Limits = {
             tellAt: draft.tells ? draft.tellAt : null,
-            stopAt:
-              canStop && draft.stops && draft.stopAt !== null
+            // One that isn't shown isn't taken away in passing either.
+            stopAt: !canStop
+              ? limits.stopAt
+              : draft.stops && draft.stopAt !== null
                 ? draft.stopAt.toFixed(minorDigits(currency))
                 : null,
           };
           if (!(await ask(next))) return { ok: false, canceled: true };
           const answer = await onSave(next, options);
           if (answer && !answer.ok) return answer;
-          setLimits({ ...next, ...answer?.data });
-          return { ok: true };
+          const kept = { ...next, ...answer?.data };
+          const shown = draftOf(kept);
+          setKnown(kept);
+          setDraft((now) => ({ ...shown, ...changedOf(now, draft) }));
+          onSaved(kept);
+          // The form compares with what your server keeps, and not with what was sent.
+          return { ok: true, data: shown };
         }}
       >
         <SettingsPanelHeader>

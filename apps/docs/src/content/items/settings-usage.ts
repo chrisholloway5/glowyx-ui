@@ -27,7 +27,7 @@ export default {
       code: 'metered: {\n  ...requests,\n  days: [571, 634, 602, 588, 547],\n  forecast: { used: 13700, extra: "7.40" },\n  extra: "0.00",\n  isStopped: false,\n}',
     },
     {
-      text: "The stop has to hold on your server: refuse what is above it there, and say so with `isStopped`. The section asks once before a new stop is set, as it turns off what others build on.",
+      text: "The stop has to hold on your server: refuse what is above it there, and say so with `isStopped`. The section asks before a new stop is set, and before one that is spent already, as it turns off what others build on. After that the page goes by the new stop, until you hand in `limits` and `usage` anew.",
     },
     {
       text: "What has no month, like seats or files, stands in `others` with `startsAgain: null`. A number without a limit has `included: null`.",

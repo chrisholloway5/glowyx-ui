@@ -103,7 +103,7 @@ const lastDayOf = (month: string) => {
 export function SettingsUsage({
   usage: given = ourUsage,
   firstMonth = ourFirstMonth,
-  limits = ourLimits,
+  limits: givenLimits = ourLimits,
   actions,
   planHref = ourPlanHref,
   currency = ourCurrency,
@@ -118,6 +118,29 @@ export function SettingsUsage({
   const Heading = `h${headingLevel}` as "h2";
   const { loadMonth, saveLimits } = actions ?? pretend;
 
+  // What was saved here counts for all of the page, until it hands in other limits than before.
+  const handed = JSON.stringify(givenLimits && [givenLimits.tellAt, givenLimits.stopAt]);
+  const [saved, setSaved] = useState<{ of: string; is: Limits }>();
+  const isOwn = saved?.of === handed;
+  const limits = isOwn ? saved.is : givenLimits;
+  const isReached = (stopAt: string) => {
+    if (!given || given.metered.extra === null) return false;
+    const { used, included, extra } = given.metered;
+    const isAbove = included === null ? toMinor(extra, currency) > 0 : used >= included;
+    return isAbove && toMinor(extra, currency) >= toMinor(stopAt, currency);
+  };
+  // Your server hasn't counted with a stop that was set, raised or taken away here just now.
+  const present =
+    given && isOwn && given.metered.extra !== null && limits?.stopAt !== givenLimits?.stopAt
+      ? {
+          ...given,
+          metered: {
+            ...given.metered,
+            isStopped: Boolean(limits?.stopAt && isReached(limits.stopAt)),
+          },
+        }
+      : given;
+
   /** Another month than the present one, and what is known of it. */
   const [chosen, setChosen] = useState<string>();
   const [loaded, setLoaded] = useState<Readonly<Record<string, UsageMonth | null>>>({});
@@ -128,7 +151,7 @@ export function SettingsUsage({
 
   const isNow = chosen === undefined || chosen === given?.month;
   const month = isNow ? given?.month : chosen;
-  const usage = isNow ? given : loaded[chosen];
+  const usage = isNow ? present : loaded[chosen];
 
   const load = async (next: string, isAgain = false) => {
     // Only the month that was asked for last may answer.
@@ -373,6 +396,8 @@ export function SettingsUsage({
           // A plan that ends at its limit has nothing on top to stop.
           canStop={given?.metered.extra !== null}
           spent={given?.metered.extra ?? "0"}
+          isReached={isReached}
+          onSaved={(is) => setSaved({ of: handed, is })}
           isSample={actions === undefined}
           {...{ currency, labels, locale, Heading }}
         />
