@@ -44,6 +44,18 @@ test("fills in a row with the keyboard alone", everywhere, async ({ page }) => {
   await expect(cell(page, "Few", 1, "note")).toHaveText("One");
 });
 
+test("chooses by the first letters and not by the last one", everywhere, async ({ page }) => {
+  await open(page);
+  await cell(page, "Few", 1, "state").click();
+  // "Overdue", and not "Void", which the browser's own search would find by its second letter.
+  await page.keyboard.type("ov");
+  await expect(field(page)).toHaveValue("overdue");
+  await page.keyboard.press("Escape");
+  // The same letter again goes to the next one, as in any list of choices.
+  await page.keyboard.type("oo");
+  await expect(field(page)).toHaveValue("overdue");
+});
+
 test(
   "shows all of a long text while one writes, also in the last row",
   everywhere,

@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "cn";
-import { type KeyboardEvent, type ReactNode, useCallback, useState } from "react";
+import { type KeyboardEvent, type ReactNode, useCallback, useRef, useState } from "react";
 import type { GridEditorProps } from "../../lib/data-grid-store.js";
 import { formatDate, parseTypedDate } from "../../lib/date-format.js";
 import { isPlainDate } from "../../lib/date-utils.js";
@@ -50,10 +50,12 @@ GridDateEditor.misread = (value: unknown) =>
 
 /** Several lines. Enter ends it as in any other cell, and Shift or Alt with Enter begins a new line. */
 export function GridLongTextEditor({ value, firstKey, label, error, ...props }: GridEditorProps) {
-  const [text, setText] = useState(() => firstKey ?? asText(value));
+  // As it was then: another value may come while somebody only reads this one.
+  const [began] = useState(() => asText(value));
+  const [text, setText] = useState(firstKey ?? began);
   const { onKeyDown, onBlur } = useGridEditor({
     ...props,
-    read: () => (text === asText(value) ? value : text),
+    read: () => (text === began ? value : text),
   });
   const toEnd = useCallback((field: HTMLTextAreaElement | null) => {
     field?.focus();
@@ -180,17 +182,21 @@ export function GridSelectEditor({
   ...props
 }: GridEditorProps) {
   const options = optionsOf(column);
-  const [chosen, setChosen] = useState(() => {
-    const key = firstKey?.toLocaleLowerCase();
-    const first = options.find((option) => key && option.label.toLocaleLowerCase().startsWith(key));
-    return first?.value ?? asText(value);
-  });
-  const keys = useGridEditor({
+  const begins = (word: string | undefined) => {
+    const start = word?.toLocaleLowerCase();
+    return options.find(({ label }) => start && label.toLocaleLowerCase().startsWith(start))?.value;
+  };
+  // As it was then: another value may come while somebody only looks at this one.
+  const [began] = useState(() => asText(value));
+  const [chosen, setChosen] = useState(() => begins(firstKey) ?? began);
+  /** The word that somebody began with. The browser hasn't seen its first letter. */
+  const word = useRef({ text: firstKey ?? "", at: performance.now() });
+  const { onKeyDown, onBlur } = useGridEditor({
     ...props,
-    read: () => (chosen === asText(value) ? value : chosen),
+    read: () => (chosen === began ? value : chosen),
   });
   const toFocus = useCallback((field: HTMLSelectElement | null) => field?.focus(), []);
-  const isKnown = options.some((option) => option.value === asText(value));
+  const isKnown = options.some((option) => option.value === began);
   return (
     <select
       ref={toFocus}
@@ -199,11 +205,22 @@ export function GridSelectEditor({
       aria-invalid={error ? true : undefined}
       value={chosen}
       onChange={(event) => setChosen(event.target.value)}
-      {...keys}
+      onKeyDown={(event: KeyboardEvent<HTMLSelectElement>) => {
+        const { key } = event;
+        const { text, at } = word.current;
+        const now = performance.now();
+        const longer = text && [...key].length === 1 && now - at < 1000 ? text + key : "";
+        word.current = { text: longer, at: now };
+        const next = begins(longer);
+        if (next === undefined) return onKeyDown(event);
+        event.preventDefault();
+        setChosen(next);
+      }}
+      onBlur={onBlur}
       className={cn(over, "h-full cursor-default [&_option]:bg-popover")}
     >
       {/* What the cell holds and nobody can choose. It stays until something else is chosen. */}
-      {!isKnown && <option value={asText(value)}>{asText(value)}</option>}
+      {!isKnown && <option value={began}>{began}</option>}
       {options.map((option) => (
         <option key={option.value} value={option.value}>
           {option.label}

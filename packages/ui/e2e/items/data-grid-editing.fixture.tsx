@@ -47,6 +47,8 @@ const columns: DataColumn<Row>[] = [
         { value: "open", label: "Open" },
         { value: "waiting", label: "Waiting" },
         { value: "ready", label: "Ready" },
+        { value: "overdue", label: "Overdue" },
+        { value: "void", label: "Void" },
       ],
     },
     width: 100,

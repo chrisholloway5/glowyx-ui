@@ -194,6 +194,57 @@ describe("gridEditors", () => {
     expect(asked).not.toHaveBeenCalled();
   });
 
+  it("chooses by the first letters, until the hands rest", async () => {
+    const user = userEvent.setup();
+    const cols = columns.map((column) =>
+      column.id === "state"
+        ? {
+            ...column,
+            filter: {
+              kind: "choice" as const,
+              options: ["Open", "Overdue", "Void"].map((label) => ({ value: label, label })),
+            },
+          }
+        : column,
+    );
+    const now = vi.spyOn(performance, "now").mockReturnValue(0);
+    render(<Sheet cols={cols} />);
+    goTo(0, "state");
+    await user.keyboard("o");
+    expect(field()).toHaveDisplayValue("Open");
+    now.mockReturnValue(900);
+    await user.keyboard("v");
+    expect(field()).toHaveDisplayValue("Overdue");
+    // No choice begins with it: what is chosen stays.
+    await user.keyboard("x");
+    expect(field()).toHaveDisplayValue("Overdue");
+    await user.keyboard("{Escape}o");
+    now.mockReturnValue(2000);
+    // The browser's own search takes it from here, which knows of no letter before.
+    expect(fireEvent.keyDown(field(), { key: "v" })).toBe(true);
+    expect(field()).toHaveDisplayValue("Open");
+    now.mockRestore();
+  });
+
+  it.each([
+    ["state", "late"],
+    ["note", "Theirs"],
+    ["due", "2027-01-01"],
+    ["tags", ["theirs"]],
+  ] as const)(
+    "asks for nothing when somebody only looked at %s and it changed meanwhile",
+    async (column, theirs) => {
+      const user = userEvent.setup();
+      render(<Sheet />);
+      goTo(0, column);
+      await user.keyboard("{F2}");
+      act(() => put(([first, ...others]) => [{ ...(first as Task), [column]: theirs }, ...others]));
+      await user.keyboard("{Enter}");
+      expect(field()).toBeNull();
+      expect(asked).not.toHaveBeenCalled();
+    },
+  );
+
   it("ticks with Space in one press, and draws that cell alone", async () => {
     const user = userEvent.setup();
     render(<Sheet />);
