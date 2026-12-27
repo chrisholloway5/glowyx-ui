@@ -27,24 +27,38 @@ function Bold() {
   );
 }
 
-/** `rewrite` is what its owner makes of each change. A "value" event brings one from elsewhere. */
+/**
+ * `rewrite` is what its owner makes of each change. A "value" event brings one from elsewhere, and a
+ * "locked" event says whether it can only be read.
+ */
 function Editor({
   rewrite = (value) => value,
   label = "Article",
   ...props
 }: RichTextEditorProps & { rewrite?: (value: string) => string; label?: string }) {
   const [value, setValue] = useState(String(props.defaultValue ?? ""));
+  const [locked, setLocked] = useState(props.readOnly);
   useEffect(() => {
     const take = (event: Event) => setValue((event as CustomEvent<string>).detail);
+    const lock = (event: Event) => setLocked((event as CustomEvent<boolean>).detail);
     window.addEventListener("value", take);
-    return () => window.removeEventListener("value", take);
+    window.addEventListener("locked", lock);
+    return () => {
+      window.removeEventListener("value", take);
+      window.removeEventListener("locked", lock);
+    };
   }, []);
   return (
     <main style={{ width: 360, padding: 20 }}>
       <input aria-label="Before" />
       <Field>
         <FieldLabel>{label}</FieldLabel>
-        <RichTextEditor {...props} value={value} onValueChange={(next) => setValue(rewrite(next))}>
+        <RichTextEditor
+          {...props}
+          readOnly={locked}
+          value={value}
+          onValueChange={(next) => setValue(rewrite(next))}
+        >
           <Bold />
           <RichTextContent />
         </RichTextEditor>

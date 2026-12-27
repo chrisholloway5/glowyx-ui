@@ -19,6 +19,7 @@ import {
   $isRangeSelection,
   $nodesOfType,
   $onUpdate,
+  $setCompositionKey,
   $setSelection,
   BLUR_COMMAND,
   CAN_REDO_COMMAND,
@@ -1191,6 +1192,10 @@ export const RichTextContent = forwardRef<HTMLElement, RichTextContentProps>(
     const editable = !disabled && !readOnly;
 
     useIsomorphicLayoutEffect(() => {
+      // The browser ends the word of an input method then, but Lexical no longer listens.
+      if (!editable && editor.isComposing()) {
+        editor.update(() => $setCompositionKey(null), { discrete: true });
+      }
       editor.setEditable(editable);
     }, [editor, editable]);
 

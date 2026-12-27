@@ -50,6 +50,8 @@ const putCaret = async (page: Page, words: string, letters: number) => {
 };
 const give = (page: Page, value: string) =>
   page.evaluate((detail) => window.dispatchEvent(new CustomEvent("value", { detail })), value);
+const lock = (page: Page, locked: boolean) =>
+  page.evaluate((detail) => window.dispatchEvent(new CustomEvent("locked", { detail })), locked);
 const beforeInput = (page: Page, inputType: string, data: Data) =>
   send(page, "beforeinput", data, { inputType });
 /** Writes as an input method does: a word that changes until it is chosen. */
@@ -396,6 +398,21 @@ test("a value from elsewhere doesn't break into a word of an input method", asyn
   ]);
   await give(page, "<p>First!</p><p>Second line</p>");
   await expect(textIn(page).locator("p")).toHaveText(["First!", "Second line"]);
+});
+
+test("a word of an input method ends when the text can only be read", async ({ page }) => {
+  await open(page, "Words");
+  await putCaret(page, "Dig out", 3);
+  const { compose } = await inputMethod(page);
+  await compose("に");
+  await lock(page, true);
+  await expect(textIn(page)).toHaveAttribute("aria-readonly", "true");
+  await lock(page, false);
+  await expect(textIn(page)).not.toHaveAttribute("aria-readonly");
+  await page.keyboard.type("!");
+  await expect(value(page)).toHaveText("<p>Digに! out the roots</p>");
+  await give(page, "<p>New</p>");
+  await expect(textIn(page)).toHaveText("New");
 });
 
 test("a phone's keyboard changes the word at the caret, and deletes", async ({ page }) => {
