@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { pages } from "@/content/site";
+import { email } from "@/content/office";
 
 export const text = {
   /** The small line on top: when, where or for whom. */
@@ -10,7 +10,7 @@ export const text = {
 
 export const action: { label: string; href: string } = {
   label: "Say that you are coming",
-  href: pages.contact.href,
+  href: `mailto:${email}?subject=${encodeURIComponent("I am coming to the open workshop")}`,
 };
 
 /**

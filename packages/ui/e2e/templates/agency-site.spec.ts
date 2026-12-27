@@ -316,6 +316,25 @@ test.describe("the first page", () => {
   });
 });
 
+test("whoever comes to the open workshop says so in a mail, and not in the booking of a talk", async ({
+  page,
+}) => {
+  await open(page, "/");
+  await expect(page.getByRole("link", { name: "Say that you are coming" })).toHaveAttribute(
+    "href",
+    /^mailto:.+\?subject=.+/,
+  );
+});
+
+test("nobody has worked on a stair before they came", () => {
+  // Femi is in the second year of learning.
+  const began = projects.filter(({ facts }) => facts.text("finished") < "2025-06");
+  for (const { id: own, facts } of began) {
+    const [, by = ""] = facts.rows("facts", 2).find(([term]) => term === "From us") ?? [];
+    expect(by, own).not.toContain("Femi");
+  }
+});
+
 test("the kinds of work stand in the address, and a page that is loaded again keeps them", async ({
   page,
 }) => {

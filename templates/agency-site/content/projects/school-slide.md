@@ -22,7 +22,7 @@ results:
 facts:
 - What | A stair of beech and a slide of steel
 - When | The summer holidays of 2024
-- From us | Tomas Hrubesko, Mirela Codrescan, Femi Adelowokan
+- From us | Tomas Hrubesko, Mirela Codrescan, Ruairi Tullaherin
 - From them | The head, the caretaker and all of third class
 pictures:
 - slide-near.webp | Children on the slide and on the steps from nearby | The slide is 78 cm wide: one child, or a teacher with arms folded.

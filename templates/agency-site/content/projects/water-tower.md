@@ -8,7 +8,7 @@ kind: Towns and coasts
 place: Dunreeny
 home: yes
 customer: Friends of Dunreeny Tower
-about: A society with 212 members and one tower
+about: A society with 180 members and one tower
 steps: 71
 rise: 17.2
 going: 30
