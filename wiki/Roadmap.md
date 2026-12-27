@@ -20,8 +20,8 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | Version | Where it stands | Its pieces by name |
 |:---|:---|:---|
-| [0.3.1: rights, approvals, logs and two more templates](#031-rights-approvals-logs-and-two-more-templates) | finished, not released yet | 108 finished |
-| [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 1,002 to come |
+| [0.3.1: a data grid, rights, approvals and two more templates](#031-a-data-grid-rights-approvals-and-two-more-templates) | finished, not released yet | 112 finished |
+| [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 998 to come |
 | [0.5.0: maps, networks and 4,000 React components](#050-maps-networks-and-4000-react-components) | planned | 768 to come |
 | [0.6.0: 6,000 React components](#060-6000-react-components) | planned | 641 to come |
 | [0.3.0: from 416 components to 669](#030-from-416-components-to-669) | **out, the newest** |  |
@@ -122,7 +122,8 @@ Glowyx UI should be good enough for the most demanding teams: a bank, a hospital
 
 **Heavy work with a lot of data:**
 
-- [ ] For 0.4.0: a data grid for 100,000 rows and more, which the server sends part by part, with groups, fixed columns, ranges of cells, editing, and copying to and from a spreadsheet.
+- [x] A data grid for 100,000 rows and more, with fixed columns, ranges of cells, editing, and copying to and from a spreadsheet: Data Grid, in 0.3.1.
+- [ ] For 0.4.0: rows in it that the server sends part by part, groups of rows, and undo for rows that were added or deleted.
 - [ ] For 0.4.0: plans over time, with Gantt, Resource Scheduler and boards, by mouse, touch and keyboard.
 - [x] A trial run before a change to many records, and afterwards a list of what went through and what didn't: Dry Run and Bulk Result, in 0.3.1.
 - [ ] For 0.5.0: a sheet with formulas, a pivot table, a form builder, a viewer for documents, and an import that finds the mistakes in ten thousand rows before anything is saved.
@@ -430,11 +431,12 @@ The tests run on a computer, in Firefox and in the engines of Chrome and Safari.
 
 Nothing in this part is released yet. A tick means that it is finished and waits for its version. The rest is still to do.
 
-### 0.3.1: rights, approvals, logs and two more templates
+### 0.3.1: a data grid, rights, approvals and two more templates
 
-**Goal:** ten whole templates, the first components for apps in which many people work on the same records, the pages for settings that 0.3.0 lacked, and repairs.
+**Goal:** ten whole templates, a data grid, the first components for apps in which many people work on the same records, the pages for settings that 0.3.0 lacked, and repairs.
 
 - [x] **Two more whole templates:** Online Shop, and Accounts and Billing. With them there are ten.
+- [x] **A data grid** to read, mark and fill in with the keyboard, as in a spreadsheet: editors for words, numbers, days and choices, undo, sums, and copying to and from a spreadsheet. It draws only what is in view, so 100,000 rows stay quick.
 - [x] **Rights, approvals and logs:** who may see what and why, who has to agree and who did, what was changed and by whom, who is on duty, and which alarms are on.
 - [x] **Two people on one record:** who has it open, which field somebody else is typing in, what has changed since the last visit, a draft that was left unfinished, and which of two saves stays.
 - [x] **Finding people and records:** colleagues by name, team or role, records from another list, parts of an organisation, and a firm in a register.
@@ -635,7 +637,8 @@ Course, Customer Management, Event, Help Desk, Identity and Access, Project Tool
 
 - [x] The ground: a hook for trees, and one for tables with filters, pages and saved views.
 - [ ] Tree View and File Tree.
-- [ ] The data grid: first to read, then to write in its cells, then to copy and paste.
+- [x] The data grid: first to read, then to write in its cells, then to copy and paste.
+- [ ] The data grid goes on: rows that come part by part, groups, widths that people drag, and undo for whole rows.
 
 **The themes:**
 
@@ -966,7 +969,7 @@ The [changelog](https://github.com/chrisholloway5/glowyx-ui/blob/main/packages/u
 
 ### 0.3.0: from 416 components to 669
 
-- **Eight whole templates:** Software Product, Portfolio, Documentation, Restaurant, Admin Panel, AI Chat, Magazine and Agency. Each is a finished website or app with 6 to 11 pages, to start with one command or to download. Ten were planned: Online Shop, and Accounts and Billing are in [0.3.1](#031-rights-approvals-logs-and-two-more-templates), so that nobody had to wait for the eight.
+- **Eight whole templates:** Software Product, Portfolio, Documentation, Restaurant, Admin Panel, AI Chat, Magazine and Agency. Each is a finished website or app with 6 to 11 pages, to start with one command or to download. Ten were planned: Online Shop, and Accounts and Billing are in [0.3.1](#031-a-data-grid-rights-approvals-and-two-more-templates), so that nobody had to wait for the eight.
 - **More than 140 sections and pages to copy:** for websites, such as menus, prices and questions; for apps, such as sign-in, settings and dashboards; and for shops, such as product, cart and checkout.
 - **A Figma kit,** made from the components themselves: the colours, sizes and corners as variables for light and dark, the text and shadow styles, the icons, and the components with their variants.
 - **500 or more fonts,** also for more of the world's scripts, with more pairings that go well together.
