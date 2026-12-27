@@ -259,6 +259,97 @@ it("says what is new once, and keeps the old state with its time when nobody ans
   expect(onRefresh).toHaveBeenCalledTimes(2);
 });
 
+it("stays with the parcel that somebody waits for once it has come", async () => {
+  vi.useFakeTimers();
+  const onRefresh = vi.fn(async (known: TrackedOrder) => ({
+    ...known,
+    parcels: known.parcels.map((parcel) => ({ ...parcel, state: "delivered" as const })),
+  }));
+  show({ onRefresh });
+  expect(title()).toBe("Arrives today, 13:00 to 15:00");
+  await act(() => vi.advanceTimersByTimeAsync(61_000));
+  expect(title()).toBe("Delivered today");
+  expect(screen.getByRole("button", { pressed: true }).textContent).toContain("Parcel 2 of 2");
+});
+
+it("begins with the parcel that came last when all of them have come", () => {
+  show({
+    order: {
+      ...order,
+      parcels: order.parcels.map((parcel) => ({ ...parcel, state: "delivered" })),
+    },
+  });
+  expect(title()).toBe("Delivered today");
+});
+
+it("keeps what the email has opened when an older answer comes after it", async () => {
+  vi.useFakeTimers({ shouldAdvanceTime: true });
+  const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+  let answer = (_: TrackedOrder) => {};
+  const onRefresh = vi.fn(() => new Promise<TrackedOrder>((resolve) => (answer = resolve)));
+  show({ onRefresh, onFind: async () => ({ order: wholeOrder }) });
+  await act(() => vi.advanceTimersByTimeAsync(61_000));
+  expect(onRefresh).toHaveBeenCalled();
+  await user.click(screen.getByRole("button", { name: labels.isYours }));
+  await user.type(screen.getByRole("textbox", { name: labels.email }), "ida@example.com{Enter}");
+  expect(await screen.findByText("Reading lamp")).toBeTruthy();
+  await act(async () => answer(order));
+  expect(screen.getByText("Reading lamp")).toBeTruthy();
+});
+
+it("promises no hours that are over", () => {
+  show({ order: { ...order, asOf: "2026-01-13T15:40:00+01:00" } });
+  expect(title()).toBe("Arrives today");
+});
+
+it("says the day on which it came, and not the first on which it might have", () => {
+  show({
+    order: one({
+      state: "delivered",
+      arrives: ["2026-01-09", "2026-01-14"],
+      events: [{ at: "2026-01-12T10:42:00+01:00", label: "Delivered" }],
+    }),
+  });
+  expect(title()).toBe("Delivered Monday, 12 January");
+});
+
+it("says of an order without a parcel that none has left, and doesn't ask for its number again", async () => {
+  const user = userEvent.setup();
+  show({ order: null, onFind: async () => ({ order: { ...order, parcels: [] } }) });
+  await user.type(screen.getByRole("textbox", { name: labels.number }), "5306");
+  await user.type(screen.getByRole("textbox", { name: labels.email }), "ida@example.com{Enter}");
+  const heading = await screen.findByRole("heading", { name: labels.noParcels });
+  expect(document.activeElement).toBe(heading);
+  expect(wordsOf(document.body)).toContain("Order 5306");
+  expect(screen.queryByRole("textbox")).toBeNull();
+});
+
+it("asks nobody for an email that nothing looks up", () => {
+  const words = show({ order: one({}) });
+  expect(words).toContain(labels.hidden);
+  expect(screen.queryByRole("button", { name: labels.isYours })).toBeNull();
+  cleanup();
+  show({ order: one({}), onFind: async () => ({ error: "" }) });
+  expect(screen.getByRole("button", { name: labels.isYours })).toBeTruthy();
+});
+
+it("names two things alike that are in one parcel, and two ways that lead to one page", () => {
+  const complain = vi.spyOn(console, "error").mockImplementation(() => {});
+  const bowl = { name: "Everyday bowl", quantity: 1 };
+  show({
+    order: one(
+      {
+        whole: { contents: [bowl, bowl] },
+        next: { actions: ["Send it again", "Money back"].map((label) => ({ label, href: "/x" })) },
+      },
+      { isKnown: true },
+    ),
+    problems: ["Broken", "Missing"].map((label) => ({ label, href: "/help" })),
+  });
+  expect(screen.getAllByText("Everyday bowl")).toHaveLength(2);
+  expect(complain).not.toHaveBeenCalled();
+});
+
 it("leads to help with the number of this order", () => {
   show();
   expect(screen.getByRole("link", { name: /isn't here/ }).getAttribute("href")).toBe(

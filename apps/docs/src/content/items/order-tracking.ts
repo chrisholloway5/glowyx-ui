@@ -18,11 +18,11 @@ export default {
       code: "const isKnown = await isTheirOrder(session, number);\n\nconst order = {\n  number,\n  asOf: new Date().toISOString(),\n  isKnown,\n  parcels: parcels.map(({ whole, ...parcel }) => (isKnown ? { ...parcel, whole } : parcel)),\n};",
     },
     {
-      text: "`onFind` looks for the number and the email together. Say the same whichever of them is wrong, and allow a few tries an hour: numbers can be guessed. Without it the page knows one order, 5306 of ida@example.com.",
+      text: "`onFind` looks for the number and the email together. Say the same whichever of them is wrong, and allow a few tries an hour: numbers can be guessed. Without it the page knows one order, 5306 of ida@example.com, and under an order of yours nobody is asked for an email.",
       code: '"use client";\n\nexport function YourTracking({ order }) {\n  return <OrderTracking order={order} onFind={findOrder} onRefresh={({ number }) => ask(number)} />;\n}',
     },
     {
-      text: "`onRefresh` asks again each minute, only while a parcel is out for delivery and somebody looks at the page. When nobody answers, the last news stay, with their time.",
+      text: "`onRefresh` asks again each minute, only while a parcel is out for delivery and somebody looks at the page. When nobody answers, the last news stay, with their time. What you give back is shown as it is: remember on your server who has given the email, or the page folds up again after a minute.",
       code: "<OrderTracking onRefresh={askAgain} refreshEvery={120_000} />",
     },
     {

@@ -169,6 +169,9 @@ export const labels = {
   arrives: (day: string) => `Arrives ${day}`,
   late: (day: string) => `It is late: now it arrives ${day}`,
   lateUnknown: "It is late, and we don't know the new day yet",
+  /** For an order of which no parcel is known yet. */
+  noParcels: "No parcel has left yet",
+  noParcelsNote: "We write to you as soon as one is on its way.",
   promised: (day: string) => `It was promised for ${day}. We are sorry.`,
   delivered: (day: string) => `Delivered ${day}`,
   collect: (until: string) => `Ready to collect until ${until}`,
@@ -196,7 +199,7 @@ export const labels = {
     "delivery-failed": "Nobody was there. The carrier tries again on the next working day.",
     "ready-for-pickup": "",
     returned: "The carrier couldn't hand it over. When it is back here, we write to you.",
-    lost: "The carrier has searched for it and gives it up. This costs you nothing: choose whether we send it again or give you the money back.",
+    lost: "The carrier has searched for it and gives it up. This costs you nothing: we send it again or give you the money back, whichever you like.",
   },
 
   progress: "The way of the parcel",

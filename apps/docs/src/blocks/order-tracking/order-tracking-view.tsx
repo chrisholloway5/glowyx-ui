@@ -79,8 +79,14 @@ export function OrderTrackingView({
 }: OrderTrackingViewProps) {
   const labels = { ...ourLabels, ...ownLabels };
   // What was found or asked again stands in place of what the page came with, until that changes.
-  const [newer, setNewer] = useState<{ of: typeof given; order: TrackedOrder }>();
-  const order = newer && newer.of === given ? newer.order : given;
+  const [taken, setNewer] = useState<{
+    of: typeof given;
+    order: TrackedOrder;
+    /** The one that was shown when it was asked again: it stays, also when it has come by now. */
+    parcel?: string | undefined;
+  }>();
+  const newer = taken?.of === given ? taken : undefined;
+  const order = newer?.order ?? given;
   const [isAsking, setAsking] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const takesFocus = useRef(false);
@@ -93,6 +99,7 @@ export function OrderTrackingView({
   const parcels = order?.parcels ?? [];
   const parcel =
     parcels.find(({ id }) => id === inAddress.parcel) ??
+    parcels.find(({ id }) => id === newer?.parcel) ??
     parcels.find(({ id }) => id === asked) ??
     firstOf(parcels);
 
@@ -101,23 +108,28 @@ export function OrderTrackingView({
   const said = parcel && clock ? headlineOf(parcel, clock) : undefined;
   const way = parcel && wayOf(parcel, labels);
 
-  const take = (next: TrackedOrder) => setNewer({ of: given, order: next });
+  /** How often an order was found: what was asked before that knows less. */
+  const finds = useRef(0);
   const refresh = useStableCallback(async () => {
     if (!order || !onRefresh || isAsking) return;
     setAsking(true);
+    const before = finds.current;
     try {
       const next = await onRefresh(order);
+      if (before !== finds.current) return setAsking(false);
       const same = next.parcels.find(({ id }) => id === parcel?.id);
       const news = same && headlineOf(same, { asOf: next.asOf, timeZone, locale, labels }).title;
       // Once, and only what is new.
       if (news && news !== said?.title) announce(news);
-      take(next);
+      setNewer({ of: given, order: next, parcel: parcel?.id });
     } catch (error) {
       // The old state stays, with the time that it is of.
       console.error(error);
     }
     setAsking(false);
   });
+  // An email that nothing looks up would be called wrong, whichever it is.
+  const canAsk = onFind !== undefined || given === ourOrder;
   // It rests while nobody sees the page, and asks at once when somebody comes back to it.
   const isWatched = onRefresh !== undefined && order !== null && isOut(order);
   useInterval(refresh, isWatched ? refreshEvery : null, { whenHidden: "pause" });
@@ -130,10 +142,36 @@ export function OrderTrackingView({
   }, [order]);
   const found = (next: TrackedOrder) => {
     takesFocus.current = true;
-    take(next);
+    finds.current += 1;
+    setNewer({ of: given, order: next });
   };
 
-  if (!order || !parcel || !clock || !said || !way) {
+  const about = order && clock && (
+    <p className="m-0 mb-3 text-muted-foreground text-sm wrap-anywhere">
+      {labels.order(order.number)}
+      {" · "}
+      <span className="tabular-nums" suppressHydrationWarning>
+        {labels.asOf(momentOf(clock))}
+      </span>
+      {region}
+    </p>
+  );
+  const headingClasses = cn(
+    "rounded-md wrap-anywhere focus-visible:ring-offset-4 focus-visible:ring-offset-background",
+    ring,
+  );
+  if (order && !parcel) {
+    return (
+      <div className="mx-auto max-w-md">
+        {about}
+        <SectionTitle ref={heading} size="sm" tabIndex={-1} className={headingClasses}>
+          {labels.noParcels}
+        </SectionTitle>
+        <p className="m-0 mt-3 text-base leading-7 wrap-anywhere">{labels.noParcelsNote}</p>
+      </div>
+    );
+  }
+  if (!order || !parcel || !said || !way) {
     return (
       <div className="mx-auto max-w-md">
         <SectionHeader className="mb-8">
@@ -157,14 +195,7 @@ export function OrderTrackingView({
   return (
     <div className="grid grid-cols-1 items-start gap-x-14 gap-y-8 @4xl/section:grid-cols-[minmax(0,1fr)_minmax(0,20rem)]">
       <div className="min-w-0">
-        <p className="m-0 mb-3 text-muted-foreground text-sm wrap-anywhere">
-          {labels.order(order.number)}
-          {" · "}
-          <span className="tabular-nums" suppressHydrationWarning>
-            {labels.asOf(momentOf(clock))}
-          </span>
-          {region}
-        </p>
+        {about}
         {parcels.length > 1 && (
           // biome-ignore lint/a11y/useSemanticElements: a fieldset is for a form's controls
           <div role="group" aria-label={labels.parcels} className="mb-6 flex flex-wrap gap-2">
@@ -205,10 +236,7 @@ export function OrderTrackingView({
           size="sm"
           suppressHydrationWarning
           tabIndex={-1}
-          className={cn(
-            "rounded-md wrap-anywhere focus-visible:ring-offset-4 focus-visible:ring-offset-background",
-            ring,
-          )}
+          className={headingClasses}
         >
           {said.title}
         </SectionTitle>
@@ -224,7 +252,7 @@ export function OrderTrackingView({
           <div className="mt-4 flex flex-wrap gap-3">
             {actions.map(({ label, href }) => (
               <a
-                key={href}
+                key={label}
                 href={href}
                 // None of them is pushed: which one is better is for people to say.
                 className={cn(buttonVariants({ variant: "outline" }), wraps)}
@@ -298,8 +326,9 @@ export function OrderTrackingView({
             {order.isKnown && whole?.contents && whole.contents.length > 0 && (
               <Fact name={labels.contents}>
                 <ul className="m-0 list-none p-0">
-                  {whole.contents.map(({ name, quantity }) => (
-                    <li key={name}>{labels.item(name, quantity)}</li>
+                  {whole.contents.map(({ name, quantity }, at) => (
+                    // biome-ignore lint/suspicious/noArrayIndexKey: two of them may have one name
+                    <li key={at}>{labels.item(name, quantity)}</li>
                   ))}
                 </ul>
               </Fact>
@@ -325,7 +354,7 @@ export function OrderTrackingView({
               {(open, setOpen) => (
                 <>
                   <p className="m-0 text-muted-foreground text-sm leading-6">{labels.hidden}</p>
-                  {open ? (
+                  {!canAsk ? null : open ? (
                     <div className="mt-4">
                       <OrderTrackingFind
                         number={order.number}
@@ -353,7 +382,7 @@ export function OrderTrackingView({
             <Below className="m-0 mb-2 font-semibold text-base">{labels.problems}</Below>
             <ul className="m-0 grid list-none grid-cols-1 gap-1 p-0 text-sm">
               {problems.map(({ label, href }) => (
-                <li key={href} className="min-w-0 py-1 wrap-anywhere">
+                <li key={label} className="min-w-0 py-1 wrap-anywhere">
                   <Link href={fill(href)} tone="default">
                     {label}
                   </Link>

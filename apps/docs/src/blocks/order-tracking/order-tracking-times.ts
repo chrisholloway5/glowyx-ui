@@ -43,13 +43,15 @@ export function momentOf({ asOf, timeZone, locale }: Clock): string {
 export function headlineOf(parcel: TrackedParcel, clock: Clock): { title: string; note: string } {
   const { labels, locale } = clock;
   const { state, arrives, window, promised, pickup, events } = parcel;
-  const today = toWallTime(clock.asOf, clock.timeZone).slice(0, 10);
+  const now = toWallTime(clock.asOf, clock.timeZone);
+  const today = now.slice(0, 10);
   const [first, last] = typeof arrives === "string" ? [arrives, arrives] : (arrives ?? []);
   const own = parcel.next?.text ?? labels.next[state];
 
   if (state === "delivered") {
-    const at = events[0]?.at;
-    const day = first ?? (at?.slice(0, 10) as PlainDate | undefined);
+    // Of several days on which it might have come, its last news says which it was.
+    const at = events[0]?.at.slice(0, 10) as PlainDate | undefined;
+    const day = first === last ? (first ?? at) : (at ?? last);
     return {
       title: day ? labels.delivered(dayOf(day, clock)) : labels.titles.delivered,
       note: own,
@@ -75,7 +77,9 @@ export function headlineOf(parcel: TrackedParcel, clock: Clock): { title: string
   const time = (one: string) => formatTimeOfDay(one as `${number}:${number}`, { locale });
   const day =
     first === last ? dayOf(first, clock) : labels.range(dayOf(first, clock), dayOf(last, clock));
-  const when = window ? `${day}, ${labels.between(time(window[0]), time(window[1]))}` : day;
+  // Hours that are over are no promise any more, though the day still is.
+  const isOpen = window && !(last === today && window[1] <= now.slice(11));
+  const when = isOpen ? `${day}, ${labels.between(time(window[0]), time(window[1]))}` : day;
   const isLate = promised !== undefined && promised < first;
   const title = isLate ? labels.late(when) : labels.arrives(when);
   // What holds it up comes before the day, and the day stands below.
@@ -135,13 +139,20 @@ const attention: readonly TrackedState[] = [
   "returned",
 ];
 
-/** Which parcel is shown first: one that somebody has to do something about, else the next to come. */
+/** When it came, as far as anybody knows. */
+const cameAt = ({ arrives, events }: TrackedParcel) =>
+  Date.parse(events[0]?.at ?? (typeof arrives === "string" ? arrives : arrives?.[1]) ?? "") || 0;
+
+/**
+ * Which parcel is shown first: one that somebody has to do something about, else the next to come, else the last
+ * that came.
+ */
 export function firstOf(parcels: readonly TrackedParcel[]): TrackedParcel | undefined {
   return (
     parcels.find(({ state }) => attention.includes(state)) ??
     parcels.find(({ state }) => state === "out-for-delivery") ??
     parcels.find(({ state }) => state !== "delivered") ??
-    parcels[0]
+    [...parcels].sort((a, b) => cameAt(b) - cameAt(a))[0]
   );
 }
 
