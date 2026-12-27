@@ -19,6 +19,10 @@ const view = (alarms: Alarm[], props: Partial<AlarmStripOwnProps> = {}) => (
   <AlarmStrip alarms={alarms} locale="en-US" now="2026-05-04T10:05:00Z" {...props} />
 );
 
+const top = () => document.querySelector("[data-slot=alarm-strip-top]");
+const seen = (id: string) => alarm(id, { seenBy: "Ana" });
+const critical = (id: string) => alarm(id, { severity: "critical" });
+
 /** Three, each marked at once. */
 function Three({ onSeen }: { onSeen: (ids: string[]) => void }) {
   const [done, setDone] = useState<string[]>([]);
@@ -160,11 +164,71 @@ describe("AlarmStrip", () => {
     vi.restoreAllMocks();
   });
 
-  it("says nothing is on only when asked to", () => {
+  it("draws no box without alarms, unless it is asked to say so or its news are old", () => {
     const { rerender } = render(view([]));
-    expect(screen.queryByText("No alarms")).toBeNull();
+    const strip = screen.getByRole("region");
+    expect(strip).toHaveTextContent(/^$/);
+    expect(strip).not.toHaveClass("border-2");
     rerender(view([], { showCalm: true }));
-    expect(screen.getByText("No alarms")).toBeInTheDocument();
+    expect(strip).toHaveTextContent(/^No alarms$/);
+    expect(strip).toHaveClass("border-2");
+    rerender(view([], { updatedAt: "2000-01-01T00:00:00Z" }));
+    expect(strip).toHaveTextContent(/^No news for [\d,]+ min$/);
+    expect(strip).toHaveClass("border-2");
+    rerender(view([alarm("1")], { showCalm: true }));
+    expect(strip).not.toHaveTextContent("No alarms");
+    expect(strip).toHaveClass("border-2");
+  });
+
+  it("has a shape of its own for each gravity and for one that is over", () => {
+    vi.useFakeTimers({ now: new Date("2026-05-04T10:05:00Z") });
+    const shape = (part: Partial<Alarm>) => {
+      const { container, unmount } = render(view([alarm("1", part)]));
+      const mark = container.querySelector("[data-slot=alarm-strip-mark]");
+      const drawn = mark?.innerHTML;
+      unmount();
+      return drawn;
+    };
+    const over = { endedAt: "2026-05-04T10:05:00Z" };
+    const shapes = [
+      shape({ severity: "critical" }),
+      shape({ severity: "high" }),
+      shape({ severity: "low" }),
+      shape(over),
+    ];
+    expect(new Set(shapes).size).toBe(4);
+    // One that is over looks the same whatever it was.
+    expect(shape({ ...over, severity: "critical" })).toBe(shapes[3]);
+  });
+
+  it("tells whoever styles it where it stands", () => {
+    const { rerender } = render(view([]));
+    const strip = screen.getByRole("region");
+    expect(strip).toHaveAttribute("data-state", "calm");
+    rerender(view([alarm("1")]));
+    expect(strip).toHaveAttribute("data-state", "unseen");
+    rerender(view([seen("1")]));
+    expect(strip).toHaveAttribute("data-state", "seen");
+  });
+
+  it("names whoever has seen one, on top and in the list", async () => {
+    const { rerender } = render(view([alarm("1"), alarm("2")]));
+    const strip = screen.getByRole("region");
+    await userEvent.click(screen.getByRole("button", { name: "and 1 more" }));
+    expect(strip).not.toHaveTextContent("Seen by");
+    rerender(view([alarm("1"), seen("2")]));
+    expect(screen.getByRole("listitem")).toHaveTextContent("High: Pump 2 · Seen by Ana");
+    rerender(view([seen("1")]));
+    expect(top()).toHaveTextContent("Seen by Ana");
+    expect(strip).not.toHaveTextContent("more");
+  });
+
+  it("only reads when the page has nothing to do with a press", () => {
+    render(view([alarm("1")]));
+    expect(screen.queryByRole("button")).toBeNull();
+    expect(screen.queryByRole("link")).toBeNull();
+    render(view([alarm("2", { href: "#pump" })]));
+    expect(screen.getByRole("link", { name: "Pump 2" })).toHaveAttribute("href", "#pump");
   });
 
   it("names the source, and says when its news are old", () => {
@@ -182,12 +246,20 @@ describe("AlarmStrip", () => {
 
   it("says why Seen did not work", async () => {
     render(view([alarm("1")], { onSeen: () => Promise.reject(new Error("Offline")) }));
-    expect(screen.queryByRole("alert", { name: "Offline" })).toBeNull();
+    expect(screen.queryByText("Offline")).toBeNull();
     await userEvent.click(screen.getByRole("button", { name: "Seen" }));
     expect(await screen.findByText("Offline")).toBeInTheDocument();
+    expect(screen.getByText("Offline")).toHaveAttribute("role", "alert");
   });
 
-  it("opens in the page without following the link when nobody is to open it", () => {
+  it("has words of its own for a refusal without any", async () => {
+    render(view([alarm("1")], { onSeen: () => Promise.reject("no") }));
+    expect(screen.queryByText("That didn’t work. Try again.")).toBeNull();
+    await userEvent.click(screen.getByRole("button", { name: "Seen" }));
+    expect(await screen.findByText("That didn’t work. Try again.")).toBeInTheDocument();
+  });
+
+  it("follows its link, and tells the page which one", () => {
     const onOpen = vi.fn();
     render(view([alarm("1", { href: "#pump" })], { onOpen }));
     expect(fireEvent.click(screen.getByRole("link", { name: "Pump 1" }))).toBe(true);
@@ -207,10 +279,6 @@ describe("AlarmStrip", () => {
     await passTime(1000);
     expect(container).toHaveTextContent("2 times in 10 min");
   });
-
-  const top = () => document.querySelector("[data-slot=alarm-strip-top]");
-  const seen = (id: string) => alarm(id, { seenBy: "Ana" });
-  const critical = (id: string) => alarm(id, { severity: "critical" });
 
   it("lets a graver one come up as soon as the one that was held is seen", async () => {
     const props = { onSeen: vi.fn() };
@@ -314,6 +382,18 @@ describe("AlarmStrip", () => {
     expect(screen.getByRole("status")).toHaveTextContent(
       "Pump 1 is fine again. Pump 2 is fine again",
     );
+  });
+
+  it("holds the order while the focus is in it, also when it moves from one to the next", () => {
+    const props = { onSeen: () => {}, onOpen: () => {} };
+    const { rerender } = render(view([alarm("1")], props));
+    const [title, button] = screen.getAllByRole("button");
+    act(() => title?.focus());
+    act(() => button?.focus());
+    rerender(view([alarm("1"), critical("2")], props));
+    expect(top()).toHaveTextContent("Pump 1");
+    act(() => button?.blur());
+    expect(top()).toHaveTextContent("Pump 2");
   });
 
   it("lets the page listen too, and give it another name", () => {
