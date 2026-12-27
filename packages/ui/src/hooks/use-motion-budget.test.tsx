@@ -3,6 +3,7 @@ import { StrictMode } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useMotionBudget } from "./use-motion-budget.js";
+import { MotionScopeContext } from "./use-motion-scope.js";
 
 function Probe() {
   return <p>{useMotionBudget()}</p>;
@@ -94,6 +95,24 @@ describe("useMotionBudget", () => {
     expect(connection.heard).toBe(0);
   });
 
+  it("says so in the first render already, before a film has begun", () => {
+    put(navigator, "connection", Object.assign(new Source(), { saveData: true }));
+    const seen: string[] = [];
+    renderHook(() => seen.push(useMotionBudget()));
+    expect(new Set(seen)).toEqual(new Set(["less"]));
+  });
+
+  it("is still inside a part of the page that somebody has paused", () => {
+    const { result } = renderHook(() => useMotionBudget(), {
+      wrapper: ({ children }) => (
+        <MotionScopeContext.Provider value={{ paused: true, setPaused: () => {} }}>
+          {children}
+        </MotionScopeContext.Provider>
+      ),
+    });
+    expect(result.current).toBe("still");
+  });
+
   it("is less while the battery is low, but not while it charges", async () => {
     const battery = Object.assign(new Source(), { level: 0.1, charging: false });
     put(navigator, "getBattery", async () => battery);
@@ -151,6 +170,13 @@ describe("useMotionBudget", () => {
     expect(result.current).toBe("full");
     run(60_000, 5000);
     run(20_000, 16);
+    expect(result.current).toBe("full");
+  });
+
+  it("takes one frame a second for a page that the browser rests, not for a slow one", () => {
+    // So Firefox does with a frame that is scrolled out of sight.
+    const { result } = renderHook(() => useMotionBudget());
+    run(30_000, 1000);
     expect(result.current).toBe("full");
   });
 

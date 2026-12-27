@@ -1,11 +1,12 @@
 "use client";
 
 import { useStore } from "../lib/use-store.js";
+import { useMotionScope } from "./use-motion-scope.js";
 import { useReducedMotion } from "./use-reduced-motion.js";
 
 /**
  * `less`: the battery runs low, somebody saves data, or the page can't keep up. `still`: somebody has
- * asked the system for less motion.
+ * asked the system for less motion, or has paused the page.
  */
 export type MotionBudget = "full" | "less" | "still";
 
@@ -20,6 +21,8 @@ const SLOW = 40;
 const TOO_MANY = 0.25;
 /** How long it looks at the frames, in milliseconds. */
 const LOOK = 1000;
+/** A longer pause is no slow frame: a computer that slept, a dialog, or a browser that rests the page. */
+const PAUSE = 500;
 /** A page that has just come has other things to do, so it looks after this. */
 const SETTLE = 2000;
 /** How long it rests after a look at which all was well. */
@@ -61,18 +64,19 @@ function share(look: (set: (answer: boolean) => void) => () => void) {
   };
 }
 
-const saving = share((set) => {
-  const { connection, getBattery } = navigator as Navigator & {
+const device = () =>
+  navigator as Navigator & {
     connection?: Connection | undefined;
     getBattery?: (() => Promise<Battery>) | undefined;
   };
+const savesData = () => device().connection?.saveData === true;
+
+const saving = share((set) => {
+  const { connection, getBattery } = device();
   let battery: Battery | undefined;
   let isOver = false;
   const look = () =>
-    set(
-      connection?.saveData === true ||
-        (battery !== undefined && battery.level < LOW && !battery.charging),
-    );
+    set(savesData() || (battery !== undefined && battery.level < LOW && !battery.charging));
   connection?.addEventListener?.("change", look);
   getBattery?.call(navigator).then(
     (found) => {
@@ -112,8 +116,7 @@ const jerking = share((set) => {
         count++;
         if (now - last > SLOW) slow++;
       }
-      // A computer that slept, or a dialog of the browser: no frame says anything about it.
-      if (now - last > LOOK && now > began) return plan(SETTLE);
+      if (now - last > PAUSE && now > began) return plan(SETTLE);
       last = now;
       if (now - began < LOOK) {
         frame = requestAnimationFrame(step);
@@ -155,7 +158,8 @@ const never = () => () => {};
 const no = () => false;
 
 /**
- * How much may move on this page now. `"still"` while somebody asks the system for less motion.
+ * How much may move on this page now. `"still"` while somebody asks the system for less motion, or has
+ * paused this part of the page with a `PauseMotionButton`.
  * `"less"` while the battery is under a fifth and not charging, while the browser saves data, and
  * once the page has jerked for two seconds. Else `"full"`, as on a server.
  *
@@ -164,12 +168,14 @@ const no = () => false;
  */
 export function useMotionBudget({ measure = true }: UseMotionBudgetOptions = {}): MotionBudget {
   const isStill = useReducedMotion();
-  const isSaving = useStore(saving.subscribe, () => saving.read(), no);
+  const isPaused = useMotionScope()?.paused === true;
+  // Known at once, so that a film isn't begun first and taken away again.
+  const isSaving = useStore(saving.subscribe, () => savesData() || saving.read(), no);
   const isJerking = useStore(
     measure ? jerking.subscribe : never,
     () => measure && jerking.read(),
     no,
   );
-  if (isStill) return "still";
+  if (isStill || isPaused) return "still";
   return isSaving || isJerking ? "less" : "full";
 }
