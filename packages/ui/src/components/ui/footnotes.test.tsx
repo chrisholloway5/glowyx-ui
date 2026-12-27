@@ -211,7 +211,7 @@ describe("a press on a mark", () => {
     await waitFor(() => expect(note).toHaveFocus());
     await user.keyboard("{Escape}");
     await waitFor(() => expect(mark("Note 2")).toHaveFocus());
-    expect(screen.queryByRole("dialog")).toBeNull();
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
   });
 
   it("leaves a press with a key held down to the browser", () => {
