@@ -2,6 +2,8 @@
 
 A piece is a component, a chart, an effect, an animated icon, a hook, a section (a `block`), a theme or a font. It has a short name, its **id**, and **it adds files of its own only**: many people add pieces at the same time, and nobody edits a list. A script writes the lists.
 
+A new hook comes only when it does a job that many apps have, and that neither the browser nor a hook of ours does already.
+
 ## In short
 
 ```bash

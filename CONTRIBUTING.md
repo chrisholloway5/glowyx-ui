@@ -45,7 +45,7 @@ npm run sync        # writes the lists, which the unit tests check
 npm test            # runs the unit tests
 npm run lint        # lint + format check
 npm run typecheck
-npm run verify      # what CI runs on main, except the tests on React 18 and the weighing of the docs site
+npm run verify      # what CI runs on main, except React 18, the oldest TypeScript, templates as downloads, and the docs site's pictures and weight
 npm run media       # takes the README's pictures again, after a change to how things look
 ```
 
@@ -108,7 +108,7 @@ A class such as `[&>svg]:size-4` styles what somebody puts into a component. Wri
 
 1. **Open or find an issue first** for anything bigger than a typo, so we can agree on the approach before you put in the work.
 2. Fork the repo and create a branch: `git checkout -b feat/tooltip-delay`.
-3. Make your change with tests. For a new component, chart, effect, animated icon, hook, section, theme or font, follow [Adding a piece](docs/adding-a-piece.md): `npm run new` writes its files, `npm run item` checks it alone, and no list is edited by hand. For a new drawing in the icon set, follow [Drawing icons](docs/icons.md), and for a whole site to start from, [Adding a whole template](docs/adding-a-template.md).
+3. Make your change with tests. For a new component, chart, effect, animated icon, hook, section, theme or font, follow [Adding a piece](docs/adding-a-piece.md): `npm run new` writes its files, `npm run item` checks it alone, and no list is edited by hand. For a new drawing in the icon set, follow [Drawing icons](docs/icons.md). This repository takes no new whole templates. [Adding a whole template](docs/adding-a-template.md) says how those that are here are made.
 4. Add a changeset: run `npx changeset` and describe the change for the people who use the library. Choose `patch` for a fix and `minor` for anything new. A breaking change is `major`, and waits for the next first number: ask in the issue first, and start its text with "Breaking:". Skip this if the change is only to the docs, the tests or CI.
 5. Open a pull request and fill in the template. CI must be green. It checks the pieces that your change touches, and every piece when shared code changed. The page of the run says which, and [Architecture](https://github.com/chrisholloway5/glowyx-ui/wiki/Architecture#what-ci-checks) says how it chooses. To run the same on your machine:
 
