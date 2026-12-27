@@ -50,7 +50,12 @@ for (const scene of ["Kinds", "KindsTold"]) {
       await stop.dispatchEvent("click");
       await stop.click({ force: true, timeout: 500 }).catch(() => {});
       await stop.evaluate((element: HTMLElement) => element.focus());
-      for (const key of keys) await page.keyboard.press(key);
+      const isButton = await stop.evaluate((element) => element.matches("button"));
+      for (const key of keys) {
+        // On any button of any page this goes back a page in this WebKit.
+        if (key === "Backspace" && isButton && scene === "KindsTold") continue;
+        await page.keyboard.press(key);
+      }
       await stop.evaluate((element) => {
         const data = new DataTransfer();
         data.setData("text/plain", "7");
