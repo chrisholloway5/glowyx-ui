@@ -243,8 +243,20 @@ describe("useGridClipboard", () => {
       ["a", "", null],
       ["b", "", null],
     ]);
+    await waitFor(() => expect(said()).toBe("Cut 2 rows by 3 columns, 2 skipped"));
     await user.keyboard("{Control>}z{/Control}");
     expect(rowsNow).toEqual(start);
+    mark(["a", "name"]);
+    send("cut");
+    await waitFor(() => expect(said()).toBe("Cut 1 row by 1 column"));
+  });
+
+  it("says that it copied where nothing can be cut", async () => {
+    render(<Sheet readOnly />);
+    mark(["a", "name"]);
+    expect(send("cut")).toMatchObject({ isTaken: true, "text/plain": "Oak" });
+    await waitFor(() => expect(said()).toBe("Copied 1 row by 1 column"));
+    expect(asked).not.toHaveBeenCalled();
   });
 
   it("pastes as the columns read it, in the reader's language, marks it and undoes it in one step", async () => {

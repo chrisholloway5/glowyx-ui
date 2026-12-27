@@ -21,8 +21,8 @@ import { PastePreview, type PastePreviewLabels } from "./data-grid-paste-preview
 export interface GridClipboardLabels extends PastePreviewLabels {
   /** Said aloud: "Copied 3 rows by 2 columns". */
   copied: (rows: string, columns: string) => string;
-  /** Said aloud: "Cut 3 rows by 2 columns". */
-  cut: (rows: string, columns: string) => string;
+  /** Said aloud: "Cut 3 rows by 2 columns, 1 skipped". `skipped` is how many cells can't be changed, missing for none. */
+  cut: (rows: string, columns: string, skipped: string | undefined) => string;
   /** Said aloud: "Pasted 24 cells, 2 skipped". `skipped` is missing when there are none. */
   pasted: (count: string, skipped: string | undefined) => string;
   /** Said aloud: "Filled 12 cells, 2 skipped". */
@@ -71,10 +71,11 @@ export interface GridClipboard<Row> extends GridFeature<Row> {
 }
 
 const some = (count: string, one: string) => `${count} ${one}${count === "1" ? "" : "s"}`;
-const block = (word: string) => (rows: string, columns: string) =>
-  `${word} ${some(rows, "row")} by ${some(columns, "column")}`;
+const but = (skipped: string | undefined) => (skipped ? `, ${skipped} skipped` : "");
+const block = (word: string) => (rows: string, columns: string, skipped?: string) =>
+  `${word} ${some(rows, "row")} by ${some(columns, "column")}${but(skipped)}`;
 const cells = (word: string) => (count: string, skipped: string | undefined) =>
-  `${word} ${some(count, "cell")}${skipped ? `, ${skipped} skipped` : ""}`;
+  `${word} ${some(count, "cell")}${but(skipped)}`;
 
 const defaultLabels = {
   copied: block("Copied"),
@@ -227,7 +228,7 @@ export function useGridClipboard<Row>(
     const size = [count(area.high), count(area.wide)] as const;
     if (event.type === "copy") return tell(words.copied(...size));
     const { rows, columns } = grid.getState();
-    grid.change(
+    const { changes, skipped } = grid.change(
       rows
         .slice(area.top, area.top + area.high)
         .flatMap((row) =>
@@ -237,7 +238,9 @@ export function useGridClipboard<Row>(
         ),
       "cut",
     );
-    tell(words.cut(...size));
+    // Where nothing can be changed it is on the clipboard all the same, and stays in the cells too.
+    if (skipped > 0 && changes.length === 0) tell(words.copied(...size));
+    else tell(words.cut(...size, skipped ? count(skipped) : undefined));
   });
 
   const attach = useStableCallback((grid: DataGridHandle<Row>) => {
