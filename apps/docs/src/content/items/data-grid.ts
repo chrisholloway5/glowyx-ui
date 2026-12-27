@@ -225,6 +225,14 @@ export default {
         },
         why: "Drawn with a range: it looks the same until somebody marks something.",
       },
+      {
+        when: { size: ["sm", "lg"], lines: ["rows"] },
+        why: "Drawn with lines around the cells: the height of the rows is the same without them.",
+      },
+      {
+        when: { size: ["sm", "lg"], selection: ["rows", "cell"] },
+        why: "Drawn with a range: what can be marked doesn't change the height of the rows.",
+      },
     ],
   },
   keyboard: [

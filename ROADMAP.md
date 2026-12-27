@@ -515,7 +515,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 | In 0.3.1 | In all | New | What they are |
 |:---|---:|---:|:---|
 | [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 722 | 53 | Each with a live preview, its code, its props and accessibility notes |
-| The same in every variant, size and state | 30,345 | 372 | Every combination that you can ask for with props |
+| The same in every variant, size and state | 30,335 | 362 | Every combination that you can ask for with props |
 | [Whole templates](https://glowyx-ui.com/docs/templates/) | 10 | 2 | A finished website or app to start from |
 | [Hooks](https://glowyx-ui.com/docs/hooks/) | 151 | 46 | Among the new ones: useScript, useListKeys, useSelection, useFilePicker |
 | [Sections](https://glowyx-ui.com/docs/blocks/) | 156 | 8 | Parts of a page and whole pages, to copy |
