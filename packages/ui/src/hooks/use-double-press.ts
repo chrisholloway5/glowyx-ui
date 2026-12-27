@@ -48,7 +48,7 @@ const OWN = `${CLICKS},label,[role=button],[role=link],[role=checkbox],[role=swi
 function isOurs({ target, currentTarget }: DoublePressEvent): boolean {
   if (!currentTarget.contains(target as Node)) return false;
   const control = (target as Element).closest(OWN);
-  return !control || control === currentTarget || !currentTarget.contains(control);
+  return control === currentTarget || !currentTarget.contains(control);
 }
 
 const STYLE: CSSProperties = {

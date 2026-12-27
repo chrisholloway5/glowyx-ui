@@ -44,6 +44,18 @@ function Full() {
   );
 }
 
+/** Its element stands in a link. */
+function Linked() {
+  const props = useDoublePress({ onPress: single, onDouble: double });
+  return (
+    <a href="#report">
+      <span data-testid="row" {...props}>
+        Report
+      </span>
+    </a>
+  );
+}
+
 /** One call for two rows. */
 function Two() {
   const props = useDoublePress({ onPress: single, onDouble: double });
@@ -70,11 +82,11 @@ function Stays() {
 const draw = (ui = <Row />) => render(ui, { wrapper: StrictMode });
 const row = () => screen.getByTestId("row");
 const wait = (ms: number) => act(() => void vi.advanceTimersByTime(ms));
-const press = (x = 0, { moved = 0, ...init }: { moved?: number; ctrlKey?: boolean } = {}) => {
+const press = (x = 0, { moved = 0 } = {}) => {
   const down = createEvent.pointerDown(row(), {});
   Object.defineProperties(down, { clientX: { value: x - moved }, clientY: { value: 0 } });
   fireEvent(row(), down);
-  return fireEvent.click(row(), { detail: 1, clientX: x, clientY: 0, ...init });
+  return fireEvent.click(row(), { detail: 1, clientX: x, clientY: 0 });
 };
 const key = (init: object = {}) => fireEvent.keyDown(row(), { key: "Enter", ...init });
 const calls = () => [single.mock.calls.length, double.mock.calls.length];
@@ -121,6 +133,39 @@ describe("useDoublePress", () => {
     expect(calls()).toEqual([1, 0]);
     wait(300);
     expect(calls()).toEqual([2, 0]);
+  });
+
+  it("with wait gives a press after a double press its whole time", () => {
+    draw(<Row wait />);
+    press();
+    wait(100);
+    press();
+    wait(100);
+    press();
+    wait(299);
+    expect(calls()).toEqual([0, 1]);
+    wait(1);
+    expect(calls()).toEqual([1, 1]);
+  });
+
+  it("with wait keeps the order when a key comes after a press", () => {
+    draw(<Row tag="div" wait />);
+    press();
+    // A click by a screen reader, then Enter.
+    fireEvent.click(row(), { detail: 0 });
+    expect(calls()).toEqual([2, 0]);
+    press();
+    key();
+    expect(calls()).toEqual([4, 0]);
+    wait(1000);
+    expect(calls()).toEqual([4, 0]);
+  });
+
+  it("counts on an element that stands in a link", () => {
+    draw(<Linked />);
+    press();
+    press();
+    expect(calls()).toEqual([1, 1]);
   });
 
   it("doesn't take presses on two elements for one double press", () => {
@@ -177,13 +222,22 @@ describe("useDoublePress", () => {
     draw();
     press(100, { moved: 60 });
     expect(calls()).toEqual([0, 0]);
+    // A click that no pointer went down for has nothing to do with the drag before.
+    press(0);
+    wait(1000);
+    fireEvent.click(row(), { detail: 1, clientX: 100 });
+    expect(calls()).toEqual([2, 0]);
   });
 
-  it("leaves a press with Ctrl to the browser", () => {
-    draw();
-    press(0, { ctrlKey: true });
-    expect(calls()).toEqual([0, 0]);
-  });
+  it.each(["ctrlKey", "metaKey", "altKey", "shiftKey"])(
+    "leaves a press with %s to the browser",
+    (held) => {
+      draw(<Row tag="div" />);
+      fireEvent.click(row(), { detail: 1, [held]: true });
+      if (held !== "shiftKey") key({ [held]: true });
+      expect(calls()).toEqual([0, 0]);
+    },
+  );
 
   it("takes a click from the keyboard as one press, however fast", () => {
     draw();
@@ -211,6 +265,8 @@ describe("useDoublePress", () => {
     fireEvent.keyDown(screen.getByRole("textbox"), { key: "Enter" });
     key({ repeat: true });
     key({ keyCode: 229 });
+    key({ isComposing: true });
+    key({ key: "a" });
     expect(calls()).toEqual([1, 0]);
   });
 
@@ -221,7 +277,18 @@ describe("useDoublePress", () => {
     wait(1000);
     press();
     key({ shiftKey: true });
+    wait(1000);
     expect(calls()).toEqual([0, 0]);
+    // Neither comes back when it is on again.
+    view.rerender(<Row wait />);
+    press();
+    view.rerender(<Row wait disabled />);
+    expect(vi.getTimerCount()).toBe(0);
+    view.rerender(<Row wait />);
+    press();
+    expect(calls()).toEqual([0, 0]);
+    wait(300);
+    expect(calls()).toEqual([1, 0]);
   });
 
   it("drops what was held back when it goes", () => {
