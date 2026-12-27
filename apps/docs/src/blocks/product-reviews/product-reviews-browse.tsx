@@ -267,7 +267,7 @@ export function ProductReviewsBrowse({
                   ))}
                 </ChoiceChips>
               )}
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+              <div className="flex flex-wrap items-center gap-2 @2xl:gap-x-3">
                 <p
                   ref={status}
                   role="status"
