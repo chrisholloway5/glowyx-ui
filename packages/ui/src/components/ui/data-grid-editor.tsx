@@ -85,7 +85,8 @@ export function GridFieldEditor({
   read,
   ...props
 }: GridFieldEditorProps) {
-  const [began] = useState(() => firstKey ?? write(value));
+  // A field of one line swallows the ends of lines, and would make one word of the last of one and the first of the next.
+  const [began] = useState(() => firstKey ?? write(value).replace(/[\r\n]+/g, " "));
   const [text, setText] = useState(began);
   const isTyped = firstKey !== undefined;
   const keys = useGridEditor({

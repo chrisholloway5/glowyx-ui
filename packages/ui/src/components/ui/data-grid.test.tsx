@@ -385,6 +385,16 @@ describe("DataGrid's edits", () => {
     expect(cell(3, 1)).toHaveFocus();
   });
 
+  it("puts a space between the lines of a pasted text in its one line, and leaves them where nobody writes", async () => {
+    const user = userEvent.setup();
+    render(<Sheet start={[{ ...(products[0] as Product), note: "Oak\r\nand elm" }]} />);
+    goTo(0, 3);
+    await user.keyboard("{F2}{Enter}");
+    expect(asked).not.toHaveBeenCalled();
+    await user.keyboard("{F2}!{Enter}");
+    expect(text(0, 3)).toBe("Oak and elm!");
+  });
+
   it("leaves the keys to a word that is being composed", async () => {
     const user = userEvent.setup();
     render(<Sheet />);
