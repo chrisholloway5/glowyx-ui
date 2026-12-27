@@ -176,7 +176,9 @@ export const order = {
     pay: (total: string | null) => `Order for ${total ?? "nothing"}`,
     payNote: "You pay when you have it in your hands, by card or in cash.",
     tooLittle: (missing: string) => `${missing} more, and we drive. Or fetch it yourself.`,
-    failed: "The order didn't reach us, and we don't cook it. Try again, or call us.",
+    /** Nobody knows then whether it arrived. That it is cooked once is up to your server: see lib/server.ts. */
+    failed:
+      "No answer came, so we can't tell whether we have your order. Press again: we still cook it only once. Or call us.",
     closed: "The kitchen is closed for the next days.",
   },
   status: {
@@ -230,7 +232,8 @@ export const book = {
   take: "Take this table",
   move: "Move it to this time",
   gone: "Somebody was quicker, and that table is gone. Here is what is left.",
-  notReached: "This didn't reach us. Try again, or call us.",
+  /** It may have arrived all the same. */
+  notReached: "No answer came, so we can't tell whether this reached us. Press again, or call us.",
   sample: "This is a sample. The booking stays in your browser, and nobody lays a table for you.",
   kept: {
     looking: "One moment",

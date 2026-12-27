@@ -385,10 +385,28 @@ test.describe("a table", () => {
     await times(page).first().click();
     await fillGuest(page, "offline@example.com");
     await button(page, "Take this table").click();
-    await expect(page.getByText("This didn't reach us")).toBeVisible();
+    await expect(page.getByText("No answer came")).toBeVisible();
     await expect(page.getByRole("textbox", { name: "Name" })).toHaveValue("Robin");
     await expect(button(page, "Take this table")).toBeEnabled();
     expect(await page.evaluate((key) => localStorage.getItem(key), BOOKINGS)).toBeNull();
+  });
+
+  test("is one table when only the answer got lost, also at another time", async ({ page }) => {
+    await open(page, "/book/");
+    await times(page).first().click();
+    await fillGuest(page, "lost@example.com");
+    await button(page, "Take this table").click();
+    await expect(page.getByText("No answer came")).toBeVisible();
+    const kept = () =>
+      page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? "[]"), BOOKINGS);
+    const [first] = await kept();
+    await times(page).last().click();
+    await button(page, "Take this table").click();
+    await expect(title(page)).toHaveText("The table is yours");
+    const all = await kept();
+    expect(all).toHaveLength(1);
+    expect(all[0].code).toBe(first.code);
+    expect(all[0].start).not.toBe(first.start);
   });
 
   test("asks for a name and an address, and leads to the first that is missing", async ({
@@ -600,10 +618,43 @@ test.describe("an order", () => {
     await fillGuest(page, "offline@example.com");
     await page.waitForTimeout(1200);
     await button(page, "Order for £5.00").click();
-    await expect(page.getByText("The order didn't reach us")).toBeVisible();
+    await expect(page.getByText("No answer came")).toBeVisible();
     await page.getByRole("textbox", { name: "Email" }).fill("robin@example.com");
     await page.locator("main form button[type=submit]").click();
     await expect(title(page)).toHaveText("It's on, Robin");
+  });
+
+  test("is cooked once when only the answer got lost, also after a look at another page", async ({
+    page,
+  }) => {
+    await open(page, "/order/");
+    await add(page, "Greens and garlic");
+    await button(page, "Go on").click();
+    await fillGuest(page, "lost@example.com");
+    await page.waitForTimeout(1200);
+    await button(page, "Order for £5.00").click();
+    await expect(page.getByText("No answer came")).toBeVisible();
+    // Without a new load, as people do who look something up on the card.
+    await page.locator("header").getByRole("link", { name: "The card" }).first().click();
+    await expect(page).toHaveURL(/\/menu\/$/);
+    await page.goBack();
+    await expect(title(page)).toHaveText("Nearly supper");
+    await fillGuest(page, "lost@example.com");
+    await page.waitForTimeout(1200);
+    await button(page, "Order for £5.00").click();
+    await expect(title(page)).toHaveText("It's on, Robin");
+    const orders = () =>
+      page.evaluate(() => JSON.parse(localStorage.getItem("restaurant-orders") ?? "[]"));
+    expect(await orders()).toHaveLength(1);
+    // The next one is another order.
+    await button(page, "Order something else").click();
+    await add(page, "Greens and garlic");
+    await button(page, "Go on").click();
+    await fillGuest(page);
+    await page.waitForTimeout(1200);
+    await button(page, "Order for £5.00").click();
+    await expect(title(page)).toHaveText("It's on, Robin");
+    expect(await orders()).toHaveLength(2);
   });
 
   test("has no more than twenty of a dish, however often it is added", async ({ page }) => {

@@ -44,12 +44,13 @@ Both work as they stand: tables run out, a booking can be moved and given back b
 
 - On your server, work out tables and prices once more: `openTimes` and `freeTimes` in `lib/tables.ts` and `sumsOf` in `lib/orders.ts` run there too. What a browser sends can be changed by whoever sends it.
 - Whoever has the code of a booking or an order sees it, name and note included. Make codes that nobody can guess, as `newCode` does, and answer only a few wrong ones a minute.
+- Each booking and each order has an `id`. When no answer came and somebody presses again, it is the same: look for it first, and give back what you have. After a reload and in another tab it is a new one, so the `id` alone doesn't keep an order from being cooked twice. Look also for one of the same guest from the last minutes, and ask before you take another.
 - When your server can't answer, let the function throw. The page says so then, and offers to try again. `null` means that there is no such booking.
 - The other guests who take tables in the sample are made up in the same file, in `others`. Take them out with the rest.
 - Once `isPretend` is gone, the form of a booking says that its link comes by mail. Your server has to send that.
-- An order is paid at the door. To take money before, `components/order-checkout.tsx` has the button for it.
+- An order is paid at the door. To take money before, `components/order-checkout.tsx` has the button for it. Hand the `id` of the order on to your payment provider then, as the key of the payment.
 
-Whoever types `slow@example.com` as a mail address waits for five seconds, and `offline@example.com` gets no answer, so that you can see both.
+Whoever types `slow@example.com` as a mail address waits for five seconds, and `offline@example.com` gets no answer. With `lost@example.com` a booking or an order arrives, and only the answer gets lost: press again, and it is still one.
 
 ## Before it goes live
 

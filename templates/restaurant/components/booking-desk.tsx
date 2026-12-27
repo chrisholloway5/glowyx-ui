@@ -25,6 +25,7 @@ import { evenings } from "@/content/evenings";
 import { hours, money, tables } from "@/content/house";
 import { pages, place } from "@/content/site";
 import { book as words } from "@/content/words";
+import { newId } from "@/lib/id";
 import { clockOf, dayOf, sayDay } from "@/lib/moments";
 import { type Booking, bookTable, findTables, isPretend } from "@/lib/server";
 import type { FreeTime } from "@/lib/tables";
@@ -118,6 +119,8 @@ function Question({ id, title, children }: { id: string; title: string; children
 
 function BookingForm({ day: asked, moving, onStay, onDone }: BookingFormProps) {
   const id = useId();
+  /** Names what this form asks for. It is the same for each try, whatever was changed in between. */
+  const [sameId] = useState(newId);
   const now = useNow();
   const today = now ? dayOf(now) : null;
   const [people, setPeople] = useState(moving?.people ?? 2);
@@ -169,6 +172,7 @@ function BookingForm({ day: asked, moving, onStay, onDone }: BookingFormProps) {
     try {
       const booking = await bookTable(
         {
+          id: sameId,
           people,
           start: chosen.start,
           name: said("name"),

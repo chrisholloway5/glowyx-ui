@@ -32,6 +32,7 @@ import {
 import { type ReactNode, type Ref, useState } from "react";
 import { kitchen } from "@/content/house";
 import { order } from "@/content/words";
+import { idOfOrder } from "@/lib/basket";
 import { sayMoment } from "@/lib/moments";
 import { dishOf, drivesTo, type Line, priceOfLine, sumsOf, timesFor, type Way } from "@/lib/orders";
 import { priceOf } from "@/lib/prices";
@@ -88,6 +89,7 @@ export function OrderCheckout({ lines, titleRef, onBack, onDone }: OrderCheckout
     setMessage(undefined);
     try {
       const answer = await placeOrder({
+        id: idOfOrder(),
         lines: [...lines],
         way,
         tip,

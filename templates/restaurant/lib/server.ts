@@ -13,8 +13,9 @@ import { chairsOf, type FreeTime, freeTimes, openTimes, type Sitting } from "./t
  *   if (!answer.ok) throw new Error(`The server answers ${answer.status}`);
  *   return await answer.json();
  *
- * Until then every booking and every order stays in this browser, and nobody hears of it. Two addresses show
- * what else can happen: slow@example.com waits for five seconds, and offline@example.com gets no answer.
+ * Until then every booking and every order stays in this browser, and nobody hears of it. Three addresses show
+ * what else can happen: slow@example.com waits for five seconds, offline@example.com gets no answer, and with
+ * lost@example.com what was sent arrives, and only the answer to it gets lost.
  *
  * On your server, call `openTimes`, `freeTimes` and `sumsOf` again with what you know there. A page can be changed by whoever
  * looks at it, so neither its prices nor its tables may be believed.
@@ -31,6 +32,8 @@ export interface Guest {
 
 export interface Booking extends Guest {
   code: string;
+  /** Of the request that made it. Sent again after a lost answer, it has the same. */
+  id: string;
   people: number;
   start: string;
   table: number;
@@ -42,6 +45,8 @@ export interface Booking extends Guest {
 
 export interface Order extends Guest {
   code: string;
+  /** Of the request that made it. Sent again after a lost answer, it has the same. */
+  id: string;
   lines: Line[];
   way: Way;
   /** Where to, if we bring it. */
@@ -84,6 +89,11 @@ async function answer(email = "", signal?: AbortSignal): Promise<void> {
   await new Promise((done) => setTimeout(done, email === "slow@example.com" ? 5000 : 450));
   signal?.throwIfAborted();
   if (email === "offline@example.com") throw new Error("No server is there.");
+}
+
+/** What was sent has arrived by now, and whoever sent it doesn't hear of that. */
+function loseAnswer(email: string): void {
+  if (email === "lost@example.com") throw new Error("The answer got lost.");
 }
 
 /** Letters and figures that nobody takes for others. */
@@ -148,28 +158,32 @@ export async function findTables(
   );
 }
 
-export type BookingRequest = Pick<Booking, "people" | "start" | "note" | keyof Guest>;
+export type BookingRequest = Pick<Booking, "id" | "people" | "start" | "note" | keyof Guest>;
 
-/** Takes a table, or moves a booking to another time. `null` when somebody else was quicker. */
+/**
+ * Takes a table, or moves a booking to another time. `null` when somebody else was quicker. A request that is here
+ * already is sent again because its answer was lost: it moves the table that it has, and takes no second one.
+ */
 export async function bookTable(request: BookingRequest, code?: string): Promise<Booking | null> {
   await answer(request.email);
+  const all = read<Booking>(BOOKINGS);
+  const before = all.find((each) => (code ? each.code === code : each.id === request.id));
   const day = dayOf(request.start);
   const wanted = new Date(request.start).getTime();
   const open = openTimes(day, day, Date.now())[day] ?? [];
-  const free = freeTimes(open, request.people, sittingsOn(day, code)).find(
+  const free = freeTimes(open, request.people, sittingsOn(day, before?.code)).find(
     ({ start }) => new Date(start).getTime() === wanted,
   );
   if (!free) return null;
-  const all = read<Booking>(BOOKINGS);
-  const before = all.find((each) => each.code === code);
   const booking: Booking = {
     ...request,
-    code: code ?? newCode(),
+    code: code ?? before?.code ?? newCode(),
     table: free.table,
     moves: before ? before.moves + 1 : 0,
     cancelled: false,
   };
   write(BOOKINGS, [...all.filter((each) => each !== before), booking]);
+  if (!before) loseAnswer(request.email);
   return booking;
 }
 
@@ -195,11 +209,16 @@ export type OrderRequest = Omit<Order, "code" | "placed" | "sums" | "at"> & {
   at: string | null;
 };
 
-/** Takes an order. What is wrong with it is a sentence for whoever sent it. */
+/**
+ * Takes an order. What is wrong with it is a sentence for whoever sent it. An order that is here already is sent
+ * again because its answer was lost: it is given back as the kitchen has it, and not cooked twice.
+ */
 export async function placeOrder(
   request: OrderRequest,
 ): Promise<{ order: Order } | { error: string; field?: "at" | "postcode" }> {
   await answer(request.email);
+  const known = read<Order>(ORDERS).find(({ id }) => id === request.id);
+  if (known) return { order: known };
   const now = Date.now();
   const { first, later } = timesFor(request.way, now);
   if (!first) return { error: "The kitchen is closed for the next days.", field: "at" };
@@ -224,6 +243,7 @@ export async function placeOrder(
     sums,
   };
   write(ORDERS, [...read<Order>(ORDERS), order]);
+  loseAnswer(request.email);
   return { order };
 }
 

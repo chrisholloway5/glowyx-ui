@@ -1,6 +1,7 @@
 import { useRemembered } from "glowyx-ui";
 import { useCallback } from "react";
 import { kitchen } from "@/content/house";
+import { newId } from "./id";
 import { chosenOf, dishOf, type Line } from "./orders";
 
 const atMost = (quantity: number) => Math.min(quantity, kitchen.most);
@@ -26,6 +27,16 @@ export function idOf(dish: string, choices: Line["choices"]): string {
   const chosen = chosenOf({ dish, choices });
   return [dish, ...chosen.map(({ choice, option }) => `${choice.id}-${option.id}`)].join("_");
 }
+
+let orderId: string | undefined;
+/**
+ * Names the order of this basket. It is the same for each try, also when somebody has looked at another page in
+ * between, until the kitchen has the order. After a reload and in another tab it is a new one.
+ */
+export const idOfOrder = () => {
+  orderId ??= newId();
+  return orderId;
+};
 
 const none: Line[] = [];
 
@@ -63,6 +74,10 @@ export function useBasket() {
       ),
     [setValue],
   );
-  const empty = useCallback(() => setValue([]), [setValue]);
+  /** After an order. The next one is another one. */
+  const empty = useCallback(() => {
+    orderId = undefined;
+    setValue([]);
+  }, [setValue]);
   return { lines, known, add, setQuantity, empty };
 }
