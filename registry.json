@@ -26314,6 +26314,18 @@
       ]
     },
     {
+      "name": "focus-in-bar",
+      "type": "registry:lib",
+      "title": "Focus In Bar",
+      "description": "Gives the focus to a field in a bar that sticks, and leaves the page where it is.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/focus-in-bar.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "focus-left",
       "type": "registry:lib",
       "title": "Focus Left",

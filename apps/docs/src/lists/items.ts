@@ -539,6 +539,7 @@ import floatingLabelItem from "../content/items/floating-label.ts";
 import floatingReactionsItem from "../content/items/floating-reactions.ts";
 import floatingWindowItem from "../content/items/floating-window.ts";
 import focusAfterMenuItem from "../content/items/focus-after-menu.ts";
+import focusInBarItem from "../content/items/focus-in-bar.ts";
 import focusLeftItem from "../content/items/focus-left.ts";
 import fontAbeezeeItem from "../content/items/font-abeezee.ts";
 import fontAbhayaLibreItem from "../content/items/font-abhaya-libre.ts";
@@ -4037,6 +4038,7 @@ export const items = listOf(
   findTextItem,
   fireConfettiItem,
   focusAfterMenuItem,
+  focusInBarItem,
   focusLeftItem,
   fontFallbacksItem,
   fontListItem,
