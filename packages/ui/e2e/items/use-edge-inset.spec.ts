@@ -366,6 +366,51 @@ for (const scene of [
   });
 }
 
+for (const scene of ["TypeInNavbar", "TypeInShell", "TypeInSticky", "TypeInScreen"]) {
+  test(`a script leads from a button to a field in a bar, and the page stays, ${scene}`, {
+    tag: "@engines",
+  }, async ({ page }) => {
+    await page.setViewportSize({ width: 900, height: 640 });
+    await open(page, scene);
+    const scroller = scene === "TypeInScreen" ? "[data-slot=app-screen-body]" : "html";
+    const at = () => page.locator(scroller).evaluate((el) => Math.round(el.scrollTop));
+    const field = page
+      .getByRole("textbox")
+      .and(page.locator(":not([aria-label='In the page'])"))
+      .first();
+    // As the cross of a search does. An app may move the page itself before, and that stands.
+    for (const own of [600, 400]) {
+      await rest(page, 600, scroller);
+      await field.evaluate(
+        (el, [scroller, own]) => {
+          const made = document.createElement("button");
+          el.insertAdjacentElement("afterend", made);
+          made.focus({ preventScroll: true });
+          document.querySelector(scroller)?.scrollTo({ top: own, behavior: "instant" });
+          el.focus();
+          made.remove();
+        },
+        [scroller, own] as const,
+      );
+      await expect(field).toBeFocused();
+      await page.waitForTimeout(250);
+      expect(await at()).toBe(own);
+      await field.evaluate((el) => el.blur());
+    }
+  });
+}
+
+test("a script shows a field in a bar whose section is out of sight", { tag: "@engines" }, async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 900, height: 640 });
+  await open(page, "Further");
+  await page.getByRole("button", { name: "Between" }).focus();
+  const field = page.getByLabel("Below");
+  await field.evaluate((el) => el.focus());
+  await expect(field).toBeInViewport({ ratio: 1 });
+});
+
 test("Tab from a field in a bar to one in the page shows that one below the bar", {
   tag: "@engines",
 }, async ({ page }) => {

@@ -123,30 +123,38 @@ function putBack(root: HTMLElement, top: number) {
 }
 
 /**
- * Chrome moves the page for what gets the focus before it tells of it. So this says where the page was at the
- * key, when Tab leads into the bar.
+ * Chrome moves the page for what gets the focus before it tells of it. So this says where the page was before:
+ * at the key, when Tab leads into the bar, and else as something lets go of the focus for it.
  */
-function watchTab(
+function watchFocus(
   root: HTMLElement,
   element: HTMLElement,
   tell: (place: number, event: FocusEvent) => void,
   isWanted = () => true,
 ): () => void {
   let place: number | undefined;
-  function leave({ key }: KeyboardEvent) {
-    if (key !== "Tab" || !isWanted()) return;
+  function note() {
+    if (!isWanted()) return;
     place = root.scrollTop;
     requestAnimationFrame(() => {
       place = undefined;
     });
   }
+  function press({ key }: KeyboardEvent) {
+    if (key === "Tab") note();
+  }
+  function leave({ relatedTarget }: FocusEvent) {
+    if (element.contains(relatedTarget as Node | null)) note();
+  }
   function enter(event: FocusEvent) {
     if (place !== undefined) tell(place, event);
   }
-  document.addEventListener("keydown", leave, true);
+  document.addEventListener("keydown", press, true);
+  document.addEventListener("focusout", leave, true);
   element.addEventListener("focusin", enter);
   return () => {
-    document.removeEventListener("keydown", leave, true);
+    document.removeEventListener("keydown", press, true);
+    document.removeEventListener("focusout", leave, true);
     element.removeEventListener("focusin", enter);
   };
 }
@@ -180,11 +188,14 @@ function keepStill(root: HTMLElement, edge: Edge, side: Side, element: HTMLEleme
       frame = requestAnimationFrame(end);
     });
   }
-  const unwatch = watchTab(
+  const unwatch = watchFocus(
     root,
     element,
     (place, event) => {
-      if (isEditable(event.target)) putBack(root, place);
+      if (!isEditable(event.target)) return;
+      // On a smooth page it has only begun to move. Else a way that the app itself has begun goes on.
+      const isSmooth = getComputedStyle(root).scrollBehavior === "smooth";
+      if (isSmooth || root.scrollTop !== place) putBack(root, place);
     },
     () => isInPlace(root, edge, element),
   );
@@ -273,7 +284,7 @@ export function useEdgeInset(
     const page = document.documentElement;
     const root = container?.current ?? page;
     if (!active) {
-      return watchTab(root, element, (at) => {
+      return watchFocus(root, element, (at) => {
         // Only a bar that comes back for the focus reads it. One that scrolls with the page is left where it is.
         place.current = at;
         requestAnimationFrame(() => {
