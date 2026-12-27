@@ -1,5 +1,6 @@
 import type { SeriesPickerOwnProps } from "glowyx-ui";
 import type { Item } from "../item.ts";
+import { chartColoursNote, layoutNote } from "../shared/charts.ts";
 import { renderNote } from "../shared/parts.ts";
 import type { PropDocs } from "../types.ts";
 
@@ -74,6 +75,11 @@ export default {
       title: "With your chart",
       text: "It draws nothing. Hand it your series, filter your chart by the choice, and give both the colours of useSeriesColors(chosen). A series keeps its colour while others come and go.",
     },
+    layoutNote(
+      "The panel is as wide as its place, at most 24rem, and its list at most 16rem high.",
+      "In a right-to-left page the whole of it is mirrored.",
+    ),
+    chartColoursNote,
   ],
   keyboard: [
     { keys: "Arrow keys", action: "In the search, move along the series." },

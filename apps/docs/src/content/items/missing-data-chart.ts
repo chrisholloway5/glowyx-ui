@@ -1,6 +1,6 @@
 import type { MissingDataChartOwnProps } from "glowyx-ui";
 import type { Item } from "../item.ts";
-import { layoutNote } from "../shared/charts.ts";
+import { chartColoursNote, layoutNote } from "../shared/charts.ts";
 import { renderNote } from "../shared/parts.ts";
 import type { PropDocs } from "../types.ts";
 
@@ -85,6 +85,7 @@ export default {
       "The drawing is 8, 12 or 18rem high; the list of columns stands beside it, and below it in a narrow place.",
       "The drawing runs from left to right on every page; the list follows the page.",
     ),
+    chartColoursNote,
   ],
   keyboard: [
     { keys: "Arrow keys", action: "Moves along the columns." },

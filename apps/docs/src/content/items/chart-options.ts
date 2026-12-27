@@ -1,6 +1,6 @@
 import type { ChartOptionsOwnProps } from "glowyx-ui";
 import type { Item } from "../item.ts";
-import { layoutNote } from "../shared/charts.ts";
+import { chartColoursNote, layoutNote } from "../shared/charts.ts";
 import { renderNote } from "../shared/parts.ts";
 import type { PropDocs } from "../types.ts";
 
@@ -65,6 +65,7 @@ export default {
       "Controls that have no room in one line go into a button that opens them, the lowest priority first. The button says how many of all the choices differ from `defaults`.",
       "From right to left the row begins at the right.",
     ),
+    chartColoursNote,
   ],
   accessibility:
     "A group named after the chart, with each control named after its option. Why a choice can't be taken stands under the row of segments, or in the option of a list.",

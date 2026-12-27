@@ -277,6 +277,7 @@ const Chart = forwardRef<HTMLElement, UsualRangeChartProps>(function UsualRangeC
       {sentence ? (
         <p
           data-slot="usual-range-chart-standing"
+          suppressHydrationWarning
           // The summary says it already, unless the app's own words stand there.
           aria-hidden={(props.description === undefined && props.summary !== false) || undefined}
           className="mt-2 text-sm"

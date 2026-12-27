@@ -7,8 +7,6 @@ import {
   type ReactElement,
   type RefAttributes,
   useContext,
-  useEffect,
-  useLayoutEffect,
   useRef,
   useState,
 } from "react";
@@ -24,10 +22,7 @@ import type { IndexScaleKind } from "../../lib/chart-scales.js";
 import { type ChartSeries, type LabelKey, type NumericKey, round } from "../../lib/chart-utils.js";
 import { SegmentedControl, SegmentedControlItem } from "../ui/segmented-control.js";
 
-// Physical sides: none as classes. The places are percent from the left: a plot is never mirrored, nor is its brush.
-
-/** `useLayoutEffect`, but on a server, where React 18 warns about it. */
-const _useBrowserLayoutEffect = typeof document === "undefined" ? useEffect : useLayoutEffect;
+// The places are percent from the left: a plot is never mirrored, nor is its brush.
 
 /** Where the rows are and what they are called, for a brush or presets without a chart around them. */
 export interface ChartBrushRowsProps<T extends object = object> {
@@ -112,6 +107,7 @@ const Window = forwardRef<HTMLElement, Common & { rows: Rows }>(function Window(
     onRangeCommitted,
     size = "md",
     disabled = false,
+    /* eslint-disable @typescript-eslint/no-unused-vars -- taken off what goes to the element */
     labels: _labels,
     locale: _locale,
     indexScale: _kind,
@@ -120,6 +116,7 @@ const Window = forwardRef<HTMLElement, Common & { rows: Rows }>(function Window(
     onRangeChange: _change,
     timeZone: _zone,
     minSpan: _span,
+    /* eslint-enable @typescript-eslint/no-unused-vars */
     className,
     ...props
   },
@@ -193,6 +190,7 @@ const Window = forwardRef<HTMLElement, Common & { rows: Rows }>(function Window(
           value={at}
           aria-label={which === 0 ? fromLabel : toLabel}
           aria-valuetext={name(at)}
+          suppressHydrationWarning
           // Not `disabled`: what has the focus keeps it.
           aria-disabled={disabled || undefined}
           onChange={(event) => {
@@ -314,12 +312,14 @@ const Choices = forwardRef<HTMLElement, PresetsProps>(function Choices(
     label = "Range shown",
     size = "md",
     disabled = false,
+    /* eslint-disable @typescript-eslint/no-unused-vars -- taken off what goes to the element */
     locale: _locale,
     indexScale: _kind,
     range: _range,
     defaultRange: _default,
     onRangeChange: _change,
     timeZone: _zone,
+    /* eslint-enable @typescript-eslint/no-unused-vars */
     className,
     ...props
   },

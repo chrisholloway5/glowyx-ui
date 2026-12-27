@@ -1,5 +1,6 @@
 import type { ChartBrushOwnProps, ChartRangePresetsOwnProps } from "glowyx-ui";
 import type { Item } from "../item.ts";
+import { chartColoursNote, layoutNote } from "../shared/charts.ts";
 import { renderNote } from "../shared/parts.ts";
 import type { PropDocs, PropRow } from "../types.ts";
 
@@ -142,6 +143,11 @@ export default {
       title: "Gaps and many rows",
       text: "A missing value breaks the line of the overview, and a value between two gaps is a dot. With thousands of rows the overview keeps each stretch's highest and lowest.",
     },
+    layoutNote(
+      "The overview is 32 or 48 px high and as wide as its place.",
+      "The time runs from left to right on every page, in the overview as in the plot.",
+    ),
+    chartColoursNote,
   ],
   keyboard: [
     { keys: "Arrow Left or Right", action: "Moves the focused end by one row. Up and Down too." },

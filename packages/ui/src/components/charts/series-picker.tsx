@@ -130,6 +130,7 @@ interface PanelProps {
   disabled: boolean;
   locale: Intl.LocalesArgument;
   words: SeriesPickerLabels;
+  size: "sm" | "md";
 }
 
 /** The search, what is chosen and what can be chosen. */
@@ -146,6 +147,7 @@ function Panel({
   disabled,
   locale,
   words,
+  size,
 }: PanelProps) {
   const id = useId();
   const number = new Intl.NumberFormat(locale);
@@ -272,7 +274,7 @@ function Panel({
           ) : null}
         </span>
         {rank >= 0 ? (
-          <span data-slot="series-picker-rank" className="sr-only">
+          <span data-slot="series-picker-rank" className="sr-only" suppressHydrationWarning>
             {words.chosen(number.format(rank + 1), number.format(max))}
           </span>
         ) : null}
@@ -305,7 +307,12 @@ function Panel({
         }}
         onKeyDown={onKeyDown}
         onBlur={() => onHover?.(null)}
-        className={cn(fieldClasses.box, fieldClasses.states, "h-9 w-full min-w-0 px-3 py-1")}
+        className={cn(
+          fieldClasses.box,
+          fieldClasses.states,
+          "w-full min-w-0 px-3 py-1",
+          size === "sm" ? "h-8" : "h-9",
+        )}
       />
       <SeriesPickerChosen
         chosen={chosen}
@@ -320,6 +327,7 @@ function Panel({
         <p
           id={`${id}limit`}
           data-slot="series-picker-limit"
+          suppressHydrationWarning
           className="m-0 text-muted-foreground text-xs"
         >
           {words.limit(max, number.format(max))}
@@ -440,6 +448,7 @@ const Picker = forwardRef<HTMLElement, SeriesPickerProps>(function SeriesPicker(
       disabled={disabled}
       locale={locale}
       words={words}
+      size={size}
     />
   );
   return usePart(
@@ -461,7 +470,9 @@ const Picker = forwardRef<HTMLElement, SeriesPickerProps>(function SeriesPicker(
               disabled={disabled}
               render={<Button variant="outline" size={size === "sm" ? "sm" : "default"} />}
             >
-              {words.button(count, new Intl.NumberFormat(locale).format(count))}
+              <span data-slot="series-picker-count" suppressHydrationWarning>
+                {words.button(count, new Intl.NumberFormat(locale).format(count))}
+              </span>
               <ChevronDown aria-hidden="true" />
             </PopoverTrigger>
             <PopoverContent align="start" aria-label={words.name}>

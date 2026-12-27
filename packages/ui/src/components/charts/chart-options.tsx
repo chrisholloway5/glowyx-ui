@@ -263,7 +263,7 @@ const Options = forwardRef<HTMLElement, ChartOptionsProps>(function ChartOptions
   const normal = all(options, defaults ?? defaultValue);
   const changed = options.filter((option) => current[option.id] !== normal[option.id]).length;
   const written = new Intl.NumberFormat(locale).format(changed);
-  const root = useRef<HTMLDivElement>(null);
+  const root = useRef<HTMLDivElement | null>(null);
   const set = (next: ChartOptionsValue, id: string | null) => {
     if (value === undefined) setKept(next);
     onValueChange?.(next, { id });
@@ -312,7 +312,9 @@ const Options = forwardRef<HTMLElement, ChartOptionsProps>(function ChartOptions
                 render={<Button variant="outline" size={size === "sm" ? "sm" : "default"} />}
               >
                 <SlidersHorizontal aria-hidden="true" />
-                {words.more(changed, written)}
+                <span data-slot="chart-options-more" suppressHydrationWarning>
+                  {words.more(changed, written)}
+                </span>
               </PopoverTrigger>
               <PopoverContent align="end" aria-label={words.group(label)}>
                 <Held back={root}>

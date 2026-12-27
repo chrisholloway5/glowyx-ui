@@ -25,8 +25,6 @@ import {
 } from "../../lib/missing-data-math.js";
 import { ChartFigure, type ChartFigureProps } from "./chart-figure.js";
 
-// Physical sides: none as classes. The drawing is never mirrored.
-
 export interface MissingDataColumn<T = object> extends MissingColumn<T> {
   label: string;
 }
@@ -279,9 +277,10 @@ const Chart = forwardRef<HTMLElement, Erased>(function MissingDataChart(
                 data-column={column.id}
                 tabIndex={column.id === tabbed ? 0 : -1}
                 aria-pressed={column.id === picked}
+                suppressHydrationWarning
                 aria-label={words.item(name, whole.format(column.missing), shareOf(column.missing))}
                 className={cn(
-                  "flex min-h-6 min-w-0 cursor-pointer items-center justify-between gap-2 rounded-sm border border-transparent px-1.5 text-start focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
+                  "flex min-h-6 min-w-0 cursor-(--glowyx-cursor-action,pointer) items-center justify-between gap-2 rounded-sm border border-transparent px-1.5 text-start focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
                   column.id === marked && "bg-accent text-accent-foreground",
                   column.id === picked &&
                     "border-primary font-medium forced-colors:border-[Highlight]",
@@ -307,16 +306,17 @@ const Chart = forwardRef<HTMLElement, Erased>(function MissingDataChart(
                   }[event.key];
                   if (next === undefined || event.ctrlKey || event.metaKey || event.altKey) return;
                   event.preventDefault();
-                  list.current
-                    ?.querySelectorAll("button")
-                    [Math.min(last, Math.max(0, next))]?.focus();
+                  const buttons = list.current?.querySelectorAll("button");
+                  buttons?.[Math.min(last, Math.max(0, next))]?.focus();
                 }}
               >
                 <bdi data-slot="missing-data-chart-name" className="min-w-0 wrap-anywhere">
                   {name}
                 </bdi>{" "}
                 <span data-slot="missing-data-chart-share" className="shrink-0 tabular-nums">
-                  <bdi data-slot="missing-data-chart-share-text">{shareOf(column.missing)}</bdi>
+                  <bdi data-slot="missing-data-chart-share-text" suppressHydrationWarning>
+                    {shareOf(column.missing)}
+                  </bdi>
                 </span>
               </button>
             );
@@ -337,14 +337,18 @@ const Chart = forwardRef<HTMLElement, Erased>(function MissingDataChart(
                 key={fillTemplate("{a}\n{b}", { a: first, b: second })}
                 data-slot="missing-data-chart-pair"
               >
-                <bdi data-slot="missing-data-chart-pair-text">
+                <bdi data-slot="missing-data-chart-pair-text" suppressHydrationWarning>
                   {words.pair(nameOf(first), nameOf(second), count, whole.format(count))}
                 </bdi>
               </li>
             ))}
           </ul>
           {data.together.length > PAIRS ? (
-            <p data-slot="missing-data-chart-more" className="m-0 text-muted-foreground">
+            <p
+              data-slot="missing-data-chart-more"
+              className="m-0 text-muted-foreground"
+              suppressHydrationWarning
+            >
               {words.more(data.together.length - PAIRS, whole.format(data.together.length - PAIRS))}
             </p>
           ) : null}

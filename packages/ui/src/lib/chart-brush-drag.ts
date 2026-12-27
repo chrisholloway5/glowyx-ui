@@ -135,6 +135,7 @@ export function useBrushDrag({
       cancelAnimationFrame(waiting.current?.frame ?? 0);
       window.removeEventListener("keydown", onEscape, true);
     },
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- onEscape is made once
     [],
   );
 

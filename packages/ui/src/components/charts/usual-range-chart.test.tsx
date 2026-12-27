@@ -185,7 +185,7 @@ const chart = (props: Partial<UsualRangeChartProps> = {}) => (
   />
 );
 const summary = () =>
-  document.querySelector(`#${screen.getByRole("slider").getAttribute("aria-describedby")}`);
+  document.getElementById(screen.getByRole("slider").getAttribute("aria-describedby") ?? "");
 const standing = () => document.querySelector('[data-slot="usual-range-chart-standing"]');
 const cells = (day: string) =>
   [
