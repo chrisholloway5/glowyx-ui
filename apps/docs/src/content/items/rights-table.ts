@@ -53,8 +53,7 @@ export default {
     "role editor",
     "who can do what",
   ],
-  imports: ["RightsTable", "effective"],
-  clientUsage: true,
+  imports: ["RightsTable"],
   usage:
     'export function Rights() {\n  return (\n    <RightsTable\n      roles={[{ id: "member", label: "Member" }]}\n      groups={[{ id: "plans", label: "Plans", rights: [{ id: "see", label: "See plans" }] }]}\n    />\n  );\n}',
   examples: [
