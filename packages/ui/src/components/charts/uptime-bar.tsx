@@ -7,6 +7,7 @@ import { useChartCursor } from "../../hooks/use-chart-cursor.js";
 import { useElementSize } from "../../hooks/use-element-size.js";
 import { useFocusHandover } from "../../hooks/use-focus-handover.js";
 import { useFormatLocale } from "../../hooks/use-format-locale.js";
+import { useHeatmapPlace } from "../../hooks/use-heatmap-place.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import type { PartProps } from "../../hooks/use-part.js";
@@ -158,12 +159,10 @@ export const UptimeBar = forwardRef<HTMLElement, UptimeBarProps>(function Uptime
 
   const plotRef = useRef<HTMLDivElement>(null);
   const width = useElementSize(plotRef)?.width;
-  const [rtl, setRtl] = useState(false);
+  const isMirrored = () =>
+    plotRef.current !== null && getComputedStyle(plotRef.current).direction === "rtl";
   const [rem, setRem] = useState(16);
   useIsomorphicLayoutEffect(() => {
-    const plot = plotRef.current;
-    if (!plot) return;
-    setRtl(getComputedStyle(plot).direction === "rtl");
     setRem(Number.parseFloat(getComputedStyle(document.documentElement).fontSize) || 16);
   }, [width]);
   // The same widths as the classes that hide the bars: 28rem and 42rem.
@@ -192,8 +191,9 @@ export const UptimeBar = forwardRef<HTMLElement, UptimeBarProps>(function Uptime
   const cursor = useChartCursor({
     items: reach.map((item) => item.id),
     plotRef,
+    start: reach.findIndex((item) => item.id === picked),
     locate: ({ x, width }) => {
-      const share = rtl ? 1 - x / width : x / width;
+      const share = isMirrored() ? 1 - x / width : x / width;
       return Math.min(reach.length - 1, Math.max(0, Math.floor(share * reach.length)));
     },
     textAt: (i) => {
@@ -204,7 +204,9 @@ export const UptimeBar = forwardRef<HTMLElement, UptimeBarProps>(function Uptime
     // The newest is at the end of the page, so Left and Right swap where it runs from the right. Browsers
     // don't agree on a slider with a direction of its own.
     step: (from, key) =>
-      rtl && key === "ArrowLeft" ? from + 1 : rtl && key === "ArrowRight" ? from - 1 : null,
+      (key === "ArrowLeft" || key === "ArrowRight") && isMirrored()
+        ? from + (key === "ArrowLeft" ? 1 : -1)
+        : null,
   });
   const active = cursor.active === null ? undefined : reach[cursor.active];
   const last = cursor.index === null ? undefined : reach[cursor.index];
@@ -218,7 +220,7 @@ export const UptimeBar = forwardRef<HTMLElement, UptimeBarProps>(function Uptime
     md: labels.start(Math.min(visible.md, bars.length)),
     lg: labels.start(bars.length),
   };
-  const at = cursor.active === null ? 0 : ((cursor.active + 0.5) / reach.length) * 100;
+  const place = useHeatmapPlace(plotRef, `${slot}-active`, cursor.active);
 
   return (
     <ChartFigure
@@ -257,21 +259,28 @@ export const UptimeBar = forwardRef<HTMLElement, UptimeBarProps>(function Uptime
                   data-active={active === item ? "" : undefined}
                   data-picked={picked === item.id ? "" : undefined}
                   className={cn(
-                    "pointer-events-none relative min-w-px flex-1 data-active:bg-foreground/15 data-active:ring-1 data-active:ring-foreground data-picked:ring-2 data-picked:ring-foreground",
+                    // Forced colours leave no shadow, and a ring is one.
+                    "pointer-events-none relative min-w-px flex-1 data-picked:ring-2 data-picked:ring-foreground forced-colors:data-picked:outline-2 forced-colors:data-picked:outline-[Highlight]",
                     item.status !== "up" && item.status !== "none" && "min-w-[3px]",
                     age >= visible.md ? "@max-2xl:hidden" : age >= visible.sm && "@max-md:hidden",
                   )}
                 >
-                  {item.status === "none" ? (
+                  {active === item ? (
                     <span
-                      data-slot={`${slot}-part`}
-                      className="absolute inset-0 rounded-xs border border-muted-foreground/60 forced-colors:border-[CanvasText]"
+                      data-slot={`${slot}-active`}
+                      className="absolute inset-0 bg-foreground/15 ring-1 ring-foreground"
                     />
+                  ) : null}
                   ) : (
                     shapes[item.status].map((shape) => (
                       <span
                         key={shape}
                         data-slot={`${slot}-part`}
+                  {item.status === "none" ? (
+                    <span
+                      data-slot={`${slot}-part`}
+                      className="absolute inset-0 rounded-xs border border-muted-foreground/60 forced-colors:border-[CanvasText]"
+                    />
                         className={cn(fill, shape, colours[variant][item.status as "up"])}
                       />
                     ))
@@ -280,10 +289,10 @@ export const UptimeBar = forwardRef<HTMLElement, UptimeBarProps>(function Uptime
               );
             })}
           </div>
-          {active ? (
+          {active && place ? (
             <ChartTooltip
-              x={round(rtl ? 100 - at : at)}
-              y={0}
+              // Clear of the strip, or it would hide the bar that it speaks of.
+              {...place}
               title={active.label}
               rows={[
                 { label: labels.status, value: states[active.status], note: amount(active.value) },
