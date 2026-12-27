@@ -78,7 +78,10 @@ export const LogToolbar = forwardRef<HTMLDivElement, LogToolbarProps>(function L
       className={cn("flex min-w-0 flex-wrap items-center gap-2", className)}
       {...props}
     >
-      <div className="flex min-w-0 flex-[1_1_14rem] flex-wrap items-center gap-1">
+      <div
+        data-slot="log-viewer-search"
+        className="flex min-w-0 flex-[1_1_14rem] flex-wrap items-center gap-1"
+      >
         <Input
           type="search"
           size="sm"

@@ -313,13 +313,21 @@ export const LiveTimeWindow = forwardRef<HTMLElement, LiveTimeWindowProps>(funct
                   className="size-2 shrink-0 rounded-full bg-success forced-colors:bg-[CanvasText]"
                 />
               )}
-              <span className="min-w-0 wrap-anywhere tabular-nums" suppressHydrationWarning>
+              <span
+                data-slot="live-time-window-shown"
+                className="min-w-0 wrap-anywhere tabular-nums"
+                suppressHydrationWarning
+              >
                 {shown}
               </span>
               <ChevronDownIcon aria-hidden="true" className="size-4 shrink-0" />
             </PopoverTrigger>
             <PopoverContent align="center" aria-label={labels.group}>
-              <ul aria-label={labels.choices} className="m-0 flex list-none flex-col gap-1 p-0">
+              <ul
+                data-slot="live-time-window-choices"
+                aria-label={labels.choices}
+                className="m-0 flex list-none flex-col gap-1 p-0"
+              >
                 {choices
                   .filter((seconds) => seconds >= min && seconds <= max)
                   .map((seconds) => {
@@ -342,7 +350,7 @@ export const LiveTimeWindow = forwardRef<HTMLElement, LiveTimeWindowProps>(funct
                     );
                   })}
               </ul>
-              <div className="flex flex-wrap gap-1">
+              <div data-slot="live-time-window-presses" className="flex flex-wrap gap-1">
                 <Button
                   variant="outline"
                   size="sm"
@@ -371,11 +379,20 @@ export const LiveTimeWindow = forwardRef<HTMLElement, LiveTimeWindowProps>(funct
                   {labels.now}
                 </Button>
               </div>
-              <form noValidate onSubmit={submit} className="flex flex-col gap-1">
-                <label htmlFor={`${id}-field`} className="text-sm">
+              <form
+                data-slot="live-time-window-form"
+                noValidate
+                onSubmit={submit}
+                className="flex flex-col gap-1"
+              >
+                <label
+                  data-slot="live-time-window-label"
+                  htmlFor={`${id}-field`}
+                  className="text-sm"
+                >
                   {labels.field}
                 </label>
-                <div className="flex min-w-0 gap-1">
+                <div data-slot="live-time-window-entry" className="flex min-w-0 gap-1">
                   <Input
                     id={`${id}-field`}
                     size="sm"
@@ -396,6 +413,7 @@ export const LiveTimeWindow = forwardRef<HTMLElement, LiveTimeWindowProps>(funct
                 </div>
                 {wrong && (
                   <p
+                    data-slot="live-time-window-wrong"
                     id={`${id}-wrong`}
                     role="alert"
                     className="m-0 font-medium text-destructive text-sm"
@@ -409,9 +427,19 @@ export const LiveTimeWindow = forwardRef<HTMLElement, LiveTimeWindowProps>(funct
                   [labels.from, from],
                   [labels.to, to],
                 ].map(([name, moment]) => (
-                  <div key={name} className="flex flex-wrap gap-x-2">
-                    <dt className="text-muted-foreground">{name}</dt>
-                    <dd className="m-0 tabular-nums" suppressHydrationWarning>
+                  <div
+                    data-slot="live-time-window-end"
+                    key={name}
+                    className="flex flex-wrap gap-x-2"
+                  >
+                    <dt data-slot="live-time-window-end-name" className="text-muted-foreground">
+                      {name}
+                    </dt>
+                    <dd
+                      data-slot="live-time-window-end-time"
+                      className="m-0 tabular-nums"
+                      suppressHydrationWarning
+                    >
                       {clockText.format(moment as number)}
                     </dd>
                   </div>

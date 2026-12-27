@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "cn";
-import { BanIcon, CheckIcon, ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
+import { BanIcon, CheckIcon, ChevronRightIcon } from "lucide-react";
 import {
   type ForwardedRef,
   forwardRef,
@@ -16,7 +16,7 @@ import { useAnnounce } from "../../hooks/use-announce.js";
 import { useDateSettings } from "../../hooks/use-date-settings.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { written } from "../../lib/audit-entry-raw.js";
-import { buttonVariants } from "../../lib/button-variants.js";
+import { Step } from "../../lib/audit-entry-step.js";
 import { safeUrl } from "../../lib/safe-url.js";
 import { Button } from "./button.js";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./collapsible.js";
@@ -182,12 +182,20 @@ function timeOf(at: AuditEntryData["at"], locale: Intl.LocalesArgument, timeZone
 
 /** Addresses and ids: every sign as wide as the next, read in their own direction, broken where needed. */
 function Code({ children }: { children: ReactNode }) {
-  return <bdi className="wrap-anywhere font-mono tabular-nums">{children}</bdi>;
+  return (
+    <bdi data-slot="audit-entry-value" className="wrap-anywhere font-mono tabular-nums">
+      {children}
+    </bdi>
+  );
 }
 
 function Value({ value, nothing }: { value: ReactNode; nothing: string }) {
   if (value === undefined || value === null || value === "") {
-    return <span className="text-muted-foreground">{nothing}</span>;
+    return (
+      <span data-slot="audit-entry-missing" className="text-muted-foreground">
+        {nothing}
+      </span>
+    );
   }
   if (typeof value !== "string" || value.length <= 120) return <bdi>{value}</bdi>;
   return (
@@ -200,57 +208,13 @@ function Value({ value, nothing }: { value: ReactNode; nothing: string }) {
 function Fact({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div data-slot="audit-entry-fact" className="flex min-w-0 flex-wrap gap-x-3">
-      <dt className="w-24 shrink-0 text-muted-foreground">{label}</dt>
-      <dd className="m-0 min-w-0 flex-1 basis-32 wrap-anywhere">{children}</dd>
+      <dt data-slot="audit-entry-term" className="w-24 shrink-0 text-muted-foreground">
+        {label}
+      </dt>
+      <dd data-slot="audit-entry-detail" className="m-0 min-w-0 flex-1 basis-32 wrap-anywhere">
+        {children}
+      </dd>
     </div>
-  );
-}
-
-function Step({
-  to,
-  label,
-  back,
-  onStep,
-}: {
-  to: (() => void) | string | undefined;
-  label: string;
-  back: boolean;
-  onStep: () => void;
-}) {
-  const Arrow = back ? ChevronLeftIcon : ChevronRightIcon;
-  const inside = (
-    <>
-      {back && <Arrow aria-hidden="true" className="size-4 shrink-0 rtl:-scale-x-100" />}
-      <span className="min-w-0 wrap-anywhere">{label}</span>
-      {!back && <Arrow aria-hidden="true" className="size-4 shrink-0 rtl:-scale-x-100" />}
-    </>
-  );
-  const slot = back ? "audit-entry-previous" : "audit-entry-next";
-  const address = typeof to === "string" ? safeUrl(to)?.href : undefined;
-  if (address !== undefined) {
-    return (
-      <a
-        data-slot={slot}
-        href={address}
-        className={cn(buttonVariants({ variant: "outline", size: "sm" }), "max-w-full")}
-      >
-        {inside}
-      </a>
-    );
-  }
-  return (
-    <Button
-      variant="outline"
-      size="sm"
-      className="max-w-full"
-      data-slot={slot}
-      // Kept in place when there is nowhere to go, so that the focus stays where it was.
-      disabled={typeof to !== "function"}
-      focusableWhenDisabled
-      onClick={onStep}
-    >
-      {inside}
-    </Button>
   );
 }
 
@@ -336,10 +300,17 @@ export const AuditEntry = forwardRef<HTMLElement, AuditEntryProps>(function Audi
           </Heading>
           <dl data-slot="audit-entry-facts" className="m-0 flex flex-col gap-1.5">
             <Fact label={labels.who}>
-              <bdi className="font-medium">{actor.name}</bdi>
-              {kind && <span className="text-muted-foreground"> ({kind})</span>}
+              <bdi data-slot="audit-entry-actor" className="font-medium">
+                {actor.name}
+              </bdi>
+              {kind && (
+                <span data-slot="audit-entry-kind" className="text-muted-foreground">
+                  {" "}
+                  ({kind})
+                </span>
+              )}
               {actor.detail && (
-                <span className="block text-muted-foreground">
+                <span data-slot="audit-entry-note" className="block text-muted-foreground">
                   <bdi>{actor.detail}</bdi>
                 </span>
               )}
@@ -350,7 +321,12 @@ export const AuditEntry = forwardRef<HTMLElement, AuditEntryProps>(function Audi
               )}
             </Fact>
             <Fact label={labels.when}>
-              <time dateTime={time.iso} suppressHydrationWarning className="tabular-nums">
+              <time
+                data-slot="audit-entry-time"
+                dateTime={time.iso}
+                suppressHydrationWarning
+                className="tabular-nums"
+              >
                 {time.text}
               </time>
             </Fact>
@@ -358,6 +334,7 @@ export const AuditEntry = forwardRef<HTMLElement, AuditEntryProps>(function Audi
               <Fact label={labels.subject}>
                 {subjectLink ? (
                   <a
+                    data-slot="audit-entry-subject"
                     href={subjectLink.href}
                     className="inline-flex min-h-6 items-center text-primary underline underline-offset-4"
                   >
@@ -370,7 +347,11 @@ export const AuditEntry = forwardRef<HTMLElement, AuditEntryProps>(function Audi
             )}
             {full && (place?.address || place?.town) && (
               <Fact label={labels.from}>
-                {place.town && <bdi className="block">{place.town}</bdi>}
+                {place.town && (
+                  <bdi data-slot="audit-entry-place" className="block">
+                    {place.town}
+                  </bdi>
+                )}
                 {place.address && <Code>{place.address}</Code>}
               </Fact>
             )}
@@ -404,16 +385,33 @@ export const AuditEntry = forwardRef<HTMLElement, AuditEntryProps>(function Audi
               data-slot="audit-entry-changes"
               className="w-full table-fixed border-collapse text-start"
             >
-              <caption className="sr-only">{labels.changes}</caption>
+              <caption data-slot="audit-entry-caption" className="sr-only">
+                {labels.changes}
+              </caption>
               <thead>
-                <tr className="border-border border-b text-muted-foreground">
-                  <th scope="col" className="py-1 pe-2 text-start font-medium">
+                <tr
+                  data-slot="audit-entry-head"
+                  className="border-border border-b text-muted-foreground"
+                >
+                  <th
+                    data-slot="audit-entry-column"
+                    scope="col"
+                    className="py-1 pe-2 text-start font-medium"
+                  >
                     {labels.field}
                   </th>
-                  <th scope="col" className="py-1 pe-2 text-start font-medium">
+                  <th
+                    data-slot="audit-entry-column"
+                    scope="col"
+                    className="py-1 pe-2 text-start font-medium"
+                  >
                     {labels.before}
                   </th>
-                  <th scope="col" className="py-1 text-start font-medium">
+                  <th
+                    data-slot="audit-entry-column"
+                    scope="col"
+                    className="py-1 text-start font-medium"
+                  >
                     {labels.after}
                   </th>
                 </tr>
@@ -421,12 +419,17 @@ export const AuditEntry = forwardRef<HTMLElement, AuditEntryProps>(function Audi
               <tbody>
                 {changes.map((change, index) => (
                   <tr
+                    data-slot="audit-entry-row"
                     // Two fields may have the same name.
                     // biome-ignore lint/suspicious/noArrayIndexKey: a record doesn't change its order
                     key={index}
                     className="border-border border-b align-top last:border-0"
                   >
-                    <th scope="row" className="wrap-anywhere py-1.5 pe-2 text-start font-normal">
+                    <th
+                      data-slot="audit-entry-field"
+                      scope="row"
+                      className="wrap-anywhere py-1.5 pe-2 text-start font-normal"
+                    >
                       <bdi>{change.label}</bdi>
                     </th>
                     {change.hidden ? (
@@ -439,10 +442,16 @@ export const AuditEntry = forwardRef<HTMLElement, AuditEntryProps>(function Audi
                       </td>
                     ) : (
                       <>
-                        <td className="wrap-anywhere py-1.5 pe-2 text-muted-foreground">
+                        <td
+                          data-slot="audit-entry-before"
+                          className="wrap-anywhere py-1.5 pe-2 text-muted-foreground"
+                        >
                           <Value value={change.before} nothing={labels.nothing} />
                         </td>
-                        <td className="wrap-anywhere py-1.5 font-medium">
+                        <td
+                          data-slot="audit-entry-after"
+                          className="wrap-anywhere py-1.5 font-medium"
+                        >
                           <Value value={change.after} nothing={labels.nothing} />
                         </td>
                       </>

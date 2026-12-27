@@ -89,6 +89,7 @@ function pieces({ spans }: LineText, props: LogLineProps, end: number) {
       if (inside) {
         piece = (
           <mark
+            data-slot="log-viewer-mark"
             data-current={next === current ? "" : undefined}
             className="rounded-xs bg-warning/30 text-inherit underline data-current:bg-warning data-current:text-background forced-colors:bg-[Mark] forced-colors:text-[MarkText] forced-colors:data-current:outline-2 forced-colors:data-current:outline"
           >
@@ -99,6 +100,7 @@ function pieces({ spans }: LineText, props: LogLineProps, end: number) {
       if (look.href && ansi) {
         piece = (
           <a
+            data-slot="log-viewer-link"
             href={look.href}
             target="_blank"
             rel="noreferrer noopener"
@@ -109,7 +111,12 @@ function pieces({ spans }: LineText, props: LogLineProps, end: number) {
         );
       }
       out.push(
-        <span key={from} className={style?.className} style={style?.style}>
+        <span
+          data-slot="log-viewer-piece"
+          key={from}
+          className={style?.className}
+          style={style?.style}
+        >
           {piece}
         </span>,
       );
@@ -138,6 +145,7 @@ export function LogLine(props: LogLineProps) {
   return (
     <div data-slot="log-viewer-line" data-level={entry.level} className="min-w-0">
       <div
+        data-slot="log-viewer-row"
         className={cn(
           "flex items-baseline gap-x-2 px-3 py-0.5",
           wrap ? "flex-wrap" : "w-max min-w-full",
@@ -146,6 +154,7 @@ export function LogLine(props: LogLineProps) {
       >
         {clock && isTime && (
           <time
+            data-slot="log-viewer-time"
             dateTime={date.toISOString()}
             suppressHydrationWarning
             className="shrink-0 text-muted-foreground tabular-nums"
@@ -161,7 +170,11 @@ export function LogLine(props: LogLineProps) {
             {words.level(entry.level)}
           </span>
         )}
-        {entry.source && <bdi className="shrink-0 text-muted-foreground">{entry.source}</bdi>}
+        {entry.source && (
+          <bdi data-slot="log-viewer-source" className="shrink-0 text-muted-foreground">
+            {entry.source}
+          </bdi>
+        )}
         <span
           dir="ltr"
           data-slot="log-viewer-text"
@@ -175,6 +188,7 @@ export function LogLine(props: LogLineProps) {
         </span>
         {(more > 0 || first > LONGEST) && (
           <button
+            data-slot="log-viewer-unfold"
             type="button"
             aria-expanded={shown}
             className={press}
@@ -190,6 +204,7 @@ export function LogLine(props: LogLineProps) {
         )}
         {detail && (
           <button
+            data-slot="log-viewer-details"
             type="button"
             aria-expanded={detailed}
             className={press}

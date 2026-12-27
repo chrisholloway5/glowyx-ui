@@ -261,7 +261,11 @@ export const RefreshControl = forwardRef<HTMLElement, RefreshControlProps>(funct
                       className="size-4 shrink-0 text-warning forced-colors:text-inherit"
                     />
                   )}
-                  <span className="min-w-0 wrap-anywhere" suppressHydrationWarning>
+                  <span
+                    data-slot="refresh-control-updated"
+                    className="min-w-0 wrap-anywhere"
+                    suppressHydrationWarning
+                  >
                     {known &&
                       `${old ? `${labels.old} · ` : ""}${labels.updated(relative(came, "short"))}`}
                   </span>
@@ -276,7 +280,7 @@ export const RefreshControl = forwardRef<HTMLElement, RefreshControlProps>(funct
                     aria-hidden="true"
                     className="size-4 shrink-0 text-destructive forced-colors:text-inherit"
                   />
-                  <span className="min-w-0 wrap-anywhere">
+                  <span data-slot="refresh-control-words" className="min-w-0 wrap-anywhere">
                     {again === null || now === null
                       ? labels.failed
                       : labels.tries(relative(Math.max(again, now + 1000), "short"))}
@@ -290,6 +294,7 @@ export const RefreshControl = forwardRef<HTMLElement, RefreshControlProps>(funct
           )}
           {/* biome-ignore lint/a11y/useSemanticElements: a fieldset is for fields, and has no place in a toolbar */}
           <div
+            data-slot="refresh-control-group"
             role="group"
             aria-label={labels.group}
             className="flex min-w-0 flex-wrap items-center gap-1"
@@ -305,7 +310,7 @@ export const RefreshControl = forwardRef<HTMLElement, RefreshControlProps>(funct
               onClick={() => void press()}
               suppressHydrationWarning
             >
-              <span className="relative inline-flex">
+              <span data-slot="refresh-control-icon" className="relative inline-flex">
                 <RefreshCwIcon
                   aria-hidden="true"
                   className={cn("size-4", pending && "animate-spin motion-reduce:animate-none")}
@@ -327,7 +332,11 @@ export const RefreshControl = forwardRef<HTMLElement, RefreshControlProps>(funct
                 suppressHydrationWarning
                 className="min-w-0"
               >
-                <span className="min-w-0 wrap-anywhere" suppressHydrationWarning>
+                <span
+                  data-slot="refresh-control-choice"
+                  className="min-w-0 wrap-anywhere"
+                  suppressHydrationWarning
+                >
                   {choiceOf(every)}
                 </span>
                 <ChevronDownIcon aria-hidden="true" className="size-4 shrink-0" />

@@ -333,7 +333,7 @@ export const LogViewer = forwardRef<HTMLElement, LogViewerProps>(function LogVie
             </p>
           )}
           {onLoadOlder && (
-            <div className="flex flex-wrap items-center gap-2">
+            <div data-slot="log-viewer-older-row" className="flex flex-wrap items-center gap-2">
               <Button
                 variant="outline"
                 size="sm"
@@ -343,7 +343,11 @@ export const LogViewer = forwardRef<HTMLElement, LogViewerProps>(function LogVie
                 {labels.older}
               </Button>
               {older.error !== null && (
-                <p role="alert" className="m-0 font-medium text-destructive text-xs">
+                <p
+                  data-slot="log-viewer-dropped"
+                  role="alert"
+                  className="m-0 font-medium text-destructive text-xs"
+                >
                   {labels.olderFailed}
                 </p>
               )}
@@ -380,6 +384,7 @@ export const LogViewer = forwardRef<HTMLElement, LogViewerProps>(function LogVie
                   return (
                     // biome-ignore lint/a11y/noStaticElementInteractions: it only hears which line has the focus
                     <div
+                      data-slot="log-viewer-row"
                       key={row.key}
                       ref={row.measure}
                       onFocus={() => setFocused(entry.id)}
@@ -411,7 +416,7 @@ export const LogViewer = forwardRef<HTMLElement, LogViewerProps>(function LogVie
           </section>
           <div data-slot="log-viewer-status" className="flex min-w-0 flex-wrap items-center gap-2">
             {hidden > 0 && (
-              <p className={note} suppressHydrationWarning>
+              <p data-slot="log-viewer-hidden" className={note} suppressHydrationWarning>
                 {labels.hidden(number.format(hidden), hidden)}
               </p>
             )}

@@ -317,7 +317,12 @@ export const ErrorDetails = forwardRef<HTMLElement, ErrorDetailsProps>(function 
           {code && (
             <p data-slot="error-details-code" className="m-0 min-w-0 max-w-full wrap-anywhere">
               {labels.code}{" "}
-              <bdi className="select-all font-mono font-semibold tabular-nums">{code}</bdi>
+              <bdi
+                data-slot="error-details-number"
+                className="select-all font-mono font-semibold tabular-nums"
+              >
+                {code}
+              </bdi>
             </p>
           )}
           <Collapsible
@@ -332,7 +337,9 @@ export const ErrorDetails = forwardRef<HTMLElement, ErrorDetailsProps>(function 
                 aria-hidden="true"
                 className="size-4 shrink-0 in-data-panel-open:rotate-90 rtl:-scale-x-100 rtl:in-data-panel-open:-rotate-90"
               />
-              <span className="min-w-0 wrap-anywhere">{labels.title}</span>
+              <span data-slot="error-details-title" className="min-w-0 wrap-anywhere">
+                {labels.title}
+              </span>
             </CollapsibleTrigger>
             <CollapsibleContent>
               <ScrollBox
@@ -340,7 +347,7 @@ export const ErrorDetails = forwardRef<HTMLElement, ErrorDetailsProps>(function 
                 aria-labelledby={`${id}-name`}
                 className="mt-1 max-h-72 rounded-md bg-muted p-3 forced-colors:border"
               >
-                <span id={`${id}-name`} className="sr-only">
+                <span data-slot="error-details-text" id={`${id}-name`} className="sr-only">
                   {labels.title}
                 </span>
                 <pre
