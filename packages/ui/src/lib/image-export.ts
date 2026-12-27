@@ -30,6 +30,8 @@ export interface ExportImageOptions {
   /** In pixels. With one of `width` and `height`, the other follows. */
   width?: number | undefined;
   height?: number | undefined;
+  /** Neither side is longer than this, in pixels. A picture is never made larger for it. */
+  maxSide?: number | undefined;
   /** The file has no more pixels than this. Default `16_000_000`, about the most an iPhone draws. */
   maxPixels?: number | undefined;
   /** Default `"image/webp"`. */
@@ -337,7 +339,8 @@ export async function exportImage(
     const wantedHeight = lengthOf(options.height);
     let width = lengthOf(options.width) ?? (wantedHeight ? wantedHeight * shape : crop.width);
     let height = wantedHeight ?? width / shape;
-    const smaller = shrinkTo(width, height, maxPixels);
+    const longest = lengthOf(options.maxSide) ?? Number.POSITIVE_INFINITY;
+    const smaller = Math.min(shrinkTo(width, height, maxPixels), longest / Math.max(width, height));
     const whole = smaller < 1 ? Math.floor : Math.round;
     width = Math.max(1, whole(width * smaller));
     height = Math.max(1, whole(height * smaller));
