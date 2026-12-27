@@ -388,7 +388,7 @@ export const RecipientsField = forwardRef<HTMLDivElement, RecipientsFieldProps>(
         )}
         {isOver && max !== undefined && total >= max && (
           <p data-slot="recipients-field-full" className="text-muted-foreground text-sm">
-            {words.full(max)}
+            <bdi>{words.full(max)}</bdi>
           </p>
         )}
         <input ref={anchor as Ref<HTMLInputElement>} type="hidden" form={form} />

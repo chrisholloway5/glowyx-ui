@@ -278,7 +278,10 @@ export const CompanyLookup = forwardRef(function CompanyLookup(
           {fact("town", town(company), bold)}
           {fact("number", numberOf(company), bold)}
           {state && (
-            <span data-slot="company-lookup-state">
+            <span
+              data-slot="company-lookup-state"
+              className="flex flex-wrap items-center gap-x-1.5"
+            >
               <span data-slot="company-lookup-comma" className="sr-only">
                 ,{" "}
               </span>

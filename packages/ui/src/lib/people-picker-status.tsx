@@ -221,7 +221,7 @@ export function PickerAddText({
       <span data-slot="picker-add-line" className="flex items-center gap-2">
         {busy && <Spinner decorative size="xs" />}
         <span data-slot="picker-add-label" className="min-w-0">
-          {label}
+          <bdi>{label}</bdi>
         </span>
       </span>
       {error && (
