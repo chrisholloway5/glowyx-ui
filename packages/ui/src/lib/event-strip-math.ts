@@ -215,3 +215,54 @@ export function eventTexts(
       );
   return { time, between, axis };
 }
+
+/** What the cursor goes through: every stretch with events, and a row without any once. */
+export interface EventMark {
+  row: number;
+  /** Null for a row without events. */
+  stretch: EventStretch | null;
+}
+
+export function eventMarks({ rows }: Pick<EventStripPlaces, "rows">): EventMark[] {
+  return rows.flatMap<EventMark>((row, i) =>
+    row.stretches.length === 0
+      ? [{ row: i, stretch: null }]
+      : row.stretches.map((stretch) => ({ row: i, stretch })),
+  );
+}
+
+/** The mark of a row that is nearest to a time, or null for a row that isn't there. */
+export function nearestMark(marks: readonly EventMark[], row: number, at: number): number | null {
+  let best: number | null = null;
+  let least = Number.POSITIVE_INFINITY;
+  marks.forEach((mark, i) => {
+    const { from, to } = mark.stretch ?? { from: at, to: at };
+    const off = Math.max(from - at, at - to, 0);
+    if (mark.row === row && off < least) {
+      best = i;
+      least = off;
+    }
+  });
+  return best;
+}
+
+/** Where a key leads: along a row, or to the same time in the next one. Null leaves the key to the slider. */
+export function stepMark(
+  marks: readonly EventMark[],
+  now: number,
+  key: string,
+  start: number,
+): number | null {
+  const mark = marks[now];
+  if (!mark) return null;
+  if (key === "ArrowUp" || key === "ArrowDown") {
+    const at = mark.stretch ? (mark.stretch.from + mark.stretch.to) / 2 : start;
+    return nearestMark(marks, mark.row + (key === "ArrowUp" ? -1 : 1), at) ?? now;
+  }
+  if (key === "ArrowLeft" || key === "ArrowRight") {
+    const next = now + (key === "ArrowLeft" ? -1 : 1);
+    return marks[next]?.row === mark.row ? next : now;
+  }
+  const isInRow = marks.map((other) => other.row === mark.row);
+  return key === "Home" ? isInRow.indexOf(true) : key === "End" ? isInRow.lastIndexOf(true) : null;
+}

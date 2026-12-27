@@ -38,3 +38,19 @@ test("keeps the middle of its line in the middle, and the times apart, at 320px"
     expect(Math.abs((before?.y ?? 0) - (boxes[i]?.y ?? 99))).toBeLessThan(1);
   }
 });
+
+test("shows which stretch it speaks of, clear of the tooltip", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 600 });
+  await open(page);
+  const strip = page.locator("[data-slot=event-strip]").first();
+  await strip.getByRole("slider").focus();
+  await page.keyboard.press("ArrowRight");
+  const active = await strip.locator("[data-slot=event-strip-active]").boundingBox();
+  const row = await strip.locator("[data-slot=event-strip-row]").first().boundingBox();
+  const tooltip = await strip.locator("[data-slot=chart-tooltip]").boundingBox();
+  expect(active?.width ?? 0).toBeLessThan((row?.width ?? 0) / 4);
+  expect(active?.width ?? 0).toBeGreaterThan(2);
+  const isAbove = (tooltip?.y ?? 0) + (tooltip?.height ?? 0) <= (active?.y ?? 0);
+  const isBelow = (tooltip?.y ?? 0) >= (active?.y ?? 0) + (active?.height ?? 0);
+  expect(isAbove || isBelow).toBe(true);
+});

@@ -3,19 +3,23 @@
 import { cn } from "cn";
 import { type ForwardedRef, forwardRef, useMemo, useRef } from "react";
 import { useOwnState } from "../../hooks/chart-context.js";
-import { type ChartCursorKey, useChartCursor } from "../../hooks/use-chart-cursor.js";
+import { useChartCursor } from "../../hooks/use-chart-cursor.js";
 import { useFocusHandover } from "../../hooks/use-focus-handover.js";
 import { useFormatLocale } from "../../hooks/use-format-locale.js";
+import { useHeatmapPlace } from "../../hooks/use-heatmap-place.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import type { PartProps } from "../../hooks/use-part.js";
 import { readTime, type TimeValue } from "../../lib/chart-time.js";
 import { seriesColor } from "../../lib/chart-utils.js";
 import {
   EVENT_SLOTS,
-  type EventStretch,
+  type EventMark,
+  eventMarks,
   eventPaths,
   eventPlaces,
   eventTexts,
+  nearestMark,
+  stepMark,
 } from "../../lib/event-strip-math.js";
 import { ChartFigure, ChartFigurePlot, type ChartFigureProps } from "./chart-figure.js";
 import { ChartTooltip } from "./chart-tooltip.js";
@@ -87,14 +91,6 @@ const words: EventStripLabels = {
 };
 const heights = { sm: "h-6", md: "h-8" } as const;
 
-interface Mark {
-  row: number;
-  /** Null for a row without events. */
-  stretch: EventStretch | null;
-}
-
-const middle = ({ from, to }: EventStretch) => (from + to) / 2;
-
 /** Every single event as a thin stroke on a time line, a row for each source. */
 export const EventStrip = forwardRef<HTMLElement, EventStripProps>(function EventStrip(
   {
@@ -137,13 +133,9 @@ export const EventStrip = forwardRef<HTMLElement, EventStripProps>(function Even
     timeZone,
   });
 
-  const marks = places.rows.flatMap<Mark>((row, i) =>
-    row.stretches.length === 0
-      ? [{ row: i, stretch: null }]
-      : row.stretches.map((stretch) => ({ row: i, stretch })),
-  );
+  const marks = eventMarks(places);
   const eventsOf = (count: number) => labels.events(count, number.format(count));
-  const textOf = (mark: Mark | undefined) => {
+  const textOf = (mark: EventMark | undefined) => {
     const name = rows[mark?.row ?? 0]?.label ?? "";
     if (!mark) return "";
     if (!mark.stretch)
@@ -154,37 +146,7 @@ export const EventStrip = forwardRef<HTMLElement, EventStripProps>(function Even
   const [picked, setPicked] = useOwnState(value, defaultValue, onValueChange);
   const canPick = value !== undefined || onValueChange !== undefined;
   const pick = (id: string) => setPicked(id === picked ? null : id);
-  const rowId = (mark: Mark | undefined) => rows[mark?.row ?? 0]?.id ?? "";
-
-  /** The mark of a row that is nearest to a time. */
-  const nearest = (row: number, at: number) => {
-    let best: number | null = null;
-    let least = Number.POSITIVE_INFINITY;
-    marks.forEach((mark, i) => {
-      const { from, to } = mark.stretch ?? { from: at, to: at };
-      const off = Math.max(from - at, at - to, 0);
-      if (mark.row === row && off < least) {
-        best = i;
-        least = off;
-      }
-    });
-    return best;
-  };
-  const step = (now: number, key: ChartCursorKey) => {
-    const mark = marks[now];
-    if (!mark || key === "Backspace" || key === "PageUp" || key === "PageDown") return null;
-    if (key === "ArrowUp" || key === "ArrowDown") {
-      const next = mark.row + (key === "ArrowUp" ? -1 : 1);
-      return nearest(next, mark.stretch ? middle(mark.stretch) : places.from) ?? now;
-    }
-    if (key === "ArrowLeft" || key === "ArrowRight") {
-      const next = now + (key === "ArrowLeft" ? -1 : 1);
-      return marks[next]?.row === mark.row ? next : now;
-    }
-    if (key === "Home") return marks.findIndex((m) => m.row === mark.row);
-    if (key === "End") return marks.map((m) => m.row).lastIndexOf(mark.row);
-    return null;
-  };
+  const rowId = (mark: EventMark | undefined) => rows[mark?.row ?? 0]?.id ?? "";
 
   const plotRef = useRef<HTMLDivElement>(null);
   const cursor = useChartCursor({
@@ -194,9 +156,10 @@ export const EventStrip = forwardRef<HTMLElement, EventStripProps>(function Even
       0,
       marks.findIndex((mark) => rowId(mark) === picked),
     ),
-    step,
+    step: (now, key) => stepMark(marks, now, key, places.from),
     locate: ({ x, y, width, height }) =>
-      nearest(
+      nearestMark(
+        marks,
         Math.min(rows.length - 1, Math.max(0, Math.floor((y / height) * rows.length))),
         places.from + (x / width) * span,
       ),
@@ -204,6 +167,7 @@ export const EventStrip = forwardRef<HTMLElement, EventStripProps>(function Even
     onPick: canPick ? (i) => pick(rowId(marks[i])) : undefined,
   });
   const active = cursor.active === null ? undefined : marks[cursor.active];
+  const place = useHeatmapPlace(plotRef, `${slot}-active`, cursor.active);
   const last = cursor.index === null ? undefined : marks[cursor.index];
   const lastRow = last === undefined ? undefined : rows[last.row];
 
@@ -292,6 +256,16 @@ export const EventStrip = forwardRef<HTMLElement, EventStripProps>(function Even
                     heights[rowHeight],
                   )}
                 >
+                  {active?.row === i ? (
+                    <span
+                      data-slot={`${slot}-active`}
+                      className="absolute inset-y-0 border-foreground border-x bg-foreground/15"
+                      style={{
+                        left: `${share(active.stretch?.from ?? places.from) * 100}%`,
+                        right: `${100 - share(active.stretch?.to ?? places.to) * 100}%`,
+                      }}
+                    />
+                  ) : null}
                   <svg
                     data-slot={`${slot}-strokes`}
                     aria-hidden="true"
@@ -325,10 +299,10 @@ export const EventStrip = forwardRef<HTMLElement, EventStripProps>(function Even
                 />
               ))}
             </div>
-            {active ? (
+            {active && place ? (
               <ChartTooltip
-                x={active.stretch ? share(middle(active.stretch)) * 100 : 0}
-                y={(active.row / rows.length) * 100}
+                // Clear of the row, or it would hide the strokes that it speaks of.
+                {...place}
                 title={active.stretch ? (rows[active.row]?.label ?? "") : textOf(active)}
                 rows={
                   active.stretch
