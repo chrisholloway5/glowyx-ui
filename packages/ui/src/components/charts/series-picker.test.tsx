@@ -179,6 +179,13 @@ describe("SeriesPicker", () => {
     expect(result.current.d).toBe(a);
     rerender(["c", "d", "a"]);
     expect(result.current.a).toBe(b);
+    // Another one for another: as many as before, and the new one has its colour.
+    rerender(["c", "d", "e"]);
+    expect(Object.keys(result.current)).toEqual(["c", "d", "e"]);
+    // What it had comes back with it, though a lower colour is free.
+    rerender([]);
+    rerender(["d"]);
+    expect(result.current.d).toBe(a);
   });
 
   it("takes a series' own colour before one of ours", () => {
