@@ -240,6 +240,17 @@ describe("RightsTable", () => {
     expect(fireEvent.keyDown(member, { key: "Enter", repeat: true })).toBe(false);
   });
 
+  it.each([{ key: "F10", shiftKey: true }, { key: "ContextMenu" }])(
+    "opens the menu itself at $key, in browsers that don't",
+    async (press) => {
+      render(table());
+      fireEvent.keyDown(cell(/^Member, See plans/), { key: "F10" });
+      expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+      expect(fireEvent.keyDown(cell(/^Member, See plans/), press)).toBe(false);
+      expect(await screen.findByRole("menu")).toBeInTheDocument();
+    },
+  );
+
   it("closes the menu with Escape, goes back to its cell, and opens another", async () => {
     render(table());
     const member = cell(/^Member, See plans/);

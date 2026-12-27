@@ -209,9 +209,19 @@ export const cellClasses = (inherited: boolean, changed: boolean, still: boolean
     dim && "opacity-50",
   );
 
-/** A held key is one press. */
-export const onePress = (event: { repeat: boolean; preventDefault: () => void }) => {
-  if (event.repeat) event.preventDefault();
+/**
+ * A held key is one press. Says whether the key asks for the menu: not every browser makes that of
+ * Shift and F10 by itself.
+ */
+export const menuKey = (event: {
+  key: string;
+  shiftKey: boolean;
+  repeat: boolean;
+  preventDefault: () => void;
+}) => {
+  const asks = event.key === "ContextMenu" || (event.shiftKey && event.key === "F10");
+  if (asks || event.repeat) event.preventDefault();
+  return asks;
 };
 
 /** Whether the menu of a cell still has something to choose for. */

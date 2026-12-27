@@ -29,9 +29,9 @@ import {
   rightsTableLabels as defaultLabels,
   fromOf,
   mapsOf,
+  menuKey,
   namesOf,
   nextState,
-  onePress,
   picked,
   type RightsTableChange,
   type RightsTableLabels,
@@ -171,7 +171,7 @@ const RightsRow = memo(
                 aria-disabled={off || fixed || undefined}
                 aria-describedby={fixed ? `${id}fixed-${role.id}` : undefined}
                 onClick={() => onPress(role, right)}
-                onKeyDown={onePress}
+                onKeyDown={(event) => menuKey(event) && onAsk(role, right, event.currentTarget)}
                 onFocus={() => onStand(right.id)}
                 onContextMenu={(event) => {
                   event.preventDefault();
