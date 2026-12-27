@@ -146,6 +146,16 @@ function sendInvitation(data: Database, place: Place, invited: Invited, note = "
   post(data, { kind: "invitation", to: invited.email, errand: invited.id, facts });
 }
 
+/**
+ * Whether a stranger may get one more mail with words of somebody's own in it. Taking an invitation back and sending it
+ * again would else fill any letterbox, in your name.
+ */
+const mayWriteTo = (data: Database, address: string) =>
+  sparing(data, `invite ${address}`).then(
+    () => true,
+    () => false,
+  );
+
 /** For whoever hasn't come yet. Nobody is made an owner by a mail: another owner does that once they are in. */
 function guestRoleIn(data: Database, here: Present, value: unknown): string {
   const role = roleIn(data, here, value);
@@ -355,6 +365,8 @@ export const teamService = served<TeamService>({
         refused[address] = "Has been invited already";
       } else if (members.length + open.length >= (planOf(place.plan.plan)?.most ?? 0)) {
         refused[address] = "There is no more room in this plan";
+      } else if (!(await mayWriteTo(data, address))) {
+        refused[address] = "Has had enough mails for now. Try again in an hour";
       } else {
         const next = { id: numberFor(data, "i"), email: address, role, by: person.id, until: 0 };
         place.invited = [...invited.filter(({ email }) => !isSame(email, address)), next];

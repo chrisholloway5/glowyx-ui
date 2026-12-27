@@ -192,6 +192,24 @@ export function serverTests(): void {
     expect(await guess(`li@${at}`, "198.51.100.1")).toEqual({ ok: false });
   });
 
+  test("nobody's letterbox is filled by sign-ups or invitations", async () => {
+    const odile = await as("owner+proven");
+    const email = "victim@people.example";
+    const sent = { signUp: 0, invite: 0 };
+    for (let at = 0; at < 9; at += 1) {
+      const input = { name: "Somebody", email, password: "seven grey geese", news: false };
+      const stranger = new Visitor(`198.51.100.${at}`);
+      if ((await stranger.ask("signUp", input)).ok) sent.signUp += 1;
+      const asked = { addresses: [email], role: "guest", note: "Buy this at once" };
+      const { refused } = await odile.get<Outcome>("invite", asked);
+      if (!(email in refused)) sent.invite += 1;
+      const { invitations } = await odile.get<Team>("team");
+      const id = invitations?.find((each) => each.email === email)?.id;
+      if (id) await odile.get("withdrawInvitation", { id });
+    }
+    expect(sent).toEqual({ signUp: 4, invite: 4 });
+  });
+
   test("a second step holds against somebody who knows the password", async () => {
     const thief = await as("out", "203.0.113.40");
     const begin = () => thief.ask("signIn", signingIn(`odile@${at}`));

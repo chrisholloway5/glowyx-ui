@@ -362,6 +362,8 @@ export const signInService = served<SignInService>({
     if (!name) throw new Refused({ errors: { name: "Enter your name." } });
     const mark = await markOf(checkNewPassword(input.password));
     await sparing(data, `sign-up ${caller.address}`);
+    // From however many computers: the letterbox is somebody's, and not always theirs.
+    await sparing(data, `sign-up ${email}`);
     const errand = begin(data, { kind: "sign-up", person: null, email, name, mark }, DAY);
     await giveId(caller, "sign-up", errand.id);
     sendSignUp(data, errand);
@@ -393,6 +395,7 @@ export const signInService = served<SignInService>({
     if (errand?.kind !== "sign-up" || errand.isUsed) return nothing();
     const email = addressIn(input.email);
     await sparing(data, `sign-up ${caller.address}`);
+    await sparing(data, `sign-up ${email}`);
     errand.isReplaced = true;
     const { person, name, mark } = errand;
     const next = begin(data, { kind: "sign-up", person, email, name, mark }, DAY);
