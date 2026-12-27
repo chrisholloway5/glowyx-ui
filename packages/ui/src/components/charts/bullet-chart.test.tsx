@@ -266,9 +266,30 @@ describe("BulletChart", () => {
     expect(shade("One")).toEqual(["14"]);
   });
 
+  it("has no word for a range that nobody named", () => {
+    render(one(35, 1, { bands: [10, 20, 30, 40], bandLabels: ["Bad", "Poor", "Fair"] }));
+    expect(heard("One")[3]).toBe("");
+    render(one(25, 1, { bands: [10, 20, 30, 40], bandLabels: ["Bad", "Poor", "Fair"] }));
+    expect(screen.getAllByRole("row").at(-1)).toHaveTextContent("Fair");
+  });
+
+  it("keeps each row on a scale of its own, unless they share one", () => {
+    const data = [
+      { name: "A", now: 5, goal: 10 },
+      { name: "B", now: 50, goal: 100 },
+    ];
+    const { rerender } = render(chart({ data, bands: undefined }));
+    const width = () => parts("A", "value")[0]?.style.width;
+    expect(width()).toBe("50%");
+    rerender(chart({ data, bands: undefined, scale: "shared" }));
+    expect(width()).toBe("5%");
+  });
+
   it("puts a figure right on a border into the better range", () => {
     const { rerender } = render(one(20, 20, { bands: [20, 40, 60], lowerIsBetter: true }));
     expect(heard("One").slice(1)).toEqual(["20", "20", "Good"]);
+    rerender(one(45, 20, { bands: [20, 40, 60], lowerIsBetter: true }));
+    expect(heard("One").slice(1)).toEqual(["45", "20", "Poor"]);
     rerender(one(40, 20, { bands: [20, 40, 60] }));
     expect(heard("One").slice(1)).toEqual(["40", "20", "Good"]);
     rerender(one(null, 20, { bands: [20, 40, 60], lowerIsBetter: true }));
