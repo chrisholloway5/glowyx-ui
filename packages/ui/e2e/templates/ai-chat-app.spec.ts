@@ -476,7 +476,7 @@ test.describe("asking", () => {
     test(`shows no gap where a tab meets its card, ${dir}`, async ({ page }) => {
       for (const width of [320, 393, 1280]) {
         await page.setViewportSize({ width, height: 850 });
-        await open(page, "/", { dir });
+        await open(page, "/", dir === "rtl" ? { dir } : {});
         const buttons = page.getByRole("list", { name: "Questions to begin with" });
         const gaps = await buttons.getByRole("button").evaluateAll((all) =>
           all.flatMap((button, i) => {
