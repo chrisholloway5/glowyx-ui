@@ -58,7 +58,6 @@ export default function Home() {
       {projects.length > 0 && <FeaturesProjects projects={cardsOf(projects)} filter={false} />}
       {all.length > 1 && (
         <>
-          {" "}
           <Flight
             from="paper"
             to="ink"
@@ -71,18 +70,13 @@ export default function Home() {
           <div className={groundOf.ink}>
             <AllStairs projects={all} />
           </div>
+          <Flight from="ink" to="paper" steps={6} side="start" />
         </>
       )}
       <NumbersSplit />
       <LogosMarquee />
       <CtaLight />
-      <Flight
-        from="paper"
-        to="ink"
-        steps={8}
-        side="start"
-        who={[{ cut: "cut-femi.webp", on: 2 }]}
-      />
+      <Flight from="paper" to="ink" steps={8} who={[{ cut: "cut-femi.webp", on: 2 }]} />
     </>
   );
 }

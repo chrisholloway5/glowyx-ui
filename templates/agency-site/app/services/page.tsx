@@ -56,11 +56,18 @@ export default function Services() {
               <StairBoard contact={pages.contact.href} />
             </Section>
           </div>
+          <Flight from="ink" to="paper" steps={6} />
         </>
       )}
       <StepsTimeline />
       <QuestionsSplit />
-      <Flight from="paper" to="ink" steps={9} who={[{ cut: "cut-hanneke.webp", on: 3 }]} />
+      <Flight
+        from="paper"
+        to="ink"
+        steps={9}
+        side="start"
+        who={[{ cut: "cut-hanneke.webp", on: 3 }]}
+      />
     </>
   );
 }

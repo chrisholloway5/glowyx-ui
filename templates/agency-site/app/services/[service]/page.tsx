@@ -127,6 +127,7 @@ export default async function OneService(props: Props) {
               <StairBoard contact={pages.contact.href} />
             </Section>
           </div>
+          <Flight from="ink" to="paper" steps={6} side="start" />
         </>
       )}
       {shown.length > 0 && (
@@ -142,7 +143,7 @@ export default async function OneService(props: Props) {
         from="paper"
         to="ink"
         steps={9}
-        side="start"
+        side={hasBoard ? "end" : "start"}
         who={ask.cut ? [{ cut: ask.cut, on: 4 }] : []}
       />
     </>
