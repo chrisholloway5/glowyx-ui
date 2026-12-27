@@ -72,7 +72,7 @@ const listeners = new Map<string, Set<() => void>>();
 
 const NOTHING: State = { status: "idle" };
 const PENDING: State = { status: "loading" };
-/** A part that comes this soon after an answer, or a failure, was drawn because of it. */
+/** A part that comes this soon after an answer, a failure or a stop was drawn because of it. */
 const JUST_NOW = 1000;
 
 function put(key: string, entry: Entry, state: State) {
@@ -126,6 +126,7 @@ function start<T>(key: string, load: Load<T>, tries: number): Promise<void> {
 function rest(key: string, entry: Entry) {
   if (!entry.run) return;
   halt(entry);
+  entry.ended = Date.now();
   put(key, entry, { ...entry.state, status: "data" in entry.state ? "success" : "idle" });
 }
 

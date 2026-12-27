@@ -258,6 +258,22 @@ describe("useLoad", () => {
     expect(page.container.textContent).toMatch(/success|error/);
   });
 
+  it("stays stopped when that draws another part", async () => {
+    const { load } = server();
+    const Inner = () => createElement("p", null, useLoad("halted", load).status);
+    let stop = () => {};
+    const Outer = () => {
+      const team = useLoad("halted", load);
+      stop = team.stop;
+      return team.status === "loading" ? "Loading" : createElement(Inner);
+    };
+    const page = render(createElement(Outer));
+    act(() => stop());
+    await tick();
+    expect(load).toHaveBeenCalledTimes(1);
+    expect(page.container.textContent).toBe("idle");
+  });
+
   it("asks again for a later part without freshFor, and shows what there is", async () => {
     vi.useFakeTimers();
     const { load, call } = server();
