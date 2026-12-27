@@ -1419,6 +1419,19 @@ test.describe("a page whose scripts are still on their way", () => {
     await expect(page.getByRole("option", { name: /Olive soap/ })).toBeVisible();
   });
 
+  test("keeps the country that somebody has chosen, with its prices", async ({ page }) => {
+    const wake = await openAsleep(page, "/goods/yard-broom/");
+    const field = page.getByRole("banner").getByLabel(countryWords.label);
+    await field.selectOption("JP");
+    await wake();
+    await expect(page.locator("main")).toContainText(money(priceIn("24.50", "JPY"), "JPY"));
+    await expect(field).toHaveValue("JP");
+    // A country from an earlier visit isn't taken back by a page that wakes up with the shop's own.
+    await page.unroute("**/*.js");
+    await openTemplate(page, { id, show: "/goods/yard-broom/" });
+    await expect(field).toHaveValue("JP");
+  });
+
   test("keeps how many somebody wants, and puts so many into the basket", async ({ page }) => {
     const wake = await openAsleep(page, "/goods/yard-broom/");
     const field = page.locator("main [data-slot=quantity-stepper-input]").first();
