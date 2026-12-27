@@ -404,7 +404,7 @@ In components that are out:
 - [ ] **Slider:** it doesn't look wrong when only `aria-invalid` says that it is. **Progress:** it stands still when it is told "0 of 0". **Sparkline:** a very long list of values stops it with an error.
 - [ ] **Dialog and Drawer:** long buttons at their foot can run out of the frame.
 - [ ] **Toast:** closing the last one with the keyboard loses your place on the page, and nothing limits how many wait. No version yet.
-- [ ] **Mobile Nav and Navbar:** a header with menus and a drawer brings 98 kB of scripts. The drawer should load when it is first opened.
+- [x] **Mobile Nav and Navbar:** a header with menus and a drawer brings 98 kB of scripts. The drawer should load when it is first opened.
 - [ ] **Analytics dashboard:** its numbers can only be changed in its code.
 - [ ] **Beside shadcn/ui:** a plain import of our `styles.css` changes its buttons and fields too. [Getting started](https://glowyx-ui.com/docs/getting-started/) has the import that doesn't.
 - [x] **Form with `errors`, useFormSubmit and useMessageForm:** when somebody corrects a field while the server still answers, an error about the old value stays on it, and the form is sent again only once that field is changed again.
@@ -473,7 +473,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 
 - [ ] Online Shop, and Accounts and Billing, which need the pages to sign in.
 - [ ] Style rules that are quick in apps with Tailwind CSS too: in Sidenote, Button Group, Table, Data Table Toolbar, App Shell and Sidebar, and in some 50 files that ask for every element of a page.
-- [ ] Mobile Nav and Navbar load their drawer when it is first opened.
+- [x] Mobile Nav and Navbar load their drawer when it is first opened.
 
 #### Before it can go out
 

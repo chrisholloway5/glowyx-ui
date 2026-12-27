@@ -461,6 +461,7 @@ const LoadedPanel = forwardRef<HTMLDivElement, DrawerPanelProps & { parts: Drawe
     const rtl = useDirection() === "rtl";
     // One that is awaited comes in closed, or it would be there without a movement.
     const [isReady, setReady] = useState(false);
+    // eslint-disable-next-line -- it is drawn twice on purpose: closed, and then on its way in
     useEffect(() => setReady(true), []);
     return (
       <Drawer
