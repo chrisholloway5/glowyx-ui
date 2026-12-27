@@ -206,11 +206,16 @@ export const FieldHistory = forwardRef<HTMLElement, FieldHistoryProps>(function 
   // Each time it opens has a number, so that a late answer knows whether it is still meant.
   const opening = useRef(0);
   const isOpen = useRef(open);
+  // It ends where it closes, whoever closed it: the app can do that without telling.
   useIsomorphicLayoutEffect(() => {
     isOpen.current = open;
+    if (!open) return;
+    return () => {
+      isOpen.current = false;
+      opening.current += 1;
+    };
   }, [open]);
   const change = (next: boolean) => {
-    if (next) opening.current += 1;
     setOwn(next);
     onOpenChange?.(next);
   };
@@ -272,17 +277,15 @@ export const FieldHistory = forwardRef<HTMLElement, FieldHistoryProps>(function 
         if (at === opening.current) announce(said);
         else tell(said);
         // The history has one more entry now.
-        if (load) {
-          request.current?.abort();
-          setLoaded(empty(resetKey));
-        }
+        request.current?.abort();
+        setLoaded(empty(resetKey));
         // A later opening isn't closed by the answer to an earlier one.
         if (at === opening.current) change(false);
       },
       onError: (error, id, at) => {
         const message =
           (error instanceof Error ? error.message : String(error ?? "")) || labels.restoreFailed;
-        if (at === opening.current && isOpen.current) setRefusal({ id, message, opening: at });
+        if (at === opening.current) setRefusal({ id, message, opening: at });
         else tell(message);
       },
     },
@@ -323,7 +326,6 @@ export const FieldHistory = forwardRef<HTMLElement, FieldHistoryProps>(function 
 
   const title = labels.title(label);
   const run = (entry: FieldHistoryEntry) => {
-    if (restore.pending) return;
     setRefusal(null);
     setBusy(entry.id);
     void restore.run(entry.id, opening.current, labels.brought(label, textOf(entry.value)));

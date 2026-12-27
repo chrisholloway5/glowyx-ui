@@ -354,6 +354,77 @@ describe("FieldHistory", () => {
     expect(values()).toHaveLength(5);
   });
 
+  it("takes a late answer of a closing by the app for one of another opening", async () => {
+    const answer = later<void>();
+    const props = { ...settings, entries, onRestore: () => answer.promise };
+    const view = render(<FieldHistory {...props} open />);
+    await userEvent.click(back());
+    view.rerender(<FieldHistory {...props} open={false} />);
+    view.rerender(<FieldHistory {...props} open />);
+    await act(async () => answer.no(new Error("Locked.")));
+    expect(screen.queryByText("Locked.", { selector: "p" })).toBeNull();
+    await waitFor(() => expect(said()).toContain("Locked."));
+  });
+
+  it("says what comes back while it is closed", async () => {
+    const answers = [later<void>(), later<void>()];
+    let call = 0;
+    render(
+      <FieldHistory {...settings} entries={entries} onRestore={() => answers[call++]?.promise} />,
+    );
+    await open();
+    await userEvent.click(back());
+    await userEvent.keyboard("{Escape}");
+    await act(async () => answers[0]?.no(new Error("Locked.")));
+    await waitFor(() => expect(said()).toContain("Locked."));
+    await open();
+    await userEvent.click(back());
+    await userEvent.keyboard("{Escape}");
+    await act(async () => answers[1]?.yes());
+    await waitFor(() => expect(said()).toContain("Price brought back: 1,200"));
+  });
+
+  it("drops a refusal when it is tried again, and with the record", async () => {
+    let tries = 0;
+    const onRestore = () => (++tries === 2 ? new Promise(() => {}) : Promise.reject());
+    const view = render(
+      <FieldHistory {...settings} entries={entries} resetKey={1} onRestore={onRestore} />,
+    );
+    await open();
+    const refused = () => screen.queryByText("That didn't work.", { selector: "p" });
+    await userEvent.click(back());
+    expect(refused()).toBeInTheDocument();
+    await userEvent.click(back("Bring back 900 from March 1, 2025"));
+    expect(refused()).toBeNull();
+    expect(back()).toHaveAttribute("aria-disabled", "true");
+    view.rerender(
+      <FieldHistory {...settings} entries={entries} resetKey={2} onRestore={onRestore} />,
+    );
+    await userEvent.click(back());
+    expect(refused()).toBeInTheDocument();
+    view.rerender(
+      <FieldHistory {...settings} entries={entries} resetKey={3} onRestore={onRestore} />,
+    );
+    expect(refused()).toBeNull();
+  });
+
+  it("says never changed with nothing at all, and writes no sign without a second half", async () => {
+    const view = render(<FieldHistory {...settings} />);
+    await open();
+    expect(screen.getByText("Never changed")).toBeInTheDocument();
+    view.rerender(
+      <FieldHistory
+        {...settings}
+        entries={[
+          { id: "a", value: "a", at: "nonsense", by: "Ana" },
+          { id: "b", value: "b", at: "2025-01-02T00:00:00Z" },
+        ]}
+      />,
+    );
+    const meta = screen.getAllByRole("listitem").map((item) => item.children[1]?.textContent);
+    expect(meta).toEqual(["Jan 2, 2025", "by Ana"]);
+  });
+
   it("speaks another language", async () => {
     render(
       <FieldHistory
