@@ -779,7 +779,7 @@ test.describe("states", () => {
   }) => {
     await open(page, "/sample");
     const mails = page.locator("button[aria-pressed]");
-    await expect(mails).toHaveCount(16);
+    await expect(mails).toHaveCount(17);
     for (const mail of await mails.all()) {
       await mail.click();
       const letter = page.locator("iframe");
