@@ -30,15 +30,16 @@ const BETWEEN = 170;
  * stand. It is worked out from three numbers in the file of each project.
  */
 export function AllStairs({
-  title = words.scale.title,
-  description = words.scale.description,
   projects,
+  title = projects.length > MOST ? words.scale.some(MOST) : words.scale.title,
+  description = words.scale.description,
   ...props
 }: AllStairsProps) {
   const [highest, ...others] = [...projects]
     .sort((a, b) => heightOf(b.stair) - heightOf(a.stair))
     .slice(0, MOST);
-  if (!highest) return null;
+  // One alone is large on its own page.
+  if (!highest || others.length === 0) return null;
   let edge = LEAD / 2;
   const placed = others.map((project) => {
     const from = edge;

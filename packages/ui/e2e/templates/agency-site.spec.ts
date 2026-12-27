@@ -1,0 +1,484 @@
+/** What Agency promises beyond what every template does. */
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { expect, type Page, test } from "@playwright/test";
+import { repo } from "../../../../scripts/items/load.ts";
+import { filesIn, folderOf } from "../../../../scripts/templates/files.ts";
+import { name, phone, url } from "../../../../templates/agency-site/content/office.ts";
+import { ContentFile } from "../../../../templates/agency-site/lib/files.ts";
+import { sketchOf, strideOf } from "../../../../templates/agency-site/lib/stair.ts";
+import { openTemplate, pagesOfTemplate } from "./page.ts";
+
+const id = "agency-site";
+const folder = join(repo, folderOf(id));
+
+/** The files of a folder in content/, with what stands at their tops. */
+const contentOf = (kind: string) =>
+  readdirSync(join(folder, "content", kind))
+    .filter((file) => file.endsWith(".md"))
+    .map((file) => {
+      const source = readFileSync(join(folder, "content", kind, file), "utf8");
+      return { id: file.replace(".md", ""), facts: new ContentFile(kind, file, source) };
+    });
+const projects = contentOf("projects").sort((a, b) =>
+  b.facts.text("finished").localeCompare(a.facts.text("finished")),
+);
+
+/** Opens a page at a moment, and the clock goes on from there: a Monday in January 2027, at ten in Ireland. */
+async function open(page: Page, show: string, time = "2027-01-11T10:00:00Z") {
+  await page.clock.install({ time: new Date(time) });
+  await openTemplate(page, { id, show });
+}
+
+const button = (page: Page, name: string | RegExp) =>
+  page.getByRole("button", { name, exact: typeof name === "string" });
+const title = (page: Page) => page.locator("h1");
+const slots = (page: Page) => page.locator("[data-slot=time-slot]");
+const schemas = async (page: Page) =>
+  (await page.locator('script[type="application/ld+json"]').allTextContents()).map((text) =>
+    JSON.parse(text),
+  );
+
+test("has its name, its phone number and its address on the web in one file", () => {
+  const filesWith = (word: string) =>
+    filesIn(repo, folderOf(id))
+      .filter((path) => /\.(?:tsx?|css)$/.test(path))
+      .filter((path) => {
+        const text = readFileSync(join(repo, path), "utf8");
+        return text.replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, "").includes(word);
+      })
+      .map((path) => path.slice(folderOf(id).length + 1));
+  for (const word of [name, phone, new URL(url).host])
+    expect(filesWith(word)).toEqual(["content/office.ts"]);
+});
+
+test.describe("a file of content", () => {
+  const read = (lines: string) => new ContentFile("projects", "boat.md", lines);
+  const said = (run: () => unknown) => {
+    try {
+      run();
+    } catch (error) {
+      return `${error}`;
+    }
+    return "nothing";
+  };
+
+  test("says in which line something is wrong", () => {
+    expect(said(() => read("title: A boat"))).toContain("content/projects/boat.md:1: it begins");
+    expect(said(() => read("---\ntitle: A boat\ntitle: Two\n---\n"))).toContain("boat.md:3:");
+    expect(said(() => read("---\ntitle: A boat\n---\nWords.\n\n# Large\n"))).toContain(
+      "boat.md:6: a heading begins with ##",
+    );
+    expect(said(() => read("---\ntitle: A boat\n---\n<b>Words</b>\n"))).toContain("boat.md:4:");
+    const file = read("---\nfinished: 2026-06-31\nrows:\n- one\n- one | two\ntitel: A boat\n---\n");
+    expect(said(() => file.day("finished"))).toContain("boat.md:2: finished: a day such as");
+    expect(said(() => file.rows("rows", 2))).toContain("boat.md:4: rows: 2 parts");
+    expect(said(() => file.text("title"))).toContain("title: it is missing");
+    expect(said(() => file.end())).toContain('boat.md:6: nobody reads "titel"');
+    expect(said(() => new ContentFile("projects", "My boat.md", "---\n---\n"))).toContain(
+      "a name here is an address",
+    );
+  });
+
+  test("may come from another machine", () => {
+    const file = read("\uFEFF---\r\ntitle: 11:30, a boat\r\n---\r\nWords.\r\nMore.\r\n");
+    expect(file.text("title")).toBe("11:30, a boat");
+    expect(file.blocks).toHaveLength(1);
+  });
+});
+
+test("a sketch keeps to the stride, whatever the room", () => {
+  for (let height = 220; height <= 400; height += 1) {
+    for (const room of [200, 460, 700]) {
+      const sketch = sketchOf(height, room);
+      expect(sketch.steps * sketch.rise).toBeCloseTo(height);
+      expect(sketch.rise).toBeGreaterThanOrEqual(15);
+      expect(sketch.rise).toBeLessThanOrEqual(19);
+      expect(strideOf(sketch)).toBeCloseTo(63);
+      expect(sketch.fits).toBe(sketch.length <= room);
+    }
+  }
+});
+
+test("each file has its page, and a draft would have none", () => {
+  const pages = pagesOfTemplate(id);
+  for (const [kind, path] of [
+    ["projects", "work"],
+    ["services", "services"],
+    ["jobs", "jobs"],
+  ] as const) {
+    const own = pages.filter((page) => new RegExp(`^/${path}/.+/$`).test(page));
+    expect(own).toEqual(contentOf(kind).map((each) => `/${path}/${each.id}/`));
+  }
+});
+
+test.describe("the first page", () => {
+  test("stops the marks that glide, and lets them go on", async ({ page }) => {
+    await open(page, "/");
+    const row = page.locator("[data-slot=marquee]").first();
+    const running = () =>
+      row.evaluate(
+        (each) =>
+          each.getAnimations({ subtree: true }).filter(({ playState }) => playState === "running")
+            .length,
+      );
+    await row.scrollIntoViewIfNeeded();
+    await expect.poll(running).toBeGreaterThan(0);
+    await button(page, "Stop the moving marks").click();
+    await expect.poll(running).toBe(0);
+    await button(page, "Let the marks move again").click();
+    await expect.poll(running).toBeGreaterThan(0);
+  });
+
+  test("lets its full stop come down once, and never for those who want no motion", async ({
+    page,
+  }) => {
+    const balls = () =>
+      page.locator("h1").evaluate((each) =>
+        each
+          .getAnimations({ subtree: true })
+          .map((one) => ("animationName" in one ? one.animationName : ""))
+          .filter((one) => `${one}`.startsWith("ball")),
+      );
+    await openTemplate(page, { id, show: "/" });
+    await expect(title(page)).toHaveText("We only build stairs.");
+    await expect.poll(balls).toEqual([]);
+    await expect(page.locator(".stair-stop")).toBeVisible();
+    for (const ball of await page.locator(".stair-ball").all()) await expect(ball).toBeHidden();
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.reload();
+    expect(await balls()).toEqual([]);
+    await expect(page.locator(".stair-stop")).toBeVisible();
+  });
+
+  test("names every stair of its drawing, the highest first", async ({ page }) => {
+    await open(page, "/");
+    const part = page.locator("section", {
+      has: page.getByRole("heading", { name: "All of them, at one scale" }),
+    });
+    const heights = projects
+      .map(({ facts }) => ({
+        name: facts.text("name"),
+        height: Number(facts.text("steps")) * Number(facts.text("rise")),
+      }))
+      .sort((a, b) => b.height - a.height);
+    const rows = part.getByRole("listitem");
+    await expect(rows).toHaveCount(heights.length);
+    for (const [at, { name }] of heights.entries()) await expect(rows.nth(at)).toContainText(name);
+    await rows.last().getByRole("link").click();
+    await expect(page).toHaveURL(/\/work\/between-roofs\/$/);
+  });
+});
+
+test("the kinds of work stand in the address, and Back undoes them", async ({ page }) => {
+  await open(page, "/work/");
+  const shown = page.locator("main h3");
+  await expect(shown).toHaveText(projects.map(({ facts }) => facts.text("name")));
+  await button(page, "Homes").click();
+  await expect(page).toHaveURL(/\?kind=Homes$/);
+  await expect(shown).toHaveCount(2);
+  await page.goBack();
+  await expect(shown).toHaveCount(projects.length);
+});
+
+test.describe("the page of a project", () => {
+  test("begins with what came of it, and leads through all the others", async ({ page }) => {
+    const [first] = projects;
+    await open(page, `/work/${first?.id}/`);
+    const seen: string[] = [];
+    for (const { id: own, facts } of projects) {
+      await expect(page).toHaveURL(new RegExp(`/work/${own}/$`));
+      await expect(title(page)).toHaveText(facts.text("title"));
+      seen.push(own);
+      const [value = ""] = facts.rows("results", 3)[0] ?? [];
+      const result = page.locator("main dl").first();
+      await expect(result).toContainText(value);
+      const text = page.getByRole("heading", { name: "How it began" });
+      const [a, b] = [await result.boundingBox(), await text.boundingBox()];
+      expect(a?.y).toBeLessThan(b?.y ?? 0);
+      await page
+        .locator("section", { has: page.getByRole("heading", { name: "Go on to" }) })
+        .getByRole("listitem")
+        .last()
+        .locator("xpath=preceding-sibling::li")
+        .getByRole("link")
+        .click();
+    }
+    expect(new Set(seen).size).toBe(projects.length);
+  });
+
+  test("goes down its own stair, and the foot has counted it", async ({ page }) => {
+    await open(page, "/work/beach/");
+    // What CSS counts is on no element. The page of the sample has no other steps.
+    const counted = await page
+      .locator(".own-stair")
+      .evaluate((each) => each.style.counterIncrement);
+    expect(counted).toBe("steps 214 cm 3595");
+    await expect(page.locator(".own-stair")).toContainText("36 m");
+    await expect(page.locator(".own-stair")).toContainText("€1,925");
+    await expect(page.locator(".flight, .stair-title")).toHaveCount(0);
+  });
+});
+
+test.describe("the drawing board", () => {
+  test("draws with the keys alone, and the stair goes along to the talk", async ({ page }) => {
+    await open(page, "/services/stairs-in-houses/");
+    const height = page.getByRole("slider", { name: "From floor to floor" });
+    const room = page.getByRole("slider", { name: "Room along the wall" });
+    const board = page.locator("section", { has: height });
+    await expect(board).toContainText("It runs straight");
+    await height.focus();
+    await page.keyboard.press("End");
+    await expect(height).toHaveValue("4");
+    await expect(board).toContainText("23");
+    await room.focus();
+    await page.keyboard.press("Home");
+    await expect(board).toContainText("so it has to turn");
+    await board.getByRole("link", { name: "Take it along to a talk" }).click();
+    await expect(page).toHaveURL(/\/contact\/?\?stair=400-200$/);
+    await expect(page.locator("main")).toContainText("A stair 400 cm high, with 200 cm of room");
+    await button(page, "Leave it out").click();
+    await expect(page).toHaveURL(/\/contact\/$/);
+    await expect(page.locator("main")).not.toContainText("A stair 400 cm high");
+  });
+
+  for (const nonsense of ["about=hats", "stair=9-9", "stair=999-999", "about=__proto__"]) {
+    test(`a talk about ?${nonsense} is a talk like any other`, async ({ page }) => {
+      await open(page, `/contact/?${nonsense}`);
+      await expect(slots(page).first()).toBeVisible();
+      await expect(page.getByText("This goes along with it")).toHaveCount(0);
+    });
+  }
+});
+
+test.describe("a talk", () => {
+  async function toForm(page: Page, email: string) {
+    await open(page, "/contact/?about=repairs");
+    await expect(page.getByText("This goes along with it: One bad step")).toBeVisible();
+    await slots(page).first().click();
+    await button(page, "Next").click();
+    await page.getByLabel("Name").fill("Robin");
+    await page.getByLabel("Email address").fill(email);
+  }
+
+  for (const [zone, clock, offset] of [
+    ["America/Los_Angeles", "Los Angeles", -8],
+    ["Asia/Tokyo", "Tokyo", 9],
+  ] as const) {
+    test.describe(`from ${zone}`, () => {
+      test.use({ timezoneId: zone });
+      test("is offered by the visitor's own clock, and says the office's too", async ({ page }) => {
+        await open(page, "/contact/");
+        await expect(slots(page).first()).toBeVisible();
+        const [first = ""] = await slots(page).first().locator("time, span").allTextContents();
+        await slots(page).first().click();
+        await button(page, "Next").click();
+        const line = page.getByText(new RegExp(`^${clock} time .* in Ardlacken$`));
+        await expect(line).toBeVisible();
+        const office = /(\d\d):(\d\d) in Ardlacken/.exec((await line.textContent()) ?? "") ?? [];
+        const own = /(\d\d):(\d\d)/.exec(first) ?? [];
+        expect((Number(office[1]) + offset + 24) % 24).toBe(Number(own[1]) % 24);
+        // Nobody at the office is asked to be there at night.
+        expect(Number(office[1])).toBeGreaterThanOrEqual(9);
+        expect(Number(office[1])).toBeLessThan(17);
+      });
+    });
+  }
+
+  test("is booked, says that it is a sample, and is free no more", async ({ page }) => {
+    await open(page, "/contact/");
+    const first = slots(page).first();
+    await first.click();
+    const time = (await first.textContent()) ?? "";
+    const day = await page.locator("[data-slot=appointment-picker-heading]").textContent();
+    await button(page, "Next").click();
+    await page.getByLabel("Name").fill("Robin");
+    await page.getByLabel("Email address").fill("robin@example.com");
+    await button(page, "Book this time").click();
+    await expect(page.getByRole("heading", { name: "This would be booked now" })).toBeFocused();
+    await expect(page.locator("main")).toContainText("no email goes to robin@example.com");
+    await page.reload();
+    await expect(slots(page).first()).toBeVisible();
+    if ((await page.locator("[data-slot=appointment-picker-heading]").textContent()) === day)
+      await expect(slots(page).first()).not.toHaveText(time);
+  });
+
+  test("that is refused says why, beside the field", async ({ page }) => {
+    await toForm(page, "refused@example.com");
+    await button(page, "Book this time").click();
+    await expect(page.getByLabel("Email address")).toHaveAccessibleDescription(/doesn't reach/);
+    await expect(page.getByLabel("Name")).toHaveValue("Robin");
+  });
+
+  test("whose time is gone offers others, and keeps what was written", async ({ page }) => {
+    await toForm(page, "taken@example.com");
+    await button(page, "Book this time").click();
+    await expect(page.getByText(/was taken a moment ago/).first()).toBeVisible();
+    await expect(page.getByLabel("Name")).toHaveValue("Robin");
+  });
+
+  for (const [email, wait] of [
+    ["offline@example.com", 1_000],
+    ["never@example.com", 31_000],
+  ] as const) {
+    test(`without an answer (${email}) claims neither the one nor the other`, async ({ page }) => {
+      await toForm(page, email);
+      await button(page, "Book this time").click();
+      await page.clock.runFor(wait);
+      await expect(page.getByText(/we can't say whether it is booked/).first()).toBeVisible();
+      await expect(page.getByLabel("Name")).toHaveValue("Robin");
+    });
+  }
+});
+
+test.describe("an application", () => {
+  const files = (page: Page) => page.locator("#apply input[type=file]");
+  const send = (page: Page) => button(page, "Send the application");
+  async function fill(page: Page, email = "robin@example.com") {
+    await page.getByLabel("Name", { exact: true }).fill("Robin");
+    await page.getByLabel("Email", { exact: true }).fill(email);
+    await page.getByLabel(/^What have you made/).fill("A gate that shuts by itself.");
+    await page.getByLabel(/^From when/).fill("In April");
+  }
+
+  test("is short, and says what is missing before it goes", async ({ page }) => {
+    await open(page, "/jobs/stair-joiner/");
+    await expect(page.locator("#apply").getByRole("textbox")).toHaveCount(6);
+    await send(page).click();
+    await expect(page.locator("#apply")).toContainText("Enter your name.");
+    await expect(page.locator("#apply")).toContainText("No answer yet: What have you made");
+  });
+
+  test("refuses files that are too large, of another kind or too many", async ({ page }) => {
+    await open(page, "/jobs/stair-joiner/");
+    const file = (name: string, mimeType: string, size = 10) => ({
+      name,
+      mimeType,
+      buffer: Buffer.alloc(size),
+    });
+    await files(page).setInputFiles([
+      file("gate.pdf", "application/pdf"),
+      file("huge.pdf", "application/pdf", 10_000_001),
+      file("run.exe", "application/octet-stream"),
+    ]);
+    const list = page.locator("#apply");
+    await expect(list.getByText("gate.pdf", { exact: true })).toBeVisible();
+    await fill(page);
+    await send(page).click();
+    await expect(page.getByRole("heading", { name: "This would have arrived now" })).toBeVisible();
+    await expect(list).toContainText("gate.pdf");
+    await expect(list).not.toContainText("huge.pdf");
+    await expect(list).not.toContainText("run.exe");
+    await expect(list).toContainText("nobody gets to read it");
+  });
+
+  test("that is refused, or comes too late, says so and keeps everything", async ({ page }) => {
+    await open(page, "/jobs/stair-joiner/");
+    await fill(page, "refused@example.com");
+    await send(page).click();
+    await expect(page.getByLabel("Email", { exact: true })).toHaveAccessibleDescription(
+      /doesn't reach/,
+    );
+    await page.getByLabel("Email", { exact: true }).fill("gone@example.com");
+    await send(page).click();
+    await expect(page.getByText(/This job was given away a moment ago/).first()).toBeVisible();
+    await expect(page.getByLabel(/^What have you made/)).toHaveValue(/gate/);
+  });
+
+  test("without an answer says that nobody knows, and lets one stop waiting", async ({ page }) => {
+    await open(page, "/jobs/stair-joiner/");
+    await fill(page, "never@example.com");
+    await send(page).click();
+    await page.clock.runFor(9_000);
+    await expect(page.getByText(/Still on its way/).first()).toBeVisible();
+    await button(page, "Stop").click();
+    await expect(page.getByText(/nobody knows whether your application/).first()).toBeVisible();
+    await expect(page.getByLabel("Name", { exact: true })).toHaveValue("Robin");
+  });
+
+  test("for a job that is over isn't possible, and the page names the others", async ({ page }) => {
+    await open(page, "/people/#jobs");
+    const places = page.locator("#jobs");
+    await expect(places.getByRole("link", { name: /Stair joiner/ })).toBeVisible();
+    await expect(places.getByRole("link", { name: /Site lead/ })).toHaveCount(0);
+    await open(page, "/jobs/site-lead/");
+    await expect(page.getByRole("heading", { name: "This job is no longer free" })).toBeVisible();
+    await expect(page.locator("#apply")).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "Apply" })).toHaveCount(0);
+    await page.getByRole("link", { name: "Stair joiner" }).click();
+    await expect(title(page)).toHaveText("Stair joiner");
+  });
+});
+
+test("search engines hear of the office, and of no job that doesn't exist", async ({ page }) => {
+  await openTemplate(page, { id, show: "/" });
+  const [office] = await schemas(page);
+  expect(office).toMatchObject({
+    "@type": "ProfessionalService",
+    name,
+    url,
+    telephone: phone,
+    address: { "@type": "PostalAddress", addressCountry: "IE" },
+  });
+  await openTemplate(page, { id, show: "/work/beach/" });
+  expect(await schemas(page)).toMatchObject([
+    { "@type": "BreadcrumbList", itemListElement: [{ item: `${url}/templates/${id}/work/` }, {}] },
+  ]);
+  await openTemplate(page, { id, show: "/jobs/stair-joiner/" });
+  expect(await schemas(page)).toEqual([]);
+  await expect(page.locator("main").getByText("Sample", { exact: true })).toBeVisible();
+});
+
+test("without scripts one reads all of it, and learns how else to write", async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  const show = (path: string) => openTemplate(page, { id, show: path }, { scripts: false });
+  await show("/");
+  await expect(title(page)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Services" }).first()).toBeVisible();
+  await show("/work/");
+  await expect(page.locator("main h3")).toHaveCount(projects.length);
+  await show("/services/");
+  await expect(page.getByText("An example: a storey of 2.73 m")).toBeVisible();
+  await expect(page.getByRole("slider").first()).toBeHidden();
+  await show("/contact/");
+  await expect(page.locator("main").getByRole("link", { name: phone }).first()).toBeVisible();
+  await expect(page.getByText("61 Rope Lane").first()).toBeVisible();
+  await show("/jobs/stair-joiner/");
+  await expect(page.getByText(/The form needs JavaScript/)).toBeVisible();
+  await expect(page.locator("#apply").getByRole("link", { name: /@/ })).toBeVisible();
+  await context.close();
+});
+
+test("nobody on a step covers a word", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const width of [320, 390, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const show of ["/", "/services/", "/people/", "/jobs/site-lead/", "/contact/"]) {
+      await openTemplate(page, { id, show });
+      const covered = await page.evaluate(() => {
+        const people = [...document.querySelectorAll(".somebody")].map((each) =>
+          each.getBoundingClientRect(),
+        );
+        return [...document.querySelectorAll("main :is(h1, h2, h3, p, a, dd, dt, li, button)")]
+          .filter((each) => !each.closest("[aria-hidden=true]") && each.textContent?.trim())
+          .flatMap((each) => {
+            const range = document.createRange();
+            range.selectNodeContents(each);
+            const boxes = [...range.getClientRects()].filter(({ width }) => width > 1);
+            const isUnder = boxes.some((box) =>
+              people.some(
+                (one) =>
+                  box.left < one.right &&
+                  box.right > one.left &&
+                  box.top < one.bottom &&
+                  box.bottom > one.top,
+              ),
+            );
+            return isUnder ? [each.textContent?.trim().slice(0, 40)] : [];
+          });
+      });
+      expect(covered, `${show} at ${width}`).toEqual([]);
+    }
+  }
+});

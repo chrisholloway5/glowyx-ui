@@ -25,6 +25,7 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
+  const all = allProjects();
   const projects = projectsOnHome();
   return (
     <>
@@ -56,18 +57,23 @@ export default function Home() {
         ]}
       />
       {projects.length > 0 && <FeaturesProjects projects={cardsOf(projects)} filter={false} />}
-      <Flight
-        from="paper"
-        to="ink"
-        steps={9}
-        who={[
-          { cut: "cut-up.webp", on: 3, walks: true },
-          { cut: "cut-child.webp", on: 9 },
-        ]}
-      />
-      <div className={groundOf.ink}>
-        <AllStairs projects={allProjects()} />
-      </div>
+      {all.length > 1 && (
+        <>
+          {" "}
+          <Flight
+            from="paper"
+            to="ink"
+            steps={9}
+            who={[
+              { cut: "cut-up.webp", on: 3, walks: true },
+              { cut: "cut-child.webp", on: 9 },
+            ]}
+          />
+          <div className={groundOf.ink}>
+            <AllStairs projects={all} />
+          </div>
+        </>
+      )}
       <NumbersSplit />
       <LogosMarquee />
       <CtaLight />

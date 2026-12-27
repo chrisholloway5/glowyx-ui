@@ -4,7 +4,8 @@ export default {
   kind: "template",
   id: "agency-site",
   title: "Agency",
-  description: "A website for a studio or an office that sells projects, and hires people for them.",
+  description:
+    "A website for a studio or an office that sells projects, and hires people for them.",
   category: "templates",
   keywords: [
     "architecture studio website",
@@ -106,9 +107,39 @@ export default {
   },
   makeItYours: [
     {
-      text: "Nearly all words stand in `content/`. The name, the address, the phone and the clock of the office are in `content/office.ts`, and the menus, the imprint, the sitemap and what search engines are told follow from it.",
+      text: "Projects, services, people and jobs are files in `content/`, and the name of a file is its address. Copy one, and it has its page, its place in the lists and in the sitemap. If something is missing in it, the build names the file and the line.",
+      code: `---
+title: 71 steps around a water tower
+finished: 2025-04-25
+results:
+- 0 | bricks cut | The mortar was gone in 212 joints.
+---
+The first paragraph.`,
+    },
+    {
+      text: "The name, the address, the phone and the clock of the office are in `content/office.ts`. The menus, the imprint, the sitemap and what search engines are told follow from it.",
+    },
+    {
+      text: "A job says until when one can apply. The day after, its form is gone, and its page says so and names the other jobs.",
+    },
+    {
+      text: "Bookings and applications go to the server that you name in `content/office.ts`. Until then a stand-in answers in the browser, and both forms say that nobody reads them. `lib/server.ts` says what your server is asked.",
+    },
+    {
+      text: "The office builds stairs, so its pages go down steps. The readme names the three places that know what a stair is, for whoever sells something else.",
+    },
+    {
+      text: "The look stands in `content/look.ts`, `app/look.css` and at the top of `app/globals.css`. Two places don't follow a new colour by themselves: `colour` in `content/office.ts` and `app/icon.svg`.",
+    },
+    {
+      text: "The office, its stairs, its people and its customers are invented, and the foot of every page says so until you change one line. The imprint has gaps for what only you know, the privacy notice is a sample, and neither is legal advice. The readme lists what to do before it goes live.",
     },
   ],
+  size: {
+    limit: 430_000,
+    styles: 90_000,
+    why: "The page for a talk shows free days and times at once, with a choice of time zones, and holds the form that follows them. That of a job takes files, keeps a draft and checks each field. The others stay below 320 kB. Ten kinds of pages use a calendar, sliders, a timeline and two forms, whose styles are one file.",
+  },
   accessibility:
-    "Each page has one h1 and a title of its own, and begins with a link to its content.",
+    "Each page has one h1 and a title of its own, and begins with a link to its content. The steps and the figures on them are ornaments that a screen reader leaves out, and what they show stands in words as well. The marks that glide have a button that stops them, and with reduced motion nothing on the steps moves. Times are shown in the visitor's own time zone, with the office's beside it.",
 } as const satisfies Item;

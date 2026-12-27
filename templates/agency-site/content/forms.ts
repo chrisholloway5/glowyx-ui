@@ -22,6 +22,8 @@ export const talk = {
     booked: "This would be booked now",
     next: (email: string) =>
       `This is a sample: no email goes to ${email}, and nobody waits for you.`,
+    /** In the calendar of whoever tries it. */
+    event: (host: string) => `Sample, not booked: talk with ${host}`,
   },
 };
 

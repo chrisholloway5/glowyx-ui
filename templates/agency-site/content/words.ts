@@ -35,6 +35,8 @@ export const words = {
   /** The drawing of all stairs. */
   scale: {
     title: "All of them, at one scale",
+    /** In its place, when there are more than a drawing can hold. */
+    some: (count: number) => `Our ${count} highest, at one scale`,
     description:
       "The figure at the top is 1.70 m tall. The harbour is the oldest, and the longest is the one that made us known.",
   },

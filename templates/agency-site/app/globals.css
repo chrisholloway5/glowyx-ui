@@ -344,7 +344,24 @@ body {
   content: counter(cm);
 }
 
+/* On paper every ground is white, and nothing goes down but the words. */
 @media print {
+  .on-lime,
+  .on-ink {
+    color-scheme: light;
+    --glow-dark: 0;
+    --background: #fff;
+    --card: #fff;
+    --ground: #fff;
+    --foreground: #111;
+    --card-foreground: #111;
+    --muted: #eee;
+    --muted-foreground: #444;
+    --border: #999;
+    --primary: #111;
+    --primary-foreground: #fff;
+  }
+  .stair-line::before,
   .flight {
     display: none;
   }

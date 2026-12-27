@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { pages } from "@/content/site";
+import { hasPage, pages } from "@/content/site";
 
 export interface ExplainedFigure {
   /** What is counted, as people would say it after the number: "less lawn to mow". */
@@ -27,10 +27,9 @@ export const story: readonly ReactNode[] = [
 ];
 
 /** Where the counting is explained, or `null`. */
-export const link: { label: string; href: string } | null = {
-  label: "What we would do differently",
-  href: pages.work.href,
-};
+export const link: { label: string; href: string } | null = hasPage(pages.work)
+  ? { label: "What we would do differently", href: pages.work.href }
+  : null;
 
 export const labels = {
   /** Follows a number that is a part of another: "43 of 46". */
