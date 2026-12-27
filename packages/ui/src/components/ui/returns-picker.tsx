@@ -536,7 +536,7 @@ const Picker = forwardRef<HTMLDivElement, Omit<ReturnsPickerProps, "currency" | 
                               onCheckedChange={(all, { event }) => changeAll(all, event)}
                             />
                           </BaseField.Root>
-                          <span className={beside}>
+                          <span className={cn("glowyx", beside)}>
                             <span
                               id={`${id}-all`}
                               data-slot="returns-picker-all-label"
