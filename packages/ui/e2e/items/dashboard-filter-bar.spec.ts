@@ -15,7 +15,8 @@ test("on a phone a sheet applies the period at once, and gives the focus back @e
   const picker = page.getByRole("dialog", { name: "Period" });
   await picker.getByRole("radio", { name: "Last 7 days" }).click();
   await picker.getByRole("button", { name: "Apply" }).click();
-  await expect(sheet.getByRole("button", { name: /^Period:/ })).toHaveText(/Last 7 days/);
+  // The picker that came with the press stands where the button was.
+  await expect(sheet.getByRole("combobox", { name: "Period" })).toContainText("Last 7 days");
   await sheet.getByRole("button", { name: "Apply" }).click();
   await expect(sheet).toHaveCount(0);
   await expect(opener).toBeFocused();
