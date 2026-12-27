@@ -150,6 +150,7 @@ import bulkChangeItem from "../content/items/bulk-change.ts";
 import bulkResultItem from "../content/items/bulk-result.ts";
 import bulkResultGroupsItem from "../content/items/bulk-result-groups.ts";
 import bulkResultWordsItem from "../content/items/bulk-result-words.ts";
+import bulletChartItem from "../content/items/bullet-chart.ts";
 import bumpChartItem from "../content/items/bump-chart.ts";
 import bumpChartPathsItem from "../content/items/bump-chart-paths.ts";
 import bumpChartRanksItem from "../content/items/bump-chart-ranks.ts";
@@ -451,6 +452,8 @@ import emptyStateItem from "../content/items/empty-state.ts";
 import emptyStateAnnouncerItem from "../content/items/empty-state-announcer.ts";
 import enterExitItem from "../content/items/enter-exit.ts";
 import errorBoundaryItem from "../content/items/error-boundary.ts";
+import errorBudgetItem from "../content/items/error-budget.ts";
+import errorBudgetMathItem from "../content/items/error-budget-math.ts";
 import errorDetailsItem from "../content/items/error-details.ts";
 import errorIllustrationsItem from "../content/items/error-illustrations.ts";
 import errorReportItem from "../content/items/error-report.ts";
@@ -466,6 +469,8 @@ import eventDragMathItem from "../content/items/event-drag-math.ts";
 import eventFormItem from "../content/items/event-form.ts";
 import eventFormDraftItem from "../content/items/event-form-draft.ts";
 import eventLayoutItem from "../content/items/event-layout.ts";
+import eventStripItem from "../content/items/event-strip.ts";
+import eventStripMathItem from "../content/items/event-strip-math.ts";
 import eventTimeTextItem from "../content/items/event-time-text.ts";
 import eventTrayItem from "../content/items/event-tray.ts";
 import eventTrayTimeItem from "../content/items/event-tray-time.ts";
@@ -1125,6 +1130,7 @@ import freeShippingMeterItem from "../content/items/free-shipping-meter.ts";
 import funnelChartItem from "../content/items/funnel-chart.ts";
 import funnelChartStepsItem from "../content/items/funnel-chart-steps.ts";
 import ganttScaleItem from "../content/items/gantt-scale.ts";
+import gaugeItem from "../content/items/gauge.ts";
 import generatedImageItem from "../content/items/generated-image.ts";
 import generatedLabelItem from "../content/items/generated-label.ts";
 import geoProjectionItem from "../content/items/geo-projection.ts";
@@ -1238,6 +1244,7 @@ import legalPageItem from "../content/items/legal-page.ts";
 import levelIconsItem from "../content/items/level-icons.ts";
 import lightboxItem from "../content/items/lightbox.ts";
 import likeButtonItem from "../content/items/like-button.ts";
+import limitTextItem from "../content/items/limit-text.ts";
 import lineChartItem from "../content/items/line-chart.ts";
 import lineChartAdditionsItem from "../content/items/line-chart-additions.ts";
 import lineChartMathItem from "../content/items/line-chart-math.ts";
@@ -1912,6 +1919,7 @@ import undoToastItem from "../content/items/undo-toast.ts";
 import unitDataItem from "../content/items/unit-data.ts";
 import unitInputItem from "../content/items/unit-input.ts";
 import unwrapElementItem from "../content/items/unwrap-element.ts";
+import uptimeBarItem from "../content/items/uptime-bar.ts";
 import useActivePlaceItem from "../content/items/use-active-place.ts";
 import useAddressStateItem from "../content/items/use-address-state.ts";
 import useAfterPressItem from "../content/items/use-after-press.ts";
@@ -2542,6 +2550,7 @@ export const items = listOf(
   barListItem,
   barRaceChartItem,
   boxPlotItem,
+  bulletChartItem,
   bumpChartItem,
   calendarHeatmapItem,
   candlestickChartItem,
@@ -2570,7 +2579,10 @@ export const items = listOf(
   drillBarChartItem,
   dumbbellChartItem,
   editableChartItem,
+  errorBudgetItem,
+  eventStripItem,
   funnelChartItem,
+  gaugeItem,
   heatmapItem,
   histogramItem,
   horizonChartItem,
@@ -2602,6 +2614,7 @@ export const items = listOf(
   timelineChartItem,
   tornadoChartItem,
   traceChartItem,
+  uptimeBarItem,
   vennDiagramItem,
   violinChartItem,
   waffleChartItem,
@@ -3900,6 +3913,7 @@ export const items = listOf(
   emailPartsItem,
   emojiEnItem,
   emptyStateAnnouncerItem,
+  errorBudgetMathItem,
   errorReportItem,
   useEventCalendarDragItem,
   eventCalendarPartsItem,
@@ -3907,6 +3921,7 @@ export const items = listOf(
   eventDragMathItem,
   eventFormDraftItem,
   eventLayoutItem,
+  eventStripMathItem,
   eventTimeTextItem,
   eventTrayTimeItem,
   expandingCardFlightItem,
@@ -3977,6 +3992,7 @@ export const items = listOf(
   latePopoverItem,
   layeredLayoutItem,
   layoutPropsItem,
+  limitTextItem,
   lineChartMathItem,
   lineChartAdditionsItem,
   linearGaugeLayoutItem,

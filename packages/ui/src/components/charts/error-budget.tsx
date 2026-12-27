@@ -212,13 +212,7 @@ export const ErrorBudget = forwardRef<HTMLElement, ErrorBudgetProps>(function Er
           aria-label={props.label}
           value={Math.min(100, share * 100)}
           tone={
-            gone
-              ? "error"
-              : budget.early
-                ? "brand"
-                : (budget.pace ?? 0) > 1
-                  ? "warning"
-                  : "success"
+            gone ? "error" : budget.early ? "brand" : (budget.pace ?? 0) > 1 ? "warning" : "success"
           }
         />
         {burns.length > 0 ? (

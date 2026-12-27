@@ -1,7 +1,7 @@
 {
   "version": "0.3.1",
   "counts": {
-    "components": 846,
+    "components": 851,
     "templates": 9,
     "icons": 7085,
     "fonts": 532,
@@ -46,6 +46,13 @@
       "dry-run": "Dry Run | What an action would add, change and remove, and a stop when that is too much.",
       "error-details": "Error Details | The technical side of a fault, folded away, to copy for support with a number.",
       "two-person-release": "Two Person Release | A change by one person waits until a second one releases it, in plain sight."
+    },
+    "charts": {
+      "bullet-chart": "Bullet Chart | Figures against their targets and ranges, one compact row each.",
+      "error-budget": "Error Budget | How much failure a month allows, how much is used, and when it will be gone.",
+      "event-strip": "Event Strip | Every single event as a thin stroke on a time line, a row for each source.",
+      "gauge": "Gauge | One reading on an arc, with zones that say whether it is good.",
+      "uptime-bar": "Uptime Bar | A thin strip of days or checks that shows when a service was up, slow or down."
     },
     "hooks": {
       "use-composing": "useComposing | Tells while a Japanese, Chinese or Korean word is put together, so Enter waits.",

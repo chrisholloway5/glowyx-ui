@@ -4844,6 +4844,18 @@
       ]
     },
     {
+      "name": "bullet-chart",
+      "type": "registry:ui",
+      "title": "Bullet Chart",
+      "description": "Figures against their targets and ranges, one compact row each.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/bullet-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "bump-chart",
       "type": "registry:ui",
       "title": "Bump Chart",
@@ -5180,6 +5192,30 @@
       ]
     },
     {
+      "name": "error-budget",
+      "type": "registry:ui",
+      "title": "Error Budget",
+      "description": "How much failure a month allows, how much is used, and when it will be gone.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/error-budget.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "event-strip",
+      "type": "registry:ui",
+      "title": "Event Strip",
+      "description": "Every single event as a thin stroke on a time line, a row for each source.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/event-strip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "funnel-chart",
       "type": "registry:ui",
       "title": "Funnel Chart",
@@ -5187,6 +5223,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/charts/funnel-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "gauge",
+      "type": "registry:ui",
+      "title": "Gauge",
+      "description": "One reading on an arc, with zones that say whether it is good.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/gauge.tsx",
           "type": "registry:ui"
         }
       ]
@@ -5559,6 +5607,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/charts/trace-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "uptime-bar",
+      "type": "registry:ui",
+      "title": "Uptime Bar",
+      "description": "A thin strip of days or checks that shows when a service was up, slow or down.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/uptime-bar.tsx",
           "type": "registry:ui"
         }
       ]
@@ -25430,6 +25490,18 @@
       ]
     },
     {
+      "name": "error-budget-math",
+      "type": "registry:lib",
+      "title": "Error Budget Math",
+      "description": "How much failure a promise allows, how much is used and how fast it goes.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/error-budget-math.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "error-report",
       "type": "registry:lib",
       "title": "Error Report",
@@ -25509,6 +25581,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/event-layout.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "event-strip-math",
+      "type": "registry:lib",
+      "title": "Event Strip Math",
+      "description": "Where thousands of events stand on a time line, and how many fall on each stretch.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/event-strip-math.ts",
           "type": "registry:lib"
         }
       ]
@@ -26349,6 +26433,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/layout-props.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "limit-text",
+      "type": "registry:lib",
+      "title": "Limit Text",
+      "description": "Writes a number so that it never reads as a limit that it hasn't reached.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/limit-text.ts",
           "type": "registry:lib"
         }
       ]

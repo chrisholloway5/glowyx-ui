@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->695 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->127 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->700 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->127 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->7,085 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -18,7 +18,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Layout](#layout) (23) ·
 [Overlays](#overlays) (29) ·
 [Feedback](#feedback) (50) ·
-[Charts](#charts) (71) ·
+[Charts](#charts) (76) ·
 [Text effects](#text-effects) (16) ·
 [Background effects](#background-effects) (9) ·
 [Interactive effects](#interactive-effects) (35) ·
@@ -484,6 +484,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Bar List](https://glowyx-ui.com/docs/components/bar-list/) | A ranked list with a bar behind each name, for top pages, sources or countries. |
 | [Bar Race Chart](https://glowyx-ui.com/docs/components/bar-race-chart/) | A ranking that plays through time, with bars growing and changing places. |
 | [Box Plot](https://glowyx-ui.com/docs/components/box-plot/) | Compares how groups are spread: middle, middle half, whiskers and outliers. |
+| [Bullet Chart](https://glowyx-ui.com/docs/components/bullet-chart/) | Figures against their targets and ranges, one compact row each. |
 | [Bump Chart](https://glowyx-ui.com/docs/components/bump-chart/) | Follows how places in a ranking change over time, with lines or with ribbons. |
 | [Calendar Heatmap](https://glowyx-ui.com/docs/components/calendar-heatmap/) | One shade for each day over weeks and months, for habits and activity. |
 | [Candlestick Chart](https://glowyx-ui.com/docs/components/candlestick-chart/) | Shows the open, high, low and close of each period, with volume and averages. |
@@ -512,7 +513,10 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Drill-Down Bar Chart](https://glowyx-ui.com/docs/components/drill-bar-chart/) | Bars that open into the parts they are made of, with a way back to the top. |
 | [Dumbbell Chart](https://glowyx-ui.com/docs/components/dumbbell-chart/) | Two or more dots joined in each row, to show a gap or a change between them. |
 | [Editable Chart](https://glowyx-ui.com/docs/components/editable-chart/) | A line or bars whose values people set by dragging, with the keys or by typing. |
+| [Error Budget](https://glowyx-ui.com/docs/components/error-budget/) | How much failure a month allows, how much is used, and when it will be gone. |
+| [Event Strip](https://glowyx-ui.com/docs/components/event-strip/) | Every single event as a thin stroke on a time line, a row for each source. |
 | [Funnel Chart](https://glowyx-ui.com/docs/components/funnel-chart/) | How many get through each step, and where the most are lost. |
+| [Gauge](https://glowyx-ui.com/docs/components/gauge/) | One reading on an arc, with zones that say whether it is good. |
 | [Heatmap](https://glowyx-ui.com/docs/components/heatmap/) | A table of numbers as shades, to find busy and quiet spots at a glance. |
 | [Histogram](https://glowyx-ui.com/docs/components/histogram/) | How values are spread: a bar for each range, as high as what falls into it. |
 | [Horizon Chart](https://glowyx-ui.com/docs/components/horizon-chart/) | Dozens of time series in thin rows, by folding high values into stronger layers. |
@@ -544,6 +548,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Timeline Chart](https://glowyx-ui.com/docs/components/timeline-chart/) | Shows what each machine, person or place was doing when, as spans in lanes. |
 | [Tornado Chart](https://glowyx-ui.com/docs/components/tornado-chart/) | Which assumption matters most: bars for low and high around one base result. |
 | [Trace Chart](https://glowyx-ui.com/docs/components/trace-chart/) | Nested steps of a request or a run on one time axis, to find where the time went. |
+| [Uptime Bar](https://glowyx-ui.com/docs/components/uptime-bar/) | A thin strip of days or checks that shows when a service was up, slow or down. |
 | [Venn Diagram](https://glowyx-ui.com/docs/components/venn-diagram/) | Two or three groups and what they have in common. |
 | [Violin Chart](https://glowyx-ui.com/docs/components/violin-chart/) | Shows the full shape of each group's spread, with its median and middle half. |
 | [Waffle Chart](https://glowyx-ui.com/docs/components/waffle-chart/) | A share as filled squares out of a hundred, easier to read than an angle. |

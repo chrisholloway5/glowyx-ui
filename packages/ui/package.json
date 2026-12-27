@@ -416,6 +416,10 @@
       "types": "./dist/components/ui/bulk-result.d.ts",
       "default": "./dist/components/ui/bulk-result.js"
     },
+    "./bullet-chart": {
+      "types": "./dist/components/charts/bullet-chart.d.ts",
+      "default": "./dist/components/charts/bullet-chart.js"
+    },
     "./bump-chart": {
       "types": "./dist/components/charts/bump-chart.d.ts",
       "default": "./dist/components/charts/bump-chart.js"
@@ -1188,6 +1192,14 @@
       "types": "./dist/components/ui/error-boundary.d.ts",
       "default": "./dist/components/ui/error-boundary.js"
     },
+    "./error-budget": {
+      "types": "./dist/components/charts/error-budget.d.ts",
+      "default": "./dist/components/charts/error-budget.js"
+    },
+    "./error-budget-math": {
+      "types": "./dist/lib/error-budget-math.d.ts",
+      "default": "./dist/lib/error-budget-math.js"
+    },
     "./error-details": {
       "types": "./dist/components/ui/error-details.d.ts",
       "default": "./dist/components/ui/error-details.js"
@@ -1231,6 +1243,10 @@
     "./event-layout": {
       "types": "./dist/lib/event-layout.d.ts",
       "default": "./dist/lib/event-layout.js"
+    },
+    "./event-strip": {
+      "types": "./dist/components/charts/event-strip.d.ts",
+      "default": "./dist/components/charts/event-strip.js"
     },
     "./event-tray": {
       "types": "./dist/components/ui/event-tray.d.ts",
@@ -1403,6 +1419,10 @@
     "./gantt-scale": {
       "types": "./dist/lib/gantt-scale.d.ts",
       "default": "./dist/lib/gantt-scale.js"
+    },
+    "./gauge": {
+      "types": "./dist/components/charts/gauge.d.ts",
+      "default": "./dist/components/charts/gauge.js"
     },
     "./generated-image": {
       "types": "./dist/components/ui/generated-image.d.ts",
@@ -3399,6 +3419,10 @@
     "./unit-input": {
       "types": "./dist/components/ui/unit-input.d.ts",
       "default": "./dist/components/ui/unit-input.js"
+    },
+    "./uptime-bar": {
+      "types": "./dist/components/charts/uptime-bar.d.ts",
+      "default": "./dist/components/charts/uptime-bar.js"
     },
     "./use-address-state": {
       "types": "./dist/hooks/use-address-state.d.ts",

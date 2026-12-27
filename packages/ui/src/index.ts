@@ -42,6 +42,12 @@ export {
   type BoxPlotText,
 } from "./components/charts/box-plot.js";
 export {
+  BulletChart,
+  type BulletChartLabels,
+  type BulletChartOwnProps,
+  type BulletChartProps,
+} from "./components/charts/bullet-chart.js";
+export {
   BumpChart,
   type BumpChartOwnProps,
   type BumpChartProps,
@@ -306,10 +312,29 @@ export {
   type EditableChartProps,
 } from "./components/charts/editable-chart.js";
 export {
+  ErrorBudget,
+  type ErrorBudgetLabels,
+  type ErrorBudgetOwnProps,
+  type ErrorBudgetProps,
+} from "./components/charts/error-budget.js";
+export {
+  EventStrip,
+  type EventStripLabels,
+  type EventStripOwnProps,
+  type EventStripProps,
+  type EventStripRow,
+} from "./components/charts/event-strip.js";
+export {
   FunnelChart,
   type FunnelChartOwnProps,
   type FunnelChartProps,
 } from "./components/charts/funnel-chart.js";
+export {
+  Gauge,
+  type GaugeLabels,
+  type GaugeOwnProps,
+  type GaugeProps,
+} from "./components/charts/gauge.js";
 export {
   Heatmap,
   type HeatmapCategory,
@@ -520,6 +545,14 @@ export {
   type TraceChartToolbarOwnProps,
   type TraceChartToolbarProps,
 } from "./components/charts/trace-chart.js";
+export {
+  UptimeBar,
+  type UptimeBarItem,
+  type UptimeBarLabels,
+  type UptimeBarOwnProps,
+  type UptimeBarProps,
+  type UptimeStatus,
+} from "./components/charts/uptime-bar.js";
 export {
   VennDiagram,
   type VennDiagramOwnProps,
@@ -9165,6 +9198,13 @@ export {
 } from "./lib/duration-format.js";
 export { type Edge, edgeInsetStyle } from "./lib/edge-inset.js";
 export { suggestEmail } from "./lib/email-field-suggest.js";
+export {
+  budgetPoints,
+  type ErrorBudgetOptions,
+  type ErrorBudgetPoint,
+  type ErrorBudgetResult,
+  errorBudget,
+} from "./lib/error-budget-math.js";
 export {
   type ErrorReportLabels,
   type ErrorReportOptions,

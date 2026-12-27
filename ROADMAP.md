@@ -20,8 +20,8 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | Version | Where it stands | Its pieces by name |
 |:---|:---|:---|
-| [0.3.1: two more whole templates](#031-two-more-whole-templates) | planned | 55 finished, 1 to come |
-| [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 1 being made, 1,033 to come |
+| [0.3.1: two more whole templates](#031-two-more-whole-templates) | planned | 60 finished, 1 to come |
+| [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 1 being made, 1,028 to come |
 | [0.5.0: maps, networks and 4,000 React components](#050-maps-networks-and-4000-react-components) | planned | 769 to come |
 | [0.6.0: 6,000 React components](#060-6000-react-components) | planned | 641 to come |
 | [0.3.0: from 416 components to 669](#030-from-416-components-to-669) | **out, the newest** |  |
@@ -38,7 +38,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | | Released | Finished for 0.3.1 | Being made | Together | Goal | Version | Finished in all |
 |:---|---:|---:|---:|---:|---:|:---|:---|
-| **React components**, with sections and pages to copy | 817 | +29 | +1 | **847** | 6,000 or more | 0.6.0 | 14 % `■□□□□□□□□□` |
+| **React components**, with sections and pages to copy | 817 | +34 | +1 | **852** | 6,000 or more | 0.6.0 | 14 % `■□□□□□□□□□` |
 | **Whole templates**: a finished website or app to start from | 8 | +1 | 0 | **9** | 30 or more | 0.6.0 | 30 % `■■■□□□□□□□` |
 | **Icons**, each counted once, though every one comes in five styles | 7,085 | 0 | 0 | **7,085** | 30,000 or more | 0.6.0 | 23 % `■■□□□□□□□□` |
 | **Fonts**, without the pairings | 532 | 0 | 0 | **532** | 1,500 or more | 0.6.0 | 35 % `■■■□□□□□□□` |
@@ -83,7 +83,7 @@ The React components by group, each with a goal of its own for 0.6.0:
 | Commerce | 62 | 0 | 49 | 139 | 250 | 24 % `■■□□□□□□□□` |
 | Typography | 24 | 0 | 32 | 84 | 140 | 17 % `■□□□□□□□□□` |
 | Tools for themes | 0 | 0 | 17 | 3 | 20 | 0 % `□□□□□□□□□□` |
-| Charts | 71 | 0 | 136 | 183 | 390 | 18 % `■□□□□□□□□□` |
+| Charts | 71 | +5 | 131 | 183 | 390 | 19 % `■□□□□□□□□□` |
 | Text effects | 16 | 0 | 35 | 54 | 105 | 15 % `■□□□□□□□□□` |
 | Background effects | 9 | 0 | 63 | 88 | 160 | 5 % `□□□□□□□□□□` |
 | Interactive effects | 35 | 0 | 96 | 134 | 265 | 13 % `■□□□□□□□□□` |
@@ -91,7 +91,7 @@ The React components by group, each with a goal of its own for 0.6.0:
 | Sections and pages for websites | 86 | 0 | 442 | 482 | 1,010 | 8 % `□□□□□□□□□□` |
 | Sections and pages for apps | 42 | +3 | 427 | 548 | 1,020 | 4 % `□□□□□□□□□□` |
 | Sections and pages for shops and bookings | 20 | 0 | 121 | 119 | 260 | 7 % `□□□□□□□□□□` |
-| **Together** | 817 | +29 | 2,316 | 3,198 | 6,360 | 13 % `■□□□□□□□□□` |
+| **Together** | 817 | +34 | 2,311 | 3,198 | 6,360 | 13 % `■□□□□□□□□□` |
 
 <!-- /sync:groups -->
 
@@ -243,7 +243,7 @@ Checked, and brought together on [a branch of its own](https://github.com/chrish
 
 <!-- sync:finished -->
 
-**55 pieces wait for 0.3.1.** [The page on 0.3.1](docs/roadmap/0.3.1.md) says of each what it is.
+**60 pieces wait for 0.3.1.** [The page on 0.3.1](docs/roadmap/0.3.1.md) says of each what it is.
 
 <details>
 <summary>Components: 26</summary>
@@ -253,6 +253,13 @@ Checked, and brought together on [a branch of its own](https://github.com/chrish
 - **Data display:** Approval Chain, Audit Entry, Escalation Policy, Log Viewer, On Duty, Pending Value, Queue Status, Refresh Control
 - **Overlays:** Change Summary, Deletion Check, Mute Window, Reason for Change
 - **Feedback:** Alarm Strip, Bulk Result, Double Entry Warning, Dry Run, Error Details, Two Person Release
+
+</details>
+
+<details>
+<summary>Charts: 5</summary>
+
+Bullet Chart, Error Budget, Event Strip, Gauge, Uptime Bar
 
 </details>
 
@@ -475,11 +482,12 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 
 <!-- sync:plan-0.3.1 -->
 
-**By name:** 55 finished, 1 to come. [The page on 0.3.1](docs/roadmap/0.3.1.md) names all of them and says of each what it is. With all of these, there are 846 React components.
+**By name:** 60 finished, 1 to come. [The page on 0.3.1](docs/roadmap/0.3.1.md) names all of them and says of each what it is. With all of these, there are 851 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
 | Components | 26 | 0 | 0 |
+| Charts | 5 | 0 | 0 |
 | Sections and pages for apps | 3 | 0 | 0 |
 | Whole templates | 1 | 0 | 1 |
 | For developers | 22 | 0 | 0 |
@@ -509,12 +517,12 @@ Online Shop
 
 <!-- sync:next -->
 
-**Ready so far, and not released yet: 29 more React components, 1 more whole template, 22 more hooks and 3 more themes.** Until it is out, `npm install glowyx-ui` gives you 0.3.0.
+**Ready so far, and not released yet: 34 more React components, 1 more whole template, 22 more hooks and 3 more themes.** Until it is out, `npm install glowyx-ui` gives you 0.3.0.
 
 | In 0.3.1 | In all | New | What they are |
 |:---|---:|---:|:---|
-| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 695 | 26 | Each with a live preview, its code, its props and accessibility notes |
-| The same in every variant, size and state | 30,142 | 169 | Every combination that you can ask for with props |
+| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 700 | 31 | Each with a live preview, its code, its props and accessibility notes |
+| The same in every variant, size and state | 30,212 | 239 | Every combination that you can ask for with props |
 | [Whole templates](https://glowyx-ui.com/docs/templates/) | 9 | 1 | A finished website or app to start from |
 | [Hooks](https://glowyx-ui.com/docs/hooks/) | 127 | 22 | Among the new ones: useScript, useListKeys, useSelection, useFilePicker |
 | [Sections](https://glowyx-ui.com/docs/blocks/) | 151 | 3 | Parts of a page and whole pages, to copy |
@@ -530,6 +538,7 @@ Online Shop
 | [Data display](https://glowyx-ui.com/docs/categories/data-display/) | 72 | 8 | Log Viewer, Approval Chain, On Duty, Audit Entry, Pending Value, Refresh Control |
 | [Overlays](https://glowyx-ui.com/docs/categories/overlays/) | 29 | 4 | Deletion Check, Mute Window, Change Summary, Reason for Change |
 | [Feedback](https://glowyx-ui.com/docs/categories/feedback/) | 50 | 6 | Dry Run, Alarm Strip, Bulk Result, Error Details, Two Person Release, Double Entry Warning |
+| [Charts](https://glowyx-ui.com/docs/categories/charts/) | 76 | 5 | Gauge, Uptime Bar, Event Strip, Bullet Chart, Error Budget |
 
 </details>
 
@@ -553,12 +562,12 @@ Online Shop
 
 <!-- sync:plan-0.4.0 -->
 
-**By name:** 1 being made, 1,033 to come. [The page on 0.4.0](docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,830 React components.
+**By name:** 1 being made, 1,028 to come. [The page on 0.4.0](docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,830 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
 | Components | 0 | 1 | 451 |
-| Charts | 0 | 0 | 36 |
+| Charts | 0 | 0 | 31 |
 | Effects | 0 | 0 | 53 |
 | Animated icons | 0 | 0 | 19 |
 | Sections and pages for websites | 0 | 0 | 216 |
@@ -589,9 +598,9 @@ Still to come in 0.4.0:
 </details>
 
 <details>
-<summary>Charts: 36</summary>
+<summary>Charts: 31</summary>
 
-Break Even Chart, Bullet Chart, Burndown Chart, Chart Brush, Chart from Cells, Chart Options, Data Lineage, Decision Tree, Density Map, Error Budget, Event Strip, Finish Forecast, Flow Diagram, Gauge, History Timeline, Missing Data Chart, Path Explorer, Picture Heatmap, Place Among Others, Plant Diagram, Price History, Process Lanes, Resource Load, Sankey Chart, Scatter Chart, Scroll Depth, Series Picker, Service Map, Size Comparison, Task Network, Track Replay, Treemap, Typical Day Chart, Uptime Bar, Usual Range Chart, Work in Progress Chart
+Break Even Chart, Burndown Chart, Chart Brush, Chart from Cells, Chart Options, Data Lineage, Decision Tree, Density Map, Finish Forecast, Flow Diagram, History Timeline, Missing Data Chart, Path Explorer, Picture Heatmap, Place Among Others, Plant Diagram, Price History, Process Lanes, Resource Load, Sankey Chart, Scatter Chart, Scroll Depth, Series Picker, Service Map, Size Comparison, Task Network, Track Replay, Treemap, Typical Day Chart, Usual Range Chart, Work in Progress Chart
 
 </details>
 
