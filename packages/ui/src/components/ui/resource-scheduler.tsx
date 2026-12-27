@@ -506,6 +506,8 @@ function Cells({
                 "flex min-w-0 border-border border-s first-of-type:border-s-transparent",
                 "data-today:not-data-hours:bg-(--glowyx-resource-scheduler-today,--theme(--color-primary/8%)) data-weekend:bg-muted/60",
                 "focus-visible:z-[5] focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-inset",
+                // Forced colours have the outline alone, and what lies round a cell would hide it.
+                "forced-colors:focus-visible:-outline-offset-2",
               )}
               data-hours={isHours ? "" : undefined}
               style={{ gridColumn: index + 1 }}
