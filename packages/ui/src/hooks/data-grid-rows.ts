@@ -48,6 +48,17 @@ export function useSameMembers<T extends object>(value: T): T {
   return kept;
 }
 
+const KINDS = ["number", "date", "link", "choice", "boolean", ""];
+
+/** A label's function for as long as it says the same: many apps write their words anew in each draw. */
+export function useSameWords(say: (kind: string) => string): (kind: string) => string {
+  const [last] = useState(() => memory(say));
+  const before = last.read();
+  const kept = KINDS.every((kind) => before(kind) === say(kind)) ? before : say;
+  useInsertionEffect(() => last.hold(kept));
+  return kept;
+}
+
 const DRAWN = ["id", "columns", "head", "headProps", "cell", "cellProps", "corner"] as const;
 
 /** The features that the columns and cells are drawn with. The same list for as long as nothing in them that draws is new. */

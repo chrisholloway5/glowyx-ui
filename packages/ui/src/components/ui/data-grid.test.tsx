@@ -202,6 +202,26 @@ describe("DataGrid's cells while somebody moves", () => {
     expect(cell(2, 1)).toHaveAttribute("data-edge", "bottom start end");
   });
 
+  it("draws no cell when the app draws with words, rights and editors written anew", async () => {
+    const written = (language: string) => ({
+      labels: {
+        misread: (kind: string) => `${language}: no ${kind}`,
+        sortBy: (column: string) => `Sort by ${column}`,
+      },
+      editable: () => true,
+      editors: {},
+      features: [],
+    });
+    const start = [{ ...(products[0] as Product), price: "many" as never }];
+    const { rerender } = render(<Sheet start={start} {...written("en")} />);
+    draws.cells = 0;
+    rerender(<Sheet start={start} {...written("en")} />);
+    expect(draws.cells).toBe(0);
+    // But other words are drawn.
+    rerender(<Sheet start={start} {...written("de")} />);
+    expect(cell(0, 1)).toHaveAccessibleDescription("de: no number");
+  });
+
   it("marks with Shift, says how much once it rests, and tells the app by ids", async () => {
     const user = userEvent.setup();
     const onRangeChange = vi.fn();

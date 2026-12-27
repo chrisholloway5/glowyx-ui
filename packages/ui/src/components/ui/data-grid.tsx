@@ -29,6 +29,7 @@ import {
   useDrawnFeatures,
   useGridSpots,
   useSameMembers,
+  useSameWords,
   useSteadyRows,
 } from "../../hooks/data-grid-rows.js";
 import type { DataTableModel } from "../../hooks/use-data-table.js";
@@ -192,7 +193,7 @@ function DataGridRender<Row>(props: DataGridProps<Row>, ref: ForwardedRef<HTMLEl
     editors: { ...ownEditors, ...editors },
     isFixed,
     editable,
-    misread: words.misread,
+    misread: useSameWords(words.misread),
     locale,
     show: write,
   });
