@@ -278,7 +278,11 @@ export const DoubleEntryWarning = forwardRef<HTMLDivElement, DoubleEntryWarningP
                     ))}
                   </ItemList>
                   {entries.length > shown.length && (
-                    <p data-slot="double-entry-warning-note" className="m-0">
+                    <p
+                      data-slot="double-entry-warning-note"
+                      className="m-0"
+                      suppressHydrationWarning
+                    >
                       {say.more(count.format(entries.length - shown.length))}
                     </p>
                   )}

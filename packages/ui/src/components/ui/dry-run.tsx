@@ -353,8 +353,10 @@ export const DryRun = forwardRef<HTMLElement, DryRunProps>(function DryRun(
                 >
                   <ChoiceChip value="all">{say.all}</ChoiceChip>
                   {present.map((kind) => (
-                    <ChoiceChip key={kind} value={kind} suppressHydrationWarning>
-                      {say.kind(kind)} {text(plan.counts[kind])}
+                    <ChoiceChip key={kind} value={kind}>
+                      <span data-slot="dry-run-chip" suppressHydrationWarning>
+                        {`${say.kind(kind)} ${text(plan.counts[kind])}`}
+                      </span>
                     </ChoiceChip>
                   ))}
                 </ChoiceChips>
