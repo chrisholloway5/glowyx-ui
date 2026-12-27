@@ -103,3 +103,23 @@ test("stops at a refusal and goes on when told @engines", async ({ page }) => {
   await expect(page.getByRole("paragraph")).toHaveText("success");
   expect(got.slice(3)).toEqual(["open u1", "u1/1", "u1/2", "u1/end"]);
 });
+
+test("waits without a network, and goes on when it is back @engines", async ({ page, context }) => {
+  const got = await takes(page, async (index) => {
+    if (index === 1) await context.setOffline(true);
+    return 200;
+  });
+  await open(page, "Kept");
+  await page.getByLabel("Film").setInputFiles({
+    name: "film.mp4",
+    mimeType: "video/mp4",
+    buffer: Buffer.alloc(3000),
+  });
+  await expect.poll(() => page.evaluate(() => navigator.onLine)).toBe(false);
+  await page.waitForTimeout(300);
+  await expect(page.getByRole("paragraph")).toHaveText("loading");
+  expect(got).toEqual(["open anew", "u1/0", "u1/1"]);
+  await context.setOffline(false);
+  await expect(page.getByRole("paragraph")).toHaveText("success");
+  expect(got).toEqual(["open anew", "u1/0", "u1/1", "u1/2", "u1/end"]);
+});
