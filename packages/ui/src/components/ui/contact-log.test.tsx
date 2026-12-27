@@ -502,9 +502,8 @@ describe("ContactLog, while something else happens", () => {
     render(log({ onSave }));
     const when = screen.getByRole("combobox", { name: "When" });
     await userEvent.type(when, "sometime early");
-    await userEvent.tab();
-    expect(await screen.findByText(/^Enter a date, such as/)).toBeInTheDocument();
     await userEvent.click(save());
+    expect(await screen.findByText(/^Enter a date, such as/)).toBeInTheDocument();
     expect(onSave).not.toHaveBeenCalled();
     expect(when).toHaveFocus();
     await userEvent.clear(when);

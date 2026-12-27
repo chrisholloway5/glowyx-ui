@@ -330,10 +330,10 @@ export const ContactLog = forwardRef<HTMLFormElement, ContactLogProps>(function 
       (step?.what.trim() ? dayField : whatField).current?.focus();
       return;
     }
-    // A time that can't be read isn't the time of now. The field says so itself.
+    // A time that can't be read isn't the time of now. The field says so itself, once it is left.
     const wrong = form.current?.querySelector<HTMLElement>("input:invalid");
     if (wrong) {
-      wrong.focus();
+      setTimeout(() => wrong.focus());
       return;
     }
     const entry: ContactEntry = {
