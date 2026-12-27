@@ -95,14 +95,31 @@ function valueText(text: string): string | undefined {
   return shadows && shadowText(shadows);
 }
 
-const isName = (name: string) => /^[a-z][\w-]{0,80}$/i.test(name);
+/** A variable's name without its dashes, but for those by which the modes and themes themselves work. */
+const isName = (name: string) => /^(?!glowyx-(?:light|dark|if|base)-)[a-z][\w-]{0,80}$/i.test(name);
 /** Whether a value stays on its line. What `parseTheme` and `deriveTheme` give always does. */
-const isTame = (value: string) => !/[;{}<>@\\\n]|\/\*|url\(/i.test(value);
+function isTame(value: string): boolean {
+  if (!value.trim() || /[;{}<>@\\\n\r\f]|\/\*|(?:url|src|image-set)\(/i.test(value)) return false;
+  // A bracket or a quote that is left open would take the lines after it along.
+  const open: string[] = [];
+  for (const sign of value.replace(/"[^"]*"|'[^']*'/g, "")) {
+    if (sign === "(") open.push(")");
+    else if (sign === "[") open.push("]");
+    else if (/["'\])]/.test(sign) && open.pop() !== sign) return false;
+  }
+  return open.length === 0;
+}
 
-const tame = (values: Values) =>
-  Object.entries(values).filter(([name, value]) => isName(name) && isTame(value));
+/** The values with a name. A theme that comes from a file may have something else than texts in it. */
+const named = (values: Values) =>
+  Object.entries(values).filter(([name, value]) => isName(name) && typeof value === "string");
+const tame = (values: Values) => named(values).filter(([, value]) => isTame(value));
 
 // ---- Writing.
+
+/** What the stylesheet of this library takes from a source for each mode. Anything else it knows nothing of. */
+const SOURCED =
+  /^(?:background|foreground|(?:card|popover|secondary|muted|accent|success|warning|info)(?:-foreground)?|(?:primary|destructive)(?:-foreground|-hover|-active)?|border|input|ring|glow-\d|chart(?:-scale|-diverging)?(?:-on)?-\d+|overlay|popup-shadow|shadow-color)$/;
 
 /** What a section in the brand's colour reads, since it gives `--primary` itself another value. */
 const BASE = ["primary", "primary-foreground"];
@@ -123,29 +140,39 @@ const block = (selector: string, lines: readonly string[], by = "") =>
 export function themeToCss(theme: Given, { name }: ThemeCssOptions = {}): string {
   if (name !== undefined && !/^[a-z][\w-]*$/i.test(name))
     throw new TypeError(`themeToCss can't make a class of the name ${JSON.stringify(name)}.`);
-  const day = Object.fromEntries(tame(theme.light));
-  const night = Object.fromEntries(tame(theme.dark));
-  const names = Object.keys({ ...day, ...night });
+  const day = new Map(tame(theme.light));
+  const night = new Map(tame(theme.dark));
+  const names = [...new Set([...day.keys(), ...night.keys()])];
   /** A colour has a value for each mode, also where the theme has the same in both. */
   const hasModes = (token: string) =>
-    night[token] !== undefined || colorText(day[token] ?? "") !== undefined;
+    night.has(token) || colorText(day.get(token) ?? "") !== undefined;
   const themed = (token: string) =>
     `var(--glowyx-if-light, var(--glowyx-light-${token})) var(--glowyx-if-dark, var(--glowyx-dark-${token}))`;
   const lines = [
     ...names
       .filter(hasModes)
       .flatMap((token) => [
-        `--glowyx-light-${token}: ${day[token] ?? night[token]};`,
-        `--glowyx-dark-${token}: ${night[token] ?? day[token]};`,
+        `--glowyx-light-${token}: ${day.get(token) ?? night.get(token)};`,
+        `--glowyx-dark-${token}: ${night.get(token) ?? day.get(token)};`,
         ...(name === undefined ? [] : [`--${token}: ${themed(token)};`]),
       ]),
     ...BASE.filter((token) => name !== undefined && names.includes(token)).map(
       (token) => `--glowyx-base-${token}: ${themed(token)};`,
     ),
-    ...names.filter((token) => !hasModes(token)).map((token) => `--${token}: ${day[token]};`),
+    ...names.filter((token) => !hasModes(token)).map((token) => `--${token}: ${day.get(token)};`),
   ];
   const selector = name === undefined ? ":root" : `:host(.theme-${name}),\n  .theme-${name}`;
-  return `@layer theme {\n${block(selector, lines, "  ")}}\n`;
+  // A corner or a name of one's own that has a value for each mode, in every place that has a mode.
+  const others = names.filter((token) => hasModes(token) && !SOURCED.test(token));
+  const more =
+    name === undefined && others.length > 0
+      ? block(
+          ":root,\n  .light,\n  .dark",
+          others.map((token) => `--${token}: ${themed(token)};`),
+          "  ",
+        )
+      : "";
+  return `@layer theme {\n${block(selector, lines, "  ")}${more}}\n`;
 }
 
 /** The colours that a shadcn project has names for in Tailwind. */
@@ -239,8 +266,8 @@ function tokenJson(text: string): Json | undefined {
 export function themeToTokens(theme: Given): string {
   const group = (values: Values) => ({
     theme: Object.fromEntries(
-      Object.entries(values).flatMap(([name, value]) => {
-        const token = isName(name) ? tokenJson(value) : undefined;
+      named(values).flatMap(([name, value]) => {
+        const token = tokenJson(value);
         return token ? [[name, token]] : [];
       }),
     ),
@@ -269,7 +296,7 @@ export function themeToHex(theme: Given, mode: Mode): Record<string, string> {
   const white: AnyColor = { space: "rgb", r: 255, g: 255, b: 255, alpha: 1 };
   const page = on(read(values.background) ?? white, white);
   return Object.fromEntries(
-    Object.entries(values).flatMap(([name, value]) => {
+    named(values).flatMap(([name, value]) => {
       const color = read(value);
       return color ? [[name, formatColor(on(color, page), "hex")]] : [];
     }),

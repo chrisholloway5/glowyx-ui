@@ -12,6 +12,7 @@ import {
   themeToShadcn,
   themeToTokens,
 } from "./theme-export.js";
+import { tokenNames } from "./token-source.js";
 
 const modes = ["light", "dark"] as const;
 const plain = ({ light, dark }: ThemeValues): ThemeValues => ({ light, dark });
@@ -101,8 +102,64 @@ describe("themeToCss", () => {
     expect(css).toContain("--glowyx-light-border: #000;");
   });
 
+  it("keeps a corner that is stated for both modes, as other generators do it", () => {
+    const { theme } = parseTheme(
+      ":root { --primary: #0a7; --radius: 0.3rem } .dark { --primary: #0c9; --radius: 0.5rem }",
+    );
+    const css = themeToCss(theme);
+    // The stylesheet of the library has no source for the corner, so it has to be set itself.
+    expect(css).toMatch(
+      /:root,\n {2}\.light,\n {2}\.dark \{\n {4}--radius: var\(--glowyx-if-light/,
+    );
+    expect(css).not.toMatch(/ --primary:/);
+    expect(parseTheme(css).theme).toEqual(theme);
+  });
+
+  it("knows for which names the stylesheet of the library has a source", () => {
+    const css = readFileSync(join(import.meta.dirname, "../styles/tokens.css"), "utf8");
+    const read = new Set(
+      [...css.matchAll(/var\(--glowyx-(?:light|dark)-([\w-]+)/g)].map(([, name = ""]) => name),
+    );
+    expect(read.size).toBeGreaterThan(80);
+    for (const name of [...read, ...tokenNames.map((token) => token.slice(2))]) {
+      const written = themeToCss({ light: { [name]: "red" }, dark: {} });
+      expect(written.includes(` --${name}: `), name).toBe(!read.has(name));
+    }
+  });
+
+  it("isn't misled by names that every object has, or that the modes work by", () => {
+    for (const name of ["constructor", "toString", "hasOwnProperty"])
+      expect(themeToCss({ light: { [name]: "red" }, dark: {} }), name).toContain(
+        `--glowyx-dark-${name}: red;`,
+      );
+    const odd = { "glowyx-if-dark": "red", "glowyx-light-primary": "red" };
+    for (const [form, write] of forms.slice(0, 4))
+      expect(write({ light: odd, dark: odd }), form).not.toContain("red");
+  });
+
+  it("leaves out what is no text, as a file may have it", () => {
+    const theme = { light: { ring: null, border: 5, input: "#fff" }, dark: {} };
+    for (const [form, write] of forms.slice(0, 4)) {
+      const css = write(theme as unknown as ThemeValues);
+      expect(css, form).toContain("input");
+      expect(css, form).not.toMatch(/null|light-border|"border"|--border: 5/);
+    }
+    expect(themeToHex(theme as unknown as ThemeValues, "light")).toEqual({ input: "#ffffff" });
+  });
+
   it("writes no value that could end its line, in any form", () => {
     const bad = [
+      // Left open, these would take the lines after them along.
+      ...[
+        "calc(1px",
+        "[a",
+        "1px)",
+        '"abc',
+        "it's",
+        "([)]",
+        "src('//a.b')",
+        "image-set('//a.b' 1x)",
+      ],
       ...["red; } body { display: none", "red}", "url(//a.b)", "red;", "/* x", "</style>", "a\nb"],
       ...["x@y", "x{y", "x\\y"],
     ];
