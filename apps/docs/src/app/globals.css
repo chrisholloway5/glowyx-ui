@@ -62,6 +62,6 @@ body {
 }
 
 /* In a frame a section stands alone (site/theme-script.tsx sets the class). */
-.framed body > :is(header, [href="#content"]) {
+.framed body > :is(header, [data-site-header], [href="#content"]) {
   display: none;
 }

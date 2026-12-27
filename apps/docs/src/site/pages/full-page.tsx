@@ -11,7 +11,7 @@ import { SiteLink } from "../site-link";
 
 /** In a box of its own height it has no room to stay in as the page scrolls. */
 const Header = ({ isFrame, children }: { isFrame: boolean; children: ReactNode }) =>
-  isFrame ? <div>{children}</div> : children;
+  isFrame ? <div data-site-header="">{children}</div> : children;
 
 /** A block alone, at the visitor's width, as it would be in an app. The header leads back to its page. */
 export function FullPage({ id, children }: { id: string; children: ReactNode }) {
