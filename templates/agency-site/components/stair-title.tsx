@@ -44,7 +44,7 @@ export interface StairTitleProps {
   below: Ground;
   /** For a few short words: on a wide page they fill it, each beside the last one, and the full stop comes down. */
   spread?: boolean;
-  /** Stands in the air over the last steps, on a wide page. */
+  /** Stands in the air over the last steps, on a wide page. With one or two steps there is no air, so then below them. */
   children?: ReactNode;
   className?: string;
 }
@@ -76,7 +76,11 @@ export function StairTitle({
   const [stop] = spread ? (/[.!]$/.exec(lines.at(-1) ?? "") ?? []) : [];
   const hasStop = stop === ".";
   return (
-    <div className={cn("@container relative", className)} style={style}>
+    <div
+      className={cn("@container relative", className)}
+      data-high={lines.length > 2 ? "" : undefined}
+      style={style}
+    >
       <Title id={id} className="stair-title" data-spread={spread ? "" : undefined}>
         {lines.map((line, at) => (
           <span

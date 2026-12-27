@@ -215,18 +215,21 @@ figcaption {
   display: block;
   width: 100%;
   height: auto;
+  max-height: 32rem;
   margin-top: 1.75rem;
+  object-fit: cover;
 }
 @container (min-width: 56rem) {
-  .in-the-air {
+  [data-high] > .in-the-air {
     --letter: calc(100cqi / var(--whole));
     position: absolute;
     inset-inline-end: 0;
     bottom: calc(var(--letter) * 1.22);
     width: calc(var(--letter) * 2.95);
-    height: calc(var(--letter) * 2.6);
+    /* Up to the first line. */
+    height: calc(var(--letter) * min(2.6, var(--lines) * 0.89 - 0.96));
+    max-height: none;
     margin-top: 0;
-    object-fit: cover;
   }
 }
 

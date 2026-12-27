@@ -842,3 +842,22 @@ test("what comes next cuts no tail of a title", async ({ page }) => {
     }
   }
 });
+
+test("the picture above the steps goes no higher than the title, also with three steps", async ({
+  page,
+}) => {
+  for (const width of [960, 1280, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    await openTemplate(page, { id, show: "/" });
+    for (const lines of [4, 3]) {
+      const over = await page.locator(".stair-title").evaluate((title, lines) => {
+        const all = [...title.querySelectorAll<HTMLElement>(".stair-line")];
+        for (const each of all.slice(lines)) each.remove();
+        title.parentElement?.style.setProperty("--lines", `${lines}`);
+        const picture = title.parentElement?.querySelector("img")?.getBoundingClientRect();
+        return title.getBoundingClientRect().top - (picture?.top ?? 0);
+      }, lines);
+      expect(over, `${lines} steps at ${width}`).toBeLessThan(24);
+    }
+  }
+});
