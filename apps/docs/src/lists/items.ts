@@ -1897,6 +1897,7 @@ import useDoublePressItem from "../content/items/use-double-press.ts";
 import useDraftItem from "../content/items/use-draft.ts";
 import useDragGestureItem from "../content/items/use-drag-gesture.ts";
 import useDragOrderItem from "../content/items/use-drag-order.ts";
+import useEarlyTextItem from "../content/items/use-early-text.ts";
 import useEdgeInsetItem from "../content/items/use-edge-inset.ts";
 import useElapsedItem from "../content/items/use-elapsed.ts";
 import useElementSizeItem from "../content/items/use-element-size.ts";
@@ -4088,6 +4089,7 @@ export const items = listOf(
   useChartSizeItem,
   useCurrentLinkItem,
   useDemoChatItem,
+  useEarlyTextItem,
   useEventCalendarOutletItem,
   useFocusHandoverItem,
   useFocusInSightItem,

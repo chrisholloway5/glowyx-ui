@@ -28589,6 +28589,18 @@
       ]
     },
     {
+      "name": "use-early-text",
+      "type": "registry:hook",
+      "title": "useEarlyText",
+      "description": "Takes over what was typed into a field before React woke the page of a server.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-early-text.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-event-calendar-outlet",
       "type": "registry:hook",
       "title": "useEventCalendarOutlet",
