@@ -17,6 +17,10 @@ test("sends every picture, also those of an earlier choice, and none that was ta
 }) => {
   await openPage(page);
   await page.getByRole("checkbox", { name: /^Stoneware mug/ }).click();
+  // Unfolded, or it moves away under the mouse before that is let go, and a list closes again then.
+  const panel = page.locator("[data-slot=collapsible-content]");
+  await expect(panel).toBeVisible();
+  await expect.poll(() => panel.evaluate((el) => el.getAnimations().length)).toBe(0);
   await page.getByRole("combobox").click();
   await page.getByRole("option", { name: "Damaged" }).click();
 

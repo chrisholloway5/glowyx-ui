@@ -39,7 +39,12 @@ for (const address of ["https://glowyx.test/", "http://glowyx.test/"]) {
       expect(await copy("Copy text")).toEqual({ text: "a line\n\tand another", html: "" });
       const table = await copy("Copy a table");
       expect(table.text).toBe("a\tb");
-      expect(table.html).toContain("<b>a</b> b");
+      // Safari writes beside each word how it looked, and puts a space in an element of its own.
+      const bare = await page.evaluate((html) => {
+        const { body } = new DOMParser().parseFromString(html, "text/html");
+        return [body.querySelector("b")?.textContent, body.textContent?.replace(/\s/g, " ").trim()];
+      }, table.html);
+      expect(bare).toEqual(["a", "a b"]);
       expect((await copy("Copy what is fetched")).text).toBe("fetched text");
     });
 

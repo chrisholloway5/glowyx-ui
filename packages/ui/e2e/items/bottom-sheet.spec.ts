@@ -98,23 +98,28 @@ test("a finger takes it to the nearest height, and off the screen", async ({ pag
   await expect(sheet).toBeHidden();
 });
 
-test("a mouse drags it by the handle, and a press on that goes up", async ({ page }) => {
-  const { handle, height } = await show(page, "Heights");
-  await expect.poll(height).toBe(200);
-  const middle = async () => {
-    const box = await handle.boundingBox();
-    if (!box) throw new Error("It isn't drawn");
-    return [box.x + box.width / 2, box.y + box.height / 2] as const;
-  };
-  const [x, y] = await middle();
-  await page.mouse.move(x, y);
-  await page.mouse.down();
-  await page.mouse.move(x, y - 190, { steps: 10 });
-  await page.waitForTimeout(150);
-  await page.mouse.up();
-  await expect.poll(height).toBe(400);
-  await page.mouse.click(...(await middle()));
-  await expect.poll(height).toBe(776);
+test.describe("without a touch screen", () => {
+  // On one, Playwright's Firefox sends no pointer events for a mouse.
+  test.use({ hasTouch: false, isMobile: false });
+
+  test("a mouse drags it by the handle, and a press on that goes up", async ({ page }) => {
+    const { handle, height } = await show(page, "Heights");
+    await expect.poll(height).toBe(200);
+    const middle = async () => {
+      const box = await handle.boundingBox();
+      if (!box) throw new Error("It isn't drawn");
+      return [box.x + box.width / 2, box.y + box.height / 2] as const;
+    };
+    const [x, y] = await middle();
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x, y - 190, { steps: 10 });
+    await page.waitForTimeout(150);
+    await page.mouse.up();
+    await expect.poll(height).toBe(400);
+    await page.mouse.click(...(await middle()));
+    await expect.poll(height).toBe(776);
+  });
 });
 
 test("a scrolled body scrolls back before the sheet moves", async ({ page }) => {

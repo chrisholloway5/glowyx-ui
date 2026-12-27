@@ -72,7 +72,8 @@ test("leaves hidden links out of the way of Tab", async ({ page }) => {
   }
   await expect(links.getByRole("button")).toBeFocused();
   expect(await page.evaluate(() => window.reasons)).toEqual([]);
-  expect(await contentOf(links).evaluate((content) => content.scrollTop)).toBe(0);
+  // Safari scrolls by a pixel for the last link in sight, which is taken back with the next frame.
+  await expect.poll(() => contentOf(links).evaluate((content) => content.scrollTop)).toBe(0);
   await page.keyboard.press("Enter");
   await expect(links.getByRole("button", { name: "Show less" })).toBeFocused();
   await page.keyboard.press("Shift+Tab");
