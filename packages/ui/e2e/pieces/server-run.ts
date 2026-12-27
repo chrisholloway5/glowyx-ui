@@ -90,6 +90,12 @@ async function becomeBrowser(say: (text: string) => void): Promise<void> {
     window.Element.prototype[name] ??= () => {};
   }
   window.HTMLCanvasElement.prototype.getContext = () => null;
+  // It plays nothing, and says so each time. Here a film is one that hasn't come yet.
+  Object.assign(window.HTMLMediaElement.prototype, {
+    play: () => new Promise<void>(() => {}),
+    pause: () => {},
+    load: () => {},
+  });
   // In a browser a video that comes with `muted` in its HTML is muted. React compares the two.
   const muted = Object.getOwnPropertyDescriptor(window.HTMLMediaElement.prototype, "muted");
   Object.defineProperty(window.HTMLMediaElement.prototype, "muted", {
