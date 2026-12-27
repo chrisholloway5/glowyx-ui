@@ -220,6 +220,29 @@ function settle(data: Database, place: Place): void {
   }
 }
 
+/** Writes to every owner: a plan that changes or ends is nothing for one of them alone. */
+function tellOfPlan(
+  data: Database,
+  place: Place,
+  by: string,
+  { plan, day, due = 0 }: { plan: string; day: string; due?: number },
+): void {
+  const facts = {
+    by: personIn(data, by)?.profile.name ?? "",
+    place: place.name,
+    plan: planOf(plan)?.name ?? "",
+    sum: sumIn(due),
+    day: dayInWords(day),
+  };
+  for (const { person, role } of place.members) {
+    const owner = role === "owner" && personIn(data, person);
+    if (owner) {
+      const { email, profile } = owner;
+      post(data, { kind: "plan-changed", to: email, name: profile.nickname, facts });
+    }
+  }
+}
+
 function carryOut(
   data: Database,
   place: Place,
@@ -236,18 +259,9 @@ function carryOut(
     isMissing ? [] : [{ text, amount }],
   );
   if (lines.length > 0) writeBill(place, lines);
-  const { coming } = sum.after;
-  const plan = planOf(coming?.plan ?? sum.after.plan)?.name ?? "";
-  const day = coming ? dayInWords(coming.date) : dayInWords(dayOf(Date.now()));
-  const name = personIn(data, by)?.profile.name ?? "";
-  const facts = { by: name, place: place.name, plan, sum: sumIn(sum.dueNow), day };
-  for (const { person, role } of place.members) {
-    const owner = role === "owner" && personIn(data, person);
-    if (owner) {
-      const { email, profile } = owner;
-      post(data, { kind: "plan-changed", to: email, name: profile.nickname, facts });
-    }
-  }
+  const { plan, coming } = sum.after;
+  const day = coming?.date ?? dayOf(Date.now());
+  tellOfPlan(data, place, by, { plan: coming?.plan ?? plan, day, due: sum.dueNow });
 }
 
 function choiceIn(input: Partial<PlanChoice>): PlanChoice {
@@ -406,20 +420,26 @@ export const billingService = served<BillingService>({
     proven(here);
     catchUp(data, here.place);
     notMeanwhile(here.place);
-    const { plan } = here.place;
+    const { place, person } = here;
+    const { plan } = place;
     if (plan.status === "free") throw new Refused({ message: "There is no plan to end." });
-    here.place.plan = { ...plan, status: "ending", coming: null };
-    return { until: lastDayOf(plan) };
+    const until = lastDayOf(plan);
+    if (plan.status !== "ending") {
+      place.plan = { ...plan, status: "ending", coming: null };
+      tellOfPlan(data, place, person.id, { plan: "cottage", day: until });
+    }
+    return { until };
   },
 
   keepPlan: async (data, _, caller) => {
     const here = await present(data, caller);
     may(here, "plan", data);
-    const { place } = here;
+    const { place, person } = here;
     catchUp(data, place);
     notMeanwhile(place);
     if (place.plan.status !== "ending") throw new Refused({ message: "The plan isn’t ending." });
     place.plan = { ...place.plan, status: goingOn(place.plan) };
+    tellOfPlan(data, place, person.id, { plan: place.plan.plan, day: dayOf(Date.now()) });
     const { to, credit } = place.plan;
     return { next: { amount: amountOf(Math.max(0, priceOf(place.plan) - credit)), date: to } };
   },

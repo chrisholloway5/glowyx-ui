@@ -1292,6 +1292,21 @@ export function serverTests(): void {
       });
     });
 
+    test("every owner has it in writing that a plan ends, and that it goes on", async () => {
+      setClock(noon);
+      const odile = await as("owner+proven");
+      const letter = async () => (await odile.mailTo(`odile@${at}`, "plan-changed")).facts;
+      await odile.get("endPlan");
+      expect(await letter()).toMatchObject({
+        by: "Odile Varnham",
+        plan: "Cottage",
+        sum: "£0.00",
+        day: "9 February 2027",
+      });
+      await odile.get("keepPlan");
+      expect(await letter()).toMatchObject({ plan: "Terrace", day: "21 January 2027" });
+    });
+
     test("whoever takes an end back by choosing the same again buys nothing", async () => {
       setClock(noon);
       const odile = await as("owner+proven");
