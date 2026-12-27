@@ -475,22 +475,20 @@ export const MergeDuplicates = forwardRef<HTMLElement, MergeDuplicatesProps>(
       event.preventDefault();
       event.stopPropagation();
     };
-    /** The second half of a double press may land beside the buttons. The title keeps the focus. */
-    const keep = (event: MouseEvent) => {
-      if (Date.now() - changedAt.current < HOLD) event.preventDefault();
-    };
     const focusIn = (event: FocusEvent<HTMLElement>) => {
       onFocus?.(event);
       focused.current = event.target;
     };
     const focusOut = (event: FocusEvent<HTMLElement>) => {
       onBlur?.(event);
-      const left = event.target;
-      // A press beside it lets the focus go. One that was taken away had no say.
-      queueMicrotask(() => {
-        if (focused.current !== left || document.activeElement === left) return;
-        if (left.isConnected) focused.current = null;
-      });
+      // The window was left, and not what is in it.
+      if (document.activeElement === event.target) return;
+      // A press elsewhere lets the focus go, also from a field that closes by it.
+      focused.current = null;
+      // The second half of a double press may land beside the buttons. The title keeps the focus.
+      if (!event.relatedTarget && Date.now() - changedAt.current < HOLD) {
+        (heading.current ?? empty.current)?.focus();
+      }
     };
 
     const show = (field: DoubleField, value: unknown, other?: unknown) => {
@@ -600,7 +598,6 @@ export const MergeDuplicates = forwardRef<HTMLElement, MergeDuplicatesProps>(
             key={current.id}
             aria-labelledby={`${id}pair`}
             className="flex min-w-0 flex-col gap-4 rounded-lg border border-border bg-card p-4 text-card-foreground"
-            onMouseDown={keep}
           >
             <Below
               ref={heading}

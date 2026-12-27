@@ -458,11 +458,6 @@ export const ApprovalQueue = forwardRef<HTMLElement, ApprovalQueueProps>(functio
     event.stopPropagation();
   };
 
-  /** The second half of a double press may land beside the buttons. The title keeps the focus. */
-  const keep = (event: MouseEvent) => {
-    if (Date.now() - changedAt.current < HOLD) event.preventDefault();
-  };
-
   const onKeys = (event: KeyboardEvent<HTMLElement>) => {
     onKeyDown?.(event);
     if (!keys || event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
@@ -492,15 +487,12 @@ export const ApprovalQueue = forwardRef<HTMLElement, ApprovalQueueProps>(functio
   };
   const focusOut = (event: FocusEvent<HTMLElement>) => {
     onBlur?.(event);
-    const left = event.target;
+    // The window was left, and not what is in it.
+    if (document.activeElement === event.target) return;
     const next = event.relatedTarget;
-    const stays = (element: Element | null) => !!element && !!root.current?.contains(element);
-    if (next) inside.current = stays(next as Element);
-    else {
-      queueMicrotask(() => {
-        if (left.isConnected && !stays(document.activeElement)) inside.current = false;
-      });
-    }
+    inside.current = !!next && !!root.current?.contains(next);
+    // The second half of a double press may land beside the buttons. The title keeps the focus.
+    if (!next && Date.now() - changedAt.current < HOLD) (heading.current ?? none.current)?.focus();
   };
 
   const age = (item: ApprovalItem) => {
@@ -685,7 +677,6 @@ export const ApprovalQueue = forwardRef<HTMLElement, ApprovalQueueProps>(functio
               key={currentKey}
               aria-labelledby={`${id}item`}
               className="flex min-w-0 flex-col gap-4 rounded-lg border border-border bg-card p-4 text-card-foreground"
-              onMouseDown={keep}
             >
               <div className="flex flex-col gap-1">
                 <Below

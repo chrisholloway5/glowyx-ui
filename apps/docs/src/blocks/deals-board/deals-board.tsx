@@ -458,12 +458,9 @@ export const DealsBoard = forwardRef<HTMLElement, DealsBoardProps>(function Deal
   };
   const focusOut = (event: FocusEvent<HTMLElement>) => {
     onBlur?.(event);
-    const left = event.target;
-    // A press beside it lets the focus go. One that was taken away had no say.
-    queueMicrotask(() => {
-      if (focused.current?.element !== left || document.activeElement === left) return;
-      if (left.isConnected) focused.current = null;
-    });
+    // A press elsewhere lets the focus go. The window that was left doesn't, and what is taken away
+    // says nothing here.
+    if (document.activeElement !== event.target) focused.current = null;
   };
   const titleId = `${id}title`;
 
