@@ -20,6 +20,7 @@ import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { missingControl, useDeletionLook } from "../../lib/deletion-check-look.js";
 import { attempt, dayText, verdictOf, wayOf, waysOf } from "../../lib/deletion-check-verdict.js";
 import { deletionCheckWords } from "../../lib/deletion-check-words.js";
+import { runsScript } from "../../lib/script-address.js";
 import { Alert, AlertDescription, AlertTitle } from "./alert.js";
 import {
   AlertDialog,
@@ -149,9 +150,9 @@ export interface DeletionCheckOwnProps {
 export type DeletionCheckProps = DeletionCheckOwnProps &
   Omit<AlertDialogContentProps, keyof DeletionCheckOwnProps>;
 
-/** A link where there is somewhere to look. */
+/** A link where there is somewhere to look. An address that runs a script is no such place. */
 const named = (href: string | undefined, content: ReactNode) =>
-  href ? (
+  href && !runsScript(href) ? (
     <a data-slot="deletion-check-el" href={href} className="underline underline-offset-4">
       {content}
     </a>

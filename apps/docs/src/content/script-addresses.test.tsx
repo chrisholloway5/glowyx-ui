@@ -519,6 +519,7 @@ const known: Readonly<Record<string, string>> = {
   "hooks/use-leave-guard.ts": "Where a pressed link led, and only http: and https: are held.",
   "lib/download-file.ts": "A blob: that it has made.",
   "lib/load-web-font.ts": "A stylesheet.",
+  "lib/log-viewer-line.tsx": "lib/parse-ansi.ts looks at it, where it reads it out of the text.",
   "lib/table-file.ts": "A blob: that it has made.",
 };
 

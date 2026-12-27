@@ -221,6 +221,16 @@ describe("DeletionCheck", () => {
     expect(onArchive).toHaveBeenCalled();
   });
 
+  it("makes no link of an address that runs a script", async () => {
+    const href = "javascript:alert(1)";
+    const blockers = [{ id: "a", text: "An open bill", href }];
+    const links = [{ ...report.links[0], examples: [{ id: "1", title: "R-1", href }] }];
+    render(view({ check: async () => ({ blockers, links }) as DeletionReport }));
+    expect(await screen.findByText("An open bill")).toBeVisible();
+    for (const button of screen.getAllByRole("button")) fireEvent.click(button);
+    expect(screen.queryByRole("link")).toBeNull();
+  });
+
   it("keeps its form from the one around it, and sends nothing that may not go", async () => {
     const outer = vi.fn();
     const onDelete = vi.fn();
