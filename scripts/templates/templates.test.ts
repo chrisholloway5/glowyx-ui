@@ -337,9 +337,10 @@ describe("the templates of this repository", () => {
       .map((path) => readFileSync(join(repo, path), "utf8"))
       .join("\n");
     for (const section of sectionsOf({ pages })) {
-      // `import("…")` is for one that loads only when somebody needs it.
-      const file = `"@/components/${section}/${section}"`;
-      expect(code.includes(`from ${file}`) || code.includes(`import(${file})`), section).toBe(true);
+      // `import("…")` is for one that loads only when somebody needs it. A part of it counts, as the
+      // button of a cart that stands in a header, and its words alone don't.
+      const file = new RegExp(`(from |import\\()"@/components/${section}/(?!${section}-data")`);
+      expect(file.test(code), section).toBe(true);
     }
   });
 });
