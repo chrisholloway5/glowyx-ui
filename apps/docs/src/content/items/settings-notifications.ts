@@ -31,7 +31,7 @@ export default {
     },
     {
       text: "`locks` names what can't be turned off, with the reason. Don't leave such mail out of the table: people look for it there.",
-      code: 'locks={{ "sign-in:mail": "Always on, so that nobody gets into your account unnoticed." }}',
+      code: 'locks={[{ row: "sign-in", way: "mail", reason: "Always on, so that nobody gets into your account unnoticed." }]}',
     },
     {
       text: "A way that isn't set up yet is `disabled` and says what to do. What was ticked for it stays.",

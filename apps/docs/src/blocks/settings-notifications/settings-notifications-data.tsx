@@ -1,5 +1,4 @@
 import type {
-  PreferenceMatrixCell,
   PreferenceMatrixColumn,
   PreferenceMatrixGroup,
   PreferenceMatrixValue,
@@ -111,11 +110,15 @@ export const groups: readonly PreferenceMatrixGroup[] = [
   },
 ];
 
-/** What is always on and nobody can turn off, as `row:way`, with the reason. It isn't left out, or people look for it. */
-export const locks: Readonly<Record<PreferenceMatrixCell, string>> = {
-  "sign-in:mail": "Always on, so that nobody gets into your account unnoticed.",
-  "bill:mail": "Always on. The law asks for it.",
-};
+/** What is always on and nobody can turn off, with the reason. It isn't left out, or people look for it. */
+export const locks: readonly { row: string; way: string; reason: string }[] = [
+  {
+    row: "sign-in",
+    way: "mail",
+    reason: "Always on, so that nobody gets into your account unnoticed.",
+  },
+  { row: "bill", way: "mail", reason: "Always on. The law asks for it." },
+];
 
 /** For how long everything can wait. Your server works out until when, on the clock of whoever asked. */
 export const pauses = [

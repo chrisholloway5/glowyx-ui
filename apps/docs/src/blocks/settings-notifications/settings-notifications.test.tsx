@@ -189,7 +189,7 @@ describe("a tick", () => {
     const locked = tick("Mail: A new sign-in");
     expect(locked).toBeChecked();
     expect(locked).toHaveAttribute("aria-disabled", "true");
-    expect(locked).toHaveAccessibleDescription(locks["sign-in:mail"]);
+    expect(locked).toHaveAccessibleDescription(locks[0]?.reason);
   });
 });
 
@@ -222,8 +222,12 @@ describe("a pause", () => {
   });
 
   it("doesn't take the focus from somebody who has gone on", async () => {
-    let answer = (_: { ok: true; data: { until: string } }) => {};
-    const pause = () => new Promise<never>((resolve) => (answer = resolve as typeof answer));
+    type Until = { ok: true; data: { until: string } };
+    let answer = (_: Until) => {};
+    const pause = () =>
+      new Promise<Until>((resolve) => {
+        answer = resolve;
+      });
     render(<SettingsNotifications actions={actionsWith({ pause })} />);
     const user = userEvent.setup();
     await user.click(button(pauses[0]?.label ?? ""));
