@@ -170,7 +170,7 @@ export default {
     {
       id: "links",
       title: "Links",
-      text: 'Pasting an address over a selection links it. For Ctrl+K and a button, give `onLinkRequest` a function that asks for the address, in a dialog of yours. `run("link", "example.com")` sets one yourself, and gives `false` for an address that isn\'t safe.',
+      text: 'Pasting an address over a selection links it. For Ctrl+K and a button, give `onLinkRequest` a function that asks for the address, in a dialog of yours or with `promptText`. The caret comes back afterwards. `run("link", "example.com")` sets one yourself, and gives `false` for an address that isn\'t safe.',
     },
     {
       id: "as-you-type",
@@ -288,7 +288,7 @@ export default {
     { keys: "Ctrl / Cmd + click", action: "Opens a link in a new tab." },
   ],
   accessibility:
-    "The text is a textbox of several lines, named by its Field's label or by aria-label, and described by its description and error. A format that begins or ends is spoken: \"bold on\". Where Tab moves a line in, the description says that Escape frees it, and Escape says so too. It doesn't close a dialog around the editor then. A picture has the alt that you give with its address.",
+    "The text is a textbox of several lines, named by its Field's label or by aria-label, and described by its description and error. A format that begins or ends is spoken: \"bold on\". Where Tab moves a line in, the description says that Escape frees it, and Escape says so too. Both also stand below the text once Tab has moved something, for those who see it. Escape doesn't close a dialog around the editor then. Whoever comes back with Tab finds the caret where it was. A picture has the alt that you give with its address.",
   motion:
     "A picture on its way pulses, and stands still with reduced motion. The frame changes colour over 150 ms, at once with reduced motion.",
 } as const satisfies Item;

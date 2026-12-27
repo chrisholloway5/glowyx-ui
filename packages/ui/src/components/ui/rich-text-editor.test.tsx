@@ -273,6 +273,30 @@ describe("pictures", () => {
     expect(last()).toBeUndefined();
     expect(screen.getByText("That picture couldn't be added. Try again.")).toBeVisible();
   });
+
+  it("go when the address isn't one for a picture", async () => {
+    const { last } = draw({ onImagePaste: async () => "javascript:alert(1)" });
+    await selectAll();
+    await paste({}, [photo]);
+    expect(text().querySelector("img")).toBeNull();
+    expect(last()).toBeUndefined();
+    expect(screen.getByText("That picture couldn't be added. Try again.")).toBeVisible();
+  });
+
+  it("say nothing when somebody took them out before they failed", async () => {
+    let fail = () => {};
+    draw({
+      defaultValue: "<p>One</p>",
+      onImagePaste: () => new Promise((_, reject) => (fail = () => reject(new Error("offline")))),
+    });
+    await selectAll();
+    await edit(() => void $getRoot().selectEnd());
+    await paste({}, [photo]);
+    await does(() => api.run("undo"));
+    expect(text().querySelector("img")).toBeNull();
+    await act(async () => fail());
+    expect(document.querySelector("[data-slot=rich-text-notice]")).toBeNull();
+  });
 });
 
 describe("nodes of its owner", () => {
@@ -385,6 +409,28 @@ describe("commands", () => {
     expect(last()).toBe('<p><a href="mailto:ines@example.com">Ines</a></p>');
   });
 
+  it("give the focus back when there is no address", async () => {
+    const onLinkRequest = vi.fn(async () => {
+      text().blur();
+      return null;
+    });
+    const { onValueChange } = draw({ defaultValue: "<p>Ines</p>", onLinkRequest });
+    await does(() => text().focus());
+    await selectAll();
+    await does(() => api.run("link"));
+    expect(onLinkRequest).toHaveBeenCalled();
+    expect(text()).toHaveFocus();
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+
+  it("leave Ctrl+K to the browser when nobody asks for an address", async () => {
+    draw({ defaultValue: "<p>Ines</p>" });
+    await selectAll();
+    // It is false when the browser's own way was prevented.
+    expect(fireEvent.keyDown(text(), { key: "k", code: "KeyK", ctrlKey: true })).toBe(true);
+    expect(api.run("link")).toBe(false);
+  });
+
   it("do nothing for what is left out, or when it is read-only", async () => {
     const { onValueChange, unmount } = draw({ features: ["bold"], defaultValue: "<p>One</p>" });
     await selectAll();
@@ -450,6 +496,26 @@ describe("as a field", () => {
     expect(text()).toHaveAttribute("tabindex", "0");
     expect(text()).not.toHaveAccessibleDescription();
   });
+});
+
+it("shows how to leave once Tab has moved something, until somebody writes on", async () => {
+  const hint = /Press Escape, then Tab, to leave/;
+  const notice = () => document.querySelector("[data-slot=rich-text-notice]");
+  draw({ defaultValue: "<ul><li>One</li><li>Two</li></ul>" });
+  await edit(() => void $getRoot().selectEnd());
+  expect(text()).toHaveAccessibleDescription(hint);
+  expect(notice()).toBeNull();
+  const press = (key: string) => does(() => fireEvent.keyDown(text(), { key, code: key }));
+  await press("Tab");
+  expect(notice()).toHaveTextContent(hint);
+  await press("Escape");
+  expect(notice()).toHaveTextContent("Tab now leaves the text");
+  await press("ArrowLeft");
+  expect(notice()).toBeNull();
+  await press("Tab");
+  expect(notice()).toHaveTextContent(hint);
+  await does(() => fireEvent.blur(text()));
+  expect(notice()).toBeNull();
 });
 
 it("renders only letters on a server", () => {

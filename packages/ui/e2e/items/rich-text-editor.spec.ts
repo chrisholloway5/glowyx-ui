@@ -143,6 +143,16 @@ test("Tab leaves, and in a list only after Escape", everywhere, async ({ page })
   await textIn(page).click();
   await page.keyboard.press("Tab");
   await expect(page.getByLabel("After")).toBeFocused();
+  // Whoever comes back finds the caret where it was.
+  await putCaret(page, "Dig out", 3);
+  await page.keyboard.press("Shift+Tab");
+  await page.keyboard.press("Shift+Tab");
+  await expect(page.getByLabel("Before")).toBeFocused();
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Tab");
+  await expect(textIn(page)).toBeFocused();
+  await page.keyboard.type("!");
+  await expect(value(page)).toHaveText("<p>Dig! out the roots</p>");
 
   await open(page, "List");
   await textIn(page).getByText("Seeds").click();
@@ -215,6 +225,29 @@ test("copies and pastes itself", async ({ page, context }) => {
   await expect(value(page)).toHaveText("");
   await page.keyboard.press("ControlOrMeta+v");
   await expect(value(page)).toHaveText("<ul><li>Spade</li><li>Seeds</li></ul><p>End</p>");
+  // A list in a list keeps its place, and one editor takes it from the other.
+  await open(page, "Two");
+  await textIn(page).click();
+  await page.keyboard.press("ControlOrMeta+a");
+  await page.keyboard.press("ControlOrMeta+c");
+  await page.getByRole("textbox", { name: "Copy" }).click();
+  await page.keyboard.press("ControlOrMeta+v");
+  await expect(value(page).last()).toHaveText(await value(page).first().innerText());
+});
+
+test("two editors on a page each keep their own caret", everywhere, async ({ page }) => {
+  await open(page, "Two");
+  const copy = page.getByRole("textbox", { name: "Copy" });
+  await putCaret(page, "Spade", 2);
+  await copy.click();
+  await page.keyboard.type("Mine");
+  await page.getByRole("button", { name: "Bold" }).last().click();
+  await page.keyboard.type("!");
+  await expect(value(page).last()).toHaveText("<p>Mine<strong>!</strong></p>");
+  await textIn(page).focus();
+  await page.keyboard.type("-");
+  await expect(value(page).first()).toContainText("Sp-ade");
+  await expect(value(page).last()).toHaveText("<p>Mine<strong>!</strong></p>");
 });
 
 test("a picture stays through Undo and Redo", async ({ page }) => {

@@ -30,8 +30,9 @@ function Bold() {
 /** `rewrite` is what its owner makes of each change. A "value" event brings one from elsewhere. */
 function Editor({
   rewrite = (value) => value,
+  label = "Article",
   ...props
-}: RichTextEditorProps & { rewrite?: (value: string) => string }) {
+}: RichTextEditorProps & { rewrite?: (value: string) => string; label?: string }) {
   const [value, setValue] = useState(String(props.defaultValue ?? ""));
   useEffect(() => {
     const take = (event: Event) => setValue((event as CustomEvent<string>).detail);
@@ -42,7 +43,7 @@ function Editor({
     <main style={{ width: 360, padding: 20 }}>
       <input aria-label="Before" />
       <Field>
-        <FieldLabel>Article</FieldLabel>
+        <FieldLabel>{label}</FieldLabel>
         <RichTextEditor {...props} value={value} onValueChange={(next) => setValue(rewrite(next))}>
           <Bold />
           <RichTextContent />
@@ -115,6 +116,13 @@ export const Asks = () => (
       }
     />
     <DialogHost />
+  </>
+);
+
+export const Two = () => (
+  <>
+    <Editor defaultValue="<ul><li>Spade<ul><li>Small<ol><li>Red</li></ol></li></ul></li><li>Seeds</li></ul><h2>Plan</h2><p>a <strong>b</strong><br>c</p>" />
+    <Editor label="Copy" />
   </>
 );
 
