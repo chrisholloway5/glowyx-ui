@@ -24,6 +24,17 @@ test("on a phone it is a bar, and what is open survives a turn of the phone", as
   await expect(page.getByText("Delivery")).toBeVisible();
 });
 
+test("on paper all of it is there, though a sheet is narrow", { tag: "@engines" }, async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 718, height: 1000 });
+  await openPage(page);
+  await expect(page.getByText("Delivery")).toBeHidden();
+  await page.emulateMedia({ media: "print" });
+  await expect(page.getByText("Delivery")).toBeVisible();
+  await expect(page.locator("[data-slot=order-summary-chevron]")).toBeHidden();
+});
+
 test("from right to left the bar's total stands at the end too", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 800 });
   await openPage(page, { dir: "rtl" });
