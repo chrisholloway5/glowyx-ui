@@ -357,9 +357,16 @@ describe("AccessGate", () => {
     for (const key of ["Tab", "Escape", "Shift", "F6"]) expect(sends({ key })).toBe(true);
     expect(sends({ key: "c", ctrlKey: true })).toBe(true);
     expect(sends({ key: "a", metaKey: true })).toBe(true);
+    // The C of a Russian keyboard, and the A of a Greek one.
+    expect(sends({ key: "с", code: "KeyC", ctrlKey: true })).toBe(true);
+    expect(sends({ key: "α", code: "KeyA", metaKey: true })).toBe(true);
     expect(sends({ key: "v", ctrlKey: true })).toBe(false);
+    expect(sends({ key: "м", code: "KeyV", ctrlKey: true })).toBe(false);
     expect(sends({ key: "c" })).toBe(false);
-    expect(heard).toHaveBeenCalledTimes(6);
+    expect(sends({ key: "с", code: "KeyC" })).toBe(false);
+    // AltGr and A write a letter on a Polish keyboard, and Windows says Ctrl and Alt for AltGr.
+    expect(sends({ key: "ą", code: "KeyA", ctrlKey: true, altKey: true })).toBe(false);
+    expect(heard).toHaveBeenCalledTimes(8);
   });
 
   it("gives the focus to the part once the answer is there, also with a sign of waiting of one's own", async () => {

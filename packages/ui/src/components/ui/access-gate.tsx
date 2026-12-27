@@ -33,6 +33,7 @@ import {
   type Known,
   nameOf,
 } from "../../lib/access-store.js";
+import { letterOf } from "../../lib/key-letter.js";
 import { refusalText, runOrRefuse } from "../../lib/refusal-text.js";
 import { tabbableIn } from "../../lib/tabbable.js";
 import { unwrapElement } from "../../lib/unwrap-element.js";
@@ -152,8 +153,10 @@ const CONTROLS = "input:not([type=hidden]),button,select,textarea,[tabindex]";
 const OTHERS = ["beforeinput", "paste", "cut", "drop", "auxclick"];
 
 function stopKeys(event: KeyboardEvent) {
-  const { key, ctrlKey, metaKey, target } = event;
-  const isFree = FREE.test(key) || ((ctrlKey || metaKey) && /^[ac]$/i.test(key));
+  const { key, ctrlKey, metaKey, altKey, target } = event;
+  // With Alt it is AltGr on Windows, which writes a letter.
+  const isCommand = (ctrlKey || metaKey) && !altKey;
+  const isFree = FREE.test(key) || (isCommand && /^[ac]$/.test(letterOf(event)));
   if ((target as Element).matches(FIELD) ? !isFree : KEYS.test(key)) stop(event);
 }
 
