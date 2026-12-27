@@ -25,6 +25,7 @@ const chart = (props: Partial<ErrorBudgetProps> = {}) => (
   />
 );
 const sentence = () => document.querySelector("[data-slot=error-budget-sentence]")?.textContent;
+const meter = () => document.querySelector("[role=meter]");
 
 describe("errorBudget", () => {
   const base = { target: 0.999, window: may, points: [point(5, 10), point(11, 11.6)] };
@@ -41,14 +42,17 @@ describe("errorBudget", () => {
 
   it("allows nothing at a target of 1, and divides by no zero", () => {
     const budget = errorBudget({ ...base, target: 1, now: "2026-05-11" });
-    expect(budget).toMatchObject({ allowed: 0, used: 21.6, left: -21.6, pace: 0 });
+    expect(budget).toMatchObject({ allowed: 0, used: 21.6, left: -21.6, pace: null });
     expect(budget.goneAt).toBe(Date.UTC(2026, 4, 5));
-    expect(budget.burn.every(({ rate }) => Number.isFinite(rate))).toBe(true);
+    // Times nothing is no number.
+    expect(budget.burn.map(({ rate }) => rate)).toEqual([null, null]);
   });
 
   it("reckons an empty window, and now before and after it", () => {
     const none = errorBudget({ ...base, window: { from: "2026-05-01", to: "2026-05-01" } });
-    expect(none).toMatchObject({ allowed: 0, used: 0, pace: 0, goneAt: null, early: true });
+    expect(none).toMatchObject({ allowed: 0, used: 0, pace: null, goneAt: null, early: true });
+    const unread = errorBudget({ ...base, window: { from: "1 May", to: "2026-05-31" } });
+    expect(unread).toMatchObject({ allowed: 0, used: 0, early: true });
     expect(errorBudget({ ...base, now: "2026-04-01" })).toMatchObject({ used: 0, early: true });
     expect(errorBudget({ ...base, now: "2026-07-01" })).toMatchObject({ used: 21.6, pace: 0.5 });
   });
@@ -67,27 +71,106 @@ describe("errorBudget", () => {
     const budget = errorBudget({
       ...base,
       now: "2026-05-11T12:00",
-      points: [{ at: "2026-05-11T11:30", bad: 2, total: 100 }],
+      points: [
+        { at: "2026-05-11T06:00", bad: 0, total: 1000 },
+        { at: "2026-05-11T11:00", bad: 0, total: 300 },
+        { at: "2026-05-11T12:00", bad: 2, total: 100 },
+      ],
     });
     expect(budget.burn).toEqual([
       { over: 1, rate: 20, warn: true },
-      { over: 6, rate: 20, warn: true },
+      { over: 6, rate: 5, warn: false },
     ]);
+  });
+
+  it("knows no pace of a stretch that is shorter than the points are apart, or has none", () => {
+    const daily = { ...base, points: [point(10, 0), point(11, 11)] };
+    const rates = (props = {}) => errorBudget({ ...daily, ...props }).burn.map(({ rate }) => rate);
+    expect(rates()).toEqual([null, null]);
+    expect(rates({ burn: [{ over: 24, warnAt: 1 }] })).toEqual([7.63888888889]);
+    expect(rates({ burn: [{ over: 24, warnAt: 1 }], now: "2026-05-20" })).toEqual([null]);
+  });
+
+  it("reads days without a time in the time zone that it is given", () => {
+    const timeZone = "America/New_York";
+    const budget = errorBudget({ ...base, timeZone, now: "2026-05-11" });
+    // Midnight in New York is four hours later than in UTC.
+    expect(budget.goneAt).toBe(Date.UTC(2026, 4, 21, 4));
+    // March has a day of 23 hours there.
+    const march = { from: "2026-03-01", to: "2026-04-01" };
+    expect(errorBudget({ ...base, timeZone, window: march }).allowed).toBe(44.58);
+  });
+
+  it("reckons up to the last point, whatever their order", () => {
+    const turned = [point(11, 11.6), point(5, 10)];
+    expect(errorBudget({ ...base, points: turned })).toMatchObject({ used: 21.6, pace: 1.5 });
+  });
+
+  it("leaves out a point that nobody could read, and says how much was measured", () => {
+    const broken = { at: "2026-05-06", bad: null as unknown as number, total: 1440 };
+    const nan = { at: "2026-05-07", bad: 1, total: Number.NaN };
+    const budget = errorBudget({ ...base, points: [...base.points, broken, nan] });
+    expect(budget).toMatchObject({ used: 21.6, measured: 0.2 });
+    expect(errorBudget({ ...base, unit: "requests" }).measured).toBeNull();
+    expect(errorBudget({ ...base, now: "2026-05-01" }).measured).toBeNull();
   });
 });
 
 describe("ErrorBudget", () => {
   it("says how much is used and when it will be gone", () => {
     render(chart());
-    expect(sentence()).toBe("50% used: 21.6 min of 43.2 min, gone on May 21 at this pace");
-    expect(screen.getByRole("meter", { name: "May" })).toHaveAttribute("aria-valuenow", "50");
+    expect(sentence()).toBe(
+      "50% used: 21.6 of 43.2 min, gone by May 21 at the pace so far, 80% of the time not measured",
+    );
+    expect(meter()).toHaveAttribute("aria-valuenow", "50");
+    // The sentence says it already.
+    expect(screen.queryByRole("meter")).toBeNull();
     expect(screen.getByRole("table")).toHaveTextContent("Budget left");
+  });
+
+  const day = (n: number, bad: number, total = 1440) => ({ ...point(n, bad), total });
+  /** Every minute since the start of the month measured, and all that went wrong in one point. */
+  const whole = (n: number, bad: number) => [day(n, bad, (n - 1) * 1440)];
+
+  it("never says that all is used, or nothing, before it is", () => {
+    const { rerender } = render(chart({ points: whole(11, 43.19) }));
+    expect(sentence()).toMatch(/^99\.98% used: 43\.19 of 43\.2 min/);
+    rerender(chart({ points: whole(11, 0.004) }));
+    expect(sentence()).toMatch(/^0\.01% used: 0\.004 of 43\.2 min/);
+    rerender(chart({ points: whole(11, 43.2) }));
+    expect(sentence()).toBe("100% used: 43.2 of 43.2 min, used up by May 11");
+  });
+
+  it("counts requests once, one of them as one", () => {
+    const requests = (bad: number, total: number) =>
+      chart({ unit: "requests", points: [day(16, bad, total)], burn: [] });
+    const { rerender } = render(requests(3480, 2_952_350));
+    expect(sentence()).toMatch(/^59% used: 3,480 of 5,905 requests/);
+    rerender(requests(2, 500));
+    expect(sentence()).toBe("200% used: 2 of 1 request, over by 1 request, used up by May 16");
+    // No traffic is not a promise that allows no failure.
+    rerender(requests(0, 0));
+    expect(sentence()).toBe("too early to tell how fast it goes");
+  });
+
+  it("tells a window that is over from one that will last", () => {
+    const { rerender } = render(chart({ points: whole(11, 1) }));
+    expect(sentence()).toContain("lasts the window at the pace so far");
+    rerender(chart({ points: whole(31, 1) }));
+    expect(sentence()).toBe("2% used: 1 of 43.2 min, lasted the window");
+  });
+
+  it("says the time too in a window of a few days", () => {
+    const window = { from: "2026-05-01", to: "2026-05-02" };
+    const points = [{ at: "2026-05-01T12:00", bad: 1.2, total: 720 }];
+    render(chart({ window, points }));
+    expect(sentence()).toContain("gone by May 1 at 2:24 PM at the pace so far");
   });
 
   it("says by how much it is over", () => {
     render(chart({ points: [point(11, 55.2)] }));
-    expect(sentence()).toBe("128% used: 55.2 min of 43.2 min, over by 12 min, used up on May 11");
-    expect(screen.getByRole("meter")).toHaveAttribute("aria-valuenow", "100");
+    expect(sentence()).toMatch(/^128% used: 55\.2 of 43\.2 min, over by 12 min, used up by May 11/);
+    expect(meter()).toHaveAttribute("aria-valuenow", "100");
   });
 
   it("says that it is too early right after the start", () => {
@@ -146,7 +229,7 @@ describe("ErrorBudget", () => {
       now: "2026-05-05T00:30",
     });
     expect(strict.goneAt).toBe(Date.UTC(2026, 4, 5));
-    expect(strict.burn[0]).toEqual({ over: 1, rate: 0, warn: true });
+    expect(strict.burn[0]).toEqual({ over: 1, rate: null, warn: true });
   });
 
   const table = () =>
@@ -158,44 +241,51 @@ describe("ErrorBudget", () => {
     expect(table()).toEqual([
       ["Budget left", "Even pace"],
       ["100%", "100%"],
-      ["50%", "67%"],
+      ["50%", "66.7%"],
       ["No data", "0%"],
     ]);
     rerender(chart({ points: [point(31, 0)] }));
     expect(table()).toHaveLength(3);
-    rerender(chart({ target: 1, points: [point(2, 0), point(11, 1)] }));
+    // The points stop before the time that it is reckoned to: the even pace still goes to the end.
+    rerender(chart({ points: [point(11, 21.6)], now: "2026-06-02" }));
+    expect(table().at(-1)).toEqual(["No data", "0%"]);
+    rerender(chart({ target: 1, points: [day(2, 0), day(11, 1, 12_960)] }));
     expect(
       table()
         .slice(2, 4)
         .map((r) => r[0]),
     ).toEqual(["100%", "0%"]);
-    expect(sentence()).toBe("No failure is allowed, over by 1 min, used up on May 11");
-    rerender(chart({ target: 1, points: [point(11, 0)] }));
+    expect(sentence()).toBe("No failure is allowed, over by 1 min, used up by May 11");
+    rerender(chart({ target: 1, points: whole(11, 0) }));
     expect(sentence()).toBe("No failure is allowed");
     rerender(chart({ window: { from: "2026-05-11", to: "2026-05-11" }, points: [point(11, 0)] }));
     expect(table()[2]).toEqual(["100%", "0%"]);
   });
 
   it("colours the bar by the pace, marks the end, and names a fast burn", () => {
-    const bar = () => screen.getByRole("meter").innerHTML;
-    const { rerender } = render(chart({ points: [point(11, 1)] }));
+    const bar = () => meter()?.innerHTML;
+    const burn = [{ over: 24, warnAt: 2 }];
+    const last = (bad: number) => chart({ points: [point(10, 0), point(11, bad)], burn });
+    const { rerender } = render(last(1));
     const calm = bar();
-    expect(sentence()).toContain("lasts the window");
     expect(slot("burn")[0]).not.toHaveAttribute("data-warn");
-    expect(slot("burn")[0]?.textContent).toBe(
-      "Last 1 hr: 69.4 times the even pace".replace("69.4", "0.7"),
-    );
+    expect(slot("burn")[0]?.textContent).toBe("Last 24 hr: 0.7 times the even pace");
     expect(document.querySelector("[data-slot*=annotation]")).toBeNull();
-    rerender(chart({ points: [point(11, 30)] }));
+    rerender(last(30));
     const fast = bar();
     expect(document.querySelector("[data-slot*=annotation]")).not.toBeNull();
     expect(slot("burn")[0]).toHaveAttribute("data-warn");
     expect(slot("burn")[0]).toHaveTextContent(/^Burning fast\. /);
     expect(slot("burn")[0]?.className).toContain("border-destructive");
-    rerender(chart({ points: [point(11, 50)] }));
+    rerender(last(50));
     expect(new Set([calm, fast, bar()]).size).toBe(3);
-    rerender(chart({ burn: [{ over: 24, warnAt: 2 }] }));
-    expect(slot("burn")).toHaveLength(1);
+    // Nothing to say about an hour of daily points, and no list of nothing.
+    rerender(chart({ points: [point(10, 0), point(11, 30)] }));
+    expect(slot("burn")).toHaveLength(0);
+    expect(slot("burns")).toHaveLength(0);
+    // Too early to tell is no reason to warn.
+    rerender(chart({ points: [{ at: "2026-05-01T02:00", bad: 1, total: 120 }] }));
+    expect(bar()?.replace(/\d+(\.\d+)?%/g, "")).toBe(calm?.replace(/\d+(\.\d+)?%/g, ""));
   });
 
   it("has no axe violations", async () => {
