@@ -179,6 +179,43 @@ describe("useTextSelection", () => {
     expect(at()).toBe(60);
   });
 
+  it("still has the words in the click of a finger, which comes a while after it is lifted", () => {
+    const onPress = vi.fn();
+    draw(<Words onPress={onPress} />);
+    drag("a", 0, 5);
+    const button = screen.getByRole("button");
+    fireEvent.pointerDown(button, { pointerType: "touch" });
+    getSelection()?.removeAllRanges();
+    changed();
+    fireEvent.pointerUp(button, { pointerType: "touch" });
+    wait(250);
+    fireEvent.click(button);
+    expect(onPress).toHaveBeenCalledWith("Hello");
+    wait(300);
+    expect(answer).toBeNull();
+  });
+
+  it.each([
+    ["moves without a button", () => fireEvent.pointerMove(document.body, { buttons: 0 })],
+    ["a key", () => fireEvent.keyDown(document.body, { key: "Shift" })],
+  ])("isn't deaf after a press whose end nobody heard of: %s", (_, goOn) => {
+    draw();
+    // As with the menu of the system, which keeps the end of the press to itself.
+    fireEvent.pointerDown(document.body);
+    goOn();
+    select("a", 0, 5);
+    wait(300);
+    expect(answer?.text).toBe("Hello");
+  });
+
+  it("sees what was selected before it was turned on", () => {
+    const { rerender } = draw(<Words enabled={false} />);
+    drag("a", 0, 5);
+    rerender(<Words />);
+    wait(0);
+    expect(answer?.text).toBe("Hello");
+  });
+
   it("keeps its object while the same words are selected", () => {
     draw();
     drag("a", 0, 5);

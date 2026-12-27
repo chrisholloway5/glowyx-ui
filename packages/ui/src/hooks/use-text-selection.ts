@@ -27,7 +27,7 @@ export interface TextSelection {
   clear(): void;
 }
 
-/** How long the keyboard rests before a selection counts, in milliseconds. */
+/** How long the keyboard rests before a selection counts, and a finger after it is lifted, in milliseconds. */
 const REST = 300;
 
 /** What somebody types into has a selection of its own. */
@@ -57,8 +57,8 @@ function lastLine(range: Range): DOMRect {
  * "Comment" can float beside the words.
  *
  * The browser tells of a selection at every letter of the drag, and a bar that follows it jumps about
- * under the finger. So the hook waits until the pointer is let go, or until the keyboard has rested
- * for 300 ms. It answers `null` while nothing in the element is selected, and on a server.
+ * under the finger. So the hook waits until the mouse is let go, or until a finger or the keyboard has
+ * rested for 300 ms. It answers `null` while nothing in the element is selected, and on a server.
  *
  * For a bar that is ready made use AskSelection, and for an editor RichTextEditor.
  */
@@ -106,20 +106,30 @@ export function useTextSelection(
         timer = setTimeout(read, ms);
       };
 
-      const listen = (type: string, listener: () => void) =>
-        page.addEventListener(type, listener, { capture: true, signal: stop.signal });
+      const listen = <K extends keyof DocumentEventMap>(
+        type: K,
+        listener: (event: DocumentEventMap[K]) => void,
+      ) => page.addEventListener(type, listener, { capture: true, signal: stop.signal });
       listen("pointerdown", () => {
         isDown = true;
         clearTimeout(timer);
         timer = undefined;
       });
-      for (const type of ["pointerup", "pointercancel"]) {
-        listen(type, () => {
-          isDown = false;
-          // After the click: a press on the bar may take the selection away, and the bar needs it.
-          later(0);
-        });
-      }
+      const up = ({ pointerType }: PointerEvent) => {
+        isDown = false;
+        // After the click: a press on the bar may take the selection away, and the bar needs it. The click
+        // of a finger comes a while after it is lifted.
+        later(pointerType === "touch" ? REST : 0);
+      };
+      listen("pointerup", up);
+      listen("pointercancel", up);
+      // A menu of the system keeps the end of a press to itself. The next move or key tells that it is over.
+      listen("pointermove", (event) => {
+        if (isDown && event.buttons === 0) up(event);
+      });
+      listen("keydown", () => {
+        isDown = false;
+      });
       listen("selectionchange", () => {
         if (!isDown) later(REST);
       });
@@ -128,6 +138,8 @@ export function useTextSelection(
         if (known && !isDown && timer === undefined) read();
       });
       changes.observe(element, { childList: true, characterData: true, subtree: true });
+      // Words may be selected already.
+      later(0);
 
       return () => {
         stop.abort();

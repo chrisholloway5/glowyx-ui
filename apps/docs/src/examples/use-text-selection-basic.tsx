@@ -26,6 +26,8 @@ export default function UseTextSelectionBasic() {
           <PopoverContent
             anchor={selection.anchor}
             side="bottom"
+            // Clear of the handles that a phone puts below the words.
+            sideOffset={12}
             size="auto"
             padding="none"
             initialFocus={false}

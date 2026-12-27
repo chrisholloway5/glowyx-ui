@@ -46,6 +46,8 @@ export default function UseTextSelectionComment() {
           <PopoverContent
             anchor={selection.anchor}
             side="bottom"
+            // Clear of the handles that a phone puts below the words.
+            sideOffset={12}
             size="auto"
             initialFocus={false}
             aria-label="Selected text"

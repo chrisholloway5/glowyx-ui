@@ -89,7 +89,7 @@ export default {
     {
       id: "touch",
       title: "On a phone the system draws its own menu",
-      text: 'It mostly stands above the words, so put your bar below them with `side="bottom"`.',
+      text: 'It mostly stands above the words, so put your bar below them with `side="bottom"`, and with `sideOffset={12}` clear of the handles that people drag.',
     },
   ],
   signature:
