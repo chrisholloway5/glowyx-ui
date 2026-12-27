@@ -13,6 +13,7 @@ export default function GaugeLive() {
     <div className="flex w-full flex-col items-center gap-3">
       <Gauge
         label="Temperature outside"
+        showLabel
         value={readings[at] ?? null}
         min={-20}
         max={40}

@@ -10,6 +10,7 @@ export default function GaugeBands() {
   return (
     <Gauge
       label="Page speed"
+      showLabel
       value={84}
       bands={zones}
       target={90}

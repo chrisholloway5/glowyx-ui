@@ -4,6 +4,7 @@ export default function GaugeNeedle() {
   return (
     <Gauge
       label="Speed"
+      showLabel
       value={132}
       max={120}
       sweep={180}

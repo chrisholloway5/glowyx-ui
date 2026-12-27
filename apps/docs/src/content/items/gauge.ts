@@ -7,6 +7,11 @@ import type { PropDocs } from "../types.ts";
 const ownProps = {
   value: { type: "number | null", description: "The reading. With null there is no pointer." },
   label: { type: "string", description: "Accessible name of the gauge." },
+  showLabel: {
+    type: "boolean",
+    default: "false",
+    description: "Writes label under the dial.",
+  },
   min: { type: "number", default: "0", description: "Where the arc begins." },
   max: { type: "number", default: "100", description: "Where the arc ends." },
   sweep: { type: "180 | 240 | 300", default: "240", description: "How far round the arc goes." },
@@ -24,12 +29,16 @@ const ownProps = {
     default: '"bands" with bands, else "solid"',
     description: "What the arc is drawn as.",
   },
-  target: { type: "number | null", description: "A value to reach, marked across the arc." },
+  target: {
+    type: "number | null",
+    description: "A value to reach, marked across the arc. One beyond the ends is only named.",
+  },
   targetLabel: { type: "string", default: '"Target"', description: "Its name, before the number." },
   ticks: {
-    type: "boolean | readonly number[]",
+    type: "boolean | number | readonly number[]",
     default: "false",
-    description: "Numbers round the arc: true for about five round ones, or your own.",
+    description:
+      "Numbers round the arc: true for about five round ones, about how many, or your own.",
   },
   size: {
     type: '"sm" | "md" | "lg"',
@@ -48,7 +57,8 @@ const ownProps = {
   labels: {
     type: "Partial<GaugeLabels>",
     default: "English",
-    description: 'What a screen reader says for the value: "72 of 100".',
+    description:
+      'What a screen reader says for the value: "72 of 100". `max` is null for a percentage, and where the scale doesn\'t begin at 0.',
   },
 } satisfies PropDocs<GaugeOwnProps>;
 
@@ -92,6 +102,11 @@ export default {
       id: "past-the-ends",
       title: "Past the ends, and no value",
       text: "A reading beyond `min` or `max` stops the pointer at that end with a small arrow past it, and the number stays true. `null`, or a `min` that isn't below `max`, is no reading: there is no pointer, never one at zero.",
+    },
+    {
+      id: "nearly-there",
+      title: "Nearly there isn't there",
+      text: 'A value that would be rounded to an end, a target or the border of a zone gets the digits that tell them apart, whatever `format` says: 99.995 % is written "99.995%", not "100%".',
     },
     layoutNote(
       "A Gauge is as wide as its place, up to 12, 16 or 20rem with `size`, and only as high as what it draws.",
