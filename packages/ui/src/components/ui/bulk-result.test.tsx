@@ -51,6 +51,9 @@ describe("BulkResult", () => {
 
   it("orders the groups by size, with those left out at the end", () => {
     render(view({}));
+    expect(screen.getByRole("region")).toHaveAccessibleName(
+      "1 changed, 1 left out, 3 couldn’t be changed",
+    );
     expect(heads()).toEqual([
       "Address missing, 2 records",
       "Locked, 1 record",
@@ -63,6 +66,48 @@ describe("BulkResult", () => {
     expect(screen.getByRole("heading")).toHaveTextContent("1 changed");
     expect(document.querySelector("[data-slot=bulk-result-groups]")).toBeNull();
     expect(screen.queryByRole("button")).toBeNull();
+  });
+
+  it.each([
+    [{ done: 3, skipped: 0, failed: 0 }, "well", "text-success"],
+    [{ done: 3, skipped: 1, failed: 0 }, "well", "text-muted-foreground"],
+    [{ done: 3, skipped: 1, failed: 1 }, "some", "text-destructive"],
+    [{ done: 0, skipped: 0, failed: 1 }, "none", "text-destructive"],
+    [{ done: 0, skipped: 2, failed: 0 }, "none", "text-muted-foreground"],
+    [{ done: 0, skipped: 0, failed: 0 }, "none", "text-muted-foreground"],
+  ])("says of %j that it went %s", (counts, state, colour) => {
+    const { container } = render(view({ outcomes: [], counts }));
+    expect(container.firstElementChild).toHaveAttribute("data-state", state);
+    expect(container.querySelector("[data-slot=bulk-result-icon]")).toHaveClass(colour);
+  });
+
+  it.each([undefined, "a text", new Error("")])(
+    "has its own words when %o refuses",
+    async (error) => {
+      render(view({ onRetry: () => Promise.reject(error) }));
+      fireEvent.click(screen.getByRole("button", { name: "Try this one again" }));
+      expect(await screen.findByRole("alert")).toHaveTextContent("That didn’t work. Try again.");
+    },
+  );
+
+  it("has a row of buttons only with something in it", () => {
+    const row = () => document.querySelector("[data-slot=bulk-result-actions]")?.textContent;
+    const well = outcomes.slice(0, 1);
+    const { rerender } = render(view({ outcomes: well }));
+    expect(row()).toBeUndefined();
+    rerender(view({ outcomes: well, onClose: () => {} }));
+    expect(row()).toBe("Close");
+    rerender(view({ outcomes: well, children: "More" }));
+    expect(row()).toBe("More");
+    rerender(view({}));
+    expect(row()).toMatch(/^Copy the list.*Save as a file$/);
+  });
+
+  it("offers another try only with a handler, and not for those left out", () => {
+    const { rerender } = render(view({}));
+    expect(screen.queryByRole("button", { name: /again$/ })).toBeNull();
+    rerender(view({ onRetry: () => {} }));
+    expect(screen.getAllByRole("button", { name: /again$/ })).toHaveLength(2);
   });
 
   it("retries exactly the ids of its group", async () => {
@@ -88,14 +133,35 @@ describe("BulkResult", () => {
     );
   });
 
-  it("says nothing of a retry when nothing was tried again", async () => {
-    const done = (n: number): BulkOutcome[] =>
-      Array.from({ length: n }, (_, i) => ({ id: `${i}`, title: `${i}`, status: "done" }));
-    const { rerender } = render(view({ outcomes: done(1) }));
-    rerender(view({ outcomes: done(4) }));
-    rerender(view({ outcomes: [...done(4), ...failed("Locked", 1)], retrying: ["Locked-0"] }));
-    rerender(view({ outcomes: done(6) }));
-    await waitFor(() => expect(announced()).toBe("2 more done, 0 still failed"));
+  it("says nothing of a retry when nothing was tried again, and each number once", async () => {
+    vi.useFakeTimers();
+    onTestFinished(() => void vi.useRealTimers());
+    const at = (done: number, fails: number, props: Partial<BulkResultOwnProps> = {}) =>
+      view({
+        outcomes: [
+          ...Array.from({ length: done }, (_, i) => ({
+            id: `${i}`,
+            title: "",
+            status: "done" as const,
+          })),
+          ...failed("Locked", fails),
+        ],
+        labels: { again: (more, still) => `${more} more, ${still} left` },
+        ...props,
+      });
+    const { rerender } = render(at(1, 0));
+    const then = async (next: ReturnType<typeof at>) => {
+      rerender(next);
+      await act(() => vi.advanceTimersByTimeAsync(300));
+      return announced();
+    };
+    expect(await then(at(4, 0))).toBe("");
+    // The app says that it tries them again.
+    expect(await then(at(4, 3, { retrying: ["Locked-0"] }))).toBe("0 more, 3 left");
+    expect(await then(at(6, 1))).toBe("2 more, 1 left");
+    expect(await then(at(6, 1, { labels: { again: () => "Once more" } }))).not.toBe("Once more");
+    expect(await then(at(7, 1))).toBe("1 more, 1 left");
+    expect(await then(at(7, 0))).toBe("0 more, 0 left");
   });
 
   it("keeps the focus with the group it was in, also when somebody else tries again", () => {
@@ -105,7 +171,8 @@ describe("BulkResult", () => {
       view({ outcomes: three.filter(({ id }) => !ids.includes(id)), onRetry: () => {} });
     fireEvent.click(screen.getByRole("button", { name: "B, 3 records" }));
     screen.getByRole("link", { name: "B 2" }).focus();
-    rerender(without("A-0", "A-1", "B-2"));
+    // B is the first now, no longer the second.
+    rerender(without("A-0", "A-1", "A-2", "B-2"));
     expect(screen.getByRole("button", { name: "B, 2 records" })).toHaveFocus();
     screen.getByRole("button", { name: "C, 2 records" }).focus();
     rerender(without("C-0", "C-1"));
@@ -146,14 +213,24 @@ describe("BulkResult", () => {
           { id: "1", title: "R1", status: "failed", causeId: "full", cause: "Hall A is full" },
           { id: "2", title: "R2", status: "failed", causeId: "full", cause: "Hall B is full" },
           { id: "3", title: "R3", status: "skipped", cause: "Already there", hint: "See R4" },
+          { id: "4", title: "R4", status: "skipped", hint: "Look twice" },
         ],
       }),
     );
-    for (const head of ["Hall A is full, 2 records", "Left out, 1 record"]) {
+    for (const head of ["Hall A is full, 2 records", "Left out, 2 records"]) {
       fireEvent.click(screen.getByRole("button", { name: head }));
     }
-    const rows = screen.getAllByRole("listitem").map((row) => row.textContent);
-    expect(rows).toEqual(["R1", "R2Hall B is full", "R3Already thereSee R4"]);
+    const rows = screen.getAllByRole("listitem");
+    expect(rows.map((row) => row.textContent)).toEqual([
+      "R1",
+      "R2Hall B is full",
+      "R3Already thereSee R4",
+      "R4Look twice",
+    ]);
+    const has = (selector: string) => rows.map((row) => row.querySelector(selector) !== null);
+    expect(has("[data-slot=item-description]")).toEqual([false, true, true, true]);
+    expect(has(".lucide-circle-x")).toEqual([true, true, false, false]);
+    expect(has(".lucide-circle-slash")).toEqual([false, false, true, true]);
   });
 
   it("tells the buttons of two groups of one size apart", () => {
@@ -213,6 +290,23 @@ describe("BulkResult", () => {
     expect(onRetry).toHaveBeenCalledTimes(2);
   });
 
+  it("asks once when it is pressed twice before it is drawn, and shows that it waits", async () => {
+    let end = () => {};
+    const onRetry = vi.fn(() => new Promise<void>((done) => (end = done)));
+    render(view({ onRetry }));
+    const button = screen.getByRole("button", { name: "Try these 2 again" });
+    act(() => {
+      button.click();
+      button.click();
+    });
+    expect(onRetry).toHaveBeenCalledTimes(1);
+    expect(screen.getAllByRole("progressbar")).toHaveLength(1);
+    await act(async () => end());
+    expect(screen.queryByRole("progressbar")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Try these 2 again" }));
+    expect(onRetry).toHaveBeenCalledTimes(2);
+  });
+
   it("makes only the group that is retried wait", () => {
     render(view({ onRetry: () => {}, retrying: ["Locked-0"] }));
     expect(screen.getAllByRole("progressbar")).toHaveLength(1);
@@ -228,6 +322,8 @@ describe("BulkResult", () => {
     const rows = container.querySelectorAll("[data-slot=item]").length;
     expect(rows).toBeGreaterThan(0);
     expect(rows).toBeLessThan(60);
+    // One list, not a list in each of its items.
+    expect(container.querySelector("li li")).toBeNull();
   });
 
   it("writes the first line of the file", async () => {

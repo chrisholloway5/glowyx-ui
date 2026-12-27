@@ -180,7 +180,7 @@ export const BulkResult = forwardRef<HTMLElement, BulkResultProps>(function Bulk
   );
   const groups = bulkGroupsOf(outcomes, say);
   const allWell = values.failed === 0 && values.skipped === 0 && values.done > 0;
-  const state = allWell ? "well" : values.done === 0 ? "none" : values.failed ? "some" : "well";
+  const state = values.done === 0 ? "none" : values.failed ? "some" : "well";
 
   const takeFocus = useRef(autoFocus);
   useEffect(() => {
