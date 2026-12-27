@@ -132,6 +132,11 @@ const rows3: PropDocs<MuteStripLabels> = {
     default: "Ends in 10 min",
     description: "Read out near the end.",
   },
+  over: {
+    type: "string",
+    default: "Alarms ring again",
+    description: "Read out when the time is up.",
+  },
   end: { type: "string", default: "End", description: "The button." },
   extend: { type: "(minutes) => string", default: "30 min longer", description: "The other one." },
   failed: {
@@ -178,5 +183,5 @@ export default {
     { keys: "Escape", action: "Closes without muting." },
   ],
   accessibility:
-    "A dialog with labelled fields; a missing reason is said and gets the focus. While muted, a line says until when, and that the end is near is read out once.",
+    "A dialog with labelled fields; a missing reason is said and gets the focus. While muted, a line says until when, and that the end is near and that it is over are read out once each.",
 } as const satisfies Item;

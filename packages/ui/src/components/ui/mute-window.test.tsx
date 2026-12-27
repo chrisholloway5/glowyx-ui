@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { createRef } from "react";
-import { hydrateRoot } from "react-dom/client";
+import { hydrateRoot, type Root } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -57,7 +57,7 @@ describe("MuteWindow", () => {
     render(view({ onMute, lengths: [120], maxHours: 1 }));
     why("x");
     await press("Mute");
-    expect(screen.getByRole("alert")).toHaveTextContent("At most 1 hours");
+    expect(screen.getByRole("alert")).toHaveTextContent("At most 1 hour");
     expect(onMute).not.toHaveBeenCalled();
   });
 
@@ -127,8 +127,11 @@ describe("MuteWindow", () => {
     }
     vi.spyOn(Intl, "DateTimeFormat").mockImplementation(German);
     const onRecoverableError = vi.fn();
+    let root: Root | undefined;
+    // Else its clock would go on in the tests after this one.
+    onTestFinished(() => act(() => root?.unmount()));
     await act(async () => {
-      hydrateRoot(container, <MuteStrip from={start} to={start + 3_600_000} now={start} />, {
+      root = hydrateRoot(container, <MuteStrip from={start} to={start + 3_600_000} now={start} />, {
         onRecoverableError,
       });
     });
@@ -206,5 +209,100 @@ describe("MuteWindow", () => {
     await passTime(1000);
     expect(screen.getByRole("dialog")).toBeInTheDocument();
     expect(document.querySelector("[data-slot=mute-window-preview]")).toBeNull();
+  });
+
+  it("can be closed again after it was opened anew, whatever an older answer does", async () => {
+    const answers: (() => void)[] = [];
+    const onMute = vi.fn(() => new Promise<void>((done) => answers.push(done)));
+    const onOpenChange = vi.fn();
+    const props = { onMute, onOpenChange };
+    const { rerender } = render(view({ ...props, open: true }));
+    why("x");
+    await press("Mute");
+    // Closed by its owner, and opened again before the old one has left the page.
+    rerender(view({ ...props, open: false }));
+    rerender(view({ ...props, open: true }));
+    await act(async () => answers[0]?.());
+    await passTime(1000);
+    expect(onOpenChange).not.toHaveBeenCalled();
+    fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
+    expect(onOpenChange.mock.lastCall?.[0]).toBe(false);
+  });
+
+  it("marks a preview that is about the fields as they were, and drops it when none comes", async () => {
+    let refuse = () => {};
+    const preview = vi
+      .fn()
+      .mockResolvedValueOnce({ total: 7, critical: 0, examples: [] })
+      .mockImplementation(
+        () =>
+          new Promise((_, no) => {
+            refuse = () => no(new Error());
+          }),
+      );
+    render(view({ preview }));
+    await passTime(600);
+    const box = () => document.querySelector("[data-slot=mute-window-preview]");
+    expect(box()).toHaveTextContent("7 alarms");
+    expect(box()).not.toHaveAttribute("aria-busy");
+    fireEvent.click(screen.getByRole("radio", { name: "30 min" }));
+    expect(box()).toHaveAttribute("aria-busy", "true");
+    await passTime(600);
+    await act(async () => refuse());
+    expect(box()).toBeNull();
+  });
+
+  it("ties the missing reason to its field until it is given", async () => {
+    render(view({}));
+    const field = screen.getByRole("textbox", { name: "Why" });
+    expect(field).not.toHaveAttribute("aria-invalid");
+    await press("Mute");
+    expect(field).toHaveAttribute("aria-invalid", "true");
+    expect(field).toHaveAccessibleDescription("Say why");
+    why("x");
+    expect(field).not.toHaveAttribute("aria-invalid");
+  });
+
+  it("begins with a usual length when the one it was given is over", () => {
+    const value = { from: null, to: start - 3_600_000, reason: "", exceptCritical: true };
+    render(view({ value }));
+    expect(screen.getAllByRole("radio")).toHaveLength(4);
+    expect(screen.getByRole("radio", { name: "1 h" })).toBeChecked();
+  });
+
+  const strip = (to: number, props: object = {}) => (
+    <MuteStrip from={start} to={to} locale="en-GB" timeZone="UTC" {...props} />
+  );
+  const time = () => document.querySelector("[data-slot=mute-strip-time]")?.textContent;
+
+  it("names the day where the hour alone would be another one", async () => {
+    const { rerender } = render(strip(start + 11 * 3_600_000));
+    await act(async () => {});
+    expect(time()).toBe("Quiet until 21:00");
+    rerender(strip(start + 72 * 3_600_000));
+    expect(time()).toBe("Quiet until Thu 10:00");
+    rerender(strip(start + 240 * 3_600_000));
+    expect(time()).toMatch(/^Quiet until 14 May/);
+  });
+
+  it("says that the alarms ring again, but not of a window that was over before", async () => {
+    const { unmount } = render(strip(start + 5000));
+    await passTime(5500);
+    expect(screen.getByRole("status")).toHaveTextContent("Alarms ring again");
+    unmount();
+    render(strip(start - 5000));
+    await passTime(1000);
+    expect(screen.getByRole("status")).toBeEmptyDOMElement();
+  });
+
+  it("takes no focus that has left the strip, and lets the page listen", async () => {
+    const onFocus = vi.fn();
+    render(strip(start + 5000, { onFocus, onEnd: () => {} }));
+    const end = screen.getByRole("button", { name: "End" });
+    act(() => end.focus());
+    expect(onFocus).toHaveBeenCalledTimes(1);
+    await act(async () => end.blur());
+    await passTime(6000, 1000);
+    expect(document.body).toHaveFocus();
   });
 });

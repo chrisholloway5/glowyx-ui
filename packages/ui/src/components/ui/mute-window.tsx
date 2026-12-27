@@ -7,6 +7,7 @@ import {
   type FormEvent,
   type ForwardedRef,
   forwardRef,
+  type MutableRefObject,
   type ReactElement,
   type ReactNode,
   useEffect,
@@ -21,8 +22,17 @@ import { useDateSettings } from "../../hooks/use-date-settings.js";
 import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import { useNow } from "../../hooks/use-now.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
-import { useStableCallback } from "../../hooks/use-stable-callback.js";
+import { useMutePreview } from "../../lib/mute-window-preview.js";
+import {
+  firstLength,
+  localTime,
+  type MuteFault,
+  type MuteValue,
+  muteFault,
+  muteFrom,
+} from "../../lib/mute-window-value.js";
 import { muteStripWords, muteWindowWords } from "../../lib/mute-window-words.js";
+import { timeWithDay } from "../../lib/time-with-day.js";
 import { Button } from "./button.js";
 import { ChoiceChip, ChoiceChips } from "./choice-chips.js";
 import {
@@ -39,14 +49,6 @@ import { DialogBody } from "./dialog-layout.js";
 import { Input } from "./input.js";
 import { Switch } from "./switch.js";
 import { Textarea } from "./textarea.js";
-
-export interface MuteValue {
-  /** When it begins; `null` for now. */
-  from: number | null;
-  to: number;
-  reason: string;
-  exceptCritical: boolean;
-}
 
 export interface MutePreview {
   total: number;
@@ -115,18 +117,13 @@ export interface MuteWindowDialogOwnProps {
 export type MuteWindowDialogProps = MuteWindowDialogOwnProps &
   Omit<PartProps<"div">, keyof MuteWindowDialogOwnProps>;
 
-const pad = (n: number) => String(n).padStart(2, "0");
-/** What a datetime-local field holds, in the reader's zone. */
-const local = (time: number) => {
-  const d = new Date(time);
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
-};
-
 type FormProps = Omit<
   MuteWindowDialogOwnProps,
   "open" | "defaultOpen" | "onOpenChange" | "children"
 > & {
-  onBusy: (busy: boolean) => void;
+  open: boolean;
+  /** The send that is on its way, which keeps the dialog open. */
+  busy: MutableRefObject<object | null>;
   close: () => void;
 };
 
@@ -141,7 +138,8 @@ function Form({
   locale,
   now,
   labels,
-  onBusy,
+  open,
+  busy,
   close,
 }: FormProps) {
   const say = { ...muteWindowWords, ...labels };
@@ -149,79 +147,51 @@ function Form({
   const id = useId();
   const clock = () => (now === undefined ? Date.now() : new Date(now).getTime());
   const start = value ?? defaultValue;
-  const [minutes, setMinutes] = useState(() =>
-    start
-      ? Math.round((start.to - (start.from ?? clock())) / 60_000)
-      : lengths.includes(60)
-        ? 60
-        : (lengths[0] ?? 60),
-  );
-  const [from, setFrom] = useState(() => (start?.from ? local(start.from) : ""));
+  const [minutes, setMinutes] = useState(() => firstLength(start, lengths, clock()));
+  const [from, setFrom] = useState(() => localTime(start?.from));
   const [reason, setReason] = useState(start?.reason ?? "");
   const [except, setExcept] = useState(start?.exceptCritical ?? true);
-  const [wrong, setWrong] = useState<string | null>(null);
+  const [wrong, setWrong] = useState<MuteFault | null>(null);
+  const asksWhy = wrong === "noReason";
   const reasonField = useRef<HTMLTextAreaElement>(null);
-  const [seen, setSeen] = useState<MutePreview | null>(null);
   const { announce, region } = useAnnounce({ delay: 100 });
 
-  /** The window as it stands, counted from the moment it is asked. */
-  const window_ = (): MuteValue => {
-    const begin = from ? new Date(from).getTime() : null;
-    return {
-      from: begin,
-      to: (begin ?? clock()) + minutes * 60_000,
-      reason: reason.trim(),
-      exceptCritical: except,
-    };
-  };
-  const look = useStableCallback(async (signal: AbortSignal) => {
-    const found = await preview?.(window_(), signal);
-    if (!found || signal.aborted) return;
-    setSeen(found);
-    announce(say.preview(count.format(found.total), count.format(found.critical)));
-  });
-  const asks = preview !== undefined;
-  // biome-ignore lint/correctness/useExhaustiveDependencies: each change of the fields asks anew
-  useEffect(() => {
-    if (!asks) return;
-    const controller = new AbortController();
-    const timer = setTimeout(() => look(controller.signal).catch(() => {}), 500);
-    return () => {
-      clearTimeout(timer);
-      controller.abort();
-    };
-  }, [asks, minutes, from, except, look]);
+  const asked = () => muteFrom({ from, minutes, reason, exceptCritical: except }, clock());
+  const seen = useMutePreview(
+    preview && ((signal) => preview(asked(), signal)),
+    `${minutes} ${from} ${except}`,
+    ({ total, critical }) => announce(say.preview(count.format(total), count.format(critical))),
+  );
 
-  // The form of a dialog that was closed meanwhile.
-  const gone = useRef(false);
-  useEffect(() => {
-    gone.current = false;
-    return () => {
-      gone.current = true;
-    };
-  }, []);
+  // Each opening has a send of its own: a late answer neither closes nor frees the next one.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: each opening begins anew
+  useEffect(
+    () => () => {
+      busy.current = null;
+    },
+    [open, busy],
+  );
   const action = useAsyncAction(async (_, next: MuteValue) => {
-    onBusy(true);
+    const own = {};
+    busy.current = own;
+    let isOwn = false;
     try {
       await onMute(next);
     } finally {
-      onBusy(false);
+      isOwn = busy.current === own;
+      if (isOwn) busy.current = null;
     }
-    if (!gone.current) close();
+    if (isOwn) close();
   });
 
   function submit(event: FormEvent) {
     event.preventDefault();
     event.stopPropagation();
-    const next = window_();
-    if (minutes > maxHours * 60) return setWrong(say.tooLong(count.format(maxHours)));
-    if (next.to <= clock()) return setWrong(say.past);
-    if (!next.reason) {
-      reasonField.current?.focus();
-      return setWrong(say.noReason);
-    }
-    setWrong(null);
-    action.run(next);
+    const next = asked();
+    const fault = muteFault(next, maxHours, clock());
+    setWrong(fault);
+    if (fault === "noReason") reasonField.current?.focus();
+    if (!fault) action.run(next);
   }
 
   const options = lengths.includes(minutes) ? lengths : [...lengths, minutes];
@@ -256,8 +226,13 @@ function Form({
           {say.reason}
           <Textarea
             ref={reasonField}
+            aria-invalid={asksWhy || undefined}
+            aria-describedby={asksWhy ? `${id}-wrong` : undefined}
             value={reason}
-            onChange={(event) => setReason(event.target.value)}
+            onChange={(event) => {
+              setReason(event.target.value);
+              if (asksWhy) setWrong(null);
+            }}
           />
         </label>
         <label data-slot="mute-window-switch" className="flex min-h-6 min-w-0 items-center gap-2">
@@ -265,7 +240,11 @@ function Form({
           {say.exceptCritical}
         </label>
         {seen && (
-          <div data-slot="mute-window-preview" className="wrap-anywhere rounded-lg bg-muted p-3">
+          <div
+            data-slot="mute-window-preview"
+            aria-busy={seen.isOld || undefined}
+            className="wrap-anywhere rounded-lg bg-muted p-3 aria-busy:text-muted-foreground"
+          >
             {say.preview(count.format(seen.total), count.format(seen.critical))}
             <ul
               data-slot="mute-window-examples"
@@ -280,8 +259,17 @@ function Form({
           </div>
         )}
         {(wrong !== null || action.error != null) && (
-          <p data-slot="mute-window-wrong" role="alert" className="m-0 text-destructive">
-            {wrong ?? ((action.error instanceof Error && action.error.message) || say.failed)}
+          <p
+            id={`${id}-wrong`}
+            data-slot="mute-window-wrong"
+            role="alert"
+            className="m-0 text-destructive"
+          >
+            {wrong === "tooLong"
+              ? say.tooLong(count.format(maxHours))
+              : wrong
+                ? say[wrong]
+                : (action.error instanceof Error && action.error.message) || say.failed}
           </p>
         )}
       </DialogBody>
@@ -328,7 +316,7 @@ export const MuteWindowDialog = forwardRef<HTMLDivElement, MuteWindowDialogProps
       name: "open",
     });
     const actions = useRef<{ close: () => void; unmount: () => void } | null>(null);
-    const busy = useRef(false);
+    const busy = useRef<object | null>(null);
     const form = useRef<HTMLDivElement>(null);
     return (
       <Dialog
@@ -369,9 +357,8 @@ export const MuteWindowDialog = forwardRef<HTMLDivElement, MuteWindowDialogProps
                 now,
                 labels,
               }}
-              onBusy={(next) => {
-                busy.current = next;
-              }}
+              open={open}
+              busy={busy}
               close={() => actions.current?.close()}
             />
           </div>
@@ -388,6 +375,8 @@ export interface MuteStripLabels {
   running: (time: string) => string;
   /** Default "Ends in 10 min". */
   soon: (minutes: string) => string;
+  /** Read out when the time is up. Default "Alarms ring again". */
+  over: string;
   /** Default "End". */
   end: string;
   /** Default "30 min longer". */
@@ -445,32 +434,30 @@ export const MuteStrip = forwardRef<HTMLElement, MuteStripProps>(function MuteSt
   const ended = clock !== null && clock >= end;
   const soon = clock !== null && !planned && !ended && end - clock <= 600_000;
   const minutes = new Intl.NumberFormat(locale).format(
-    soon ? Math.ceil((end - (clock ?? 0)) / 60_000) : 0,
+    soon ? Math.ceil((end - clock) / 60_000) : 0,
   );
 
   const { announce, region } = useAnnounce({ delay: 100 });
-  const said = useRef<number | null>(null);
   // Where the focus goes when the strip goes from under it.
   const held = useRef(false);
   const after = useRef<HTMLSpanElement>(null);
+  // Each end is said once to be near, and that it is over only by a strip that was there before.
+  const said = useRef<number | "on" | "over" | null>(null);
   useEffect(() => {
-    if (!ended || !held.current) return;
+    if (clock === null) return;
+    const before = said.current;
+    said.current = ended ? "over" : soon ? end : "on";
+    if (before === said.current) return;
+    if (soon) announce(say.soon(minutes));
+    if (!ended || before === null) return;
+    announce(say.over);
+    if (held.current) after.current?.focus({ preventScroll: true });
     held.current = false;
-    after.current?.focus();
-  }, [ended]);
-  useEffect(() => {
-    if (!soon || said.current === end) return;
-    said.current = end;
-    announce(say.soon(minutes));
   });
   const action = useAsyncAction(async (_, what: "end" | "extend") => {
     await (what === "end" ? onEnd?.() : onExtend?.(30));
   });
-  const time = new Intl.DateTimeFormat(locale, {
-    hour: "numeric",
-    minute: "2-digit",
-    timeZone,
-  }).format(planned ? begin : end);
+  const time = timeWithDay(planned ? begin : end, { now: clock, locale, timeZone });
 
   const strip = usePart(
     "div",
@@ -482,12 +469,6 @@ export const MuteStrip = forwardRef<HTMLElement, MuteStripProps>(function MuteSt
     ),
     {
       ...props,
-      onFocus: () => {
-        held.current = true;
-      },
-      onBlur: (event: FocusEvent) => {
-        if (event.relatedTarget) held.current = false;
-      },
       children: (
         <>
           <BellOffIcon data-slot="mute-strip-icon" aria-hidden="true" className="size-4 shrink-0" />
@@ -535,7 +516,17 @@ export const MuteStrip = forwardRef<HTMLElement, MuteStripProps>(function MuteSt
       ),
     },
     ref as ForwardedRef<HTMLElement>,
-    { "data-state": planned ? "planned" : soon ? "soon" : "running" },
+    {
+      "data-state": planned ? "planned" : soon ? "soon" : "running",
+      onFocus: () => {
+        held.current = true;
+      },
+      // Later: some browsers also send this for a button that is just being taken away.
+      onBlur: ({ target }: FocusEvent) =>
+        queueMicrotask(() => {
+          if (target.isConnected && !target.matches(":focus")) held.current = false;
+        }),
+    },
   );
   return (
     <>
