@@ -433,6 +433,22 @@ describe("changing its facts", () => {
     );
   });
 
+  it("keeps what is written when the record goes into the archive meanwhile", async () => {
+    const own = server();
+    await draw({ server: own });
+    await press(labels.changeGroup("Service contract"));
+    await change("Contract", "NC-2292");
+    await doIt(labels.archive);
+    expect(await screen.findByText(labels.isArchived("Mar 18, 2026"))).toBeTruthy();
+    expect((within(contract()).getByLabelText("Contract") as HTMLInputElement).value).toBe(
+      "NC-2292",
+    );
+    expect(screen.queryByRole("button", { name: labels.changeGroup("Machine") })).toBeNull();
+    own.save.mockResolvedValueOnce({ ok: false, message: "It is in the archive." });
+    await press(labels.save);
+    expect(await screen.findByText("It is in the archive.")).toBeTruthy();
+  });
+
   it("keeps what was written when it can’t be saved, and says a server’s own reason", async () => {
     const own = server();
     await draw({ server: own });

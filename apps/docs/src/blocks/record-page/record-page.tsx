@@ -530,7 +530,12 @@ function OneRecord({
               facts={facts}
               labels={labels}
               headingLevel={level}
-              onSave={server.save && canChange ? (change) => saveFacts(record, change) : undefined}
+              // What is written stays when the record goes into the archive meanwhile.
+              onSave={
+                server.save && (canChange || writing.includes(group.id))
+                  ? (change) => saveFacts(record, change)
+                  : undefined
+              }
               onWriting={(id, isWriting) =>
                 setWriting((last) => [
                   ...last.filter((one) => one !== id),

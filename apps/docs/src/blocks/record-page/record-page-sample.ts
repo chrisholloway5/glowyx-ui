@@ -205,6 +205,7 @@ export const sampleServer: RecordServer = {
   async save(_id, change, version) {
     await wait(450);
     if (!machine) throw new Error("Somebody has deleted this machine. Nothing was saved.");
+    if (machine.state === "archived") throw new Error("It is in the archive. Nothing was saved.");
     const ids = Object.keys(change) as (keyof Facts)[];
     if (ids.some((id) => (changed.get(id) ?? 0) > version))
       return { record: machine, isSaved: false };
