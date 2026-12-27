@@ -65,7 +65,7 @@ describe("RecordPicker", () => {
     expect(onValueChange.mock.calls[0]?.[1]).toMatchObject({ reason: "create" });
     await waitFor(() => expect(input()).toHaveValue("Dune"));
     expect(input()).toHaveFocus();
-    expect(screen.queryByRole("listbox")).toBeNull();
+    await waitFor(() => expect(screen.queryByRole("listbox")).toBeNull());
   });
 
   it("leaves the focus where somebody has gone while it was creating", async () => {
