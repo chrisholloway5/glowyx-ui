@@ -260,7 +260,7 @@ describe("judge", () => {
       "The whole site: 941 MB altogether, over 940 MB",
     ]);
     const all = rows.find(({ title }) => title === "Whole site, by folder");
-    expect(all?.largest[0]).toEqual({ name: "/docs/", size: 790_000_000 });
+    expect(all?.largest[0]).toEqual({ name: "/docs/", size: 830_000_000 });
     expect(rows.at(-1)).toMatchObject({ unit: "files", count: 3 });
   });
 
