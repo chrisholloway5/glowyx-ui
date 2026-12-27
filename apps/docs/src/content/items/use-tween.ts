@@ -45,7 +45,6 @@ export default {
     "number",
   ],
   imports: ["useTween"],
-  usageImports: [{ from: "react", names: ["useState"] }],
   usage: `export function Total({ price }: { price: number }) {
   const shown = useTween(price, { duration: 600 });
 

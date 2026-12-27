@@ -31,7 +31,9 @@ export default function UseTweenBasic() {
             className="flex items-center justify-between gap-4 border-border border-t px-4 py-3 first:border-t-0"
           >
             {line.what}
-            <span className="tabular-nums">{money(line.cost)}</span>
+            <span className="tabular-nums" suppressHydrationWarning>
+              {money(line.cost)}
+            </span>
           </li>
         ))}
       </ul>
@@ -49,10 +51,16 @@ export default function UseTweenBasic() {
         <p className="flex items-baseline gap-2">
           <span className="text-muted-foreground text-sm">Total</span>
           {/* A screen reader is told the final sum once, not every step of the way. */}
-          <span aria-hidden="true" className="text-2xl font-semibold tabular-nums">
+          <span
+            aria-hidden="true"
+            className="text-2xl font-semibold tabular-nums"
+            suppressHydrationWarning
+          >
             {money(Math.round(shown))}
           </span>
-          <span className="sr-only">{money(total)}</span>
+          <span className="sr-only" suppressHydrationWarning>
+            {money(total)}
+          </span>
         </p>
       </div>
     </div>
