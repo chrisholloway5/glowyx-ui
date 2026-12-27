@@ -316,7 +316,12 @@ function Setting<T>(
                 <Popover>
                   <PopoverTrigger
                     render={
-                      <Button variant="ghost" size="sm" data-slot="inherited-setting-chain" />
+                      <Button
+                        variant="link"
+                        size="sm"
+                        data-slot="inherited-setting-chain"
+                        className="h-auto min-h-6 whitespace-normal p-0 text-start"
+                      />
                     }
                   >
                     {words.chain}
