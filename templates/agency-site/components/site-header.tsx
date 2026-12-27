@@ -1,6 +1,6 @@
+import { SiteHeaderFullscreen } from "@/components/site-header-fullscreen/site-header-fullscreen";
 import { menu, pages } from "@/content/site";
 import { Picture } from "./picture";
-import { SiteHeaderFullscreen } from "./site-header-fullscreen/site-header-fullscreen";
 
 /** The name and the word Menu. What it opens is as large as the window. */
 export function SiteHeader() {

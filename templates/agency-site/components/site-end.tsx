@@ -1,7 +1,7 @@
+import { SiteFooterWordmark } from "@/components/site-footer-wordmark/site-footer-wordmark";
 import { isSample } from "@/content/office";
 import { pages } from "@/content/site";
 import { words } from "@/content/words";
-import { SiteFooterWordmark } from "./site-footer-wordmark/site-footer-wordmark";
 import { text } from "./site-footer-wordmark/site-footer-wordmark-data";
 
 const [before, between, after] = words.cameDown;
