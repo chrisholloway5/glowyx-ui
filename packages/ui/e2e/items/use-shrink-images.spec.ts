@@ -19,5 +19,8 @@ test("writes real pictures smaller, and leaves what it can't @engines", async ({
   // Never made larger.
   expect(small.size).toBe("80x40");
   expect(broken).toMatchObject({ name: "broken.jpg", changed: false, broken: true });
-  await expect(page.locator("p")).toHaveText(/^0\/0 0\/4 1\/4 2\/4 3\/4 (4\/4 )?0\/0$/);
+  // It counts up. Two that are ready in the same moment are one step on the screen.
+  await expect(page.locator("p")).toHaveText(
+    /^0\/0 0\/4(?= [1-3])( 1\/4)?( 2\/4)?( 3\/4)?( 4\/4)? 0\/0$/,
+  );
 });
