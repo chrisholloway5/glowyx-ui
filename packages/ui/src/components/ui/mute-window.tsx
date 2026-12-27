@@ -3,6 +3,7 @@
 import { cn } from "cn";
 import { BellOffIcon } from "lucide-react";
 import {
+  type FocusEvent,
   type FormEvent,
   type ForwardedRef,
   forwardRef,
@@ -425,6 +426,14 @@ export const MuteStrip = forwardRef<HTMLElement, MuteStripProps>(function MuteSt
 
   const { announce, region } = useAnnounce({ delay: 100 });
   const said = useRef<number | null>(null);
+  // Where the focus goes when the strip goes from under it.
+  const held = useRef(false);
+  const after = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    if (!ended || !held.current) return;
+    held.current = false;
+    after.current?.focus();
+  }, [ended]);
   useEffect(() => {
     if (!soon || said.current === end) return;
     said.current = end;
@@ -449,6 +458,12 @@ export const MuteStrip = forwardRef<HTMLElement, MuteStripProps>(function MuteSt
     ),
     {
       ...props,
+      onFocus: () => {
+        held.current = true;
+      },
+      onBlur: (event: FocusEvent) => {
+        if (event.relatedTarget) held.current = false;
+      },
       children: (
         <>
           <BellOffIcon data-slot="mute-strip-icon" aria-hidden="true" className="size-4 shrink-0" />
@@ -501,6 +516,7 @@ export const MuteStrip = forwardRef<HTMLElement, MuteStripProps>(function MuteSt
   return (
     <>
       {region}
+      <span ref={after} tabIndex={-1} data-slot="mute-strip-after" className="sr-only" />
       {!ended && strip}
     </>
   );

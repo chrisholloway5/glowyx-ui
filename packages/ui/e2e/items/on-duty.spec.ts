@@ -15,7 +15,9 @@ test("fits a phone, and the question before standing in can be left", {
   expect(wide).toBeLessThanOrEqual(0);
   const button = page.getByRole("button", { name: /^Stand in for / });
   await button.press("Enter");
-  await expect(page.getByRole("alertdialog")).toBeVisible();
+  const dialog = page.getByRole("alertdialog");
+  await expect(dialog.locator(":focus")).toHaveCount(1);
   await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
   await expect(button).toBeFocused();
 });

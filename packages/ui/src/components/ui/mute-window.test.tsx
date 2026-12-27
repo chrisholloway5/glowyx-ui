@@ -100,4 +100,11 @@ describe("MuteWindow", () => {
     await passTime(600_000, 1000);
     expect(container.querySelector("[data-slot=mute-strip]")).toBeNull();
   });
+
+  it("keeps the focus in the page when the time is up", async () => {
+    render(<MuteStrip from={start} to={start + 60_000} onEnd={() => {}} />);
+    await act(async () => screen.getByRole("button", { name: "End" }).focus());
+    await passTime(61_000, 1000);
+    expect(document.activeElement).toHaveAttribute("data-slot", "mute-strip-after");
+  });
 });

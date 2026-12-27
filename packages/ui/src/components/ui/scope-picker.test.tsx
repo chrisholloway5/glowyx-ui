@@ -148,4 +148,18 @@ describe("ScopePicker", () => {
     await userEvent.click(screen.getByRole("button", { name: "Show the units below Sales" }));
     await waitFor(() => expect(screen.getByRole("checkbox", { name: "Faro" })).toBeInTheDocument());
   });
+
+  it("keeps the focus on the unit while it is fetched again", async () => {
+    const loadChildren = vi
+      .fn()
+      .mockRejectedValueOnce(new Error())
+      .mockReturnValue(new Promise(() => {}));
+    render(
+      view({ nodes: [{ id: "s", name: "Sales" }], getChildren: () => undefined, loadChildren }),
+    );
+    const expand = screen.getByRole("button", { name: "Show the units below Sales" });
+    await userEvent.click(expand);
+    await userEvent.click(await screen.findByRole("button", { name: "Load again" }));
+    expect(expand).toHaveFocus();
+  });
 });

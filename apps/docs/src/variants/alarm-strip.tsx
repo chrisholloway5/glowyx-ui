@@ -7,7 +7,7 @@ export default function AlarmStripVariant({ size }: CombinationOf<typeof entry>)
     <AlarmStrip
       size={size}
       sticky={false}
-      className="w-80"
+      className="w-full max-w-72"
       alarms={[{ id: "1", title: "Pump 3 stopped", severity: "critical", since: 0 }]}
       timeZone="UTC"
     />

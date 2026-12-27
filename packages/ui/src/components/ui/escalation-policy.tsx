@@ -4,6 +4,7 @@ import { cn } from "cn";
 import { TriangleAlertIcon } from "lucide-react";
 import { type ForwardedRef, forwardRef, type ReactNode, useEffect, useRef, useState } from "react";
 import { useAsyncAction } from "../../hooks/use-async-action.js";
+import { useFocusHandover } from "../../hooks/use-focus-handover.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { useNow } from "../../hooks/use-now.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
@@ -186,6 +187,11 @@ export const EscalationPolicy = forwardRef<HTMLElement, EscalationPolicyProps>(
       await onTest?.(step);
     });
 
+    useFocusHandover(
+      root,
+      steps,
+      () => root.current?.querySelector<HTMLElement>("[data-first], [data-add]") ?? root.current,
+    );
     // Where the focus goes after the next draw.
     const wanted = useRef<string | null>(null);
     const last = useRef<HTMLElement | null>(null);
@@ -244,6 +250,7 @@ export const EscalationPolicy = forwardRef<HTMLElement, EscalationPolicyProps>(
       "escalation-policy",
       cn("wrap-anywhere flex w-full min-w-0 flex-col text-foreground", sizes[size], className),
       {
+        tabIndex: -1,
         ...props,
         onFocus: (event) => {
           last.current = event.target as HTMLElement;

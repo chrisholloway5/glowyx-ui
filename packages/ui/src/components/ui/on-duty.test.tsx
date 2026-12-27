@@ -1,5 +1,6 @@
-import { act, render, screen } from "@testing-library/react";
-import { createRef } from "react";
+import { act, render, screen, waitFor } from "@testing-library/react";
+import { userEvent } from "@testing-library/user-event";
+import { createRef, useState } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -22,6 +23,11 @@ const view = (props: Partial<OnDutyOwnProps>) => (
   />
 );
 const sentence = () => document.querySelector("[data-slot=on-duty-sentence]")?.textContent ?? "";
+
+function Taken() {
+  const [self, setSelf] = useState("x");
+  return view({ self, onStandIn: () => setSelf("a") });
+}
 
 describe("OnDuty", () => {
   beforeEach(() => void vi.useFakeTimers({ now: new Date("2026-05-04T12:00:00Z") }));
@@ -77,5 +83,14 @@ describe("OnDuty", () => {
     expect(screen.queryByRole("link")).toBeNull();
     rerender(view({ updatedAt: "2026-05-04T11:56:00Z" }));
     expect(screen.getByText("No news for 4 min")).toBeInTheDocument();
+  });
+
+  it("keeps the focus when standing in takes the button away", async () => {
+    vi.useRealTimers();
+    const user = userEvent.setup();
+    const { container } = render(<Taken />);
+    await user.click(screen.getByRole("button", { name: /^Stand in for/ }));
+    await user.click(screen.getByRole("button", { name: /^Stand in for Ana/ }));
+    await waitFor(() => expect(container.firstElementChild).toHaveFocus());
   });
 });

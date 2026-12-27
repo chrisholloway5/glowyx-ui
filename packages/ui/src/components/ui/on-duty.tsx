@@ -2,7 +2,8 @@
 
 import { cn } from "cn";
 import { PhoneIcon, SendIcon, TriangleAlertIcon } from "lucide-react";
-import { type ForwardedRef, forwardRef, useEffect, useState } from "react";
+import { forwardRef, useEffect, useRef, useState } from "react";
+import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { useNow } from "../../hooks/use-now.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { initialsOf } from "../../lib/avatar-initials.js";
@@ -126,6 +127,18 @@ export const OnDuty = forwardRef<HTMLElement, OnDutyProps>(function OnDuty(
 ) {
   const say = { ...defaults, ...labels };
   const clock = useNow({ every: "minute", now });
+  // Standing in can take the button away, and the dialog then has nowhere to give the focus back.
+  const root = useRef<HTMLElement>(null);
+  const merged = useMergedRefs(root, ref);
+  const asked = useRef(false);
+  useEffect(() => {
+    const element = root.current;
+    if (!asked.current || !element || element.querySelector("[data-stand-in]")) return;
+    const { activeElement, body } = element.ownerDocument;
+    if (activeElement !== body) return;
+    asked.current = false;
+    element.focus();
+  });
   // The reader's zone is only known in the browser.
   const [here, setHere] = useState<string | null>(null);
   useEffect(() => setHere(Intl.DateTimeFormat().resolvedOptions().timeZone), []);
@@ -171,6 +184,7 @@ export const OnDuty = forwardRef<HTMLElement, OnDutyProps>(function OnDuty(
       className,
     ),
     {
+      tabIndex: -1,
       ...props,
       children: (
         <>
@@ -258,9 +272,17 @@ export const OnDuty = forwardRef<HTMLElement, OnDutyProps>(function OnDuty(
                 <ConfirmDialog
                   title={say.standInTitle(person.name)}
                   action={say.standIn(person.name)}
+                  onOpenChange={() => {
+                    asked.current = true;
+                  }}
                   onConfirm={onStandIn}
                 >
-                  <Button variant="outline" size="sm">
+                  <Button
+                    data-stand-in=""
+                    variant="outline"
+                    size="sm"
+                    className="h-auto min-h-8 max-w-full whitespace-normal py-1 text-start"
+                  >
                     {say.standIn(person.name)}
                   </Button>
                 </ConfirmDialog>
@@ -270,7 +292,7 @@ export const OnDuty = forwardRef<HTMLElement, OnDutyProps>(function OnDuty(
         </>
       ),
     },
-    ref as ForwardedRef<HTMLElement>,
+    merged,
     {
       "data-size": size,
       "data-variant": variant,

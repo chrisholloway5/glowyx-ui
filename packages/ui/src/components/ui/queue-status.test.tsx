@@ -89,4 +89,12 @@ describe("QueueStatus", () => {
     render(view([queue("a")], { updatedAt: "2026-05-04T09:56:00Z" }));
     expect(screen.getByText("No news for 4 min")).toBeInTheDocument();
   });
+
+  it("goes to the first row when the one with the focus goes", async () => {
+    const props = { onQueueClick: () => {} };
+    const { rerender } = render(view([queue("a"), queue("b")], props));
+    screen.getAllByRole("button")[1]?.focus();
+    rerender(view([queue("a")], props));
+    expect(screen.getByRole("button")).toHaveFocus();
+  });
 });

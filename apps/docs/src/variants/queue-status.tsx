@@ -7,7 +7,7 @@ export default function QueueStatusVariant({ size, layout }: CombinationOf<typeo
     <QueueStatus
       size={size}
       layout={layout}
-      className="w-80"
+      className="w-full max-w-72"
       queues={[{ id: "1", label: "Billing", waiting: 3, agents: { free: 1, busy: 4, away: 0 } }]}
     />
   );

@@ -22,5 +22,5 @@ test("is chosen with the keyboard in its popover, which fits a phone", {
   await expect(page.getByRole("menuitem", { name: "Only this one" })).toBeVisible();
   await page.keyboard.press("Escape");
   await page.keyboard.press("Escape");
-  await expect(page.getByRole("button", { name: /research unit/ })).toBeFocused();
+  await expect(page.locator("[data-slot=popover-trigger]")).toBeFocused();
 });

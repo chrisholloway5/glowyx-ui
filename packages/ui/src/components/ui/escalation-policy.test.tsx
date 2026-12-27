@@ -92,4 +92,12 @@ describe("EscalationPolicy", () => {
     expect(screen.getByText("Ben answered")).toBeInTheDocument();
     vi.useRealTimers();
   });
+
+  it("keeps the focus inside when a target is taken out", async () => {
+    const user = userEvent.setup();
+    render(<Held />);
+    await user.click(screen.getByRole("button", { name: "Edit step 2" }));
+    await user.click(screen.getByRole("button", { name: "Take out Ben" }));
+    expect(screen.getByRole("spinbutton")).toHaveFocus();
+  });
 });

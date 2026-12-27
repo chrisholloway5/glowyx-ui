@@ -146,7 +146,7 @@ const defaults: ScopePickerLabels = {
   all: "This and all below",
   takeOut: "Take out",
   loading: "Loading",
-  retry: "Couldn’t load the units. Try again",
+  retry: "Load again",
 };
 
 const empty: Scope = { include: [], except: [] };
@@ -255,7 +255,7 @@ function Unit({ tree, node, above }: { tree: Tree; node: unknown; above: readonl
             />
           </Button>
         ) : (
-          <span data-slot="scope-picker-gap" aria-hidden="true" className="size-6 shrink-0" />
+          <span data-slot="scope-picker-gap" aria-hidden="true" className="size-6" />
         )}
         <label
           data-slot="scope-picker-choice"
@@ -304,7 +304,15 @@ function Unit({ tree, node, above }: { tree: Tree; node: unknown; above: readonl
         </span>
       )}
       {open && state === "failed" && (
-        <Button variant="ghost" size="sm" className="self-start" onClick={load}>
+        <Button
+          variant="ghost"
+          size="sm"
+          className="self-start"
+          onClick={(event) => {
+            event.currentTarget.parentElement?.querySelector("button")?.focus();
+            load();
+          }}
+        >
           {say.retry}
         </Button>
       )}

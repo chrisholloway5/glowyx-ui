@@ -80,7 +80,7 @@ const rows1: PropDocs<ScopePickerLabels> = {
   loading: { type: "string", default: "Loading", description: "While units are fetched." },
   retry: {
     type: "string",
-    default: "Couldn’t load the units. Try again",
+    default: "Load again",
     description: "After that failed.",
   },
 };

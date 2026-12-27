@@ -162,7 +162,7 @@ export default {
     {
       id: "data",
       title: "What your app does",
-      text: "Your server keeps the window and holds the notifications back. Overlapping windows are yours to decide. A window that is given from now counts from the press on Mute.",
+      text: "Your server keeps the window and holds the notifications back. Overlapping windows are yours to decide. A window that is given from now counts from the press on Mute. When your app takes the strip away after End, move the focus to something sensible, such as the button that mutes.",
     },
   ],
   props: [

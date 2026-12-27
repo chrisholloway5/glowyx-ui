@@ -8,7 +8,9 @@ import {
   ClockIcon,
   UserXIcon,
 } from "lucide-react";
-import { type ForwardedRef, forwardRef, useState } from "react";
+import { forwardRef, useRef, useState } from "react";
+import { useFocusHandover } from "../../hooks/use-focus-handover.js";
+import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { useNow } from "../../hooks/use-now.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 
@@ -145,6 +147,13 @@ export const QueueStatus = forwardRef<HTMLElement, QueueStatusProps>(function Qu
 ) {
   const say = { ...defaults, ...labels };
   const count = new Intl.NumberFormat(locale);
+  const root = useRef<HTMLElement>(null);
+  const merged = useMergedRefs(root, ref);
+  useFocusHandover(
+    root,
+    queues.map(({ id }) => id).join(),
+    () => root.current?.querySelector<HTMLElement>("a, button") ?? root.current,
+  );
   // One clock for all the rows.
   const clock = useNow({ every: "second", now });
   const [kept, setKept] = useState<{ order: readonly string[]; at: number }>({ order: [], at: 0 });
@@ -175,6 +184,7 @@ export const QueueStatus = forwardRef<HTMLElement, QueueStatusProps>(function Qu
     "queue-status",
     cn("wrap-anywhere flex w-full min-w-0 flex-col gap-2 text-foreground", className),
     {
+      tabIndex: -1,
       ...props,
       onPointerEnter: () => setBusy((last) => ({ ...last, pointer: true })),
       onPointerLeave: () => setBusy((last) => ({ ...last, pointer: false })),
@@ -271,7 +281,7 @@ export const QueueStatus = forwardRef<HTMLElement, QueueStatusProps>(function Qu
         </>
       ),
     },
-    ref as ForwardedRef<HTMLElement>,
+    merged,
     { "data-size": size, "data-layout": layout },
   );
 });
