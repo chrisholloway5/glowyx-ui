@@ -1,0 +1,246 @@
+@import "tailwindcss";
+@import "glowyx-ui/theme-only.css";
+@import "./glowyx-ui.css";
+@import "./look.css";
+
+/* `dark:` follows the choice on the page and not only the device. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  /* The slab of the headings, for what is written like a sign. */
+  --font-sign: var(--font-heading);
+  /* The blue edge of white enamel: the sign above the door, rules, and the words on signs. */
+  --color-enamel: var(--enamel);
+  --color-on-enamel: var(--on-enamel);
+}
+
+:root {
+  --enamel: #27466e;
+  --on-enamel: #fbf8f1;
+  /* The slip from the till is paper by day and by night. */
+  --slip: #fbf8f1;
+  --on-slip: #2b2a28;
+}
+
+.dark {
+  --enamel: #a9c4e6;
+  --on-enamel: #14263e;
+  --slip: #e9e4d8;
+}
+
+/*
+ * How high the sign above the door is, with both of its rows. It stands here, and not only in the script that measures
+ * it, so that an address with a place in it, such as /terms/#withdrawal, opens below the sign. Always the whole height:
+ * whoever goes back up brings the second row. Without scripts the sign doesn't stay, and nothing is to be kept clear.
+ */
+@media (scripting: enabled) {
+  html {
+    --sign: 7.5625rem;
+  }
+  @media (width < 48rem) {
+    html {
+      --sign: 7.3125rem;
+    }
+    /* The front page has its search below, in large. */
+    html:has(.site-header[data-front]) {
+      --sign: 3.8125rem;
+    }
+  }
+  /* The till has no sign that stays. */
+  html:not(:has(.site-header)) {
+    --sign: 0rem;
+  }
+  /* With each letter the browser brings the cursor into view. One in the sign itself would count as covered by it. */
+  html:not(:has(.site-header :is(input, textarea):focus)) {
+    /* biome-ignore lint/complexity/noImportantStyles: over the style attribute, where the script adds its own measure to this one */
+    scroll-padding-top: calc(var(--sign) + 0.5rem) !important;
+  }
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+/* A word that is wider than a phone breaks, and with a hyphen where the browser knows how. */
+h1,
+h2,
+h3,
+h4,
+.font-sign {
+  overflow-wrap: anywhere;
+}
+@supports (hyphenate-limit-chars: 12) {
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-sign {
+    hyphens: auto;
+    hyphenate-limit-chars: 12 4 4;
+  }
+}
+
+/*
+ * A painted wall. Its two colours stand in content/shop.ts, and all that is on it follows: the quiet words, the lines,
+ * the boards, and the name of the department, which is painted on it in its own colour, only deeper.
+ */
+.wall {
+  --wall: var(--wall-day);
+  --wall-paint: color-mix(in oklab, var(--wall) 42%, #17120a);
+  --glowyx-section-ground: var(--wall);
+  --muted-foreground: color-mix(in oklab, var(--wall) 26%, #17120a);
+  --border: color-mix(in oklab, var(--wall) 72%, #17120a);
+  --input: var(--border);
+  --glowyx-goods-shelf-board: #c08f56;
+  overflow-x: clip;
+  background: var(--wall);
+  color: #211b12;
+}
+.dark .wall {
+  --wall: var(--wall-night);
+  --wall-paint: color-mix(in oklab, var(--wall) 46%, #fff6e4);
+  --muted-foreground: color-mix(in oklab, var(--wall) 24%, #fff6e4);
+  --border: color-mix(in oklab, var(--wall) 74%, #fff6e4);
+  --glowyx-goods-shelf-board: #7d5a33;
+  color: #fbf4e6;
+}
+/* On paint a link has the colour of the words around it, for the orange is too near to some of the walls. */
+.wall :is([data-slot="link"], [data-slot="section-eyebrow"]) {
+  color: inherit;
+}
+.wall [data-slot="link"] {
+  text-decoration-line: underline;
+}
+/* The filters hang on it as a sheet of paper, before the boards. */
+.wall [data-slot="product-filters"] > [role="group"] {
+  z-index: 1;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.25rem;
+  background: var(--card);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
+}
+/* What is made of paper on it keeps its own quiet words and lines. */
+.wall .bg-card,
+.wall [data-slot="product-filters"] > [role="group"],
+.wall [data-slot="goods-shelf-tag"] {
+  --muted-foreground: #5c564c;
+  --border: #ddd5c4;
+  --input: #8f8778;
+  --background: #fffdf8;
+  --card: #fbf8f1;
+  --card-foreground: #2b2a28;
+  --foreground: #2b2a28;
+  color: #2b2a28;
+  color-scheme: light;
+}
+/* What can be ticked on it has the colours of the day, also at night. */
+.wall [data-slot="product-filters"] > [role="group"] {
+  --primary: var(--glowyx-light-primary);
+  --primary-foreground: var(--glowyx-light-primary-foreground);
+  --ring: var(--glowyx-light-ring);
+}
+
+/* Where a browser can: the paint of the wall itself, only darker, or lighter by night. */
+@supports (color: oklch(from red l c h)) {
+  .wall {
+    --wall-paint: oklch(from var(--wall) 0.47 calc(c * 1.5) h);
+  }
+  .dark .wall {
+    --wall-paint: oklch(from var(--wall) 0.68 calc(c * 1.5) h);
+  }
+}
+/* A section on a wall is painted like the wall, and its boards run on to both ends of it. */
+.wall [data-slot="section"] {
+  --glowyx-section-ground: var(--wall);
+}
+.wall [data-slot="goods-shelf"] {
+  overflow-x: visible;
+}
+/* Where two walls stand beside each other, one board runs along both: what stands on it is let down to the ground. */
+.walls-row .wall,
+.walls-row [data-slot="section"],
+.walls-row [data-slot="section"] > * {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+.walls-row [data-slot="goods-shelf"] {
+  margin-top: auto;
+}
+
+/* The torn edge of the slip. */
+.slip-edge {
+  --tooth: 0.5rem;
+  mask:
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--tooth)
+    calc(var(--tooth) / 2) repeat-x,
+    linear-gradient(#000 0 0) 0 calc(var(--tooth) / 2) / 100% 100% no-repeat;
+}
+
+@media print {
+  .wall,
+  .dark .wall {
+    background: none;
+    color: black;
+  }
+  /* What can only be pressed. */
+  [data-slot="site-footer-nav"],
+  [data-slot="drawer-trigger"],
+  [data-slot="product-filters"] [data-slot="select-trigger"],
+  [data-slot="image-gallery-thumbnails"],
+  [data-slot="lightbox-trigger"],
+  [data-slot="buy-box-quantity"],
+  [data-slot="buy-box-action-row"] {
+    display: none;
+  }
+}
+
+/* What is still to be filled in on the pages of the law. */
+.gap {
+  border-radius: 2px;
+  background: color-mix(in oklch, var(--warning) 22%, transparent);
+  color: inherit;
+  padding-inline: 0.2em;
+}
+
+/* The header hangs on an enamelled rail, also once its second row has slid away. */
+.site-header > div {
+  border-color: var(--enamel);
+  background: var(--card);
+}
+.site-header > div:last-child {
+  border-bottom-width: 4px;
+}
+.site-header[data-away] > div:first-child {
+  box-shadow: 0 3px 0 var(--enamel);
+}
+/* The front page has the search in large. */
+.site-header[data-front] search {
+  display: none;
+}
+/* The till has a head of its own, with the same sign and the same rail. */
+[data-slot="checkout-header"] {
+  border-bottom: 4px solid var(--enamel);
+  background: var(--card);
+}
+[data-slot="checkout-shop"] {
+  font: 700 1.5rem / 2rem var(--font-heading);
+}
+[data-slot="checkout-shop"] a {
+  color: var(--enamel);
+}
+
+/* The line above the header is of the same enamel. */
+.site-line {
+  background: #27466e;
+  color: #fbf8f1;
+}
+.site-footer {
+  border-top: 4px solid var(--enamel);
+  background: var(--card);
+}
