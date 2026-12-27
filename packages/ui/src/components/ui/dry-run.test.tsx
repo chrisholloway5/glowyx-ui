@@ -1,9 +1,120 @@
-import { describe, it } from "vitest";
+import { fireEvent, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { createRef } from "react";
+import { renderToString } from "react-dom/server";
+import { describe, expect, it, vi } from "vitest";
+import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { DryRun, type DryRunOwnProps, type DryRunPlan } from "./dry-run.js";
+
+const plan = (counts: Partial<DryRunPlan["counts"]>, n = 3): DryRunPlan => ({
+  counts: { add: 0, change: 0, remove: 0, skip: 0, ...counts },
+  items: Array.from({ length: n }, (_, i) => ({
+    id: String(i),
+    kind: i % 2 ? "add" : "remove",
+    title: `Record ${i}`,
+  })),
+});
+
+const view = (props: Partial<DryRunOwnProps>) => (
+  <DryRun
+    plan={plan({ add: 1, remove: 2 })}
+    runLabel="Run it"
+    locale="en-US"
+    onRun={() => {}}
+    {...props}
+  />
+);
 
 describe("DryRun", () => {
-  it.todo("draws under 60 rows for 10,000 records");
-  it.todo("opens the guard at the limit and not one below");
-  it.todo("cannot run an outdated plan");
-  it.todo("keeps the chosen filter when more rows come");
-  it.todo("empties the guard with a new plan");
+  it("merges className last and forwards ref", () => {
+    const ref = createRef<never>();
+    const { container } = render(
+      <DryRun ref={ref} className="opacity-50" plan={null} runLabel="Run" onRun={() => {}} />,
+    );
+    expect(ref.current).toBe(container.firstElementChild);
+    expect(container.firstElementChild).toHaveClass("opacity-50");
+  });
+
+  it("renders on a server, and says that nothing has changed in every state", () => {
+    for (const status of ["planning", "ready", "outdated", "error"] as const) {
+      expect(renderToString(view({ status }))).toContain("Nothing has been changed yet");
+    }
+  });
+
+  it("has no axe violations", async () => {
+    render(view({ stopAt: { remove: 1 } }));
+    await expectNoA11yViolations(document.body);
+  });
+
+  it("draws under 60 rows for 10,000 records", () => {
+    const { container } = render(view({ plan: plan({ add: 5000, remove: 5000 }, 10_000) }));
+    const rows = container.querySelectorAll("[data-slot=item]").length;
+    expect(rows).toBeGreaterThan(0);
+    expect(rows).toBeLessThan(60);
+  });
+
+  it("opens the guard at the limit and not one below", () => {
+    const { rerender } = render(view({ stopAt: { remove: 3 } }));
+    expect(screen.queryByRole("textbox")).toBeNull();
+    rerender(view({ plan: plan({ remove: 3 }), stopAt: { remove: 3 } }));
+    expect(screen.getByRole("textbox", { name: "Type 3 to go on" })).toBeInTheDocument();
+  });
+
+  it("holds for more than expected and for the share", () => {
+    const { rerender } = render(view({ expected: 3 }));
+    expect(screen.queryByRole("textbox")).toBeNull();
+    rerender(view({ expected: 2 }));
+    expect(screen.getByRole("textbox")).toBeInTheDocument();
+    rerender(view({ total: 4, stopAt: { share: 0.75 } }));
+    expect(screen.getByRole("textbox")).toBeInTheDocument();
+  });
+
+  it("runs only with the number, written with or without separators", async () => {
+    const onRun = vi.fn();
+    const user = userEvent.setup();
+    render(view({ plan: plan({ remove: 1200 }), stopAt: { remove: 10 }, onRun }));
+    await user.click(screen.getByRole("button", { name: "Run it" }));
+    expect(onRun).not.toHaveBeenCalled();
+    expect(screen.getByRole("alert")).toHaveTextContent("Type 1,200 in the field to go on");
+    expect(screen.getByRole("textbox")).toHaveFocus();
+    await user.type(screen.getByRole("textbox"), "1200");
+    await user.click(screen.getByRole("button", { name: "Run it" }));
+    expect(onRun).toHaveBeenCalledTimes(1);
+  });
+
+  it("shows a refusal", async () => {
+    render(view({ onRun: () => Promise.reject(new Error("Not allowed here.")) }));
+    fireEvent.click(screen.getByRole("button", { name: "Run it" }));
+    expect(await screen.findByText("Not allowed here.")).toBeInTheDocument();
+  });
+
+  it("cannot run an outdated plan", () => {
+    render(view({ status: "outdated", onPlanAgain: () => {} }));
+    expect(screen.queryByRole("button", { name: "Run it" })).toBeNull();
+    expect(screen.getByRole("button", { name: "Work it out again" })).toBeInTheDocument();
+  });
+
+  it("keeps the chosen filter when more rows come", async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(view({}));
+    await user.click(screen.getByRole("radio", { name: "Add 1" }));
+    expect(screen.getAllByRole("listitem")).toHaveLength(1);
+    rerender(view({ plan: plan({ add: 1, remove: 2 }, 5) }));
+    expect(screen.getByRole("radio", { name: "Add 1" })).toBeChecked();
+    expect(screen.getAllByRole("listitem")).toHaveLength(2);
+  });
+
+  it("empties the guard with a new plan", async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(view({ stopAt: { remove: 1 } }));
+    await user.type(screen.getByRole("textbox"), "2");
+    rerender(view({ plan: plan({ remove: 4 }), stopAt: { remove: 1 } }));
+    expect(screen.getByRole("textbox")).toHaveValue("");
+  });
+
+  it("has no button when there is nothing to do", () => {
+    render(view({ plan: plan({}, 0) }));
+    expect(screen.getByText("Nothing to do: no record would change")).toBeInTheDocument();
+    expect(screen.queryByRole("button")).toBeNull();
+  });
 });
