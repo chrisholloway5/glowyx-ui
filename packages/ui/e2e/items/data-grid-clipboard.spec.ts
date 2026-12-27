@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import { test as withClipboard } from "../clipboard.js";
 import { fixture } from "../support.js";
 
 const open = fixture("../items/data-grid-clipboard.fixture");
@@ -15,7 +16,7 @@ const middle = async (page: Page, name: string, row: number, column: string) => 
   return [box.x + box.width / 2, box.y + box.height / 2] as const;
 };
 
-test(
+withClipboard(
   "copies to another program and back with the browser's own keys",
   everywhere,
   async ({ page }) => {
@@ -46,21 +47,25 @@ test(
   },
 );
 
-test("cuts a cell, and leaves a field in the sheet its own keys", everywhere, async ({ page }) => {
-  await open(page);
-  await cell(page, "Many", 1, "name").click();
-  await page.keyboard.press("ControlOrMeta+x");
-  await expect(last(page, "Many")).toHaveText("Cut 1 row by 1 column");
-  await expect(cell(page, "Many", 1, "name")).toHaveText("");
-  await cell(page, "Many", 2, "name").dblclick();
-  const field = page.locator("[data-slot=data-grid-editor]");
-  await field.press("End");
-  await page.keyboard.press("ControlOrMeta+v");
-  await expect(field).toHaveValue("Shelf 2Shelf 1");
-  await page.keyboard.press("Enter");
-  await expect(cell(page, "Many", 2, "name")).toHaveText("Shelf 2Shelf 1");
-  await expect(last(page, "Many")).toHaveText("Cut 1 row by 1 column");
-});
+withClipboard(
+  "cuts a cell, and leaves a field in the sheet its own keys",
+  everywhere,
+  async ({ page }) => {
+    await open(page);
+    await cell(page, "Many", 1, "name").click();
+    await page.keyboard.press("ControlOrMeta+x");
+    await expect(last(page, "Many")).toHaveText("Cut 1 row by 1 column");
+    await expect(cell(page, "Many", 1, "name")).toHaveText("");
+    await cell(page, "Many", 2, "name").dblclick();
+    const field = page.locator("[data-slot=data-grid-editor]");
+    await field.press("End");
+    await page.keyboard.press("ControlOrMeta+v");
+    await expect(field).toHaveValue("Shelf 2Shelf 1");
+    await page.keyboard.press("Enter");
+    await expect(cell(page, "Many", 2, "name")).toHaveText("Shelf 2Shelf 1");
+    await expect(last(page, "Many")).toHaveText("Cut 1 row by 1 column");
+  },
+);
 
 test(
   "runs on when the corner is dragged, and draws no cell again but those",
@@ -96,7 +101,7 @@ test(
   },
 );
 
-test(
+withClipboard(
   "asks before a large paste, adds rows for it and is back in its cell",
   everywhere,
   async ({ page }) => {
@@ -130,27 +135,30 @@ test(
   },
 );
 
-test("pastes five thousand cells without holding up the page for long", async ({ page }) => {
-  await open(page);
-  await outside(page).fill(
-    Array.from({ length: 1700 }, (_, at) => `New ${at}\t${at}\t2027-01-01`).join("\n"),
-  );
-  await page.keyboard.press("ControlOrMeta+a");
-  await page.keyboard.press("ControlOrMeta+c");
-  await cell(page, "Many", 0, "name").click();
-  await page.keyboard.press("ControlOrMeta+v");
-  const yes = page.getByRole("dialog").getByRole("button", { name: "Paste", exact: true });
-  await expect(yes).toBeFocused();
-  const took = await page.evaluate(async () => {
-    const before = performance.now();
-    (document.activeElement as HTMLElement).click();
-    while (!document.querySelector("output")?.textContent?.startsWith("Pasted")) {
-      await new Promise((done) => requestAnimationFrame(done));
-    }
-    return performance.now() - before;
-  });
-  await expect(last(page, "Many")).toHaveText("Pasted 5,100 cells");
-  await expect(cell(page, "Many", 3, "name")).toHaveText("New 3");
-  test.info().annotations.push({ type: "ms", description: String(Math.round(took)) });
-  expect(took).toBeLessThan(2000);
-});
+withClipboard(
+  "pastes five thousand cells without holding up the page for long",
+  async ({ page }) => {
+    await open(page);
+    await outside(page).fill(
+      Array.from({ length: 1700 }, (_, at) => `New ${at}\t${at}\t2027-01-01`).join("\n"),
+    );
+    await page.keyboard.press("ControlOrMeta+a");
+    await page.keyboard.press("ControlOrMeta+c");
+    await cell(page, "Many", 0, "name").click();
+    await page.keyboard.press("ControlOrMeta+v");
+    const yes = page.getByRole("dialog").getByRole("button", { name: "Paste", exact: true });
+    await expect(yes).toBeFocused();
+    const took = await page.evaluate(async () => {
+      const before = performance.now();
+      (document.activeElement as HTMLElement).click();
+      while (!document.querySelector("output")?.textContent?.startsWith("Pasted")) {
+        await new Promise((done) => requestAnimationFrame(done));
+      }
+      return performance.now() - before;
+    });
+    await expect(last(page, "Many")).toHaveText("Pasted 5,100 cells");
+    await expect(cell(page, "Many", 3, "name")).toHaveText("New 3");
+    test.info().annotations.push({ type: "ms", description: String(Math.round(took)) });
+    expect(took).toBeLessThan(2000);
+  },
+);

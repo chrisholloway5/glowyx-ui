@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import { test as withClipboard } from "../clipboard.js";
 import { fixture } from "../support.js";
 
 const open = fixture("../items/selection-sums.fixture");
@@ -24,25 +25,29 @@ for (const width of [900, 320]) {
   });
 }
 
-test("copies the plain number to the clipboard", everywhere, async ({ page, browserName }) => {
-  await open(page);
-  await cell(page, "1:1").click();
-  await page.keyboard.press("Control+Space");
-  await expect(sum(page)).toHaveText("799,990,000");
-  if (browserName === "chromium") {
-    await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
-  }
-  await page.getByRole("button", { name: "Sum 799,990,000, copy" }).click();
-  await expect(page.locator("[data-kind=sum] [data-on]")).toBeVisible();
-  // Pasted as a person would: not every browser lets a page read the clipboard.
-  await page.evaluate(() => {
-    const field = document.createElement("input");
-    document.body.append(field);
-    field.focus();
-  });
-  await page.keyboard.press("ControlOrMeta+v");
-  await expect(page.locator("body > input")).toHaveValue("799990000");
-});
+withClipboard(
+  "copies the plain number to the clipboard",
+  everywhere,
+  async ({ page, browserName }) => {
+    await open(page);
+    await cell(page, "1:1").click();
+    await page.keyboard.press("Control+Space");
+    await expect(sum(page)).toHaveText("799,990,000");
+    if (browserName === "chromium") {
+      await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+    }
+    await page.getByRole("button", { name: "Sum 799,990,000, copy" }).click();
+    await expect(page.locator("[data-kind=sum] [data-on]")).toBeVisible();
+    // Pasted as a person would: not every browser lets a page read the clipboard.
+    await page.evaluate(() => {
+      const field = document.createElement("input");
+      document.body.append(field);
+      field.focus();
+    });
+    await page.keyboard.press("ControlOrMeta+v");
+    await expect(page.locator("body > input")).toHaveValue("799990000");
+  },
+);
 
 test("answers the keys while two hundred thousand cells are added up", async ({ page }) => {
   await open(page);
