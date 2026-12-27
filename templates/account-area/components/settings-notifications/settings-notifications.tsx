@@ -183,7 +183,8 @@ export function SettingsNotifications({
   }, [ids]);
 
   // What can't be turned off is on, also where the server leaves it out.
-  const always = Object.keys(locks).map((cell): Tick => ({ ...placeOf(cell), isOn: true }));
+  const always = locks.map(({ row, way }): Tick => ({ row, way, isOn: true }));
+  const reasons = Object.fromEntries(locks.map((lock) => [cellOf(lock), lock.reason]));
   const day = (moment: string) =>
     new Intl.DateTimeFormat(locale, { month: "long", day: "numeric", timeZone }).format(
       new Date(moment),
@@ -214,7 +215,7 @@ export function SettingsNotifications({
         <SettingsPanelBody>
           {bouncedSince && (
             <InlineMessage size="md" tone="warning" toneLabel={labels.warning}>
-              {labels.bounced(address, day(bouncedSince))}{" "}
+              <span suppressHydrationWarning>{labels.bounced(address, day(bouncedSince))}</span>{" "}
               <Link href={addressHref}>{labels.mendAddress}</Link>
             </InlineMessage>
           )}
@@ -226,7 +227,7 @@ export function SettingsNotifications({
             groups={groups}
             value={withTicks(known.on, always)}
             onValueChange={change}
-            locks={locks}
+            locks={reasons}
             pending={pending}
             errors={errors}
             toggleColumn

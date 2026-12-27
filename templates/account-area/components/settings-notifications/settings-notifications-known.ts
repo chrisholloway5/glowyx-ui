@@ -16,7 +16,8 @@ export interface Tick {
   isOn: boolean;
 }
 
-export const cellOf = ({ row, way }: Tick): PreferenceMatrixCell => `${row}:${way}`;
+export const cellOf = ({ row, way }: Pick<Tick, "row" | "way">): PreferenceMatrixCell =>
+  `${row}:${way}`;
 
 export const placeOf = (cell: string) => {
   const at = cell.lastIndexOf(":");
