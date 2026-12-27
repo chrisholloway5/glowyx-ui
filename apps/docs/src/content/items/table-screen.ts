@@ -60,7 +60,9 @@ export default {
     title={\`Change \${count} deliveries\`}
     records={rows.map(toRecord)}
     fields={fields}
-    onChange={(ids, changes) => post("/api/deliveries/edit", { target, changes })}
+    onChange={(ids, changes) =>
+      post("/api/deliveries/edit", { ids, versions: target.versions, changes })
+    }
     matching={"query" in target ? matchingOf(target) : undefined}
   />
 )}`,
