@@ -129,6 +129,7 @@ And these, which are there once:
 - [ ] For 1.1.0: a command that says whether a component you copied has been mended since, and shows what changed.
 - [ ] For 1.1.0: the whole catalogue as data, with the props, variables and examples of every component in one file, for editors and other tools.
 - [ ] For 1.1.0: one provider that gives all components their words, so that a language is set in a single place.
+- [ ] For 1.1.0: the English of the whole templates read through once more, as that of the docs has been.
 - [ ] For 1.2.0: themes from and into the common file format for design tokens.
 - [ ] For 1.2.0: the docs of a version as one file to take along.
 - [ ] For 1.3.0: pictures of every component before and after a change, so that we see when a look moves by mistake.
