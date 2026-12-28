@@ -4,6 +4,7 @@ import { changelogFeed } from "./changelog.ts";
 import { codeFiles } from "./code.ts";
 import { fontFiles } from "./fonts.ts";
 import { iconFiles } from "./icons.ts";
+import { noScriptFile } from "./no-script.ts";
 import { searchFiles } from "./search.ts";
 import { templateRows } from "./templates.ts";
 import { textFiles } from "./texts.ts";
@@ -20,4 +21,5 @@ export const assetWriters = {
   texts: textFiles,
   changelog: changelogFeed,
   words: wordFile,
+  noScript: noScriptFile,
 } as const satisfies Readonly<Record<string, AssetWriter>>;

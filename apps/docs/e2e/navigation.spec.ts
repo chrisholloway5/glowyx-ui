@@ -82,6 +82,8 @@ test("the sidebar opens the group you are in and marks the page", async ({ page 
 });
 
 test("a link fetches nothing before it is followed, and then its page alone", async ({ page }) => {
+  // The page itself fetches the data that it wakes up with (scripts/docs/data-once.ts).
+  const own = "200 /docs/components/dialog/index.txt";
   const fetched: string[] = [];
   page.on("response", (response) => {
     const { pathname } = new URL(response.url());
@@ -92,12 +94,53 @@ test("a link fetches nothing before it is followed, and then its page alone", as
   await drawer.hover();
   await drawer.focus();
   await page.waitForLoadState("networkidle");
-  expect(fetched).toEqual([]);
+  expect(fetched).toEqual([own]);
 
   await drawer.click();
   await expect(heading(page)).toHaveText("Drawer");
   // The build removes the files for anything else (scripts/docs/remove-segments.ts).
-  expect(fetched).toEqual(["200 /docs/components/drawer/index.txt"]);
+  expect(fetched).toEqual([own, "200 /docs/components/drawer/index.txt"]);
+});
+
+test("a page holds its words and fetches its data once, also when somebody comes back to it", async ({
+  page,
+  request,
+}) => {
+  const path = "/docs/components/dialog/";
+  const html = await (await request.get(path)).text();
+  expect(html).not.toContain("__next_f.push");
+  expect(html).toContain('<h1 class="');
+
+  let loads = 0;
+  const wrong: string[] = [];
+  page.on("load", () => loads++);
+  page.on("pageerror", (error) => wrong.push(error.message));
+  page.on("console", (message) => message.type() === "error" && wrong.push(message.text()));
+  await page.goto(path);
+  await sidebarOf(page).getByRole("link", { name: "Drawer", exact: true }).click();
+  await expect(heading(page)).toHaveText("Drawer");
+  await page.goBack();
+  await expect(heading(page)).toHaveText("Dialog");
+  await page.goForward();
+  await expect(heading(page)).toHaveText("Drawer");
+  // None of these loaded a whole page, and nothing was drawn anew because two copies differ.
+  expect(loads).toBe(1);
+
+  await page.reload();
+  await group(page, "Charts").click();
+  await expect(group(page, "Charts")).toHaveAttribute("aria-expanded", "true");
+  await page.goBack();
+  await expect(heading(page)).toHaveText("Dialog");
+  expect(wrong).toEqual([]);
+});
+
+test("a page without its data stays to read, and its links work", async ({ page }) => {
+  await page.route("**/docs/components/dialog/index.txt?*", (route) => route.abort());
+  await page.goto("/docs/components/dialog/");
+  await expect(heading(page)).toHaveText("Dialog");
+  await sidebarOf(page).getByRole("link", { name: "Drawer", exact: true }).click();
+  await expect(heading(page)).toHaveText("Drawer");
+  await expect(group(page, "Overlays")).toHaveAttribute("aria-expanded", "true");
 });
 
 test("Tab goes through the whole sidebar without leaving the window or moving the page", async ({

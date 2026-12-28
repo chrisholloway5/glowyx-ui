@@ -6,6 +6,9 @@ import { classesOf } from "../../../../scripts/docs/looks.ts";
 import { codeFile } from "./code/code-file";
 import { CodeFiles } from "./code/code-files";
 import { CopyButton } from "./copy-button";
+import { FontTester } from "./fonts/font-tester";
+import { UseFonts } from "./fonts/pairing-card";
+import { StyleSwitch } from "./icons/look-settings";
 import { InstallCommand } from "./install-command";
 import type * as LooksFile from "./looks";
 import { Menu } from "./menu";
@@ -65,6 +68,19 @@ function Frame() {
       />
       <CodeFiles files={[{ file, title: "lib/one.ts", source: "https://example.com", lines: 2 }]} />
       <CopyButton code="one" label="Copy one" />
+      <FontTester
+        id="font-lora"
+        title="Lora"
+        stack="Lora, serif"
+        variable="--font-serif"
+        axesFamily="Lora Axes"
+        weights={[400, 700]}
+        italicKb={20}
+        axes={[]}
+        own={{ text: "One" }}
+      />
+      <UseFonts id="font-lora" title="Lora" />
+      <StyleSwitch value="outline" onValueChange={() => {}} arts={undefined} />
       <UseTheme id="theme-forest" title="Forest" />
       <Panel
         title="Button"

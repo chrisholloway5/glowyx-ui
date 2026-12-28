@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef, type FormEvent } from "react";
 import { renderToString } from "react-dom/server";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { Button } from "./button.js";
 import { askReason, ChangeReasonDialog } from "./change-reason.js";
@@ -122,6 +122,12 @@ describe("ChangeReasonDialog", () => {
   });
 
   it("sends nothing more while it fades", async () => {
+    // It stays in the page, as in the middle of its animation.
+    const running = { finished: new Promise(() => {}), playState: "running" };
+    HTMLElement.prototype.getAnimations = () => [running as unknown as Animation];
+    onTestFinished(() => {
+      delete (HTMLElement.prototype as Partial<HTMLElement>).getAnimations;
+    });
     const onConfirm = vi.fn();
     render(scene({ defaultOpen: true, reasons: undefined, onConfirm }));
     await userEvent.type(words(), "A typo");

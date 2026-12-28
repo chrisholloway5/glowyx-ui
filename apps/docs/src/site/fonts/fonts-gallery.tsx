@@ -27,6 +27,7 @@ import { chipClass } from "../chosen";
 import { findPieces, type NameRow } from "../find-pieces";
 import { focusFilter, type Press } from "../focus-on-navigate";
 import { useListQuery } from "../list-query";
+import { wear } from "../looks";
 import { PartLink, TextLink } from "../prose";
 import { loadRows } from "../search/rows";
 import { lettersIn } from "./fit";
@@ -267,7 +268,7 @@ export function FontsGallery({ classes, scripts, parts, children }: FontsGallery
             className="max-sm:-mx-(--gutter) max-sm:w-[calc(100%+2*var(--gutter))] max-sm:max-w-none max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:px-(--gutter) max-sm:py-1"
           >
             {[{ id: "all", title: "All" }, ...classes].map((each) => (
-              <Toggle key={each.id} value={each.id} className={chipClass}>
+              <Toggle key={each.id} {...wear("look-weight")} value={each.id}>
                 {each.title}
               </Toggle>
             ))}
@@ -331,11 +332,9 @@ export function FontsGallery({ classes, scripts, parts, children }: FontsGallery
           </p>
           {someLack ? (
             <Toggle
-              size="sm"
-              variant="outline"
+              {...wear("look-weight")}
               pressed={whole}
               onPressedChange={(on) => set("signs", on ? "all" : "")}
-              className={chipClass}
             >
               Only fonts with all your signs
             </Toggle>

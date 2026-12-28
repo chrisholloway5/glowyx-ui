@@ -71,8 +71,7 @@ export function MissingAddress() {
   useEffect(() => {
     if (!path) return;
     let left = false;
-    // Every page brings this file, for the address that Next.js can't find. What compares the names
-    // comes only where it is needed.
+    // What compares the names is large, and the page is there to read before it.
     import("./search/closest")
       .then(({ closestPage }) => closestPage(path))
       .then((page) => {

@@ -3,6 +3,7 @@
 import { Button, useHydrated } from "glowyx-ui";
 import { Check } from "lucide-react";
 import { useEffect, useState } from "react";
+import { wear } from "../looks";
 import { SiteLink } from "../site-link";
 import { showFonts, useVisitFonts } from "../theme/apply";
 import { WAY_BACK } from "../your-theme";
@@ -83,13 +84,11 @@ export function UseFonts({ id, title }: { id: string; title: string }) {
   return (
     <>
       <Button
+        {...wear("look-use-fonts")}
         data-needs-script=""
-        size="sm"
-        variant="outline"
         aria-pressed={on}
         aria-label={`Use on this site: ${title}`}
         onClick={use}
-        className="shrink-0 gap-1.5"
       >
         {on ? <Check aria-hidden="true" /> : null}
         Use on this site

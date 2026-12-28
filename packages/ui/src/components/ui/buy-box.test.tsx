@@ -130,7 +130,8 @@ it("leads to the size that is missing, and is never out of use for it", async ()
   expect(slot("field-error")).toHaveTextContent("Choose a size");
   expect(slot("variant-picker")).toHaveAccessibleDescription("Choose a size");
   await choose("S");
-  expect(slot("field-error")).toBeNull();
+  // It fades first.
+  await waitFor(() => expect(slot("field-error")).toBeNull());
   await userEvent.click(button());
   expect(onAdd).toHaveBeenCalledOnce();
 });

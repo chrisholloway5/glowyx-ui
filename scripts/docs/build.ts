@@ -22,6 +22,7 @@ import type { Item } from "../../apps/docs/src/content/item.ts";
 import { SITE_URL } from "../../apps/docs/src/content/site.ts";
 import { blockFiles, loadLibrary } from "../items/library.ts";
 import { templatesIn } from "../templates/files.ts";
+import { dataOnce } from "./data-once.ts";
 import { siteProblems, siteSettings } from "./deployed.ts";
 import { foundProblems } from "./found.ts";
 import { guideTwins } from "./guide-twins.ts";
@@ -78,6 +79,10 @@ putLive(out, templates);
 // After the templates are in, because their links fetch nothing ahead either.
 const { files, bytes } = await removeSegments(out);
 console.log(`\nremoved ${files} files that no link fetches, ${(bytes / 1e6).toFixed(1)} MB`);
+const once = await dataOnce(out);
+console.log(
+  `took the data out of ${once.pages} pages that fetch it, ${(once.bytes / 1e6).toFixed(1)} MB`,
+);
 const zipped = putZips(out, templates);
 console.log(`templates: ${templates.length} live, ${zipped.length} to download`);
 
@@ -109,6 +114,8 @@ const madeUp = madeUpLinks(library.items, (item) =>
 // The table of props leads to a control, and the panel unfolds the part that it stands in.
 const allowed = (page: string) => [...madeUp(page), /^#control-/];
 const problems = [
+  // Then Next.js writes one of the two in another way, and the site would be a sixth heavier.
+  ...once.apart.map((page) => `${page} holds other data than its index.txt`),
   ...(await siteProblems(out, settings, allowed, others)),
   ...(await foundProblems(out)),
   ...(await searchProblems(out)),

@@ -15,6 +15,7 @@ import { gzip } from "node:zlib";
 import type { Item } from "../../apps/docs/src/content/item.ts";
 import { hasPage, isDrawn, itemHref } from "../../apps/docs/src/content/kinds.ts";
 import { blockFiles, loadLibrary } from "../items/library.ts";
+import { fetchesData } from "./data-once.ts";
 import { betweenTags, decoded, withoutScripts } from "./html.ts";
 import { foldersBeside } from "./other-addresses.ts";
 
@@ -22,7 +23,10 @@ interface Limit {
   title: string;
   /** All the script that comes with the page, gzipped. */
   script: number;
-  /** Its HTML, as it is and gzipped. */
+  /**
+   * Its HTML and the data that React wakes it up with, as they are and gzipped. Together, whether the data stands
+   * in the HTML or the page fetches it (data-once.ts): a visitor waits for both.
+   */
   html: number;
   gz: number;
   /**
@@ -466,8 +470,8 @@ const later: readonly { title: string; files: RegExp; most: number; together?: t
 
 /**
  * For one address: GitHub Pages takes 1 GB, and its deploy gives up after ten minutes. With 834 MB that took
- * 5 to 27 seconds. With the data grid it has 885, and 940 leave room for the last pieces of 1.0.1. That isn't
- * for good: before 1.1.0 the site gets a second address (docs/addresses.md) or fewer files for each piece.
+ * 5 to 27 seconds. It had come to 913, and has 746 since a page fetches its data instead of holding it as well
+ * (data-once.ts). A drawn piece adds 0.4. A second address (docs/addresses.md) is for later.
  *
  * The fonts are more than 500 typefaces, each in all its scripts. What a page of a live template may weigh on
  * its way to a reader is held in the tests of all templates (packages/ui/e2e/templates).
@@ -579,6 +583,7 @@ export function showsFile(html: string, source: string): boolean {
 export interface Page {
   path: string;
   kind: PageKind;
+  /** Its HTML, and its `index.txt` when it fetches that to wake up. */
   html: number;
   /** Its `index.txt`, as it is. */
   data: number;
@@ -644,16 +649,20 @@ export async function weigh(
     const bytes = await readFile(join(out, path));
     const html = bytes.toString("utf8");
     const kind = kindOf(path, byPath);
+    const beside = path.replace(/\.html$/, ".txt");
     // It leads on to another address, for a browser without script, and is next to nothing.
     if (!kind || /<meta http-equiv="refresh"/i.test(html)) return;
     try {
       const script = await scriptWeight(html, out, weighFile);
+      const data = files.get(beside) ?? 0;
+      const fetched = fetchesData(html);
+      const apart = fetched ? (await pack(await readFile(join(out, beside)))).length : 0;
       pages.push({
         path,
         kind,
-        html: bytes.length,
-        data: files.get(path.replace(/\.html$/, ".txt")) ?? 0,
-        gz: (await pack(bytes)).length,
+        html: bytes.length + (fetched ? data : 0),
+        data,
+        gz: (await pack(bytes)).length + apart,
         script,
       });
     } catch (error) {
