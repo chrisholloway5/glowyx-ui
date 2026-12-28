@@ -56,7 +56,7 @@ export default function UseListKeysMail() {
               >
                 <td {...list.cellProps(row.id, "pick")} className={CELL}>
                   <Checkbox
-                    aria-label={`Choose the mail from ${row.from}`}
+                    aria-label={`Choose the email from ${row.from}`}
                     checked={selected.includes(row.id)}
                     onCheckedChange={(on) =>
                       setSelected((before) =>

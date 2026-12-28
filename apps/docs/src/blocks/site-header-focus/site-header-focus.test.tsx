@@ -63,7 +63,7 @@ it("takes a number that is out of its range", () => {
   }
 });
 
-it("shows a telephone for a number alone, and not for a page or a mail", () => {
+it("shows a telephone for a number alone, and not for a page or an email", () => {
   const help = { label: "Help", detail: "Get help" };
   const signs = ["tel:+12125550142", "/help", "mailto:help@example.com"].map((href) => {
     const { unmount } = render(<SiteHeaderFocus help={{ ...help, href }} />);

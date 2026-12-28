@@ -55,7 +55,7 @@ export default {
   id: "contact-log",
   title: "Contact Log",
   description:
-    "Writes down a call, visit or mail in seconds: with whom, the outcome, what is next.",
+    "Writes down a call, visit or email in seconds: with whom, the outcome, what is next.",
   category: "forms",
   keywords: ["log a call", "activity entry", "call notes", "visit report", "crm note"],
   imports: ["ContactLog"],

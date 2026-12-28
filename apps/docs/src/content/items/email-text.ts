@@ -28,7 +28,7 @@ const heading: PropDocs<EmailHeadingOwnProps> = {
     type: "1 | 2 | 3 | 4 | 5 | 6",
     default: "1",
     description:
-      "Which heading it is, for whoever has the mail read out. A mail has one of level 1.",
+      "Which heading it is, for whoever has the email read out. An email has one of level 1.",
   },
   size: {
     type: '"sm" | "md" | "lg"',
@@ -73,7 +73,7 @@ export default {
   kind: "component",
   id: "email-text",
   title: "Email Text",
-  description: "Headings, paragraphs, links and lists for a mail, and a line between two parts.",
+  description: "Headings, paragraphs, links and lists for an email, and a line between two parts.",
   category: "typography",
   keywords: ["email heading", "email paragraph", "email link", "email list", "newsletter text"],
   needs: ["email-frame"],
@@ -91,7 +91,7 @@ export default {
     {
       id: "links",
       title: "Whole addresses",
-      text: "A mail is read far from your site, so an address begins with `https://` and your host. `renderEmail` finds those that don't. In the text version the address stands behind the words: `Change it (https://tern.example/b/81)`.",
+      text: "An email is read far from your site, so an address begins with `https://` and your host. `renderEmail` finds those that don't. In the text version the address stands behind the words: `Change it (https://tern.example/b/81)`.",
     },
   ],
   props: [

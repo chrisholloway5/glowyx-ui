@@ -31,7 +31,7 @@ export default function AgentQuestionInPlaceOfThePrompt() {
       </Message>
       <Message from="assistant">
         <MessageContent>
-          Four invoices are paid. For the fifth there are two in your mail, with different sums.
+          Four invoices are paid. For the fifth there are two in your email, with different sums.
         </MessageContent>
       </Message>
       {answer === undefined ? (

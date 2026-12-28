@@ -118,7 +118,7 @@ const portProps: PropDocs<WorkflowPortOwnProps> = {
 const labelRows: PropDocs<WorkflowNodeLabels> = {
   name: {
     type: "({ title, kind, state }) => string",
-    default: "Sort the mail, Model, Running",
+    default: "Sort the email, Model, Running",
     description: "The step's name for screen readers.",
   },
   disabled: {
@@ -128,7 +128,7 @@ const labelRows: PropDocs<WorkflowNodeLabels> = {
   },
   actions: {
     type: "(title: string) => string",
-    default: "Actions for Sort the mail",
+    default: "Actions for Sort the email",
     description: "The name of the button that opens the menu.",
   },
   error: {
@@ -140,7 +140,7 @@ const labelRows: PropDocs<WorkflowNodeLabels> = {
   out: { type: "string", default: "Out", description: "A way out without a label." },
   comesFrom: {
     type: "(port: string, steps: readonly string[]) => string",
-    default: "In, comes from Read the mail",
+    default: "In, comes from Read the email",
     description: "A way in and the steps before it.",
   },
   leadsTo: {
@@ -170,7 +170,7 @@ export default {
   keywords: ["workflow", "node", "flow editor", "automation", "pipeline step", "agent", "port"],
   imports: ["WorkflowNode"],
   usage:
-    'export function Step() {\n  return <WorkflowNode title="Sort the mail" kind="Model" status="running" />;\n}',
+    'export function Step() {\n  return <WorkflowNode title="Sort the email" kind="Model" status="running" />;\n}',
   examples: [
     "workflow-node-basic",
     "workflow-node-branches",

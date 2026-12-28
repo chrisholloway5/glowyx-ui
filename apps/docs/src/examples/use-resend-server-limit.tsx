@@ -5,7 +5,7 @@ import { Button, InlineMessage, type ResendResult, useResend } from "glowyx-ui";
 /** Stands in for a server that has sent enough for now. */
 async function sendMail(): Promise<ResendResult> {
   await new Promise((resolve) => setTimeout(resolve, 500));
-  return { ok: false, message: "We have sent five mails already.", retryAfter: 90 };
+  return { ok: false, message: "We have sent five emails already.", retryAfter: 90 };
 }
 
 export default function UseResendServerLimit() {

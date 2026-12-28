@@ -28,7 +28,7 @@ const events: CalendarEvent[] = [
   on("press", "launch", "Press call", "2026-12-16T09:00", "2026-12-16T09:30"),
   on("launch", "launch", "Launch", "2026-12-16T10:00", "2026-12-16T11:00"),
   on("watch", "launch", "Watch the numbers", "2026-12-16T11:00", "2026-12-16T17:00"),
-  on("answers", "launch", "Answer the first mails", "2026-12-16T13:00", "2026-12-16T15:00"),
+  on("answers", "launch", "Answer the first emails", "2026-12-16T13:00", "2026-12-16T15:00"),
   on("cake", "team", "Cake", "2026-12-16T16:00", "2026-12-16T16:30"),
   on("review", "team", "Look back at the launch", "2026-12-18T10:00", "2026-12-18T11:30"),
   on("dinner", "team", "Team dinner", "2026-12-18T19:00", "2026-12-18T23:00"),

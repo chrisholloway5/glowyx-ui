@@ -104,7 +104,7 @@ describe("EmailDigest", () => {
     expect(mail.textContent).toMatch(/Tuesday,? 5 January 2027/);
   });
 
-  it("writes the days that come in the language of the mail, with their time if they have one", () => {
+  it("writes the days that come in the language of the email, with their time if they have one", () => {
     expect(days(show())).toEqual([
       ["Tue 12 Jan, 10:00", "Meeting of the whole office"],
       ["Thu 14 Jan", "Ines is back from leave"],
@@ -127,7 +127,7 @@ describe("EmailDigest", () => {
     expect(isWorthSending({ dates: data.dates })).toBe(true);
   });
 
-  it("shows what can't wait in a list of mails", async () => {
+  it("shows what can't wait in a list of emails", async () => {
     const lineOf = async (props?: EmailDigestProps) => {
       const mail = new DOMParser().parseFromString((await send(props)).html, "text/html");
       return mail.querySelector("[style*='display:none']")?.textContent ?? "";
@@ -209,7 +209,7 @@ describe("EmailDigest", () => {
 
       You get this once a week because you are in Harlow office on tolmere.example.
 
-      Unsubscribe (https://tolmere.example/mails/stop?token=c41e7d) · Choose which mails you get (https://tolmere.example/settings/mails)
+      Unsubscribe (https://tolmere.example/mails/stop?token=c41e7d) · Choose which emails you get (https://tolmere.example/settings/mails)
 
       Tolmere Ltd
       4 Quay Row, Harlow

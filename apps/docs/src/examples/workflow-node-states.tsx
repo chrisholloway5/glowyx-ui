@@ -6,9 +6,9 @@ const at = "2026-12-24T09:00:00Z";
 export default function WorkflowNodeStates() {
   return (
     <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
-      <WorkflowNode icon={<Mail />} title="Read the new mail" kind="Trigger" status="done">
+      <WorkflowNode icon={<Mail />} title="Read the new email" kind="Trigger" status="done">
         <WorkflowNodeFooter startedAt={at} endedAt="2026-12-24T09:00:02Z">
-          14 mails
+          14 emails
         </WorkflowNodeFooter>
       </WorkflowNode>
       <WorkflowNode icon={<PenLine />} title="Draft the answers" kind="Model" status="running">

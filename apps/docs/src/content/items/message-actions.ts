@@ -69,7 +69,7 @@ const copy: PropDocs<MessageActionCopyOwnProps> = {
   html: {
     type: "string | (() => string)",
     description:
-      "The same with its formatting, as HTML, for a mail or a word processor. The text goes along for every other place. It is left out when text is fetched.",
+      "The same with its formatting, as HTML, for an email or a word processor. The text goes along for every other place. It is left out when text is fetched.",
   },
   label: {
     type: "string",

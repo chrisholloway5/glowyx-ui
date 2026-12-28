@@ -178,7 +178,7 @@ export default {
     {
       id: "email",
       title: "The address itself",
-      text: "A mail link opens nothing on many computers at work. So the address always stands there to read, with a button that copies it. A long one breaks before the @ first.",
+      text: "An email link opens nothing on many computers at work. So the address always stands there to read, with a button that copies it. A long one breaks before the @ first.",
     },
     {
       id: "hours",

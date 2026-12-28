@@ -154,12 +154,12 @@ it("names other ways, on both steps, and takes the page somebody wanted along", 
 it("says that the sample sends nothing", async () => {
   render(<ForgotPassword />);
   await ask();
-  expect(await screen.findByText(/This is a sample: no mail was sent/)).toBeInTheDocument();
+  expect(await screen.findByText(/This is a sample: no email was sent/)).toBeInTheDocument();
 });
 
 // As `Number(reply.headers.get("retry-after"))` gives it, without that header or with a date in it.
 it.each([0, Number.NaN])(
-  "never says that a mail is on its way after one try too many (%s)",
+  "never says that an email is on its way after one try too many (%s)",
   async (retryAfter) => {
     render(<ForgotPassword onRequest={answering({ ok: false, retryAfter })} />);
     await ask();

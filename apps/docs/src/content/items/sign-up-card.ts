@@ -22,7 +22,7 @@ export default {
       code: '<SignUpCard\n  onSignUp={async (values, { signal }) => {\n    const reply = await fetch("/api/sign-up", {\n      method: "POST",\n      headers: { "content-type": "application/json" },\n      body: JSON.stringify(values),\n      signal,\n    });\n    if (reply.status === 429) {\n      return { ok: false, retryAfter: Number(reply.headers.get("retry-after")) };\n    }\n    if (!reply.ok) throw new Error("Signing up failed");\n    return { ok: true };\n  }}\n/>',
     },
     {
-      text: "For an address that has an account, let your server answer as for a new one, after the same time, and send its owner a mail that says so. The answer can be read by whoever asks, so hiding it in the page protects nobody. Where it is no secret who is with you, answer `{ ok: false, taken: true }`: the card says it at the field, with a way to sign in.",
+      text: "For an address that has an account, let your server answer as for a new one, after the same time, and send its owner an email that says so. The answer can be read by whoever asks, so hiding it in the page protects nobody. Where it is no secret who is with you, answer `{ ok: false, taken: true }`: the card says it at the field, with a way to sign in.",
     },
     {
       text: "Your server checks everything again: the length, a list of leaked passwords, whether the address belongs to whoever typed it. Keep only a slow hash of the password (Argon2id, scrypt or bcrypt), and limit how often a network may ask. What it has against one field goes into `errors`:",
@@ -32,7 +32,7 @@ export default {
       text: "Until you pass a function, the card pretends. Before the @ of the address, `leaked` has a password that others know, `wait` is one try too many, `offline` gets no answer, and `taken` has an account.",
     },
     {
-      text: "Afterwards people go to `inboxHref`, the page that says where the mail went. `onDone` hands the path to your router, and the address, so that the next page can say it; don't put it into the link. If an account is ready at once, `inboxHref={null}` leads to the page somebody wanted, or `home`.",
+      text: "Afterwards people go to `inboxHref`, the page that says where the email went. `onDone` hands the path to your router, and the address, so that the next page can say it; don't put it into the link. If an account is ready at once, `inboxHref={null}` leads to the page somebody wanted, or `home`.",
       code: '<SignUpCard\n  onDone={(path, { email }) => {\n    sessionStorage.setItem("email", email);\n    router.push(path);\n  }}\n/>',
     },
     {

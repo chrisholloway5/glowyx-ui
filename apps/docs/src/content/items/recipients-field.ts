@@ -4,7 +4,7 @@ import { renderNote } from "../shared/parts.ts";
 import type { PropDocs } from "../types.ts";
 
 const rows: PropDocs<RecipientsFieldOwnProps> = {
-  value: { type: "Partial<Recipients>", description: "Who the mail goes to: to, cc and bcc." },
+  value: { type: "Partial<Recipients>", description: "Who the email goes to: to, cc and bcc." },
   defaultValue: {
     type: "Partial<Recipients>",
     description: "Who is there to begin with, and after a reset of the form.",
@@ -55,7 +55,8 @@ export default {
   kind: "component",
   id: "recipients-field",
   title: "Recipients Field",
-  description: "To, Copy and Hidden copy of a mail, with addresses as chips and outsiders marked.",
+  description:
+    "To, Copy and Hidden copy of an email, with addresses as chips and outsiders marked.",
   category: "forms",
   keywords: ["email recipients", "to cc bcc", "mail composer", "address chips", "invite by email"],
   imports: ["RecipientsField"],

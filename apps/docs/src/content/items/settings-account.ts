@@ -26,7 +26,7 @@ export default {
       text: "A new address counts only once somebody has opened the link that was sent there. Until then the old one goes on working, both stand on the page, and the change can be taken back. Write to the old address too, with a way to stop it: a slip or a stranger would lock people out for good.",
     },
     {
-      text: "`isConfirmed: false` in the account says that nobody has opened the link for the main address yet, as after signing up: the page says so, and sends the mail again.",
+      text: "`isConfirmed: false` in the account says that nobody has opened the link for the main address yet, as after signing up: the page says so, and sends the email again.",
     },
     {
       text: "Ask who is there before an address or the number changes: somebody may sit at a computer that was left open. That goes for `changeEmail`, `addEmail`, `removeEmail`, `makeMain` and `savePhone`. Let your action answer `{ ok: false, stepUp: true }` and wrap it with `useStepUp`: the question comes up, and the change goes on after it.",
@@ -57,5 +57,5 @@ export default {
   ],
   accessibility:
     "Four regions, each named by its title. Whether an address is confirmed or waits stands beside it in words. A field that opens takes the focus, and closing it gives the focus back; after a change the focus goes to what has come in its place. Every button names what it is for, and what has worked or failed is said aloud.",
-  motion: "Nothing moves by itself. The seconds until a mail can be sent again count down.",
+  motion: "Nothing moves by itself. The seconds until an email can be sent again count down.",
 } as const satisfies Item;

@@ -60,13 +60,13 @@ The npm package has all of this but the sections, the fonts and the templates. T
 | [Combobox](https://glowyx-ui.com/docs/components/combobox/) | A select you can type in to filter the options. |
 | [Company Lookup](https://glowyx-ui.com/docs/components/company-lookup/) | Finds a firm in a register and fills in its legal name, address and state. |
 | [Conditional Fields](https://glowyx-ui.com/docs/components/conditional-fields/) | Shows further questions when an answer asks for them, and forgets them otherwise. |
-| [Contact Log](https://glowyx-ui.com/docs/components/contact-log/) | Writes down a call, visit or mail in seconds: with whom, the outcome, what is next. |
+| [Contact Log](https://glowyx-ui.com/docs/components/contact-log/) | Writes down a call, visit or email in seconds: with whom, the outcome, what is next. |
 | [Copy Button](https://glowyx-ui.com/docs/components/copy-button/) | Copies text to the clipboard and says that it did. |
 | [Copy Field](https://glowyx-ui.com/docs/components/copy-field/) | Shows a link, a key or a command to take away, with a button that copies it. |
 | [Country Select](https://glowyx-ui.com/docs/components/country-select/) | Picks a country by name in any language, by code or by an older name. |
 | [Currency Input](https://glowyx-ui.com/docs/components/currency-input/) | An amount of money, typed as people write it and kept exact. |
 | [Decision Box](https://glowyx-ui.com/docs/components/decision-box/) | Approves, refuses or sends back, with a reason where needed, or hands it over. |
-| [Email Field](https://glowyx-ui.com/docs/components/email-field/) | An e-mail input that notices a mistyped provider and offers the right one. |
+| [Email Field](https://glowyx-ui.com/docs/components/email-field/) | An email input that notices a mistyped provider and offers the right one. |
 | [Error Summary](https://glowyx-ui.com/docs/components/error-summary/) | Lists what is wrong with a form after a submit, with a link to each field. |
 | [Expanding Button](https://glowyx-ui.com/docs/components/expanding-button/) | An icon button that opens to show its words when it matters. |
 | [Field](https://glowyx-ui.com/docs/components/field/) | Wires a control to its label, description and error message, and groups controls in a fieldset. |
@@ -110,7 +110,7 @@ The npm package has all of this but the sections, the fonts and the templates. T
 | [Range Filter](https://glowyx-ui.com/docs/components/range-filter/) | From and to: two fields, a slider and bars that show how many results lie where. |
 | [Ranking List](https://glowyx-ui.com/docs/components/ranking-list/) | Puts options in order of importance by dragging, buttons or typed numbers. |
 | [Rating](https://glowyx-ui.com/docs/components/rating/) | Gives or shows a rating with stars, or with any icon of your own. |
-| [Recipients Field](https://glowyx-ui.com/docs/components/recipients-field/) | To, Copy and Hidden copy of a mail, with addresses as chips and outsiders marked. |
+| [Recipients Field](https://glowyx-ui.com/docs/components/recipients-field/) | To, Copy and Hidden copy of an email, with addresses as chips and outsiders marked. |
 | [Record Picker](https://glowyx-ui.com/docs/components/record-picker/) | Joins records from another list: search, choose, see them as chips or make one. |
 | [Recovery Phrase Field](https://glowyx-ui.com/docs/components/recovery-phrase-field/) | Takes the twelve or twenty-four words that bring back a key, and checks the whole. |
 | [Repeater](https://glowyx-ui.com/docs/components/repeater/) | A group of fields people can add, remove and put in order, as often as needed. |
@@ -135,7 +135,7 @@ The npm package has all of this but the sections, the fonts and the templates. T
 | [Split Button](https://glowyx-ui.com/docs/components/split-button/) | A main action with a second button that opens the other ways to do it. |
 | [Split Input](https://glowyx-ui.com/docs/components/split-input/) | Shares 100 percent, or any total, between several lines, and says what is left. |
 | [Switch](https://glowyx-ui.com/docs/components/switch/) | An on/off control for settings that take effect at once. |
-| [Tags Input](https://glowyx-ui.com/docs/components/tags-input/) | Turns typed or pasted words into tags: labels, keywords, e-mail addresses. |
+| [Tags Input](https://glowyx-ui.com/docs/components/tags-input/) | Turns typed or pasted words into tags: labels, keywords, email addresses. |
 | [Textarea](https://glowyx-ui.com/docs/components/textarea/) | A multi-line text field that can grow with its content. |
 | [Theme Toggle](https://glowyx-ui.com/docs/components/theme-toggle/) | Switches between light, dark and the system's theme. |
 | [Toggle](https://glowyx-ui.com/docs/components/toggle/) | A button that stays pressed until it is pressed again. |
@@ -237,7 +237,7 @@ The npm package has all of this but the sections, the fonts and the templates. T
 | [Description List](https://glowyx-ui.com/docs/components/description-list/) | Names and values of one thing, such as an order's number, date and address. |
 | [Diff Viewer](https://glowyx-ui.com/docs/components/diff-viewer/) | Shows what changed between two texts, side by side or in one column. |
 | [Domain Records](https://glowyx-ui.com/docs/components/domain-records/) | The entries to set at a domain's provider, each to copy, with whether it was found. |
-| [Email Code](https://glowyx-ui.com/docs/components/email-code/) | A code in a mail that is easy to read, and is copied without spaces. |
+| [Email Code](https://glowyx-ui.com/docs/components/email-code/) | A code in an email that is easy to read, and is copied without spaces. |
 | [Empty Illustrations](https://glowyx-ui.com/docs/components/empty-illustrations/) | Pictures for lists, searches, inboxes and carts with nothing in them. |
 | [Error Illustrations](https://glowyx-ui.com/docs/components/error-illustrations/) | Pictures for pages not found, broken, offline, closed or forbidden. |
 | [Escalation Policy](https://glowyx-ui.com/docs/components/escalation-policy/) | Who is told after how many minutes when nobody answers, and where it stands now. |
@@ -304,7 +304,7 @@ The npm package has all of this but the sections, the fonts and the templates. T
 | [Clip Feed](https://glowyx-ui.com/docs/components/clip-feed/) | Short upright videos one under the other; the one in view plays. |
 | [Device Frame](https://glowyx-ui.com/docs/components/device-frame/) | Puts a screen of yours in a plain drawn phone, tablet, laptop, monitor or watch. |
 | [Document Viewer](https://glowyx-ui.com/docs/components/document-viewer/) | Pages of a document to read, enlarge, turn and leaf through. |
-| [Email Image](https://glowyx-ui.com/docs/components/email-image/) | A picture in a mail that still says something while pictures are blocked. |
+| [Email Image](https://glowyx-ui.com/docs/components/email-image/) | A picture in an email that still says something while pictures are blocked. |
 | [Figure](https://glowyx-ui.com/docs/components/figure/) | A picture, chart or video with its caption and the credit it needs. |
 | [File Preview](https://glowyx-ui.com/docs/components/file-preview/) | Shows what is in a file: a picture, video, sound, PDF or text, or how to get it. |
 | [Image](https://glowyx-ui.com/docs/components/image/) | A picture that keeps its place while it loads and fails without a broken icon. |
@@ -345,7 +345,7 @@ The npm package has all of this but the sections, the fonts and the templates. T
 | [Command](https://glowyx-ui.com/docs/components/command/) | A search field over a list of commands or pages, worked from the keyboard. |
 | [Command Palette](https://glowyx-ui.com/docs/components/command-palette/) | Opens over an app at a key press to find a page or run a command. |
 | [Course Outline](https://glowyx-ui.com/docs/components/course-outline/) | The chapters and lessons of a course, how long they take and what is left. |
-| [Email Foot](https://glowyx-ui.com/docs/components/email-foot/) | The end of a mail: who sent it and why, an address, and the way out of the list. |
+| [Email Foot](https://glowyx-ui.com/docs/components/email-foot/) | The end of an email: who sent it and why, an address, and the way out of the list. |
 | [Exam Navigator](https://glowyx-ui.com/docs/components/exam-navigator/) | All questions of a test as numbers: answered, open, or marked to look at again. |
 | [Language Switcher](https://glowyx-ui.com/docs/components/language-switcher/) | Lets people read the same page in another language, each named in itself. |
 | [Load More](https://glowyx-ui.com/docs/components/load-more/) | Brings the next entries of a long list, by a button or as people reach the end. |
@@ -389,8 +389,8 @@ The npm package has all of this but the sections, the fonts and the templates. T
 | [Backdrop](https://glowyx-ui.com/docs/components/backdrop/) | A part of a page with an effect or a picture behind its content. |
 | [Bento Grid](https://glowyx-ui.com/docs/components/bento-grid/) | Tiles of different sizes that always close to a full rectangle. |
 | [Container](https://glowyx-ui.com/docs/components/container/) | Keeps a page's content at a readable width, with a margin at the sides. |
-| [Email Columns](https://glowyx-ui.com/docs/components/email-columns/) | Two or three columns in a mail that stand below each other on a phone. |
-| [Email Frame](https://glowyx-ui.com/docs/components/email-frame/) | The outer page of a mail, and the function that writes the HTML to send. |
+| [Email Columns](https://glowyx-ui.com/docs/components/email-columns/) | Two or three columns in an email that stand below each other on a phone. |
+| [Email Frame](https://glowyx-ui.com/docs/components/email-frame/) | The outer page of an email, and the function that writes the HTML to send. |
 | [Grid](https://glowyx-ui.com/docs/components/grid/) | Puts things in equal columns, or in as many as fit, with one gap for all. |
 | [Labelled Separator](https://glowyx-ui.com/docs/components/labelled-separator/) | A line with a word in it: "or" between two ways to sign in, or a date in a chat. |
 | [Layout Item](https://glowyx-ui.com/docs/components/layout-item/) | A child of Stack or Grid that hugs its content, fills the space or keeps a size. |
@@ -777,8 +777,8 @@ The npm package has all of this but the sections, the fonts and the templates. T
 | [Coupon Field](https://glowyx-ui.com/docs/components/coupon-field/) | Takes a discount code, checks it, and lists the codes that count. |
 | [Delivery Estimate](https://glowyx-ui.com/docs/components/delivery-estimate/) | Says on the product page when it would arrive, and until when to order for that. |
 | [Delivery Tracker](https://glowyx-ui.com/docs/components/delivery-tracker/) | Shows how far an order or parcel has come, when it arrives and what went wrong. |
-| [Email Button](https://glowyx-ui.com/docs/components/email-button/) | A button for a mail that can be pressed anywhere on its face, without a picture. |
-| [Email Lines](https://glowyx-ui.com/docs/components/email-lines/) | What was bought with picture, number and price, and the sums beneath, in a mail. |
+| [Email Button](https://glowyx-ui.com/docs/components/email-button/) | A button for an email that can be pressed anywhere on its face, without a picture. |
+| [Email Lines](https://glowyx-ui.com/docs/components/email-lines/) | What was bought with picture, number and price, and the sums beneath, in an email. |
 | [Free Shipping Meter](https://glowyx-ui.com/docs/components/free-shipping-meter/) | Shows how much is missing until free delivery, a gift or a lower price. |
 | [Gift Options](https://glowyx-ui.com/docs/components/gift-options/) | Makes an order a gift: wrapping, a message on a card, no prices in the parcel. |
 | [Goods Shelf](https://glowyx-ui.com/docs/components/goods-shelf/) | Goods on boards from edge to edge, each as large beside the others as it is in life. |
@@ -831,7 +831,7 @@ The npm package has all of this but the sections, the fonts and the templates. T
 | [Agency](https://glowyx-ui.com/docs/templates/agency-site/) | A website for a studio or an office that sells projects, and hires people for them. |
 | [AI Chat](https://glowyx-ui.com/docs/templates/ai-chat-app/) | An app to talk with an assistant of your own, which keeps long talks easy to find. |
 | [Documentation](https://glowyx-ui.com/docs/templates/docs-site/) | A handbook for a product: guides and reference from Markdown files, with a search. |
-| [Magazine](https://glowyx-ui.com/docs/templates/magazine/) | A magazine for several writers, with articles as files, letters by mail and a feed. |
+| [Magazine](https://glowyx-ui.com/docs/templates/magazine/) | A magazine for several writers, with articles as files, letters by email and a feed. |
 | [Online Shop](https://glowyx-ui.com/docs/templates/shop/) | A shop for up to a few thousand articles, from the shelf to the thank-you page. |
 | [Portfolio](https://glowyx-ui.com/docs/templates/portfolio/) | A website for one person who shows their work and wants to be asked for more. |
 | [Restaurant](https://glowyx-ui.com/docs/templates/restaurant/) | A website for a restaurant, with a menu, tables to book and dishes to take home. |
@@ -947,7 +947,7 @@ The npm package has all of this but the sections, the fonts and the templates. T
 | [Billing Settings](https://glowyx-ui.com/docs/blocks/settings-billing/) | The plan, the next payment to the cent, how it is paid and the last bills. |
 | [Bulk Change](https://glowyx-ui.com/docs/blocks/bulk-change/) | Changes some fields of many records at once, with a look at the result before. |
 | [Change Plan](https://glowyx-ui.com/docs/blocks/settings-plans/) | The plans from inside the app, with today's sum before anything changes. |
-| [Check Your Inbox](https://glowyx-ui.com/docs/blocks/check-inbox/) | Says which mail to look for, sends it again and lets people mend a wrong address. |
+| [Check Your Inbox](https://glowyx-ui.com/docs/blocks/check-inbox/) | Says which email to look for, sends it again and lets people mend a wrong address. |
 | [Confirm Address Email](https://glowyx-ui.com/docs/blocks/email-confirm/) | Asks to confirm an address by button or code, and says what to do if it wasn't you. |
 | [Create Form](https://glowyx-ui.com/docs/blocks/form-create/) | A form page in sections, each with its explanation beside the fields, then Create. |
 | [Dashboard filter bar](https://glowyx-ui.com/docs/blocks/dashboard-filter-bar/) | Period, comparison and filters for a whole page, with what is chosen in sight. |
@@ -962,7 +962,7 @@ The npm package has all of this but the sections, the fonts and the templates. T
 | [Members](https://glowyx-ui.com/docs/blocks/settings-members/) | Who is in the workspace, with roles, open invitations and requests to join. |
 | [Merge Duplicates](https://glowyx-ui.com/docs/blocks/merge-duplicates/) | Two records of the same person or thing side by side, to keep the best of both. |
 | [Needs You Now](https://glowyx-ui.com/docs/blocks/panel-attention/) | What has to be dealt with today, worst first, each with its next step and an Undo. |
-| [New Password](https://glowyx-ui.com/docs/blocks/new-password/) | Sets a new password from the link in the mail, and says what happens to other devices. |
+| [New Password](https://glowyx-ui.com/docs/blocks/new-password/) | Sets a new password from the link in the email, and says what happens to other devices. |
 | [Notification Settings](https://glowyx-ui.com/docs/blocks/settings-notifications/) | What to be told about and where, with a pause, quiet hours and a daily summary. |
 | [Panel Alert Rule](https://glowyx-ui.com/docs/blocks/panel-alert-rule/) | A limit on a figure and who hears about it, with how often it would have rung. |
 | [Password Settings](https://glowyx-ui.com/docs/blocks/settings-password/) | Changes the password, or adds a first one for people who came in through a provider. |
@@ -985,7 +985,7 @@ The npm package has all of this but the sections, the fonts and the templates. T
 | [Two-step Challenge](https://glowyx-ui.com/docs/blocks/two-step-challenge/) | Asks for the second step after a password, with every other way when that one is lost. |
 | [Two-step Setup](https://glowyx-ui.com/docs/blocks/two-step-setup/) | Switches on the second step: an app, a passkey or messages, one try, and codes to save. |
 | [Usage and Limits](https://glowyx-ui.com/docs/blocks/settings-usage/) | What a workspace has used of its plan, by whom, and what it will cost at this pace. |
-| [Verify Code](https://glowyx-ui.com/docs/blocks/verify-code/) | Six digits from a mail or a text message, filled in by the phone, a paste or by hand. |
+| [Verify Code](https://glowyx-ui.com/docs/blocks/verify-code/) | Six digits from an email or a text message, filled in by the phone, a paste or by hand. |
 
 ## Shop sections
 
@@ -1076,7 +1076,7 @@ The npm package has all of this but the sections, the fonts and the templates. T
 |---|---|
 | [Blockquote](https://glowyx-ui.com/docs/components/blockquote/) | A quotation with its source, from a short line to several paragraphs. |
 | [Drop Cap](https://glowyx-ui.com/docs/components/drop-cap/) | A large first letter over several lines at the start of an article. |
-| [Email Text](https://glowyx-ui.com/docs/components/email-text/) | Headings, paragraphs, links and lists for a mail, and a line between two parts. |
+| [Email Text](https://glowyx-ui.com/docs/components/email-text/) | Headings, paragraphs, links and lists for an email, and a line between two parts. |
 | [Fit Text](https://glowyx-ui.com/docs/components/fit-text/) | Sizes a headline, name or number so that it just fills its width or box. |
 | [Font Pairing Picker](https://glowyx-ui.com/docs/components/font-pairing-picker/) | Shows headings and text in matched fonts to choose from, as small page samples. |
 | [Font Specimen](https://glowyx-ui.com/docs/components/font-specimen/) | A page about one font: its weights, sizes, letters and a line to type in. |
@@ -1805,7 +1805,7 @@ The npm package has all of this but the sections, the fonts and the templates. T
 | [useRecords](https://glowyx-ui.com/docs/hooks/use-records/) | Changes a list at once, sends each change, and puts it back when that fails. |
 | [useReducedMotion](https://glowyx-ui.com/docs/hooks/use-reduced-motion/) | Whether the user has asked their system for reduced motion. |
 | [useRemembered](https://glowyx-ui.com/docs/hooks/use-remembered/) | Remembers a small choice, such as a panel's width, over visits and tabs. |
-| [useResend](https://glowyx-ui.com/docs/hooks/use-resend/) | Lets people ask for a mail or code again, with a wait that survives a reload. |
+| [useResend](https://glowyx-ui.com/docs/hooks/use-resend/) | Lets people ask for an email or code again, with a wait that survives a reload. |
 | [useResizeHandle](https://glowyx-ui.com/docs/hooks/use-resize-handle/) | Makes a separator that people drag, or move with the keys, to change a size. |
 | [useResizeObserver](https://glowyx-ui.com/docs/hooks/use-resize-observer/) | Runs a function when an element changes its size, without rendering. |
 | [useRouterLinks](https://glowyx-ui.com/docs/hooks/use-router-links/) | Lets your router open the plain links of a page, whoever wrote them. |

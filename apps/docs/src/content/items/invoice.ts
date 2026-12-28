@@ -80,7 +80,7 @@ const party: PropDocs<InvoicePartyOwnProps> = {
   taxId: { type: "string", description: "Its number at the tax office." },
   children: {
     type: "ReactNode",
-    description: "What else belongs to it, such as a mail address or a department.",
+    description: "What else belongs to it, such as an email address or a department.",
   },
 };
 

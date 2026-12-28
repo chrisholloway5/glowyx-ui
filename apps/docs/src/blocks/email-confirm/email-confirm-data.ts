@@ -13,9 +13,9 @@ export const text = {
     "You signed up for Tolmere with this address. Confirm that it is yours, and your account is ready.",
   /** For somebody whose address another one has typed. */
   unasked:
-    "You didn’t sign up? Then somebody has mistyped their address. Leave this mail alone: nothing happens without you.",
+    "You didn’t sign up? Then somebody has mistyped their address. Leave this email alone: nothing happens without you.",
   /** Why it came. No way out is needed: it is sent once, and only when it was asked for. */
-  reason: "You get this mail because this address was entered at tolmere.example.",
+  reason: "You get this email because this address was entered at tolmere.example.",
 };
 
 /** The page behind the button. Mail programs open links to check them, so that page has to ask once more. */
@@ -73,11 +73,11 @@ export const labels = {
   bothHold: (minutes: number) => `The button and the code work for ${span(minutes)}.`,
   address: "If the button does nothing, open this address:",
   changeTitle: "Confirm your new address",
-  changePreview: "One step, and your Tolmere mails come here.",
+  changePreview: "One step, and your Tolmere emails come here.",
   changeDescription:
     "You asked us to change the address of your Tolmere account. Until you confirm the new one, everything stays as it is.",
   changeUnasked:
-    "You didn’t ask for this? Leave this mail alone, and the address isn’t changed. If the account is yours, choose a new password.",
+    "You didn’t ask for this? Leave this email alone, and the address isn’t changed. If the account is yours, choose a new password.",
   from: "Until now",
   to: "From now on",
 };

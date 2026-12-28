@@ -14,7 +14,7 @@ test("takes addresses from the keyboard, sends the good ones and keeps the wrong
   await expect(page.getByText("2 more seats are needed. They cost $24.00 a month")).toBeVisible();
   // The field is empty now, so this sends.
   await page.keyboard.press("Enter");
-  await expect(page.getByText("This is a sample: no mail was sent").first()).toBeVisible();
+  await expect(page.getByText("This is a sample: no email was sent").first()).toBeVisible();
   await expect(page.locator("[data-slot=tags-input-tag]")).toHaveCount(1);
   await expect(field).toBeFocused();
 });

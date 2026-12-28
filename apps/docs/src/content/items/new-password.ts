@@ -7,7 +7,7 @@ export default {
   family: "recovery",
   title: "New Password",
   description:
-    "Sets a new password from the link in the mail, and says what happens to other devices.",
+    "Sets a new password from the link in the email, and says what happens to other devices.",
   keywords: [
     "reset password",
     "change password",

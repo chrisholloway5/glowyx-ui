@@ -31,7 +31,7 @@ export default function UseHotkeyScoped() {
   return (
     <div className="flex w-full max-w-sm flex-col items-start gap-3">
       <p className="text-muted-foreground text-sm">
-        Press a mail to archive it, or go to it and press <Kbd>E</Kbd>.
+        Press an email to archive it, or go to it and press <Kbd>E</Kbd>.
       </p>
       <ul ref={list} aria-label="Mails" className="w-full empty:hidden">
         {mails.map((mail) => (

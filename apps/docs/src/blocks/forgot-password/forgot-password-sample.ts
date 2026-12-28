@@ -20,4 +20,4 @@ export const pretendToSend: ForgotPasswordAction = async ({ email }) => {
 };
 
 export const sampleNote =
-  "This is a sample: no mail was sent. Pass your own function as onRequest.";
+  "This is a sample: no email was sent. Pass your own function as onRequest.";

@@ -162,7 +162,7 @@ describe("PanelAlertRule", () => {
     draw({ defaultValue: rule({ minutes: 60, people: ["ana", "bo"] }) });
     expect(
       screen.getByRole("group", {
-        name: "When Orders falls below 40 for 60 minutes, tell Ana Ruiz and Bo Ek by e-mail.",
+        name: "When Orders falls below 40 for 60 minutes, tell Ana Ruiz and Bo Ek by email.",
       }),
     ).toBeTruthy();
     expect(screen.getByText("It would have rung once in 7 hours")).toBeTruthy();

@@ -182,7 +182,7 @@ export function Head() {
     {
       id: "addresses",
       title: "Addresses",
-      text: "A mail address and a number stand in the page as you give them, and a bare one becomes a link by itself. A script that hides them from robots hides them from people too, first of all from those who use a keyboard or a screen reader. If you get too much mail, give an address for the whole team.",
+      text: "An email address and a number stand in the page as you give them, and a bare one becomes a link by itself. A script that hides them from robots hides them from people too, first of all from those who use a keyboard or a screen reader. If you get too much mail, give an address for the whole team.",
     },
     {
       id: "networks",

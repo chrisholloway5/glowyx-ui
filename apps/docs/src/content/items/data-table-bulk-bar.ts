@@ -112,7 +112,7 @@ export default {
     {
       id: "which-one",
       title: "Without a table",
-      text: "For photos, mails or files take `SelectionBar`, which this is made of. It needs only a number.",
+      text: "For photos, emails or files take `SelectionBar`, which this is made of. It needs only a number.",
     },
   ],
   props: [

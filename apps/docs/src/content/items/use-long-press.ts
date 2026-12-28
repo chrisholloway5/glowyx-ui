@@ -50,7 +50,7 @@ export default {
   clientUsage: true,
   examples: ["use-long-press-basic"],
   exampleTitles: {
-    "use-long-press-basic": "Hold a mail to choose it, or use its checkbox",
+    "use-long-press-basic": "Hold an email to choose it, or use its checkbox",
   },
   notes: [
     {

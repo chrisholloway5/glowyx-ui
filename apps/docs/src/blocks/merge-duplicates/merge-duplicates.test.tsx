@@ -33,7 +33,7 @@ const record = (
 ): data.DoubleRecord => ({ id, label: id, createdAt, values, linked });
 const pair = (id: string, records: data.DoubleRecord[]): data.DoublePair => ({
   id,
-  alike: ["Same e-mail"],
+  alike: ["Same email"],
   records,
 });
 const fields: data.DoubleField[] = [

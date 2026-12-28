@@ -210,7 +210,7 @@ describe("a tick", () => {
   });
 });
 
-it("puts the focus on the row that a mail names", async () => {
+it("puts the focus on the row that an email names", async () => {
   window.location.hash = "#due";
   const scroll = vi.fn();
   Element.prototype.scrollIntoView = scroll;

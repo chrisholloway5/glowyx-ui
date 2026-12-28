@@ -5,7 +5,7 @@ import { Vote } from "glowyx-ui";
 const ideas = [
   { title: "Shared calendar", text: "See who is away before you plan a meeting.", votes: 128 },
   { title: "Export to a spreadsheet", text: "All rows, with the filters that are set.", votes: 41 },
-  { title: "Dark mode for e-mails", text: "The page has it, its e-mails don't.", votes: 9 },
+  { title: "Dark mode for emails", text: "The page has it, its emails don't.", votes: 9 },
 ];
 
 /** Stands for your server. */

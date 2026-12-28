@@ -1,4 +1,5 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { items } from "../lists/items";
@@ -6,7 +7,7 @@ import { propsTableId } from "../site/props-table";
 import { hasPage, isDrawn, itemHref } from "./kinds";
 import { allPages } from "./pages";
 import { chartColoursCode, chartColoursNote } from "./shared/charts";
-import { partsNote, renderNote } from "./shared/parts";
+import { baseUi, partsNote, renderNote } from "./shared/parts";
 import { SITE_URL } from "./site";
 import { usageSnippet } from "./snippets";
 import { plainThemeCss, readThemeCss } from "./theme-css";
@@ -280,5 +281,17 @@ describe("props table notes", () => {
       text: "Every part also takes render, className and any attribute of its element. More on render in",
       ...useRender,
     });
+  });
+
+  it("lead only to parts that Base UI has", () => {
+    const { exports } = createRequire(import.meta.url)("@base-ui/react/package.json");
+    const addresses = JSON.stringify(items)
+      .split(/["()\s]/)
+      .filter((word) => word.startsWith(baseUi("")));
+    const parts = new Set(
+      addresses.map((address) => `./${address.slice(baseUi("").length).split("#")[0]}`),
+    );
+    expect(parts.size).toBeGreaterThan(20);
+    expect(Array.from(parts).filter((part) => !(part in exports))).toEqual([]);
   });
 });

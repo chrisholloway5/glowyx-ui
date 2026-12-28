@@ -14,7 +14,7 @@ export const labels = {
   /** What they add up to in four weeks. `besides` has the words of those that come on no fixed day. */
   sum: (letters: number, mails: number, besides: readonly string[]) => {
     const chosen = letters === 1 ? "1 letter" : `${letters} letters`;
-    const often = mails === 1 ? "1 mail in four weeks" : `${mails} mails in four weeks`;
+    const often = mails === 1 ? "1 email in four weeks" : `${mails} emails in four weeks`;
     if (mails === 0)
       return besides.length > 0
         ? `${chosen}: ${besides.join(", and ")}.`

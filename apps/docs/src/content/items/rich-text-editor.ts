@@ -152,7 +152,7 @@ export default {
     {
       id: "what-stays",
       title: "What stays of a pasted text",
-      text: "Headings, lists, links and marks stay, from a web page, a mail or a word processor. Fonts, colours and alignment go. A table becomes a line for each row, with its words in it. In code, only the letters arrive.",
+      text: "Headings, lists, links and marks stay, from a web page, an email or a word processor. Fonts, colours and alignment go. A table becomes a line for each row, with its words in it. In code, only the letters arrive.",
     },
     {
       id: "buttons",

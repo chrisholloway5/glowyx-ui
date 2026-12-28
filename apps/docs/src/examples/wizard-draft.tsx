@@ -65,7 +65,7 @@ export default function WizardDraft() {
           <WizardStep value="contact">
             <WizardTitle>May we ask you about it?</WizardTitle>
             <Field name="email">
-              <FieldLabel>E-mail</FieldLabel>
+              <FieldLabel>Email</FieldLabel>
               <Input type="email" defaultValue={draft.values?.contact?.email} />
               <FieldError />
             </Field>

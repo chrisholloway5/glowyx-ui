@@ -108,7 +108,7 @@ export default {
       inherits: {
         text: "The ref and any other attribute go to the root. See",
         label: "Base UI Radio Group",
-        href: baseUi("radio"),
+        href: baseUi("radio-group"),
       },
     },
     { component: "ClashField", rows: fieldRows },

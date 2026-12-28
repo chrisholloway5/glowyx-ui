@@ -7,7 +7,7 @@ export default {
   family: "verify",
   title: "Verify Code",
   description:
-    "Six digits from a mail or a text message, filled in by the phone, a paste or by hand.",
+    "Six digits from an email or a text message, filled in by the phone, a paste or by hand.",
   keywords: [
     "one-time code",
     "otp",
@@ -32,7 +32,7 @@ export default {
       text: "`expiresIn` is how many seconds the code still works as the page loads; the time of day is made from it, so it doesn't matter whether two clocks agree. Without it stands what `lasts` says. `resendId` names what was sent, so that the wait goes on after a reload.",
     },
     {
-      text: "A phone offers the code from a text message whose last line names your site and the code. A mail or a message can also be pasted as a whole. `focusOnLoad` opens the keyboard at once, for a page that people come to by a button.",
+      text: "A phone offers the code from a text message whose last line names your site and the code. An email or a message can also be pasted as a whole. `focusOnLoad` opens the keyboard at once, for a page that people come to by a button.",
       code: "482913 is your code for Tolmere. We never ask you for it.\n\n@tolmere.example #482913",
     },
     {

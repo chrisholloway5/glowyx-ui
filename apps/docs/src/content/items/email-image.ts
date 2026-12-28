@@ -27,7 +27,7 @@ const image: PropDocs<EmailImageOwnProps> = {
   width: {
     type: "number",
     description:
-      "How wide it is in the mail, in px. It gets narrower with its column. Save the picture at twice that, for sharp screens.",
+      "How wide it is in the email, in px. It gets narrower with its column. Save the picture at twice that, for sharp screens.",
   },
   height: {
     type: "number",
@@ -84,7 +84,7 @@ export default {
   kind: "component",
   id: "email-image",
   title: "Email Image",
-  description: "A picture in a mail that still says something while pictures are blocked.",
+  description: "A picture in an email that still says something while pictures are blocked.",
   category: "media",
   keywords: ["email picture", "email logo", "alt text", "dark logo", "email avatars"],
   needs: ["email-frame"],
@@ -101,7 +101,7 @@ export default {
     {
       id: "size",
       title: "Its size",
-      text: 'Give it the size it has in the mail, and save the file at twice that. A card of 600px has room for 544px between the edges of an `EmailSection`. With `padding="none"` it reaches from edge to edge: 600px, and `rounded={false}`.',
+      text: 'Give it the size it has in the email, and save the file at twice that. A card of 600px has room for 544px between the edges of an `EmailSection`. With `padding="none"` it reaches from edge to edge: 600px, and `rounded={false}`.',
     },
     {
       id: "dark",

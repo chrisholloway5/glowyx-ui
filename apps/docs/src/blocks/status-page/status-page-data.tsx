@@ -75,7 +75,7 @@ export const groups: readonly StatusGroup[] = [
     services: [
       {
         id: "mail",
-        name: "Receipts by mail",
+        name: "Receipts by email",
         status: "up",
         days: daysWith({
           12: { status: "degraded", value: 40 },

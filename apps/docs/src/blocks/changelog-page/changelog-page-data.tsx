@@ -55,7 +55,7 @@ export const labels = {
 /** Ways to hear of the next one. */
 export const follow: readonly FollowLink[] = [
   { label: "Follow by feed", href: "#feed", icon: <RssIcon /> },
-  { label: "Get it by mail", href: "#mail", icon: <MailIcon /> },
+  { label: "Get it by email", href: "#mail", icon: <MailIcon /> },
 ];
 
 /** The newest first. */

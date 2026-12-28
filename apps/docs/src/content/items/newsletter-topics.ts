@@ -17,7 +17,7 @@ export default {
   ],
   makeItYours: [
     {
-      text: "Each letter has its days in a month of four weeks, from 0 for the first Monday to 27 for the last Sunday. The sum of the mails and the picture of the month are worked out from them. One without a fixed day says so in `besides`.",
+      text: "Each letter has its days in a month of four weeks, from 0 for the first Monday to 27 for the last Sunday. The sum of the emails and the picture of the month are worked out from them. One without a fixed day says so in `besides`.",
     },
     {
       text: "A link from elsewhere may choose for people: `?letter=kitchen`, or `?letter=kitchen,puzzles`. Nothing else is ticked before they have done it.",

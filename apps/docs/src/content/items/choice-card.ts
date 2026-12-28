@@ -128,7 +128,7 @@ export default {
     {
       component: "RadioCard",
       rows: { ...radioProps, ...cardProps },
-      inherits: everyPropOf("radio", "Base UI Radio"),
+      inherits: everyPropOf("radio-group", "Base UI Radio"),
     },
     {
       component: "CheckboxCard",

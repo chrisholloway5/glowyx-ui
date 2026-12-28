@@ -83,7 +83,7 @@ export default function UseLongPressBasic() {
       <p role="status" className="min-h-10 px-3 text-muted-foreground text-sm">
         {chosen.length > 0
           ? `${chosen.length} chosen. `
-          : "Press a mail to open it, hold it to choose it. "}
+          : "Press an email to open it, hold it to choose it. "}
         {open && `Opened “${open}”.`}
       </p>
     </div>

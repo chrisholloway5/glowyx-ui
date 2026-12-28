@@ -27,7 +27,7 @@ export default function CustomerCardBasic() {
         </ul>
       </CustomerCardSection>
       <CustomerCardSection title="Notes">
-        <p>Calls before the shop opens. Prefers a call to a mail.</p>
+        <p>Calls before the shop opens. Prefers a call to an email.</p>
       </CustomerCardSection>
     </CustomerCard>
   );

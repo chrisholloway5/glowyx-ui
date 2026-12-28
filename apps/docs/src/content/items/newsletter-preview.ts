@@ -24,5 +24,5 @@ export default {
     },
   ],
   accessibility:
-    "The sheet is an article with the letter's subject as its heading and one link, so nothing in the part that fades out can take the focus. It is text and no picture of a mail: it can be read out, enlarged and translated. The sheet underneath is decoration.",
+    "The sheet is an article with the letter's subject as its heading and one link, so nothing in the part that fades out can take the focus. It is text and no picture of an email: it can be read out, enlarged and translated. The sheet underneath is decoration.",
 } as const satisfies Item;

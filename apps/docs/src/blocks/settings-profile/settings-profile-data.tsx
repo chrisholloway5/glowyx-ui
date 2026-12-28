@@ -47,7 +47,7 @@ export const labels = {
   name: "Full name",
   noName: "Enter your name.",
   nickname: "What should we call you?",
-  nicknameHint: "We greet you with it, here and in our mails.",
+  nicknameHint: "We greet you with it, here and in our emails.",
   handle: "Short name",
   handleHint: "People find you by it, and it is the address of your page.",
   /** While somebody waits for the answer, for a screen reader. */

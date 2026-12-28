@@ -20,7 +20,7 @@ function Plans() {
             <p className="text-pretty text-muted-foreground">{who}</p>
           </div>
           <p className="mt-auto flex flex-wrap items-baseline gap-x-2">
-            <span className="font-bold text-4xl tabular-nums tracking-tight">${price}</span>
+            <span className="font-bold text-4xl tabular-nums tracking-tight">${price}</span>{" "}
             <span className="text-muted-foreground">once, plus tax</span>
           </p>
           {buy && (
@@ -40,7 +40,7 @@ function Plans() {
 }
 
 export const guide: Guide = {
-  lead: "Glowyx UI is free for everything that isn't commercial. For work you pay once, and use it in as many projects as you like.",
+  lead: "Glowyx UI is free for everything that isn't commercial. For commercial work you pay once, and use it in as many projects as you like.",
   sections: [
     {
       id: "prices",
@@ -50,10 +50,10 @@ export const guide: Guide = {
           <Plans />
           {onSale && (
             <P>
-              Glowyx UI belongs to {company.name}. Stripe sells the licence for us, through its
-              service Onelink: you pay by card and in your own currency if you like, and the receipt
-              comes by mail. It is your licence: keep it. Within {REFUND_DAYS} days you can have{" "}
-              <GuideLink to="refunds">your money back</GuideLink>.
+              Glowyx UI belongs to {company.name}. Stripe sells the licence for us through its
+              service Onelink: you pay by card, in your own currency if you like, and get the
+              receipt by email. The receipt is the proof of your licence, so please keep it. Within{" "}
+              {REFUND_DAYS} days you can have <GuideLink to="refunds">your money back</GuideLink>.
             </P>
           )}
           {!onSale && (
@@ -65,17 +65,17 @@ export const guide: Guide = {
           <P>With each licence you get:</P>
           <List>
             <li>
-              All components, charts, effects, hooks, icons, sections and templates, also those that
-              move to Pro with version {proTemplates.since}.
+              All components, charts, effects, hooks, icons, sections and templates, including those
+              that move to Pro with version {proTemplates.since}.
             </li>
-            <li>As many projects as you like, your own and those of your clients.</li>
+            <li>As many projects as you like, your own and your clients'.</li>
             <li>
-              Every new version for 12 months. The versions of that time stay yours to use for good.
+              Every version that is out now, and every new one for 12 months, to use for good.
             </li>
           </List>
           <P>
-            Do you have a question first? Write to{" "}
-            <A href={`mailto:${company.email}`}>{company.email}</A>. All terms are in{" "}
+            Do you have a question before you buy? Write to{" "}
+            <A href={`mailto:${company.email}`}>{company.email}</A>. The full terms are in{" "}
             <A href={sourceUrl("COMMERCIAL-LICENSE.md")}>the commercial licence</A> and in the{" "}
             <GuideLink to="terms">terms of sale</GuideLink>.
           </P>
@@ -100,7 +100,7 @@ export const guide: Guide = {
           </P>
           <P>
             From version {proTemplates.since} on, one <A href="/docs/templates/">whole template</A>{" "}
-            is free in this way, and the others are for those who have a licence for commercial use.
+            is free in this way, and the others come only with a licence for commercial use.
           </P>
         </>
       ),
@@ -111,18 +111,16 @@ export const guide: Guide = {
       content: (
         <>
           <List>
-            <li>
-              The website, the shop or the app of a business, also one that is just beginning.
-            </li>
-            <li>Tools that only the people inside a company use.</li>
+            <li>The website, shop or app of a business, including one that is just starting.</li>
+            <li>Tools that are used only inside a company.</li>
             <li>Work that a client pays you for.</li>
           </List>
           <P>
             Count the people who write or change code with Glowyx UI in it. Designers, testers and
-            the people who use what you made need no licence.
+            the people who use what you make need no licence.
           </P>
           <P>
-            The licence here holds from version 1.0.1 on. Fonts, the drawings from Lucide and other
+            This licence applies from version 1.0.1 on. Fonts, the drawings from Lucide and other
             people's work keep the licences they came with.
           </P>
         </>

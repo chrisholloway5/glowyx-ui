@@ -65,7 +65,7 @@ export const plans: readonly PricePlan[] = [
     features: [
       { text: "Two events a year" },
       { text: "Board and checklists" },
-      { text: "Reminders by mail" },
+      { text: "Reminders by email" },
       { text: "Plans to print and hang up" },
     ],
     action: { label: "Start for nothing", href: "/start?plan=room" },

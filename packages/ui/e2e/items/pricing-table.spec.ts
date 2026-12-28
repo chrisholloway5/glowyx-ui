@@ -13,7 +13,7 @@ for (const width of [1280, 360])
   }) => {
     await page.setViewportSize({ width, height: 640 });
     await openPiece(page, show);
-    const line = page.getByRole("row", { name: /^Answers by mail/ });
+    const line = page.getByRole("row", { name: /^Answers by email/ });
     await line.evaluate((row) => row.scrollIntoView({ block: "center" }));
     await expect.poll(() => headTop(page)).toBe(0);
     await expect(line).toBeInViewport();

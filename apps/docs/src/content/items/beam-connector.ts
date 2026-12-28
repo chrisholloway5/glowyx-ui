@@ -82,7 +82,7 @@ const lineProps: PropDocs<BeamConnectorLineProps> = {
   label: {
     type: "string",
     description:
-      'What screen readers say for the line, instead of the names of its nodes: "New mail arrives in the hub".',
+      'What screen readers say for the line, instead of the names of its nodes: "New email arrives in the hub".',
   },
   flow: {
     type: '"forward" | "back" | "both" | "none"',

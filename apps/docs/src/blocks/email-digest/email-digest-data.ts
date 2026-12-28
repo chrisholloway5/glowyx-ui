@@ -134,5 +134,5 @@ export const labels = {
   often: "Too often?",
   less: "Get it once a month instead",
   unsubscribe: "Unsubscribe",
-  settings: "Choose which mails you get",
+  settings: "Choose which emails you get",
 };

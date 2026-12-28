@@ -108,7 +108,7 @@ export function EmailConfirm({
         data-email-problem={
           href || code
             ? undefined
-            : "This mail has neither a button nor a code, so nobody can confirm anything with it."
+            : "This email has neither a button nor a code, so nobody can confirm anything with it."
         }
       >
         <EmailLogo name={name} src={src} {...logo} space={24} />

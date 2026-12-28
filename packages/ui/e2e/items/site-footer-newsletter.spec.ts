@@ -11,7 +11,7 @@ for (const width of [390, 820, 1280]) {
     const before = await foot.boundingBox();
     await page.getByRole("textbox", { name: "Your email address" }).fill("ines@kelpworth.example");
     await page.keyboard.press("Enter");
-    await expect(page.getByText(/Look into your mail/)).toBeVisible();
+    await expect(page.getByText(/Look into your email/)).toBeVisible();
     const after = await foot.boundingBox();
     expect(Math.abs((after?.height ?? 0) - (before?.height ?? 1))).toBeLessThanOrEqual(1);
   });

@@ -23,7 +23,7 @@ const code: PropDocs<EmailCodeOwnProps> = {
     type: '"hidden" | "shown"',
     default: '"hidden"',
     description:
-      "Whether a list of mails may show it, as on a phone that is locked. A frame with a preview shows that in any case.",
+      "Whether a list of emails may show it, as on a phone that is locked. A frame with a preview shows that in any case.",
   },
   space: { type: "number", default: "16", description: "The space below it, in px." },
   labels: {
@@ -36,7 +36,7 @@ export default {
   kind: "component",
   id: "email-code",
   title: "Email Code",
-  description: "A code in a mail that is easy to read, and is copied without spaces.",
+  description: "A code in an email that is easy to read, and is copied without spaces.",
   category: "data-display",
   keywords: ["verification code", "one-time code", "otp email", "sign-in code", "2fa"],
   needs: ["email-frame"],
@@ -53,13 +53,13 @@ export default {
     },
     {
       id: "preview",
-      title: "Not in the list of mails",
-      text: 'A list of mails shows the first words of a mail, on a phone that is locked too. With `preview="hidden"` it finds signs without a width before the code. Leave the code out of the subject as well, and out of the `preview` of the `EmailFrame`.',
+      title: "Not in the list of emails",
+      text: 'A list of emails shows the first words of an email, on a phone that is locked too. With `preview="hidden"` it finds signs without a width before the code. Leave the code out of the subject as well, and out of the `preview` of the `EmailFrame`.',
     },
     {
       id: "phones",
       title: "What phones fill in",
-      text: "With `site`, the text version has the line `@tern.example #481920`. Phones know that form from text messages. Whether they fill in a code from a mail is up to them, and we haven't tried it.",
+      text: "With `site`, the text version has the line `@tern.example #481920`. Phones know that form from text messages. Whether they fill in a code from an email is up to them, and we haven't tried it.",
     },
   ],
   props: [{ component: "EmailCode", rows: code, inherits: emailPartNote("table") }],

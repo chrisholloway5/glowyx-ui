@@ -53,7 +53,7 @@ const columns: DataColumn<Shift>[] = [
   },
   {
     id: "mail",
-    header: "E-mail",
+    header: "Email",
     edit: "text",
     validate: (value) => (String(value).includes("@") ? undefined : "An address has an @"),
   },

@@ -17,7 +17,7 @@ export default {
       text: "The `state` is `ready` for the invited address, `other` for another account, `known` and `new` for somebody who is signed out, and `member`, `expired`, `withdrawn`, `full` or `company`. Say `known` only if the link came from the invited mailbox, and `member` only to somebody who is signed in: both tell that the address has an account. `new` offers both ways and tells nothing.",
     },
     {
-      text: "Whoever holds the link reads this page, and links are passed on. So hand over the `faces` only for `ready`, and for `other` an `email` that is cut short, such as `a…@example.com`. A link that somebody could copy proves no mailbox: then `onSignUp` makes no account yet. It answers the same whether the address has one or not, and a mail to that address does the rest:",
+      text: "Whoever holds the link reads this page, and links are passed on. So hand over the `faces` only for `ready`, and for `other` an `email` that is cut short, such as `a…@example.com`. A link that somebody could copy proves no mailbox: then `onSignUp` makes no account yet. It answers the same whether the address has one or not, and an email to that address does the rest:",
       code: 'return { ok: true, data: { href: "/check-inbox" } };',
     },
     {

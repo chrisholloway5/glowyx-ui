@@ -23,7 +23,7 @@ const onError: PropRow = {
 const answer: PropDocs<SignupFormAnswer> = {
   confirm: {
     type: "boolean",
-    description: "Whether a link in a mail has to be pressed before the address counts.",
+    description: "Whether a link in an email has to be pressed before the address counts.",
   },
   error: {
     type: "string",
@@ -36,7 +36,7 @@ const form: PropDocs<SignupFormOwnProps> = {
   onSubscribe: {
     type: "(values, { signal, formData }) => Promise<SignupFormAnswer>",
     description:
-      "Sends the address in values.email. Resolve with nothing when all is done, with { confirm: true } when a link in a mail has to be pressed first, or with { error } and a reason to read. Without it the browser posts the form to action.",
+      "Sends the address in values.email. Resolve with nothing when all is done, with { confirm: true } when a link in an email has to be pressed first, or with { error } and a reason to read. Without it the browser posts the form to action.",
   },
   onError,
   label: { type: "ReactNode", default: '"Email address"', description: "Names the field." },
@@ -115,7 +115,7 @@ const done: PropDocs<SignupFormDoneOwnProps> = {
   status: {
     type: '"confirm" | "done"',
     default: '"confirm"',
-    description: "Whether a link in a mail has to be pressed first, or nothing is left to do.",
+    description: "Whether a link in an email has to be pressed first, or nothing is left to do.",
   },
   email: { type: "string", description: "The address that was sent." },
   onEdit: {
@@ -204,13 +204,13 @@ export default {
     {
       id: "answer",
       title: "What to answer",
-      text: "Return `{ confirm: true }` when your server has sent a mail with a link to press: the form says so and names the address, with a way back for a slip. Return nothing when all is done. Return `{ error }` with a reason that helps: it stands at the field, and the address stays. If your function throws, the form asks to check the connection.",
+      text: "Return `{ confirm: true }` when your server has sent an email with a link to press: the form says so and names the address, with a way back for a slip. Return nothing when all is done. Return `{ error }` with a reason that helps: it stands at the field, and the address stays. If your function throws, the form asks to check the connection.",
       code: 'async function subscribe({ email }: { email: string }) {\n  const reply = await fetch("/api/newsletter", { method: "POST", body: JSON.stringify({ email }) });\n  if (reply.status === 422) return { error: "This address can\'t get mail." };\n  if (!reply.ok) throw new Error("The server answered " + reply.status);\n  return { confirm: true };\n}',
     },
     {
       id: "known",
       title: "An address you know already",
-      text: 'Give the same answer as for a new one, and as fast. "You\'re already subscribed" tells a stranger who is on your list. Write it into the mail instead, which only the owner of the address reads.',
+      text: 'Give the same answer as for a new one, and as fast. "You\'re already subscribed" tells a stranger who is on your list. Write it into the email instead, which only the owner of the address reads.',
     },
     {
       id: "without-a-script",

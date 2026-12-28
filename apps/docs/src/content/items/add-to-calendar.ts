@@ -58,7 +58,7 @@ const button: PropDocs<AddToCalendarOwnProps> = {
   },
 };
 
-/** What an Event Calendar draws or an invitation by mail needs says nothing here. */
+/** What an Event Calendar draws or an invitation by email needs says nothing here. */
 type Unused =
   "resourceId" | "calendarId" | "tone" | "readOnly" | "data" | "organizer" | "attendees";
 const event: PropDocs<Omit<CalendarLinkEvent, Unused>> = {
@@ -158,7 +158,7 @@ export default {
     {
       id: "web",
       title: "Calendars on the web",
-      text: "An address opens the event there, filled in, and the reader saves it. Nothing is loaded from these companies and nothing is sent to them before somebody chooses one. An address stays under 1,800 characters: a long description is cut, and the page of the event stays below it. Only Google's takes an event that repeats, and none of them days that are left out, so then the others aren't offered. The companies don't document these addresses and may change them. For mails, `calendarLinks.google.getHref(event)` gives the address alone.",
+      text: "An address opens the event there, filled in, and the reader saves it. Nothing is loaded from these companies and nothing is sent to them before somebody chooses one. An address stays under 1,800 characters: a long description is cut, and the page of the event stays below it. Only Google's takes an event that repeats, and none of them days that are left out, so then the others aren't offered. The companies don't document these addresses and may change them. For emails, `calendarLinks.google.getHref(event)` gives the address alone.",
     },
     {
       id: "change",

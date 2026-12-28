@@ -223,7 +223,7 @@
       "name": "contact-log",
       "type": "registry:ui",
       "title": "Contact Log",
-      "description": "Writes down a call, visit or mail in seconds: with whom, the outcome, what is next.",
+      "description": "Writes down a call, visit or email in seconds: with whom, the outcome, what is next.",
       "files": [
         {
           "path": "packages/ui/src/components/ui/contact-log.tsx",
@@ -295,7 +295,7 @@
       "name": "email-field",
       "type": "registry:ui",
       "title": "Email Field",
-      "description": "An e-mail input that notices a mistyped provider and offers the right one.",
+      "description": "An email input that notices a mistyped provider and offers the right one.",
       "files": [
         {
           "path": "packages/ui/src/components/ui/email-field.tsx",
@@ -823,7 +823,7 @@
       "name": "recipients-field",
       "type": "registry:ui",
       "title": "Recipients Field",
-      "description": "To, Copy and Hidden copy of a mail, with addresses as chips and outsiders marked.",
+      "description": "To, Copy and Hidden copy of an email, with addresses as chips and outsiders marked.",
       "files": [
         {
           "path": "packages/ui/src/components/ui/recipients-field.tsx",
@@ -1125,7 +1125,7 @@
       "name": "tags-input",
       "type": "registry:ui",
       "title": "Tags Input",
-      "description": "Turns typed or pasted words into tags: labels, keywords, e-mail addresses.",
+      "description": "Turns typed or pasted words into tags: labels, keywords, email addresses.",
       "files": [
         {
           "path": "packages/ui/src/components/ui/tags-input.tsx",
@@ -2232,7 +2232,7 @@
       "name": "email-code",
       "type": "registry:ui",
       "title": "Email Code",
-      "description": "A code in a mail that is easy to read, and is copied without spaces.",
+      "description": "A code in an email that is easy to read, and is copied without spaces.",
       "files": [
         {
           "path": "packages/ui/src/components/ui/email-code.tsx",
@@ -2977,7 +2977,7 @@
       "name": "email-image",
       "type": "registry:ui",
       "title": "Email Image",
-      "description": "A picture in a mail that still says something while pictures are blocked.",
+      "description": "A picture in an email that still says something while pictures are blocked.",
       "files": [
         {
           "path": "packages/ui/src/components/ui/email-image.tsx",
@@ -3410,7 +3410,7 @@
       "name": "email-foot",
       "type": "registry:ui",
       "title": "Email Foot",
-      "description": "The end of a mail: who sent it and why, an address, and the way out of the list.",
+      "description": "The end of an email: who sent it and why, an address, and the way out of the list.",
       "files": [
         {
           "path": "packages/ui/src/components/ui/email-foot.tsx",
@@ -3883,7 +3883,7 @@
       "name": "email-columns",
       "type": "registry:ui",
       "title": "Email Columns",
-      "description": "Two or three columns in a mail that stand below each other on a phone.",
+      "description": "Two or three columns in an email that stand below each other on a phone.",
       "files": [
         {
           "path": "packages/ui/src/components/ui/email-columns.tsx",
@@ -3896,7 +3896,7 @@
       "name": "email-frame",
       "type": "registry:ui",
       "title": "Email Frame",
-      "description": "The outer page of a mail, and the function that writes the HTML to send.",
+      "description": "The outer page of an email, and the function that writes the HTML to send.",
       "files": [
         {
           "path": "packages/ui/src/components/ui/email-frame.tsx",
@@ -8005,7 +8005,7 @@
       "name": "email-button",
       "type": "registry:ui",
       "title": "Email Button",
-      "description": "A button for a mail that can be pressed anywhere on its face, without a picture.",
+      "description": "A button for an email that can be pressed anywhere on its face, without a picture.",
       "files": [
         {
           "path": "packages/ui/src/components/ui/email-button.tsx",
@@ -8018,7 +8018,7 @@
       "name": "email-lines",
       "type": "registry:ui",
       "title": "Email Lines",
-      "description": "What was bought with picture, number and price, and the sums beneath, in a mail.",
+      "description": "What was bought with picture, number and price, and the sums beneath, in an email.",
       "files": [
         {
           "path": "packages/ui/src/components/ui/email-lines.tsx",
@@ -10747,7 +10747,7 @@
       "name": "check-inbox",
       "type": "registry:block",
       "title": "Check Your Inbox",
-      "description": "Says which mail to look for, sends it again and lets people mend a wrong address.",
+      "description": "Says which email to look for, sends it again and lets people mend a wrong address.",
       "files": [
         {
           "path": "apps/docs/src/blocks/check-inbox/check-inbox.tsx",
@@ -11151,7 +11151,7 @@
       "name": "new-password",
       "type": "registry:block",
       "title": "New Password",
-      "description": "Sets a new password from the link in the mail, and says what happens to other devices.",
+      "description": "Sets a new password from the link in the email, and says what happens to other devices.",
       "files": [
         {
           "path": "apps/docs/src/blocks/new-password/new-password.tsx",
@@ -11815,7 +11815,7 @@
       "name": "verify-code",
       "type": "registry:block",
       "title": "Verify Code",
-      "description": "Six digits from a mail or a text message, filled in by the phone, a paste or by hand.",
+      "description": "Six digits from an email or a text message, filled in by the phone, a paste or by hand.",
       "files": [
         {
           "path": "apps/docs/src/blocks/verify-code/verify-code.tsx",
@@ -15346,7 +15346,7 @@
       "name": "email-text",
       "type": "registry:ui",
       "title": "Email Text",
-      "description": "Headings, paragraphs, links and lists for a mail, and a line between two parts.",
+      "description": "Headings, paragraphs, links and lists for an email, and a line between two parts.",
       "files": [
         {
           "path": "packages/ui/src/components/ui/email-text.tsx",
@@ -24118,7 +24118,7 @@
       "name": "use-resend",
       "type": "registry:hook",
       "title": "useResend",
-      "description": "Lets people ask for a mail or code again, with a wait that survives a reload.",
+      "description": "Lets people ask for an email or code again, with a wait that survives a reload.",
       "files": [
         {
           "path": "packages/ui/src/hooks/use-resend.ts",
@@ -25222,7 +25222,7 @@
       "name": "auth-resend",
       "type": "registry:component",
       "title": "Auth Resend",
-      "description": "The button that sends a mail or a code again, and says how long it takes.",
+      "description": "The button that sends an email or a code again, and says how long it takes.",
       "files": [
         {
           "path": "packages/ui/src/components/ui/auth-resend.tsx",
@@ -27406,7 +27406,7 @@
       "name": "email-field-suggest",
       "type": "registry:lib",
       "title": "Email Field Suggest",
-      "description": "Cleans an e-mail address, and finds the provider that a mistyped one was meant for.",
+      "description": "Cleans an email address, and finds the provider that a mistyped one was meant for.",
       "files": [
         {
           "path": "packages/ui/src/lib/email-field-suggest.ts",
@@ -27418,7 +27418,7 @@
       "name": "email-parts",
       "type": "registry:lib",
       "title": "Email Parts",
-      "description": "The colours, the type and the tables that the parts of a mail share.",
+      "description": "The colours, the type and the tables that the parts of an email share.",
       "files": [
         {
           "path": "packages/ui/src/lib/email-parts.tsx",
@@ -29974,7 +29974,7 @@
       "name": "render-email",
       "type": "registry:lib",
       "title": "Render Email",
-      "description": "Writes a mail out of React elements: HTML for mail programs, and the same as text.",
+      "description": "Writes an email out of React elements: HTML for mail programs, and the same as text.",
       "files": [
         {
           "path": "packages/ui/src/lib/render-email.ts",

@@ -14,7 +14,7 @@ export default {
       code: '<OrderConfirmation\n  order={{ ...order, payment: { ...order.payment, state: "checking" } }}\n/>',
     },
     {
-      text: "The link in the mail is passed on and stays in the history of shared computers. Send `customer` and `addresses` only to somebody who has signed in or has just paid in this browser. For everybody else leave them out on your server, with the card's digits, the code for the shop and the carrier's news, which may name a neighbour: what was sent can be read by everybody, whether the page shows it or not. The page then says that they aren't shown, and `unlock` leads to where people say who they are.",
+      text: "The link in the email is passed on and stays in the history of shared computers. Send `customer` and `addresses` only to somebody who has signed in or has just paid in this browser. For everybody else leave them out on your server, with the card's digits, the code for the shop and the carrier's news, which may name a neighbour: what was sent can be read by everybody, whether the page shows it or not. The page then says that they aren't shown, and `unlock` leads to where people say who they are.",
       code: "const order = await orderOf(number);\nconst { customer, addresses, pickupCode, ...open } = order;\nconst forAll = {\n  ...open,\n  payment: { ...open.payment, last4: undefined },\n  shipments: open.shipments.map((shipment) => ({ ...shipment, events: [] })),\n};\n\nreturn <OrderConfirmation order={isTheirs ? order : forAll} />;",
     },
     {

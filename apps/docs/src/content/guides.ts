@@ -205,7 +205,7 @@ export const guideList = [
     title: "Terms of sale",
     searchTitle: "Terms of sale",
     description:
-      "Who sells the licence for commercial use of Glowyx UI, what you buy, what we promise, and which law holds.",
+      "Who sells the licence for commercial use of Glowyx UI, what you buy, what we promise, and which law applies.",
     keywords: ["terms", "terms and conditions", "legal", "company", "contact", "liability", "law"],
   },
   {

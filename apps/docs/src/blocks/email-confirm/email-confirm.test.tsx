@@ -89,12 +89,12 @@ describe("EmailConfirm", () => {
     expect(html.length).toBeLessThan(40_000);
   });
 
-  it("says while you work on it that a mail with neither can't be answered", async () => {
+  it("says while you work on it that an email with neither can't be answered", async () => {
     const { problems } = await send({ href: null, code: null });
     expect(problems).toEqual([expect.stringContaining("neither a button nor a code")]);
   });
 
-  it("keeps the code out of the line that a list of mails shows", async () => {
+  it("keeps the code out of the line that a list of emails shows", async () => {
     const { html } = await send();
     const mail = new DOMParser().parseFromString(html, "text/html");
     const preview = mail.querySelector("[style*='display:none']")?.textContent ?? "";
@@ -121,11 +121,11 @@ describe("EmailConfirm", () => {
 
       The button and the code work for 20 minutes.
 
-      You didn’t sign up? Then somebody has mistyped their address. Leave this mail alone: nothing happens without you.
+      You didn’t sign up? Then somebody has mistyped their address. Leave this email alone: nothing happens without you.
 
       Help (https://tolmere.example/help) · Privacy (https://tolmere.example/privacy)
 
-      You get this mail because this address was entered at tolmere.example.
+      You get this email because this address was entered at tolmere.example.
 
       Tolmere Ltd
       4 Quay Row, Harlow
