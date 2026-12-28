@@ -91,7 +91,8 @@ test("a reload keeps what was entered, and never the payment", {
   await page.reload();
   await expect(part(page, "restored")).toContainText("What you entered before is filled in again.");
   expect(await stored(page)).toContain("ida@example.com");
-  expect(await stored(page)).not.toMatch(/4242|payment/i);
+  // Without the time it was stored at, which can have the same digits.
+  expect((await stored(page)).replace(/at\W+\d{13}/g, "")).not.toMatch(/4242|payment/i);
   await expect(field(page, "Email")).toHaveValue("ida@example.com");
   await expect(field(page, "Full name")).toHaveValue("Ida");
   await expect(field(page, "Your words")).toHaveValue("Ring twice");

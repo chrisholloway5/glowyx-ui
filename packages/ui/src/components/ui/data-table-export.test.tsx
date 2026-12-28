@@ -194,6 +194,8 @@ describe("DataTableExport", () => {
     );
     await choose(user, "CSV file");
     expect(button()).toHaveAttribute("aria-busy", "true");
+    // The first menu fades, and has the same words by then.
+    await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
     await user.click(button());
     await user.click(await screen.findByRole("menuitem", { name: "Cancel export" }));
     expect(signal?.aborted).toBe(true);
