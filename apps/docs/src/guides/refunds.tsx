@@ -18,8 +18,8 @@ export const guide: Guide = {
               link to your order.
             </li>
             <li>
-              Or <A href={company.contact}>write to us</A>. Give the email address that you bought
-              with and the day, and never the number of your card.
+              Or write to <A href={`mailto:${company.email}`}>{company.email}</A>. Give the email
+              address that you bought with and the day, and never the number of your card.
             </li>
           </List>
           <P>

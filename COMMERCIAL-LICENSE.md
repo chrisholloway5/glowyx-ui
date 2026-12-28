@@ -47,4 +47,4 @@ The law of England and Wales holds, and its courts decide. A consumer in another
 
 ## Your proof
 
-The receipt for your payment, with your name and the number of developers on it, is the proof of this licence. Keep it.
+The receipt for your payment, with your name and the number of developers on it, is the proof of this licence. Keep it. If you lose it, or have a question about this licence, write to <info@progressiverobot.com>.

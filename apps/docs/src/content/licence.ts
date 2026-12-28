@@ -52,6 +52,7 @@ export const company = {
   name: "Progressive Robot Ltd",
   number: "15400700",
   office: "Egerton House, 55 Hoole Road, Chester, England, CH2 3NJ",
+  email: "info@progressiverobot.com",
   contact: "https://www.progressiverobot.com/contact/",
   privacy: "https://www.progressiverobot.com/privacy-policy/",
   phone: "+44 1244 911212",

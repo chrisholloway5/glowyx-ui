@@ -59,7 +59,7 @@ export const guide: Guide = {
           {!onSale && (
             <P>
               You can't pay here yet. Until you can,{" "}
-              <A href={company.contact}>ask us for a licence</A>.
+              <A href={`mailto:${company.email}`}>ask us for a licence</A>.
             </P>
           )}
           <P>With each licence you get:</P>
@@ -74,8 +74,9 @@ export const guide: Guide = {
             </li>
           </List>
           <P>
-            Do you have a question first? <A href={company.contact}>Write to us</A>. All terms are
-            in <A href={sourceUrl("COMMERCIAL-LICENSE.md")}>the commercial licence</A> and in the{" "}
+            Do you have a question first? Write to{" "}
+            <A href={`mailto:${company.email}`}>{company.email}</A>. All terms are in{" "}
+            <A href={sourceUrl("COMMERCIAL-LICENSE.md")}>the commercial licence</A> and in the{" "}
             <GuideLink to="terms">terms of sale</GuideLink>.
           </P>
         </>

@@ -113,6 +113,9 @@ export function Footer() {
         <To href="/docs/terms/">Terms of sale</To>
         <To href="/docs/refunds/">Refunds</To>
         <To href="/docs/privacy/">Privacy</To>
+        <a href={`mailto:${company.email}`} className={outside}>
+          {company.email}
+        </a>
         <a href={GITHUB_URL} className={outside}>
           GitHub
         </a>

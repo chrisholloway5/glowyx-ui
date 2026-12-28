@@ -11,9 +11,9 @@ export const guide: Guide = {
       title: "Who is responsible",
       content: (
         <P>
-          {company.name}, company number {company.number}, {company.office}.{" "}
-          <A href={company.contact}>Write to us</A> or call {company.phone} with any question about
-          your data.
+          {company.name}, company number {company.number}, {company.office}. Write to{" "}
+          <A href={`mailto:${company.email}`}>{company.email}</A> or call {company.phone} with any
+          question about your data.
         </P>
       ),
     },
@@ -64,9 +64,10 @@ export const guide: Guide = {
       title: "When you write to us",
       content: (
         <P>
-          We use what you write to answer you. Our contact form is on our company's website, which
-          has <A href={company.privacy}>a privacy policy of its own</A>. What you write in the
-          issues and discussions on GitHub is public.
+          We use what you write to answer you, and your email address to send the answer. Our{" "}
+          <A href={company.contact}>contact form</A> is on our company's website, which has{" "}
+          <A href={company.privacy}>a privacy policy of its own</A>. What you write in the issues
+          and discussions on GitHub is public.
         </P>
       ),
     },

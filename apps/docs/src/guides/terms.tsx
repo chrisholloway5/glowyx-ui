@@ -20,7 +20,11 @@ export const guide: Guide = {
             <li>Company number: {company.number}</li>
             <li>Registered office: {company.office}</li>
             <li>
-              Contact: <A href={company.contact}>write to us</A>, or call {company.phone}
+              Email: <A href={`mailto:${company.email}`}>{company.email}</A>
+            </li>
+            <li>Phone: {company.phone}</li>
+            <li>
+              Contact form: <A href={company.contact}>on our company's website</A>
             </li>
           </List>
         </>
