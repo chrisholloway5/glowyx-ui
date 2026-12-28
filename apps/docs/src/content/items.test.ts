@@ -1,4 +1,5 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { items } from "../lists/items";
@@ -280,5 +281,13 @@ describe("props table notes", () => {
       text: "Every part also takes render, className and any attribute of its element. More on render in",
       ...useRender,
     });
+  });
+
+  it("lead only to parts that Base UI has", () => {
+    const baseUi = createRequire(import.meta.url)("@base-ui/react/package.json");
+    const linked = JSON.stringify(items).matchAll(/base-ui\.com\/react\/components\/([\w-]+)/g);
+    const parts = new Set(Array.from(linked, ([, part]) => `./${part}`));
+    expect(parts.size).toBeGreaterThan(20);
+    expect(Array.from(parts).filter((part) => !(part in baseUi.exports))).toEqual([]);
   });
 });

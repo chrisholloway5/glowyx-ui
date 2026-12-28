@@ -1,6 +1,5 @@
 import type { SaveBarLabels, SaveBarMessageProps, SaveBarOwnProps } from "glowyx-ui";
 import type { Item } from "../item.ts";
-import { everyPropOf } from "../shared/parts.ts";
 import type { PropDocs } from "../types.ts";
 
 const barRows: PropDocs<SaveBarOwnProps> = {
@@ -211,7 +210,11 @@ export default {
     {
       component: "SaveBar",
       rows: barRows,
-      inherits: everyPropOf("save-bar", "every section prop"),
+      inherits: {
+        text: "Also takes the props of a section element. See",
+        label: "MDN",
+        href: "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/section",
+      },
     },
     { component: "SaveBarMessage", rows: messageRows },
     { component: "labels", rows: labelRows },

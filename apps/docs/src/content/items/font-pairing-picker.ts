@@ -111,7 +111,7 @@ export default {
     {
       component: "FontPairingPicker",
       rows: pickerRows,
-      inherits: everyPropOf("radio", "Base UI RadioGroup"),
+      inherits: everyPropOf("radio-group", "Base UI RadioGroup"),
     },
     {
       component: "FontPairingPreview",
