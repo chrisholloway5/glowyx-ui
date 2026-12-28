@@ -98,7 +98,7 @@ const outside =
 export function Footer() {
   return (
     <footer className="home-footer">
-      <p>Glowyx UI is free for non-commercial use.</p>
+      <p>© 2026 Progressive Robot Ltd. Free for non-commercial use.</p>
       <nav aria-label="Footer">
         <To href="/docs/getting-started/">Guides</To>
         <To href="/docs/components/">All components</To>

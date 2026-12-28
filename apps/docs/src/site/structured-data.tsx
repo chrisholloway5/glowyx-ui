@@ -34,7 +34,7 @@ const frontPage = (): object[] => {
       programmingLanguage: "TypeScript",
       runtimePlatform: "React",
       license: sourceUrl("LICENSE"),
-      isAccessibleForFree: true,
+      usageInfo: `${SITE_URL}/docs/pricing/`,
       version: npmVersion(),
     },
   ];
@@ -69,7 +69,7 @@ export function structuredData(path: string): object[] {
       programmingLanguage: item.kind === "theme" ? "CSS" : "TypeScript",
       ...(item.kind !== "theme" && { runtimePlatform: "React" }),
       license: sourceUrl("LICENSE"),
-      isAccessibleForFree: true,
+      usageInfo: `${SITE_URL}/docs/pricing/`,
       ...(inPackage(item) && { version: npmVersion() }),
     },
   ];

@@ -105,6 +105,10 @@ export const guide: Guide = {
             use TypeScript. The oldest browsers it supports are Chrome and Edge 111, Safari 16.4 and
             Firefox 128, the same as Tailwind CSS v4.
           </P>
+          <P>
+            It is free for non-commercial use. For work, also inside a company, you need{" "}
+            <A href="/docs/pricing/">a licence for commercial use</A>.
+          </P>
           <InstallCommand command="npm install glowyx-ui" what="the npm command" />
           <P>
             Then it needs one stylesheet, and which one depends on your app:{" "}

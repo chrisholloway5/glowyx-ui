@@ -29,7 +29,7 @@ export const version = "3.2";
 
 /** Those of the whole site. The licence is one of them. */
 export const links: FooterLink[] = [
-  { label: "MIT licence", href: "/licence" },
+  { label: "Licence", href: "/licence" },
   { label: "Report a problem", href: "/report" },
   { label: "Security", href: "/security" },
   { label: "Privacy", href: "/privacy" },
