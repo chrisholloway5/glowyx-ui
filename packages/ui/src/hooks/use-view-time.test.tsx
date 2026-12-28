@@ -63,8 +63,28 @@ describe("useViewTime", () => {
     act(() => vi.advanceTimersByTime(2500));
     expect(el).toHaveTextContent("2");
     act(() => triggerIntersection(el, true));
-    act(() => vi.advanceTimersByTime(1500));
+    act(() => vi.advanceTimersByTime(1499));
     expect(el).toHaveTextContent("3");
+    // Half a second of before and one and a half of now are two.
+    act(() => vi.advanceTimersByTime(1));
+    expect(el).toHaveTextContent("4");
+  });
+
+  it("leaves no second out when the clock rings a moment early", () => {
+    const clock = performance.now.bind(performance);
+    const start = clock();
+    const now = vi.spyOn(performance, "now");
+    now.mockImplementation(() => (clock() - start === 1000 ? clock() - 0.6 : clock()));
+    render(<Probe />);
+    const el = screen.getByTestId("el");
+    act(() => triggerIntersection(el, true));
+    const drawn = new Set<string | null>();
+    for (let step = 0; step < 45; step++) {
+      act(() => vi.advanceTimersByTime(100));
+      drawn.add(el.textContent);
+    }
+    expect([...drawn]).toEqual(["0", "1", "2", "3", "4"]);
+    now.mockRestore();
   });
 
   it("counts an element taller than the window when it fills half of it", () => {
