@@ -26,9 +26,10 @@ export const metadata = pageMetadata("/");
 function Words() {
   return (
     <div className="home-words">
-      <h1>{inDigits(counts.components)} React components in your colour</h1>
+      <h1>{inDigits(counts.looks)} React components and variants in your colour</h1>
       <p>
-        Forms, charts, effects and whole pages, tested from the keyboard and{" "}
+        <To href="/docs/components/">{inDigits(counts.components)} components</To> in all their
+        sizes, styles and states: forms, charts, effects and more, tested from the keyboard and{" "}
         <To href="/docs/accessibility/">built to WCAG 2.2 AA</To>. Free for non-commercial use,{" "}
         <To href="/docs/pricing/">from $49 for work</To>.
       </p>
@@ -48,7 +49,8 @@ function Words() {
       {npm.released ? null : <p className="home-small">{firstRelease}</p>}
       {npm.newest > 0 ? (
         <p className="home-small">
-          {inDigits(npm.published)} on npm today, all {inDigits(counts.components)} to copy.
+          {inDigits(npm.published)} components on npm today, all {inDigits(counts.components)} to
+          copy.
         </p>
       ) : null}
     </div>
@@ -75,9 +77,6 @@ function Numbers() {
             </Fragment>
           );
         })}
-      <span>
-        <b>{inDigits(counts.looks)}</b> looks, all set with props
-      </span>
     </p>
   );
 }

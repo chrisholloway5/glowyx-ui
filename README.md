@@ -85,7 +85,7 @@ npm install glowyx-ui
 
 ## What's in it
 
-Counted in every variant, size and state you can ask for with props, the library has <!-- sync:looks -->30,396 components and variants<!-- /sync:looks -->. These are its groups:
+Counted in every variant, size and state you can ask for with props, the library has <!-- sync:looks -->30,396 components and variants<!-- /sync:looks -->. The table counts each component once, and has the sections, templates, themes, fonts and hooks too, which aren't in that number:
 
 <!-- sync:groups -->
 
