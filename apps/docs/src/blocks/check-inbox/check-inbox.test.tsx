@@ -69,7 +69,7 @@ describe("sending again", () => {
     expect(JSON.stringify({ ...sessionStorage })).not.toContain("ada");
   });
 
-  it("is possible at once for a mail that is of no use", () => {
+  it("is possible at once for an email that is of no use", () => {
     render(<CheckInbox defaultStatus="expired" />);
     expect(again()).not.toHaveAttribute("aria-disabled", "true");
     expect(screen.getByText(labels.expired)).toBeInTheDocument();
@@ -115,7 +115,7 @@ describe("a wrong address", () => {
   });
 });
 
-describe("asking what became of the mail", () => {
+describe("asking what became of the email", () => {
   const show = (props: CheckInboxProps) => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
     return render(<CheckInbox {...props} />);
@@ -152,7 +152,7 @@ describe("asking what became of the mail", () => {
     expect(onCheck).toHaveBeenCalledTimes(asked + 1);
   });
 
-  it("says that the mail came back, and stops saying so for the next one", async () => {
+  it("says that the email came back, and stops saying so for the next one", async () => {
     let status: CheckInboxStatus = "bounced";
     const answers: (() => void)[] = [];
     const onChangeAddress = sending();
@@ -190,5 +190,5 @@ describe("asking what became of the mail", () => {
 it("says that the sample sends nothing", async () => {
   render(<CheckInbox defaultStatus="expired" />);
   await userEvent.setup().click(again());
-  expect(await screen.findByText(/This is a sample: no mail was sent/)).toBeInTheDocument();
+  expect(await screen.findByText(/This is a sample: no email was sent/)).toBeInTheDocument();
 });

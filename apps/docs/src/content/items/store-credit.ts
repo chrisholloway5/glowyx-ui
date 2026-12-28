@@ -119,7 +119,7 @@ const code: PropDocs<StoreCreditCodeOwnProps> = {
   defaultCode: {
     type: "string",
     description:
-      "A code to begin with, from the link in a mail. The field is open then, and nothing is sent.",
+      "A code to begin with, from the link in an email. The field is open then, and nothing is sent.",
   },
   defaultOpen: {
     type: "boolean",

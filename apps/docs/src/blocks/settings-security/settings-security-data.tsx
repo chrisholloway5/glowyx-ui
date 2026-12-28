@@ -104,7 +104,7 @@ export const labels = {
   /** The texts and buttons of the things to do. Only the first one that fits is shown. */
   adviceText: {
     secondStep:
-      "Add a second step. Whoever gets hold of your password or your mail still can’t get in without your phone.",
+      "Add a second step. Whoever gets hold of your password or your email still can’t get in without your phone.",
     recoveryCodes: (left: number) =>
       left === 0
         ? "Your recovery codes are used up. Without one, a lost phone locks you out."

@@ -80,7 +80,7 @@ export const groups: readonly FooterGroup[] = [
 export const places: readonly FooterPlace[] = [
   { label: "Photos from the evenings", href: "#photos", icon: <CameraIcon /> },
   { label: "The journal as a feed", href: "#feed", icon: <RssIcon /> },
-  { label: "Write us a mail", href: "mailto:hello@loomferry.example", icon: <MailIcon /> },
+  { label: "Write us an email", href: "mailto:hello@loomferry.example", icon: <MailIcon /> },
 ];
 
 export const legal: readonly FooterLink[] = [

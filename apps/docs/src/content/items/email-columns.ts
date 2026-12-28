@@ -6,7 +6,7 @@ import type { PropDocs } from "../types.ts";
 const columns: PropDocs<EmailColumnsOwnProps> = {
   children: {
     type: "ReactNode",
-    description: "Required. Two or three, each an EmailColumn or one part of a mail.",
+    description: "Required. Two or three, each an EmailColumn or one part of an email.",
   },
   widths: {
     type: '"halves" | "third-rest" | "rest-third" | "thirds"',
@@ -35,7 +35,7 @@ const columns: PropDocs<EmailColumnsOwnProps> = {
     type: '"ltr" | "rtl"',
     default: '"ltr"',
     description:
-      'Which way the mail runs. Needed only with first="end" in one that runs from right to left.',
+      'Which way the email runs. Needed only with first="end" in one that runs from right to left.',
   },
 };
 
@@ -57,7 +57,7 @@ const column: PropDocs<EmailColumnOwnProps> = {
   },
   children: {
     type: "ReactNode",
-    description: "The parts of a mail that stand in it, below each other.",
+    description: "The parts of an email that stand in it, below each other.",
   },
 };
 
@@ -65,7 +65,7 @@ export default {
   kind: "component",
   id: "email-columns",
   title: "Email Columns",
-  description: "Two or three columns in a mail that stand below each other on a phone.",
+  description: "Two or three columns in an email that stand below each other on a phone.",
   category: "layout",
   keywords: ["email grid", "email layout", "newsletter columns", "two columns", "responsive email"],
   needs: ["email-frame"],

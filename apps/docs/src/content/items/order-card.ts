@@ -208,7 +208,7 @@ export default {
     {
       id: "day",
       title: "Which day it was",
-      text: "An order placed at half past midnight in Berlin was still placed on the day before in Lisbon. Pass the shop's `timeZone`, and the card, the invoice and the mail all have the same day. A plain day such as `2026-03-06` is written as it is.",
+      text: "An order placed at half past midnight in Berlin was still placed on the day before in Lisbon. Pass the shop's `timeZone`, and the card, the invoice and the email all have the same day. A plain day such as `2026-03-06` is written as it is.",
     },
     {
       id: "link",

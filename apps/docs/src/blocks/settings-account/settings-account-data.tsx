@@ -52,7 +52,7 @@ export const locale = "en-US";
 /** The words of its controls. */
 export const labels = {
   email: "Email address",
-  emailText: "You sign in with it, and all our mails go there.",
+  emailText: "You sign in with it, and all our emails go there.",
   confirmed: "Confirmed",
   notConfirmed: "Not confirmed yet",
   change: "Change",
@@ -60,14 +60,14 @@ export const labels = {
   newEmail: "New email address",
   /** `old` is the address that is there. */
   newEmailHint: (old: string) =>
-    `We send a link there. Until you open it, you go on signing in with ${old}, which gets a mail about the change too.`,
+    `We send a link there. Until you open it, you go on signing in with ${old}, which gets an email about the change too.`,
   sendLink: "Send the link",
   cancel: "Cancel",
   /** Beside the present address while another waits. */
   worksUntil: "You sign in with it until the new one is confirmed.",
   waiting: "Waiting for confirmation",
   waitingText:
-    "Open the link in the mail that we sent there. If there is none, look into the junk folder.",
+    "Open the link in the email that we sent there. If there is none, look into the junk folder.",
   /** Names the box of the address that waits, for a screen reader. */
   waitingFor: (address: string) => `${address} is waiting for confirmation`,
   sendAgain: "Send again",
@@ -82,7 +82,7 @@ export const labels = {
 
   others: "Other addresses",
   othersText:
-    "They get you back in when you lose the one above. No other mails go there. To take the one above away, make another one your main address first.",
+    "They get you back in when you lose the one above. No other emails go there. To take the one above away, make another one your main address first.",
   noOthers: "No other address yet.",
   addEmail: "Add an address",
   addEmailHint: "We send a link there, so that nobody adds an address of somebody else.",

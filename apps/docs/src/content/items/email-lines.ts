@@ -75,7 +75,7 @@ export default {
   kind: "component",
   id: "email-lines",
   title: "Email Lines",
-  description: "What was bought with picture, number and price, and the sums beneath, in a mail.",
+  description: "What was bought with picture, number and price, and the sums beneath, in an email.",
   category: "commerce",
   keywords: [
     "order confirmation",
@@ -98,7 +98,7 @@ export default {
     {
       id: "sums",
       title: "Sums come from your shop",
-      text: "`EmailTotals` writes the amounts you give it and adds nothing up, so the mail says what was paid. Amounts are numbers or, better, text such as `88.00`, as in the other pieces for money.",
+      text: "`EmailTotals` writes the amounts you give it and adds nothing up, so the email says what was paid. Amounts are numbers or, better, text such as `88.00`, as in the other pieces for money.",
     },
     {
       id: "pictures",

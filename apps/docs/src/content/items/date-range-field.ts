@@ -128,7 +128,7 @@ export default {
     {
       id: "paste",
       title: "Pasting a range",
-      text: "A range from a mail or a sheet fills both dates, whichever part it is put in: `24/12/2026 – 28/12/2026`, `24 – 28 December 2026`, `2026-12-24/2026-12-28`, or two cells side by side. One date alone goes to the side it is pasted into.",
+      text: "A range from an email or a sheet fills both dates, whichever part it is put in: `24/12/2026 – 28/12/2026`, `24 – 28 December 2026`, `2026-12-24/2026-12-28`, or two cells side by side. One date alone goes to the side it is pasted into.",
     },
     {
       id: "days",

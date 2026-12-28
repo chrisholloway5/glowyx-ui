@@ -17,7 +17,7 @@ const button: PropDocs<EmailButtonOwnProps> = {
   variant: {
     type: '"default" | "outline" | "plain"',
     default: '"default"',
-    description: "Filled, with a line around it, or words alone. A mail has one that is filled.",
+    description: "Filled, with a line around it, or words alone. An email has one that is filled.",
   },
   size: { type: '"md" | "lg"', default: '"md"', description: "44 or 52px high." },
   width: {
@@ -30,7 +30,7 @@ const button: PropDocs<EmailButtonOwnProps> = {
     type: "boolean",
     default: "false",
     description:
-      "Writes the address beneath, to copy where a press does nothing: for a mail that somebody can't do without, such as one that confirms an address.",
+      "Writes the address beneath, to copy where a press does nothing: for an email that somebody can't do without, such as one that confirms an address.",
   },
   fallbackLabel: {
     type: "ReactNode",
@@ -52,7 +52,7 @@ export default {
   kind: "component",
   id: "email-button",
   title: "Email Button",
-  description: "A button for a mail that can be pressed anywhere on its face, without a picture.",
+  description: "A button for an email that can be pressed anywhere on its face, without a picture.",
   category: "commerce",
   keywords: [
     "email cta",
@@ -84,7 +84,7 @@ export default {
     {
       id: "words",
       title: "Words that stand alone",
-      text: "Whoever has a mail read out may go from link to link. So write what happens, such as `See your order`, and not `Click here`.",
+      text: "Whoever has an email read out may go from link to link. So write what happens, such as `See your order`, and not `Click here`.",
     },
   ],
   props: [

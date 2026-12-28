@@ -116,7 +116,7 @@ export const labels = {
   ask: {
     left: (time: string) => `in ${time}`,
     wait: (time: string) => `You can ask again in ${time}.`,
-    sent: "Done. You get a mail as soon as there is an answer.",
+    sent: "Done. You get an email as soon as there is an answer.",
     tooMany: "You have asked already. Give them a little time.",
   },
   /** Read first by a screen reader, which can't see the colour of a message. */

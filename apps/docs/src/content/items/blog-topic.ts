@@ -24,7 +24,7 @@ export default {
       code: '<BlogTopic page={2} home="/topics/boats" pageHref="/topics/boats/{page}" />',
     },
     {
-      text: "`follow` says what comes by mail and how often. Its button is a link to your own form, and `null` leaves it out.",
+      text: "`follow` says what comes by email and how often. Its button is a link to your own form, and `null` leaves it out.",
     },
   ],
   accessibility:

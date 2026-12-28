@@ -14,7 +14,7 @@ test("chooses by a press on the row, and not by one on its link", { tag: "@engin
   await expect(kitchen).not.toBeChecked();
   await page.getByText("One thing to cook from what is cheap that week.").click();
   await expect(kitchen).toBeChecked();
-  await expect(page.getByText("1 letter, 4 mails in four weeks.")).toBeVisible();
+  await expect(page.getByText("1 letter, 4 emails in four weeks.")).toBeVisible();
 });
 
 test("keeps the sum in sight on a phone, and no letter with the focus under it", {
@@ -67,7 +67,7 @@ test("lets the sum pass by with the page where the window is low", async ({ page
   await page.setViewportSize({ width: 740, height: 360 });
   await openPiece(page, show, { props: { chosen: ["sunday"] } });
   await page.getByRole("checkbox", { name: /^Kitchen/ }).scrollIntoViewIfNeeded();
-  await expect(page.getByText("1 letter, 1 mail in four weeks.")).not.toBeInViewport();
+  await expect(page.getByText("1 letter, 1 email in four weeks.")).not.toBeInViewport();
 });
 
 test("leads back to the letters for a press with nothing chosen", { tag: "@engines" }, async ({

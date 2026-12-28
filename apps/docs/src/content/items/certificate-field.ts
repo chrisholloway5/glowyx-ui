@@ -118,5 +118,5 @@ export default {
   props: [{ component: "CertificateField", rows: ownProps, inherits: renderNote("div") }],
   variants: { axes: { size: ["sm", "md", "lg"] } },
   accessibility:
-    "Each field has a label; what is wrong stands under it and is tied to it. The facts are a description list, and are said in one sentence when they come. After Replace the focus is in the field. Every state has a sign and words, not only a color.",
+    "Each field has a label; what is wrong stands under it and is tied to it. The facts are a description list, and are said in one sentence when they come. After Replace the focus is in the field. Every state has a sign and words, not only a colour.",
 } as const satisfies Item;

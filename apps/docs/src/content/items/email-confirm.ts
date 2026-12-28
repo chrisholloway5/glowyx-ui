@@ -24,13 +24,13 @@ export default {
       code: "const { html, text } = await renderEmail(<EmailConfirm href={link} code={code} minutes={20} />);",
     },
     {
-      text: "`href={null}` leaves only the code, and `code={null}` only the button. The words around them follow. A code is the safer one for people who read the mail on another device than the one they sign up on.",
+      text: "`href={null}` leaves only the code, and `code={null}` only the button. The words around them follow. A code is the safer one for people who read the email on another device than the one they sign up on.",
     },
     {
       text: "The page behind the button has to ask once more, with a button of its own. Many mail programs open each link to check it, and would confirm the address by that alone.",
     },
     {
-      text: "For a change of address give `change` both of them. Shorten the old one: a mistyped address would show it to a stranger. Tell the old address as well, in a mail of its own.",
+      text: "For a change of address give `change` both of them. Shorten the old one: a mistyped address would show it to a stranger. Tell the old address as well, in an email of its own.",
       code: '<EmailConfirm change={{ from: "mi…@lindgrove.example", to: "mira@harlow-post.example" }} />',
     },
     {
@@ -41,5 +41,5 @@ export default {
     },
   ],
   accessibility:
-    "The mail has a title, a language and one heading, and its tables are only for placing. The code is read out sign by sign and copied without a space. The button is a link with the whole address beneath it, for whoever can't press it. In a page of yours give it `headingLevel={2}`.",
+    "The email has a title, a language and one heading, and its tables are only for placing. The code is read out sign by sign and copied without a space. The button is a link with the whole address beneath it, for whoever can't press it. In a page of yours give it `headingLevel={2}`.",
 } as const satisfies Item;

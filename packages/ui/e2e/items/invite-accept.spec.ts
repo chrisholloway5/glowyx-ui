@@ -32,7 +32,7 @@ test("makes an account for the invited address, and tells when the invitation ha
   await expect(title(page)).toBeFocused();
   await expect(password).toHaveCount(0);
   await button(page, "Ask Ines Farrow for a new one").click();
-  await expect(page.getByText("You get a mail as soon as there is an answer.")).toBeVisible();
+  await expect(page.getByText("You get an email as soon as there is an answer.")).toBeVisible();
 });
 
 test("keeps the button in sight on a small phone, and off what has the focus", async ({ page }) => {

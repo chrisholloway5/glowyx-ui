@@ -103,7 +103,7 @@ export default {
     {
       id: "own-code",
       title: "The code by itself",
-      text: "`transferCode` gives the text of that code, on a server too, for a PDF or an e-mail. Draw it at level M. For another country's code, pass your own drawing as `code`: with `short` it has to ask for the rest too.",
+      text: "`transferCode` gives the text of that code, on a server too, for a PDF or an email. Draw it at level M. For another country's code, pass your own drawing as `code`: with `short` it has to ask for the rest too.",
       code: 'encodeQr(transferCode({ name, iban, amount: "64.90", text: "Order 20417" }), { level: "M", boost: false })',
     },
     {

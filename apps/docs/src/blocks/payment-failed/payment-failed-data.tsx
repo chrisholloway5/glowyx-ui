@@ -165,7 +165,7 @@ export const labels = {
 
   gone: "This link has run out",
   goneText:
-    "It works for some days only, so that nobody finds it in an old mail. Sign in to pay, or have a new one sent.",
+    "It works for some days only, so that nobody finds it in an old email. Sign in to pay, or have a new one sent.",
   sendLink: "Send a new link",
   /** It names no address, since anybody may hold the old link. */
   linkSent: "If the bill is still open, a new link is on its way to the address for the bills.",

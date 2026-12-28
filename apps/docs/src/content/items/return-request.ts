@@ -10,7 +10,7 @@ export default {
   keywords: ["return", "refund", "exchange", "return label", "rma", "send back", "guest return"],
   makeItYours: [
     {
-      text: "Hand in `order` only for somebody who is signed in or whom your server knows. For everybody else, such as a guest who comes from a mail, hand in `null`: the page then asks for the number and the email, and `onFind` looks for both together. Say the same whichever of them is wrong. The page needs neither a name nor an address, so leave them out.",
+      text: "Hand in `order` only for somebody who is signed in or whom your server knows. For everybody else, such as a guest who comes from an email, hand in `null`: the page then asks for the number and the email, and `onFind` looks for both together. Say the same whichever of them is wrong. The page needs neither a name nor an address, so leave them out.",
       code: '"use client";\n\nexport function YourReturn({ order }) {\n  return <ReturnRequest order={order} onFind={findOrder} onSend={registerReturn} />;\n}',
     },
     {

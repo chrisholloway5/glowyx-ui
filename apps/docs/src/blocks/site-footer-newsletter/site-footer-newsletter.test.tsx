@@ -44,11 +44,11 @@ it("says what is wrong with an address, and keeps it", async () => {
   expect(field().value).toBe("ines@");
 });
 
-it("says where the mail went, and lets people change the address", async () => {
+it("says where the email went, and lets people change the address", async () => {
   render(<SiteFooterNewsletter />);
   fireEvent.change(field(), { target: { value: "ines@kelpworth.example" } });
   send();
-  const answer = await screen.findByText(/Look into your mail/, undefined, { timeout: 4000 });
+  const answer = await screen.findByText(/Look into your email/, undefined, { timeout: 4000 });
   expect(answer.textContent).toContain("ines@kelpworth.example");
   fireEvent.click(screen.getByRole("button", { name: edit }));
   expect(field().value).toBe("ines@kelpworth.example");

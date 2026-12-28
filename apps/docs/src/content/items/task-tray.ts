@@ -43,7 +43,7 @@ const hook: PropDocs<UseTaskTrayReturn> = {
     type: "(id: string) => void",
     description: "Takes a task away. If run is still at it, it is stopped.",
   },
-  clearDone: { type: "() => void", description: "Takes away all that are done or canceled." },
+  clearDone: { type: "() => void", description: "Takes away all that are done or cancelled." },
   tasks: {
     type: "readonly TaskTrayTask[]",
     description:

@@ -4,5 +4,5 @@ export default {
   kind: "lib",
   id: "email-parts",
   title: "Email Parts",
-  description: "The colours, the type and the tables that the parts of a mail share.",
+  description: "The colours, the type and the tables that the parts of an email share.",
 } as const satisfies Item;

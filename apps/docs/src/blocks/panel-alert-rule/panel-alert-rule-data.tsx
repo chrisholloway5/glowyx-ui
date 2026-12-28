@@ -51,7 +51,7 @@ export const people: readonly Choice[] = [
   { id: "bo", label: "Bo Ek" },
 ];
 export const ways: readonly Choice[] = [
-  { id: "email", label: "e-mail" },
+  { id: "email", label: "email" },
   { id: "chat", label: "chat" },
   { id: "text", label: "text message" },
 ];

@@ -91,7 +91,7 @@ export const labels = {
     wait: (time: string) => `You can send it again in ${time}.`,
     sent: "Sent again. Only the newest link works.",
     /** When your server wants a longer pause and gives no reason. */
-    tooMany: "That was one mail too many. Look for the ones that are there.",
+    tooMany: "That was one email too many. Look for the ones that are there.",
     offline: "No answer came. Check your connection and try again.",
   },
 };

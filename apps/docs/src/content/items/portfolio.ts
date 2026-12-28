@@ -50,7 +50,7 @@ export default {
     {
       path: "/contact",
       title: "Contact",
-      does: "Asks for the kind of work, the budget, the day and files, checks them, and offers a mail when it can't send.",
+      does: "Asks for the kind of work, the budget, the day and files, checks them, and offers an email when it can't send.",
       sections: [],
     },
     {

@@ -31,7 +31,7 @@ What a component shows or hides is for the eye. Your server decides who may do w
 
 ### A rich text editor
 
-[Rich Text Editor](https://glowyx-ui.com/docs/components/rich-text-editor/) is a field for comments, articles and mails, with headings, lists, links and pictures. It has an address of its own, `glowyx-ui/rich-text-editor`, and an app that doesn't use it gets nothing of it.
+[Rich Text Editor](https://glowyx-ui.com/docs/components/rich-text-editor/) is a field for comments, articles and emails, with headings, lists, links and pictures. It has an address of its own, `glowyx-ui/rich-text-editor`, and an app that doesn't use it gets nothing of it.
 
 ### Two more whole templates
 
@@ -89,7 +89,7 @@ Every name and path of 0.3.0 is still there, and React, the browsers and the pac
 
 - **Certificate Field**: takes a certificate and its key by paste or file, says whose it is, who gave it out, until when it holds and whether both fit.
 - **Company Lookup**: find a firm in a register by name or number and show its legal name, address and state.
-- **Contact Log**: writes down a call, a visit or a mail: with whom, what came of it, a note, when and the next step, with a draft for each customer.
+- **Contact Log**: writes down a call, a visit or an email: with whom, what came of it, a note, when and the next step, with a draft for each customer.
 - **Decision Box**: one person approves, refuses or sends back, with a reason where one is wanted, or hands the matter to somebody else.
 - **Field in Use**: keeps a field for the person who types in it, makes it read-only for the others with their name beside it, and lets it go when they stop.
 - **Inherited Setting**: shows that a setting comes from above, lets one set an own value and goes back to the common one.
@@ -347,7 +347,7 @@ npm install glowyx-ui@latest
 - **Chats and assistants.** [23 more](https://glowyx-ui.com/docs/categories/ai/), such as Conversation, Tool Call and Model Picker.
 - **Shops.** [30 more](https://glowyx-ui.com/docs/categories/commerce/), such as Cart, Product Filters and Address Form.
 - **Charts.** [71](https://glowyx-ui.com/docs/categories/charts/) in place of 56, among them Radar Chart, Sunburst Chart and Histogram.
-- **E-mails.** Eight parts for mails in the look of your app, such as Email Frame, Email Columns and Email Button.
+- **Emails.** Eight parts for emails in the look of your app, such as Email Frame, Email Columns and Email Button.
 - **Icons.** [7,085 drawings](https://glowyx-ui.com/docs/icons/) in place of 1,245, each as an outline, thin, bold, solid and in two tones.
 - **Fonts.** [532 fonts and 54 pairings](https://glowyx-ui.com/docs/fonts/) in place of 130 and 20, to copy into your project. They aren't in the package.
 - **CSS variables.** [1,269](https://glowyx-ui.com/docs/variables/) in place of 636. The new ones each change one component and no other.
@@ -455,7 +455,7 @@ Every name and path of 0.2 is still there, and React, the browsers and the packa
 - **Data Table Columns**: a panel where people choose which columns a table shows, their order, their pins and the height of the rows. `ColumnList` is the list alone.
 - **Data Table Export**: a menu to download or copy a table's rows, or to print them all, that says how many they are. `exportTable` gives the text alone.
 - **Diff Viewer**: shows what changed between two texts or in a patch, side by side or in one column.
-- **Email Code**: a code in a mail that looks spaced and is copied without spaces.
+- **Email Code**: a code in an email that looks spaced and is copied without spaces.
 - **Empty Illustrations**: thirteen pictures for lists, searches, inboxes and carts with nothing in them.
 - **Error Illustrations**: ten calm pictures for pages not found, broken, offline, closed or forbidden.
 - **Feed**: a stream of posts or news that grows as people read, with a notice of new ones.
@@ -481,7 +481,7 @@ Every name and path of 0.2 is still there, and React, the browsers and the packa
 - **Audio Recorder**: records a voice note with the microphone, plays it back and hands over the file, also in a form.
 - **Carousel**: slides to swipe through, one or several at a time, with arrows, dots or thumbnails.
 - **Clip Feed**: short upright videos one under the other, of which the one in view plays, with one switch for the sound of all, captions, keys, and never more than three films in the page.
-- **Email Image**: pictures, a logo and a row of people for a mail, with words in their place while pictures are blocked.
+- **Email Image**: pictures, a logo and a row of people for an email, with words in their place while pictures are blocked.
 - **File Preview**: shows a picture, a video, a sound, a PDF or a text from a File or an address, and offers the download for everything else.
 - **Image Cover**: words on a picture that can be read whatever the picture shows.
 - **Image Gallery**: one large picture with thumbnails to switch it, as on a product's page, with a lens or a lightbox if you want one.
@@ -496,7 +496,7 @@ Every name and path of 0.2 is still there, and React, the browsers and the packa
 - **Back Link**: a link to the page above that brings back the list as people left it, and never leads out of the site.
 - **Command Palette**: opens over an app at a key press to find a page or run a command, with pages behind commands and a trigger that looks like a search field.
 - **Course Outline**: the chapters and lessons of a course, how long they take and what is left.
-- **Email Foot**: the end of a mail, with who sent it, why, and the way out of the list.
+- **Email Foot**: the end of an email, with who sent it, why, and the way out of the list.
 - **Exam Navigator**: all questions of a test as numbers, answered, open, or marked to look at again.
 - **Language Switcher**: lets people read the same page in another language, each named in itself.
 - **Mega Menu**: wide panels for a Navigation Menu, with columns of links, a picture and a last row.
@@ -515,8 +515,8 @@ Every name and path of 0.2 is still there, and React, the browsers and the packa
 
 - **Backdrop**: a part of a page with an effect or a picture behind its content.
 - **Bento Grid**: tiles of different sizes with pictures, words and links that close to a full rectangle at every width.
-- **Email Columns**: two or three columns in a mail that stand below each other on a phone, without a media query.
-- **Email Frame**: the outer page of a mail, and `renderEmail`, which writes the HTML and the text to send.
+- **Email Columns**: two or three columns in an email that stand below each other on a phone, without a media query.
+- **Email Frame**: the outer page of an email, and `renderEmail`, which writes the HTML and the text to send.
 - **Masonry**: cards of different heights in columns without holes, in the order in which they are read.
 - **Section Parts**: the width, space, ground and heading that every section of a website shares.
 
@@ -654,7 +654,7 @@ Every name and path of 0.2 is still there, and React, the browsers and the packa
 - **Cart**: the lines of a shopping cart with Undo, its total and the way to pay, on a page or in a drawer.
 - **Checkout Parts**: the page of a checkout, with its contact, address, delivery and payment, and a draft that outlives a reload.
 - **Delivery Estimate**: says when something would arrive, and until when to order for that.
-- **Email Button**: a button for a mail that is pressed anywhere on its face and needs no picture, and a row of two.
+- **Email Button**: a button for an email that is pressed anywhere on its face and needs no picture, and a row of two.
 - **Email Lines**: what was bought with picture, number and price, the sums beneath, and short facts such as the number of an order.
 - **Goods Shelf**: goods stand on boards that run from edge to edge, each as large beside the others as it is in life, with a paper tag for name and price below.
 - **Invoice**: a bill, quote, credit note or receipt that reads well on a screen, on a phone and on paper.
@@ -679,7 +679,7 @@ Every name and path of 0.2 is still there, and React, the browsers and the packa
 #### Typography
 
 - **Blockquote**: a quotation with its source, and the quotation marks of its language, from a few words to several paragraphs.
-- **Email Text**: headings, paragraphs, links and lists for a mail.
+- **Email Text**: headings, paragraphs, links and lists for an email.
 - **Font Pairing Picker**: headings and text in matched fonts to choose from, each pair shown as a small page.
 - **Font Specimen**: a page about one font, with its weights, sizes, letters and a line to type in.
 - **Footnotes**: numbered notes in a text, which open where they are and stand in a list at the end, with ways back.
@@ -1021,7 +1021,7 @@ Every name and path of 0.1.0 is still there, and React and the browsers are the 
 - **Copy Field**: shows a link, a key or a command to take away, with buttons that copy it and show a secret.
 - **Country Select**: picks a country by name in any language, by code or by an older name, and Currency Select does the same for currencies.
 - **Currency Input**: takes an amount of money in the forms people write it, in any language, and keeps it as an exact decimal.
-- **Email Field**: an e-mail input that notices a mistyped provider and offers the right one. `suggestEmail` is the logic alone.
+- **Email Field**: an email input that notices a mistyped provider and offers the right one. `suggestEmail` is the logic alone.
 - **Error Summary**: everything that is wrong with a form in one place, with a link to each field.
 - **Expanding Button**: an icon button that opens to show its words when it matters.
 - **Field Trigger**: the closed look of a select, for a popup of your own such as a table, a tree or a grid of pictures.
@@ -1057,7 +1057,7 @@ Every name and path of 0.1.0 is still there, and React and the browsers are the 
 - **Slider Scale**: marks with labels, a value bubble and a number field for Slider, which also gets sizes, tones, a fill from the middle and uneven steps.
 - **Spam Trap**: keeps simple robots out of a form without a puzzle for people.
 - **Split Button**: a main action with a second button that opens the other ways to do it, or that remembers the one you chose.
-- **Tags Input**: turns typed or pasted words into tags, for labels, keywords and e-mail addresses.
+- **Tags Input**: turns typed or pasted words into tags, for labels, keywords and email addresses.
 
 #### Dates and times
 
@@ -1502,7 +1502,7 @@ Every name and path of 0.1.0 is still there, and React and the browsers are the 
 - **usePrint**: prints one part of the page as it looks, without the rest.
 - **useRecords**: changes a list at once, sends each change, puts it back when that fails, and undoes it.
 - **useRemembered**: remembers a small choice, such as the width of a panel, over visits and in other tabs.
-- **useResend**: lets people ask for a mail or a code again, with a wait that survives a reload.
+- **useResend**: lets people ask for an email or a code again, with a wait that survives a reload.
 - **useResizeHandle**: makes a separator that people drag, or move with the keys, to change a size.
 - **useResizeObserver**: runs a function when an element changes its size, without rendering.
 - **useRovingFocus**: makes a group of controls one tab stop, with the arrow keys to move inside it.

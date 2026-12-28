@@ -69,7 +69,7 @@ export default {
   kind: "component",
   id: "email-field",
   title: "Email Field",
-  description: "An e-mail input that notices a mistyped provider and offers the right one.",
+  description: "An email input that notices a mistyped provider and offers the right one.",
   category: "forms",
   keywords: [
     "email input",
@@ -100,7 +100,7 @@ export default {
     {
       id: "suggestion",
       title: "Only a question",
-      text: "A mistyped address is the one error that a server can't see: the mail just never arrives. So the field asks. It never changes the text by itself and never holds the form back, and once refused it doesn't ask again for that text. A domain has to be very close to a known one, and real ones such as mail.com, gmx.at and yahoo.ca are left alone.",
+      text: "A mistyped address is the one error that a server can't see: the email just never arrives. So the field asks. It never changes the text by itself and never holds the form back, and once refused it doesn't ask again for that text. A domain has to be very close to a known one, and real ones such as mail.com, gmx.at and yahoo.ca are left alone.",
     },
     {
       id: "cleaning",
@@ -110,7 +110,7 @@ export default {
     {
       id: "check",
       title: "What it takes for an address",
-      text: 'One @ with something on both sides, and a dot behind it. Stricter patterns refuse addresses that get their mail. That goes for `type="email"` too, which knows no accents, so the input is a text field with the e-mail keyboard. The error is a custom one: show it with an empty `FieldError`, or with `match="customError"`. Whether an address exists only a mail to it can tell.',
+      text: 'One @ with something on both sides, and a dot behind it. Stricter patterns refuse addresses that get their mail. That goes for `type="email"` too, which knows no accents, so the input is a text field with the email keyboard. The error is a custom one: show it with an empty `FieldError`, or with `match="customError"`. Whether an address exists only an email to it can tell.',
     },
     {
       id: "logic",
@@ -164,7 +164,7 @@ export default {
     { keys: "Escape", action: "Closes the list." },
   ],
   accessibility:
-    'The suggestion is a sentence whose address is a button, named "Use ada@example.com". It is spoken politely after the field is left, never while somebody types. Taking or refusing it leads back into the input. Autofill, the e-mail keyboard of phones and password managers work through autocomplete="email". Spelling and automatic capitals are off.',
+    'The suggestion is a sentence whose address is a button, named "Use ada@example.com". It is spoken politely after the field is left, never while somebody types. Taking or refusing it leads back into the input. Autofill, the email keyboard of phones and password managers work through autocomplete="email". Spelling and automatic capitals are off.',
   motion: "The suggestion fades in within 0.2 seconds. With reduced motion it is there at once.",
   size: {
     limit: 3300,

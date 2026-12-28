@@ -47,7 +47,7 @@ export default function WorkflowNodeWithFields() {
           <Textarea
             rows={3}
             className="font-normal"
-            defaultValue="Answer in the language of the mail, in at most five sentences."
+            defaultValue="Answer in the language of the email, in at most five sentences."
           />
         </Label>
       </WorkflowNodeContent>

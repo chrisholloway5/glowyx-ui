@@ -32,7 +32,7 @@ export default {
     {
       path: "/sign-in/code",
       title: "Second step",
-      does: "The code of an app, a recovery code, or a code by mail when the device is new.",
+      does: "The code of an app, a recovery code, or a code by email when the device is new.",
       sections: ["two-step-challenge", "verify-code"],
     },
     {
@@ -43,14 +43,14 @@ export default {
     },
     {
       path: "/sign-up/inbox",
-      title: "Check your mail",
-      does: "Says where the mail went, sends it again after a while, and goes on by itself once the address is confirmed.",
+      title: "Check your email",
+      does: "Says where the email went, sends it again after a while, and goes on by itself once the address is confirmed.",
       sections: ["check-inbox"],
     },
     {
       path: "/confirm",
       title: "Confirm an address",
-      does: "Where the link out of the mail leads, for a new account and for a further address.",
+      does: "Where the link out of the email leads, for a new account and for a further address.",
       sections: [],
     },
     {
@@ -74,7 +74,7 @@ export default {
     {
       path: "/help",
       title: "Locked out?",
-      does: "What to do when a password, a phone or a mail is missing.",
+      does: "What to do when a password, a phone or an email is missing.",
       sections: [],
     },
     {
@@ -182,7 +182,7 @@ export default {
     {
       path: "/sample",
       title: "All states",
-      does: "A link to every state of every page, and all seventeen mails, for whoever builds with it.",
+      does: "A link to every state of every page, and all seventeen emails, for whoever builds with it.",
       sections: [],
     },
     {
@@ -216,7 +216,7 @@ export default {
       text: "The readme lists what a server has to decide, and never the browser: who may do what, how often somebody may try, the last owner, and every sum.",
     },
     {
-      text: "The name, the web address, every page and the shortest password stand in `content/site.ts`, the plans in `content/plans.ts`, the roles in `lib/rights.ts` and the seventeen mails in `mails/letters.ts`.",
+      text: "The name, the web address, every page and the shortest password stand in `content/site.ts`, the plans in `content/plans.ts`, the roles in `lib/rights.ts` and the seventeen emails in `mails/letters.ts`.",
     },
     {
       text: "The look stands in `content/look.ts` and `app/look.css`, and brick, stone and brass in `app/globals.css`, for day and for night. `colour` in `content/site.ts` and `app/icon.svg` don't follow a new colour by themselves.",

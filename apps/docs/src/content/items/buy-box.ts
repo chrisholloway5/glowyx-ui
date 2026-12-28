@@ -142,7 +142,7 @@ export default {
   examples: ["buy-box-basic", "buy-box-single", "buy-box-sold-out", "buy-box-two-places"],
   exampleTitles: {
     "buy-box-single": "One kind, without options",
-    "buy-box-sold-out": "Sold out, with a notice by mail",
+    "buy-box-sold-out": "Sold out, with a notice by email",
     "buy-box-two-places": "Picture, page and bar in step",
   },
   notes: [

@@ -95,5 +95,5 @@ export default {
   props: [{ component: "ObjectDiff", rows: ownProps, inherits: renderNote("div") }],
   variants: { axes: { size: ["sm", "md"], view: ["list", "tree"] } },
   accessibility:
-    "A group named by the counts. Each change is one line in plain words with its path, the new value and the old; a sign stands beside it, so that color is never alone. The tree view is made of plain nested lists.",
+    "A group named by the counts. Each change is one line in plain words with its path, the new value and the old; a sign stands beside it, so that colour is never alone. The tree view is made of plain nested lists.",
 } as const satisfies Item;

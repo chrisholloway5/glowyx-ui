@@ -60,7 +60,7 @@ export const text: { title: ReactNode } = { title: "Merge doubles" };
 
 export const fields: readonly DoubleField[] = [
   { id: "name", label: "Name", edit: true },
-  { id: "email", label: "E-mail", edit: true },
+  { id: "email", label: "Email", edit: true },
   { id: "city", label: "City" },
   { id: "phones", label: "Phones", many: true },
   { id: "tags", label: "Tags", many: true },
@@ -69,7 +69,7 @@ export const fields: readonly DoubleField[] = [
 export const pairs: readonly DoublePair[] = [
   {
     id: "p-1",
-    alike: ["Same e-mail address"],
+    alike: ["Same email address"],
     records: [
       {
         id: "C-104",

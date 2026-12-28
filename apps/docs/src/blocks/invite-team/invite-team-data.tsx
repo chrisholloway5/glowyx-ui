@@ -77,10 +77,10 @@ export const timeZone = "Europe/London";
 export const labels = {
   title: "Invite people",
   description: (team: string) =>
-    `They get a mail with a link into ${team}, which works for 7 days.`,
+    `They get an email with a link into ${team}, which works for 7 days.`,
   addresses: "Email addresses",
   addressesHint:
-    "Paste as many as you like, also straight out of a table or a mail. Commas and new lines part them.",
+    "Paste as many as you like, also straight out of a table or an email. Commas and new lines part them.",
   placeholder: "name@example.com",
   /** Said after a paste. */
   added: (count: number, wrong: number) =>
@@ -108,7 +108,7 @@ export const labels = {
 
   role: "All of them come as",
   note: "A few words from you",
-  noteHint: "They stand above the link in the mail. You can leave them out.",
+  noteHint: "They stand above the link in the email. You can leave them out.",
 
   /** `open` is how many are invited and haven't come: their seats are taken off already. */
   free: (count: number, open: number) =>
@@ -161,5 +161,5 @@ export const labels = {
   /** When your server asks to be left alone for a while. */
   wait: "That was too often. Wait a while, and try again.",
   /** What stands there until `actions` are yours. */
-  sample: "This is a sample: no mail was sent, and no link works.",
+  sample: "This is a sample: no email was sent, and no link works.",
 };

@@ -54,14 +54,14 @@ it("says who answers for the paper before anything else about it", () => {
   expect(links.map((link) => link.textContent)).toEqual(["Who makes it", "Corrections"]);
 });
 
-it("says where the mail went, that it is a sample, and lets people change the address", async () => {
+it("says where the email went, that it is a sample, and lets people change the address", async () => {
   render(<SiteFooterPublication />);
   const field = () => screen.getByRole<HTMLInputElement>("textbox", { name: data.labels.email });
   fireEvent.click(screen.getByRole("button", { name: data.labels.subscribe }));
   expect(await screen.findByText(empty)).toBeDefined();
   fireEvent.change(field(), { target: { value: "ines@kelpworth.example" } });
   fireEvent.click(screen.getByRole("button", { name: data.labels.subscribe }));
-  const answer = await screen.findByText(/Look into your mail/, undefined, { timeout: 4000 });
+  const answer = await screen.findByText(/Look into your email/, undefined, { timeout: 4000 });
   expect(answer.textContent).toContain(sample);
   fireEvent.click(screen.getByRole("button", { name: edit }));
   expect(field().value).toBe("ines@kelpworth.example");

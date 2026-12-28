@@ -119,7 +119,7 @@ export default {
   kind: "component",
   id: "tags-input",
   title: "Tags Input",
-  description: "Turns typed or pasted words into tags: labels, keywords, e-mail addresses.",
+  description: "Turns typed or pasted words into tags: labels, keywords, email addresses.",
   category: "forms",
   keywords: ["tag input", "chips", "tokens", "keywords", "recipients", "paste a list", "labels"],
   imports: ["Field", "FieldLabel", "TagsInput"],
@@ -133,7 +133,7 @@ export default {
     "tags-input-in-a-form",
   ],
   exampleTitles: {
-    "tags-input-emails": "E-mail addresses",
+    "tags-input-emails": "Email addresses",
     "tags-input-limit": "At most five",
     "tags-input-in-a-form": "In a form",
   },

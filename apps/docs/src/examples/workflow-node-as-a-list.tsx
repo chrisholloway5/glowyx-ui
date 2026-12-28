@@ -5,7 +5,7 @@ import { Mail, PenLine, Search, Split } from "lucide-react";
 import { useState } from "react";
 
 const steps = [
-  { title: "New mail", kind: "Trigger", tone: "primary", icon: <Mail /> },
+  { title: "New email", kind: "Trigger", tone: "primary", icon: <Mail /> },
   { title: "Ask a model", kind: "Model", tone: "chart-3", icon: <PenLine /> },
   { title: "Search the web", kind: "Tool", tone: "chart-4", icon: <Search /> },
   { title: "Divide the flow", kind: "Condition", tone: "chart-2", icon: <Split /> },

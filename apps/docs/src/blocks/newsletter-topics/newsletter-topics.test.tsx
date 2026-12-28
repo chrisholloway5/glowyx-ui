@@ -76,17 +76,17 @@ describe("NewsletterTopics", () => {
   it("works the sum and the month out from what is chosen", () => {
     const { container } = render(<NewsletterTopics />);
     fireEvent.click(box("The Sunday letter"));
-    expect(sum()).toBe("1 letter, 1 mail in four weeks.");
+    expect(sum()).toBe("1 letter, 1 email in four weeks.");
     fireEvent.click(box("Kitchen"));
     fireEvent.click(box("Harbour news"));
-    expect(sum()).toBe("3 letters, 25 mails in four weeks.");
+    expect(sum()).toBe("3 letters, 25 emails in four weeks.");
     const days = month(container);
     expect(days).toHaveLength(28);
     expect(days.reduce((all, one) => all + one)).toBe(25);
     // Monday to Sunday of the first week: Thursday has two.
     expect(days.slice(0, 7)).toEqual([1, 1, 1, 2, 1, 0, 1]);
     fireEvent.click(box("Corrections"));
-    expect(sum()).toBe("4 letters, 25 mails in four weeks, and one whenever we were wrong.");
+    expect(sum()).toBe("4 letters, 25 emails in four weeks, and one whenever we were wrong.");
   });
 
   it("says of a letter without a day that it has none", () => {
@@ -104,7 +104,7 @@ describe("NewsletterTopics", () => {
       letter.id === "puzzles" ? { ...letter, closed: "Back in autumn." } : letter,
     );
     render(<NewsletterTopics letters={some} />);
-    await waitFor(() => expect(sum()).toBe("2 letters, 24 mails in four weeks."));
+    await waitFor(() => expect(sum()).toBe("2 letters, 24 emails in four weeks."));
     expect(box("Puzzles").getAttribute("aria-disabled")).toBe("true");
     expect(screen.getByText("Back in autumn.")).toBeTruthy();
   });

@@ -151,7 +151,7 @@ export const groups: readonly TableGroup[] = [
     lines: [
       { name: "Guides and films", values: { room: true, house: true, town: true } },
       {
-        name: "Answers by mail",
+        name: "Answers by email",
         values: { room: "In 3 days", house: "In 1 day", town: "In 2 hours" },
       },
       {

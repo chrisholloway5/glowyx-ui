@@ -28,7 +28,7 @@ export const labels = {
   /** Under the card, if the page asks your server by itself. */
   goesOn: "This page goes on by itself once you have pressed it.",
   /** The way to the page for a code, if the mail holds one. */
-  code: "Enter the code from the mail",
+  code: "Enter the code from the email",
   /** The button that sends the mail again, and what it says. */
   resend: {
     again: "Send again",
@@ -38,7 +38,7 @@ export const labels = {
     wait: (time: string) => `You can send it again in ${time}.`,
     sent: "Sent again. Only the newest link works.",
     /** When your server wants a longer pause and gives no reason. */
-    tooMany: "That was one mail too many. Look for the ones that are there.",
+    tooMany: "That was one email too many. Look for the ones that are there.",
     offline: "No answer came. Check your connection and try again.",
   },
 
@@ -63,7 +63,7 @@ export const labels = {
   goOn: "You can try again now.",
   offline: "No answer came. Check your connection and try again. What you typed is still here.",
 
-  bounced: "The mail came back, so nobody can read it there. Is the address right?",
+  bounced: "The email came back, so nobody can read it there. Is the address right?",
   expired: "The link in that mail has run out. Send a new one.",
   confirmed: "Your address is confirmed. On we go.",
 };

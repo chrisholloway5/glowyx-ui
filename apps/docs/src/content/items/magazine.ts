@@ -5,7 +5,7 @@ export default {
   id: "magazine",
   title: "Magazine",
   description:
-    "A magazine for several writers, with articles as files, letters by mail and a feed.",
+    "A magazine for several writers, with articles as files, letters by email and a feed.",
   category: "templates",
   keywords: [
     "blog",
@@ -56,14 +56,14 @@ export default {
     },
     {
       path: "/letters",
-      title: "Letters by mail",
-      does: "Offers five letters for one address and adds up how many mails that makes in a month. A link in a mail makes it certain.",
+      title: "Letters by email",
+      does: "Offers five letters for one address and adds up how many emails that makes in a month. A link in an email makes it certain.",
       sections: ["newsletter-topics"],
     },
     {
       path: "/letters/41",
       title: "One letter",
-      does: "Shows a letter that went out. The mail itself is made of the same file, in the same look, as HTML and as plain text.",
+      does: "Shows a letter that went out. The email itself is made of the same file, in the same look, as HTML and as plain text.",
       sections: ["newsletter-inline"],
     },
     {
@@ -114,7 +114,7 @@ export default {
       text: "What it is about stands in `content/topics.ts`, and who writes in `content/writers.ts`. An article that names somebody who isn't there stops the build and says in which line.",
     },
     {
-      text: "The letters to choose from are in `content/newsletters.ts`, and those that went out in `content/letters/`, a file each. The pages, the mails and the archive are made of them.",
+      text: "The letters to choose from are in `content/newsletters.ts`, and those that went out in `content/letters/`, a file each. The pages, the emails and the archive are made of them.",
     },
     {
       text: "The sky and the water are two colours at the top of `app/globals.css`, and `level` in `content/paper.ts` says how high the water stands in the name. The pictures lie in `public/pictures/`.",

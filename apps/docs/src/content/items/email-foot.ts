@@ -21,12 +21,12 @@ const foot: PropDocs<EmailFootOwnProps> = {
   },
   unsubscribe: {
     type: "string",
-    description: "Where one press ends these mails, without a password.",
+    description: "Where one press ends these emails, without a password.",
   },
-  settings: { type: "string", description: "Where people choose which mails they get." },
+  settings: { type: "string", description: "Where people choose which emails they get." },
   links: {
     type: "readonly EmailFootLink[]",
-    description: "Other places, each with a label and an href: help, the mail as a page.",
+    description: "Other places, each with a label and an href: help, the email as a page.",
   },
   social: {
     type: "readonly EmailFootLink[]",
@@ -44,7 +44,7 @@ export default {
   kind: "component",
   id: "email-foot",
   title: "Email Foot",
-  description: "The end of a mail: who sent it and why, an address, and the way out of the list.",
+  description: "The end of an email: who sent it and why, an address, and the way out of the list.",
   category: "navigation",
   keywords: ["email footer", "unsubscribe", "newsletter footer", "sender address", "imprint"],
   needs: ["email-frame"],

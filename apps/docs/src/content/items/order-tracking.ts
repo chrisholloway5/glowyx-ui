@@ -14,7 +14,7 @@ export default {
       code: "<OrderTracking order={await parcelsOf(params.number)} />",
     },
     {
-      text: "Whoever has the link can open this page, and links in mails are passed on. The sample shows what they may see: the day, the town and the news of the carrier. A name, a street, the goods, a neighbour's name and the code to collect with belong in `whole`. Send it only to somebody who has said who they are, with `isKnown`. What was sent can be read by everybody, whether the page shows it or not.",
+      text: "Whoever has the link can open this page, and links in emails are passed on. The sample shows what they may see: the day, the town and the news of the carrier. A name, a street, the goods, a neighbour's name and the code to collect with belong in `whole`. Send it only to somebody who has said who they are, with `isKnown`. What was sent can be read by everybody, whether the page shows it or not.",
       code: "const isKnown = await isTheirOrder(session, number);\n\nconst order = {\n  number,\n  asOf: new Date().toISOString(),\n  isKnown,\n  parcels: parcels.map(({ whole, ...parcel }) => (isKnown ? { ...parcel, whole } : parcel)),\n};",
     },
     {

@@ -6,17 +6,17 @@ const options: PropDocs<UseResendOptions> = {
   send: {
     type: "(signal: AbortSignal) => Promise<ResendResult | void>",
     description:
-      "Required. Has the mail or the code sent again. signal is aborted when the component is gone or the id changes, so pass it to fetch. Nothing in return counts as a success.",
+      "Required. Has the email or the code sent again. signal is aborted when the component is gone or the id changes, so pass it to fetch. Nothing in return counts as a success.",
   },
   wait: {
     type: "number",
     default: "30",
-    description: "How long to wait after each mail, in seconds.",
+    description: "How long to wait after each email, in seconds.",
   },
   waits: {
     type: "readonly number[]",
     description:
-      "Waits that grow, in seconds: one for each mail, and the last for all that follow. Replaces wait.",
+      "Waits that grow, in seconds: one for each email, and the last for all that follow. Replaces wait.",
   },
   id: {
     type: "string",
@@ -27,7 +27,7 @@ const options: PropDocs<UseResendOptions> = {
     type: "boolean",
     default: "true",
     description:
-      "Whether the first mail has gone out already, so that the wait runs from the start.",
+      "Whether the first email has gone out already, so that the wait runs from the start.",
   },
   onError: {
     type: "(error: unknown) => void",
@@ -66,7 +66,7 @@ export default {
   kind: "hook",
   id: "use-resend",
   title: "useResend",
-  description: "Lets people ask for a mail or code again, with a wait that survives a reload.",
+  description: "Lets people ask for an email or code again, with a wait that survives a reload.",
   category: "hooks",
   keywords: ["send again", "resend email", "verification code", "cooldown", "rate limit", "otp"],
   imports: ["Button", "useResend"],
@@ -83,7 +83,7 @@ export default {
     {
       id: "id",
       title: "What to take as the id",
-      text: "The `id` stands in the tab's session storage, so it shouldn't tell who somebody is: take the id your server gave the mail, or a hash, and not the address. Under it only the moment when the wait ends is kept, and how many mails there were. Without storage, as in some private windows, the wait lasts as long as the page.",
+      text: "The `id` stands in the tab's session storage, so it shouldn't tell who somebody is: take the id your server gave the email, or a hash, and not the address. Under it only the moment when the wait ends is kept, and how many emails there were. Without storage, as in some private windows, the wait lasts as long as the page.",
     },
     {
       id: "server",

@@ -48,7 +48,7 @@ export default function WizardChecked() {
       <WizardStep value="people">
         <WizardTitle>Who is in it?</WizardTitle>
         <Field name="email">
-          <FieldLabel>E-mail of the first one</FieldLabel>
+          <FieldLabel>Email of the first one</FieldLabel>
           <Input type="email" />
           <FieldError />
         </Field>

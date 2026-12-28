@@ -97,7 +97,7 @@ const questionProps: PropDocs<FlowQuestionOwnProps> = {
   validate: {
     type: "(answer, answers) => string | null | undefined",
     description:
-      "Says what is wrong with an answer. The browser's own checks, such as that of an e-mail address, run too.",
+      "Says what is wrong with an answer. The browser's own checks, such as that of an email address, run too.",
   },
   children: {
     type: "ReactNode",

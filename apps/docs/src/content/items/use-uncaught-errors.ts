@@ -75,7 +75,7 @@ export default {
     {
       id: "private",
       title: "What a report gives away",
-      text: "A message or an address may hold a name, a mail address or a key. Look at what you send, and to whom.",
+      text: "A message or an address may hold a name, an email address or a key. Look at what you send, and to whom.",
     },
   ],
   signature:

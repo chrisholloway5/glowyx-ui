@@ -78,7 +78,7 @@ export const labels = {
     expired: "A link works for 30 minutes, and this one is older.",
     used: "A password was chosen with it already. If that wasn’t you, take a new link at once.",
     replaced: "There is a newer mail with a link of its own. Take that one, or have another sent.",
-    unknown: "We don’t know it. Perhaps a part is missing: open it once more from the mail.",
+    unknown: "We don’t know it. Perhaps a part is missing: open it once more from the email.",
   },
   /** The one button for a new link: it sends one, or leads to the page that asks for the address. */
   newLink: "Send a new link",
@@ -88,6 +88,6 @@ export const labels = {
     wait: (time: string) => `You can send it again in ${time}.`,
     sent: "A new link is on its way to the same inbox.",
     /** When your server wants a longer pause and gives no reason. */
-    tooMany: "That was one mail too many. Look for the ones that are there.",
+    tooMany: "That was one email too many. Look for the ones that are there.",
   },
 };

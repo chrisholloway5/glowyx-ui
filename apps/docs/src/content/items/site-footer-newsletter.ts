@@ -21,7 +21,7 @@ export default {
       text: "Say in the title what comes and how often. The words, the groups and the legal links stand in `site-footer-newsletter-data.tsx`.",
     },
     {
-      text: "Your request goes into `subscribe` in `site-footer-newsletter-form.tsx`. Return nothing when all is done, `{ confirm: true }` when a link in a mail has to be pressed first, or `{ error }` with a sentence. Until then nothing is sent, and the answer says so.",
+      text: "Your request goes into `subscribe` in `site-footer-newsletter-form.tsx`. Return nothing when all is done, `{ confirm: true }` when a link in an email has to be pressed first, or `{ error }` with a sentence. Until then nothing is sent, and the answer says so.",
     },
     {
       text: "`action` is where the browser posts the address when the script isn't there.",

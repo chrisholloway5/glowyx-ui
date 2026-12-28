@@ -24,7 +24,7 @@ export default {
       code: '"use client";\n\n<PaymentFailed\n  bill={bill}\n  today="2026-06-18"\n  actions={{ pay, check, sendLink }}\n  cardFields={<YourProvidersFields />}\n/>',
     },
     {
-      text: "Your server lets one payment at a time begin for a bill, as a second window or an old mail doesn't know of the first. It looks whether the bill is still to be paid and marks it as `checking` in one step, and only then asks your provider. Each try has a key of its own there: with the bill's `number` alone, a second try could get the first refusal once more.",
+      text: "Your server lets one payment at a time begin for a bill, as a second window or an old email doesn't know of the first. It looks whether the bill is still to be paid and marks it as `checking` in one step, and only then asks your provider. Each try has a key of its own there: with the bill's `number` alone, a second try could get the first refusal once more.",
       code: '// Two presses at the same time: one of them changes no row.\nconst { count } = await db.bill.updateMany({\n  where: { number, status: { in: ["open", "stopped"] } },\n  data: { status: "checking", tries: { increment: 1 } },\n});\nif (count === 0) return { wasPaid: await isPaid(number), isUnderWay: true };',
     },
     {
@@ -32,11 +32,11 @@ export default {
       code: 'async function pay(how: "same" | "another") {\n  const answer = await payBill(bill.number, how);\n  if (answer.wasPaid) return { status: "paid", before: true };\n  if (answer.isUnderWay) return { status: "unclear" };\n  if (answer.refused) return { error: answer.reason, notCharged: true };\n  if (!answer.isPaid) throw new Error("Nobody knows yet");\n}',
     },
     {
-      text: "The link in a mail works for whoever holds it. Leave `account` out there, and send the page nothing but the bill. For a link that has run out pass `bill={null}`. Inside the app, `account` brings the name, the bill as a file and the way back.",
+      text: "The link in an email works for whoever holds it. Leave `account` out there, and send the page nothing but the bill. For a link that has run out pass `bill={null}`. Inside the app, `account` brings the name, the bill as a file and the way back.",
       code: '<PaymentFailed\n  bill={bill}\n  account={{\n    name: "Harbour Studio",\n    billHref: "/bills/TOL-0014.pdf",\n    home: { label: "Back to Billing", href: "/settings/billing" },\n  }}\n/>',
     },
     {
-      text: "`status` is `open`, `checking`, `stopped` or `paid`. While a payment is under way say `checking`, or somebody who loads the page again could pay twice. For a bill that was paid long ago an old mail leads to `paid`, and never back to `open`.",
+      text: "`status` is `open`, `checking`, `stopped` or `paid`. While a payment is under way say `checking`, or somebody who loads the page again could pay twice. For a bill that was paid long ago an old email leads to `paid`, and never back to `open`.",
     },
     {
       text: "The bar for the whole app has a file of its own. It is back a day after it was closed. For those who can't pay, name who can, and leave the sum out.",

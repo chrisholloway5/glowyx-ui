@@ -226,7 +226,7 @@ export const labels = {
     from: "From",
     message: "Message on the card",
     hidePrices: "Send no prices along",
-    pricesHidden: "A slip without prices lies in the parcel. The bill comes to you by mail.",
+    pricesHidden: "A slip without prices lies in the parcel. The bill comes to you by email.",
     pricesShown: "The bill with the prices lies in the parcel.",
   },
   /** For what is wrapped, in the list of amounts. */

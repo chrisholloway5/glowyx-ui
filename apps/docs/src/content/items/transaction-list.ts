@@ -291,7 +291,7 @@ export default {
     {
       id: "days",
       title: "Whose day it was",
-      text: "A payment at half past eleven in the evening in New York is one of the next day in London. Pass the account's `timeZone`, so that the list, the statement and the mail have the same day. A plain day such as `2026-12-24` stays as it is, and what is on it keeps your order: the latest first. A list that runs from old to new is turned round.",
+      text: "A payment at half past eleven in the evening in New York is one of the next day in London. Pass the account's `timeZone`, so that the list, the statement and the email have the same day. A plain day such as `2026-12-24` stays as it is, and what is on it keeps your order: the latest first. A list that runs from old to new is turned round.",
     },
     {
       id: "returned",

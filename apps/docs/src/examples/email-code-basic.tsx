@@ -9,11 +9,11 @@ export default function EmailCodeBasic() {
         <EmailCode
           code="481920"
           minutes={10}
-          note="We never ask you for it, by mail or on the phone."
+          note="We never ask you for it, by email or on the phone."
           site="tern.example"
         />
         <EmailText size="sm" tone="muted">
-          You didn't try to sign in? Then you can leave this mail alone.
+          You didn't try to sign in? Then you can leave this email alone.
         </EmailText>
       </EmailSection>
     </EmailFrame>

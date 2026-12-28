@@ -26,11 +26,11 @@ export default {
       code: 'async function saveTicks(ticks: readonly Tick[]) {\n  // [{ row: "due", way: "mail", isOn: false }]\n  return await saveNotifications(ticks);\n}',
     },
     {
-      text: "Every mail should lead to the row it came from: the `id` of a row is its address. Whoever follows the link lands on that tick.",
+      text: "Every email should lead to the row it came from: the `id` of a row is its address. Whoever follows the link lands on that tick.",
       code: 'const href = "https://tolmere.example/settings/notifications#due";',
     },
     {
-      text: "`locks` names what can't be turned off, with the reason. Don't leave such mail out of the table: people look for it there.",
+      text: "`locks` names what can't be turned off, with the reason. Don't leave such email out of the table: people look for it there.",
       code: 'locks={[{ row: "sign-in", way: "mail", reason: "Always on, so that nobody gets into your account unnoticed." }]}',
     },
     {

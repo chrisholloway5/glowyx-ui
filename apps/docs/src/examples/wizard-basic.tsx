@@ -40,7 +40,7 @@ export default function WizardBasic() {
           <FieldError />
         </Field>
         <Field name="email">
-          <FieldLabel>E-mail</FieldLabel>
+          <FieldLabel>Email</FieldLabel>
           <Input type="email" autoComplete="email" required />
           <FieldError />
         </Field>
