@@ -21,7 +21,7 @@ export interface UseViewTimeOptions {
   onTime?: ((ms: number) => void) | undefined;
 }
 
-/** How often the seconds are looked at, in milliseconds. */
+/** A second, in milliseconds. */
 const EVERY = 1000;
 
 /**
@@ -50,10 +50,15 @@ export function useViewTime(
       last = now;
       setSeconds(Math.floor(total.current / 1000));
     };
-    const timer = setInterval(add, EVERY);
+    // Waits for the next full second, not for one more: a clock that rings a moment early would leave one out.
+    const wait = () => EVERY - (total.current % EVERY);
+    let timer = setTimeout(function look() {
+      add();
+      timer = setTimeout(look, wait());
+    }, wait());
     // The clean-up of a hidden tab runs before a phone puts the page away. Nothing tells of the end after that.
     return () => {
-      clearInterval(timer);
+      clearTimeout(timer);
       add();
       try {
         tell(total.current);
