@@ -214,11 +214,11 @@ export const exceptions: Readonly<
     why: "A whole checkout: who and where by the country's own fields, the ways of delivery and the order beside them. Its goods are drawn, 23 kB of script that photos don't need. The shops to collect from and the ways to pay come after the page.",
   },
   "/docs/blocks/checkout-steps/": {
-    html: 135 * kB,
+    html: 137 * kB,
     why: "It is made of some twenty components and five files, each with its link or its button to copy.",
   },
   "/docs/blocks/bulk-change/": {
-    html: 137 * kB,
+    html: 139 * kB,
     gz: 23.5 * kB,
     why: "Nine files, each with its button to copy, and three samples of what goes to your server: the picked records in parts, and all that match, counted before.",
   },

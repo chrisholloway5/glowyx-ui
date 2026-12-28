@@ -239,4 +239,4 @@ From 1.0.1 on, names and props keep working within one first number: what breaks
 
 **Commercial use needs a licence of its own**, also inside a company and in work for a client: [licence and prices](https://glowyx-ui.com/docs/pricing/).
 
-Versions up to 0.3.0 came out under the MIT licence, and they keep it. Fonts, the drawings from Lucide and other people's work keep the licences they came with.
+Fonts, the drawings from Lucide and other people's work keep the licences they came with.

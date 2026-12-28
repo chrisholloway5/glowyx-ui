@@ -85,7 +85,7 @@ npm install glowyx-ui
 
 ## What's in it
 
-Counted in every variant, size and state you can ask for with props, the library has <!-- sync:looks -->30,396 components and variants<!-- /sync:looks -->. These are its groups:
+Counted in every variant, size and state you can ask for with props, the library has <!-- sync:looks -->30,396 components and variants<!-- /sync:looks -->. The table counts each component once, and has the sections, templates, themes, fonts and hooks too, which aren't in that number:
 
 <!-- sync:groups -->
 
@@ -311,4 +311,4 @@ If Glowyx UI is useful to you, a star helps other developers find it.
 
 **Commercial use needs a licence of its own**, also inside a company and in work for a client: [licence and prices](https://glowyx-ui.com/docs/pricing/).
 
-Versions up to 0.3.0 came out under the MIT licence, and they keep it. Fonts, the drawings from Lucide and other people's work keep the licences they came with.
+Fonts, the drawings from Lucide and other people's work keep the licences they came with.

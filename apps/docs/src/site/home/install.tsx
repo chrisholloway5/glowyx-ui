@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { CHANGELOG } from "../../content/changelog.ts";
+import { company } from "../../content/licence.ts";
 import { npmVersion } from "../../content/on-npm.ts";
 import { GITHUB_URL, REGISTRY_URL } from "../../content/site.ts";
 import { counts } from "../../lists/counts.ts";
@@ -98,7 +99,10 @@ const outside =
 export function Footer() {
   return (
     <footer className="home-footer">
-      <p>© 2026 Progressive Robot Ltd. Free for non-commercial use.</p>
+      <p>
+        © 2026 {company.name}, registered in England and Wales, number {company.number}. Glowyx UI
+        is free for non-commercial use.
+      </p>
       <nav aria-label="Footer">
         <To href="/docs/getting-started/">Guides</To>
         <To href="/docs/components/">All components</To>
@@ -106,6 +110,12 @@ export function Footer() {
         <To href="/docs/accessibility/">Accessibility</To>
         <To href={CHANGELOG}>Changelog</To>
         <To href="/docs/pricing/">Licence and prices</To>
+        <To href="/docs/terms/">Terms of sale</To>
+        <To href="/docs/refunds/">Refunds</To>
+        <To href="/docs/privacy/">Privacy</To>
+        <a href={`mailto:${company.email}`} className={outside}>
+          {company.email}
+        </a>
         <a href={GITHUB_URL} className={outside}>
           GitHub
         </a>

@@ -6,7 +6,7 @@ For anything that isn't commercial, yes: to learn, for a hobby, and in schools, 
 With 1.1.0, nine of the ten templates move to Pro, which every licence for commercial use includes. Software Product stays free for non-commercial use.
 
 ### May I use it at work, or for a client?
-With a commercial licence: see [licence and prices](https://glowyx-ui.com/docs/pricing/). Versions up to 0.3.0 came out under the MIT licence and keep it, so what you built with them may stay as it is.
+With a commercial licence: see [licence and prices](https://glowyx-ui.com/docs/pricing/).
 
 ### How is this different from shadcn/ui?
 shadcn/ui is source code you copy into your project. You can use Glowyx UI the same way, with the same CLI, or install it from npm and get updates like any other package.

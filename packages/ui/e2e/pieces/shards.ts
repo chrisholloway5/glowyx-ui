@@ -24,5 +24,8 @@ export const shardsFor = (pages: number): number =>
 export const browserShardsFor = (specs: number): number =>
   Math.min(20, Math.ceil((specs + 70) / 52));
 
-/** The unit tests of 400 pieces take seven minutes, and those of a long job run into their time limits. */
-export const testShardsFor = (pieces: number): number => Math.max(1, Math.ceil(pieces / 300));
+/**
+ * The unit tests of 400 pieces take seven minutes, and those of a long job run into their time limits. The tests of
+ * the docs and the scripts always run beside them: with one piece all of it took thirty minutes, the most a job has.
+ */
+export const testShardsFor = (pieces: number): number => Math.max(2, Math.ceil(pieces / 300));
