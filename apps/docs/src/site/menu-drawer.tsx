@@ -6,6 +6,7 @@ import { GITHUB_URL, WIKI_URL } from "../content/site.ts";
 import { doors, guides, nav } from "../generated/nav";
 import { focusPage } from "./focus-on-navigate";
 import { NavGroups } from "./nav-groups";
+import { SiteLink } from "./site-link";
 import { ThemeToggle } from "./theme-toggle";
 import { YourTheme } from "./your-theme";
 
@@ -85,6 +86,13 @@ export function MenuDrawer({ open, onOpenChange, pathname }: MenuDrawerProps) {
         </nav>
         <div className="mt-auto flex items-center justify-between gap-4 border-border border-t pt-4">
           <div className="flex gap-6">
+            <SiteLink
+              href="/docs/pricing/"
+              onClick={choose}
+              className="rounded-md py-2 font-medium text-sm focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring"
+            >
+              Prices
+            </SiteLink>
             <a
               href={WIKI_URL}
               className="rounded-md py-2 font-medium text-sm focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring"

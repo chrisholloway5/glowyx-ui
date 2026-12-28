@@ -89,7 +89,7 @@ test.describe("first view", () => {
     await page.goto("/");
     const title = page.getByRole("heading", { level: 1 });
     await expect(title).toHaveText(
-      `${counts.components.toLocaleString("en-US")} React components in your colour`,
+      `${counts.looks.toLocaleString("en-US")} React components and variants in your colour`,
     );
     await page.evaluate(() => document.fonts.ready.then(() => {}));
     for (const part of [

@@ -195,11 +195,34 @@ export const guideList = [
       "buy",
       "commercial use",
       "cost",
-      "mit",
       "free",
       "terms",
       "client work",
     ],
+  },
+  {
+    slug: "terms",
+    title: "Terms of sale",
+    searchTitle: "Terms of sale",
+    description:
+      "Who sells the licence for commercial use of Glowyx UI, what you buy, what we promise, and which law holds.",
+    keywords: ["terms", "terms and conditions", "legal", "company", "contact", "liability", "law"],
+  },
+  {
+    slug: "refunds",
+    title: "Refunds",
+    searchTitle: "Refunds: your money back within 14 days",
+    description:
+      "You can have your money back within 14 days of buying a licence, for any reason. How to ask for it, and what happens then.",
+    keywords: ["refund", "money back", "cancel", "return", "withdrawal", "order"],
+  },
+  {
+    slug: "privacy",
+    title: "Privacy",
+    searchTitle: "Privacy: what this website keeps",
+    description:
+      "This website sets no cookies and counts no visitors. What is kept when you visit it or buy a licence, and your rights.",
+    keywords: ["privacy policy", "cookies", "gdpr", "data protection", "personal data", "tracking"],
   },
 ] as const satisfies readonly GuideData[];
 

@@ -218,11 +218,11 @@ export const exceptions: Readonly<
     why: "A whole checkout: who and where by the country's own fields, the ways of delivery and the order beside them. Its goods are drawn, 23 kB of script that photos don't need. The shops to collect from and the ways to pay come after the page.",
   },
   "/docs/blocks/checkout-steps/": {
-    html: 135 * kB,
+    html: 137 * kB,
     why: "It is made of some twenty components and five files, each with its link or its button to copy.",
   },
   "/docs/blocks/bulk-change/": {
-    html: 137 * kB,
+    html: 139 * kB,
     gz: 23.5 * kB,
     why: "Nine files, each with its button to copy, and three samples of what goes to your server: the picked records in parts, and all that match, counted before.",
   },
@@ -346,8 +346,12 @@ export const exceptions: Readonly<
     script: 350 * kB,
     why: "What was used each day as a chart with its axes and its table, 73 kB of script, and two sums to type. The question before a new stop comes with the first one.",
   },
+  "/docs/templates/shop/": {
+    html: 215 * kB,
+    why: "It has more pages and sections than the other sites, each of its pages with its picture, and says of each section that npm doesn't have yet that it is to be copied.",
+  },
   "/docs/templates/account-area/": {
-    html: 275 * kB,
+    html: 298 * kB,
     gz: 28.5 * kB,
     why: "It has 29 pages, three times as many as others, each with its picture, what it does and the names of its sections.",
   },

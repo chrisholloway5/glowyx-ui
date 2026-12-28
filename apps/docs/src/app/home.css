@@ -632,6 +632,7 @@ html:not(.dark) .home-plate img:last-of-type {
   flex-wrap: wrap;
   gap: 0.75rem 1.25rem;
   margin-inline-start: auto;
+  overflow-wrap: anywhere; /* the email address, at large text on a phone */
 }
 
 /* What answers the pointer, the keyboard and what is typed. */

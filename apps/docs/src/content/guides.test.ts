@@ -6,6 +6,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { items } from "../lists/items";
 import { type DrawnGuide, drawnGuide } from "../site/drawn-guide.test-util";
 import { guideHref, guideList } from "./guides";
+import { company } from "./licence";
 import { allPages } from "./pages";
 import { readSnippet, recipes } from "./recipes";
 import { readRepo, repoRoot } from "./repo";
@@ -74,6 +75,7 @@ describe("Every guide", () => {
           .map((link) => link.getAttribute("href") ?? "")
           .filter((href) => {
             if (href.startsWith("https://") || href === WORDS) return false;
+            if (href === `mailto:${company.email}`) return false;
             const [address = "", hash] = href.split("#");
             const path = address === "" ? own : address.replace(/\/?$/, "/");
             if (!there.has(path)) return true;

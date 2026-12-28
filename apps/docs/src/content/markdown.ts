@@ -640,7 +640,7 @@ export function llmsText(
   return textOf([
     "# Glowyx UI",
     "> React components, charts, animated effects, page sections and whole templates, built on Base UI and Tailwind CSS v4.",
-    `The licence is PolyForm Noncommercial 1.0.0. Commercial use, also at work or for a client, needs a paid licence: ${SITE_URL}/docs/pricing/. Versions up to 0.3.0 are under the MIT licence.`,
+    `The licence is PolyForm Noncommercial 1.0.0. Commercial use, also at work or for a client, needs a paid licence: ${SITE_URL}/docs/pricing/.`,
     `${isReleased() ? "" : "The package isn't on npm yet: until it is, copy the source. "}Install all components with \`npm install glowyx-ui\`, or copy the source of the ones you want. Import from \`glowyx-ui\`; each component also has a path of its own, such as \`glowyx-ui/button\`.`,
     `Every piece is a shadcn registry item too. Add one with \`${add(["button"])}\`. The full list: ${REGISTRY_URL}/registry.json`,
     `With \`"registries": { "@glowyx": "${REGISTRY_URL}/{name}.json" }\` in \`components.json\`, the short form works: \`npx shadcn@latest add @glowyx/button\`. Search by words with \`npx shadcn@latest search @glowyx -q dialog\`.`,

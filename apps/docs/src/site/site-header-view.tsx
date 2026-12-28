@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { GITHUB_URL, WIKI_URL } from "../content/site.ts";
+import { GITHUB_URL } from "../content/site.ts";
 import { HeadHeight } from "./head-height";
 import { MainNav } from "./main-nav";
 import { Menu } from "./menu";
@@ -44,14 +44,14 @@ export function SiteHeaderView({ links, tools }: SiteHeaderViewProps) {
           <div data-needs-script="" className="max-sm:hidden">
             <ThemeToggle />
           </div>
-          {/* Below 1280 px these give way, as far as they must, to a control of the page's own and to
+          {/* Below 1280 px these give way, as far as they must (the menu has them), to a control of the page's own and to
               a theme of the visitor's. */}
-          <a
-            href={WIKI_URL}
+          <SiteLink
+            href="/docs/pricing/"
             className={`rounded-md px-2 py-2.5 text-muted-foreground text-sm focus-visible:outline-hidden hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring ${tools ? "max-xl:hidden" : "max-lg:hidden max-xl:in-[header:has([data-words])]:hidden"}`}
           >
-            Wiki
-          </a>
+            Prices
+          </SiteLink>
           <a
             href={GITHUB_URL}
             className={`rounded-md px-2 py-2.5 text-muted-foreground text-sm focus-visible:outline-hidden hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring max-lg:hidden ${tools ? "max-xl:in-[header:has([data-words])]:hidden" : ""}`}

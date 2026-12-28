@@ -1,7 +1,7 @@
 import { Button } from "glowyx-ui";
-import { ASK_FOR_LICENCE, licencePlans, proTemplates } from "../content/licence.ts";
+import { company, licencePlans, proTemplates, REFUND_DAYS } from "../content/licence.ts";
 import { sourceUrl } from "../content/site.ts";
-import { A, List } from "../site/guide-parts";
+import { A, GuideLink, List } from "../site/guide-parts";
 import { P } from "../site/prose";
 import type { Guide } from "./types";
 
@@ -13,7 +13,7 @@ function Plans() {
       {licencePlans.map(({ id, title, price, who, action, buy }) => (
         <li
           key={id}
-          className="flex min-w-0 flex-col gap-4 rounded-xl border border-border bg-card p-6 text-card-foreground"
+          className="flex min-w-0 flex-col gap-4 sm:last:odd:col-span-2 rounded-xl border border-border bg-card p-6 text-card-foreground"
         >
           <div className="flex flex-col gap-1">
             <h3 className="font-semibold text-lg">{title}</h3>
@@ -50,15 +50,16 @@ export const guide: Guide = {
           <Plans />
           {onSale && (
             <P>
-              The seller is Progressive Robot Ltd. You pay on a page of Stripe, by card and in your
-              own currency if you like. The receipt comes by mail, and it is your licence: keep it.
+              Glowyx UI belongs to {company.name}. Stripe sells the licence for us, through its
+              service Onelink: you pay by card and in your own currency if you like, and the receipt
+              comes by mail. It is your licence: keep it. Within {REFUND_DAYS} days you can have{" "}
+              <GuideLink to="refunds">your money back</GuideLink>.
             </P>
           )}
           {!onSale && (
             <P>
               You can't pay here yet. Until you can,{" "}
-              <A href={ASK_FOR_LICENCE}>ask for a licence on GitHub</A>. Everybody can read what you
-              write there, so leave out what is private.
+              <A href={`mailto:${company.email}`}>ask us for a licence</A>.
             </P>
           )}
           <P>With each licence you get:</P>
@@ -73,8 +74,10 @@ export const guide: Guide = {
             </li>
           </List>
           <P>
-            More than 10 developers? <A href={ASK_FOR_LICENCE}>Ask for a price</A>. All terms are in{" "}
-            <A href={sourceUrl("COMMERCIAL-LICENSE.md")}>the commercial licence</A>.
+            Do you have a question first? Write to{" "}
+            <A href={`mailto:${company.email}`}>{company.email}</A>. All terms are in{" "}
+            <A href={sourceUrl("COMMERCIAL-LICENSE.md")}>the commercial licence</A> and in the{" "}
+            <GuideLink to="terms">terms of sale</GuideLink>.
           </P>
         </>
       ),
@@ -118,18 +121,11 @@ export const guide: Guide = {
             Count the people who write or change code with Glowyx UI in it. Designers, testers and
             the people who use what you made need no licence.
           </P>
+          <P>
+            The licence here holds from version 1.0.1 on. Fonts, the drawings from Lucide and other
+            people's work keep the licences they came with.
+          </P>
         </>
-      ),
-    },
-    {
-      id: "older-versions",
-      title: "Versions up to 0.3.0",
-      content: (
-        <P>
-          They came out under the MIT licence, and they keep it: what you built with one of them may
-          stay as it is. The licence here holds from version 1.0.1 on. Fonts, the drawings from
-          Lucide and other people's work keep the licences they came with.
-        </P>
       ),
     },
   ],
