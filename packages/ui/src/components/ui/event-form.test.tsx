@@ -353,6 +353,7 @@ describe("RepeatScopeDialog", () => {
     fireEvent.click(screen.getByRole("radio", { name: "All of them" }));
     await press("Save");
     expect(onConfirm).toHaveBeenCalledExactlyOnceWith("all");
+    await vi.waitFor(() => expect(screen.queryByRole("alertdialog")).toBeNull());
     await press("Move");
     expect(screen.getByRole("radio", { name: "Only this one" })).toBeChecked();
     await press("Cancel");

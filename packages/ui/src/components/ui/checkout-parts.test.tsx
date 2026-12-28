@@ -511,7 +511,8 @@ describe("useCheckoutDraft", () => {
     await userEvent.type(screen.getByRole("textbox", { name: "Card number" }), "4242");
     leave(unmount);
     expect(stored()).toContain("ida@example.com");
-    expect(stored()).not.toMatch(/4242|payment/);
+    // Without the time it was stored at, which can have the same digits.
+    expect(stored().replace(/at\W+\d{13}/g, "")).not.toMatch(/4242|payment/);
   });
 
   it("tells the page what came back, since the total depends on it", async () => {
